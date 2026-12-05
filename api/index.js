@@ -487,6 +487,8 @@ function buildNotesBuilderSystemPrompt(opts = {}) {
   const mode = opts.mode || 'qa';
   const style = opts.noteStyle || 'balanced';
   const depth = opts.depth || 'standard';
+  const visualRatio = Math.max(0, Math.min(100, Number(opts.visualRatio ?? 50)));
+  const textRatio = 100 - visualRatio;
   const diagramDensity = opts.diagramDensity || 'standard';
   const diagramTypes = Array.isArray(opts.diagramTypes) && opts.diagramTypes.length > 0
     ? opts.diagramTypes.join(', ')
@@ -532,8 +534,8 @@ CRITICAL FORMATTING RULES:
   if (mode === 'custom-notes') {
     return `${baseRules}\n\n${styleRules[style] || styleRules.balanced}
 Depth Level: ${depth}.
-Diagram Density: ${diagramDensity}. Preferred Diagram Types: ${diagramTypes}.
-Deliver complete, self-contained custom-built study notes tailored strictly to the user's requested style and topic.`;
+Target Balance Ratio: ${textRatio}% Written Theory/Prose vs. ${visualRatio}% Visual Diagrams/Flowcharts (Diagram Density: ${diagramDensity}). Preferred Diagram Types: ${diagramTypes}.
+Deliver complete, self-contained custom-built study notes tailored strictly to the user's requested style, balance ratio, and topic.`;
   }
 
   return `${baseRules}

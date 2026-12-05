@@ -164,6 +164,7 @@ export function buildStudioSystemPrompt(options = {}) {
     mode = 'qa',
     noteStyle = 'balanced',
     depth = 'standard',
+    visualRatio = 50,
     diagramDensity = 'standard',
     diagramTypes = ['flowchart', 'mindmap', 'sequence'],
     includeMath = true,
@@ -228,8 +229,10 @@ MODE: BHAVYA'S AI ASSISTANT — ACADEMIC TUTOR & NOTES ARCHITECT
       ? 'Length & Depth: Exhaustive Topper Master Notes (leave no subtopic, proof, or edge case uncovered).'
       : 'Length & Depth: Standard complete semester-grade coverage.';
 
+  const clampedRatio = Math.max(0, Math.min(100, Number(visualRatio) || 50));
+  const textRatio = 100 - clampedRatio;
   const densityInstruction = mode === 'custom-notes'
-    ? `Diagram Density: ${diagramDensity}. Preferred Diagram Formats: ${diagramTypes.join(', ')}.`
+    ? `Target Balance Ratio: ${textRatio}% Written Theory/Prose vs. ${clampedRatio}% Visual Diagrams/Flowcharts (Diagram Density: ${diagramDensity}). Preferred Diagram Formats: ${diagramTypes.join(', ')}. Strictly respect this ${textRatio}/${clampedRatio} balance.`
     : '';
 
   const contextBlock = unitContext

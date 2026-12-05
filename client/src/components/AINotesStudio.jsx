@@ -24,7 +24,10 @@ import {
   Sun,
   Moon,
   RefreshCw,
-  FolderOpen
+  FolderOpen,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { initialSubjects } from '../data/mockData';
 import { logUserActivity } from '../utils/activityTracker';
@@ -112,12 +115,16 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   const [builderTopic, setBuilderTopic] = useState('');
   const [attachedContext, setAttachedContext] = useState('');
   const [noteStyle, setNoteStyle] = useState('diagram-heavy');
-  const [depth, setDepth] = useState('standard');
-  const [diagramDensity, setDiagramDensity] = useState('maximum');
+  const [visualRatio, setVisualRatio] = useState(85); // 0 = Pure Text, 50 = Balanced, 100 = Max Diagrams
+  const [depthScore, setDepthScore] = useState(55); // 0..100 -> concise / standard / exhaustive
+  const [showAdvancedControls, setShowAdvancedControls] = useState(false);
   const [diagramTypes, setDiagramTypes] = useState(['flowchart', 'mindmap', 'sequence', 'svg-schematic']);
   const [includeMath, setIncludeMath] = useState(true);
   const [includeTables, setIncludeTables] = useState(true);
   const [includePyq, setIncludePyq] = useState(true);
+
+  const depth = depthScore < 34 ? 'concise' : depthScore > 66 ? 'exhaustive' : 'standard';
+  const diagramDensity = visualRatio < 30 ? 'minimal' : visualRatio >= 70 ? 'maximum' : 'standard';
 
   const [builderOutput, setBuilderOutput] = useState('');
   const [builderModelUsed, setBuilderModelUsed] = useState('');
@@ -195,22 +202,50 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
     }
   }, [chatMessages, studioTab]);
 
-  // Adjust smart defaults when user picks a style preset
+  // Adjust smart meter positions when user picks a style preset
   const handleSelectStyle = (styleId) => {
     setNoteStyle(styleId);
     if (styleId === 'text-heavy') {
-      setDepth('exhaustive');
-      setDiagramDensity('minimal');
+      setVisualRatio(15);
+      setDepthScore(90);
     } else if (styleId === 'diagram-heavy') {
-      setDiagramDensity('maximum');
-      setDepth('standard');
+      setVisualRatio(90);
+      setDepthScore(55);
     } else if (styleId === 'exam-cram') {
-      setDepth('concise');
-      setDiagramDensity('standard');
+      setVisualRatio(35);
+      setDepthScore(18);
+    } else if (styleId === 'code-lab') {
+      setVisualRatio(55);
+      setDepthScore(60);
     } else {
-      setDepth('standard');
-      setDiagramDensity('standard');
+      setVisualRatio(50);
+      setDepthScore(55);
     }
+  };
+
+  // Sync top style card automatically when sliding the Text <-> Diagram meter
+  const handleSlideVisualRatio = (val) => {
+    const next = Math.max(0, Math.min(100, Number(val)));
+    setVisualRatio(next);
+    if (noteStyle !== 'code-lab' && noteStyle !== 'exam-cram') {
+      if (next <= 30) setNoteStyle('text-heavy');
+      else if (next >= 70) setNoteStyle('diagram-heavy');
+      else setNoteStyle('balanced');
+    }
+  };
+
+  const getVisualMeterDescriptor = (val) => {
+    if (val <= 20) return 'Pure Text & Proofs';
+    if (val <= 40) return 'Text-First + Summary Diagram';
+    if (val <= 60) return 'Balanced Hybrid';
+    if (val <= 80) return 'Visual-First + Bullet Notes';
+    return 'Max Flowcharts & Diagrams';
+  };
+
+  const getDepthMeterDescriptor = (val) => {
+    if (val < 34) return '⚡ Quick Cram Sheet';
+    if (val > 66) return '👑 Exhaustive Master';
+    return '📘 Semester Standard';
   };
 
   const toggleDiagramType = (typeId) => {
@@ -265,6 +300,7 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
           mode: 'custom-notes',
           noteStyle,
           depth,
+          visualRatio,
           diagramDensity,
           diagramTypes,
           includeMath,
@@ -623,76 +659,168 @@ ${el.innerHTML}
               </div>
             </div>
 
-            {/* Step 3: Fine-Grained Customization */}
+            {/* Step 3: Glowing Sliding Meters (Replaces clutter of buttons & checkboxes) */}
             <div className="ai-config-block">
-              <div className="ai-config-label">3. Customize Depth, Diagrams & Elements</div>
-              <div className="ai-toggles-grid">
-                <div>
-                  <span className="ai-mini-label">Depth Level</span>
-                  <div className="ai-pill-group">
-                    {['concise', 'standard', 'exhaustive'].map((d) => (
-                      <button
-                        key={d}
-                        type="button"
-                        className={`ai-pill-btn ${depth === d ? 'active' : ''}`}
-                        onClick={() => setDepth(d)}
-                      >
-                        {d.charAt(0).toUpperCase() + d.slice(1)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              <div className="ai-config-label">3. Notes Style & Depth Sliding Meters</div>
 
-                <div>
-                  <span className="ai-mini-label">Diagram / Flowchart Density</span>
-                  <div className="ai-pill-group">
+              <div className="ai-meters-grid">
+                {/* Meter 1: Text-Heavy <-> Diagram & Flowchart Heavy */}
+                <div className="ai-meter-card">
+                  <div className="ai-meter-header">
+                    <span className="ai-meter-title">📝 Text vs. 📊 Diagrams & Flowcharts</span>
+                    <span className="ai-meter-badge cyan">
+                      {100 - visualRatio}% Text • {visualRatio}% Visuals
+                    </span>
+                  </div>
+
+                  <div className="ai-meter-slider-wrap">
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      step={5}
+                      value={visualRatio}
+                      onChange={(e) => handleSlideVisualRatio(e.target.value)}
+                      className="ai-meter-range ai-meter-range-balance"
+                      style={{ '--meter-pct': `${visualRatio}%` }}
+                      aria-label="Text-heavy to Diagram-heavy balance meter"
+                    />
+                  </div>
+
+                  <div className="ai-meter-ticks">
                     {[
-                      { id: 'minimal', label: 'Minimal' },
-                      { id: 'standard', label: 'Standard' },
-                      { id: 'maximum', label: 'Max Visuals' }
-                    ].map((d) => (
+                      { val: 10, label: 'Pure Text' },
+                      { val: 30, label: 'Text-First' },
+                      { val: 50, label: '50 / 50' },
+                      { val: 75, label: 'Visual-First' },
+                      { val: 95, label: 'Max Diagrams' }
+                    ].map((tick) => (
                       <button
-                        key={d.id}
+                        key={tick.val}
                         type="button"
-                        className={`ai-pill-btn ${diagramDensity === d.id ? 'active' : ''}`}
-                        onClick={() => setDiagramDensity(d.id)}
+                        className={`ai-meter-tick ${Math.abs(visualRatio - tick.val) <= 10 ? 'active' : ''}`}
+                        onClick={() => handleSlideVisualRatio(tick.val)}
                       >
-                        {d.label}
+                        {tick.label}
                       </button>
                     ))}
+                  </div>
+                  <div className="ai-meter-caption">{getVisualMeterDescriptor(visualRatio)}</div>
+                </div>
+
+                {/* Meter 2: Depth / Detail Spectrum */}
+                <div className="ai-meter-card">
+                  <div className="ai-meter-header">
+                    <span className="ai-meter-title">⚡ Quick Cram vs. 👑 Deep Master</span>
+                    <span className="ai-meter-badge purple">
+                      {getDepthMeterDescriptor(depthScore)}
+                    </span>
+                  </div>
+
+                  <div className="ai-meter-slider-wrap">
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      step={5}
+                      value={depthScore}
+                      onChange={(e) => setDepthScore(Number(e.target.value))}
+                      className="ai-meter-range ai-meter-range-depth"
+                      style={{ '--meter-pct': `${depthScore}%` }}
+                      aria-label="Notes depth level meter"
+                    />
+                  </div>
+
+                  <div className="ai-meter-ticks">
+                    {[
+                      { val: 15, label: 'Quick Cram' },
+                      { val: 50, label: 'Semester Standard' },
+                      { val: 90, label: 'Exhaustive Topper' }
+                    ].map((tick) => (
+                      <button
+                        key={tick.val}
+                        type="button"
+                        className={`ai-meter-tick ${
+                          (tick.val < 34 && depthScore < 34) ||
+                          (tick.val >= 34 && tick.val <= 66 && depthScore >= 34 && depthScore <= 66) ||
+                          (tick.val > 66 && depthScore > 66)
+                            ? 'active'
+                            : ''
+                        }`}
+                        onClick={() => setDepthScore(tick.val)}
+                      >
+                        {tick.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="ai-meter-caption">
+                    {depth === 'concise'
+                      ? 'High-yield bullet points & essential formulas'
+                      : depth === 'exhaustive'
+                        ? 'Full derivations, edge cases & 14-mark university answers'
+                        : 'Complete unit coverage tuned for semester exams'}
                   </div>
                 </div>
               </div>
 
-              <div style={{ marginTop: '10px' }}>
-                <span className="ai-mini-label">Diagram Types to Include</span>
-                <div className="ai-pill-group" style={{ flexWrap: 'wrap' }}>
-                  {DIAGRAM_TYPE_OPTIONS.map((dt) => (
-                    <button
-                      key={dt.id}
-                      type="button"
-                      className={`ai-pill-btn ${diagramTypes.includes(dt.id) ? 'active' : ''}`}
-                      onClick={() => toggleDiagramType(dt.id)}
-                    >
-                      {dt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              {/* Collapsible Advanced Controls (Hidden by default for clean UI) */}
+              <div className="ai-advanced-wrap">
+                <button
+                  type="button"
+                  className="ai-advanced-toggle"
+                  onClick={() => setShowAdvancedControls((s) => !s)}
+                >
+                  <SlidersHorizontal size={14} />
+                  <span>Advanced Diagram & Element Controls</span>
+                  {showAdvancedControls ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                </button>
 
-              <div className="ai-checkbox-row">
-                <label>
-                  <input type="checkbox" checked={includeMath} onChange={(e) => setIncludeMath(e.target.checked)} />
-                  <span>KaTeX Formulas & Derivations</span>
-                </label>
-                <label>
-                  <input type="checkbox" checked={includeTables} onChange={(e) => setIncludeTables(e.target.checked)} />
-                  <span>Comparison Tables</span>
-                </label>
-                <label>
-                  <input type="checkbox" checked={includePyq} onChange={(e) => setIncludePyq(e.target.checked)} />
-                  <span>Exam PYQs & Viva Tips</span>
-                </label>
+                {showAdvancedControls && (
+                  <div className="ai-advanced-body">
+                    <div>
+                      <span className="ai-mini-label">Preferred Diagram Formats</span>
+                      <div className="ai-pill-group" style={{ flexWrap: 'wrap' }}>
+                        {DIAGRAM_TYPE_OPTIONS.map((dt) => (
+                          <button
+                            key={dt.id}
+                            type="button"
+                            className={`ai-pill-btn ${diagramTypes.includes(dt.id) ? 'active' : ''}`}
+                            onClick={() => toggleDiagramType(dt.id)}
+                          >
+                            {dt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="ai-mini-label">Included Study Elements</span>
+                      <div className="ai-pill-group" style={{ flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className={`ai-pill-btn ${includeMath ? 'active' : ''}`}
+                          onClick={() => setIncludeMath((v) => !v)}
+                        >
+                          {includeMath ? '✓ ' : ''}KaTeX Math & Derivations
+                        </button>
+                        <button
+                          type="button"
+                          className={`ai-pill-btn ${includeTables ? 'active' : ''}`}
+                          onClick={() => setIncludeTables((v) => !v)}
+                        >
+                          {includeTables ? '✓ ' : ''}Comparison Tables
+                        </button>
+                        <button
+                          type="button"
+                          className={`ai-pill-btn ${includePyq ? 'active' : ''}`}
+                          onClick={() => setIncludePyq((v) => !v)}
+                        >
+                          {includePyq ? '✓ ' : ''}Exam PYQs & Viva Tips
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

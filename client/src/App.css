@@ -2096,3 +2096,195 @@ body.theme-light .nav-item.active {
     padding: 0 !important;
   }
 }
+
+/* =========================================================================
+   GLOWING SLIDING METERS FOR CUSTOM NOTES STUDIO
+   ========================================================================= */
+.ai-meters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.ai-meter-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(7, 11, 20, 0.95));
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 20px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-meter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ai-meter-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.ai-meter-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+
+.ai-meter-badge.cyan {
+  background: rgba(0, 240, 255, 0.14);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  color: #67e8f9;
+}
+
+.ai-meter-badge.purple {
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  color: #e9d5ff;
+}
+
+.ai-meter-slider-wrap {
+  padding: 6px 0;
+}
+
+.ai-meter-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.ai-meter-range-balance {
+  background: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #00f0ff var(--meter-pct, 50%),
+    rgba(148, 163, 184, 0.22) var(--meter-pct, 50%),
+    rgba(148, 163, 184, 0.22) 100%
+  );
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
+}
+
+.ai-meter-range-depth {
+  background: linear-gradient(
+    90deg,
+    #f59e0b 0%,
+    #a855f7 var(--meter-pct, 50%),
+    rgba(148, 163, 184, 0.22) var(--meter-pct, 50%),
+    rgba(148, 163, 184, 0.22) 100%
+  );
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.22);
+}
+
+.ai-meter-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #00f0ff;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.6);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ai-meter-range-depth::-webkit-slider-thumb {
+  border-color: #c084fc;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.85), 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.ai-meter-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.ai-meter-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #00f0ff;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.85);
+  cursor: grab;
+}
+
+.ai-meter-ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ai-meter-tick {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ai-meter-tick:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ai-meter-tick.active {
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.12);
+}
+
+.ai-meter-caption {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 7px;
+}
+
+.ai-advanced-wrap {
+  margin-top: 4px;
+}
+
+.ai-advanced-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-dim);
+  color: var(--text-muted);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-advanced-toggle:hover {
+  color: #f8fafc;
+  border-color: rgba(0, 240, 255, 0.35);
+}
+
+.ai-advanced-body {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(7, 11, 20, 0.75);
+  border: 1px solid var(--border-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
