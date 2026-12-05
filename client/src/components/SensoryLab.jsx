@@ -56,6 +56,8 @@ import {
   Award,
   ExternalLink,
   ClipboardCheck,
+  Bot,
+  Wand2,
   X 
 } from 'lucide-react';
 import { initialSubjects } from '../data/mockData';
@@ -1259,7 +1261,8 @@ export default function SensoryLab({
   subjectContext, 
   isUnitsCollapsed: controlledIsUnitsCollapsed, 
   setIsUnitsCollapsed: controlledSetIsUnitsCollapsed,
-  onNavigateTab
+  onNavigateTab,
+  onOpenAiStudio
 }) {
   // Verified active curriculum subjects with full notes ready
   const allSubjects = [
@@ -1510,7 +1513,7 @@ export default function SensoryLab({
               : isMath1
                 ? "/BMAT001_Mathematics_I_MMU_Handwritten_Notes.pdf"
                 : isBEEE
-                  ? "/BEEE_notes.pdf"
+                  ? "/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf"
                   : null;
 
   const activePdfDownloadName = isDSA
@@ -2057,6 +2060,71 @@ export default function SensoryLab({
           >
             <ChevronLeft size={15} /> All Subjects
           </button>
+
+          {onOpenAiStudio && (
+            <>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={() => {
+                  const unitTitle = beeeUnit?.title || `Unit ${selectedUnitNum}`;
+                  const secTitles = (beeeUnit?.sections || []).map((s) => s.title).slice(0, 8).join(', ');
+                  onOpenAiStudio({
+                    mode: 'builder',
+                    style: 'diagram-heavy',
+                    subject: `${activeSubject.name} (${activeSubject.code})`,
+                    topic: `${unitTitle} (${secTitles || 'Complete Unit'})`,
+                    context: `Subject: ${activeSubject.name} (${activeSubject.code})\nUnit ${selectedUnitNum}: ${unitTitle}\nTopics: ${secTitles}`
+                  });
+                }}
+                style={{
+                  borderColor: '#a855f7',
+                  color: '#e9d5ff',
+                  background: 'rgba(168, 85, 247, 0.16)',
+                  fontWeight: 800,
+                  fontSize: '0.82rem',
+                  padding: '7px 14px',
+                  borderRadius: '8px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  cursor: 'pointer'
+                }}
+                title="Rebuild this unit with Bhavya's AI Assistant (Diagram-Heavy / Text-Heavy / Cheat Sheet)"
+              >
+                <Wand2 size={15} /> AI Custom Notes
+              </button>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={() => {
+                  const unitTitle = beeeUnit?.title || `Unit ${selectedUnitNum}`;
+                  onOpenAiStudio({
+                    mode: 'chat',
+                    subject: `${activeSubject.name} (${activeSubject.code})`,
+                    topic: `Explain ${unitTitle} from ${activeSubject.name} with examples and a visual diagram.`,
+                    context: `Subject: ${activeSubject.name} (${activeSubject.code})\nUnit ${selectedUnitNum}: ${unitTitle}`
+                  });
+                }}
+                style={{
+                  borderColor: '#00f0ff',
+                  color: '#67e8f9',
+                  background: 'rgba(0, 240, 255, 0.14)',
+                  fontWeight: 800,
+                  fontSize: '0.82rem',
+                  padding: '7px 14px',
+                  borderRadius: '8px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  cursor: 'pointer'
+                }}
+                title="Ask Bhavya's AI Assistant about this unit"
+              >
+                <Bot size={15} /> Ask Bhavya AI
+              </button>
+            </>
+          )}
 
           {/* Toggle Unit Selector Drawer */}
           <button 

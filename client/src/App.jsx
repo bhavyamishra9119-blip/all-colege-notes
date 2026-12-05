@@ -18,11 +18,17 @@ const SeatBooking = React.lazy(() => import('./components/SeatBooking'));
 const SuperAdminPanel = React.lazy(() => import('./components/SuperAdminPanel'));
 const QuickSearchPalette = React.lazy(() => import('./components/QuickSearchPalette'));
 const DownloadApp = React.lazy(() => import('./components/DownloadApp'));
+const AINotesStudio = React.lazy(() => import('./components/AINotesStudio'));
 import { initialSubjects } from './data/mockData';
-import { Menu, ChevronLeft, ChevronRight, BookOpen, Sparkles, Code2, ClipboardCheck, Search, Crown, ArrowUp, Smartphone } from 'lucide-react';
+import { Menu, ChevronLeft, ChevronRight, BookOpen, Sparkles, Code2, ClipboardCheck, Search, Crown, ArrowUp, Smartphone, Bot } from 'lucide-react';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { pullCloudUsers, getApiUrl, pullCloudControls } from './utils/cloudSync';
+import {
+  pullCloudControls,
+  loginAdminWithServer,
+  verifyAdminSessionWithServer,
+  clearAdminToken
+} from './utils/cloudSync';
 import { recordVisit } from './utils/visitorTracker';
 import './App.css';
 
@@ -66,25 +72,28 @@ export default function App() {
     recordVisit('home').catch(() => {});
   }, []);
 
-  // Secret Hotkey: Ctrl+Shift+A (Toggle Super Admin mode for Bhavya Mishra)
+  // Secret Hotkey: Ctrl+Shift+A (Server-verified Super Admin login for Bhavya Mishra)
   useEffect(() => {
-    const handleAdminKey = (e) => {
+    const handleAdminKey = async (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
         if (currentUser?.isSuperAdmin) {
           const resetUser = { username: 'Student', role: 'student', isSuperAdmin: false };
           setCurrentUser(resetUser);
           localStorage.removeItem('college_notes_admin_session');
+          clearAdminToken();
           alert('Switched back to Normal Student Mode');
         } else {
           const pass = prompt('Enter Admin Access Code:');
-          if (pass === 'bhavya2026' || pass === 'admin123') {
-            const adminUser = { username: 'Bhavya Mishra', role: 'superadmin', isSuperAdmin: true };
+          if (pass === null || !pass.trim()) return;
+          try {
+            const verifiedUser = await loginAdminWithServer(pass);
+            const adminUser = verifiedUser || { username: 'Bhavya Mishra', role: 'superadmin', isSuperAdmin: true };
             setCurrentUser(adminUser);
             localStorage.setItem('college_notes_admin_session', JSON.stringify(adminUser));
             alert('👑 Super Admin Mode Activated! Super Admin Panel is now unlocked in your menu.');
-          } else if (pass !== null) {
-            alert('Incorrect admin code.');
+          } catch (err) {
+            alert(err?.message || 'Incorrect admin code.');
           }
         }
       }
@@ -92,6 +101,18 @@ export default function App() {
     window.addEventListener('keydown', handleAdminKey);
     return () => window.removeEventListener('keydown', handleAdminKey);
   }, [currentUser]);
+
+  // Verify saved admin session against server on launch
+  useEffect(() => {
+    if (currentUser?.isSuperAdmin) {
+      verifyAdminSessionWithServer().then((verified) => {
+        if (!verified) {
+          setCurrentUser({ username: 'Student', role: 'student', isSuperAdmin: false });
+          localStorage.removeItem('college_notes_admin_session');
+        }
+      }).catch(() => {});
+    }
+  }, []);
 
   // Live Portal Announcement & System Controls from Super Admin
   const [systemControls, setSystemControls] = useState({
@@ -101,9 +122,6 @@ export default function App() {
   });
 
   useEffect(() => {
-    // Pull latest user accounts on launch
-    pullCloudUsers().catch(() => {});
-
     const fetchControls = async () => {
       try {
         const controls = await pullCloudControls();
@@ -133,6 +151,13 @@ export default function App() {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isUnitsCollapsed, setIsUnitsCollapsed] = useState(false);
   const [selectedSubject, setSelectedSubject] = useState(null);
+  const [aiPrefill, setAiPrefill] = useState(null);
+
+  const openAiStudio = (prefillData = null) => {
+    if (prefillData) setAiPrefill(prefillData);
+    setActiveTab('ai-studio');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Cross-Subject Universal Quick Search Palette (Ctrl+K)
   const [quickSearchOpen, setQuickSearchOpen] = useState(false);
@@ -274,11 +299,20 @@ export default function App() {
         return (
           <NowShowing 
             onReadNotes={handleOpenNotesReader}
+            onOpenAiStudio={openAiStudio}
             onOpenPapers={(sub) => {
               if (sub) setSelectedSubject(sub);
               setActiveTab('question-papers');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+          />
+        );
+      case 'ai-studio':
+        return (
+          <AINotesStudio
+            currentUser={currentUser}
+            prefill={aiPrefill}
+            onClearPrefill={() => setAiPrefill(null)}
           />
         );
       case 'notes-reader':
@@ -288,6 +322,7 @@ export default function App() {
             subjectContext={selectedSubject} 
             isUnitsCollapsed={isUnitsCollapsed}
             setIsUnitsCollapsed={setIsUnitsCollapsed}
+            onOpenAiStudio={openAiStudio}
             onNavigateTab={(tab, sub) => {
               if (sub) setSelectedSubject(sub);
               setActiveTab(tab);
@@ -325,6 +360,7 @@ export default function App() {
   const getSectionTitle = () => {
     switch (activeTab) {
       case 'subjects-notes': return 'Semester Notes & Subjects';
+      case 'ai-studio': return "Bhavya's AI Assistant & Notes Builder";
       case 'notes-reader': return 'Interactive Notes Reader';
       case 'short-notes': return 'Exam Revision & Short Notes';
       case 'question-papers': return 'Expected University Question Papers';
@@ -424,6 +460,31 @@ export default function App() {
               </button>
             )}
 
+            {/* Quick Launch Bhavya's AI Assistant & Notes Builder */}
+            <button
+              type="button"
+              onClick={() => openAiStudio()}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: activeTab === 'ai-studio'
+                  ? 'linear-gradient(135deg, #00f0ff 0%, #3b82f6 100%)'
+                  : 'rgba(0, 240, 255, 0.12)',
+                border: '1px solid rgba(0, 240, 255, 0.45)',
+                color: activeTab === 'ai-studio' ? '#030712' : '#67e8f9',
+                padding: '6px 12px',
+                borderRadius: '20px',
+                cursor: 'pointer',
+                fontSize: '0.76rem',
+                fontWeight: 800
+              }}
+              title="Open Bhavya's AI Assistant & Custom Notes Builder"
+            >
+              <Bot size={14} />
+              <span className="search-text-desktop">Bhavya AI</span>
+            </button>
+
             {/* Universal Cross-Subject Quick Search Trigger (Ctrl+K) */}
             <button 
               className="nav-search-trigger"
@@ -457,6 +518,7 @@ export default function App() {
       <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
         {[
           { id: 'subjects-notes', label: 'Subjects', icon: BookOpen, matchActive: (tab) => tab === 'subjects-notes' || tab === 'notes-reader' },
+          { id: 'ai-studio', label: 'AI Studio', icon: Bot, matchActive: (tab) => tab === 'ai-studio' },
           { id: 'short-notes', label: 'Revision', icon: Sparkles, matchActive: (tab) => tab === 'short-notes' },
           { id: 'question-papers', label: 'Papers', icon: ClipboardCheck, matchActive: (tab) => tab === 'question-papers' },
           { id: 'downloads-lab', label: 'Labs', icon: Code2, matchActive: (tab) => tab === 'downloads-lab' },
@@ -490,6 +552,7 @@ export default function App() {
             isOpen={quickSearchOpen}
             onClose={() => setQuickSearchOpen(false)}
             onSelectResult={handleSelectSearchResult}
+            onOpenAiStudio={openAiStudio}
             subjects={initialSubjects}
           />
         )}

@@ -1,0 +1,456 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import DOMPurify from 'dompurify';
+import { Copy, Check, Download, Maximize2, X, Code2, AlertTriangle, GitBranch } from 'lucide-react';
+import { formatMathText } from '../utils/mathRenderer';
+
+let mermaidLoaderPromise = null;
+let mermaidThemeInitialized = null;
+
+async function getMermaid(paperMode = false) {
+  if (!mermaidLoaderPromise) {
+    mermaidLoaderPromise = import('mermaid').then((mod) => mod.default || mod);
+  }
+  const mermaid = await mermaidLoaderPromise;
+  const targetTheme = paperMode ? 'default' : 'dark';
+  if (mermaidThemeInitialized !== targetTheme) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: targetTheme,
+      securityLevel: 'strict',
+      fontFamily: 'Inter, system-ui, sans-serif',
+      themeVariables: paperMode
+        ? {
+            primaryColor: '#e0f2fe',
+            primaryTextColor: '#0f172a',
+            primaryBorderColor: '#0284c7',
+            lineColor: '#334155',
+            secondaryColor: '#f3e8ff',
+            tertiaryColor: '#ecfdf5'
+          }
+        : {
+            primaryColor: '#0f172a',
+            primaryTextColor: '#f8fafc',
+            primaryBorderColor: '#00f0ff',
+            lineColor: '#38bdf8',
+            secondaryColor: '#1e1b4b',
+            tertiaryColor: '#064e3b',
+            background: '#070b14',
+            mainBkg: '#0f172a',
+            nodeBorder: '#00f0ff',
+            clusterBkg: '#111827',
+            clusterBorder: '#334155',
+            titleColor: '#f8fafc'
+          }
+    });
+    mermaidThemeInitialized = targetTheme;
+  }
+  return mermaid;
+}
+
+/**
+ * Normalizes common LLM Mermaid syntax quirks so diagrams render reliably.
+ */
+function sanitizeMermaidCode(raw = '') {
+  let code = raw.trim();
+  // Remove accidental ```mermaid wrappers if nested
+  code = code.replace(/^```mermaid\s*/i, '').replace(/```$/i, '').trim();
+
+  // Quote unquoted flowchart labels containing parentheses/colons/slashes/math: A[Foo (bar)] -> A["Foo (bar)"]
+  const firstLine = code.split('\n')[0] || '';
+  if (/^(flowchart|graph)\b/i.test(firstLine)) {
+    code = code
+      .split('\n')
+      .map((line, idx) => {
+        if (idx === 0) return line;
+        return line.replace(/(\b[A-Za-z0-9_]+)\[([^\]"\n]+)\]/g, (_, id, label) => {
+          const clean = label.replace(/"/g, "'").replace(/<br\s*\/?>/gi, ' / ');
+          return `${id}["${clean}"]`;
+        });
+      })
+      .join('\n');
+  }
+  return code;
+}
+
+function sanitizeSvgHtml(rawSvg = '') {
+  return DOMPurify.sanitize(rawSvg, {
+    USE_PROFILES: { svg: true, svgFilters: true },
+    FORBID_TAGS: ['script', 'foreignObject', 'iframe', 'object', 'embed', 'style'],
+    FORBID_ATTR: ['onload', 'onerror', 'onclick', 'onmouseover', 'onfocus', 'onmouseenter', 'xlink:href']
+  });
+}
+
+function sanitizeMarkdownHtml(rawHtml = '') {
+  return DOMPurify.sanitize(rawHtml, {
+    USE_PROFILES: { html: true, mathMl: true, svg: true },
+    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'input', 'textarea', 'button', 'foreignObject'],
+    FORBID_ATTR: ['onload', 'onerror', 'onclick', 'onmouseover', 'onfocus', 'onmouseenter'],
+    ALLOW_DATA_ATTR: false
+  });
+}
+
+const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, paperMode }) {
+  const [svgHtml, setSvgHtml] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [showSource, setShowSource] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const idRef = useRef(`mmd-${Math.random().toString(36).slice(2, 10)}`);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function renderDiagram() {
+      const cleaned = sanitizeMermaidCode(code);
+      if (!cleaned) return;
+      try {
+        const mermaid = await getMermaid(paperMode);
+        const renderId = `${idRef.current}-${paperMode ? 'p' : 'd'}-${Date.now()}`;
+        const { svg } = await mermaid.render(renderId, cleaned);
+        if (!cancelled) {
+          setSvgHtml(svg);
+          setErrorMsg('');
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setErrorMsg(err?.message || 'Unable to parse diagram syntax');
+        }
+      }
+    }
+    renderDiagram();
+    return () => {
+      cancelled = true;
+    };
+  }, [code, paperMode]);
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const handleDownloadSvg = () => {
+    if (!svgHtml) return;
+    const blob = new Blob([svgHtml], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `flowchart_diagram_${Date.now()}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
+  return (
+    <>
+      <div className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
+        <div className="ai-diagram-header">
+          <span className="ai-diagram-badge">
+            <GitBranch size={13} /> Interactive Flowchart / Diagram
+          </span>
+          <div className="ai-diagram-actions">
+            <button type="button" onClick={() => setShowSource((s) => !s)} title="Toggle Mermaid Source">
+              <Code2 size={13} /> {showSource ? 'Diagram' : 'Source'}
+            </button>
+            <button type="button" onClick={handleCopy} title="Copy Mermaid Code">
+              {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+            </button>
+            {svgHtml && (
+              <>
+                <button type="button" onClick={handleDownloadSvg} title="Download SVG">
+                  <Download size={13} /> SVG
+                </button>
+                <button type="button" onClick={() => setZoomOpen(true)} title="Expand Diagram">
+                  <Maximize2 size={13} />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {showSource ? (
+          <pre className="ai-diagram-source"><code>{code}</code></pre>
+        ) : errorMsg ? (
+          <div className="ai-diagram-fallback">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fbbf24', fontSize: '0.78rem', marginBottom: '8px' }}>
+              <AlertTriangle size={14} /> Diagram preview fallback (showing structured source):
+            </div>
+            <pre className="ai-diagram-source"><code>{code}</code></pre>
+          </div>
+        ) : svgHtml ? (
+          <div
+            className="ai-diagram-canvas"
+            dangerouslySetInnerHTML={{ __html: svgHtml }}
+          />
+        ) : (
+          <div className="ai-diagram-loading">Rendering interactive diagram...</div>
+        )}
+      </div>
+
+      {zoomOpen && svgHtml && (
+        <div className="ai-diagram-modal-backdrop" onClick={() => setZoomOpen(false)}>
+          <div className={`ai-diagram-modal ${paperMode ? 'paper' : ''}`} onClick={(e) => e.stopPropagation()}>
+            <div className="ai-diagram-modal-bar">
+              <span>Interactive Diagram Preview</span>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button type="button" onClick={handleDownloadSvg}><Download size={14} /> Download SVG</button>
+                <button type="button" onClick={() => setZoomOpen(false)}><X size={16} /></button>
+              </div>
+            </div>
+            <div className="ai-diagram-modal-body" dangerouslySetInnerHTML={{ __html: svgHtml }} />
+          </div>
+        </div>
+      )}
+    </>
+  );
+});
+
+const SvgDiagramBlock = React.memo(function SvgDiagramBlock({ rawSvg, paperMode }) {
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const safeSvg = useMemo(() => sanitizeSvgHtml(rawSvg), [rawSvg]);
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(safeSvg);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const handleDownloadSvg = () => {
+    const blob = new Blob([safeSvg], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `schematic_diagram_${Date.now()}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
+  return (
+    <>
+      <div className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
+        <div className="ai-diagram-header">
+          <span className="ai-diagram-badge">📐 Vector Schematic Diagram</span>
+          <div className="ai-diagram-actions">
+            <button type="button" onClick={handleCopy}>
+              {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+            </button>
+            <button type="button" onClick={handleDownloadSvg}>
+              <Download size={13} /> SVG
+            </button>
+            <button type="button" onClick={() => setZoomOpen(true)}>
+              <Maximize2 size={13} />
+            </button>
+          </div>
+        </div>
+        <div className="ai-diagram-canvas" dangerouslySetInnerHTML={{ __html: safeSvg }} />
+      </div>
+
+      {zoomOpen && (
+        <div className="ai-diagram-modal-backdrop" onClick={() => setZoomOpen(false)}>
+          <div className={`ai-diagram-modal ${paperMode ? 'paper' : ''}`} onClick={(e) => e.stopPropagation()}>
+            <div className="ai-diagram-modal-bar">
+              <span>Vector Schematic Diagram</span>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button type="button" onClick={handleDownloadSvg}><Download size={14} /> Download SVG</button>
+                <button type="button" onClick={() => setZoomOpen(false)}><X size={16} /></button>
+              </div>
+            </div>
+            <div className="ai-diagram-modal-body" dangerouslySetInnerHTML={{ __html: safeSvg }} />
+          </div>
+        </div>
+      )}
+    </>
+  );
+});
+
+/**
+ * Converts Markdown headings, tables, blockquotes, and lists outside fenced code blocks into clean HTML,
+ * while delegating KaTeX math and code blocks to formatMathText().
+ */
+function renderMarkdownChunkHtml(mdText = '', paperMode = false) {
+  if (!mdText) return '';
+
+  // Protect code fences before applying line-level Markdown transforms
+  const codeFences = [];
+  let working = mdText.replace(/```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g, (full) => {
+    const token = `@@@MD_FENCE_${codeFences.length}@@@`;
+    codeFences.push({ token, full });
+    return token;
+  });
+
+  // Convert Markdown tables into styled HTML tables
+  working = working.replace(
+    /(?:^|\n)(\|.+\|)\n(\|[\s:\-\|]+\|)\n((?:\|.+\|\n?)+)/g,
+    (_, headerLine, _sepLine, bodyLines) => {
+      const parseCells = (row) =>
+        row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+      const headers = parseCells(headerLine);
+      const rows = bodyLines.trim().split('\n').filter(Boolean).map(parseCells);
+      const ths = headers.map((h) => `<th>${formatMathText(h)}</th>`).join('');
+      const trs = rows
+        .map((cols) => `<tr>${cols.map((c) => `<td>${formatMathText(c)}</td>`).join('')}</tr>`)
+        .join('');
+      return `\n<div class="ai-table-wrap"><table class="ai-md-table ${paperMode ? 'paper' : ''}"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>\n`;
+    }
+  );
+
+  // Protect generated HTML tables from formatMathText's newline->br pass
+  const htmlBlocks = [];
+  working = working.replace(/<div class="ai-table-wrap">[\s\S]*?<\/table><\/div>/g, (tbl) => {
+    const token = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+    htmlBlocks.push({ token, html: tbl });
+    return token;
+  });
+
+  // Restore code fences so formatMathText formats them into code/terminal editors
+  for (const { token, full } of codeFences) {
+    working = working.replace(token, full);
+  }
+
+  // Format headings & blockquotes line by line (outside code blocks)
+  const lines = working.split('\n');
+  const outLines = [];
+  let inCode = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.trim().startsWith('```')) {
+      inCode = !inCode;
+      outLines.push(line);
+      continue;
+    }
+    if (inCode) {
+      outLines.push(line);
+      continue;
+    }
+
+    if (/^####\s+(.+)$/.test(line)) {
+      const title = line.replace(/^####\s+/, '');
+      const tok = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+      htmlBlocks.push({ token: tok, html: `<h4 class="ai-md-h4">${formatMathText(title)}</h4>` });
+      outLines.push(tok);
+    } else if (/^###\s+(.+)$/.test(line)) {
+      const title = line.replace(/^###\s+/, '');
+      const tok = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+      htmlBlocks.push({ token: tok, html: `<h3 class="ai-md-h3">${formatMathText(title)}</h3>` });
+      outLines.push(tok);
+    } else if (/^##\s+(.+)$/.test(line)) {
+      const title = line.replace(/^##\s+/, '');
+      const tok = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+      htmlBlocks.push({ token: tok, html: `<h2 class="ai-md-h2">${formatMathText(title)}</h2>` });
+      outLines.push(tok);
+    } else if (/^#\s+(.+)$/.test(line)) {
+      const title = line.replace(/^#\s+/, '');
+      const tok = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+      htmlBlocks.push({ token: tok, html: `<h1 class="ai-md-h1">${formatMathText(title)}</h1>` });
+      outLines.push(tok);
+    } else if (/^---+$/.test(line.trim())) {
+      const tok = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+      htmlBlocks.push({ token: tok, html: `<hr class="ai-md-hr" />` });
+      outLines.push(tok);
+    } else if (/^>\s?(.*)$/.test(line)) {
+      const quoteText = line.replace(/^>\s?/, '');
+      const tok = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+      htmlBlocks.push({ token: tok, html: `<blockquote class="ai-md-quote">${formatMathText(quoteText)}</blockquote>` });
+      outLines.push(tok);
+    } else if (/^[-*•]\s+(.+)$/.test(line)) {
+      const itemText = line.replace(/^[-*•]\s+/, '');
+      const tok = `@@@MD_HTML_${htmlBlocks.length}@@@`;
+      htmlBlocks.push({ token: tok, html: `<div class="ai-md-bullet"><span class="ai-md-dot">•</span><span>${formatMathText(itemText)}</span></div>` });
+      outLines.push(tok);
+    } else {
+      outLines.push(line);
+    }
+  }
+
+  let formatted = formatMathText(outLines.join('\n'));
+  // Inline `code` backticks outside pre blocks
+  formatted = formatted.replace(/`([^`\n]+)`/g, '<code class="ai-inline-code">$1</code>');
+
+  for (const { token, html } of htmlBlocks) {
+    formatted = formatted.replace(token, html);
+  }
+  return sanitizeMarkdownHtml(formatted);
+}
+
+/**
+ * Splits content into Markdown chunks, Mermaid diagrams, and SVG schematics.
+ */
+function splitRichSegments(content = '', isStreaming = false) {
+  if (!content) return [];
+  const segments = [];
+  // Match completed ```mermaid or ```svg blocks, or raw <svg>...</svg>
+  const regex = /```(mermaid|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = regex.exec(content)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ type: 'markdown', content: content.slice(lastIndex, match.index) });
+    }
+    if (match[1]) {
+      const kind = match[1].toLowerCase();
+      segments.push({ type: kind, content: match[2].trim() });
+    } else if (match[3]) {
+      segments.push({ type: 'svg', content: match[3].trim() });
+    }
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < content.length) {
+    const tail = content.slice(lastIndex);
+    // If streaming and an unclosed ```mermaid or ```svg fence is at the end, show live diagram placeholder
+    if (isStreaming && /```(mermaid|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
+      const idx = tail.search(/```(mermaid|svg)\b/i);
+      if (idx > 0) {
+        segments.push({ type: 'markdown', content: tail.slice(0, idx) });
+      }
+      segments.push({ type: 'diagram-pending', content: tail.slice(idx) });
+    } else {
+      segments.push({ type: 'markdown', content: tail });
+    }
+  }
+
+  return segments;
+}
+
+export default function RichNotesRenderer({ content = '', paperMode = false, isStreaming = false }) {
+  const segments = useMemo(() => splitRichSegments(content, isStreaming), [content, isStreaming]);
+
+  return (
+    <div className={`rich-notes-renderer ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
+      {segments.map((seg, idx) => {
+        if (seg.type === 'mermaid') {
+          return <MermaidDiagramBlock key={`mmd-${idx}`} code={seg.content} paperMode={paperMode} />;
+        }
+        if (seg.type === 'svg') {
+          return <SvgDiagramBlock key={`svg-${idx}`} rawSvg={seg.content} paperMode={paperMode} />;
+        }
+        if (seg.type === 'diagram-pending') {
+          return (
+            <div key={`pend-${idx}`} className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
+              <div className="ai-diagram-header">
+                <span className="ai-diagram-badge">
+                  <GitBranch size={13} /> Generating Visual Diagram...
+                </span>
+              </div>
+              <div className="ai-diagram-loading">Building flowchart & nodes from Bhavya's AI Assistant...</div>
+            </div>
+          );
+        }
+        const html = renderMarkdownChunkHtml(seg.content, paperMode);
+        if (!html.trim()) return null;
+        return (
+          <div
+            key={`md-${idx}`}
+            className="ai-md-block"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        );
+      })}
+    </div>
+  );
+}

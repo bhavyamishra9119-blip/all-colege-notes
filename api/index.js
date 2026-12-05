@@ -1,5 +1,14 @@
 const express = require('express');
 const cors = require('cors');
+const {
+  isAdminConfigured,
+  verifyAdminPasscode,
+  signAdminToken,
+  verifyAdminToken,
+  extractBearerToken,
+  requireAdmin
+} = require('./adminAuth');
+const supabaseStore = require('./supabaseStore');
 
 const app = express();
 
@@ -12,7 +21,7 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
 }));
 
-app.use(express.json({ limit: '50kb' })); // Mitigate Large Payload DoS
+app.use(express.json({ limit: '250kb' })); // Mitigate Large Payload DoS while allowing AI chat context
 
 // Enterprise HTTP Security Headers Middleware
 app.use((req, res, next) => {
@@ -107,11 +116,60 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
+    storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
+    adminAuthConfigured: isAdminConfigured(),
     security: {
       drm: 'Active',
       rateLimiter: 'Active (120 req/min)',
       tlsLevel: 'TLS 1.3',
-      xssSanitization: 'Enabled'
+      xssSanitization: 'Enabled',
+      serverAdminJwt: 'HS256'
+    }
+  });
+});
+
+router.post('/admin/login', postRateLimiter, (req, res) => {
+  if (!isAdminConfigured()) {
+    return res.status(503).json({
+      success: false,
+      error: 'Admin Auth Not Configured',
+      message: 'Set ADMIN_ACCESS_CODE in your server environment variables (.env.local / Vercel).'
+    });
+  }
+
+  const passcode = req.body?.passcode || req.body?.password || '';
+  if (!verifyAdminPasscode(passcode)) {
+    return res.status(401).json({
+      success: false,
+      error: 'Invalid Passcode',
+      message: 'Incorrect Super Admin passcode.'
+    });
+  }
+
+  const token = signAdminToken('Bhavya Mishra');
+  return res.json({
+    success: true,
+    token,
+    user: {
+      username: 'Bhavya Mishra',
+      role: 'superadmin',
+      isSuperAdmin: true
+    }
+  });
+});
+
+router.get('/admin/verify', (req, res) => {
+  const token = extractBearerToken(req);
+  const decoded = verifyAdminToken(token);
+  if (!decoded) {
+    return res.status(401).json({ valid: false });
+  }
+  return res.json({
+    valid: true,
+    user: {
+      username: decoded.sub || 'Bhavya Mishra',
+      role: 'superadmin',
+      isSuperAdmin: true
     }
   });
 });
@@ -134,11 +192,19 @@ router.get('/subjects', (req, res) => {
   res.json(subjects);
 });
 
-router.get('/doubts', (req, res) => {
+router.get('/doubts', async (req, res) => {
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const dbDoubts = await supabaseStore.getDoubts();
+      return res.json(dbDoubts);
+    } catch (err) {
+      console.warn('Supabase getDoubts error:', err.message);
+    }
+  }
   res.json(doubts);
 });
 
-router.post('/doubts', postRateLimiter, (req, res) => {
+router.post('/doubts', postRateLimiter, async (req, res) => {
   const rawAuthor = req.body.author;
   const rawSubject = req.body.subject;
   const rawQuestion = req.body.question;
@@ -156,7 +222,7 @@ router.post('/doubts', postRateLimiter, (req, res) => {
   }
 
   const newDoubt = {
-    id: 'f' + (doubts.length + 1),
+    id: 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
     author,
     subject: subject || 'General Engineering',
     question,
@@ -165,6 +231,9 @@ router.post('/doubts', postRateLimiter, (req, res) => {
     date: 'Just now'
   };
   doubts.unshift(newDoubt);
+  if (supabaseStore.isSupabaseConfigured()) {
+    supabaseStore.insertDoubt(newDoubt).catch((err) => console.warn('Supabase insertDoubt error:', err.message));
+  }
   res.status(201).json(newDoubt);
 });
 
@@ -289,7 +358,7 @@ async function callAcademicAI(subject, question, customApiKey = null) {
         const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${GROQ_API_KEY}`,
+            'Authorization': `Bearer ${activeGroqKey}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
@@ -394,6 +463,9 @@ router.post('/solve-doubt', postRateLimiter, async (req, res) => {
     };
 
     doubts.unshift(newDoubt);
+    if (supabaseStore.isSupabaseConfigured()) {
+      supabaseStore.insertDoubt(newDoubt).catch((err) => console.warn('Supabase insertDoubt error:', err.message));
+    }
     res.status(200).json({
       success: true,
       doubt: newDoubt
@@ -407,30 +479,199 @@ router.post('/solve-doubt', postRateLimiter, async (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
+// 3B. BHAVYA'S AI ASSISTANT & CUSTOM NOTES BUILDER ENDPOINT
 // ---------------------------------------------------------------------------
-// 4. CLOUD USER ACCOUNT MANAGEMENT & CROSS-DEVICE AUTH SYNCHRONIZER
-// ---------------------------------------------------------------------------
-const USERS_BACKUP_URL = 'https://api.restful-api.dev/objects/ff808181a09d98f701a0ae98a56225a3';
-const TELEMETRY_BACKUP_URL = 'https://api.restful-api.dev/objects/ff808181a09d98f701a0d35e5ced077a';
-const CONTROLS_BACKUP_URL = 'https://api.restful-api.dev/objects/ff808181a09d98f701a0d35e9d47077b';
+const BHAVYA_AI_GATEWAY = 'https://bhavyas-ai-assistant.vercel.app';
 
+function buildNotesBuilderSystemPrompt(opts = {}) {
+  const mode = opts.mode || 'qa';
+  const style = opts.noteStyle || 'balanced';
+  const depth = opts.depth || 'standard';
+  const diagramDensity = opts.diagramDensity || 'standard';
+  const diagramTypes = Array.isArray(opts.diagramTypes) && opts.diagramTypes.length > 0
+    ? opts.diagramTypes.join(', ')
+    : 'flowchart, mindmap, sequence, block architecture';
+  const includeMath = opts.includeMath !== false;
+  const includeTables = opts.includeTables !== false;
+  const includePyq = opts.includePyq !== false;
+  const subject = opts.subject || 'General Engineering';
+
+  const styleRules = {
+    'text-heavy': `STYLE: TEXT-HEAVY EXHAUSTIVE NOTES.
+- Write thorough, textbook-grade multi-paragraph explanations for every subtopic.
+- Include formal definitions, axioms/theorems, full step-by-step derivations, intuitive analogies, edge cases, and detailed exam-ready 10-14 mark prose answers.
+- Keep diagrams minimal (at most 1 summary flowchart if essential); prioritize rich, deep written explanation.`,
+    'diagram-heavy': `STYLE: DIAGRAM, FLOWCHART & VISUAL-HEAVY NOTES.
+- Visual-first structure! Explain EVERY major concept primarily through diagrams, flowcharts, state machines, mindmaps, sequence diagrams, or clean inline SVGs.
+- Include at least 3 to 5 distinct visual diagrams using \`\`\`mermaid ... \`\`\` blocks (and/or clean self-contained \`\`\`svg ... \`\`\` schematics for hardware/circuits/memory layouts).
+- Keep prose ultra-concise (short bullet captions under each diagram instead of long paragraphs).`,
+    'balanced': `STYLE: BALANCED MASTER NOTES.
+- Combine clear, structured explanations with 2-3 rich \`\`\`mermaid ... \`\`\` flowcharts/architecture diagrams, comparison tables, KaTeX equations, and exam tips.`,
+    'exam-cram': `STYLE: LAST-NIGHT EXAM CHEAT SHEET.
+- Ultra-dense high-yield revision format: bulleted takeaways, Formula Matrix table, memory mnemonics, common university exam traps, and 1 compact overview \`\`\`mermaid\`\`\` flowchart.`,
+    'code-lab': `STYLE: PRACTICAL CODE & LAB ARCHITECT.
+- Include complete, runnable, well-commented code blocks (\`\`\`c, \`\`\`python, etc.), an algorithm execution \`\`\`mermaid\`\`\` flowchart, dry-run step trace table, time/space complexity, and viva-voce Q&A.`
+  };
+
+  const baseRules = `You are "Bhavya's AI Assistant" integrated inside All College Notes (Engineering Academic Portal).
+Subject Context: ${subject}.
+Mode: ${mode === 'custom-notes' ? 'Custom Notes & Diagram Builder' : 'Interactive AI Tutor & Doubt Solver'}.
+
+CRITICAL FORMATTING RULES:
+1. MERMAID DIAGRAMS (\`\`\`mermaid):
+   - Use \`\`\`mermaid code fences for flowcharts (\`flowchart TD\` or \`flowchart LR\`), \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`classDiagram\`, or \`erDiagram\`.
+   - ALWAYS quote node labels containing spaces, parentheses, brackets, or special chars: e.g. \`A["Input Voltage (V_in)"] --> B["Thevenin R_th"]\`.
+   - NEVER put HTML tags like <br/> inside mindmap nodes or unquoted labels. Keep node IDs simple alphanumeric (A, B, N1, S1).
+2. INLINE SVG SCHEMATICS (\`\`\`svg) when drawing circuits, logic gates, pinouts, or memory maps:
+   - Provide clean dark-background-friendly SVG with explicit \`viewBox="0 0 680 260"\`, crisp strokes (\`#00f0ff\`, \`#f59e0b\`, \`#10b981\`, \`#f8fafc\`), and readable labels.
+3. KATEX MATH:
+   - ${includeMath ? 'Use $...$ for inline math and $$...$$ on its own line for display derivations/equations.' : 'Keep mathematical notation light and intuitive.'}
+4. STRUCTURE:
+   - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}`;
+
+  if (mode === 'custom-notes') {
+    return `${baseRules}\n\n${styleRules[style] || styleRules.balanced}
+Depth Level: ${depth}.
+Diagram Density: ${diagramDensity}. Preferred Diagram Types: ${diagramTypes}.
+Deliver complete, self-contained custom-built study notes tailored strictly to the user's requested style and topic.`;
+  }
+
+  return `${baseRules}
+If the user asks for custom notes (e.g. "text heavy", "diagram heavy", "flowcharts", "cheat sheet", "code"), automatically adapt your output format to match their requested style!
+Otherwise, answer clearly with: Core Concept, Visual Diagram/Flowchart (\`\`\`mermaid or \`\`\`text), Step-by-Step Solution with KaTeX, and Exam Tip.`;
+}
+
+router.post('/ai-assistant', postRateLimiter, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const subject = sanitizeInput(body.subject || 'General Engineering');
+    const prompt = String(body.prompt || body.question || '').trim().slice(0, 4000);
+    const mode = body.mode === 'custom-notes' ? 'custom-notes' : 'qa';
+    const noteStyle = sanitizeInput(body.noteStyle || 'balanced');
+    const customApiKey = body.apiKey ? String(body.apiKey).trim() : (req.headers['x-api-key'] || null);
+    const rawMessages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
+
+    if (!prompt && rawMessages.length === 0) {
+      return res.status(400).json({ error: 'A prompt or message history is required.' });
+    }
+
+    const systemPrompt = buildNotesBuilderSystemPrompt({
+      mode,
+      noteStyle,
+      depth: body.depth,
+      diagramDensity: body.diagramDensity,
+      diagramTypes: body.diagramTypes,
+      includeMath: body.includeMath,
+      includeTables: body.includeTables,
+      includePyq: body.includePyq,
+      subject
+    });
+
+    const userText = prompt || String(rawMessages[rawMessages.length - 1]?.content || '');
+    const conversationMessages = rawMessages.length > 0
+      ? rawMessages.map(m => ({
+          role: m.role === 'assistant' ? 'assistant' : 'user',
+          content: String(m.content || '').slice(0, 6000)
+        }))
+      : [{ role: 'user', content: userText }];
+
+    // 1. Try local/env Gemini or Bhavya's AI Assistant Proxy Gateway
+    const activeGeminiKey = (customApiKey && customApiKey.length > 20 && !customApiKey.startsWith('gsk_'))
+      ? customApiKey
+      : (GEMINI_API_KEY || '');
+
+    const geminiTarget = activeGeminiKey
+      ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${activeGeminiKey}`
+      : `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/gemini-2.5-flash:generateContent`;
+
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 20000);
+      const gRes = await fetch(geminiTarget, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: conversationMessages.map(m => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.content }]
+          })),
+          generationConfig: {
+            temperature: mode === 'custom-notes' ? 0.35 : 0.2,
+            maxOutputTokens: 6144
+          }
+        })
+      });
+      clearTimeout(t);
+      if (gRes.ok) {
+        const json = await gRes.json();
+        const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text && text.trim().length > 40) {
+          return res.json({ success: true, content: text.trim(), model: 'bhavya-ai/gemini-2.5-flash' });
+        }
+      }
+    } catch (e) {
+      console.warn('AI Assistant Gemini attempt failed:', e.message);
+    }
+
+    // 2. Try Bhavya's AI Assistant Groq Gateway (or direct Groq if key available)
+    const activeGroqKey = (customApiKey && customApiKey.startsWith('gsk_')) ? customApiKey : (GROQ_API_KEY || '');
+    const groqTarget = activeGroqKey
+      ? 'https://api.groq.com/openai/v1/chat/completions'
+      : `${BHAVYA_AI_GATEWAY}/api/groq/openai/v1/chat/completions`;
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 16000);
+      const headers = { 'Content-Type': 'application/json' };
+      if (activeGroqKey) headers['Authorization'] = `Bearer ${activeGroqKey}`;
+      const grRes = await fetch(groqTarget, {
+        method: 'POST',
+        headers,
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          model: 'openai/gpt-oss-120b',
+          messages: [{ role: 'system', content: systemPrompt }, ...conversationMessages],
+          max_tokens: 6144,
+          temperature: 0.3
+        })
+      });
+      clearTimeout(t);
+      if (grRes.ok) {
+        const json = await grRes.json();
+        const text = json.choices?.[0]?.message?.content;
+        if (text && text.trim().length > 40) {
+          return res.json({ success: true, content: text.trim(), model: 'bhavya-ai/groq-gpt-oss-120b' });
+        }
+      }
+    } catch (e) {
+      console.warn('AI Assistant Groq attempt failed:', e.message);
+    }
+
+    // 3. Fallback to existing Academic AI / KB / Pollinations pipeline
+    const fallbackResult = await callAcademicAI(subject, userText, customApiKey);
+    return res.json({
+      success: true,
+      content: fallbackResult.content,
+      model: fallbackResult.model
+    });
+  } catch (err) {
+    return res.status(500).json({ error: 'AI Assistant Error', message: err.message });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 4. CLOUD USER ACCOUNT MANAGEMENT & SUPABASE PERSISTENCE LAYER
+// ---------------------------------------------------------------------------
 let registeredUsers = [
   {
     username: 'Bhavya Mishra',
     role: 'superadmin',
     isSuperAdmin: true,
-    passwordHash: '1e0489c5be19d207c5af83e422088a8ce588b04ee9096f78e4efd2478254448b',
     createdAt: '2026-01-01T00:00:00.000Z'
   },
-  {
-    username: 'student123',
-    role: 'student',
-    salt: '492dc069b4896dc685b4ac3915d4b304',
-    passwordHash: 'a1bfb0afa2fe31d4120ac198fdc803225eeadcdea7630e3582a41359d4eb84bf',
-    createdAt: '2026-09-12T08:00:00.000Z'
-  },
-  { username: 'student', password: 'password123', role: 'student', createdAt: '2026-01-01T00:00:00.000Z' },
-  { username: 'mikumandal', password: 'password123', role: 'student', createdAt: '2026-02-15T00:00:00.000Z' }
+  { username: 'student', role: 'student', createdAt: '2026-01-01T00:00:00.000Z' },
+  { username: 'mikumandal', role: 'student', createdAt: '2026-02-15T00:00:00.000Z' }
 ];
 
 let telemetryEvents = [];
@@ -448,134 +689,6 @@ let systemControls = {
   maintenanceMode: false,
   updatedAt: new Date().toISOString()
 };
-
-// Helper to load persistent users from backup KV
-async function fetchBackupUsers() {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(USERS_BACKUP_URL, { signal: controller.signal });
-    clearTimeout(timer);
-    if (res.ok) {
-      const json = await res.json();
-      if (json && json.data && Array.isArray(json.data.users) && json.data.users.length > 0) {
-        return json.data.users;
-      }
-    }
-  } catch (e) {}
-  return null;
-}
-
-// Helper to save persistent users to backup KV
-async function pushBackupUsers(users) {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4000);
-    await fetch(USERS_BACKUP_URL, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: 'college_notes_cloud_users_v2',
-        data: {
-          system: 'All College Notes Cloud Account Synchronizer',
-          updatedAt: new Date().toISOString(),
-          users
-        }
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-  } catch (e) {}
-}
-
-// Helper to load persistent telemetry stream and visitor analytics
-async function fetchBackupTelemetry() {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(TELEMETRY_BACKUP_URL, { signal: controller.signal });
-    clearTimeout(timer);
-    if (res.ok) {
-      const json = await res.json();
-      if (json && json.data) {
-        if (json.data.visitorAnalytics && typeof json.data.visitorAnalytics === 'object') {
-          visitorAnalytics = {
-            totalVisitors: json.data.visitorAnalytics.totalVisitors || visitorAnalytics.totalVisitors,
-            totalVisits: json.data.visitorAnalytics.totalVisits || visitorAnalytics.totalVisits,
-            appVisitors: json.data.visitorAnalytics.appVisitors || visitorAnalytics.appVisitors,
-            webVisitors: json.data.visitorAnalytics.webVisitors || visitorAnalytics.webVisitors,
-            visitorsMap: json.data.visitorAnalytics.visitorsMap || visitorAnalytics.visitorsMap,
-            recentVisits: Array.isArray(json.data.visitorAnalytics.recentVisits) ? json.data.visitorAnalytics.recentVisits : visitorAnalytics.recentVisits
-          };
-        }
-        if (Array.isArray(json.data.events)) {
-          return json.data.events;
-        }
-      }
-    }
-  } catch (e) {}
-  return null;
-}
-
-// Helper to save persistent telemetry stream and visitor analytics
-async function pushBackupTelemetry(events) {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4000);
-    await fetch(TELEMETRY_BACKUP_URL, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: 'college_notes_telemetry_stream_v1',
-        data: {
-          updatedAt: new Date().toISOString(),
-          events: events.slice(0, 250),
-          visitorAnalytics
-        }
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-  } catch (e) {}
-}
-
-// Helper to load system controls
-async function fetchBackupControls() {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3000);
-    const res = await fetch(CONTROLS_BACKUP_URL, { signal: controller.signal });
-    clearTimeout(timer);
-    if (res.ok) {
-      const json = await res.json();
-      if (json && json.data) {
-        return json.data;
-      }
-    }
-  } catch (e) {}
-  return null;
-}
-
-// Helper to save system controls
-async function pushBackupControls(controls) {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    await fetch(CONTROLS_BACKUP_URL, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: 'college_notes_system_controls_v1',
-        data: {
-          ...controls,
-          updatedAt: new Date().toISOString()
-        }
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-  } catch (e) {}
-}
 
 function mergeIncomingUsers(targetList, incomingList) {
   for (const inc of incomingList) {
@@ -608,151 +721,200 @@ async function recordServerTelemetry(action, username, resource, details = '', m
     device: metadata.device || 'Cloud Server',
     timestamp: new Date().toISOString(),
     badgeColor: action === 'DOWNLOAD' ? '#f59e0b' : action === 'AUTH' ? '#22c55e' : action === 'AI_QUERY' ? '#a855f7' : '#00f0ff',
-    ...metadata
+    metadata
   };
 
   telemetryEvents = [newEvt, ...telemetryEvents].slice(0, 250);
-  await pushBackupTelemetry(telemetryEvents);
+  if (supabaseStore.isSupabaseConfigured()) {
+    await supabaseStore.insertTelemetryEvent(newEvt).catch((err) => console.warn('Supabase insertTelemetryEvent error:', err.message));
+  }
   return newEvt;
 }
 
 // ---------------------------------------------------------------------------
-// USER ACCOUNT ROUTES
+// USER ACCOUNT ROUTES (ADMIN-PROTECTED FOR DIRECTORY & MUTATIONS)
 // ---------------------------------------------------------------------------
-router.get('/users', async (req, res) => {
-  const backup = await fetchBackupUsers();
-  if (backup) {
-    mergeIncomingUsers(registeredUsers, backup);
+router.get('/users', requireAdmin, async (req, res) => {
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const users = await supabaseStore.getUsers();
+      return res.json({
+        success: true,
+        count: users.length,
+        users,
+        timestamp: new Date().toISOString()
+      });
+    } catch (err) {
+      console.warn('Supabase getUsers error:', err.message);
+    }
   }
+  const safeUsers = registeredUsers.map(supabaseStore.sanitizePublicUser);
   res.json({
     success: true,
-    count: registeredUsers.length,
-    users: registeredUsers,
+    count: safeUsers.length,
+    users: safeUsers,
     timestamp: new Date().toISOString()
   });
 });
 
-router.post('/users', async (req, res) => {
+router.post('/users', requireAdmin, async (req, res) => {
   const user = req.body;
   if (!user || !user.username) {
     return res.status(400).json({ error: 'Username is required' });
   }
 
-  const backup = await fetchBackupUsers();
-  if (backup) {
-    mergeIncomingUsers(registeredUsers, backup);
+  const clean = sanitizeInput(String(user.username));
+  if (!clean) {
+    return res.status(400).json({ error: 'Invalid username' });
   }
 
-  const clean = user.username.trim();
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const saved = await supabaseStore.upsertUser({ ...user, username: clean });
+      const allUsers = await supabaseStore.getUsers();
+      recordServerTelemetry(
+        'AUTH',
+        clean,
+        'Account Registration',
+        `Student account saved with PBKDF2-100k encryption in Supabase`,
+        { device: user.device || 'Web / Mobile Device' }
+      ).catch(() => {});
+      return res.json({ success: true, user: saved, users: allUsers });
+    } catch (err) {
+      return res.status(500).json({ error: 'Failed to save user in Supabase', message: err.message });
+    }
+  }
+
   const idx = registeredUsers.findIndex(u => u.username.toLowerCase() === clean.toLowerCase());
   const now = new Date().toISOString();
+  const safeInput = {
+    username: clean,
+    role: user.role === 'superadmin' ? 'superadmin' : 'student',
+    isSuperAdmin: clean.toLowerCase() === 'bhavya mishra',
+    salt: user.salt,
+    passwordHash: user.passwordHash,
+    bio: user.bio,
+    lastDevice: user.lastDevice || user.device
+  };
 
   if (idx >= 0) {
-    registeredUsers[idx] = { ...registeredUsers[idx], ...user, updatedAt: now };
+    registeredUsers[idx] = { ...registeredUsers[idx], ...safeInput, updatedAt: now };
   } else {
     registeredUsers.push({
-      ...user,
-      username: clean,
+      ...safeInput,
       createdAt: user.createdAt || now,
       updatedAt: now
     });
   }
 
-  await pushBackupUsers(registeredUsers);
-
-  // Auto-record telemetry event
   recordServerTelemetry(
     'AUTH',
     clean,
     'Account Registration',
-    `New student account registered with PBKDF2-100k encryption & Cloud Sync`,
+    `New student account registered with PBKDF2-100k encryption`,
     { device: user.device || 'Web / Mobile Device' }
   ).catch(() => {});
 
-  res.json({ 
-    success: true, 
-    user: registeredUsers.find(u => u.username.toLowerCase() === clean.toLowerCase()), 
-    users: registeredUsers 
+  const safeUsers = registeredUsers.map(supabaseStore.sanitizePublicUser);
+  res.json({
+    success: true,
+    user: safeUsers.find(u => u.username.toLowerCase() === clean.toLowerCase()),
+    users: safeUsers
   });
 });
 
-router.post('/users/sync', async (req, res) => {
+router.post('/users/sync', requireAdmin, async (req, res) => {
   const incoming = req.body.users;
-  const backup = await fetchBackupUsers();
-  if (backup) {
-    mergeIncomingUsers(registeredUsers, backup);
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const users = await supabaseStore.syncUsers(Array.isArray(incoming) ? incoming : []);
+      return res.json({ success: true, count: users.length, users });
+    } catch (err) {
+      return res.status(500).json({ error: 'Supabase syncUsers failed', message: err.message });
+    }
   }
   if (Array.isArray(incoming)) {
     mergeIncomingUsers(registeredUsers, incoming);
-    await pushBackupUsers(registeredUsers);
   }
-  res.json({ success: true, count: registeredUsers.length, users: registeredUsers });
+  const safeUsers = registeredUsers.map(supabaseStore.sanitizePublicUser);
+  res.json({ success: true, count: safeUsers.length, users: safeUsers });
 });
 
 const handleChangePassword = async (req, res) => {
   const username = req.body.username;
-  const newPassword = req.body.newPassword || req.body.password;
   const newHash = req.body.newHash || req.body.hash || req.body.passwordHash;
   const newSalt = req.body.newSalt || req.body.salt;
 
-  if (!username) {
-    return res.status(400).json({ error: 'Username is required' });
+  if (!username || !newHash) {
+    return res.status(400).json({ error: 'Username and PBKDF2 passwordHash are required' });
   }
 
-  const clean = username.trim();
+  const clean = sanitizeInput(String(username));
   if (clean.toLowerCase() === 'bhavya mishra') {
     return res.status(403).json({ error: 'Cannot change password for Master Super Admin root account' });
   }
 
-  const backup = await fetchBackupUsers();
-  if (backup) {
-    mergeIncomingUsers(registeredUsers, backup);
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const updatedUser = await supabaseStore.updateUserPasswordHash(clean, { salt: newSalt, passwordHash: newHash });
+      const allUsers = await supabaseStore.getUsers();
+      recordServerTelemetry(
+        'AUTH',
+        'Bhavya Mishra',
+        `Password Changed for @${clean}`,
+        `Super Admin reset password for @${clean} using PBKDF2-100k encryption`
+      ).catch(() => {});
+      return res.json({
+        success: true,
+        message: `Password for @${clean} updated successfully in Supabase!`,
+        user: updatedUser,
+        users: allUsers
+      });
+    } catch (err) {
+      return res.status(500).json({ error: 'Failed to update password in Supabase', message: err.message });
+    }
   }
 
   const idx = registeredUsers.findIndex(u => u.username.toLowerCase() === clean.toLowerCase());
   const now = new Date().toISOString();
 
   if (idx >= 0) {
-    if (newPassword) registeredUsers[idx].password = newPassword;
-    if (newHash) registeredUsers[idx].passwordHash = newHash;
+    delete registeredUsers[idx].password;
+    registeredUsers[idx].passwordHash = newHash;
     if (newSalt) registeredUsers[idx].salt = newSalt;
     registeredUsers[idx].updatedAt = now;
   } else {
-    const newUser = {
+    registeredUsers.push({
       username: clean,
-      password: newPassword,
       passwordHash: newHash,
       salt: newSalt,
       role: 'student',
       createdAt: now,
       updatedAt: now
-    };
-    registeredUsers.push(newUser);
+    });
   }
 
-  await pushBackupUsers(registeredUsers);
-
-  // Auto-record telemetry event
-  await recordServerTelemetry(
+  recordServerTelemetry(
     'AUTH',
     'Bhavya Mishra',
     `Password Changed for @${clean}`,
     `Super Admin reset password for @${clean} using PBKDF2-100k encryption`
   ).catch(() => {});
 
-  const updatedUser = registeredUsers.find(u => u.username.toLowerCase() === clean.toLowerCase());
-  return res.json({ 
-    success: true, 
-    message: `Password for @${clean} updated successfully in cloud database!`, 
+  const safeUsers = registeredUsers.map(supabaseStore.sanitizePublicUser);
+  const updatedUser = safeUsers.find(u => u.username.toLowerCase() === clean.toLowerCase());
+  return res.json({
+    success: true,
+    message: `Password for @${clean} updated successfully!`,
     user: updatedUser,
-    users: registeredUsers 
+    users: safeUsers
   });
 };
 
-router.post('/users/change-password', handleChangePassword);
-router.post('/change-password', handleChangePassword);
+router.post('/users/change-password', requireAdmin, handleChangePassword);
+router.post('/change-password', requireAdmin, handleChangePassword);
 
-router.delete(['/users/:username', '/:username'], async (req, res) => {
+router.delete(['/users/:username', '/:username'], requireAdmin, async (req, res) => {
   const username = req.params.username;
   if (!username) return res.status(400).json({ error: 'Username is required' });
 
@@ -760,39 +922,49 @@ router.delete(['/users/:username', '/:username'], async (req, res) => {
     return res.status(403).json({ error: 'Cannot delete Super Admin account' });
   }
 
-  const backup = await fetchBackupUsers();
-  if (backup) {
-    mergeIncomingUsers(registeredUsers, backup);
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const users = await supabaseStore.deleteUserByUsername(username);
+      recordServerTelemetry(
+        'AUTH',
+        'Bhavya Mishra',
+        `Account Deleted: @${username}`,
+        `Super Admin permanently expunged user account from portal`
+      ).catch(() => {});
+      return res.json({ success: true, message: `User @${username} deleted successfully`, count: users.length, users });
+    } catch (err) {
+      return res.status(500).json({ error: 'Failed to delete user in Supabase', message: err.message });
+    }
   }
 
   registeredUsers = registeredUsers.filter(u => u.username.toLowerCase() !== username.toLowerCase());
-  await pushBackupUsers(registeredUsers);
-
-  await recordServerTelemetry(
+  recordServerTelemetry(
     'AUTH',
     'Bhavya Mishra',
     `Account Deleted: @${username}`,
     `Super Admin permanently expunged user account from portal`
   ).catch(() => {});
 
-  res.json({ success: true, message: `User @${username} deleted successfully`, count: registeredUsers.length, users: registeredUsers });
+  const safeUsers = registeredUsers.map(supabaseStore.sanitizePublicUser);
+  res.json({ success: true, message: `User @${username} deleted successfully`, count: safeUsers.length, users: safeUsers });
 });
 
 // ---------------------------------------------------------------------------
 // 5. LIVE SYSTEM TELEMETRY STREAM ROUTES
 // ---------------------------------------------------------------------------
-router.get('/telemetry', async (req, res) => {
-  const backup = await fetchBackupTelemetry();
-  if (backup && Array.isArray(backup) && backup.length > 0) {
-    // Merge backup with in-memory avoiding duplicate ids
-    const map = new Map();
-    for (const evt of backup) {
-      if (evt && evt.id) map.set(evt.id, evt);
+router.get('/telemetry', requireAdmin, async (req, res) => {
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const events = await supabaseStore.getTelemetryEvents(250);
+      return res.json({
+        success: true,
+        count: events.length,
+        events,
+        timestamp: new Date().toISOString()
+      });
+    } catch (err) {
+      console.warn('Supabase getTelemetryEvents error:', err.message);
     }
-    for (const evt of telemetryEvents) {
-      if (evt && evt.id) map.set(evt.id, evt);
-    }
-    telemetryEvents = Array.from(map.values()).sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()).slice(0, 250);
   }
 
   res.json({
@@ -824,18 +996,23 @@ router.post('/telemetry', async (req, res) => {
     device: cleanDevice,
     timestamp: new Date().toISOString(),
     badgeColor: badgeColor || (cleanAction === 'DOWNLOAD' ? '#f59e0b' : cleanAction === 'AUTH' ? '#22c55e' : cleanAction === 'AI_QUERY' ? '#a855f7' : '#00f0ff'),
+    metadata: metadata && typeof metadata === 'object' ? metadata : {},
     ...(metadata && typeof metadata === 'object' ? metadata : {})
   };
 
   telemetryEvents = [newEvt, ...telemetryEvents].slice(0, 250);
-  await pushBackupTelemetry(telemetryEvents);
+  if (supabaseStore.isSupabaseConfigured()) {
+    supabaseStore.insertTelemetryEvent(newEvt).catch((err) => console.warn('Supabase insertTelemetryEvent error:', err.message));
+  }
 
   res.status(201).json({ success: true, event: newEvt, count: telemetryEvents.length });
 });
 
-router.post('/telemetry/clear', async (req, res) => {
+router.post('/telemetry/clear', requireAdmin, async (req, res) => {
   telemetryEvents = [];
-  await pushBackupTelemetry([]);
+  if (supabaseStore.isSupabaseConfigured()) {
+    await supabaseStore.clearTelemetryEvents().catch((err) => console.warn('Supabase clearTelemetryEvents error:', err.message));
+  }
   res.json({ success: true, message: 'Telemetry stream cleared', count: 0 });
 });
 
@@ -843,9 +1020,17 @@ router.post('/telemetry/clear', async (req, res) => {
 // 6. PORTAL MASTER SYSTEM CONTROLS & BROADCAST
 // ---------------------------------------------------------------------------
 router.get('/controls', async (req, res) => {
-  const backup = await fetchBackupControls();
-  if (backup) {
-    systemControls = { ...systemControls, ...backup };
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const controls = await supabaseStore.getControls();
+      return res.json({
+        success: true,
+        controls,
+        timestamp: new Date().toISOString()
+      });
+    } catch (err) {
+      console.warn('Supabase getControls error:', err.message);
+    }
   }
   res.json({
     success: true,
@@ -854,7 +1039,7 @@ router.get('/controls', async (req, res) => {
   });
 });
 
-router.post('/controls', async (req, res) => {
+router.post('/controls', requireAdmin, async (req, res) => {
   const { announcement, announcementActive, maintenanceMode } = req.body;
 
   if (typeof announcement === 'string') systemControls.announcement = sanitizeInput(announcement);
@@ -862,7 +1047,13 @@ router.post('/controls', async (req, res) => {
   if (typeof maintenanceMode === 'boolean') systemControls.maintenanceMode = maintenanceMode;
   systemControls.updatedAt = new Date().toISOString();
 
-  await pushBackupControls(systemControls);
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      systemControls = await supabaseStore.saveControls(systemControls);
+    } catch (err) {
+      return res.status(500).json({ error: 'Failed to save controls in Supabase', message: err.message });
+    }
+  }
 
   recordServerTelemetry(
     'ADMIN_ACTION',
@@ -879,15 +1070,28 @@ router.post('/controls', async (req, res) => {
 // ---------------------------------------------------------------------------
 router.post('/visitors', async (req, res) => {
   try {
-    const { visitorId, platform, device, page, referrer } = req.body || {};
+    const { visitorId, platform, device, page } = req.body || {};
     const cleanVisitorId = sanitizeInput(String(visitorId || 'vis-' + Math.random().toString(36).substr(2, 9)));
     const isApp = String(platform || '').toLowerCase().includes('app') || String(device || '').toLowerCase().includes('android');
     const cleanPlatform = isApp ? 'app' : 'web';
     const cleanDevice = sanitizeInput(String(device || 'Device'));
+    const cleanPage = sanitizeInput(String(page || 'home'));
+
+    if (supabaseStore.isSupabaseConfigured()) {
+      try {
+        const stats = await supabaseStore.recordVisitor({
+          visitorId: cleanVisitorId,
+          platform: cleanPlatform,
+          device: cleanDevice,
+          page: cleanPage
+        });
+        return res.json({ success: true, ...stats });
+      } catch (err) {
+        console.warn('Supabase recordVisitor error:', err.message);
+      }
+    }
+
     const now = new Date().toISOString();
-
-    await fetchBackupTelemetry();
-
     if (!visitorAnalytics.visitorsMap) visitorAnalytics.visitorsMap = {};
     const isNew = !visitorAnalytics.visitorsMap[cleanVisitorId];
 
@@ -919,15 +1123,12 @@ router.post('/visitors', async (req, res) => {
       visitorId: cleanVisitorId.slice(0, 12),
       platform: cleanPlatform === 'app' ? '📱 Mobile App' : '🌐 Website',
       device: cleanDevice,
-      page: sanitizeInput(String(page || 'home')),
+      page: cleanPage,
       timestamp: now,
       isNew
     };
 
     visitorAnalytics.recentVisits = [visitRecord, ...(visitorAnalytics.recentVisits || [])].slice(0, 60);
-
-    // Save asynchronously to cloud backup
-    pushBackupTelemetry(telemetryEvents).catch(() => {});
 
     res.json({
       success: true,
@@ -943,7 +1144,18 @@ router.post('/visitors', async (req, res) => {
 });
 
 router.get('/visitors', async (req, res) => {
-  await fetchBackupTelemetry();
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const stats = await supabaseStore.getVisitorStats();
+      return res.json({
+        success: true,
+        ...stats,
+        timestamp: new Date().toISOString()
+      });
+    } catch (err) {
+      console.warn('Supabase getVisitorStats error:', err.message);
+    }
+  }
   res.json({
     success: true,
     totalVisitors: visitorAnalytics.totalVisitors || 0,
@@ -957,13 +1169,20 @@ router.get('/visitors', async (req, res) => {
 
 // Live Web Analytics Dashboard View (Accessible via /stats or /api/stats)
 router.get(['/stats', '/visitors/dashboard'], async (req, res) => {
-  await fetchBackupTelemetry();
+  let stats = visitorAnalytics;
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      stats = await supabaseStore.getVisitorStats();
+    } catch (err) {
+      console.warn('Supabase stats dashboard error:', err.message);
+    }
+  }
 
-  const totalVisitors = visitorAnalytics.totalVisitors || 0;
-  const totalVisits = visitorAnalytics.totalVisits || 0;
-  const appVisitors = visitorAnalytics.appVisitors || 0;
-  const webVisitors = visitorAnalytics.webVisitors || 0;
-  const recentVisits = visitorAnalytics.recentVisits || [];
+  const totalVisitors = stats.totalVisitors || 0;
+  const totalVisits = stats.totalVisits || 0;
+  const appVisitors = stats.appVisitors || 0;
+  const webVisitors = stats.webVisitors || 0;
+  const recentVisits = stats.recentVisits || [];
 
   const html = `<!DOCTYPE html>
 <html lang="en">

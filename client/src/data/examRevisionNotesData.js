@@ -270,7 +270,7 @@ export const examRevisionNotes = [
     pageEstimate: '11 Pages Fast-Track Master',
     readTime: '30 Mins Cram',
     examWeightage: '100 Marks (Units 1-4)',
-    pdfUrl: '/MATH101_Engineering_Mathematics_I_Handwritten_Notes.pdf',
+    pdfUrl: '/BMAT001_Mathematics_I_MMU_Handwritten_Notes.pdf',
     downloadName: 'BMAT-001_Mathematics_I_Exam_Revision_Notes.pdf',
     fileSize: '3.8 MB',
     summary: 'Essential exam digest covering Matrix Rank, Gauss-Jordan Inversion, Cayley-Hamilton Theorem & Eigenvalues, Mean Value Theorems, Leibnitz Rule, Curvature, Beta-Gamma integrals, Jacobians, Extrema, and Fourier Series expansions.',

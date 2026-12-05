@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Search, X, BookOpen, Zap, Compass, ArrowRight, CornerDownLeft, Sparkles, Hash } from 'lucide-react';
+import { Search, X, BookOpen, Zap, Compass, ArrowRight, CornerDownLeft, Sparkles, Hash, Bot } from 'lucide-react';
 import { ACADEMIC_THEOREM_KB } from '../data/academicKnowledgeBase';
 
 const SUBJECT_ID_MAP = {
@@ -15,7 +15,7 @@ const SUBJECT_ID_MAP = {
   'data structures': 'sub-dsa-bcse007'
 };
 
-export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, subjects = [] }) {
+export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [] }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [filterCategory, setFilterCategory] = useState('all'); // 'all' | 'theorems' | 'units' | 'formulas'
@@ -223,48 +223,100 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, su
               <Sparkles size={28} style={{ color: 'var(--neon-cyan)', opacity: 0.7, marginBottom: 8 }} />
               <p style={{ fontWeight: 700, color: '#fff', fontSize: '0.95rem' }}>No direct matches found</p>
               <p style={{ color: 'var(--text-dim)', fontSize: '0.82rem', marginTop: 4 }}>
-                Try searching for <em>Thevenin</em>, <em>Taylor series</em>, <em>Maxwell</em>, <em>Unit 1</em>, or <em>Sorting</em>.
+                Try searching for <em>Thevenin</em>, <em>Taylor series</em>, <em>Maxwell</em>, <em>Unit 1</em>, or ask Bhavya's AI Assistant below.
               </p>
+              {onOpenAiStudio && query.trim() && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onOpenAiStudio({ mode: 'builder', style: 'balanced', topic: query.trim() });
+                    onClose();
+                  }}
+                  style={{
+                    marginTop: 12,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    padding: '8px 14px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(0, 240, 255, 0.45)',
+                    background: 'rgba(0, 240, 255, 0.14)',
+                    color: '#67e8f9',
+                    fontWeight: 700,
+                    fontSize: '0.82rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <Bot size={15} /> Build Custom AI Notes for "{query.trim()}"
+                </button>
+              )}
             </div>
           ) : (
-            filteredResults.map((item, idx) => {
-              const isSelected = idx === selectedIndex;
-              return (
-                <div
-                  key={item.id}
-                  className={`quick-search-item ${isSelected ? 'selected' : ''}`}
-                  onClick={() => executeSelection(item)}
-                  onMouseEnter={() => setSelectedIndex(idx)}
-                >
-                  <div className="search-item-icon">
-                    {item.type === 'formulas' ? <Zap size={16} /> : item.type === 'theorems' ? <BookOpen size={16} /> : <Compass size={16} />}
-                  </div>
-
-                  <div className="search-item-info">
-                    <div className="search-item-title-row">
-                      <span className="search-item-title">{item.title}</span>
-                      <span className="search-item-badge">{item.badge}</span>
+            <>
+              {filteredResults.map((item, idx) => {
+                const isSelected = idx === selectedIndex;
+                return (
+                  <div
+                    key={item.id}
+                    className={`quick-search-item ${isSelected ? 'selected' : ''}`}
+                    onClick={() => executeSelection(item)}
+                    onMouseEnter={() => setSelectedIndex(idx)}
+                  >
+                    <div className="search-item-icon">
+                      {item.type === 'formulas' ? <Zap size={16} /> : item.type === 'theorems' ? <BookOpen size={16} /> : <Compass size={16} />}
                     </div>
-                    <div className="search-item-sub-row">
-                      <span className="search-item-subtitle">{item.subtitle}</span>
-                      {item.weightage && (
-                        <span className="search-item-weightage">• {item.weightage}</span>
+
+                    <div className="search-item-info">
+                      <div className="search-item-title-row">
+                        <span className="search-item-title">{item.title}</span>
+                        <span className="search-item-badge">{item.badge}</span>
+                      </div>
+                      <div className="search-item-sub-row">
+                        <span className="search-item-subtitle">{item.subtitle}</span>
+                        {item.weightage && (
+                          <span className="search-item-weightage">• {item.weightage}</span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="search-item-action">
+                      {isSelected ? (
+                        <span className="search-enter-hint">
+                          Jump <CornerDownLeft size={13} />
+                        </span>
+                      ) : (
+                        <ArrowRight size={14} className="search-arrow" />
                       )}
                     </div>
                   </div>
-
+                );
+              })}
+              {onOpenAiStudio && query.trim() && (
+                <div
+                  className="quick-search-item"
+                  onClick={() => {
+                    onOpenAiStudio({ mode: 'builder', style: 'balanced', topic: query.trim() });
+                    onClose();
+                  }}
+                >
+                  <div className="search-item-icon">
+                    <Bot size={16} />
+                  </div>
+                  <div className="search-item-info">
+                    <div className="search-item-title-row">
+                      <span className="search-item-title">Ask Bhavya's AI / Build Custom Notes: "{query.trim()}"</span>
+                      <span className="search-item-badge">AI STUDIO</span>
+                    </div>
+                    <div className="search-item-sub-row">
+                      <span className="search-item-subtitle">Generate Text-Heavy, Diagram/Flowchart-Heavy, or Exam Cram notes</span>
+                    </div>
+                  </div>
                   <div className="search-item-action">
-                    {isSelected ? (
-                      <span className="search-enter-hint">
-                        Jump <CornerDownLeft size={13} />
-                      </span>
-                    ) : (
-                      <ArrowRight size={14} className="search-arrow" />
-                    )}
+                    <ArrowRight size={14} className="search-arrow" />
                   </div>
                 </div>
-              );
-            })
+              )}
+            </>
           )}
         </div>
 

@@ -31,6 +31,68 @@ export const getApiBase = () => {
 
 const STORAGE_KEY_USERS = 'college_notes_registered_users';
 const STORAGE_KEY_DELETED = 'college_notes_deleted_users';
+const STORAGE_KEY_ADMIN_TOKEN = 'college_notes_admin_token';
+
+export function getAdminToken() {
+  try {
+    return sessionStorage.getItem(STORAGE_KEY_ADMIN_TOKEN) || localStorage.getItem(STORAGE_KEY_ADMIN_TOKEN) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setAdminToken(token) {
+  try {
+    if (token) {
+      sessionStorage.setItem(STORAGE_KEY_ADMIN_TOKEN, token);
+      localStorage.setItem(STORAGE_KEY_ADMIN_TOKEN, token);
+    }
+  } catch {}
+}
+
+export function clearAdminToken() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
+    localStorage.removeItem(STORAGE_KEY_ADMIN_TOKEN);
+  } catch {}
+}
+
+export function getAdminAuthHeaders() {
+  const token = getAdminToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export async function loginAdminWithServer(passcode) {
+  const res = await fetch(getApiUrl('/api/admin/login'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ passcode })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.token) {
+    throw new Error(data?.message || data?.error || `Login failed (HTTP ${res.status})`);
+  }
+  setAdminToken(data.token);
+  return data.user;
+}
+
+export async function verifyAdminSessionWithServer() {
+  const token = getAdminToken();
+  if (!token) return null;
+  try {
+    const res = await fetch(getApiUrl('/api/admin/verify'), {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!res.ok) {
+      clearAdminToken();
+      return null;
+    }
+    const data = await res.json();
+    return data?.valid ? data.user : null;
+  } catch {
+    return null;
+  }
+}
 
 // Real-time Cross-Tab BroadcastChannel
 export const authBroadcastChannel = typeof window !== 'undefined' && 'BroadcastChannel' in window
@@ -79,27 +141,25 @@ export async function pushCloudControls(controls) {
     updatedAt: new Date().toISOString()
   };
 
-  await fetch(getApiUrl('/api/controls'), {
+  const res = await fetch(getApiUrl('/api/controls'), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
     body: JSON.stringify(updatedControls)
-  }).catch(() => {});
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err?.message || err?.error || `HTTP ${res.status}`);
+  }
 
   return updatedControls;
 }
 
 export const SEED_ACCOUNTS = [
   SUPER_ADMIN_ACCOUNT,
-  {
-    username: 'student123',
-    role: 'student',
-    salt: '492dc069b4896dc685b4ac3915d4b304',
-    passwordHash: 'a1bfb0afa2fe31d4120ac198fdc803225eeadcdea7630e3582a41359d4eb84bf',
-    createdAt: '2026-09-12T08:00:00.000Z'
-  },
-  { username: 'student', password: 'password123', role: 'student', createdAt: '2026-01-01T00:00:00.000Z' },
-  { username: 'engineer', password: 'password123', role: 'student', createdAt: '2026-01-01T00:00:00.000Z' },
-  { username: 'mikumandal', password: 'password123', role: 'student', createdAt: '2026-02-15T00:00:00.000Z' }
+  { username: 'student123', role: 'student', createdAt: '2026-09-12T08:00:00.000Z' },
+  { username: 'student', role: 'student', createdAt: '2026-01-01T00:00:00.000Z' },
+  { username: 'engineer', role: 'student', createdAt: '2026-01-01T00:00:00.000Z' },
+  { username: 'mikumandal', role: 'student', createdAt: '2026-02-15T00:00:00.000Z' }
 ];
 
 export function getDeletedList() {
@@ -217,11 +277,14 @@ export async function pullCloudUsers() {
   let serverUsers = null;
   let backupUsers = null;
 
-  // 1. Try Vercel Serverless API
+  // 1. Try Vercel Serverless API (Admin Bearer token attached when signed in)
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(getApiBase(), { signal: controller.signal });
+    const res = await fetch(getApiBase(), {
+      headers: { ...getAdminAuthHeaders() },
+      signal: controller.signal
+    });
     clearTimeout(timeout);
     if (res.ok) {
       const json = await res.json();
@@ -254,7 +317,7 @@ export async function pushCloudUsers(usersList) {
 
   await fetch(getApiUrl('/api/users/sync'), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
     body: JSON.stringify({ users: usersList })
   }).catch(() => {});
 }
@@ -282,7 +345,7 @@ export async function syncNewUserToCloud(newUser) {
   try {
     await fetch(getApiBase(), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify(cleanUser)
     });
   } catch (e) {}

@@ -24,6 +24,7 @@ import {
   ClipboardCheck,
   Activity,
   Smartphone,
+  Bot,
   X 
 } from 'lucide-react';
 
@@ -46,6 +47,7 @@ export default function Sidebar({
 
   const navSections = [
     { id: 'subjects-notes', label: 'Semester Notes & Subjects', icon: BookOpen, badge: 'Core Notes' },
+    { id: 'ai-studio', label: "Bhavya's AI & Notes Builder", icon: Bot, badge: 'AI Studio' },
     { id: 'short-notes', label: 'Exam Revision & Short Notes', icon: Sparkles, badge: 'Fast Track' },
     { id: 'question-papers', label: 'Expected Question Papers', icon: ClipboardCheck, badge: '2026 Exams' },
     { id: 'downloads-lab', label: 'Lab Manuals & Practical Codes', icon: Code2, badge: 'Lab & Viva' },

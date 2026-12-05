@@ -18,6 +18,7 @@ import {
   broadcastUsers, 
   getApiBase, 
   getApiUrl,
+  getAdminAuthHeaders,
   mergeUsers, 
   getDeviceName 
 } from './cloudSync';
@@ -228,7 +229,10 @@ export async function fetchCloudTelemetry() {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(getApiUrl('/api/telemetry'), { signal: controller.signal });
+    const res = await fetch(getApiUrl('/api/telemetry'), {
+      headers: { ...getAdminAuthHeaders() },
+      signal: controller.signal
+    });
     clearTimeout(timeout);
     if (res.ok) {
       const json = await res.json();
@@ -270,7 +274,10 @@ export async function fetchCloudTelemetry() {
 export async function clearCloudTelemetry() {
   try {
     localStorage.setItem(STORAGE_KEY_ACTIVITIES, JSON.stringify([]));
-    await fetch(getApiUrl('/api/telemetry/clear'), { method: 'POST' }).catch(() => {});
+    await fetch(getApiUrl('/api/telemetry/clear'), {
+      method: 'POST',
+      headers: { ...getAdminAuthHeaders() }
+    }).catch(() => {});
   } catch (e) {}
 }
 
@@ -457,15 +464,16 @@ export async function adminChangeUserPassword(username, newPassword) {
       username: cleanUsername,
       salt,
       passwordHash: hash,
-      password: cleanPass, // plaintext fallback for instant verification compatibility
       role: isSuperAdmin ? 'superadmin' : 'student',
       isSuperAdmin,
       updatedAt: nowISO
     };
 
     if (userIndex !== -1) {
+      const existingClean = { ...users[userIndex] };
+      delete existingClean.password;
       users[userIndex] = {
-        ...users[userIndex],
+        ...existingClean,
         ...updatedUserObj
       };
     } else {
@@ -479,16 +487,14 @@ export async function adminChangeUserPassword(username, newPassword) {
     saveLocalUsers(users);
     broadcastUsers(users);
 
-    // 4. Send directly to Vercel Serverless API (supporting both parameter variants)
+    // 4. Send salted PBKDF2 hash to Vercel Serverless API (never plaintext password)
     try {
       await Promise.allSettled([
         fetch(getApiUrl('/api/users/change-password'), {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
           body: JSON.stringify({
             username: cleanUsername,
-            newPassword: cleanPass,
-            password: cleanPass,
             salt,
             hash,
             newSalt: salt,
@@ -498,11 +504,9 @@ export async function adminChangeUserPassword(username, newPassword) {
         }),
         fetch(getApiUrl('/api/change-password'), {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
           body: JSON.stringify({
             username: cleanUsername,
-            newPassword: cleanPass,
-            password: cleanPass,
             salt,
             hash,
             newSalt: salt,
@@ -577,10 +581,12 @@ export async function adminDeleteUser(username) {
     try {
       await Promise.allSettled([
         fetch(getApiUrl(`/api/users/${encodeURIComponent(username.trim())}`), {
-          method: 'DELETE'
+          method: 'DELETE',
+          headers: { ...getAdminAuthHeaders() }
         }),
         fetch(getApiUrl(`/${encodeURIComponent(username.trim())}`), {
-          method: 'DELETE'
+          method: 'DELETE',
+          headers: { ...getAdminAuthHeaders() }
         })
       ]);
     } catch (e) {}

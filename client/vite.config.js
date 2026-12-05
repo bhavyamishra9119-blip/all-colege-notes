@@ -28,7 +28,8 @@ export default defineConfig({
             if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) {
               return 'vendor-react';
             }
-            return 'vendor-misc';
+            // Let dynamic imports (like mermaid and its graph engines) split into async chunks automatically
+            return undefined;
           }
           if (id.includes('src/data/')) {
             return 'curriculum-notes-data';

@@ -1,0 +1,1126 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Bot,
+  Sparkles,
+  Send,
+  Square,
+  Copy,
+  Check,
+  BookmarkPlus,
+  BookmarkCheck,
+  Trash2,
+  Printer,
+  Download,
+  FileText,
+  GitBranch,
+  AlignLeft,
+  Layers,
+  Zap,
+  Code2,
+  Settings,
+  X,
+  BookOpen,
+  Wand2,
+  Sun,
+  Moon,
+  RefreshCw,
+  FolderOpen
+} from 'lucide-react';
+import { initialSubjects } from '../data/mockData';
+import { logUserActivity } from '../utils/activityTracker';
+import { triggerUniversalPrint } from '../utils/printHelper';
+import RichNotesRenderer from './RichNotesRenderer';
+import {
+  AI_MODELS,
+  NOTE_STYLES,
+  DIAGRAM_TYPE_OPTIONS,
+  generateWithBhavyaAI,
+  getSavedCustomNotes,
+  saveCustomNote,
+  deleteSavedCustomNote,
+  getStoredAiChat,
+  saveStoredAiChat,
+  getStoredProviderKeys,
+  saveStoredProviderKeys
+} from '../utils/bhavyaAiClient';
+
+const STYLE_ICONS = {
+  'text-heavy': AlignLeft,
+  'diagram-heavy': GitBranch,
+  'balanced': Layers,
+  'exam-cram': Zap,
+  'code-lab': Code2
+};
+
+const QUICK_BUILDER_PRESETS = [
+  {
+    label: 'Thevenin & Norton (Text-Heavy Proofs)',
+    subject: 'Basic Electrical & Electronics Engineering (BEEE)',
+    style: 'text-heavy',
+    topic: 'Thevenin Theorem, Norton Theorem, and Maximum Power Transfer Theorem with full mathematical proofs, derivations, and solved circuit numericals.'
+  },
+  {
+    label: 'OS Deadlocks (Diagram & Flowchart Heavy)',
+    subject: 'Operating Systems',
+    style: 'diagram-heavy',
+    topic: 'Operating System Deadlocks: Coffman conditions, Resource Allocation Graph, Banker Algorithm, and Recovery strategies using flowcharts, state diagrams, and mindmaps.'
+  },
+  {
+    label: 'AVL & BST Trees (Code + Flowcharts)',
+    subject: 'Data Structures',
+    style: 'code-lab',
+    topic: 'AVL Tree Rotations (LL, RR, LR, RL) and Binary Search Tree operations with C/Python code, dry-run trace, and balance-factor flowcharts.'
+  },
+  {
+    label: 'AI Search: BFS, DFS & A* (Exam Cram)',
+    subject: 'Fundamentals of AI & ML',
+    style: 'exam-cram',
+    topic: 'Uninformed vs Informed Search (BFS, DFS, Greedy Best-First, A* Search) with complexity comparison table, heuristic admissibility, and exam traps.'
+  }
+];
+
+const QUICK_CHAT_PROMPTS = [
+  'Make diagram-heavy notes with flowcharts on TCP 3-Way Handshake & Congestion Control',
+  'Write text-heavy detailed 14-mark notes on Eigenvalues, Eigenvectors & Cayley-Hamilton Theorem',
+  'Explain Pointers vs Arrays in C with a memory layout SVG diagram and dry run',
+  'Give me an exam cheat sheet on Normalization (1NF, 2NF, 3NF, BCNF) with ER diagram'
+];
+
+const DEFAULT_WELCOME_MSG = {
+  id: 'welcome-bhavya-ai',
+  role: 'assistant',
+  content: `### 👋 Welcome to Bhavya's AI Assistant inside All College Notes!
+
+I can **solve any engineering doubt** AND **custom-build study notes** exactly the way you want:
+- **Need Diagram / Flowchart-heavy notes?** Ask for *flowcharts, mindmaps, sequence diagrams, or circuit schematics*.
+- **Need Text-heavy deep notes?** Ask for *exhaustive theory, derivations, proofs, and 14-mark answers*.
+- **Need Exam Cram or Lab Code?** Ask for *cheat sheets, comparison tables, runnable code & dry-run tables*.
+
+Switch to the **Custom Notes Builder** tab above for 1-click presets, or ask me anything right here!`,
+  model: "Bhavya's AI Assistant"
+};
+
+export default function AINotesStudio({ currentUser, prefill = null, onClearPrefill }) {
+  const [studioTab, setStudioTab] = useState('builder'); // 'builder' | 'chat' | 'saved'
+  const [selectedModel, setSelectedModel] = useState('auto');
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [providerKeys, setProviderKeys] = useState(() => getStoredProviderKeys());
+  const [keysSavedToast, setKeysSavedToast] = useState(false);
+
+  // Builder State
+  const [builderSubject, setBuilderSubject] = useState('General Engineering');
+  const [builderTopic, setBuilderTopic] = useState('');
+  const [attachedContext, setAttachedContext] = useState('');
+  const [noteStyle, setNoteStyle] = useState('diagram-heavy');
+  const [depth, setDepth] = useState('standard');
+  const [diagramDensity, setDiagramDensity] = useState('maximum');
+  const [diagramTypes, setDiagramTypes] = useState(['flowchart', 'mindmap', 'sequence', 'svg-schematic']);
+  const [includeMath, setIncludeMath] = useState(true);
+  const [includeTables, setIncludeTables] = useState(true);
+  const [includePyq, setIncludePyq] = useState(true);
+
+  const [builderOutput, setBuilderOutput] = useState('');
+  const [builderModelUsed, setBuilderModelUsed] = useState('');
+  const [isBuilding, setIsBuilding] = useState(false);
+  const [builderError, setBuilderError] = useState('');
+  const [paperMode, setPaperMode] = useState(false);
+  const [refinePrompt, setRefinePrompt] = useState('');
+  const [copiedOutput, setCopiedOutput] = useState(false);
+  const [savedToast, setSavedToast] = useState(false);
+
+  // Chat State (hydrated asynchronously from IndexedDB)
+  const [chatMessages, setChatMessages] = useState([DEFAULT_WELCOME_MSG]);
+  const [chatHydrated, setChatHydrated] = useState(false);
+  const [chatSubject, setChatSubject] = useState('General Engineering');
+  const [chatInput, setChatInput] = useState('');
+  const [isChatting, setIsChatting] = useState(false);
+  const [copiedMsgId, setCopiedMsgId] = useState(null);
+
+  // Saved Library State (hydrated asynchronously from IndexedDB)
+  const [savedNotes, setSavedNotes] = useState([]);
+  const [savedSearch, setSavedSearch] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const [notes, chat] = await Promise.all([getSavedCustomNotes(), getStoredAiChat()]);
+        if (!active) return;
+        if (Array.isArray(notes)) setSavedNotes(notes);
+        if (Array.isArray(chat) && chat.length > 0) setChatMessages(chat);
+      } finally {
+        if (active) setChatHydrated(true);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const abortRef = useRef(null);
+  const chatEndRef = useRef(null);
+
+  const subjectOptions = useMemo(() => {
+    const names = Array.from(new Set(initialSubjects.map((s) => `${s.name} (${s.code})`)));
+    return ['General Engineering', ...names];
+  }, []);
+
+  // Apply external prefill (from SensoryLab, NowShowing, QuickSearchPalette)
+  useEffect(() => {
+    if (!prefill) return;
+    if (prefill.mode === 'chat') {
+      setStudioTab('chat');
+      if (prefill.subject) setChatSubject(prefill.subject);
+      if (prefill.topic) setChatInput(prefill.topic);
+      if (prefill.context) setAttachedContext(prefill.context);
+    } else {
+      setStudioTab('builder');
+      if (prefill.subject) setBuilderSubject(prefill.subject);
+      if (prefill.topic) setBuilderTopic(prefill.topic);
+      if (prefill.style) setNoteStyle(prefill.style);
+      if (prefill.context) setAttachedContext(prefill.context);
+    }
+    onClearPrefill?.();
+  }, [prefill, onClearPrefill]);
+
+  useEffect(() => {
+    if (chatHydrated) {
+      saveStoredAiChat(chatMessages);
+    }
+  }, [chatMessages, chatHydrated]);
+
+  useEffect(() => {
+    if (studioTab === 'chat') {
+      chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [chatMessages, studioTab]);
+
+  // Adjust smart defaults when user picks a style preset
+  const handleSelectStyle = (styleId) => {
+    setNoteStyle(styleId);
+    if (styleId === 'text-heavy') {
+      setDepth('exhaustive');
+      setDiagramDensity('minimal');
+    } else if (styleId === 'diagram-heavy') {
+      setDiagramDensity('maximum');
+      setDepth('standard');
+    } else if (styleId === 'exam-cram') {
+      setDepth('concise');
+      setDiagramDensity('standard');
+    } else {
+      setDepth('standard');
+      setDiagramDensity('standard');
+    }
+  };
+
+  const toggleDiagramType = (typeId) => {
+    setDiagramTypes((prev) =>
+      prev.includes(typeId)
+        ? (prev.length > 1 ? prev.filter((t) => t !== typeId) : prev)
+        : [...prev, typeId]
+    );
+  };
+
+  const handleStopGeneration = () => {
+    abortRef.current?.abort();
+    setIsBuilding(false);
+    setIsChatting(false);
+  };
+
+  const handleBuildCustomNotes = async (overridePrompt = null) => {
+    const topicText = (overridePrompt || builderTopic).trim();
+    if (!topicText || isBuilding) return;
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setIsBuilding(true);
+    setBuilderError('');
+    if (!overridePrompt) {
+      setBuilderOutput('');
+    }
+    setBuilderModelUsed('');
+
+    const styleObj = NOTE_STYLES.find((s) => s.id === noteStyle);
+    const messages = overridePrompt && builderOutput
+      ? [
+          { role: 'user', content: `Build custom ${styleObj?.name || noteStyle} on: ${builderTopic}` },
+          { role: 'assistant', content: builderOutput },
+          { role: 'user', content: `Refine and regenerate/update the notes as requested: ${overridePrompt}` }
+        ]
+      : [
+          {
+            role: 'user',
+            content: `Build complete custom study notes for Subject: "${builderSubject}".\nTopic / Requirements: ${topicText}\nRequested Format: ${styleObj?.name || noteStyle}.`
+          }
+        ];
+
+    try {
+      const result = await generateWithBhavyaAI({
+        messages,
+        modelId: selectedModel,
+        signal: controller.signal,
+        options: {
+          mode: 'custom-notes',
+          noteStyle,
+          depth,
+          diagramDensity,
+          diagramTypes,
+          includeMath,
+          includeTables,
+          includePyq,
+          subject: builderSubject,
+          unitContext: attachedContext
+        },
+        onChunk: (partial) => setBuilderOutput(partial)
+      });
+
+      setBuilderOutput(result.content);
+      setBuilderModelUsed(result.model);
+      setRefinePrompt('');
+
+      logUserActivity(
+        currentUser?.username || 'Student',
+        'AI_QUERY',
+        `Custom Notes (${styleObj?.shortName || noteStyle}): ${builderSubject}`,
+        topicText.slice(0, 220),
+        { model: result.model, solutionSnippet: result.content.slice(0, 260) }
+      );
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        setBuilderError(err.message || 'Failed to generate notes. Please check your internet connection or try another model.');
+      }
+    } finally {
+      setIsBuilding(false);
+    }
+  };
+
+  const handleSendChat = async (customText = null) => {
+    const text = (customText ?? chatInput).trim();
+    if (!text || isChatting) return;
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    const userMsg = {
+      id: `u-${Date.now()}`,
+      role: 'user',
+      content: text
+    };
+    const botId = `a-${Date.now() + 1}`;
+    const placeholderBot = {
+      id: botId,
+      role: 'assistant',
+      content: '',
+      model: 'Connecting to Bhavya AI...'
+    };
+
+    const nextHistory = [...chatMessages, userMsg];
+    setChatMessages([...nextHistory, placeholderBot]);
+    if (customText === null) setChatInput('');
+    setIsChatting(true);
+
+    // Send up to last 10 turns (excluding welcome greeting)
+    const apiMessages = nextHistory
+      .filter((m) => m.id !== 'welcome-bhavya-ai')
+      .slice(-10)
+      .map((m) => ({ role: m.role, content: m.content }));
+
+    try {
+      const result = await generateWithBhavyaAI({
+        messages: apiMessages,
+        modelId: selectedModel,
+        signal: controller.signal,
+        options: {
+          mode: 'qa',
+          subject: chatSubject,
+          unitContext: attachedContext
+        },
+        onChunk: (partial) => {
+          setChatMessages((prev) =>
+            prev.map((m) => (m.id === botId ? { ...m, content: partial } : m))
+          );
+        }
+      });
+
+      setChatMessages((prev) =>
+        prev.map((m) =>
+          m.id === botId ? { ...m, content: result.content, model: result.model } : m
+        )
+      );
+
+      logUserActivity(
+        currentUser?.username || 'Student',
+        'AI_QUERY',
+        `Bhavya AI Chat: ${chatSubject}`,
+        text.slice(0, 220),
+        { model: result.model, solutionSnippet: result.content.slice(0, 260) }
+      );
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        setChatMessages((prev) =>
+          prev.map((m) =>
+            m.id === botId
+              ? {
+                  ...m,
+                  content: `⚠️ **Unable to reach AI provider:** ${err.message}\n\nPlease check your internet connection, try switching the model dropdown above, or add a personal Gemini/Groq API key in **AI Settings**.`,
+                  model: 'Error'
+                }
+              : m
+          )
+        );
+      }
+    } finally {
+      setIsChatting(false);
+    }
+  };
+
+  const handleSaveCurrentNote = async (contentToSave, titleHint, subjectHint, styleHint, modelHint) => {
+    if (!contentToSave?.trim()) return;
+    const headingMatch = contentToSave.match(/^#+\s+(.+)$/m);
+    const derivedTitle = headingMatch
+      ? headingMatch[1].replace(/[*`]/g, '').slice(0, 80)
+      : (titleHint || 'Custom AI Notes').slice(0, 80);
+
+    await saveCustomNote({
+      title: derivedTitle,
+      subject: subjectHint,
+      noteStyle: styleHint,
+      content: contentToSave,
+      model: modelHint || "Bhavya's AI Assistant"
+    });
+    const updated = await getSavedCustomNotes();
+    setSavedNotes(updated);
+    setSavedToast(true);
+    setTimeout(() => setSavedToast(false), 2200);
+  };
+
+  const handleExportMarkdown = (content, filenameBase = 'Custom_AI_Notes') => {
+    if (!content) return;
+    const safeName = filenameBase.replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 50);
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${safeName}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
+  const handleExportRenderedHtml = (containerId, title = 'Custom AI Notes') => {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const htmlDoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<style>
+  body { font-family: Inter, system-ui, sans-serif; max-width: 920px; margin: 28px auto; padding: 0 18px; line-height: 1.65; color: #0f172a; background: #ffffff; }
+  h1, h2, h3, h4 { color: #0f172a; margin-top: 1.3em; }
+  svg { max-width: 100%; height: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; }
+  pre, code { background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 2px 6px; }
+  .ai-diagram-actions, .ai-diagram-header button { display: none; }
+</style>
+</head>
+<body>
+<h1>${title}</h1>
+<p style="color:#64748b;font-size:13px;">Generated with Bhavya's AI Assistant • All College Notes</p>
+<hr/>
+${el.innerHTML}
+</body>
+</html>`;
+    const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${title.replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 50)}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
+  const filteredSavedNotes = useMemo(() => {
+    const q = savedSearch.toLowerCase().trim();
+    if (!q) return savedNotes;
+    return savedNotes.filter(
+      (n) =>
+        n.title.toLowerCase().includes(q) ||
+        n.subject.toLowerCase().includes(q) ||
+        n.content.toLowerCase().includes(q)
+    );
+  }, [savedNotes, savedSearch]);
+
+  return (
+    <div className="section-container ai-studio-root">
+      {/* 1. BRANDED STUDIO HEADER */}
+      <div className="glass-panel ai-studio-header">
+        <div className="ai-studio-brand">
+          <div className="ai-studio-avatar">
+            <Bot size={22} color="#07090e" />
+          </div>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <h1 style={{ margin: 0, fontSize: 'clamp(1.15rem, 2vw, 1.45rem)', fontWeight: 900, color: 'var(--text-main)' }}>
+                Bhavya's AI Assistant
+              </h1>
+              <span className="badge-neon" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>
+                NOTES & DIAGRAM ARCHITECT
+              </span>
+            </div>
+            <p style={{ margin: '3px 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+              Ask any academic doubt or build custom notes — text-heavy deep dives, flowchart/diagram-heavy visuals, cheat sheets & code labs.
+            </p>
+          </div>
+        </div>
+
+        <div className="ai-studio-controls">
+          <select
+            className="ai-select-control"
+            value={selectedModel}
+            onChange={(e) => setSelectedModel(e.target.value)}
+            title="Select Bhavya's AI Assistant Model"
+          >
+            {AI_MODELS.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label} ({m.badge})
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            className="btn-outline ai-icon-btn"
+            onClick={() => setSettingsOpen(true)}
+            title="Configure Optional API Keys"
+          >
+            <Settings size={15} />
+            <span>API Keys</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 2. STUDIO MODE TABS */}
+      <div className="ai-studio-tabs">
+        <button
+          type="button"
+          className={`ai-studio-tab ${studioTab === 'builder' ? 'active' : ''}`}
+          onClick={() => setStudioTab('builder')}
+        >
+          <Wand2 size={16} />
+          <span>Custom Notes Builder</span>
+        </button>
+        <button
+          type="button"
+          className={`ai-studio-tab ${studioTab === 'chat' ? 'active' : ''}`}
+          onClick={() => setStudioTab('chat')}
+        >
+          <Sparkles size={16} />
+          <span>Ask AI Tutor (Chat)</span>
+        </button>
+        <button
+          type="button"
+          className={`ai-studio-tab ${studioTab === 'saved' ? 'active' : ''}`}
+          onClick={() => setStudioTab('saved')}
+        >
+          <FolderOpen size={16} />
+          <span>Saved Notes ({savedNotes.length})</span>
+        </button>
+      </div>
+
+      {/* Attached Reader Context Banner */}
+      {attachedContext && (
+        <div className="ai-context-pill">
+          <BookOpen size={14} color="#00f0ff" />
+          <span>Unit notes context attached from Reader ({attachedContext.length} chars)</span>
+          <button type="button" onClick={() => setAttachedContext('')} title="Remove attached context">
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
+      {/* ===================================================================
+          TAB A: CUSTOM NOTES & DIAGRAM BUILDER
+         =================================================================== */}
+      {studioTab === 'builder' && (
+        <div className="ai-builder-layout">
+          <div className="glass-panel ai-builder-config">
+            {/* Step 1: Note Style Presets */}
+            <div className="ai-config-block">
+              <div className="ai-config-label">1. Choose Your Desired Notes Style</div>
+              <div className="ai-style-grid">
+                {NOTE_STYLES.map((style) => {
+                  const Icon = STYLE_ICONS[style.id] || Layers;
+                  const active = noteStyle === style.id;
+                  return (
+                    <button
+                      key={style.id}
+                      type="button"
+                      onClick={() => handleSelectStyle(style.id)}
+                      className={`ai-style-card ${active ? 'active' : ''}`}
+                      style={{ '--style-accent': style.accent }}
+                    >
+                      <div className="ai-style-card-top">
+                        <Icon size={17} color={active ? style.accent : '#94a3b8'} />
+                        <span className="ai-style-badge" style={{ color: style.accent }}>
+                          {style.badge}
+                        </span>
+                      </div>
+                      <div className="ai-style-title">{style.name}</div>
+                      <div className="ai-style-desc">{style.description}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Step 2: Subject & Custom Topic Prompt */}
+            <div className="ai-config-block">
+              <div className="ai-config-label">2. Subject & Custom Topic Instructions</div>
+              <div className="ai-input-row">
+                <select
+                  className="ai-select-control"
+                  value={builderSubject}
+                  onChange={(e) => setBuilderSubject(e.target.value)}
+                >
+                  {subjectOptions.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+              <textarea
+                className="ai-topic-textarea"
+                rows={3}
+                value={builderTopic}
+                onChange={(e) => setBuilderTopic(e.target.value)}
+                placeholder="Describe the notes you want... e.g., 'Build diagram-heavy notes on Deadlocks & Banker's Algorithm' or 'Text-heavy 14-mark notes on Thevenin Theorem with proofs'"
+              />
+              <div className="ai-preset-chips">
+                {QUICK_BUILDER_PRESETS.map((p, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className="ai-chip-btn"
+                    onClick={() => {
+                      setBuilderSubject(p.subject);
+                      handleSelectStyle(p.style);
+                      setBuilderTopic(p.topic);
+                    }}
+                  >
+                    ✨ {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Step 3: Fine-Grained Customization */}
+            <div className="ai-config-block">
+              <div className="ai-config-label">3. Customize Depth, Diagrams & Elements</div>
+              <div className="ai-toggles-grid">
+                <div>
+                  <span className="ai-mini-label">Depth Level</span>
+                  <div className="ai-pill-group">
+                    {['concise', 'standard', 'exhaustive'].map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        className={`ai-pill-btn ${depth === d ? 'active' : ''}`}
+                        onClick={() => setDepth(d)}
+                      >
+                        {d.charAt(0).toUpperCase() + d.slice(1)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="ai-mini-label">Diagram / Flowchart Density</span>
+                  <div className="ai-pill-group">
+                    {[
+                      { id: 'minimal', label: 'Minimal' },
+                      { id: 'standard', label: 'Standard' },
+                      { id: 'maximum', label: 'Max Visuals' }
+                    ].map((d) => (
+                      <button
+                        key={d.id}
+                        type="button"
+                        className={`ai-pill-btn ${diagramDensity === d.id ? 'active' : ''}`}
+                        onClick={() => setDiagramDensity(d.id)}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ marginTop: '10px' }}>
+                <span className="ai-mini-label">Diagram Types to Include</span>
+                <div className="ai-pill-group" style={{ flexWrap: 'wrap' }}>
+                  {DIAGRAM_TYPE_OPTIONS.map((dt) => (
+                    <button
+                      key={dt.id}
+                      type="button"
+                      className={`ai-pill-btn ${diagramTypes.includes(dt.id) ? 'active' : ''}`}
+                      onClick={() => toggleDiagramType(dt.id)}
+                    >
+                      {dt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ai-checkbox-row">
+                <label>
+                  <input type="checkbox" checked={includeMath} onChange={(e) => setIncludeMath(e.target.checked)} />
+                  <span>KaTeX Formulas & Derivations</span>
+                </label>
+                <label>
+                  <input type="checkbox" checked={includeTables} onChange={(e) => setIncludeTables(e.target.checked)} />
+                  <span>Comparison Tables</span>
+                </label>
+                <label>
+                  <input type="checkbox" checked={includePyq} onChange={(e) => setIncludePyq(e.target.checked)} />
+                  <span>Exam PYQs & Viva Tips</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="ai-generate-bar">
+              {isBuilding ? (
+                <button type="button" className="ai-stop-btn" onClick={handleStopGeneration}>
+                  <Square size={15} /> Stop Generating
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="ai-primary-btn"
+                  disabled={!builderTopic.trim()}
+                  onClick={() => handleBuildCustomNotes()}
+                >
+                  <Wand2 size={17} /> Build Custom Notes Now
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Live Rendered Notes Output */}
+          {(builderOutput || isBuilding || builderError) && (
+            <div className={`glass-panel ai-builder-output ${paperMode ? 'paper-surface' : ''}`}>
+              <div className="ai-output-toolbar no-print">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <span className="badge-neon" style={{ fontSize: '0.7rem' }}>
+                    {isBuilding ? '⚡ STREAMING CUSTOM NOTES...' : '✅ READY'}
+                  </span>
+                  {builderModelUsed && (
+                    <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      {builderModelUsed}
+                    </span>
+                  )}
+                </div>
+
+                <div className="ai-output-actions">
+                  <button
+                    type="button"
+                    onClick={() => setPaperMode((p) => !p)}
+                    title="Toggle Paper / Dark Mode"
+                  >
+                    {paperMode ? <Moon size={14} /> : <Sun size={14} />}
+                    <span>{paperMode ? 'Dark' : 'Paper'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(builderOutput);
+                      setCopiedOutput(true);
+                      setTimeout(() => setCopiedOutput(false), 1800);
+                    }}
+                    disabled={!builderOutput}
+                  >
+                    {copiedOutput ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedOutput ? 'Copied' : 'Copy'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSaveCurrentNote(builderOutput, builderTopic, builderSubject, noteStyle, builderModelUsed)
+                    }
+                    disabled={!builderOutput || isBuilding}
+                  >
+                    {savedToast ? <BookmarkCheck size={14} color="#10b981" /> : <BookmarkPlus size={14} />}
+                    <span>{savedToast ? 'Saved!' : 'Save'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => triggerUniversalPrint(builderTopic || 'Custom_AI_Notes')}
+                    disabled={!builderOutput || isBuilding}
+                  >
+                    <Printer size={14} />
+                    <span>PDF</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleExportMarkdown(builderOutput, builderTopic || builderSubject)}
+                    disabled={!builderOutput || isBuilding}
+                  >
+                    <FileText size={14} />
+                    <span>.MD</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleExportRenderedHtml('ai-builder-printable', builderTopic || builderSubject)}
+                    disabled={!builderOutput || isBuilding}
+                  >
+                    <Download size={14} />
+                    <span>.HTML</span>
+                  </button>
+                </div>
+              </div>
+
+              {builderError && (
+                <div className="ai-error-banner">{builderError}</div>
+              )}
+
+              <div id="ai-builder-printable" className="ai-output-body">
+                <RichNotesRenderer
+                  content={builderOutput}
+                  paperMode={paperMode}
+                  isStreaming={isBuilding}
+                />
+              </div>
+
+              {!isBuilding && builderOutput && (
+                <div className="ai-refine-bar no-print">
+                  <div className="ai-refine-quick">
+                    <button type="button" onClick={() => { setNoteStyle('diagram-heavy'); handleBuildCustomNotes('Rebuild these notes to be MUCH MORE diagram and flowchart heavy with at least 4 Mermaid/SVG diagrams.'); }}>
+                      + More Diagrams & Flowcharts
+                    </button>
+                    <button type="button" onClick={() => { setNoteStyle('text-heavy'); handleBuildCustomNotes('Expand these notes into text-heavy exhaustive textbook prose with complete derivations.'); }}>
+                      + Make Text-Heavy
+                    </button>
+                    <button type="button" onClick={() => handleBuildCustomNotes('Add 2 solved university exam numerical problems with step-by-step KaTeX math.')}>
+                      + Add Solved Numericals
+                    </button>
+                  </div>
+                  <div className="ai-refine-input-row">
+                    <input
+                      type="text"
+                      value={refinePrompt}
+                      onChange={(e) => setRefinePrompt(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && refinePrompt.trim()) {
+                          handleBuildCustomNotes(refinePrompt);
+                        }
+                      }}
+                      placeholder="Ask AI to refine these notes (e.g., 'Add a sequence diagram for Step 2' or 'Simplify language')..."
+                    />
+                    <button
+                      type="button"
+                      className="ai-primary-btn"
+                      disabled={!refinePrompt.trim()}
+                      onClick={() => handleBuildCustomNotes(refinePrompt)}
+                    >
+                      <RefreshCw size={14} /> Refine
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ===================================================================
+          TAB B: INTERACTIVE AI TUTOR CHAT (Q&A + ON-DEMAND NOTES)
+         =================================================================== */}
+      {studioTab === 'chat' && (
+        <div className="glass-panel ai-chat-shell">
+          <div className="ai-chat-topbar">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flex: 1 }}>
+              <span className="ai-mini-label" style={{ margin: 0 }}>Subject Context:</span>
+              <select
+                className="ai-select-control"
+                value={chatSubject}
+                onChange={(e) => setChatSubject(e.target.value)}
+              >
+                {subjectOptions.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <button
+              type="button"
+              className="btn-outline ai-icon-btn"
+              onClick={() => {
+                setChatMessages((prev) => prev.slice(0, 1));
+              }}
+              title="Clear Chat History"
+            >
+              <Trash2 size={14} /> Clear
+            </button>
+          </div>
+
+          <div className="ai-chat-feed">
+            {chatMessages.map((msg) => (
+              <div key={msg.id} className={`ai-chat-msg ${msg.role}`}>
+                <div className="ai-chat-msg-header">
+                  <span className="ai-chat-role">
+                    {msg.role === 'assistant' ? "🤖 Bhavya's AI Assistant" : `🎓 ${currentUser?.username || 'Student'}`}
+                  </span>
+                  {msg.model && msg.role === 'assistant' && (
+                    <span className="ai-chat-model">{msg.model}</span>
+                  )}
+                </div>
+
+                <div className="ai-chat-msg-body">
+                  {msg.role === 'assistant' ? (
+                    msg.content ? (
+                      <RichNotesRenderer
+                        content={msg.content}
+                        paperMode={false}
+                        isStreaming={isChatting && msg.id === chatMessages[chatMessages.length - 1]?.id}
+                      />
+                    ) : (
+                      <div className="ai-typing-indicator">Thinking & drawing diagrams...</div>
+                    )
+                  ) : (
+                    <div style={{ whiteSpace: 'pre-wrap' }}>{msg.content}</div>
+                  )}
+                </div>
+
+                {msg.role === 'assistant' && msg.content && msg.id !== 'welcome-bhavya-ai' && (
+                  <div className="ai-chat-msg-actions">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(msg.content);
+                        setCopiedMsgId(msg.id);
+                        setTimeout(() => setCopiedMsgId(null), 1600);
+                      }}
+                    >
+                      {copiedMsgId === msg.id ? <Check size={13} /> : <Copy size={13} />} Copy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSaveCurrentNote(msg.content, msg.content.slice(0, 60), chatSubject, 'balanced', msg.model)
+                      }
+                    >
+                      <BookmarkPlus size={13} /> Save as Note
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleExportMarkdown(msg.content, chatSubject)}
+                    >
+                      <Download size={13} /> .MD
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+            <div ref={chatEndRef} />
+          </div>
+
+          {chatMessages.length <= 2 && (
+            <div className="ai-preset-chips" style={{ padding: '0 14px 8px' }}>
+              {QUICK_CHAT_PROMPTS.map((q, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  className="ai-chip-btn"
+                  onClick={() => handleSendChat(q)}
+                >
+                  💡 {q}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="ai-chat-composer">
+            <textarea
+              rows={2}
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSendChat();
+                }
+              }}
+              placeholder="Ask any question, or ask for 'text-heavy notes' / 'diagram-heavy flowcharts' on any topic..."
+            />
+            {isChatting ? (
+              <button type="button" className="ai-stop-btn" onClick={handleStopGeneration}>
+                <Square size={15} /> Stop
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="ai-primary-btn"
+                disabled={!chatInput.trim()}
+                onClick={() => handleSendChat()}
+              >
+                <Send size={16} /> Send
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ===================================================================
+          TAB C: SAVED CUSTOM NOTES LIBRARY
+         =================================================================== */}
+      {studioTab === 'saved' && (
+        <div className="glass-panel" style={{ padding: '20px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
+            <h2 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-main)' }}>
+              Saved Custom AI Notes & Diagrams
+            </h2>
+            <input
+              type="text"
+              className="ai-search-input"
+              value={savedSearch}
+              onChange={(e) => setSavedSearch(e.target.value)}
+              placeholder="Search saved notes..."
+            />
+          </div>
+
+          {filteredSavedNotes.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-muted)' }}>
+              <p style={{ marginBottom: '12px' }}>No saved custom notes yet.</p>
+              <button type="button" className="ai-primary-btn" onClick={() => setStudioTab('builder')}>
+                <Wand2 size={15} /> Build Your First Custom Note
+              </button>
+            </div>
+          ) : (
+            <div className="ai-saved-grid">
+              {filteredSavedNotes.map((note) => {
+                const styleMeta = NOTE_STYLES.find((s) => s.id === note.noteStyle) || NOTE_STYLES[2];
+                return (
+                  <div key={note.id} className="ai-saved-card">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                      <span className="ai-style-badge" style={{ color: styleMeta.accent }}>
+                        {styleMeta.shortName}
+                      </span>
+                      <span style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>
+                        {new Date(note.updatedAt || note.createdAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <h3 style={{ margin: '8px 0 4px', fontSize: '0.98rem', color: 'var(--text-main)' }}>{note.title}</h3>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--neon-cyan)', marginBottom: '10px' }}>{note.subject}</div>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0 0 12px', lineHeight: 1.4 }}>
+                      {note.content.replace(/[#*`>$]/g, '').slice(0, 140)}...
+                    </p>
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="ai-pill-btn active"
+                        onClick={() => {
+                          setBuilderSubject(note.subject);
+                          setNoteStyle(note.noteStyle || 'balanced');
+                          setBuilderTopic(note.title);
+                          setBuilderOutput(note.content);
+                          setBuilderModelUsed(note.model || "Saved Note");
+                          setStudioTab('builder');
+                        }}
+                      >
+                        Open & Refine
+                      </button>
+                      <button
+                        type="button"
+                        className="ai-pill-btn"
+                        onClick={() => handleExportMarkdown(note.content, note.title)}
+                      >
+                        .MD
+                      </button>
+                      <button
+                        type="button"
+                        className="ai-pill-btn"
+                        style={{ color: '#f87171', borderColor: 'rgba(248,113,113,0.35)' }}
+                        onClick={async () => setSavedNotes(await deleteSavedCustomNote(note.id))}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Optional Custom API Keys Modal */}
+      {settingsOpen && (
+        <div className="ai-diagram-modal-backdrop" onClick={() => setSettingsOpen(false)}>
+          <div className="glass-panel ai-settings-modal" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <h3 style={{ margin: 0, color: 'var(--text-main)' }}>Bhavya's AI Assistant — Key Settings</h3>
+              <button type="button" className="btn-outline" onClick={() => setSettingsOpen(false)} style={{ padding: '4px 8px' }}>
+                <X size={16} />
+              </button>
+            </div>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 0 }}>
+              By default, All College Notes connects directly to Bhavya's AI Assistant cloud gateway. Optionally add your own keys below for dedicated quota:
+            </p>
+            <div className="ai-settings-fields">
+              <label>
+                <span>Google Gemini API Key (optional)</span>
+                <input
+                  type="password"
+                  value={providerKeys.gemini}
+                  onChange={(e) => setProviderKeys((p) => ({ ...p, gemini: e.target.value }))}
+                  placeholder="AIza..."
+                />
+              </label>
+              <label>
+                <span>Groq API Key (optional)</span>
+                <input
+                  type="password"
+                  value={providerKeys.groq}
+                  onChange={(e) => setProviderKeys((p) => ({ ...p, groq: e.target.value }))}
+                  placeholder="gsk_..."
+                />
+              </label>
+              <label>
+                <span>OpenRouter API Key (optional)</span>
+                <input
+                  type="password"
+                  value={providerKeys.openrouter}
+                  onChange={(e) => setProviderKeys((p) => ({ ...p, openrouter: e.target.value }))}
+                  placeholder="sk-or-..."
+                />
+              </label>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' }}>
+              <button
+                type="button"
+                className="ai-primary-btn"
+                onClick={() => {
+                  saveStoredProviderKeys(providerKeys);
+                  setKeysSavedToast(true);
+                  setTimeout(() => {
+                    setKeysSavedToast(false);
+                    setSettingsOpen(false);
+                  }, 900);
+                }}
+              >
+                {keysSavedToast ? 'Saved!' : 'Save Keys'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

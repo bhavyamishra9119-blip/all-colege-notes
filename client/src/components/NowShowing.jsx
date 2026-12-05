@@ -21,7 +21,8 @@ import {
   Layers, 
   ChevronRight,
   Sparkles,
-  ClipboardCheck
+  ClipboardCheck,
+  Bot
 } from 'lucide-react';
 import { initialSubjects, academicYears } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
@@ -103,7 +104,7 @@ export const getSubjectPdf = (sub) => {
   return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: `${sub.code || 'College'}_Notes.pdf` };
 };
 
-export default function NowShowing({ onReadNotes, onOpenPapers }) {
+export default function NowShowing({ onReadNotes, onOpenPapers, onOpenAiStudio }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - selectedSem: Active Semester filter ('All', '1', '2')
@@ -213,6 +214,33 @@ export default function NowShowing({ onReadNotes, onOpenPapers }) {
                   title={`View 2026 Expected Question Paper for ${featuredSubject.name}`}
                 >
                   <ClipboardCheck size={16} /> 2026 Solved Papers
+                </button>
+              )}
+              {onOpenAiStudio && (
+                <button
+                  type="button"
+                  className="btn-outline"
+                  style={{
+                    borderColor: '#a855f7',
+                    color: '#e9d5ff',
+                    background: 'rgba(168, 85, 247, 0.16)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    cursor: 'pointer',
+                    fontWeight: 700
+                  }}
+                  onClick={() =>
+                    onOpenAiStudio({
+                      mode: 'builder',
+                      style: 'diagram-heavy',
+                      subject: `${featuredSubject.name} (${featuredSubject.code})`,
+                      topic: `Complete custom notes & flowcharts for ${featuredSubject.name}`
+                    })
+                  }
+                  title={`Build custom Text-Heavy or Diagram-Heavy notes for ${featuredSubject.name} with Bhavya's AI Assistant`}
+                >
+                  <Bot size={16} /> Build Custom AI Notes
                 </button>
               )}
               {(() => {
