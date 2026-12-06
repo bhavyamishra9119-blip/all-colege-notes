@@ -2219,30 +2219,6 @@ export default function SensoryLab({
             </button>
           </div>
 
-          {/* 🖨️ 1-Click Print / Save Exact 2026-27 Authentic Notes PDF */}
-          <button
-            type="button"
-            onClick={() => handlePrintOrSavePdf(selectedUnitNum)}
-            className="btn-outline"
-            style={{
-              borderColor: '#06b6d4',
-              color: '#22d3ee',
-              background: 'rgba(6, 182, 212, 0.14)',
-              fontWeight: 800,
-              fontSize: '0.82rem',
-              padding: '7px 14px',
-              borderRadius: '8px',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              cursor: 'pointer'
-            }}
-            title={`Print or Save exact authentic 2026-27 PDF for Unit ${selectedUnitNum}`}
-          >
-            <Printer size={15} /> Print / Save PDF
-          </button>
-
           {/* 📥 1-Click Current Unit PDF Download with Format Options */}
           <button
             type="button"
@@ -3761,34 +3737,6 @@ export default function SensoryLab({
                   <Download size={16} /> Download Digital Notes (PDF)
                 </button>
               </div>
-
-              {/* 🖨️ Direct Print / Save Option */}
-              <button
-                type="button"
-                onClick={() => {
-                  handlePrintOrSavePdf(downloadModal.type === 'unit' ? downloadModal.unitNum : selectedUnitNum);
-                  setDownloadModal({ ...downloadModal, isOpen: false });
-                }}
-                style={{
-                  padding: '11px 18px',
-                  borderRadius: '12px',
-                  background: 'linear-gradient(90deg, #0891b2 0%, #06b6d4 100%)',
-                  color: '#fff',
-                  border: 'none',
-                  fontWeight: 800,
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  boxShadow: '0 4px 18px rgba(6, 182, 212, 0.35)',
-                  marginTop: '4px'
-                }}
-                title="Open exact authentic 2026-27 PDF ready to Print or Save"
-              >
-                <Printer size={16} /> Print or Save Exact PDF (High-Res 2026-27 Edition)
-              </button>
             </div>
           </div>
         </div>,
