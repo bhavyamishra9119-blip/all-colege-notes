@@ -55,13 +55,13 @@ export function fixAllBrokenSvgs(containerEl) {
     const svgCenterX = svgBox.x + svgBox.width / 2;
     const svgCenterY = svgBox.y + svgBox.height / 2;
 
-    // Collect filled background panel rects so text halos match local SVG card fills
+    // Collect opaque solid filled panel rects so text halos match local SVG card fills
     const bgRects = Array.from(svg.querySelectorAll('rect'))
       .map((rect) => {
         try {
           const rectBox = getElementRootRect(rect, invRootCTM);
           const fill = window.getComputedStyle(rect).fill;
-          if (!rectBox || !fill || fill === 'none' || fill === 'transparent') return null;
+          if (!rectBox || !isOpaqueRgbColor(fill)) return null;
           return { box: rectBox, fill, area: rectBox.width * rectBox.height };
         } catch {
           return null;
@@ -152,9 +152,16 @@ export function fixAllBrokenSvgs(containerEl) {
         .sort((a, b) => a.area - b.area)[0];
 
       const localHalo = enclosingRect ? enclosingRect.fill : containerBg;
+      // Lift low-contrast dark ink fills automatically whenever sitting on a dark canvas
+      if (isColorDark(localHalo)) {
+        const textFill = window.getComputedStyle(textEl).fill;
+        if (isColorDark(textFill, 0.42)) {
+          textEl.style.fill = '#e2e8f0';
+        }
+      }
       textEl.style.paintOrder = 'stroke fill';
       textEl.style.stroke = localHalo;
-      textEl.style.strokeWidth = '5px';
+      textEl.style.strokeWidth = '4px';
       textEl.style.strokeLinejoin = 'round';
       textEl.style.strokeLinecap = 'round';
 
@@ -304,4 +311,21 @@ function getEffectiveBackground(el) {
     node = node.parentElement;
   }
   return '#0f172a';
+}
+
+function isOpaqueRgbColor(colorStr) {
+  if (!colorStr || !/^rgba?\(/i.test(colorStr)) return false;
+  const nums = colorStr.match(/[\d.]+/g);
+  if (!nums || nums.length < 3) return false;
+  if (nums.length >= 4 && parseFloat(nums[3]) < 0.85) return false;
+  return true;
+}
+
+function isColorDark(colorStr, threshold = 0.35) {
+  if (!colorStr) return false;
+  const nums = colorStr.match(/[\d.]+/g);
+  if (!nums || nums.length < 3) return false;
+  const [r, g, b] = nums.slice(0, 3).map((v) => Number(v) / 255);
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum < threshold;
 }
