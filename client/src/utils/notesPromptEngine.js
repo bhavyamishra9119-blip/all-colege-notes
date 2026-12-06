@@ -140,16 +140,20 @@ $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
 - Escape currency in prose as \`\\$50\`; verify matching \`{\`/\`}\` and \`\\left\`/\`\\right\`.
 
 MERMAID SPECIFICATION (only when Visual Quota permits):
-- Allowed: \`flowchart TD\`, \`flowchart LR\`, \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`erDiagram\`.
-- Always quote flowchart node text containing spaces, colons, or parentheses: \`A["Read Input (n)"] --> B["Check: n > 0"]\`.
-- Mindmap nodes: clean 2-space indentation, plain words only.
-- Keep diagrams crisp (5–12 nodes); split complex systems into 2 focused diagrams instead of 1 tangled chart.
+- Prefer \`flowchart TD\` (top-down) over \`flowchart LR\` so diagrams fit cleanly on mobile & desktop without excessive width. Also allowed: \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`erDiagram\`.
+- Always quote flowchart node text: \`A["Read Input"] -->|"Valid"| B["Next Step"]\`.
+- Keep node labels ultra-short (**2–5 words max**, under 32 chars) and edge labels **1–3 words max**. Put detailed explanations in bullets below the diagram, NEVER inside boxes.
+- Keep diagrams crisp (5–10 nodes); split complex systems into 2 focused diagrams instead of 1 tangled chart.
 
 INLINE SVG SPECIFICATION (only when SVG is permitted AND topic needs physical/spatial drawings):
-- Use inline \`<svg viewBox="0 0 640 320" width="100%">\` ONLY for circuits, logic gates, pinouts, memory address maps, or geometric graphs (use Mermaid for software/process flows).
-- Dark-UI contrast: dark background \`#0f172a\`, bright strokes (\`#38bdf8\`, \`#a78bfa\`, \`#34d399\`, \`#f59e0b\`), light text \`fill="#f8fafc"\`. Safe vector primitives only (no scripts or external links).
+- Prefer Mermaid over inline \`<svg>\` for flowcharts, trees, architectures, and processes. Use inline \`<svg viewBox="0 0 640 340" width="100%">\` ONLY for circuits, logic gates, pinouts, memory maps, or geometry.
+- Give every \`<rect>\` generous width (\`>= 150px\` for short labels) and at least \`40px\` empty gap between adjacent boxes and labels.
+- Keep \`<text>\` labels to **1–3 short words** (\`font-size="12"\`, \`text-anchor="middle"\`, \`dominant-baseline="middle"\`). Never place two \`<text>\` elements within \`20px\` vertically of each other.
+- Dark-UI contrast: background \`#0f172a\`, bright strokes (\`#38bdf8\`, \`#a78bfa\`, \`#34d399\`, \`#f59e0b\`), light text \`fill="#f8fafc"\`. Safe vector primitives only (no scripts or external links).
 
-TABLES & CODE: Use Markdown tables when comparing 2+ items and explicit language tags on runnable code blocks (\`\`\`c, \`\`\`python, etc.).`;
+TABLES & CODE:
+- Limit Markdown comparison tables to **3–4 columns maximum** with short headers (1–3 words) and concise cells (1–2 short sentences max).
+- Use explicit language tags on runnable code blocks (\`\`\`c, \`\`\`python, etc.).`;
 
 // ----------------------------------------------------------------------------
 // 3. MATCHING SYSTEM PROMPT FOR "ASK AI TUTOR (CHAT)" TAB
@@ -158,7 +162,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
 - Verify every mathematical step, code trace, and technical claim before replying; never guess or fabricate.
 - Explain the intuition in plain English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces), block \`$$...$$\` on separate lines, never \`\\(...\\)\` or \`\\[...\\]\`, escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
-- If a Mermaid diagram clarifies the doubt, use \`flowchart TD\` / \`LR\` / \`sequenceDiagram\` with all flowchart node labels wrapped in double quotes and zero KaTeX or HTML inside diagrams.
+- If a Mermaid diagram clarifies the doubt, prefer \`flowchart TD\` with short 2–5 word labels wrapped in double quotes, 1–3 word edge labels, and zero KaTeX or HTML inside diagrams. Limit comparison tables to 3–4 compact columns.
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 

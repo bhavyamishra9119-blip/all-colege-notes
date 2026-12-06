@@ -23,21 +23,52 @@ async function getMermaid(paperMode = false) {
       startOnLoad: false,
       theme: targetTheme,
       securityLevel: 'strict',
-      fontFamily: 'Inter, system-ui, sans-serif',
+      fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      flowchart: {
+        htmlLabels: true,
+        useMaxWidth: false,
+        wrappingWidth: 200,
+        nodeSpacing: 55,
+        rankSpacing: 65,
+        padding: 18,
+        curve: 'basis'
+      },
+      sequence: {
+        useMaxWidth: false,
+        diagramMarginX: 30,
+        diagramMarginY: 20,
+        actorMargin: 60,
+        boxMargin: 14,
+        messageMargin: 40,
+        wrap: true,
+        wrapPadding: 12
+      },
+      state: {
+        useMaxWidth: false
+      },
+      er: {
+        useMaxWidth: false
+      },
       themeVariables: paperMode
         ? {
+            fontSize: '14px',
+            fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
             primaryColor: '#e0f2fe',
             primaryTextColor: '#0f172a',
             primaryBorderColor: '#0284c7',
             lineColor: '#334155',
+            edgeLabelBackground: '#ffffff',
             secondaryColor: '#f3e8ff',
             tertiaryColor: '#ecfdf5'
           }
         : {
-            primaryColor: '#0f172a',
+            fontSize: '14px',
+            fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+            primaryColor: '#1e293b',
             primaryTextColor: '#f8fafc',
-            primaryBorderColor: '#00f0ff',
-            lineColor: '#38bdf8',
+            primaryBorderColor: '#38bdf8',
+            lineColor: '#94a3b8',
+            edgeLabelBackground: '#0f172a',
             secondaryColor: '#1e1b4b',
             tertiaryColor: '#064e3b',
             background: '#070b14',
@@ -64,6 +95,104 @@ function sanitizeMarkdownHtml(rawHtml = '') {
   return DOMPurify.sanitize(rawHtml, DOMPURIFY_NOTES_CONFIG);
 }
 
+function fixInlineSvgBoxFit(containerEl) {
+  if (!containerEl) return;
+  containerEl.querySelectorAll('svg').forEach((svg) => {
+    if (
+      svg.closest('.mermaid-scroll-wrap') ||
+      svg.closest('.is-mermaid') ||
+      svg.closest('.katex') ||
+      svg.classList.contains('katex-svg')
+    ) {
+      return;
+    }
+
+    let fullBox;
+    try {
+      fullBox = svg.getBBox();
+    } catch {
+      return;
+    }
+    if (!fullBox || fullBox.width === 0 || fullBox.height === 0) return;
+
+    const rects = Array.from(svg.querySelectorAll('rect'))
+      .map((rect) => {
+        try {
+          return { el: rect, b: rect.getBBox() };
+        } catch {
+          return null;
+        }
+      })
+      .filter((r) => r && r.b.width > 20 && r.b.height > 14)
+      .filter(
+        (r) => !(r.b.width > fullBox.width * 0.85 && r.b.height > fullBox.height * 0.85)
+      );
+
+    svg.querySelectorAll('text').forEach((textEl) => {
+      let tBox;
+      try {
+        tBox = textEl.getBBox();
+      } catch {
+        return;
+      }
+      if (!tBox || tBox.width === 0) return;
+
+      const cx = tBox.x + tBox.width / 2;
+      const cy = tBox.y + tBox.height / 2;
+      const host = rects
+        .filter(({ b }) => cx >= b.x && cx <= b.x + b.width && cy >= b.y && cy <= b.y + b.height)
+        .sort((a, b) => a.b.width * a.b.height - b.b.width * b.b.height)[0];
+
+      if (!host) return;
+      const maxAllowedWidth = host.b.width - 14;
+      if (maxAllowedWidth > 20 && tBox.width > maxAllowedWidth) {
+        const currentFont =
+          parseFloat(window.getComputedStyle(textEl).fontSize) ||
+          parseFloat(textEl.getAttribute('font-size')) ||
+          13;
+        const ratio = maxAllowedWidth / tBox.width;
+        const newSize = Math.max(9.5, Math.floor(currentFont * ratio * 10) / 10);
+        textEl.setAttribute('font-size', String(newSize));
+
+        const updatedBox = textEl.getBBox();
+        if (updatedBox.width > maxAllowedWidth) {
+          textEl.setAttribute('textLength', String(Math.floor(maxAllowedWidth)));
+          textEl.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
+      }
+    });
+
+    const finalBox = svg.getBBox();
+    const pad = 24;
+    const vx = Math.floor(finalBox.x - pad);
+    const vy = Math.floor(finalBox.y - pad);
+    const vw = Math.ceil(finalBox.width + pad * 2);
+    const vh = Math.ceil(finalBox.height + pad * 2);
+
+    svg.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+    svg.setAttribute('width', '100%');
+    svg.removeAttribute('height');
+  });
+}
+
+export function fixRenderedNoteLayout(containerEl) {
+  if (!containerEl) return;
+  containerEl.querySelectorAll('table').forEach((table) => {
+    if (
+      table.parentElement?.classList.contains('table-scroll-wrap') ||
+      table.parentElement?.classList.contains('ai-table-wrap') ||
+      table.parentElement?.classList.contains('custom-table-wrap')
+    ) {
+      return;
+    }
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll-wrap';
+    table.parentNode.insertBefore(wrapper, table);
+    wrapper.appendChild(table);
+  });
+  fixInlineSvgBoxFit(containerEl);
+}
+
 const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, paperMode }) {
   const [svgHtml, setSvgHtml] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -77,6 +206,9 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
     async function renderDiagram() {
       const cleaned = repairMermaidBlock(code);
       if (!cleaned) return;
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
       const mermaid = await getMermaid(paperMode);
       const seq = ++mermaidRenderSeq;
       const renderId = `mermaid-${Date.now()}-${seq}-${paperMode ? 'p' : 'd'}`;
@@ -154,7 +286,7 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
           </div>
         ) : svgHtml ? (
           <div
-            className="ai-diagram-canvas"
+            className="ai-diagram-canvas is-mermaid"
             dangerouslySetInnerHTML={{ __html: svgHtml }}
           />
         ) : (
@@ -183,7 +315,19 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
 const SvgDiagramBlock = React.memo(function SvgDiagramBlock({ rawSvg, paperMode }) {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const canvasRef = useRef(null);
+  const modalBodyRef = useRef(null);
   const safeSvg = useMemo(() => sanitizeSvgHtml(rawSvg), [rawSvg]);
+
+  useEffect(() => {
+    fixInlineSvgBoxFit(canvasRef.current);
+  }, [safeSvg]);
+
+  useEffect(() => {
+    if (zoomOpen) {
+      fixInlineSvgBoxFit(modalBodyRef.current);
+    }
+  }, [zoomOpen, safeSvg]);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(safeSvg);
@@ -220,7 +364,7 @@ const SvgDiagramBlock = React.memo(function SvgDiagramBlock({ rawSvg, paperMode 
             </button>
           </div>
         </div>
-        <div className="ai-diagram-canvas" dangerouslySetInnerHTML={{ __html: safeSvg }} />
+        <div ref={canvasRef} className="ai-diagram-canvas is-inline-svg" dangerouslySetInnerHTML={{ __html: safeSvg }} />
       </div>
 
       {zoomOpen && (
@@ -233,7 +377,7 @@ const SvgDiagramBlock = React.memo(function SvgDiagramBlock({ rawSvg, paperMode 
                 <button type="button" onClick={() => setZoomOpen(false)}><X size={16} /></button>
               </div>
             </div>
-            <div className="ai-diagram-modal-body" dangerouslySetInnerHTML={{ __html: safeSvg }} />
+            <div ref={modalBodyRef} className="ai-diagram-modal-body is-inline-svg" dangerouslySetInnerHTML={{ __html: safeSvg }} />
           </div>
         </div>
       )}
@@ -393,10 +537,15 @@ function splitRichSegments(content = '', isStreaming = false) {
 }
 
 export default function RichNotesRenderer({ content = '', paperMode = false, isStreaming = false }) {
+  const rootRef = useRef(null);
   const segments = useMemo(() => splitRichSegments(content, isStreaming), [content, isStreaming]);
 
+  useEffect(() => {
+    fixRenderedNoteLayout(rootRef.current);
+  }, [segments]);
+
   return (
-    <div className={`rich-notes-renderer note-content ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
+    <div ref={rootRef} className={`rich-notes-renderer note-content ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
       {segments.map((seg, idx) => {
         if (seg.type === 'mermaid') {
           return <MermaidDiagramBlock key={`mmd-${idx}`} code={seg.content} paperMode={paperMode} />;
