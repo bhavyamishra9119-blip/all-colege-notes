@@ -10,6 +10,13 @@
 
 import { getApiUrl } from './cloudSync';
 import {
+  TUTOR_SYSTEM_PROMPT,
+  buildNotesPayload,
+  postProcessGeneratedNote,
+  sanitizeStreamingNote,
+  validateNoteOutput
+} from './notesPromptEngine';
+import {
   idbGetSavedNotes,
   idbSaveCustomNote,
   idbDeleteCustomNote,
@@ -26,7 +33,15 @@ export const AI_MODELS = [
   { id: 'groq::openai/gpt-oss-120b', label: 'Groq GPT-OSS 120B', badge: 'Ultra Fast', provider: 'groq' },
   { id: 'groq::llama-3.3-70b-versatile', label: 'Llama 3.3 70B (Groq)', badge: 'Balanced', provider: 'groq' },
   { id: 'mistral::codestral-latest', label: 'Mistral Codestral', badge: 'Code & CS', provider: 'mistral' },
+  { id: 'nvidia::nvidia/nemotron-3.5-lightning-30b-a3b', label: 'NVIDIA NIM Nemotron', badge: 'GPU Burst', provider: 'nvidia' },
   { id: 'openrouter::openrouter/free', label: 'OpenRouter Free', badge: 'Backup', provider: 'openrouter' }
+];
+
+export const NOTE_DOMAIN_SCOPES = [
+  { id: 'syllabus', label: 'All Syllabus', desc: 'Balanced semester textbook coverage' },
+  { id: 'academic', label: 'Academic / Papers', desc: 'Formal theorems, arXiv & IEEE rigor' },
+  { id: 'code-docs', label: 'Dev & Code Docs', desc: 'Algorithms, APIs, dry-runs & complexity' },
+  { id: 'exam-pyq', label: 'Exam PYQ Focus', desc: '7/14-mark rubrics, keywords & viva traps' }
 ];
 
 export const NOTE_STYLES = [
@@ -172,7 +187,9 @@ export function buildStudioSystemPrompt(options = {}) {
     includePyq = true,
     subject = 'General Engineering',
     unitContext = '',
-    userPromptText = ''
+    userPromptText = '',
+    domainScope = 'syllabus',
+    groundedSources = []
   } = options;
 
   const effectiveStyle = mode === 'custom-notes'
@@ -239,6 +256,32 @@ MODE: BHAVYA'S AI ASSISTANT — ACADEMIC TUTOR & NOTES ARCHITECT
     ? `\n[ATTACHED CURRICULUM CONTEXT FROM READER]\n${unitContext.slice(0, 3000)}\n`
     : '';
 
+  const scopeDirectiveMap = {
+    'academic': 'RESEARCH LENS — ACADEMIC & PEER-REVIEWED RIGOR: Emphasize formal theorems, standard textbook definitions, precise derivations, edge cases, and scholarly terminology.',
+    'code-docs': 'RESEARCH LENS — DEVELOPER & CODE DOCUMENTATION: Emphasize clean executable implementations, algorithmic trace tables, asymptotic bounds, and official engineering conventions.',
+    'exam-pyq': 'RESEARCH LENS — UNIVERSITY EXAM & PYQ FOCUS: Structure concepts for maximum exam marks (definitions, crisp subheadings, key scoring formulas, comparison tables, and common student traps).',
+    'syllabus': ''
+  };
+  const scopeBlock = scopeDirectiveMap[domainScope] ? `\n${scopeDirectiveMap[domainScope]}\n` : '';
+
+  const groundingBlock = Array.isArray(groundedSources) && groundedSources.length > 0
+    ? `\n[VERIFIED LIVE WEB & ACADEMIC GROUNDING SNIPPETS]\nCross-verify technical claims against these retrieved snippets and cite relevant source URLs inline as Markdown links where helpful (do not fabricate any URLs outside these verified sources or standard academic references):\n${groundedSources
+        .slice(0, 6)
+        .map((s, idx) => `[${idx + 1}] ${s.title} (${s.badge || 'Web'} — ${s.url}): ${String(s.snippet || '').slice(0, 260)}`)
+        .join('\n')}\n`
+    : '';
+
+  if (mode === 'fact-check') {
+    return `You are a rigorous academic fact-checker inside All College Notes.
+Subject Context: ${subject}.${groundingBlock}
+Review the supplied study notes for factual, mathematical, or algorithmic accuracy.
+Output up to 12 concise, high-impact claim checks using ONLY these prefixes at the start of lines:
+✅ VERIFIED: [concise claim/formula] — [brief verification note]
+⚠️ CAUTION: [claim needing nuance, boundary condition, or context] — [clarification]
+❌ CORRECTION: [inaccurate statement/sign/complexity] — [exact fix]
+End with a 1-line "Overall Accuracy Summary". Stay concise and strictly factual.`;
+  }
+
   return `You are "Bhavya's AI Assistant" integrated directly inside the All College Notes portal (Web & Android App).
 Active Subject: ${subject}.
 ${styleDirectives[effectiveStyle] || styleDirectives['qa-adaptive']}
@@ -248,7 +291,7 @@ ${densityInstruction}
 ${mermaidRules}
 ${mathRules}
 ${includeTables ? '- Include clean Markdown tables wherever comparing methods, complexities, pros/cons, or formulas.' : ''}
-${includePyq ? '- End custom notes with a short "University Exam & Viva Tips" section highlighting expected questions and scoring points.' : ''}
+${includePyq ? '- End custom notes with a short "University Exam & Viva Tips" section highlighting expected questions and scoring points.' : ''}${scopeBlock}${groundingBlock}
 ${contextBlock}
 Stay strictly factual, exam-accurate, and visually clean.`;
 }
@@ -264,7 +307,7 @@ function resolveGatewayUrl(path) {
 /**
  * Streams SSE tokens from Gemini REST streamGenerateContent endpoint.
  */
-async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, signal, onChunk }) {
+async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, apiParams = {}, signal, onChunk }) {
   const endpointModel = model === 'gemini-2.5-pro' ? 'gemini-2.5-pro' : 'gemini-2.5-flash';
   const basePath = `/api/gemini/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse`;
   const url = apiKey
@@ -280,8 +323,9 @@ async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, sig
     systemInstruction: { parts: [{ text: systemPrompt }] },
     contents: geminiContents,
     generationConfig: {
-      temperature: 0.3,
-      maxOutputTokens: 8192
+      temperature: apiParams.temperature ?? 0.25,
+      topP: apiParams.top_p ?? 0.9,
+      maxOutputTokens: Math.min(8192, Math.max(1800, apiParams.max_tokens || 8192))
     }
   };
 
@@ -336,12 +380,13 @@ async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, sig
 }
 
 /**
- * Streams SSE tokens from OpenAI-compatible Bhavya's AI Assistant proxy routes (Groq, Mistral, OpenRouter).
+ * Streams SSE tokens from OpenAI-compatible Bhavya's AI Assistant proxy routes (Groq, Mistral, NVIDIA, OpenRouter).
  */
-async function streamOpenAICompatibleResponse({ provider, modelName, systemPrompt, messages, apiKey, signal, onChunk }) {
+async function streamOpenAICompatibleResponse({ provider, modelName, systemPrompt, messages, apiKey, apiParams = {}, signal, onChunk }) {
   const routeMap = {
     groq: '/api/groq/openai/v1/chat/completions',
     mistral: '/api/mistral/v1/chat/completions',
+    nvidia: '/api/nvidia/chat/completions',
     openrouter: '/api/openrouter/api/v1/chat/completions'
   };
   const path = routeMap[provider];
@@ -357,6 +402,10 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
     headers['X-Title'] = 'All College Notes - Bhavya AI';
   }
 
+  // Groq free tier has an 8,000 TPM ceiling (input + output); clamp safely when routing to Groq
+  const maxAllowed = provider === 'groq' ? 5800 : 8000;
+  const effectiveMaxTokens = Math.min(maxAllowed, Math.max(1800, apiParams.max_tokens || 6144));
+
   const res = await fetch(url, {
     method: 'POST',
     headers,
@@ -370,8 +419,9 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
           content: String(m.content || '')
         }))
       ],
-      max_tokens: 6144,
-      temperature: 0.3,
+      max_tokens: effectiveMaxTokens,
+      temperature: apiParams.temperature ?? 0.25,
+      top_p: apiParams.top_p ?? 0.9,
       stream: true
     })
   });
@@ -453,10 +503,74 @@ export async function generateWithBhavyaAI({
 }) {
   const customKeys = getStoredProviderKeys();
   const lastUserText = messages.filter((m) => m.role === 'user').slice(-1)[0]?.content || '';
-  const systemPrompt = buildStudioSystemPrompt({
-    ...options,
-    userPromptText: lastUserText
-  });
+  const visualPercent = Number(options.visualRatio ?? 50);
+
+  let systemPrompt = '';
+  let effectiveMessages = messages;
+  let apiParams = { temperature: 0.25, top_p: 0.9, max_tokens: 6144 };
+
+  if (options.mode === 'custom-notes') {
+    const payload = buildNotesPayload({
+      subject: options.subject || 'General Engineering',
+      customInstructions: lastUserText,
+      styleKey: options.noteStyle || 'balanced',
+      visualPercent,
+      depthKey: options.depth || 'standard',
+      sourceMaterial: options.unitContext || '',
+      outputLanguage: options.outputLanguage || 'English',
+      diagramTypes: options.diagramTypes,
+      domainScope: options.domainScope || 'syllabus',
+      groundedSources: options.groundedSources || [],
+      advancedControls: {
+        allowMermaid: options.allowMermaid,
+        allowSvg: options.allowSvg,
+        includeMath: options.includeMath,
+        includeTables: options.includeTables,
+        includeWorkedExamples: options.includeWorkedExamples,
+        includePyqTraps: options.includePyq,
+        includeFormulaSheet: options.includeFormulaSheet,
+        includeMnemonics: options.includeMnemonics,
+        includeVivaQa: options.includeVivaQa
+      }
+    });
+    systemPrompt = payload.systemPrompt;
+    apiParams = payload.apiParams;
+    if (messages.length <= 1) {
+      effectiveMessages = [{ role: 'user', content: payload.userPrompt }];
+    } else {
+      // Multi-turn refinement: preserve conversation turn history while injecting active constraints
+      effectiveMessages = [
+        ...messages.slice(0, -1),
+        { role: 'user', content: `${lastUserText}\n\n[Keep strictly aligned with active style=${options.noteStyle || 'balanced'}, visualPercent=${visualPercent}%, KaTeX & Mermaid rules]` }
+      ];
+    }
+  } else if (options.mode === 'fact-check') {
+    systemPrompt = buildStudioSystemPrompt({
+      ...options,
+      userPromptText: lastUserText
+    });
+    apiParams = { temperature: 0.15, top_p: 0.9, max_tokens: 3000 };
+  } else {
+    // Ask AI Tutor (Chat) mode using TUTOR_SYSTEM_PROMPT + contextual hints
+    const detected = detectRequestedNoteStyle(lastUserText);
+    const contextExtra = options.unitContext
+      ? `\n\n[ATTACHED CURRICULUM CONTEXT]\n${String(options.unitContext).slice(0, 3000)}`
+      : '';
+    const styleExtra = detected
+      ? `\n\nRequested Note Format Detected: ${detected.toUpperCase()}. Match that density cleanly.`
+      : '';
+    systemPrompt = `${TUTOR_SYSTEM_PROMPT}\nActive Subject: ${options.subject || 'General Engineering'}.${styleExtra}${contextExtra}`;
+    apiParams = { temperature: 0.25, top_p: 0.9, max_tokens: 6144 };
+  }
+
+  const streamChunkHandler = onChunk
+    ? (partialRaw) => {
+        const cleaned = options.mode === 'fact-check'
+          ? partialRaw
+          : sanitizeStreamingNote(partialRaw, { visualPercent });
+        onChunk(cleaned);
+      }
+    : undefined;
 
   // Build ordered attempt chain based on selected model
   const attempts = [];
@@ -469,6 +583,8 @@ export async function generateWithBhavyaAI({
     attempts.push({ type: 'openai', provider: 'groq', model: modelId.replace('groq::', ''), key: customKeys.groq });
   } else if (modelId.startsWith('mistral::')) {
     attempts.push({ type: 'openai', provider: 'mistral', model: modelId.replace('mistral::', ''), key: '' });
+  } else if (modelId.startsWith('nvidia::')) {
+    attempts.push({ type: 'openai', provider: 'nvidia', model: modelId.replace('nvidia::', ''), key: '' });
   } else if (modelId.startsWith('openrouter::')) {
     attempts.push({ type: 'openai', provider: 'openrouter', model: modelId.replace('openrouter::', ''), key: customKeys.openrouter });
   } else {
@@ -482,46 +598,220 @@ export async function generateWithBhavyaAI({
   };
   addFallback({ type: 'openai', provider: 'groq', model: 'openai/gpt-oss-120b', key: customKeys.groq });
   addFallback({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });
+  addFallback({ type: 'openai', provider: 'nvidia', model: 'nvidia/nemotron-3.5-lightning-30b-a3b', key: '' });
   addFallback({ type: 'openai', provider: 'openrouter', model: 'openrouter/free', key: customKeys.openrouter });
 
   let lastError = null;
-  for (const attempt of attempts) {
+  let bestPartialResult = null;
+  for (let i = 0; i < attempts.length; i++) {
+    const attempt = attempts[i];
     if (signal?.aborted) {
       throw new DOMException('Aborted', 'AbortError');
     }
     try {
-      if (attempt.type === 'gemini') {
-        return await streamGeminiResponse({
-          model: attempt.model,
-          systemPrompt,
-          messages,
-          apiKey: attempt.key,
-          signal,
-          onChunk
-        });
+      const rawResult = attempt.type === 'gemini'
+        ? await streamGeminiResponse({
+            model: attempt.model,
+            systemPrompt,
+            messages: effectiveMessages,
+            apiKey: attempt.key,
+            apiParams,
+            signal,
+            onChunk: streamChunkHandler
+          })
+        : await streamOpenAICompatibleResponse({
+            provider: attempt.provider,
+            modelName: attempt.model,
+            systemPrompt,
+            messages: effectiveMessages,
+            apiKey: attempt.key,
+            apiParams,
+            signal,
+            onChunk: streamChunkHandler
+          });
+
+      const finalContent = options.mode === 'fact-check'
+        ? rawResult.content
+        : postProcessGeneratedNote(rawResult.content, { visualPercent });
+
+      if (options.mode === 'custom-notes') {
+        const validation = validateNoteOutput(finalContent);
+        if (!validation.isValid) {
+          console.warn(`Validation issue on ${attempt.provider || attempt.model}:`, validation.issues);
+          if (!bestPartialResult || finalContent.length > bestPartialResult.content.length) {
+            bestPartialResult = { content: finalContent, model: rawResult.model };
+          }
+          // Retry on next provider if output looks critically incomplete/unbalanced and fallbacks remain
+          if (i < attempts.length - 1) {
+            lastError = new Error(`Incomplete output (${validation.issues.join('; ')})`);
+            continue;
+          }
+        }
       }
-      return await streamOpenAICompatibleResponse({
-        provider: attempt.provider,
-        modelName: attempt.model,
-        systemPrompt,
-        messages,
-        apiKey: attempt.key,
-        signal,
-        onChunk
-      });
+
+      return { content: finalContent, model: rawResult.model };
     } catch (err) {
       if (err.name === 'AbortError') throw err;
       lastError = err;
-      console.warn(`Bhavya AI attempt (${attempt.provider || attempt.model}) failed:`, err.message);
+      console.warn(`Bhavya AI attempt (${attempt.provider || attempt.model}) failed (auto-cascading):`, err.message);
     }
+  }
+
+  if (bestPartialResult && bestPartialResult.content.trim().length >= 80) {
+    onChunk?.(bestPartialResult.content);
+    return bestPartialResult;
   }
 
   // Final resilient fallback to CampusNotes serverless endpoint (includes KB + Pollinations)
   try {
     const fb = await callProjectBackendFallback({ options, messages, customKeys, signal });
-    onChunk?.(fb.content);
-    return fb;
+    const cleanedFb = options.mode === 'fact-check'
+      ? fb.content
+      : postProcessGeneratedNote(fb.content, { visualPercent });
+    onChunk?.(cleanedFb);
+    return { ...fb, content: cleanedFb };
   } catch (backendErr) {
     throw lastError || backendErr;
   }
+}
+
+/**
+ * Fetches live web, Wikipedia, and arXiv grounding snippets via backend /api/web-grounding.
+ */
+export async function fetchWebGrounding(query, scope = 'syllabus', signal) {
+  const cleanQuery = String(query || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+  if (!cleanQuery) return [];
+
+  try {
+    const url = getApiUrl(`/api/web-grounding?q=${encodeURIComponent(cleanQuery)}&scope=${encodeURIComponent(scope)}`);
+    const res = await fetch(url, { signal });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data?.sources)) return data.sources;
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+  }
+
+  // Client fallback: direct Wikipedia CORS query if backend endpoint unreachable
+  try {
+    const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQuery)}&utf8=&format=json&origin=*&srlimit=3`;
+    const res = await fetch(wikiUrl, { signal });
+    if (res.ok) {
+      const data = await res.json();
+      return (data?.query?.search || []).map((h) => ({
+        title: h.title,
+        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(String(h.title || '').replace(/\s+/g, '_'))}`,
+        snippet: String(h.snippet || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+        source: 'Wikipedia',
+        badge: 'Encyclopedia',
+        tone: 'amber'
+      }));
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+  }
+  return [];
+}
+
+/**
+ * Audits generated notes claims using AI + live web/paper snippets.
+ */
+export async function factCheckNotes({
+  content,
+  topic = '',
+  subject = 'General Engineering',
+  modelId = 'auto',
+  groundedSources = [],
+  signal,
+  onChunk
+}) {
+  const safeContent = String(content || '').trim();
+  if (!safeContent) throw new Error('Generate or load notes before running fact-check.');
+
+  let activeSources = Array.isArray(groundedSources) ? groundedSources : [];
+  if (activeSources.length === 0 && topic.trim()) {
+    activeSources = await fetchWebGrounding(`${subject} ${topic}`.slice(0, 140), 'academic', signal).catch(() => []);
+  }
+
+  const res = await generateWithBhavyaAI({
+    modelId,
+    signal,
+    options: {
+      mode: 'fact-check',
+      subject,
+      groundedSources: activeSources
+    },
+    messages: [
+      {
+        role: 'user',
+        content: `Fact-check these study notes on "${topic || subject}":\n\n${safeContent.slice(0, 7000)}`
+      }
+    ],
+    onChunk
+  });
+
+  return { report: res.content, model: res.model, sources: activeSources };
+}
+
+/**
+ * Splits Markdown study notes cleanly by headings (ignoring headings inside code/mermaid fences)
+ * into interactive 16:9 revision slides.
+ */
+export function buildRevisionSlides(markdown, fallbackTitle = 'Revision Slides') {
+  if (!markdown || !markdown.trim()) return [];
+  const lines = String(markdown).split('\n');
+  const slides = [];
+  let curTitle = fallbackTitle;
+  let curLines = [];
+  let inFence = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
+      inFence = !inFence;
+    }
+
+    if (!inFence && /^#{1,3}\s+/.test(trimmed)) {
+      if (curLines.join('\n').trim().length > 0) {
+        slides.push({ title: curTitle, content: curLines.join('\n').trim() });
+        curLines = [];
+      }
+      curTitle = trimmed.replace(/^#+\s*/, '').replace(/[*`]/g, '').trim() || fallbackTitle;
+    } else {
+      curLines.push(line);
+    }
+  }
+
+  if (curLines.join('\n').trim().length > 0) {
+    slides.push({ title: curTitle, content: curLines.join('\n').trim() });
+  }
+
+  if (slides.length === 0) {
+    return [{ title: fallbackTitle, content: markdown }];
+  }
+  return slides;
+}
+
+/**
+ * Wraps generated notes with clean YAML front-matter for Obsidian & Notion import.
+ */
+export function buildNotionMarkdown(markdown, { title = 'Study Notes', subject = 'General Engineering', model = '', noteStyle = 'balanced' } = {}) {
+  const safeTitle = String(title || 'Study Notes').replace(/"/g, "'").trim();
+  const safeSubject = String(subject || 'General Engineering').replace(/"/g, "'").trim();
+  const safeModel = String(model || "Bhavya's AI Assistant").replace(/"/g, "'").trim();
+  const isoDate = new Date().toISOString().split('T')[0];
+
+  const frontMatter = `---
+title: "${safeTitle}"
+subject: "${safeSubject}"
+style: "${noteStyle}"
+engine: "${safeModel}"
+date: ${isoDate}
+tags: [college-notes, engineering, ai-study-notes]
+source: "All College Notes • Bhavya's AI Assistant"
+---
+
+`;
+  return frontMatter + String(markdown || '').trim() + '\n';
 }

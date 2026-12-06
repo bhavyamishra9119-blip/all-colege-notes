@@ -27,7 +27,14 @@ import {
   FolderOpen,
   SlidersHorizontal,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Globe,
+  ShieldCheck,
+  Presentation,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  BookMarked
 } from 'lucide-react';
 import { initialSubjects } from '../data/mockData';
 import { logUserActivity } from '../utils/activityTracker';
@@ -36,8 +43,13 @@ import RichNotesRenderer from './RichNotesRenderer';
 import {
   AI_MODELS,
   NOTE_STYLES,
+  NOTE_DOMAIN_SCOPES,
   DIAGRAM_TYPE_OPTIONS,
   generateWithBhavyaAI,
+  fetchWebGrounding,
+  factCheckNotes,
+  buildRevisionSlides,
+  buildNotionMarkdown,
   getSavedCustomNotes,
   saveCustomNote,
   deleteSavedCustomNote,
@@ -46,6 +58,7 @@ import {
   getStoredProviderKeys,
   saveStoredProviderKeys
 } from '../utils/bhavyaAiClient';
+import { STYLE_PRESETS, normalizeStyleKey } from '../utils/notesPromptEngine';
 
 const STYLE_ICONS = {
   'text-heavy': AlignLeft,
@@ -119,9 +132,15 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   const [depthScore, setDepthScore] = useState(55); // 0..100 -> concise / standard / exhaustive
   const [showAdvancedControls, setShowAdvancedControls] = useState(false);
   const [diagramTypes, setDiagramTypes] = useState(['flowchart', 'mindmap', 'sequence', 'svg-schematic']);
+  const [allowMermaid, setAllowMermaid] = useState(true);
+  const [allowSvg, setAllowSvg] = useState(true);
   const [includeMath, setIncludeMath] = useState(true);
   const [includeTables, setIncludeTables] = useState(true);
   const [includePyq, setIncludePyq] = useState(true);
+  const [includeWorkedExamples, setIncludeWorkedExamples] = useState(true);
+  const [includeFormulaSheet, setIncludeFormulaSheet] = useState(true);
+  const [includeMnemonics, setIncludeMnemonics] = useState(false);
+  const [includeVivaQa, setIncludeVivaQa] = useState(false);
 
   const depth = depthScore < 34 ? 'concise' : depthScore > 66 ? 'exhaustive' : 'standard';
   const diagramDensity = visualRatio < 30 ? 'minimal' : visualRatio >= 70 ? 'maximum' : 'standard';
@@ -135,6 +154,19 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   const [copiedOutput, setCopiedOutput] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
 
+  // DeepSearch-inspired Grounding, Domain Lens, Fact-Check & Revision Slides State
+  const [domainScope, setDomainScope] = useState('syllabus');
+  const [outputLanguage, setOutputLanguage] = useState('English');
+  const [webGroundingEnabled, setWebGroundingEnabled] = useState(false);
+  const [groundingStatus, setGroundingStatus] = useState('');
+  const [groundedSources, setGroundedSources] = useState([]);
+  const [factCheckReport, setFactCheckReport] = useState('');
+  const [isFactChecking, setIsFactChecking] = useState(false);
+  const [factCheckOpen, setFactCheckOpen] = useState(false);
+  const [factCheckError, setFactCheckError] = useState('');
+  const [slidesModalOpen, setSlidesModalOpen] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+
   // Chat State (hydrated asynchronously from IndexedDB)
   const [chatMessages, setChatMessages] = useState([DEFAULT_WELCOME_MSG]);
   const [chatHydrated, setChatHydrated] = useState(false);
@@ -146,6 +178,7 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   // Saved Library State (hydrated asynchronously from IndexedDB)
   const [savedNotes, setSavedNotes] = useState([]);
   const [savedSearch, setSavedSearch] = useState('');
+  const [savedSubjectFilter, setSavedSubjectFilter] = useState('ALL');
 
   useEffect(() => {
     let active = true;
@@ -165,12 +198,55 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   }, []);
 
   const abortRef = useRef(null);
+  const factCheckAbortRef = useRef(null);
   const chatEndRef = useRef(null);
+
+  // Abort any in-flight generation or fact-check on unmount
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+      factCheckAbortRef.current?.abort();
+    };
+  }, []);
+
+  const handleSwitchStudioTab = (nextTab) => {
+    if (nextTab === studioTab) return;
+    if (isBuilding || isChatting || isFactChecking) {
+      abortRef.current?.abort();
+      factCheckAbortRef.current?.abort();
+      setIsBuilding(false);
+      setIsChatting(false);
+      setIsFactChecking(false);
+      setGroundingStatus('');
+    }
+    setStudioTab(nextTab);
+  };
 
   const subjectOptions = useMemo(() => {
     const names = Array.from(new Set(initialSubjects.map((s) => `${s.name} (${s.code})`)));
     return ['General Engineering', ...names];
   }, []);
+
+  const slidesDeck = useMemo(
+    () => buildRevisionSlides(builderOutput, builderTopic || builderSubject),
+    [builderOutput, builderTopic, builderSubject]
+  );
+
+  // Keyboard navigation for 16:9 Revision Slides modal
+  useEffect(() => {
+    if (!slidesModalOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setSlidesModalOpen(false);
+      } else if (e.key === 'ArrowRight' && slideIndex < slidesDeck.length - 1) {
+        setSlideIndex((i) => i + 1);
+      } else if (e.key === 'ArrowLeft' && slideIndex > 0) {
+        setSlideIndex((i) => i - 1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [slidesModalOpen, slideIndex, slidesDeck.length]);
 
   // Apply external prefill (from SensoryLab, NowShowing, QuickSearchPalette)
   useEffect(() => {
@@ -202,25 +278,25 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
     }
   }, [chatMessages, studioTab]);
 
-  // Adjust smart meter positions when user picks a style preset
+  // Adjust smart meter positions & advanced controls when user picks a style preset
   const handleSelectStyle = (styleId) => {
     setNoteStyle(styleId);
-    if (styleId === 'text-heavy') {
-      setVisualRatio(15);
-      setDepthScore(90);
-    } else if (styleId === 'diagram-heavy') {
-      setVisualRatio(90);
-      setDepthScore(55);
-    } else if (styleId === 'exam-cram') {
-      setVisualRatio(35);
-      setDepthScore(18);
-    } else if (styleId === 'code-lab') {
-      setVisualRatio(55);
-      setDepthScore(60);
-    } else {
-      setVisualRatio(50);
-      setDepthScore(55);
-    }
+    const preset = STYLE_PRESETS[normalizeStyleKey(styleId)] || STYLE_PRESETS.balanced;
+    setVisualRatio(preset.defaultVisualPercent);
+    if (preset.defaultDepthKey === 'quick_cram') setDepthScore(18);
+    else if (preset.defaultDepthKey === 'exhaustive_topper') setDepthScore(90);
+    else setDepthScore(55);
+
+    const adv = preset.defaultAdvanced || {};
+    setAllowMermaid(adv.allowMermaid !== false);
+    setAllowSvg(adv.allowSvg !== false);
+    setIncludeMath(adv.includeMath !== false);
+    setIncludeTables(adv.includeTables !== false);
+    setIncludePyq(adv.includePyqTraps !== false);
+    setIncludeWorkedExamples(adv.includeWorkedExamples !== false);
+    setIncludeFormulaSheet(adv.includeFormulaSheet !== false);
+    setIncludeMnemonics(Boolean(adv.includeMnemonics));
+    setIncludeVivaQa(Boolean(adv.includeVivaQa));
   };
 
   // Sync top style card automatically when sliding the Text <-> Diagram meter
@@ -258,8 +334,11 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
 
   const handleStopGeneration = () => {
     abortRef.current?.abort();
+    factCheckAbortRef.current?.abort();
+    setGroundingStatus('');
     setIsBuilding(false);
     setIsChatting(false);
+    setIsFactChecking(false);
   };
 
   const handleBuildCustomNotes = async (overridePrompt = null) => {
@@ -272,10 +351,32 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
 
     setIsBuilding(true);
     setBuilderError('');
+    setFactCheckReport('');
+    setFactCheckOpen(false);
+    setFactCheckError('');
     if (!overridePrompt) {
       setBuilderOutput('');
+      setGroundedSources([]);
     }
     setBuilderModelUsed('');
+
+    let activeSources = groundedSources;
+    if (webGroundingEnabled && (!overridePrompt || activeSources.length === 0)) {
+      setGroundingStatus('Searching Wikipedia, arXiv & web sources...');
+      try {
+        const searchQ = `${builderSubject !== 'General Engineering' ? builderSubject + ' ' : ''}${topicText}`.slice(0, 150);
+        activeSources = await fetchWebGrounding(searchQ, domainScope, controller.signal);
+        setGroundedSources(activeSources);
+      } catch (gErr) {
+        if (gErr.name === 'AbortError') {
+          setGroundingStatus('');
+          setIsBuilding(false);
+          return;
+        }
+        activeSources = [];
+      }
+      setGroundingStatus('');
+    }
 
     const styleObj = NOTE_STYLES.find((s) => s.id === noteStyle);
     const messages = overridePrompt && builderOutput
@@ -303,10 +404,19 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
           visualRatio,
           diagramDensity,
           diagramTypes,
+          allowMermaid,
+          allowSvg,
           includeMath,
           includeTables,
           includePyq,
+          includeWorkedExamples,
+          includeFormulaSheet,
+          includeMnemonics,
+          includeVivaQa,
           subject: builderSubject,
+          domainScope,
+          outputLanguage,
+          groundedSources: activeSources,
           unitContext: attachedContext
         },
         onChunk: (partial) => setBuilderOutput(partial)
@@ -328,7 +438,42 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
         setBuilderError(err.message || 'Failed to generate notes. Please check your internet connection or try another model.');
       }
     } finally {
+      setGroundingStatus('');
       setIsBuilding(false);
+    }
+  };
+
+  const handleRunFactCheck = async () => {
+    if (!builderOutput || isBuilding || isFactChecking) return;
+    factCheckAbortRef.current?.abort();
+    const ctrl = new AbortController();
+    factCheckAbortRef.current = ctrl;
+
+    setFactCheckOpen(true);
+    setIsFactChecking(true);
+    setFactCheckError('');
+    setFactCheckReport('');
+
+    try {
+      const res = await factCheckNotes({
+        content: builderOutput,
+        topic: builderTopic,
+        subject: builderSubject,
+        modelId: selectedModel,
+        groundedSources,
+        signal: ctrl.signal,
+        onChunk: (partial) => setFactCheckReport(partial)
+      });
+      setFactCheckReport(res.report);
+      if (res.sources?.length > 0 && groundedSources.length === 0) {
+        setGroundedSources(res.sources);
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        setFactCheckError(err.message || 'Fact-check failed. Please retry.');
+      }
+    } finally {
+      setIsFactChecking(false);
     }
   };
 
@@ -413,7 +558,7 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
     }
   };
 
-  const handleSaveCurrentNote = async (contentToSave, titleHint, subjectHint, styleHint, modelHint) => {
+  const handleSaveCurrentNote = async (contentToSave, titleHint, subjectHint, styleHint, modelHint, metaOverrides = {}) => {
     if (!contentToSave?.trim()) return;
     const headingMatch = contentToSave.match(/^#+\s+(.+)$/m);
     const derivedTitle = headingMatch
@@ -424,6 +569,12 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
       title: derivedTitle,
       subject: subjectHint,
       noteStyle: styleHint,
+      visualPercent: metaOverrides.visualPercent ?? visualRatio,
+      depthScore: metaOverrides.depthScore ?? depthScore,
+      depthKey: metaOverrides.depthKey ?? depth,
+      domainScope: metaOverrides.domainScope ?? domainScope,
+      outputLanguage: metaOverrides.outputLanguage ?? outputLanguage,
+      groundedSources: metaOverrides.groundedSources ?? groundedSources,
       content: contentToSave,
       model: modelHint || "Bhavya's AI Assistant"
     });
@@ -461,6 +612,7 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   body { font-family: Inter, system-ui, sans-serif; max-width: 920px; margin: 28px auto; padding: 0 18px; line-height: 1.65; color: #0f172a; background: #ffffff; }
   h1, h2, h3, h4 { color: #0f172a; margin-top: 1.3em; }
   svg { max-width: 100%; height: auto; }
+  .ai-diagram-card, .ai-diagram-canvas { background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 10px; margin: 12px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   table { border-collapse: collapse; width: 100%; margin: 14px 0; }
   th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
   th { background: #f1f5f9; }
@@ -486,16 +638,23 @@ ${el.innerHTML}
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
 
+  const savedSubjects = useMemo(
+    () => Array.from(new Set(savedNotes.map((n) => n.subject).filter(Boolean))),
+    [savedNotes]
+  );
+
   const filteredSavedNotes = useMemo(() => {
     const q = savedSearch.toLowerCase().trim();
-    if (!q) return savedNotes;
-    return savedNotes.filter(
-      (n) =>
+    return savedNotes.filter((n) => {
+      if (savedSubjectFilter !== 'ALL' && n.subject !== savedSubjectFilter) return false;
+      if (!q) return true;
+      return (
         n.title.toLowerCase().includes(q) ||
         n.subject.toLowerCase().includes(q) ||
         n.content.toLowerCase().includes(q)
-    );
-  }, [savedNotes, savedSearch]);
+      );
+    });
+  }, [savedNotes, savedSearch, savedSubjectFilter]);
 
   return (
     <div className="section-container ai-studio-root">
@@ -551,7 +710,7 @@ ${el.innerHTML}
         <button
           type="button"
           className={`ai-studio-tab ${studioTab === 'builder' ? 'active' : ''}`}
-          onClick={() => setStudioTab('builder')}
+          onClick={() => handleSwitchStudioTab('builder')}
         >
           <Wand2 size={16} />
           <span>Custom Notes Builder</span>
@@ -559,7 +718,7 @@ ${el.innerHTML}
         <button
           type="button"
           className={`ai-studio-tab ${studioTab === 'chat' ? 'active' : ''}`}
-          onClick={() => setStudioTab('chat')}
+          onClick={() => handleSwitchStudioTab('chat')}
         >
           <Sparkles size={16} />
           <span>Ask AI Tutor (Chat)</span>
@@ -567,7 +726,7 @@ ${el.innerHTML}
         <button
           type="button"
           className={`ai-studio-tab ${studioTab === 'saved' ? 'active' : ''}`}
-          onClick={() => setStudioTab('saved')}
+          onClick={() => handleSwitchStudioTab('saved')}
         >
           <FolderOpen size={16} />
           <span>Saved Notes ({savedNotes.length})</span>
@@ -623,15 +782,28 @@ ${el.innerHTML}
             {/* Step 2: Subject & Custom Topic Prompt */}
             <div className="ai-config-block">
               <div className="ai-config-label">2. Subject & Custom Topic Instructions</div>
-              <div className="ai-input-row">
+              <div className="ai-input-row" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <select
                   className="ai-select-control"
+                  style={{ flex: '1 1 220px' }}
                   value={builderSubject}
                   onChange={(e) => setBuilderSubject(e.target.value)}
                 >
                   {subjectOptions.map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
+                </select>
+                <select
+                  className="ai-select-control"
+                  style={{ flex: '0 1 190px' }}
+                  value={outputLanguage}
+                  onChange={(e) => setOutputLanguage(e.target.value)}
+                  title="Choose Output Notes Language"
+                  aria-label="Output Notes Language"
+                >
+                  <option value="English">🌐 English (Standard)</option>
+                  <option value="Hinglish (Simple Hindi + English technical terms)">🇮🇳 Hinglish (Easy)</option>
+                  <option value="Hindi">🇮🇳 Hindi (हिंदी)</option>
                 </select>
               </div>
               <textarea
@@ -656,6 +828,34 @@ ${el.innerHTML}
                     ✨ {p.label}
                   </button>
                 ))}
+              </div>
+
+              {/* Research Lens & Live Web Grounding Controls (Ported from DeepSearch) */}
+              <div className="ai-grounding-bar">
+                <div className="ai-lens-group">
+                  <span className="ai-mini-label" style={{ margin: 0 }}>Lens:</span>
+                  {NOTE_DOMAIN_SCOPES.map((sc) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      title={sc.desc}
+                      className={`ai-pill-btn ${domainScope === sc.id ? 'active' : ''}`}
+                      onClick={() => setDomainScope(sc.id)}
+                    >
+                      {sc.label}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className={`ai-grounding-toggle ${webGroundingEnabled ? 'active' : ''}`}
+                  onClick={() => setWebGroundingEnabled((v) => !v)}
+                  title="Search Wikipedia, arXiv & Web before generating notes to ground facts and include real citations"
+                >
+                  <Globe size={14} />
+                  <span>{webGroundingEnabled ? '✓ Web & Paper Citations ON' : 'Cite Live Web & Papers'}</span>
+                </button>
               </div>
             </div>
 
@@ -798,6 +998,20 @@ ${el.innerHTML}
                       <div className="ai-pill-group" style={{ flexWrap: 'wrap' }}>
                         <button
                           type="button"
+                          className={`ai-pill-btn ${allowMermaid ? 'active' : ''}`}
+                          onClick={() => setAllowMermaid((v) => !v)}
+                        >
+                          {allowMermaid ? '✓ ' : ''}Mermaid Diagrams
+                        </button>
+                        <button
+                          type="button"
+                          className={`ai-pill-btn ${allowSvg ? 'active' : ''}`}
+                          onClick={() => setAllowSvg((v) => !v)}
+                        >
+                          {allowSvg ? '✓ ' : ''}Inline SVG Schematics
+                        </button>
+                        <button
+                          type="button"
                           className={`ai-pill-btn ${includeMath ? 'active' : ''}`}
                           onClick={() => setIncludeMath((v) => !v)}
                         >
@@ -812,10 +1026,38 @@ ${el.innerHTML}
                         </button>
                         <button
                           type="button"
+                          className={`ai-pill-btn ${includeWorkedExamples ? 'active' : ''}`}
+                          onClick={() => setIncludeWorkedExamples((v) => !v)}
+                        >
+                          {includeWorkedExamples ? '✓ ' : ''}Worked Examples
+                        </button>
+                        <button
+                          type="button"
                           className={`ai-pill-btn ${includePyq ? 'active' : ''}`}
                           onClick={() => setIncludePyq((v) => !v)}
                         >
-                          {includePyq ? '✓ ' : ''}Exam PYQs & Viva Tips
+                          {includePyq ? '✓ ' : ''}Exam PYQs & Traps
+                        </button>
+                        <button
+                          type="button"
+                          className={`ai-pill-btn ${includeFormulaSheet ? 'active' : ''}`}
+                          onClick={() => setIncludeFormulaSheet((v) => !v)}
+                        >
+                          {includeFormulaSheet ? '✓ ' : ''}Quick Formula Sheet
+                        </button>
+                        <button
+                          type="button"
+                          className={`ai-pill-btn ${includeMnemonics ? 'active' : ''}`}
+                          onClick={() => setIncludeMnemonics((v) => !v)}
+                        >
+                          {includeMnemonics ? '✓ ' : ''}Mnemonics
+                        </button>
+                        <button
+                          type="button"
+                          className={`ai-pill-btn ${includeVivaQa ? 'active' : ''}`}
+                          onClick={() => setIncludeVivaQa((v) => !v)}
+                        >
+                          {includeVivaQa ? '✓ ' : ''}Viva / Lab Q&A
                         </button>
                       </div>
                     </div>
@@ -848,7 +1090,11 @@ ${el.innerHTML}
               <div className="ai-output-toolbar no-print">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                   <span className="badge-neon" style={{ fontSize: '0.7rem' }}>
-                    {isBuilding ? '⚡ STREAMING CUSTOM NOTES...' : '✅ READY'}
+                    {groundingStatus
+                      ? `🌐 ${groundingStatus}`
+                      : isBuilding
+                        ? '⚡ STREAMING CUSTOM NOTES...'
+                        : '✅ READY'}
                   </span>
                   {builderModelUsed && (
                     <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
@@ -865,6 +1111,27 @@ ${el.innerHTML}
                   >
                     {paperMode ? <Moon size={14} /> : <Sun size={14} />}
                     <span>{paperMode ? 'Dark' : 'Paper'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSlideIndex(0);
+                      setSlidesModalOpen(true);
+                    }}
+                    disabled={!builderOutput || isBuilding || slidesDeck.length === 0}
+                    title="View notes as Interactive 16:9 Revision Slides"
+                  >
+                    <Presentation size={14} />
+                    <span>Slides</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRunFactCheck}
+                    disabled={!builderOutput || isBuilding || isFactChecking}
+                    title="Verify factual claims, formulas & complexities with AI + Web Search"
+                  >
+                    <ShieldCheck size={14} />
+                    <span>{isFactChecking ? 'Checking...' : 'Fact-Check'}</span>
                   </button>
                   <button
                     type="button"
@@ -906,6 +1173,25 @@ ${el.innerHTML}
                   </button>
                   <button
                     type="button"
+                    onClick={() =>
+                      handleExportMarkdown(
+                        buildNotionMarkdown(builderOutput, {
+                          title: builderTopic || builderSubject,
+                          subject: builderSubject,
+                          model: builderModelUsed,
+                          noteStyle
+                        }),
+                        `${builderTopic || builderSubject}_Notion`
+                      )
+                    }
+                    disabled={!builderOutput || isBuilding}
+                    title="Download Notion / Obsidian Markdown with YAML front-matter"
+                  >
+                    <BookMarked size={14} />
+                    <span>Notion</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => handleExportRenderedHtml('ai-builder-printable', builderTopic || builderSubject)}
                     disabled={!builderOutput || isBuilding}
                   >
@@ -917,6 +1203,52 @@ ${el.innerHTML}
 
               {builderError && (
                 <div className="ai-error-banner">{builderError}</div>
+              )}
+
+              {groundedSources.length > 0 && (
+                <div className="ai-sources-strip no-print">
+                  <span className="ai-sources-title">
+                    <Globe size={13} /> Verified Grounding Sources ({groundedSources.length}):
+                  </span>
+                  <div className="ai-sources-list">
+                    {groundedSources.map((src, idx) => (
+                      <a
+                        key={`${src.url}-${idx}`}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`ai-source-chip tone-${src.tone || 'slate'}`}
+                        title={src.snippet || src.title}
+                      >
+                        <span className="ai-source-badge">{src.badge || src.source}</span>
+                        <span className="ai-source-name">{src.title}</span>
+                        <ExternalLink size={11} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {factCheckOpen && (
+                <div className="ai-factcheck-panel no-print">
+                  <div className="ai-factcheck-header">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <ShieldCheck size={16} color="#fbbf24" />
+                      <strong>AI Fact-Check & Formula Verification</strong>
+                      {isFactChecking && <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Analyzing claims...</span>}
+                    </div>
+                    <button type="button" onClick={() => setFactCheckOpen(false)} title="Close Fact-Check">
+                      <X size={15} />
+                    </button>
+                  </div>
+                  {factCheckError ? (
+                    <div style={{ color: '#f87171', fontSize: '0.82rem' }}>{factCheckError}</div>
+                  ) : (
+                    <div className="ai-factcheck-body">
+                      {factCheckReport || 'Scanning definitions, formulas, and empirical claims against academic references...'}
+                    </div>
+                  )}
+                </div>
               )}
 
               <div id="ai-builder-printable" className="ai-output-body">
@@ -1114,13 +1446,26 @@ ${el.innerHTML}
             <h2 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-main)' }}>
               Saved Custom AI Notes & Diagrams
             </h2>
-            <input
-              type="text"
-              className="ai-search-input"
-              value={savedSearch}
-              onChange={(e) => setSavedSearch(e.target.value)}
-              placeholder="Search saved notes..."
-            />
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <select
+                className="ai-select-control"
+                value={savedSubjectFilter}
+                onChange={(e) => setSavedSubjectFilter(e.target.value)}
+                aria-label="Filter saved notes by subject"
+              >
+                <option value="ALL">All Subjects</option>
+                {savedSubjects.map((sub) => (
+                  <option key={sub} value={sub}>{sub}</option>
+                ))}
+              </select>
+              <input
+                type="text"
+                className="ai-search-input"
+                value={savedSearch}
+                onChange={(e) => setSavedSearch(e.target.value)}
+                placeholder="Search saved notes..."
+              />
+            </div>
           </div>
 
           {filteredSavedNotes.length === 0 ? (
@@ -1156,6 +1501,19 @@ ${el.innerHTML}
                         onClick={() => {
                           setBuilderSubject(note.subject);
                           setNoteStyle(note.noteStyle || 'balanced');
+                          if (Number.isFinite(Number(note.visualPercent))) {
+                            setVisualRatio(Number(note.visualPercent));
+                          }
+                          if (Number.isFinite(Number(note.depthScore))) {
+                            setDepthScore(Number(note.depthScore));
+                          }
+                          if (note.domainScope) {
+                            setDomainScope(note.domainScope);
+                          }
+                          if (note.outputLanguage) {
+                            setOutputLanguage(note.outputLanguage);
+                          }
+                          setGroundedSources(Array.isArray(note.groundedSources) ? note.groundedSources : []);
                           setBuilderTopic(note.title);
                           setBuilderOutput(note.content);
                           setBuilderModelUsed(note.model || "Saved Note");
@@ -1185,6 +1543,79 @@ ${el.innerHTML}
               })}
             </div>
           )}
+        </div>
+      )}
+
+      {/* Interactive 16:9 Revision Slide Deck Modal */}
+      {slidesModalOpen && slidesDeck.length > 0 && (
+        <div className="ai-diagram-modal-backdrop" onClick={() => setSlidesModalOpen(false)}>
+          <div className={`glass-panel ai-slides-modal ${paperMode ? 'paper-surface' : ''}`} onClick={(e) => e.stopPropagation()}>
+            <div className="ai-slides-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Presentation size={18} color="#00f0ff" />
+                <strong style={{ color: paperMode ? '#0f172a' : 'var(--text-main)' }}>
+                  16:9 Revision Slides
+                </strong>
+                <span className="badge-neon" style={{ fontSize: '0.7rem' }}>
+                  Slide {slideIndex + 1} / {slidesDeck.length}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={() => setSlidesModalOpen(false)}
+                style={{ padding: '4px 8px' }}
+                title="Close Slides (Esc)"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="ai-slide-stage">
+              <h2 className="ai-slide-title">
+                {slidesDeck[slideIndex]?.title}
+              </h2>
+              <div className="ai-slide-body">
+                <RichNotesRenderer
+                  content={slidesDeck[slideIndex]?.content || ''}
+                  paperMode={paperMode}
+                  isStreaming={false}
+                />
+              </div>
+            </div>
+
+            <div className="ai-slides-footer">
+              <button
+                type="button"
+                className="btn-outline ai-icon-btn"
+                disabled={slideIndex <= 0}
+                onClick={() => setSlideIndex((i) => Math.max(0, i - 1))}
+              >
+                <ChevronLeft size={16} />
+                <span>Previous</span>
+              </button>
+              <div className="ai-slide-dots">
+                {slidesDeck.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={`ai-slide-dot ${idx === slideIndex ? 'active' : ''}`}
+                    onClick={() => setSlideIndex(idx)}
+                    title={`Slide ${idx + 1}`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className="ai-primary-btn"
+                disabled={slideIndex >= slidesDeck.length - 1}
+                onClick={() => setSlideIndex((i) => Math.min(slidesDeck.length - 1, i + 1))}
+              >
+                <span>Next</span>
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

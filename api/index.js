@@ -497,6 +497,8 @@ function buildNotesBuilderSystemPrompt(opts = {}) {
   const includeTables = opts.includeTables !== false;
   const includePyq = opts.includePyq !== false;
   const subject = opts.subject || 'General Engineering';
+  const domainScope = opts.domainScope || 'syllabus';
+  const groundedSources = Array.isArray(opts.groundedSources) ? opts.groundedSources : [];
 
   const styleRules = {
     'text-heavy': `STYLE: TEXT-HEAVY EXHAUSTIVE NOTES.
@@ -531,17 +533,200 @@ CRITICAL FORMATTING RULES:
 4. STRUCTURE:
    - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}`;
 
+  const scopeRules = {
+    'academic': 'Source Focus: Academic & Research Rigor — emphasize formal theorems, peer-reviewed terminology, mathematical proofs, and standard textbook formulations.',
+    'code-docs': 'Source Focus: Developer & Implementation Docs — emphasize production algorithms, APIs, pseudocode, edge cases, complexity bounds, and memory/execution traces.',
+    'exam-pyq': 'Source Focus: University Semester Exam & PYQ High-Yield — emphasize 2-mark/7-mark/14-mark structured answers, marking-scheme keywords, diagrams, and common exam traps.',
+    'syllabus': ''
+  }[domainScope] || '';
+
+  const groundingBlock = groundedSources.length > 0
+    ? `\nRETRIEVED WEB & ACADEMIC GROUNDING SNIPPETS (use to verify facts & cite links cleanly where helpful):\n${groundedSources.slice(0, 6).map((s, i) => `[${i + 1}] ${s.title} (${s.badge || 'Web'}): ${String(s.snippet || '').slice(0, 260)} — ${s.url}`).join('\n')}`
+    : '';
+
   if (mode === 'custom-notes') {
     return `${baseRules}\n\n${styleRules[style] || styleRules.balanced}
 Depth Level: ${depth}.
 Target Balance Ratio: ${textRatio}% Written Theory/Prose vs. ${visualRatio}% Visual Diagrams/Flowcharts (Diagram Density: ${diagramDensity}). Preferred Diagram Types: ${diagramTypes}.
+${scopeRules}${groundingBlock}
 Deliver complete, self-contained custom-built study notes tailored strictly to the user's requested style, balance ratio, and topic.`;
   }
 
   return `${baseRules}
+${scopeRules}${groundingBlock}
 If the user asks for custom notes (e.g. "text heavy", "diagram heavy", "flowcharts", "cheat sheet", "code"), automatically adapt your output format to match their requested style!
 Otherwise, answer clearly with: Core Concept, Visual Diagram/Flowchart (\`\`\`mermaid or \`\`\`text), Step-by-Step Solution with KaTeX, and Exam Tip.`;
 }
+
+function classifySourceCredibility(url = '') {
+  const u = String(url).toLowerCase();
+  if (/arxiv\.org|ieee\.org|acm\.org|springer|nature\.com|science\.org|sciencedirect|doi\.org/.test(u)) {
+    return { badge: 'Peer-Reviewed', tone: 'emerald' };
+  }
+  if (/\.(edu|ac\.|university)/.test(u)) {
+    return { badge: 'Academic', tone: 'cyan' };
+  }
+  if (/\.(gov|mil)/.test(u)) {
+    return { badge: 'Government', tone: 'emerald' };
+  }
+  if (/github\.com|developer\.|docs\.|mdn|w3\.org|rfc-editor/.test(u)) {
+    return { badge: 'Official Docs', tone: 'blue' };
+  }
+  if (/wikipedia\.org/.test(u)) {
+    return { badge: 'Encyclopedia', tone: 'amber' };
+  }
+  return { badge: 'Web Source', tone: 'slate' };
+}
+
+function stripTags(str = '') {
+  return String(str).replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchMultiSourceWebGrounding(query, scope = 'syllabus') {
+  const cleanQ = String(query || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+  if (!cleanQ) return [];
+
+  const tasks = [];
+
+  // 1. Wikipedia Search API (Fast, reliable definitions & technical articles)
+  tasks.push((async () => {
+    const res = await fetchWithTimeout(
+      `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&srlimit=3`
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    const hits = data?.query?.search || [];
+    return hits.map((h) => {
+      const slug = encodeURIComponent(String(h.title || '').replace(/\s+/g, '_'));
+      const url = `https://en.wikipedia.org/wiki/${slug}`;
+      return {
+        title: h.title,
+        url,
+        snippet: stripTags(h.snippet || '').slice(0, 260),
+        source: 'Wikipedia',
+        ...classifySourceCredibility(url)
+      };
+    });
+  })());
+
+  // 2. arXiv Atom API (Academic papers & preprints)
+  tasks.push((async () => {
+    const maxArxiv = scope === 'academic' ? 4 : 2;
+    const res = await fetchWithTimeout(
+      `https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(cleanQ)}&start=0&max_results=${maxArxiv}`,
+      { headers: { 'User-Agent': 'AllCollegeNotes-ResearchGrounding/1.0' } }
+    );
+    if (!res.ok) return [];
+    const xml = await res.text();
+    const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, maxArxiv);
+    return entries.map((m) => {
+      const entry = m[1];
+      const title = stripTags(entry.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '');
+      const summary = stripTags(entry.match(/<summary>([\s\S]*?)<\/summary>/)?.[1] || '').slice(0, 260);
+      const idUrl = stripTags(entry.match(/<id>([\s\S]*?)<\/id>/)?.[1] || '');
+      if (!title || !idUrl) return null;
+      return {
+        title,
+        url: idUrl,
+        snippet: summary,
+        source: 'arXiv',
+        ...classifySourceCredibility(idUrl)
+      };
+    }).filter(Boolean);
+  })());
+
+  // 3. Bhavya's AI Assistant Search Proxy (Tavily / DuckDuckGo Instant Answer)
+  tasks.push((async () => {
+    const res = await fetchWithTimeout(`${BHAVYA_AI_GATEWAY}/api/search?q=${encodeURIComponent(cleanQ)}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    const out = [];
+    if (Array.isArray(data.results)) {
+      data.results.slice(0, 4).forEach((r) => {
+        if (r?.url && (r.title || r.snippet)) {
+          out.push({
+            title: stripTags(r.title || r.url),
+            url: r.url,
+            snippet: stripTags(r.snippet || '').slice(0, 260),
+            source: data.provider === 'tavily' ? 'Tavily Web' : 'Web',
+            ...classifySourceCredibility(r.url)
+          });
+        }
+      });
+    }
+    if (data.AbstractText && data.AbstractURL) {
+      out.push({
+        title: stripTags(data.Heading || data.AbstractSource || 'Web Reference'),
+        url: data.AbstractURL,
+        snippet: stripTags(data.AbstractText).slice(0, 260),
+        source: data.AbstractSource || 'DuckDuckGo',
+        ...classifySourceCredibility(data.AbstractURL)
+      });
+    }
+    if (Array.isArray(data.RelatedTopics)) {
+      data.RelatedTopics.slice(0, 2).forEach((t) => {
+        if (t?.FirstURL && t?.Text) {
+          out.push({
+            title: stripTags(t.Text).slice(0, 90),
+            url: t.FirstURL,
+            snippet: stripTags(t.Text).slice(0, 240),
+            source: 'DuckDuckGo',
+            ...classifySourceCredibility(t.FirstURL)
+          });
+        }
+      });
+    }
+    return out;
+  })());
+
+  const settled = await Promise.allSettled(tasks);
+  const combined = [];
+  const seenUrls = new Set();
+  for (const res of settled) {
+    if (res.status !== 'fulfilled' || !Array.isArray(res.value)) continue;
+    for (const item of res.value) {
+      if (!item?.url || seenUrls.has(item.url)) continue;
+      seenUrls.add(item.url);
+      combined.push(item);
+    }
+  }
+  return combined.slice(0, 7);
+}
+
+router.get('/web-grounding', async (req, res) => {
+  try {
+    const query = sanitizeInput(req.query.q || req.query.query || '').trim();
+    const scope = sanitizeInput(req.query.scope || 'syllabus');
+    if (!query) return res.status(400).json({ error: 'Query parameter q is required.' });
+    const sources = await fetchMultiSourceWebGrounding(query, scope);
+    return res.json({ success: true, query, scope, sources });
+  } catch (err) {
+    return res.status(500).json({ error: 'Web Grounding Error', message: err.message });
+  }
+});
+
+router.post('/web-grounding', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const query = sanitizeInput(body.q || body.query || '').trim();
+    const scope = sanitizeInput(body.scope || 'syllabus');
+    if (!query) return res.status(400).json({ error: 'Query is required.' });
+    const sources = await fetchMultiSourceWebGrounding(query, scope);
+    return res.json({ success: true, query, scope, sources });
+  } catch (err) {
+    return res.status(500).json({ error: 'Web Grounding Error', message: err.message });
+  }
+});
 
 router.post('/ai-assistant', postRateLimiter, async (req, res) => {
   try {
@@ -561,12 +746,15 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
       mode,
       noteStyle,
       depth: body.depth,
+      visualRatio: body.visualRatio,
       diagramDensity: body.diagramDensity,
       diagramTypes: body.diagramTypes,
       includeMath: body.includeMath,
       includeTables: body.includeTables,
       includePyq: body.includePyq,
-      subject
+      subject,
+      domainScope: body.domainScope,
+      groundedSources: body.groundedSources
     });
 
     const userText = prompt || String(rawMessages[rawMessages.length - 1]?.content || '');

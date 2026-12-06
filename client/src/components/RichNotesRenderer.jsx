@@ -2,9 +2,15 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { Copy, Check, Download, Maximize2, X, Code2, AlertTriangle, GitBranch } from 'lucide-react';
 import { formatMathText } from '../utils/mathRenderer';
+import {
+  DOMPURIFY_NOTES_CONFIG,
+  repairMermaidBlock,
+  safeRenderMermaid
+} from '../utils/notesPromptEngine';
 
 let mermaidLoaderPromise = null;
 let mermaidThemeInitialized = null;
+let mermaidRenderSeq = 0;
 
 async function getMermaid(paperMode = false) {
   if (!mermaidLoaderPromise) {
@@ -47,46 +53,15 @@ async function getMermaid(paperMode = false) {
   return mermaid;
 }
 
-/**
- * Normalizes common LLM Mermaid syntax quirks so diagrams render reliably.
- */
-function sanitizeMermaidCode(raw = '') {
-  let code = raw.trim();
-  // Remove accidental ```mermaid wrappers if nested
-  code = code.replace(/^```mermaid\s*/i, '').replace(/```$/i, '').trim();
-
-  // Quote unquoted flowchart labels containing parentheses/colons/slashes/math: A[Foo (bar)] -> A["Foo (bar)"]
-  const firstLine = code.split('\n')[0] || '';
-  if (/^(flowchart|graph)\b/i.test(firstLine)) {
-    code = code
-      .split('\n')
-      .map((line, idx) => {
-        if (idx === 0) return line;
-        return line.replace(/(\b[A-Za-z0-9_]+)\[([^\]"\n]+)\]/g, (_, id, label) => {
-          const clean = label.replace(/"/g, "'").replace(/<br\s*\/?>/gi, ' / ');
-          return `${id}["${clean}"]`;
-        });
-      })
-      .join('\n');
-  }
-  return code;
-}
-
 function sanitizeSvgHtml(rawSvg = '') {
   return DOMPurify.sanitize(rawSvg, {
-    USE_PROFILES: { svg: true, svgFilters: true },
-    FORBID_TAGS: ['script', 'foreignObject', 'iframe', 'object', 'embed', 'style'],
-    FORBID_ATTR: ['onload', 'onerror', 'onclick', 'onmouseover', 'onfocus', 'onmouseenter', 'xlink:href']
+    ...DOMPURIFY_NOTES_CONFIG,
+    USE_PROFILES: { svg: true, svgFilters: true }
   });
 }
 
 function sanitizeMarkdownHtml(rawHtml = '') {
-  return DOMPurify.sanitize(rawHtml, {
-    USE_PROFILES: { html: true, mathMl: true, svg: true },
-    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'input', 'textarea', 'button', 'foreignObject'],
-    FORBID_ATTR: ['onload', 'onerror', 'onclick', 'onmouseover', 'onfocus', 'onmouseenter'],
-    ALLOW_DATA_ATTR: false
-  });
+  return DOMPurify.sanitize(rawHtml, DOMPURIFY_NOTES_CONFIG);
 }
 
 const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, paperMode }) {
@@ -100,19 +75,19 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
   useEffect(() => {
     let cancelled = false;
     async function renderDiagram() {
-      const cleaned = sanitizeMermaidCode(code);
+      const cleaned = repairMermaidBlock(code);
       if (!cleaned) return;
-      try {
-        const mermaid = await getMermaid(paperMode);
-        const renderId = `${idRef.current}-${paperMode ? 'p' : 'd'}-${Date.now()}`;
-        const { svg } = await mermaid.render(renderId, cleaned);
-        if (!cancelled) {
-          setSvgHtml(svg);
+      const mermaid = await getMermaid(paperMode);
+      const seq = ++mermaidRenderSeq;
+      const renderId = `mermaid-${Date.now()}-${seq}-${paperMode ? 'p' : 'd'}`;
+      const result = await safeRenderMermaid(mermaid, renderId, cleaned);
+      if (!cancelled) {
+        if (result.ok) {
+          setSvgHtml(result.svg);
           setErrorMsg('');
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setErrorMsg(err?.message || 'Unable to parse diagram syntax');
+        } else {
+          setSvgHtml('');
+          setErrorMsg(result.error || 'Unable to parse diagram syntax');
         }
       }
     }
@@ -421,7 +396,7 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
   const segments = useMemo(() => splitRichSegments(content, isStreaming), [content, isStreaming]);
 
   return (
-    <div className={`rich-notes-renderer ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
+    <div className={`rich-notes-renderer note-content ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
       {segments.map((seg, idx) => {
         if (seg.type === 'mermaid') {
           return <MermaidDiagramBlock key={`mmd-${idx}`} code={seg.content} paperMode={paperMode} />;
