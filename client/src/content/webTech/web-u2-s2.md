@@ -30,26 +30,26 @@ Higher (must guard against SQL injection/XSS)
 ### 4. Structure of a Webpage and HTML Features
 
 
-- **### 4.1 Starting From Scratch:** What Is HTML & Its Core Features?
+### 4.1 Starting From Scratch: What Is HTML & Its Core Features?
 
 - **Full Form & Origin:** HTML (HyperText Markup Language), created by Tim Berners-Lee (1991)
 — a markup language (NOT a programming language!) that uses tags to describe webpage
 structure and hyperlinks.
 Six Core Features of HTML (Exam Standard Points):
 
-- **### 1. Simple & Human-Readable:** Uses plain English-like tags (<p>, <title>, <img>) that
+- **1. Simple & Human-Readable:** Uses plain English-like tags (<p>, <title>, <img>) that
 
 anyone can write in Notepad and view in a browser.
 
-- **### 2. Platform-Independent:** The exact same .html file opens identically on Windows, macOS,
+- **2. Platform-Independent:** The exact same .html file opens identically on Windows, macOS,
 
 Linux, Android, and iOS.
 
-- **### 3. Case-Insensitive Tags:** <BODY>, <Body>, and <body> work identically (though lowercase
+- **3. Case-Insensitive Tags:** <BODY>, <Body>, and <body> work identically (though lowercase
 
 is modern best practice).
 
-- **### 4. Hypertext Navigation:** Connects pages globally across the World Wide Web via clickable
+- **4. Hypertext Navigation:** Connects pages globally across the World Wide Web via clickable
 
 <a> hyperlinks.
 
@@ -57,7 +57,7 @@ is modern best practice).
 
 integrates with CSS (styling) and JavaScript (logic).
 
-- **### 6. Error-Tolerant Rendering:** Browsers never crash with fatal compile errors on minor markup
+- **6. Error-Tolerant Rendering:** Browsers never crash with fatal compile errors on minor markup
 
 mistakes; they gracefully render what they understand.
 Fundamentals of Web Technologies • UNIT–2: Basics of HTML
@@ -87,10 +87,10 @@ Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 > 🖼️ **Figure 5: Hierarchical Document Tree Structure of an HTML Webpage**
 
 
-- **## PART II:** HTML TAGS, LISTS, HYPERLINKS & TEXT FORMATTING
+## PART II: HTML TAGS, LISTS, HYPERLINKS & TEXT FORMATTING
 
 
-- **### 5. HTML Tags:** Header, Title, Body, and Paragraph
+- **5. HTML Tags:** Header, Title, Body, and Paragraph
 
 
 ### 5.1 Tag Anatomy & Types of HTML Tags
@@ -102,7 +102,7 @@ A Tag is a keyword enclosed in angle brackets (e.g., opening <p> and closing </p
 <p align="center">).
 Two Structural Categories of HTML Tags:
 
-- **### 1. Paired (Container) Tags:** Always have both an opening tag and a matching closing tag
+- **1. Paired (Container) Tags:** Always have both an opening tag and a matching closing tag
 
 enclosing content (e.g., <html>...</html>, <p>...</p>, <b>...</b>).
 

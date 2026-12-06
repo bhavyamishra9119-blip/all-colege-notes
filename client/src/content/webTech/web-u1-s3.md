@@ -94,7 +94,7 @@ that continuously listens on network ports (TCP Port 80 for HTTP, Port 443 for H
 processes incoming client HTTP requests, and returns formatted HTTP responses.
 - **Core Functions of a Web Server:** 
 
-- **### 1. Request Listening & Routing:** Accepts concurrent client connections and maps requested
+- **1. Request Listening & Routing:** Accepts concurrent client connections and maps requested
 
 URLs to files or server-side scripts.
 
@@ -102,11 +102,11 @@ URLs to files or server-side scripts.
 
 dynamic requests to application servers/databases.
 
-- **### 3. Security & Access Control:** Enforces HTTPS/TLS encryption, authentication, and directory
+- **3. Security & Access Control:** Enforces HTTPS/TLS encryption, authentication, and directory
 
 permissions.
 
-- **### 4. Virtual Hosting:** Hosts dozens of independent domain names (e.g., siteA.com, siteB.com)
+- **4. Virtual Hosting:** Hosts dozens of independent domain names (e.g., siteA.com, siteB.com)
 
 on a single physical server using the HTTP Host header.
 
@@ -232,12 +232,12 @@ Four Core Properties of HTTP (Frequently Tested in Exams):
 
 (browser) sending a request; the server passively waits and sends back a matching response.
 
-- **### 2. Stateless Protocol:** Each HTTP request is processed completely independently—the server
+- **2. Stateless Protocol:** Each HTTP request is processed completely independently—the server
 
 retains no memory of previous requests from the same user by default. (State such as logins
 and shopping carts is simulated using Cookies, Sessions, or Tokens.)
 
-- **### 3. Media-Independent:** Can transmit any type of payload (HTML, JSON, JPEG, MP4, PDF) as
+- **3. Media-Independent:** Can transmit any type of payload (HTML, JSON, JPEG, MP4, PDF) as
 
 long as both sides identify its format via the Content-Type MIME header (e.g., text/html,
 application/json).
@@ -252,33 +252,33 @@ multiple assets.
 
 HTTP Request Message Anatomy (4 Parts):
 
-- **### 1. Request Line:** Method <SP> Request-URI <SP> HTTP-Version (e.g., GET
+- **1. Request Line:** Method <SP> Request-URI <SP> HTTP-Version (e.g., GET
 
 /notes/unit1.html HTTP/1.1).
 
-- **### 2. Request Headers:** Key–value metadata lines (Host, User-Agent, Accept, Cookie).
+- **2. Request Headers:** Key–value metadata lines (Host, User-Agent, Accept, Cookie).
 
 
-- **### 3. Blank Line (CRLF):** Mandatory empty line separating headers from the message body.
+- **3. Blank Line (CRLF):** Mandatory empty line separating headers from the message body.
 
 
-- **### 4. Message Body (Optional):** Carries form data or JSON payload (used in POST / PUT; empty
+- **4. Message Body (Optional):** Carries form data or JSON payload (used in POST / PUT; empty
 
 in GET).
 HTTP Response Message Anatomy (4 Parts):
 
-- **### 1. Status Line:** HTTP-Version <SP> Status-Code <SP> Reason-Phrase (e.g., HTTP/1.1 200
+- **1. Status Line:** HTTP-Version <SP> Status-Code <SP> Reason-Phrase (e.g., HTTP/1.1 200
 
 OK).
 
-- **### 2. Response Headers:** Server metadata (Content-Type, Content-Length, Server, Set-
+- **2. Response Headers:** Server metadata (Content-Type, Content-Length, Server, Set-
 
 Cookie, Cache-Control).
 
-- **### 3. Blank Line (CRLF):** Mandatory separator before body.
+- **3. Blank Line (CRLF):** Mandatory separator before body.
 
 
-- **### 4. Response Body:** The actual requested resource (HTML markup, image bytes, JSON data).
+- **4. Response Body:** The actual requested resource (HTML markup, image bytes, JSON data).
 
 - **Worked Trace:** Real HTTP/1.1 Request & Response Exchange
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
@@ -299,19 +299,19 @@ HTTP/1.1 200 OK
 <html><body><h1>Unit-I Notes</h1></body></html>
 Web Browser DNS Server Web Server
 
-- **### 1. DNS Query:** www.site.edu?
+- **1. DNS Query:** www.site.edu?
 
 
-- **### 2. IP Address:** 93.184.216.34
+- **2. IP Address:** 93.184.216.34
 
 
 ### 3. TCP 3-Way Handshake (SYN / SYN-ACK / ACK)
 
 
-- **### 4. HTTP Request:** GET /index.html HTTP/1.1
+- **4. HTTP Request:** GET /index.html HTTP/1.1
 
 
-- **### 5. HTTP Response:** HTTP/1.1 200 OK + HTML Body
+- **5. HTTP Response:** HTTP/1.1 200 OK + HTML Body
 
 
 ### 6. Render HTML/CSS

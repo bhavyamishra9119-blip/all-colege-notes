@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-- **### 8. Unsupervised ML:** Introduction to Association Algorithms
+- **8. Unsupervised ML:** Introduction to Association Algorithms
 
 
 ### 8.1 What Is Association Rule Mining?
@@ -64,7 +64,7 @@ support), then ALL of its supersets MUST also be infrequent and can be pruned im
 (Saves enormous computation).
 - **4-Step Apriori Execution:** 
 
-- **### 1. Set user thresholds:** Minimum Support (min_sup) and Minimum Confidence (min_conf).
+- **1. Set user thresholds:** Minimum Support (min_sup) and Minimum Confidence (min_conf).
 
 
 ### 2. Scan database to count 1-itemsets; discard any item below min_sup to keep Frequent 1-

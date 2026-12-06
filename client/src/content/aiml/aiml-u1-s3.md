@@ -88,7 +88,7 @@ Optimization
 Lower commute times, energy
 & carbon savings
 
-- **### 7. Key AI Use Cases:** Virtual Assistants, Autonomous Systems &
+- **7. Key AI Use Cases:** Virtual Assistants, Autonomous Systems &
 
 Chatbots
 
@@ -100,7 +100,7 @@ commands, accessing device/cloud APIs, and executing multi-domain everyday tasks
 alarms, controlling smart lights, sending messages, playing music, fetching weather).
 Six-Stage End-to-End Voice Working Pipeline:
 
-- **### 1. Wake-Word Detection:** Lightweight on-device neural network listens locally for trigger phrase
+- **1. Wake-Word Detection:** Lightweight on-device neural network listens locally for trigger phrase
 
 ("Hey Siri", "Alexa").
 
@@ -114,11 +114,11 @@ parameters (Entities).
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
 
 
-- **### 4. Dialog & Skill Execution:** Calls the relevant backend service/API (Calendar, Smart Home IoT,
+- **4. Dialog & Skill Execution:** Calls the relevant backend service/API (Calendar, Smart Home IoT,
 
 Weather API).
 
-- **### 5. NLG (Response Formulation):** Composes a concise natural-language confirmation sentence.
+- **5. NLG (Response Formulation):** Composes a concise natural-language confirmation sentence.
 
 
 ### 6. TTS (Text-to-Speech Synthesis): Converts the text reply into human-like spoken audio.
@@ -133,11 +133,11 @@ making real-time safety-critical decisions, and executing physical motion withou
 human intervention.
 Four-Stage Autonomous Control Loop (Sense → Perceive → Plan → Act):
 
-- **### 1. Sense (Sensor Fusion):** Combines complementary sensors—Cameras (colors/signs), LiDAR
+- **1. Sense (Sensor Fusion):** Combines complementary sensors—Cameras (colors/signs), LiDAR
 
 (precise 3D laser depth map), Radar (speed in fog/rain), and GPS/IMU (localization).
 
-- **### 2. Perceive (World Modeling):** Deep Learning CV detects lanes, traffic lights, pedestrians, and
+- **2. Perceive (World Modeling):** Deep Learning CV detects lanes, traffic lights, pedestrians, and
 
 predicts other vehicles' trajectories.
 
@@ -145,7 +145,7 @@ predicts other vehicles' trajectories.
 
 and velocity profile in real time.
 
-- **### 4. Act (Control Execution):** Sends smooth continuous electrical signals to physical actuators
+- **4. Act (Control Execution):** Sends smooth continuous electrical signals to physical actuators
 
 (steering motor, throttle, hydraulic brakes).
 SAE Six Levels of Driving Autonomy (Exam Bonus Fact): Level 0 (No Automation) → Level 1

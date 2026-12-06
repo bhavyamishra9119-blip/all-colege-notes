@@ -13,20 +13,20 @@ break;
 }
 Strict Rules of switch in C (High-Yield Exam Questions):
 
-- **### 1. Integral Expression Only:** The switch expression MUST evaluate to an int, char, or
+- **1. Integral Expression Only:** The switch expression MUST evaluate to an int, char, or
 
 short/long integer. float, double, and strings are strictly illegal.
 
-- **### 2. Constant Case Labels:** Every case label must be a compile-time constant expression (e.g.,
+- **2. Constant Case Labels:** Every case label must be a compile-time constant expression (e.g.,
 
 - **case 1:** , case 'A':, case 2+3:). Variables (case x:) and relational expressions (case
 x > 5:) are illegal.
 
-- **### 3. Unique Case Values:** No two case labels inside the same switch can have duplicate
+- **3. Unique Case Values:** No two case labels inside the same switch can have duplicate
 
 values.
 
-- **### 4. Fall-Through Mechanism:** If break; is omitted at the end of a matched case, execution
+- **4. Fall-Through Mechanism:** If break; is omitted at the end of a matched case, execution
 
 falls through and sequentially executes all subsequent case bodies (and even default)
 without checking their labels until a break or } is hit. This can be intentionally used to group
@@ -166,14 +166,14 @@ prints Largest = 29
 as a specified test condition remains True.
 Four Essential Components of Every Well-Formed Loop:
 
-- **### 1. Initialization:** Sets the starting state of the loop control variable (executes once).
+- **1. Initialization:** Sets the starting state of the loop control variable (executes once).
 
 
-- **### 2. Test Condition:** Boolean expression checked every iteration to decide whether to repeat or
+- **2. Test Condition:** Boolean expression checked every iteration to decide whether to repeat or
 
 terminate.
 
-- **### 3. Loop Body:** The statements executed during each pass (iteration).
+- **3. Loop Body:** The statements executed during each pass (iteration).
 
 
 ### 4. Update (Increment/Decrement): Modifies the loop variable so the condition eventually

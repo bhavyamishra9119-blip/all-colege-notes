@@ -59,7 +59,7 @@ Google Drive).
 integration of five essential components: Hardware, Software, Connectivity/ISP, Communication
 Protocols, and Addressing Systems (IP, DNS, URL).
 
-- **### 1. Hardware Requirements:** 
+### 1. Hardware Requirements:
 
 - **Client Computing Device:** Desktop PC, laptop, tablet, or smartphone equipped with a
 processor, RAM, and display.
@@ -72,7 +72,7 @@ back to digital bits.
 Router / Access Point: Directs IP packets between a local network (LAN) and the wider
 Internet (WAN), allowing multiple devices to share a single connection via Wi-Fi or Ethernet.
 
-- **### 2. Software Requirements:** 
+### 2. Software Requirements:
 
 Operating System with TCP/IP Network Stack: Manages network interfaces, sockets, and
 packet routing (Windows, Linux, macOS, Android, iOS).
@@ -217,21 +217,21 @@ retrieve, parse, and display resources (HTML documents, CSS stylesheets, JavaScr
 images, videos) hosted on the World Wide Web.
 Step-by-Step Working Mechanism of a Web Browser:
 
-- **### 1. URL Entry:** The user types a URL (or clicks a hyperlink) in the address bar.
+- **1. URL Entry:** The user types a URL (or clicks a hyperlink) in the address bar.
 
 
-- **### 2. DNS Resolution:** Browser checks local cache and queries a DNS server to resolve the domain
+- **2. DNS Resolution:** Browser checks local cache and queries a DNS server to resolve the domain
 
 name into a numeric IP address.
 
-- **### 3. Connection Establishment:** Opens a TCP connection (plus TLS handshake for HTTPS) to
+- **3. Connection Establishment:** Opens a TCP connection (plus TLS handshake for HTTPS) to
 
 the target Web Server's IP and port (80 or 443).
 
-- **### 4. HTTP Request:** Sends a formatted HTTP request (typically GET) asking for the resource.
+- **4. HTTP Request:** Sends a formatted HTTP request (typically GET) asking for the resource.
 
 
-- **### 5. HTTP Response Receipt:** Receives HTML/CSS/JS/media payload from the server.
+- **5. HTTP Response Receipt:** Receives HTML/CSS/JS/media payload from the server.
 
 
 ### 6. Parsing & Rendering Pipeline: Builds the DOM Tree (from HTML) and CSSOM Tree (from
@@ -239,23 +239,23 @@ the target Web Server's IP and port (80 or 443).
 CSS), merges them into a Render Tree, computes element geometry (Layout / Reflow), and
 draws pixels on screen (Painting).
 
-- **### 7. Script Execution:** Executes embedded/linked JavaScript via the JS Engine to handle
+- **7. Script Execution:** Executes embedded/linked JavaScript via the JS Engine to handle
 
 interactivity.
 Seven Core Architectural Components of a Modern Web Browser:
 
-- **### 1. User Interface (UI):** Address bar, back/forward/refresh buttons, tabs, and bookmarks—
+- **1. User Interface (UI):** Address bar, back/forward/refresh buttons, tabs, and bookmarks—
 
 everything except the main webpage viewport.
 
-- **### 2. Browser Engine:** Coordinates actions between the UI and the Rendering Engine.
+- **2. Browser Engine:** Coordinates actions between the UI and the Rendering Engine.
 
 
-- **### 3. Rendering Engine:** Parses HTML and CSS and paints visual content on screen (e.g., Blink,
+- **3. Rendering Engine:** Parses HTML and CSS and paints visual content on screen (e.g., Blink,
 
 Gecko, WebKit).
 
-- **### 4. Networking Layer:** Handles HTTP/HTTPS requests, DNS lookups, TLS encryption, and
+- **4. Networking Layer:** Handles HTTP/HTTPS requests, DNS lookups, TLS encryption, and
 
 response caching.
 
@@ -263,10 +263,10 @@ response caching.
 
 SpiderMonkey).
 
-- **### 6. UI Backend:** Draws native OS widgets (scrollbars, dropdowns, windows).
+- **6. UI Backend:** Draws native OS widgets (scrollbars, dropdowns, windows).
 
 
-- **### 7. Data Persistence (Storage):** Manages client-side data—Cookies (small server-linked key-
+- **7. Data Persistence (Storage):** Manages client-side data—Cookies (small server-linked key-
 
 value pairs for sessions), Browser Cache (stores static files locally to speed up repeat visits),
 LocalStorage, and IndexedDB.

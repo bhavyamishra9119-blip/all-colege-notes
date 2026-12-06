@@ -8,11 +8,11 @@ this?"
 "What is the house price?" / "How many
 units sold?"
 
-- **## PART III:** UNSUPERVISED MACHINE LEARNING (CLUSTERING &
+## PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING &
 
 ASSOCIATION)
 
-- **### 7. Unsupervised ML:** Introduction to Clustering Algorithms
+- **7. Unsupervised ML:** Introduction to Clustering Algorithms
 
 
 ### 7.1 What Is Clustering?
@@ -33,7 +33,7 @@ A. K-Means Clustering (Centroid / Partition-Based — Most Famous)
 center called a Centroid (μk).
 Step-by-Step K-Means Algorithm (Memorize These 5 Steps!):
 
-- **### 1. Step 1 — Choose K:** Decide the desired number of clusters K (often chosen using the Elbow
+- **1. Step 1 — Choose K:** Decide the desired number of clusters K (often chosen using the Elbow
 
 Method, plotting Within-Cluster Sum of Squares [WCSS] vs. K and picking the sharp "elbow"
 bend).
@@ -41,15 +41,15 @@ bend).
 ### 2. Step 2 — Initialize Centroids: Randomly pick K starting points as initial cluster centroids.
 
 
-- **### 3. Step 3 — Assignment Step:** Calculate Euclidean distance from every data point to all K
+- **3. Step 3 — Assignment Step:** Calculate Euclidean distance from every data point to all K
 
 centroids and assign each point to its nearest centroid.
 
-- **### 4. Step 4 — Update Step:** Recompute each cluster’s centroid as the exact mathematical mean
+- **4. Step 4 — Update Step:** Recompute each cluster’s centroid as the exact mathematical mean
 
 (average) of all points assigned to it.
 
-- **### 5. Step 5 — Convergence Check:** Repeat Steps 3 & 4 until centroids stop moving (or
+- **5. Step 5 — Convergence Check:** Repeat Steps 3 & 4 until centroids stop moving (or
 
 assignments no longer change).
 - **Strengths & Limits:** Very fast and scalable, but requires choosing K upfront, struggles with non-
@@ -120,7 +120,7 @@ Spatial maps, GPS hotspots,
 anomaly detection
 
 
-- **### 8. Unsupervised ML:** Introduction to Association Algorithms
+- **8. Unsupervised ML:** Introduction to Association Algorithms
 
 
 ### 8.1 What Is Association Rule Mining?

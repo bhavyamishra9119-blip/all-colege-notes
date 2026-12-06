@@ -29,7 +29,7 @@ red, teal, navy, white, black
 0 to 255)
 rgb(255, 0, 0) (Red), rgb(0, 128, 128) (Teal)
 
-- **## PART III:** PAGE LAYOUTS, IMAGES, IMAGE MAPPING AND FRAMES
+## PART III: PAGE LAYOUTS, IMAGES, IMAGE MAPPING AND FRAMES
 
 
 ### 9. Page Layouts in HTML
@@ -123,7 +123,7 @@ SVG (.svg) Vector XML; Infinitely scalable Sharp icons, charts & responsive logo
 ### 11. Image Mapping
 
 
-- **### 11.1 Starting From Scratch:** What Is an Image Map?
+### 11.1 Starting From Scratch: What Is an Image Map?
 
 - **Definition:** An Image Map is a single image divided into multiple clickable geometric regions
 (hotspots), where clicking each different region navigates to a different destination URL (e.g.,

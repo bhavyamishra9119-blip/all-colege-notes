@@ -6,7 +6,7 @@ Four Categories of Programming Errors:
 
 misspelled keyword pritnf, unmatched braces). Caught immediately by the compiler.
 
-- **### 2. Linker Errors:** Occur when the compiler accepts the code, but the linker cannot locate a
+- **2. Linker Errors:** Occur when the compiler accepts the code, but the linker cannot locate a
 
 referenced function definition (e.g., typing Main() instead of main(), or omitting -lm for
 <math.h> on Linux GCC).
@@ -16,7 +16,7 @@ referenced function definition (e.g., typing Main() instead of main(), or omitti
 (e.g., division by zero 10 / 0, out-of-bounds memory access, stack overflow from infinite
 recursion).
 
-- **### 4. Logical (Semantic) Errors:** Hardest to detect—the program runs to completion without
+- **4. Logical (Semantic) Errors:** Hardest to detect—the program runs to completion without
 
 crashing, but produces the wrong answer due to flawed reasoning (e.g., writing area = r *
 r; forgetting 3.14159, or using < instead of <=).

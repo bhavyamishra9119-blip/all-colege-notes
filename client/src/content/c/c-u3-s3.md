@@ -53,7 +53,7 @@ extern RAM (Data/BSS) Zero (0) Global across all linked files Entire program exe
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming
 
 
-- **## PART II:** FUNCTIONS, BUILT-IN STRING FUNCTIONS, RECURSION & MACROS
+## PART II: FUNCTIONS, BUILT-IN STRING FUNCTIONS, RECURSION & MACROS
 
 
 ### 5. Concepts of Library Functions & Built-in String Functions
@@ -120,7 +120,7 @@ in s1
 Checks if "cat" is in
 "scatter"
 
-- **### 6. User-Defined Functions:** Prototypes, Definition, Calling & Parameter
+- **6. User-Defined Functions:** Prototypes, Definition, Calling & Parameter
 
 Passing
 

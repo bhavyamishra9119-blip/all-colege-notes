@@ -74,7 +74,7 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 ### 7. Recursive Functions
 
 
-- **### 7.1 Starting From Scratch:** How Recursion Works
+### 7.1 Starting From Scratch: How Recursion Works
 
 - **Definition:** A recursive function is a function that calls itself (directly or indirectly) to break a
 complex problem down into smaller, identical sub-problems.

@@ -40,14 +40,14 @@ via *(*(p + i) + j).
 p[1], p[2]). Ideal for storing variable-length strings (char *names[3] = {"CSE", "ECE",
 "AI"};).
 
-- **### 1. Pointer to Array:** int (*p)[3]
+- **1. Pointer to Array:** int (*p)[3]
 
 p (1 ptr) 10 20 30
 Single 12-byte Array Block
 p + 1 jumps by 12 bytes (3 × 4)
 sizeof(p) = 4/8 bytes (1 pointer)
 
-- **### 2. Array of Pointers:** int *p[3]
+- **2. Array of Pointers:** int *p[3]
 
 p[0]
 p[1]

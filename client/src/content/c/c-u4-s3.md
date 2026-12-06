@@ -43,11 +43,11 @@ inside loops via cls[i].roll and cls[i].cgpa.
 
 Passing Structures to Functions (3 Methods):
 
-- **### 1. Individual Members:** printRoll(s1.roll); — behaves like passing standard primitive
+- **1. Individual Members:** printRoll(s1.roll); — behaves like passing standard primitive
 
 arguments.
 
-- **### 2. Whole Structure by Value:** void display(struct Student s); — copies all bytes onto the
+- **2. Whole Structure by Value:** void display(struct Student s); — copies all bytes onto the
 
 stack; protects original data but adds memory/CPU overhead for large structs.
 

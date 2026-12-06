@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-- **### 5. No Keywords:** A variable name cannot be any of C's 32 standard reserved keywords (such as
+- **5. No Keywords:** A variable name cannot be any of C's 32 standard reserved keywords (such as
 
 int, if, else, for, while, switch, return, break, float, void).
 
@@ -104,17 +104,17 @@ Right Shift (x >> n): Shifts bits right by n positions, discarding rightmost bit
 integer division ⌊x / 2n⌋.
 - **Worked Bitwise Numerical:** Let 8-bit integers a = 12 (000011002) and b = 10 (000010102):
 
-- **### 1. Bitwise AND (a & b):** 00001100 & 00001010 = 000010002 = 8 (bit is 1 only if both bits are
+- **1. Bitwise AND (a & b):** 00001100 & 00001010 = 000010002 = 8 (bit is 1 only if both bits are
 
 1).
 
-- **### 2. Bitwise OR (a | b):** 00001100 | 00001010 = 000011102 = 14 (bit is 1 if either bit is 1).
+- **2. Bitwise OR (a | b):** 00001100 | 00001010 = 000011102 = 14 (bit is 1 if either bit is 1).
 
 
-- **### 3. Bitwise XOR (a ^ b):** 00001100 ^ 00001010 = 000001102 = 6 (bit is 1 if bits differ).
+- **3. Bitwise XOR (a ^ b):** 00001100 ^ 00001010 = 000001102 = 6 (bit is 1 if bits differ).
 
 
-- **### 4. Bitwise NOT (~a):** Flips all bits (1's complement). For signed 2's complement integer, formula
+- **4. Bitwise NOT (~a):** Flips all bits (1's complement). For signed 2's complement integer, formula
 
 is ~x = −(x + 1) → ~12 = −13.
 
@@ -178,13 +178,13 @@ Worked Step-by-Step Expression Evaluation Numericals
 ### 1. Rank 3 (*, /, %, L → R): First compute 20 * 3 = 60 → 10 + 60 - 8 / 4 % 3.
 
 
-- **### 2. Next Rank 3 (L → R):** Compute 8 / 4 = 2 → 10 + 60 - 2 % 3.
+- **2. Next Rank 3 (L → R):** Compute 8 / 4 = 2 → 10 + 60 - 2 % 3.
 
 
-- **### 3. Next Rank 3 (L → R):** Compute 2 % 3 = 2 → 10 + 60 - 2.
+- **3. Next Rank 3 (L → R):** Compute 2 % 3 = 2 → 10 + 60 - 2.
 
 
-- **### 4. Rank 4 (+, -, L → R):** Compute 10 + 60 = 70, then 70 - 2 = 68.
+- **4. Rank 4 (+, -, L → R):** Compute 10 + 60 = 70, then 70 - 2 = 68.
 
 
 ### 5. Rank 14 (=): Final answer res = 68.
@@ -192,7 +192,7 @@ Worked Step-by-Step Expression Evaluation Numericals
 Numerical 2 (Mixed Arithmetic, Relational & Logical): Given x = 5, y = 10, z = 15,
 evaluate ans = x < y && y == z || x + y == z
 
-- **### 1. Rank 4 (+):** Compute x + y = 5 + 10 = 15 → 5 < 10 && 10 == 15 || 15 == 15.
+- **1. Rank 4 (+):** Compute x + y = 5 + 10 = 15 → 5 < 10 && 10 == 15 || 15 == 15.
 
 
 ### 2. Rank 6 (<): Compute 5 < 10 = 1 → 1 && 10 == 15 || 15 == 15.
@@ -201,10 +201,10 @@ evaluate ans = x < y && y == z || x + y == z
 ### 3. Rank 7 (==, L → R): Compute 10 == 15 = 0 and 15 == 15 = 1 → 1 && 0 || 1.
 
 
-- **### 4. Rank 11 (&& beats ||):** Compute 1 && 0 = 0 → 0 || 1.
+- **4. Rank 11 (&& beats ||):** Compute 1 && 0 = 0 → 0 || 1.
 
 
-- **### 5. Rank 12 (||):** Compute 0 || 1 = 1 → Final answer ans = 1 (True).
+- **5. Rank 12 (||):** Compute 0 || 1 = 1 → Final answer ans = 1 (True).
 
 
 ### 1.6 Type Conversion (Implicit and Explicit)

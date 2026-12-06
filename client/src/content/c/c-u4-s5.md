@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-- **### 4. Safety Rule:** Capture return in a temporary pointer (tmp = realloc(p, ...); if (tmp) p =
+- **4. Safety Rule:** Capture return in a temporary pointer (tmp = realloc(p, ...); if (tmp) p =
 
 tmp;) so a NULL failure never loses p (preventing a Memory Leak). Always end with
 free(p); p = NULL;.

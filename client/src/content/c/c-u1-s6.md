@@ -17,7 +17,7 @@ by 4 spaces and align closing braces with the opening header.
 document program logic, formulas, or assumptions. Stripped completely by the
 preprocessor/compiler—they consume zero memory and add zero runtime overhead.
 
-- **### 1. Single-Line Comment (C99+):** Starts with // and extends to the end of the current line
+- **1. Single-Line Comment (C99+):** Starts with // and extends to the end of the current line
 
 (e.g., // Convert Celsius to Fahrenheit).
 

@@ -8,7 +8,7 @@ Modular Programming
 Functions, User-Defined Functions, Parameter Passing, Recursion, Macros, and Modular Procedure-Based
 Design.
 
-- **## PART I:** Arrays & Strings
+## PART I: Arrays & Strings
 
 1. 1D & 2D Arrays
 (Decl. & Init.)
@@ -22,7 +22,7 @@ Design.
 ### 4. Storage Classes (4)
 
 
-- **## PART II:** Functions
+## PART II: Functions
 
 
 ### 5. Library & String Fns
@@ -38,7 +38,7 @@ Design.
 ### 8. Preprocessor Macros
 
 
-- **## PART III:** Modularity
+## PART III: Modularity
 
 
 ### 9. Modular Programming
@@ -53,14 +53,14 @@ Design.
 > 🖼️ **Figure 1: Complete Syllabus Roadmap of Unit–3 (Data Handling & Modular Programming in C)**
 
 
-- **## PART I:** ARRAYS, SEARCHING & SORTING, STRINGS AND STORAGE
+## PART I: ARRAYS, SEARCHING & SORTING, STRINGS AND STORAGE
 
 CLASSES
 
 ### 1. Concepts of Arrays (1D & 2D), Declaration & Initialization
 
 
-- **### 1.1 Starting From Scratch:** What Is an Array?
+### 1.1 Starting From Scratch: What Is an Array?
 
 - **Definition:** An array is a derived data structure that stores a fixed-size, ordered collection of
 elements of the exact same data type (homogeneous) inside contiguous (side-by-side)

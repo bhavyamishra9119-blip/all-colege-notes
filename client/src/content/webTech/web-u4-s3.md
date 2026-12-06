@@ -3,7 +3,7 @@
 - **Repeating Radial:** repeating-radial-gradient(circle, #1b365d 0, #0f766e 15px)
 creates concentric rings.
 
-- **### 3. Conic Gradients:** Color transitions sweep rotationally around a center point (like a pie chart or
+- **3. Conic Gradients:** Color transitions sweep rotationally around a center point (like a pie chart or
 
 - **color wheel):** conic-gradient(from 0deg at center, red, yellow, green, blue, red).
 Linear Angle Compass
@@ -41,27 +41,27 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 ### 5. Creating Boxes and Columns using CSS
 
 
-- **### 5.1 Creating Boxes:** The CSS Box Model
+### 5.1 Creating Boxes: The CSS Box Model
 
 - **Fundamental Concept:** In CSS layout, every HTML element generates a rectangular box
 consisting of four concentric layers from innermost to outermost: Content → Padding → Border
 → Margin.
 
-- **### 1. Content Area:** Holds actual text, images, or child elements. Controlled by width, height,
+- **1. Content Area:** Holds actual text, images, or child elements. Controlled by width, height,
 
 min-width, max-width, min-height, max-height, and overflow (visible, hidden, scroll,
 auto).
 
-- **### 2. Padding:** Transparent inner cushion between Content and Border; inherits the element's
+- **2. Padding:** Transparent inner cushion between Content and Border; inherits the element's
 
 background color/image. Cannot be negative.
 
-- **### 3. Border:** Visible perimeter surrounding Padding and Content. Controlled via border-width,
+- **3. Border:** Visible perimeter surrounding Padding and Content. Controlled via border-width,
 
 border-style (solid, dashed, dotted, double, groove, ridge, inset, outset, none),
 border-color, and border-radius (rounds corners; 50% on a square yields a circle).
 
-- **### 4. Margin:** Transparent outer buffer separating the element from neighboring elements. Can be
+- **4. Margin:** Transparent outer buffer separating the element from neighboring elements. Can be
 
 - **negative, and supports margin:** 0 auto; to horizontally center a block element with a defined
 width.
@@ -124,11 +124,11 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
 Box Model Exact Dimension Equations (Exam-Critical):
 
-- **### 1. Standard (box-sizing:** content-box): Total Rendered Width = width + PL + PR + BL +
+- **1. Standard (box-sizing:** content-box): Total Rendered Width = width + PL + PR + BL +
 
 BR
 
-- **### 2. Border-Box (box-sizing:** border-box): Total Rendered Width = width;   Actual
+- **2. Border-Box (box-sizing:** border-box): Total Rendered Width = width;   Actual
 
 Content Width = width − (PL + PR + BL + BR)
 
@@ -139,16 +139,16 @@ Content Width = width − (PL + PR + BL + BR)
 - **solid navy; margin:** 10px 25px;. Calculate total visible width, total visible height, and total
 horizontal space occupied under (a) content-box and (b) border-box.
 
-- **### 1. Extract Side Values:** PT=PB=15px, PL=PR=20px; Ball=5px; MT=MB=10px, ML=MR=25px.
+- **1. Extract Side Values:** PT=PB=15px, PL=PR=20px; Ball=5px; MT=MB=10px, ML=MR=25px.
 
 
-- **### 2. Case (a) box-sizing:** content-box:
+- **2. Case (a) box-sizing:** content-box:
 
 Visible Width = 300 + 20 + 20 + 5 + 5 = 350px.
 Visible Height = 150 + 15 + 15 + 5 + 5 = 190px.
 Total Horizontal Space (incl. margin) = 350 + 25 + 25 = 400px.
 
-- **### 3. Case (b) box-sizing:** border-box:
+- **3. Case (b) box-sizing:** border-box:
 
 Visible Width = 300px; Actual Content Width = 300 − (20 + 20 + 5 + 5) = 250px.
 Visible Height = 150px; Actual Content Height = 150 − (15 + 15 + 5 + 5) = 110px.

@@ -24,15 +24,15 @@ functions.
 - **Driver File (main.c):** Includes "math_utils.h" and orchestrates overall execution.
 Five Major Advantages of Modular Programming:
 
-- **### 1. Code Reusability:** Write a well-tested function once and call it across multiple places or future
+- **1. Code Reusability:** Write a well-tested function once and call it across multiple places or future
 
 projects.
 
-- **### 2. Easier Debugging & Testing:** Bugs are isolated inside one small function rather than hidden
+- **2. Easier Debugging & Testing:** Bugs are isolated inside one small function rather than hidden
 
 across thousands of lines.
 
-- **### 3. Parallel Teamwork:** Different engineers can build separate modules simultaneously without
+- **3. Parallel Teamwork:** Different engineers can build separate modules simultaneously without
 
 stepping on each other’s code.
 
@@ -40,7 +40,7 @@ stepping on each other’s code.
 
 module.
 
-- **### 5. Information Hiding:** Callers only need to know what a function takes and returns, not its
+- **5. Information Hiding:** Callers only need to know what a function takes and returns, not its
 
 internal mechanics.
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming

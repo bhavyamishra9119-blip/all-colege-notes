@@ -73,13 +73,13 @@ Recursion
 Hard to debug; cannot be recursive Easy to step through; supports
 recursion
 
-- **## PART III:** MODULAR PROGRAMMING & PROCEDURE-BASED DESIGN
+## PART III: MODULAR PROGRAMMING & PROCEDURE-BASED DESIGN
 
 
 ### 9. Concept of Modularity, Functions & Procedure-Based Design
 
 
-- **### 9.1 Starting From Scratch:** What Is Modular Programming?
+### 9.1 Starting From Scratch: What Is Modular Programming?
 
 - **Definition:** Modular Programming is a software engineering discipline that breaks a large,
 complex problem into small, independent, self-contained, and reusable sub-programs called
@@ -128,15 +128,15 @@ functions.
 - **Driver File (main.c):** Includes "math_utils.h" and orchestrates overall execution.
 Five Major Advantages of Modular Programming:
 
-- **### 1. Code Reusability:** Write a well-tested function once and call it across multiple places or future
+- **1. Code Reusability:** Write a well-tested function once and call it across multiple places or future
 
 projects.
 
-- **### 2. Easier Debugging & Testing:** Bugs are isolated inside one small function rather than hidden
+- **2. Easier Debugging & Testing:** Bugs are isolated inside one small function rather than hidden
 
 across thousands of lines.
 
-- **### 3. Parallel Teamwork:** Different engineers can build separate modules simultaneously without
+- **3. Parallel Teamwork:** Different engineers can build separate modules simultaneously without
 
 stepping on each other’s code.
 
@@ -144,7 +144,7 @@ stepping on each other’s code.
 
 module.
 
-- **### 5. Information Hiding:** Callers only need to know what a function takes and returns, not its
+- **5. Information Hiding:** Callers only need to know what a function takes and returns, not its
 
 internal mechanics.
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming

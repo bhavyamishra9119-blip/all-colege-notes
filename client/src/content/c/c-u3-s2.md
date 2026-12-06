@@ -101,7 +101,7 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 ### 3. String Handling & String Storage in C
 
 
-- **### 3.1 Starting From Scratch:** How Strings Work in C
+### 3.1 Starting From Scratch: How Strings Work in C
 
 - **No Native String Type:** Unlike Python or Java, C has no dedicated string data type.
 - **C String Definition:** A C string is simply a 1D array of characters (char) terminated by a
@@ -183,17 +183,17 @@ trailing newline
 
 Every variable in C has a Storage Class that defines four exact attributes:
 
-- **### 1. Storage Location:** Where in hardware it lives (RAM Stack, RAM Data/BSS segment, or CPU
+- **1. Storage Location:** Where in hardware it lives (RAM Stack, RAM Data/BSS segment, or CPU
 
 Register).
 
-- **### 2. Default Initial Value:** Value assigned if the programmer forgets to initialize it (Garbage vs. 0).
+- **2. Default Initial Value:** Value assigned if the programmer forgets to initialize it (Garbage vs. 0).
 
 
-- **### 3. Scope (Visibility):** Which functions or files are allowed to read/write the variable.
+- **3. Scope (Visibility):** Which functions or files are allowed to read/write the variable.
 
 
-- **### 4. Lifetime (Longevity):** How long the variable stays alive in memory during execution.
+- **4. Lifetime (Longevity):** How long the variable stays alive in memory during execution.
 
 
 ### 4.2 Detailed Breakdown of All Four C Storage Classes

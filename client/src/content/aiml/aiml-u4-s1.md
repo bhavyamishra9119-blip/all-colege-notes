@@ -7,7 +7,7 @@ Overview & Significance, Categories of Learning (Supervised, Unsupervised, Reinf
 Areas (Recommendation Systems, Automation, Smart Devices), ML Workflow & Lifecycle, Supervised Learning
 (Classification & Regression), and Unsupervised Learning (Clustering & Association).
 
-- **## PART I:** Core ML & Lifecycle
+## PART I: Core ML & Lifecycle
 
 
 ### 1. ML Overview &
@@ -23,7 +23,7 @@ Significance
 ### 4. Workflow & Lifecycle
 
 
-- **## PART II:** Supervised ML
+## PART II: Supervised ML
 
 
 ### 5. Classification Intro
@@ -35,7 +35,7 @@ Significance
 (Linear, Multi, Poly)
 • Metrics & Comparison
 
-- **## PART III:** Unsupervised ML
+## PART III: Unsupervised ML
 
 
 ### 7. Clustering Intro
@@ -95,13 +95,13 @@ Significance
 
 
 
-- **## PART I:** OVERVIEW, CATEGORIES, APPLICATIONS & ML LIFECYCLE
+## PART I: OVERVIEW, CATEGORIES, APPLICATIONS & ML LIFECYCLE
 
 
 ### 1. Overview of Machine Learning and Its Significance
 
 
-- **### 1.1 Starting From Scratch:** What Is Machine Learning (ML)?
+### 1.1 Starting From Scratch: What Is Machine Learning (ML)?
 
 - **Simple Definition:** Machine Learning (ML) is a core subset of Artificial Intelligence (AI) that
 enables computers to automatically learn patterns from historical data and improve their
@@ -193,7 +193,7 @@ ledgers
 Spam filters, vision, recommendations,
 forecasting
 
-- **### 2. Categories of Learning:** Supervised, Unsupervised & Reinforcement
+- **2. Categories of Learning:** Supervised, Unsupervised & Reinforcement
 
 
 ### 2.1 Category 1 — Supervised Learning ("Learning With a Teacher")
@@ -238,19 +238,19 @@ called a Reward (+R) or Penalty (−R).
 cumulative long-term reward (not just immediate reward).
 - **Five Essential RL Components:** 
 
-- **### 1. Agent:** The learner / decision maker (e.g., robot, chess AI, self-driving car).
+- **1. Agent:** The learner / decision maker (e.g., robot, chess AI, self-driving car).
 
 
-- **### 2. Environment:** The physical or simulated world the agent operates inside.
+- **2. Environment:** The physical or simulated world the agent operates inside.
 
 
-- **### 3. State (S):** Current snapshot/situation of the environment.
+- **3. State (S):** Current snapshot/situation of the environment.
 
 
-- **### 4. Action (A):** Choice made by the agent (e.g., turn left, accelerate, move knight).
+- **4. Action (A):** Choice made by the agent (e.g., turn left, accelerate, move knight).
 
 
-- **### 5. Reward (R):** Delayed numerical score signaling whether an action moved closer to or farther
+- **5. Reward (R):** Delayed numerical score signaling whether an action moved closer to or farther
 
 from the goal.
 Exploration vs. Exploitation Dilemma: The agent must balance Exploration (trying untested
@@ -329,7 +329,7 @@ basket rules
 Self-driving cars, AlphaGo,
 robotics
 
-- **### 3. ML Application Areas:** Recommendation Systems, Automation & Smart
+- **3. ML Application Areas:** Recommendation Systems, Automation & Smart
 
 Devices
 

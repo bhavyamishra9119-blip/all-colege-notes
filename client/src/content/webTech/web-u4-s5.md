@@ -181,43 +181,43 @@ list-style type position image list-style: square outside none;
 ### 9.3 Top 10 Common University Exam Mistakes to Avoid
 
 
-- **### 1. Mistake 1:** Writing background-color: linear-gradient(...) → Fix: Gradients are CSS
+- **1. Mistake 1:** Writing background-color: linear-gradient(...) → Fix: Gradients are CSS
 
 images; always use background-image or background.
 
-- **### 2. Mistake 2:** Applying top, left, or z-index to an element with default position: static → Fix:
+- **2. Mistake 2:** Applying top, left, or z-index to an element with default position: static → Fix:
 
 Offsets and z-index work only on positioned elements (relative, absolute, fixed, sticky).
 
-- **### 3. Mistake 3:** Forgetting position: relative on the parent of an absolute child → Fix: Without a
+- **3. Mistake 3:** Forgetting position: relative on the parent of an absolute child → Fix: Without a
 
 positioned ancestor, the child jumps to the root <html> viewport edges.
 
-- **### 4. Mistake 4:** Setting width and height on a display: inline element (like <span>) → Fix:
+- **4. Mistake 4:** Setting width and height on a display: inline element (like <span>) → Fix:
 
 - **Switch to display:** inline-block or block first.
 
-- **### 5. Mistake 5:** Using border-spacing or empty-cells together with border-collapse: collapse
+- **5. Mistake 5:** Using border-spacing or empty-cells together with border-collapse: collapse
 
 - **→ Fix:** Both properties take effect only under border-collapse: separate.
 
-- **### 6. Mistake 6:** Putting <style> tags inside an external .css file → Fix: External .css files must
+- **6. Mistake 6:** Putting <style> tags inside an external .css file → Fix: External .css files must
 
 contain pure CSS rules only, zero HTML tags.
 
-- **### 7. Mistake 7:** Adding margins directly into box-sizing: border-box width → Fix: border-box
+- **7. Mistake 7:** Adding margins directly into box-sizing: border-box width → Fix: border-box
 
 includes Content + Padding + Border only; Margin always stays outside.
 
-- **### 8. Mistake 8:** Confusing display: none with visibility: hidden → Fix: display: none
+- **8. Mistake 8:** Confusing display: none with visibility: hidden → Fix: display: none
 
 - **collapses space; visibility:** hidden leaves an invisible blank space.
 
-- **### 9. Mistake 9:** Forgetting to clear floats before a footer or failing to fix parent container collapse →
+- **9. Mistake 9:** Forgetting to clear floats before a footer or failing to fix parent container collapse →
 
 - **Fix:** Apply clear: both on the footer and ::after clearfix (or overflow: auto) on the parent.
 
-- **### 10. Mistake 10:** Omitting font-family or font-size in the font shorthand → Fix: Both are strictly
+- **10. Mistake 10:** Omitting font-family or font-size in the font shorthand → Fix: Both are strictly
 
 required; omitting either makes the entire declaration invalid and ignored by the browser.
 

@@ -106,17 +106,17 @@ screen coordinates (50, 100). Inside it are Box A (position: absolute; top: 20px
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
 
-- **### 1. Containing Block:** Because .card has position: relative, it acts as the origin (0, 0)
+- **1. Containing Block:** Because .card has position: relative, it acts as the origin (0, 0)
 
 for both absolute children.
 
-- **### 2. Screen Coordinates of Box A:** x = 50 + 30 = 80px, y = 100 + 20 = 120px.
+- **2. Screen Coordinates of Box A:** x = 50 + 30 = 80px, y = 100 + 20 = 120px.
 
 
-- **### 3. Screen Coordinates of Box B:** x = 50 + 40 = 90px, y = 100 + 25 = 125px.
+- **3. Screen Coordinates of Box B:** x = 50 + 40 = 90px, y = 100 + 25 = 125px.
 
 
-- **### 4. Stacking Visibility:** Since z-index of Box B (5) > Box A (2), Box B renders on top of Box
+- **4. Stacking Visibility:** Since z-index of Box B (5) > Box A (2), Box B renders on top of Box
 
 A in the overlapping region.
 
@@ -138,7 +138,7 @@ a parent container holding only floated elements collapses to height: 0px (its b
 shrinks flat above the floats).
 Three Exam-Standard Solutions to Container Collapse:
 
-- **### 1. Overflow Method:** Apply overflow: auto; or overflow: hidden; to the parent container to
+- **1. Overflow Method:** Apply overflow: auto; or overflow: hidden; to the parent container to
 
 establish a new Block Formatting Context (BFC).
 

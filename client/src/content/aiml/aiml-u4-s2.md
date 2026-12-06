@@ -168,7 +168,7 @@ Drift Retraining
 
 
 
-- **### 4.2 Crucial Lifecycle Pitfalls:** Underfitting vs. Optimal Fit vs. Overfitting
+### 4.2 Crucial Lifecycle Pitfalls: Underfitting vs. Optimal Fit vs. Overfitting
 
 - **Underfitting (High Bias):** Model is too simple to capture underlying patterns → performs poorly
 on both Training AND Test data. Fix: Use a richer model, add better features, train longer.
@@ -232,11 +232,11 @@ Memorizes noise (High Var.)
 
 
 
-- **## PART II:** SUPERVISED MACHINE LEARNING (CLASSIFICATION &
+## PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION &
 
 REGRESSION)
 
-- **### 5. Supervised ML:** Introduction to Classification Algorithms
+- **5. Supervised ML:** Introduction to Classification Algorithms
 
 
 ### 5.1 What Is Classification?

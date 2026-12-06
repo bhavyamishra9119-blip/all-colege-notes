@@ -37,7 +37,7 @@ return 0;
 ### 4. Dynamic Memory Allocation (DMA)
 
 
-- **### 4.1 Introduction:** Static vs. Dynamic Memory Allocation
+### 4.1 Introduction: Static vs. Dynamic Memory Allocation
 
 - **Limitation of Static Allocation:** Standard arrays (int a[100];) fix size at compile time on the
 Stack—wasting memory if underused or overflowing if exceeded.

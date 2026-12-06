@@ -54,19 +54,19 @@ that bundle Data (Attributes/State) AND Behavior (Methods/Functions) together in
 modular unit called an Object (instantiated from a blueprint Class).
 - **Four Pillars of Object-Based KR:** 
 
-- **### 1. Encapsulation:** Hides internal data and exposes controlled methods (prevents accidental
+- **1. Encapsulation:** Hides internal data and exposes controlled methods (prevents accidental
 
 corruption).
 
-- **### 2. Inheritance:** Subclasses automatically inherit attributes and methods from parent classes
+- **2. Inheritance:** Subclasses automatically inherit attributes and methods from parent classes
 
 (ElectricCar inherits from Vehicle).
 
-- **### 3. Polymorphism:** Same message/method name (start()) triggers class-specific behavior
+- **3. Polymorphism:** Same message/method name (start()) triggers class-specific behavior
 
 in different objects.
 
-- **### 4. Message Passing:** Objects collaborate by sending messages invoking one another’s
+- **4. Message Passing:** Objects collaborate by sending messages invoking one another’s
 
 methods.
 - **(a) Restaurant Script:** Stereotypical Event Sequence (Props: Menu, Food, Bill | Roles: Customer, Waiter)

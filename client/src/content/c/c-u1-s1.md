@@ -80,26 +80,26 @@ Six Standard Phases of Computer Problem Solving (SDLC-Aligned):
 
 (outputs), constraints, and edge cases.
 
-- **### 2. Solution Design (Planning):** Formulate logic using tools such as stepwise refinement,
+- **2. Solution Design (Planning):** Formulate logic using tools such as stepwise refinement,
 
 algorithms, flowcharts, and pseudocode—completely independent of any specific programming
 language.
 
-- **### 3. Coding (Implementation):** Translate the designed algorithm into a programming language
+- **3. Coding (Implementation):** Translate the designed algorithm into a programming language
 
 (such as C) following exact syntax rules.
 
-- **### 4. Compilation & Execution:** Convert source code into machine-executable instructions via a
+- **4. Compilation & Execution:** Convert source code into machine-executable instructions via a
 
 translator and run it on sample data.
 
-- **### 5. Testing & Debugging:** Execute the program against normal, boundary, and invalid test inputs
+- **5. Testing & Debugging:** Execute the program against normal, boundary, and invalid test inputs
 
 to detect and eliminate syntax, runtime, and logical defects.
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
 
-- **### 6. Documentation & Maintenance:** Add meaningful comments, user guides, and refine the
+- **6. Documentation & Maintenance:** Add meaningful comments, user guides, and refine the
 
 software as requirements evolve.
 - **Core Engineering Principle:** Never jump straight to typing code. Spending time analyzing
@@ -201,7 +201,7 @@ queries.
 generalize a rule (e.g., Mathematical Induction used to prove loop correctness and recursive
 formulas).
 
-- **### 5. Fuzzy Logic (Multi-Valued):** Allows partial degrees of truth continuously between 0.0 and
+- **5. Fuzzy Logic (Multi-Valued):** Allows partial degrees of truth continuously between 0.0 and
 
 1.0 (e.g., "warm = 0.7"), used in washing-machine controllers and AI systems—unlike C's
 strict binary logic.
@@ -226,46 +226,46 @@ computational problem.
 Five Essential Characteristics of a Valid Algorithm (Donald Knuth's Criteria — High-Yield
 - **Exam Topic):** 
 
-- **### 1. Input:** Accepts zero or more externally supplied, clearly specified values.
+- **1. Input:** Accepts zero or more externally supplied, clearly specified values.
 
 
-- **### 2. Output:** Produces at least one measurable result related to the input.
+- **2. Output:** Produces at least one measurable result related to the input.
 
 
-- **### 3. Definiteness (Unambiguity):** Every single instruction must be crystal clear with only one
+- **3. Definiteness (Unambiguity):** Every single instruction must be crystal clear with only one
 
 possible interpretation (never write "add a few numbers").
 
-- **### 4. Finiteness:** Must always terminate after a finite number of steps for every valid input (no
+- **4. Finiteness:** Must always terminate after a finite number of steps for every valid input (no
 
 infinite loops).
 
-- **### 5. Effectiveness (Feasibility):** Each step must be basic enough to be executed accurately in
+- **5. Effectiveness (Feasibility):** Each step must be basic enough to be executed accurately in
 
 finite time using available computing resources.
 
 > 📝 **Worked Example — Algorithm to Find the Largest of Three Numbers (A, B, C):**
 
 
-- **### 1. Step 1:** Start.
+- **1. Step 1:** Start.
 
 
-- **### 2. Step 2:** Read three numbers A, B, and C.
+- **2. Step 2:** Read three numbers A, B, and C.
 
 
-- **### 3. Step 3:** If A ≥ B and A ≥ C, set MAX = A and go to Step 6.
+- **3. Step 3:** If A ≥ B and A ≥ C, set MAX = A and go to Step 6.
 
 
-- **### 4. Step 4:** Else if B ≥ C, set MAX = B and go to Step 6.
+- **4. Step 4:** Else if B ≥ C, set MAX = B and go to Step 6.
 
 
-- **### 5. Step 5:** Else set MAX = C.
+- **5. Step 5:** Else set MAX = C.
 
 
-- **### 6. Step 6:** Print MAX.
+- **6. Step 6:** Print MAX.
 
 
-- **### 7. Step 7:** Stop.
+- **7. Step 7:** Stop.
 
 
 ### 1.5 Flowchart Creation

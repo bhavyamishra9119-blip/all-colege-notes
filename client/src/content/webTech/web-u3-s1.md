@@ -8,7 +8,7 @@ Forms & Charts
 Limitations of HTML4, Header/Nav/Section/Article/Footer, HTML5 Elements, Multimedia (Audio & Video),
 Canvas, Web Storage, HTML5 Forms, and Creating Graphs & Charts.
 
-- **## PART I:** Core & Semantics
+## PART I: Core & Semantics
 
 
 ### 1. HTML5 Intro & Pros
@@ -24,7 +24,7 @@ Articles & Footer
 ### 4. HTML5 Elements
 
 
-- **## PART II:** Media & Graphics
+## PART II: Media & Graphics
 
 
 ### 5. HTML5 Multimedia
@@ -36,7 +36,7 @@ Articles & Footer
 (2D Drawing & API)
 • Canvas vs. SVG
 
-- **## PART III:** Data & Apps
+## PART III: Data & Apps
 
 
 ### 7. Web Storage
@@ -99,14 +99,14 @@ Articles & Footer
 
 
 
-- **## PART I:** INTRODUCTION, HTML4 LIMITATIONS, SEMANTIC LAYOUT &
+## PART I: INTRODUCTION, HTML4 LIMITATIONS, SEMANTIC LAYOUT &
 
 ELEMENTS
 
 ### 1. Introduction and Advantages of HTML5
 
 
-- **### 1.1 Starting From Scratch:** What Is HTML5?
+### 1.1 Starting From Scratch: What Is HTML5?
 
 - **Full Form & Definition:** HTML5 (HyperText Markup Language, 5th Revision) is the modern
 standard language used to structure, organize, and present content on the World Wide Web.
@@ -120,15 +120,15 @@ human language and symbol cleanly).
 
 Four Core Design Principles of HTML5
 
-- **### 1. Backward Compatibility:** Existing HTML4 web pages continue rendering smoothly in modern
+- **1. Backward Compatibility:** Existing HTML4 web pages continue rendering smoothly in modern
 
 browsers without breaking.
 
-- **### 2. Zero Plugin Dependency:** Native audio, video, and 2D/3D graphics run directly inside the
+- **2. Zero Plugin Dependency:** Native audio, video, and 2D/3D graphics run directly inside the
 
 browser engine.
 
-- **### 3. Standardized Error Handling:** All modern browsers parse unclosed or broken tags using one
+- **3. Standardized Error Handling:** All modern browsers parse unclosed or broken tags using one
 
 uniform parsing algorithm.
 
@@ -166,7 +166,7 @@ JavaScript.
 Android, and iOS; mobile browsers automatically pop up tailored keypads (e.g., numeric keypad
 for tel, @ key for email).
 
-- **### 7. Rich Modern Web APIs:** Integrates Geolocation, Drag-and-Drop, Web Workers (background
+- **7. Rich Modern Web APIs:** Integrates Geolocation, Drag-and-Drop, Web Workers (background
 
 threads), and offline caching for app-like web experiences.
 HTML 4.01 (1999 Era)
@@ -227,7 +227,7 @@ Opera.
 
 offline storage, geolocation, responsive semantics, and mobile keyboard hints.
 
-- **### 2.2 High-Yield Exam Comparison:** HTML4 vs. HTML5
+### 2.2 High-Yield Exam Comparison: HTML4 vs. HTML5
 
 Feature HTML4 HTML5
 DOCTYPE
@@ -265,7 +265,7 @@ Error
 Handling
 Inconsistent across browsers Strict standardized parsing rules
 
-- **### 3. Semantic Page Structure:** Header, Navigation, Section, Articles &
+- **3. Semantic Page Structure:** Header, Navigation, Section, Articles &
 
 Footer
 

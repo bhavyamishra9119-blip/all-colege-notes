@@ -6,16 +6,16 @@
 - **Definition:** A language translator is system software that converts human-written source code
 (Assembly or High-Level Language) into binary object / machine code executable by the CPU.
 
-- **### 1. Assembler:** Translates Assembly language mnemonics (1-to-1 instruction mapping) into
+- **1. Assembler:** Translates Assembly language mnemonics (1-to-1 instruction mapping) into
 
 binary machine code.
 
-- **### 2. Compiler:** Translates the entire high-level source program at once into an independent
+- **2. Compiler:** Translates the entire high-level source program at once into an independent
 
 machine-code executable file (e.g., GCC for C, G++ for C++). Displays all syntax errors together
 after scanning; once compiled, execution is extremely fast without needing the compiler again.
 
-- **### 3. Interpreter:** Translates and executes a high-level program line by line (statement by
+- **3. Interpreter:** Translates and executes a high-level program line by line (statement by
 
 statement) without producing a standalone machine-code file (e.g., standard Python, early
 BASIC). Stops immediately upon encountering the first syntax error; easier to debug interactively,
@@ -76,23 +76,23 @@ B) primarily to build the UNIX Operating System; later standardized by ANSI (C89
 (C99, C11, C17, C23).
 - **Key Features of C:** 
 
-- **### 1. Simple & Compact Core:** Only 32 standard ANSI keywords make the language easy to
+- **1. Simple & Compact Core:** Only 32 standard ANSI keywords make the language easy to
 
 master while remaining extraordinarily expressive.
 
-- **### 2. Structured & Modular:** Programs are cleanly divided into reusable functions and structured
+- **2. Structured & Modular:** Programs are cleanly divided into reusable functions and structured
 
 blocks (if, for, while).
 
-- **### 3. Middle-Level Power:** Combines high-level abstraction with low-level pointer arithmetic and
+- **3. Middle-Level Power:** Combines high-level abstraction with low-level pointer arithmetic and
 
 direct bit/register control.
 
-- **### 4. High Execution Speed:** Compiles directly into compact native machine code with virtually zero
+- **4. High Execution Speed:** Compiles directly into compact native machine code with virtually zero
 
 runtime overhead.
 
-- **### 5. Portability:** Standard C code can be recompiled and run across Windows, Linux, macOS, and
+- **5. Portability:** Standard C code can be recompiled and run across Windows, Linux, macOS, and
 
 microcontrollers with minimal modification.
 
@@ -100,7 +100,7 @@ microcontrollers with minimal modification.
 
 <string.h>) and lets programmers add custom functions/libraries.
 
-- **### 7. Direct Memory Management:** Supports pointers and dynamic heap allocation (malloc,
+- **7. Direct Memory Management:** Supports pointers and dynamic heap allocation (malloc,
 
 free).
 - **Major Real-World Applications of C:** 
@@ -119,7 +119,7 @@ scientific simulations.
 
 Six Standard Sections of a Complete C Program (Top to Bottom):
 
-- **### 1. Documentation Section:** Optional comments specifying program title, author, date, and
+- **1. Documentation Section:** Optional comments specifying program title, author, date, and
 
 purpose (/* ... */).
 
@@ -127,12 +127,12 @@ purpose (/* ... */).
 
 <stdio.h> so library functions like printf are declared.
 
-- **### 3. Definition Section:** Defines symbolic constants and macros via #define PI 3.14159.
+- **3. Definition Section:** Defines symbolic constants and macros via #define PI 3.14159.
 
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
 
-- **### 4. Global Declaration Section:** Declares global variables (accessible across all functions) and
+- **4. Global Declaration Section:** Declares global variables (accessible across all functions) and
 
 user-defined function prototypes.
 5. main() Function Section (Mandatory): Every executable C program MUST have exactly

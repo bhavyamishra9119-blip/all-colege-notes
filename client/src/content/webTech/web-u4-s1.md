@@ -63,19 +63,19 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 ### 1.2 Browser CSS Processing Mechanism
 
 
-- **### 1. HTML Parsing:** The browser parses the HTML file and builds the DOM (Document Object
+- **1. HTML Parsing:** The browser parses the HTML file and builds the DOM (Document Object
 
 Model) tree representing all page elements.
 
-- **### 2. CSS Parsing:** The browser reads all CSS rules (external, embedded, and inline) and constructs
+- **2. CSS Parsing:** The browser reads all CSS rules (external, embedded, and inline) and constructs
 
 the CSSOM (CSS Object Model).
 
-- **### 3. Style Resolution (Cascade):** Matching rules are applied to each DOM node; conflicts are
+- **3. Style Resolution (Cascade):** Matching rules are applied to each DOM node; conflicts are
 
 resolved via specificity and source order.
 
-- **### 4. Layout & Painting:** The browser calculates exact box geometry (width, height, position) and
+- **4. Layout & Painting:** The browser calculates exact box geometry (width, height, position) and
 
 paints pixels onto the screen.
 
@@ -141,7 +141,7 @@ structural position
 ### 2.1 Three Methods of Inserting CSS into HTML
 
 
-- **### 1. Inline CSS:** 
+### 1. Inline CSS:
 
 - **Definition:** Style rules are written directly inside an individual HTML element's opening tag
 using the global style attribute.
@@ -151,7 +151,7 @@ External CSS.
 - **Limitation:** Violates separation of content and style, bloats HTML code, cannot style pseudo-
 - **classes (like:** hover), and is difficult to maintain.
 
-- **### 2. Embedded (Internal) CSS:** 
+### 2. Embedded (Internal) CSS:
 
 - **Definition:** Style rules are grouped inside a <style> element placed within the <head> section
 of an HTML document.
@@ -159,12 +159,12 @@ of an HTML document.
 - **Use Case:** Ideal for single-page standalone documents or page-specific style overrides.
 - **Limitation:** Styles cannot be shared across multiple HTML files without duplicating code.
 
-- **### 3. External CSS:** 
+### 3. External CSS:
 
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
 
-- **### 4. Definition:** All CSS rules are stored in a separate plain-text file with a .css extension
+- **4. Definition:** All CSS rules are stored in a separate plain-text file with a .css extension
 
 (containing NO HTML tags) and linked to HTML documents via the <link> tag inside <head>.
 - **Syntax:** <link rel="stylesheet" type="text/css" href="styles.css"> (alternatively,

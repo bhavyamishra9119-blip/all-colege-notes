@@ -35,7 +35,7 @@ amplitude Φm / 2, rotating in opposite directions at +Ns (Forward) and −Ns (B
 
 opposite → Net Starting Torque = Tf − Tb = 0! The rotor simply hums and refuses to turn.
 
-- **### 4. Running Condition:** If given an initial kick in either direction, forward slip decreases (s < 1)
+- **4. Running Condition:** If given an initial kick in either direction, forward slip decreases (s < 1)
 
 while backward slip increases (2 − s), making Tf > Tb — so net torque accelerates the rotor up
 to normal speed!
@@ -45,7 +45,7 @@ to normal speed!
 - **Construction:** Uses a standard rugged Squirrel-Cage Rotor inside a slotted laminated stator
 housing TWO stator windings placed 90° electrical degrees apart:
 
-- **### 1. Main (Running) Winding:** Thick wire, low resistance, high inductance (current Im lags
+- **1. Main (Running) Winding:** Thick wire, low resistance, high inductance (current Im lags
 
 supply voltage V strongly).
 

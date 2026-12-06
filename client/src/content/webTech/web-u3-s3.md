@@ -73,7 +73,7 @@ poster Video only URL of thumbnail image shown before video playback starts
 ### 6. HTML5 Canvas
 
 
-- **### 6.1 Starting From Scratch:** What Is HTML5 Canvas?
+### 6.1 Starting From Scratch: What Is HTML5 Canvas?
 
 - **Definition:** The <canvas> element creates a blank rectangular pixel-based drawing surface
 (bitmap) inside a web page on which shapes, paths, images, animations, and charts are painted
@@ -88,7 +88,7 @@ graphs!).
 ### 6.2 The 4-Step Canvas Drawing Workflow
 
 
-- **### 1. Step 1 — Declare Container:** Add <canvas id="myCanvas" width="400" height="200">
+- **1. Step 1 — Declare Container:** Add <canvas id="myCanvas" width="400" height="200">
 
 </canvas> in the document.
 

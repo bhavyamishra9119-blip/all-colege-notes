@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-- **### 6.4 High-Yield Exam Comparison:** HTML5 Canvas vs. SVG
+### 6.4 High-Yield Exam Comparison: HTML5 Canvas vs. SVG
 
 Feature HTML5 Canvas (<canvas>) SVG (<svg>)
 Graphic Type Raster (Pixel-based) — blurs if
@@ -21,14 +21,14 @@ High-speed 2D games, animations,
 Logos, icons, maps, responsive UI charts
 (fewer nodes)
 
-- **## PART III:** WEB STORAGE, HTML5 FORMS & CREATING GRAPHS AND
+## PART III: WEB STORAGE, HTML5 FORMS & CREATING GRAPHS AND
 
 CHARTS
 
 ### 7. HTML5 Web Storage
 
 
-- **### 7.1 Starting From Scratch:** What Is Web Storage?
+### 7.1 Starting From Scratch: What Is Web Storage?
 
 - **Definition:** HTML5 Web Storage is a built-in browser API that allows web applications to store
 structured key–value string pairs locally inside the user’s browser.

@@ -93,27 +93,27 @@ and pc - 4.
 ### 1.2 Types of Pointers in C (All 8 Syllabus Categories)
 
 
-- **### 1. Null Pointer:** Explicitly assigned NULL ((void *)0 in <stdio.h>/<stddef.h>), signifying it points
+- **1. Null Pointer:** Explicitly assigned NULL ((void *)0 in <stdio.h>/<stddef.h>), signifying it points
 
 to no valid memory address. Used for safe initialization and error checking. Dereferencing triggers
 a Segmentation Fault.
 
-- **### 2. Void (Generic) Pointer:** Declared as void *ptr;. Holds the address of any data type (int,
+- **2. Void (Generic) Pointer:** Declared as void *ptr;. Holds the address of any data type (int,
 
 - **float, struct). Rule:** Cannot be dereferenced directly—must be typecast first (e.g., *(int
 *)ptr). Returned by malloc() and calloc().
 
-- **### 3. Wild Pointer:** An uninitialized local pointer (e.g., int *p;) holding a random garbage address.
+- **3. Wild Pointer:** An uninitialized local pointer (e.g., int *p;) holding a random garbage address.
 
 Writing via *p corrupts memory. Fix: initialize to NULL or a valid address immediately.
 
-- **### 4. Dangling Pointer:** Points to memory that has already been freed (free()) or whose local stack
+- **4. Dangling Pointer:** Points to memory that has already been freed (free()) or whose local stack
 
 - **variable went out of scope. Fix:** set ptr = NULL; immediately after free(ptr).
 Computational & Problem Solving in C • Unit-IV Study Notes
 
 
-- **### 5. Function Pointer:** Stores the starting address of a function's executable code: int (*fp)(int,
+- **5. Function Pointer:** Stores the starting address of a function's executable code: int (*fp)(int,
 
 int) = &add;; invoked via (*fp)(10, 20) or fp(10, 20). Used for callbacks and jump tables.
 

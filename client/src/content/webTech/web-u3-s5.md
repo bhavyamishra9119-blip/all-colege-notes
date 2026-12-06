@@ -102,13 +102,13 @@ connect the trend line.
 
 C. Creating a Pie Chart (Showing Parts-of-a-Whole Proportions)
 
-- **### 1. Sum all values:** Total = ∑ vi; initialize startAngle = 0.
+- **1. Sum all values:** Total = ∑ vi; initialize startAngle = 0.
 
 
 ### 2. For each slice value vi, calculate its wedge angle in radians: sliceAngle = (vi / Total) × 2π.
 
 
-- **### 3. Draw the filled wedge:** beginPath() → moveTo(cx, cy) → arc(cx, cy, r, startAngle,
+- **3. Draw the filled wedge:** beginPath() → moveTo(cx, cy) → arc(cx, cy, r, startAngle,
 
 startAngle + sliceAngle) → closePath() → fill().
 

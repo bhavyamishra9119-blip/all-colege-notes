@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-- **## PART II:** KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL,
+## PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL,
 
 NETWORK & STRUCTURED)
 
@@ -143,7 +143,7 @@ from 3-L into 4-L until full).
 ### 6.2 The Four Different Types of Production Systems (High-Yield Exam Topic!)
 
 
-- **### 1. Monotonic Production System:** 
+### 1. Monotonic Production System:
 
 Applying one rule NEVER prevents any other previously applicable rule from firing later —
 facts are only added, never invalidated (e.g., proving geometry theorems).

@@ -29,16 +29,16 @@ return 0;
 }
 Step-by-Step Dry Run (n = 153, rev = 0):
 
-- **### 1. Pass 1:** 153 != 0 (T) → rem = 3 → rev = 0*10 + 3 = 3 → n = 153 / 10 = 15.
+- **1. Pass 1:** 153 != 0 (T) → rem = 3 → rev = 0*10 + 3 = 3 → n = 153 / 10 = 15.
 
 
-- **### 2. Pass 2:** 15 != 0 (T) → rem = 5 → rev = 3*10 + 5 = 35 → n = 15 / 10 = 1.
+- **2. Pass 2:** 15 != 0 (T) → rem = 5 → rev = 3*10 + 5 = 35 → n = 15 / 10 = 1.
 
 
-- **### 3. Pass 3:** 1 != 0 (T) → rem = 1 → rev = 35*10 + 1 = 351 → n = 1 / 10 = 0.
+- **3. Pass 3:** 1 != 0 (T) → rem = 1 → rev = 35*10 + 1 = 351 → n = 1 / 10 = 0.
 
 
-- **### 4. Pass 4:** 0 != 0 (F) → Loop terminates; prints Reversed = 351.
+- **4. Pass 4:** 0 != 0 (F) → Loop terminates; prints Reversed = 351.
 
 
 ### 3.3 The do-while Loop (Exit-Controlled)

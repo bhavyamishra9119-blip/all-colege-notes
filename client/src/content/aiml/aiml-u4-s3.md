@@ -82,7 +82,7 @@ Excels in high
 dimensions
 Slow to train on millions of rows
 
-- **### 6. Supervised ML:** Introduction to Regression Algorithms
+- **6. Supervised ML:** Introduction to Regression Algorithms
 
 
 ### 6.1 What Is Regression?

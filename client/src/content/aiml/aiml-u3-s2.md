@@ -80,7 +80,7 @@ Configuration (XCON)
 Diagnosis (MYCIN), Troubleshooting,
 Debugging
 
-- **## PART II:** PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT
+## PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT
 
 SYSTEMS
 
@@ -272,7 +272,7 @@ tasks (e.g., MYCIN, XCON).
 - **Limitation:** Becomes slow and hard to maintain when thousands of rules interact
 unexpectedly.
 
-- **### 2. Frame-Based Expert Systems:** 
+### 2. Frame-Based Expert Systems:
 
 - **How It Works:** Organizes knowledge into structured object-like templates called Frames
 containing Slots (attributes) and Fillers (values/defaults), linked in class hierarchies supporting
@@ -281,7 +281,7 @@ inheritance.
 a Machine frame) with default values and attached procedures (demons).
 
 
-- **### 3. Fuzzy Expert Systems:** 
+### 3. Fuzzy Expert Systems:
 
 - **How It Works:** Replaces crisp binary True/False logic (0 or 1) with Fuzzy Logic —
 continuous degrees of truth between 0.0 and 1.0 using linguistic variables like Low, Warm,
@@ -305,7 +305,7 @@ new case in memory.
 - **Strengths:** Ideal when explicit rules are hard to write but rich historical records exist (e.g., IT
 helpdesks, legal precedents, medical case archives).
 
-- **### 6. Model-Based Expert Systems:** 
+### 6. Model-Based Expert Systems:
 
 - **How It Works:** Encodes a deep structural & causal model of how a physical device works
 from first principles (schematics, physics laws) rather than shallow symptom-to-cause rules.

@@ -52,23 +52,23 @@ the decision-making ability of a specialized human domain expert (such as a doct
 engineer) by reasoning over an explicit database of facts and IF–THEN production rules.
 Six Core Architectural Components of an Expert System:
 
-- **### 1. Knowledge Base (KB):** The "brain" storing domain-specific facts and heuristic rules written in
+- **1. Knowledge Base (KB):** The "brain" storing domain-specific facts and heuristic rules written in
 
 IF <condition> THEN <action/conclusion> format.
 
-- **### 2. Inference Engine (IE):** The reasoning processor that matches user inputs against Knowledge
+- **2. Inference Engine (IE):** The reasoning processor that matches user inputs against Knowledge
 
 Base rules to derive new conclusions using logical chaining.
 
-- **### 3. Working Memory (Fact Base):** Temporary workspace holding facts supplied by the user
+- **3. Working Memory (Fact Base):** Temporary workspace holding facts supplied by the user
 
 during the current consultation session.
 
-- **### 4. User Interface (UI):** Accepts user queries/symptoms in plain language and displays final
+- **4. User Interface (UI):** Accepts user queries/symptoms in plain language and displays final
 
 diagnoses or recommendations.
 
-- **### 5. Explanation Facility:** Justifies "Why did you ask this?" and "How did you reach this
+- **5. Explanation Facility:** Justifies "Why did you ask this?" and "How did you reach this
 
 conclusion?" by tracing the exact rules fired (vital for medical/legal trust).
 
@@ -206,15 +206,15 @@ to-End Feature Extraction directly from raw unstructured data (images, audio, te
 massive datasets and high-compute GPUs/TPUs.
 Worked Analogy (Recognizing a Cat in an Image):
 
-- **### 1. Rule-Based AI:** Human manually codes rigid rules (IF pointy_ears AND whiskers AND
+- **1. Rule-Based AI:** Human manually codes rigid rules (IF pointy_ears AND whiskers AND
 
 tail THEN cat) — fails easily on unusual angles or lighting.
 
-- **### 2. Traditional ML:** Human extracts numeric edge/shape/color features manually, then feeds them
+- **2. Traditional ML:** Human extracts numeric edge/shape/color features manually, then feeds them
 
 to a classifier (e.g., Decision Tree or SVM) trained on thousands of labeled photos.
 
-- **### 3. Deep Learning:** Feed raw pixels directly into a Deep CNN; early layers automatically discover
+- **3. Deep Learning:** Feed raw pixels directly into a Deep CNN; early layers automatically discover
 
 edges, middle layers discover ears/eyes, and deep layers recognize "Cat" with >98% accuracy.
 (A) Nested Subset Hierarchy (AI ⊃  ML ⊃  DL)
@@ -303,33 +303,33 @@ information internally to make rational decisions, and acts back upon the enviro
 actuators to achieve defined goals.
 Eight Essential Characteristics of an Intelligent System (Full-Marks Exam List):
 
-- **### 1. Perception:** Ability to gather raw data from the physical or digital world through sensors
+- **1. Perception:** Ability to gather raw data from the physical or digital world through sensors
 
 (cameras, microphones, GPS, APIs, text inputs) and interpret it meaningfully.
 
-- **### 2. Learning & Adaptation:** Improves accuracy and behavior automatically over time from new
+- **2. Learning & Adaptation:** Improves accuracy and behavior automatically over time from new
 
 data, feedback, or past mistakes without manual reprogramming.
 
-- **### 3. Reasoning & Inference:** Applies deductive, inductive, or probabilistic logic to draw new
+- **3. Reasoning & Inference:** Applies deductive, inductive, or probabilistic logic to draw new
 
 conclusions from incomplete or implicit facts.
 
-- **### 4. Problem Solving & Planning:** Evaluates multiple candidate paths and constructs a multi-step
+- **4. Problem Solving & Planning:** Evaluates multiple candidate paths and constructs a multi-step
 
 action plan to move from a current state to a desired goal state.
 
-- **### 5. Autonomy:** Operates independently with minimal or zero continuous human supervision,
+- **5. Autonomy:** Operates independently with minimal or zero continuous human supervision,
 
 adjusting dynamically to unexpected environmental changes.
 
-- **### 6. Goal-Directed Rationality:** Consistently selects actions that maximize an explicit Performance
+- **6. Goal-Directed Rationality:** Consistently selects actions that maximize an explicit Performance
 
 Measure (e.g., minimum travel time, maximum diagnostic accuracy).
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
 
 
-- **### 7. Knowledge Representation:** Organizes facts, rules, and relationships in structured internal
+- **7. Knowledge Representation:** Organizes facts, rules, and relationships in structured internal
 
 formats (knowledge graphs, rules, neural weights) for rapid retrieval.
 

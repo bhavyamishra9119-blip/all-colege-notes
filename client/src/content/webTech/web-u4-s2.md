@@ -21,11 +21,11 @@ websites
 <style> block placed after <link> sets p { color: green; }, and the body contains <p
 style="color: red;">Hello</p>. Determine the final rendered color and font-size.
 
-- **### 1. Evaluate color:** Three rules conflict (External: blue, Embedded: green, Inline: red). Inline
+- **1. Evaluate color:** Three rules conflict (External: blue, Embedded: green, Inline: red). Inline
 
 CSS has highest specificity (1,0,0,0) ⇒  Final color = red.
 
-- **### 2. Evaluate font-size:** Only External CSS defines font-size: 14px; neither Embedded nor
+- **2. Evaluate font-size:** Only External CSS defines font-size: 14px; neither Embedded nor
 
 Inline overrides it ⇒  Final font-size = 14px (properties merge across sheets).
 
@@ -162,11 +162,11 @@ that <div>. Compute pixel sizes.
 ### 1. Outer <div>: Parent is <html> (16px) ⇒  1.5 × 16px = 24px.
 
 
-- **### 2. Inner p.a (using em):** Compounds relative to parent <div> (24px) ⇒  1.5 × 24px = 36px.
+- **2. Inner p.a (using em):** Compounds relative to parent <div> (24px) ⇒  1.5 × 24px = 36px.
 
 Its computed line-height = 1.5 × 36px = 54px.
 
-- **### 3. Inner p.b (using rem):** References root <html> directly (16px) ⇒  1.5 × 16px = 24px (no
+- **3. Inner p.b (using rem):** References root <html> directly (16px) ⇒  1.5 × 16px = 24px (no
 
 compounding).
 
@@ -212,7 +212,7 @@ content-box).
 stops. Technically, gradients generate a dynamic image and MUST be applied to background-
 image (or background), never to background-color.
 
-- **### 1. Linear Gradients:** Color transitions along a straight axis.
+- **1. Linear Gradients:** Color transitions along a straight axis.
 
 - **Syntax:** background-image: linear-gradient(direction | angle, color-stop1, color-
 stop2, ...);
@@ -223,7 +223,7 @@ gradient(90deg, navy 0%, teal 40%, gold 100%)).
 - **Repeating Linear:** repeating-linear-gradient(45deg, #1b365d 0px, #1b365d 10px,
 #e2e8f0 10px, #e2e8f0 20px) creates striped patterns.
 
-- **### 2. Radial Gradients:** Color radiates outward from a central origin point.
+- **2. Radial Gradients:** Color radiates outward from a central origin point.
 
 - **Syntax:** background-image: radial-gradient(shape size at position, color-stop1,
 color-stop2, ...);

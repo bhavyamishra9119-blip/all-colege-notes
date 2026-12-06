@@ -9,36 +9,36 @@ Partial Information (Heuristic Search), Logical KR (Propositional & Predicate Ca
 Procedural KR (Production Systems & Types), Network KR (Semantic Networks & Conceptual Graphs), and
 Structured KR (Scripts, Frames & Objects).
 
-- **## PART I:** SEARCHING ALGORITHMS
+## PART I: SEARCHING ALGORITHMS
 
 
 ### 1. Searching for Solutions (State Space)
 
 
-- **### 2. Uninformed Search:** BFS & DFS
+- **2. Uninformed Search:** BFS & DFS
 
 
 ### 3. Data-Driven vs. Goal-Driven Search
 
 
-- **### 4. Search with Partial Info:** Heuristic Search
+- **4. Search with Partial Info:** Heuristic Search
 
 (Best-First, A* Search, Hill Climbing)
 
-- **## PART II:** KNOWLEDGE REPRESENTATION
+## PART II: KNOWLEDGE REPRESENTATION
 
 
-- **### 5. Logical KR:** Propositional & Predicate
+- **5. Logical KR:** Propositional & Predicate
 
 Calculus, Unification & Resolution
 
-- **### 6. Procedural KR:** Production Systems
+- **6. Procedural KR:** Production Systems
 
 
-- **### 7. Network KR:** Semantic Nets & CGs
+- **7. Network KR:** Semantic Nets & CGs
 
 
-- **### 8. Structured KR:** Scripts, Frames & Objects
+- **8. Structured KR:** Scripts, Frames & Objects
 
 
 
@@ -115,13 +115,13 @@ Calculus, Unification & Resolution
 
 
 
-- **## PART I:** SEARCHING ALGORITHMS IN ARTIFICIAL INTELLIGENCE
+## PART I: SEARCHING ALGORITHMS IN ARTIFICIAL INTELLIGENCE
 
 
 ### 1. Searching for Solutions (Problem Formulation & State-Space Search)
 
 
-- **### 1.1 Starting From Scratch:** What Is Search in AI?
+### 1.1 Starting From Scratch: What Is Search in AI?
 
 - **Simple Definition:** In AI, Searching is the systematic process of exploring possible sequences of
 actions from a known starting situation (Initial State) to reach a desired target situation (Goal
@@ -153,17 +153,17 @@ with cycles.
 ### 1.2 The 4 Standard Metrics for Evaluating Any Search Algorithm
 
 
-- **### 1. Completeness:** Is the algorithm guaranteed to find a solution if at least one exists?
+- **1. Completeness:** Is the algorithm guaranteed to find a solution if at least one exists?
 
 
-- **### 2. Optimality:** Does it guarantee finding the lowest-cost (shortest/best) solution?
+- **2. Optimality:** Does it guarantee finding the lowest-cost (shortest/best) solution?
 
 
-- **### 3. Time Complexity:** How many nodes are generated/expanded? Measured using branching
+- **3. Time Complexity:** How many nodes are generated/expanded? Measured using branching
 
 factor b (max children per node), shallowest goal depth d, and max tree depth m.
 
-- **### 4. Space Complexity:** Maximum number of nodes kept simultaneously in RAM.
+- **4. Space Complexity:** Maximum number of nodes kept simultaneously in RAM.
 
 
 ### 1. Init Open

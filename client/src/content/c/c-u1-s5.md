@@ -31,7 +31,7 @@ formula meaning)
 execution, its virtual address space is systematically divided into five distinct memory segments
 from lowest address to highest address:
 
-- **### 1. Text (Code) Segment:** Stores compiled binary machine instructions of the program. Usually
+- **1. Text (Code) Segment:** Stores compiled binary machine instructions of the program. Usually
 
 read-only and shareable across processes so accidental memory writes cannot corrupt
 executable code.
@@ -46,12 +46,12 @@ rate = 2.5;).
 variables that are not explicitly initialized (or initialized to 0). Automatically zero-initialized by
 the OS loader before main() begins.
 
-- **### 4. Heap Segment:** Dedicated to dynamic memory allocation at runtime (managed manually by
+- **4. Heap Segment:** Dedicated to dynamic memory allocation at runtime (managed manually by
 
 the programmer via malloc(), calloc(), realloc(), and released via free()). Grows
 upward toward higher memory addresses.
 
-- **### 5. Stack Segment:** Follows LIFO (Last-In, First-Out) order. Stores local variables, function
+- **5. Stack Segment:** Follows LIFO (Last-In, First-Out) order. Stores local variables, function
 
 parameters, and return addresses inside stack frames (activation records) created on every
 function call and destroyed automatically on return. Grows downward toward lower memory
@@ -177,7 +177,7 @@ growth directions.
 Formatted I/O (supports format specifiers to read/display any data type cleanly) and
 Unformatted I/O (reads/writes raw characters or strings without format specifiers).
 
-- **### 1. Formatted Output — printf():** 
+### 1. Formatted Output — printf():
 
 - **Syntax:** printf("format string", arg1, arg2, ...);
 - **Formatting Controls:** Width & precision specifiers control alignment and decimals—e.g.,
@@ -186,7 +186,7 @@ integer left-aligned.
 - **Return Value:** Returns the total number of characters successfully printed (a classic MCQ
 exam question!).
 
-- **### 2. Formatted Input — scanf():** 
+### 2. Formatted Input — scanf():
 
 - **Syntax:** scanf("format string", &var1, &var2, ...);
 - **Address-of Operator (&):** Mandatory before primitive variables (&age, &marks) so
@@ -245,7 +245,7 @@ by 4 spaces and align closing braces with the opening header.
 document program logic, formulas, or assumptions. Stripped completely by the
 preprocessor/compiler—they consume zero memory and add zero runtime overhead.
 
-- **### 1. Single-Line Comment (C99+):** Starts with // and extends to the end of the current line
+- **1. Single-Line Comment (C99+):** Starts with // and extends to the end of the current line
 
 (e.g., // Convert Celsius to Fahrenheit).
 

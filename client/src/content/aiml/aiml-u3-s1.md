@@ -6,7 +6,7 @@ Expert Systems & Knowledge Engineering
 covering Introduction, Basic Concepts, Structure, Human Element, Architecture, Problem Areas, Success
 Factors, Types of Expert Systems, and Knowledge Engineering (Scope, Difficulties & Acquisition Methods).
 
-- **## PART I:** Foundations
+## PART I: Foundations
 
 
 ### 1. Introduction &
@@ -22,7 +22,7 @@ Basic Concepts
 ### 4. Architecture & Chains
 
 
-- **## PART II:** Scope & Types
+## PART II: Scope & Types
 
 
 ### 5. Problem Areas
@@ -36,7 +36,7 @@ Basic Concepts
 
 Systems (7 Paradigms)
 
-- **## PART III:** Knowledge Engg.
+## PART III: Knowledge Engg.
 
 
 ### 8. Knowledge Engg. &
@@ -119,14 +119,14 @@ Scope of Knowledge
 
 
 
-- **## PART I:** INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT &
+## PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT &
 
 ARCHITECTURE
 
 ### 1. Introduction and Basic Concepts of Expert Systems
 
 
-- **### 1.1 Starting From Scratch:** What Is an Expert System?
+### 1.1 Starting From Scratch: What Is an Expert System?
 
 - **Simple Definition:** An Expert System (ES) is a branch of Artificial Intelligence (AI) that creates
 an interactive computer program capable of mimicking the decision-making, judgment, and
@@ -160,23 +160,23 @@ first massive commercial financial success saving tens of millions of dollars pe
 ### 1.2 Fundamental (Basic) Concepts of Expert Systems
 
 
-- **### 1. Expertise:** Deep, task-specific knowledge acquired through years of education, training, and
+- **1. Expertise:** Deep, task-specific knowledge acquired through years of education, training, and
 
 hands-on experience — consisting of facts, theories, and practical shortcuts (heuristics).
 
-- **### 2. Domain:** The narrowly bounded subject area in which the expert system operates (e.g.,
+- **2. Domain:** The narrowly bounded subject area in which the expert system operates (e.g.,
 
 infectious blood diseases rather than all of medicine).
 
-- **### 3. Experts:** Human specialists who solve complex domain problems significantly faster, more
+- **3. Experts:** Human specialists who solve complex domain problems significantly faster, more
 
 accurately, and with better judgment than novices.
 
-- **### 4. Transferring Expertise:** The central objective of an ES — extracting expertise from a human
+- **4. Transferring Expertise:** The central objective of an ES — extracting expertise from a human
 
 expert, encoding it into a computer, and transferring it on demand to a non-expert user.
 
-- **### 5. Inferencing (Reasoning):** The computer’s ability to logically derive new conclusions or
+- **5. Inferencing (Reasoning):** The computer’s ability to logically derive new conclusions or
 
 advice from existing stored knowledge and user-supplied facts — rather than merely retrieving
 pre-written answers.
@@ -188,12 +188,12 @@ Consequent>.
 - **Example:** IF (Fever > 101°F) AND (Sore_Throat = Yes) THEN (Suspect =
 Bacterial_Infection, CF = 0.75).
 
-- **### 7. Heuristics (Rules of Thumb):** Experience-based educated guesses and practical shortcuts
+- **7. Heuristics (Rules of Thumb):** Experience-based educated guesses and practical shortcuts
 
 that lead rapidly to a "good enough" solution when exact mathematical algorithms do not exist or
 take too long.
 
-- **### 8. Symbolic Processing:** Unlike calculators that crunch raw numbers, expert systems manipulate
+- **8. Symbolic Processing:** Unlike calculators that crunch raw numbers, expert systems manipulate
 
 symbols (words, concepts, relationships, logical propositions) to reason conceptually.
 
@@ -210,7 +210,7 @@ User Facts Inference Engine Knowledge Base Advice + Reason
 > 🖼️ **Figure 2: Fundamental Difference Between Conventional Software and an Expert System**
 
 
-- **### 1.3 Comparison:** Expert Systems vs. Conventional Programs & Human Experts
+### 1.3 Comparison: Expert Systems vs. Conventional Programs & Human Experts
 
 Comparison
 Dimension
@@ -304,7 +304,7 @@ rules against current case facts to infer conclusions.
 intermediate findings, user inputs, hypotheses, and evolving solution plans during one
 consultation session (cleared when the session ends).
 
-- **### 5. User Interface:** Interactive front-end enabling smooth two-way communication between the
+- **5. User Interface:** Interactive front-end enabling smooth two-way communication between the
 
 user and the ES via menus, natural-language Q&A, forms, or graphical prompts.
 
@@ -364,7 +364,7 @@ depend entirely on seamless collaboration among five primary human roles.
 ### 3.2 Detailed Breakdown of Every Human Role
 
 
-- **### 1. Domain Expert:** 
+### 1. Domain Expert:
 
 - **Who:** A recognized specialist with deep theoretical and practical mastery of the target problem
 area (e.g., senior cardiologist, aerospace fault engineer).
@@ -374,7 +374,7 @@ whether the system’s advice matches true professional standards.
 development.
 
 
-- **### 2. Knowledge Engineer (KE):** 
+### 2. Knowledge Engineer (KE):
 
 - **Who:** The specialized AI architect who acts as the human bridge between the Domain Expert
 and the computer system.
@@ -384,7 +384,7 @@ Knowledge Base, and tests system accuracy.
 - **Ideal Traits:** Strong interpersonal/interviewing skills combined with solid AI software
 engineering expertise.
 
-- **### 3. End User (Client):** 
+### 3. End User (Client):
 
 - **Who:** The person who interacts with the finished Expert System to get decisions, diagnoses, or
 training — can be a novice seeking advice, a student learning, or a peer expert wanting a fast
@@ -452,7 +452,7 @@ leadership
 
 The functional architecture of an Expert System consists of six tightly coordinated modules:
 
-- **### 1. User Interface (UI):** Translates human questions/answers into internal symbolic
+- **1. User Interface (UI):** Translates human questions/answers into internal symbolic
 
 representations and displays final advice cleanly.
 
@@ -478,7 +478,7 @@ rule specificity, recency of facts, or explicit priority order).
 fact to Working Memory or triggering an output action. Repeat until the goal is reached or no
 rules match.
 
-- **### 5. Explanation Facility:** Maintains a dynamic Rule-Trace Log so the user can query:
+- **5. Explanation Facility:** Maintains a dynamic Rule-Trace Log so the user can query:
 
 WHY? — Shows the current goal rule the Inference Engine is trying to prove.
 HOW? — Walks backward through every fired rule and fact that produced the final

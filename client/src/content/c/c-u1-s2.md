@@ -144,7 +144,7 @@ Structured Program Theorem (Böhm–Jacopini Principle): Any computable algorith
 matter how large or complex—can be constructed using combinations of just three fundamental
 - **programming logic structures:** 
 
-- **### 1. Sequence Logic:** Statements execute strictly one after another in top-to-bottom order without
+- **1. Sequence Logic:** Statements execute strictly one after another in top-to-bottom order without
 
 skipping or repeating (e.g., read input → compute formula → display result).
 

@@ -8,7 +8,7 @@ Website, Web Publishing & Hosting, Static vs. Dynamic Websites, Webpage Structur
 (Header, Title, Body, Paragraph), Lists, Links, Text Styles/Colors/Formatting, Page Layouts, Images &
 Attributes, Image Mapping, and Frames.
 
-- **## PART I:** Web Foundations
+## PART I: Web Foundations
 
 
 ### 1. Website Dev. Steps
@@ -24,7 +24,7 @@ Attributes, Image Mapping, and Frames.
 
 • HTML Core Features
 
-- **## PART II:** Core Markup
+## PART II: Core Markup
 
 
 ### 5. HTML Tags & Core
@@ -40,7 +40,7 @@ Attributes, Image Mapping, and Frames.
 ### 8. Text Styles & Colors
 
 
-- **## PART III:** Visual & Frames
+## PART III: Visual & Frames
 
 
 ### 9. Page Layouts
@@ -112,14 +112,14 @@ Attributes, Image Mapping, and Frames.
 
 
 
-- **## PART I:** WEBSITE DEVELOPMENT, PUBLISHING, HOSTING & CORE
+## PART I: WEBSITE DEVELOPMENT, PUBLISHING, HOSTING & CORE
 
 STRUCTURE
 
 ### 1. Steps for Developing a Website
 
 
-- **### 1.1 Starting From Scratch:** The 7-Stage Website Development Lifecycle
+### 1.1 Starting From Scratch: The 7-Stage Website Development Lifecycle
 
 Step 1 — Requirement Analysis & Goal Definition: Identify the exact purpose of the website
 (informational blog, e-commerce store, college portal), define the target audience, and list core
@@ -177,7 +177,7 @@ Publish, Backup, Update
 ### 2. Web Publishing and Hosting a Site
 
 
-- **### 2.1 Key Concepts:** Publishing vs. Hosting
+### 2.1 Key Concepts: Publishing vs. Hosting
 
 - **Web Publishing:** The complete process of uploading locally created web files (index.html,
 stylesheets, images, scripts) onto a live Internet-connected web server so anyone worldwide can

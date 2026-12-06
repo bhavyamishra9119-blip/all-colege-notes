@@ -96,11 +96,11 @@ char.
 float (single-precision floating-point), double (double-precision floating-point), and void
 (empty / no value).
 
-- **### 2. Derived Data Types:** Constructed from primary types (e.g., arrays, pointers, functions—
+- **2. Derived Data Types:** Constructed from primary types (e.g., arrays, pointers, functions—
 
 studied in later units).
 
-- **### 3. User-Defined Data Types:** Defined by the programmer (e.g., struct, union, enum,
+- **3. User-Defined Data Types:** Defined by the programmer (e.g., struct, union, enum,
 
 typedef—studied in later units).
 - **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
@@ -229,7 +229,7 @@ Two Ways to Define Named (Symbolic) Constants:
 substitution before compilation; takes no memory address, has no data type check, and MUST
 NOT end with a semicolon.
 
-- **### 2. Using const Keyword:** const float PI = 3.14159f; — Creates a read-only typed
+- **2. Using const Keyword:** const float PI = 3.14159f; — Creates a read-only typed
 
 variable in memory; obeys scope rules, undergoes compiler type-checking, and ends with a
 semicolon. Attempting PI = 3.14; triggers a compile-time error.
@@ -304,7 +304,7 @@ Strict Rules for Naming Variables (Identifiers):
 
 and total marks are invalid).
 
-- **### 4. Case-Sensitivity:** C treats uppercase and lowercase letters as distinct; Sum, sum, and SUM
+- **4. Case-Sensitivity:** C treats uppercase and lowercase letters as distinct; Sum, sum, and SUM
 
 are three completely different variables.
 - **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C

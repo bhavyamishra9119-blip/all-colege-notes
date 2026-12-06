@@ -95,13 +95,13 @@ h(n) is admissible (and consistent for graph search)!
 the heuristic score most — uses tiny O(1) memory (never keeps a search tree!).
 Three Classic Drawbacks (Must Know for Exams!):
 
-- **### 1. Local Maxima:** Gets stuck on a small peak lower than the true Global Maximum.
+- **1. Local Maxima:** Gets stuck on a small peak lower than the true Global Maximum.
 
 
-- **### 2. Plateau:** Flat region where all neighbors have identical h(n), leaving no uphill direction.
+- **2. Plateau:** Flat region where all neighbors have identical h(n), leaving no uphill direction.
 
 
-- **### 3. Ridge:** Narrow diagonal crest that cannot be climbed in single axis-aligned steps.
+- **3. Ridge:** Narrow diagonal crest that cannot be climbed in single axis-aligned steps.
 
 Fundamentals of
 
@@ -109,7 +109,7 @@ Worked A* Search Example (Find Shortest Path From S to G):
 - **Edges:** S→A (cost 1), S→B (cost 4), A→G (cost 5), B→G (cost 1). Admissible Heuristics: h(S)=5,
 h(A)=4, h(B)=1, h(G)=0.
 
-- **### 1. Start at S:** f(S) = 0 + 5 = 5 → Expand S → Open List: A [f = 1 + 4 = 5], B [f = 4 + 1 = 5].
+- **1. Start at S:** f(S) = 0 + 5 = 5 → Expand S → Open List: A [f = 1 + 4 = 5], B [f = 4 + 1 = 5].
 
 
 ### 2. Expand A (f=5): Generates G [g = 1+5 = 6, h = 0 ⇒  f = 6]. Do NOT stop yet — B still has lower

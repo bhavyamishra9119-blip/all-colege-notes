@@ -135,10 +135,10 @@ redundant tag
 <object> / <canvas> and
 <abbr>
 
-- **## PART II:** HTML5 MULTIMEDIA (AUDIO & VIDEO) AND HTML5 CANVAS
+## PART II: HTML5 MULTIMEDIA (AUDIO & VIDEO) AND HTML5 CANVAS
 
 
-- **### 5. HTML5 Multimedia:** Audio and Video
+- **5. HTML5 Multimedia:** Audio and Video
 
 
 ### 5.1 Native Browser Multimedia Concept

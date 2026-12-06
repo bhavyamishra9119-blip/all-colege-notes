@@ -59,11 +59,11 @@ explainability
 Financial trading, smart
 robotics
 
-- **## PART III:** KNOWLEDGE ENGINEERING & KNOWLEDGE ACQUISITION
+## PART III: KNOWLEDGE ENGINEERING & KNOWLEDGE ACQUISITION
 
 
 
-- **### 8. Knowledge Engineering:** Scope of Knowledge
+- **8. Knowledge Engineering:** Scope of Knowledge
 
 
 ### 8.1 What Is Knowledge Engineering (KE)?
@@ -203,12 +203,12 @@ jargon initially, leading to misunderstood terms or oversimplified rules.
 
 representation format distorts the expert’s true reasoning process.
 
-- **### 7. Cognitive Overload:** Sifting through hours of transcripts, diagrams, and exceptions without
+- **7. Cognitive Overload:** Sifting through hours of transcripts, diagrams, and exceptions without
 
 introducing contradictions is mentally exhausting.
 Group C — Domain & Knowledge-Related Difficulties:
 
-- **### 8. Multi-Expert Conflicts:** When two or more experts are consulted, they frequently disagree
+- **8. Multi-Expert Conflicts:** When two or more experts are consulted, they frequently disagree
 
 on best practices, priorities, or diagnostic thresholds.
 

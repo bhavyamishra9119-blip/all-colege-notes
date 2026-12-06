@@ -27,7 +27,7 @@ matter (e.g., shopping lists, website menus).
 
 indented definition (<dd>).
 
-- **### 4. Nested Lists:** Placing an inner <ul> or <ol> cleanly inside an outer <li>...</li> creates
+- **4. Nested Lists:** Placing an inner <ul> or <ol> cleanly inside an outer <li>...</li> creates
 
 multi-level outlines!
 <!-- Nested Ordered & Unordered List Example -->
@@ -86,12 +86,12 @@ href="notes/unit2.html">Unit 2</a> (use ../ to step up one parent folder).
 page — assign id="top" on the target element and link with <a href="#top">Back to
 Top</a>.
 
-- **### 4. Email & Telephone Links:** Launches default mail app (<a
+- **4. Email & Telephone Links:** Launches default mail app (<a
 
 href="mailto:info@site.com">Email Us</a>) or phone dialer (<a
 href="tel:+919876543210">Call</a>).
 
-- **### 5. Clickable Image Link:** Nest an <img> tag inside <a>...</a>: <a href="home.html"><img
+- **5. Clickable Image Link:** Nest an <img> tag inside <a>...</a>: <a href="home.html"><img
 
 src="logo.png" alt="Home"></a>.
 <a href="..." target="...">

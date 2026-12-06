@@ -318,7 +318,7 @@ Science-fiction concepts only
 situation and choose the best immediate action without storing memories or learning from past
 episodes (e.g., IBM Deep Blue evaluating chess board states; basic Netflix collaborative filters).
 
-- **### 2. Limited Memory:** Stores historical training data and recent real-time observations temporarily
+- **2. Limited Memory:** Stores historical training data and recent real-time observations temporarily
 
 to make informed predictions. Nearly all modern Machine Learning and Deep Learning
 applications—including autonomous vehicles (tracking nearby car speeds/lanes) and chatbots
@@ -334,7 +334,7 @@ interact empathetically as true social partners.
 possess internal self-awareness, subjective feelings, and independent consciousness. Does not
 exist today.
 
-- **### 3. Key Domains of AI:** NLP, Computer Vision & Expert Systems
+- **3. Key Domains of AI:** NLP, Computer Vision & Expert Systems
 
 
 ### 3.1 Natural Language Processing (NLP)
@@ -361,15 +361,15 @@ Stemming or Lemmatization (e.g., "running" → "run").
 Adjective) and checks grammatical structure via a parse tree (rejects invalid grammar like
 "School goes to boy").
 
-- **### 3. Semantic Analysis:** Extracts literal dictionary/contextual meaning and verifies logical validity
+- **3. Semantic Analysis:** Extracts literal dictionary/contextual meaning and verifies logical validity
 
 (rejects grammatically valid nonsense like "Hot ice cream").
 
-- **### 4. Discourse Integration:** Resolves meaning across adjacent sentences (e.g., resolving
+- **4. Discourse Integration:** Resolves meaning across adjacent sentences (e.g., resolving
 
 - **pronouns:** in "Riya bought a laptop. It is fast.", "It" refers to "laptop").
 
-- **### 5. Pragmatic Analysis:** Interprets real-world speaker intent beyond literal words (e.g.,
+- **5. Pragmatic Analysis:** Interprets real-world speaker intent beyond literal words (e.g.,
 
 recognizing "Can you open the window?" as a polite request, not a yes/no ability question).
 - **Worked NLP Trace Example:** Input: "The students are studying AI!" → Tokenize:
@@ -392,15 +392,15 @@ white).
 and Blue (B)—each pixel represented as a triplet (R, G, B).
 Five-Stage Computer Vision Pipeline:
 
-- **### 1. Image Acquisition:** Capturing raw frames using cameras, medical scanners (MRI/X-ray),
+- **1. Image Acquisition:** Capturing raw frames using cameras, medical scanners (MRI/X-ray),
 
 drones, or LiDAR sensors.
 
-- **### 2. Pre-processing:** Noise filtering, resizing, brightness/contrast normalization, and grayscale
+- **2. Pre-processing:** Noise filtering, resizing, brightness/contrast normalization, and grayscale
 
 conversion.
 
-- **### 3. Feature Extraction:** Detecting edges, corners, textures, and shapes (traditionally via filters;
+- **3. Feature Extraction:** Detecting edges, corners, textures, and shapes (traditionally via filters;
 
 today automatically via Convolutional Neural Networks — CNNs).
 
