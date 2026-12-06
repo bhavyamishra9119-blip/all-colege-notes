@@ -713,27 +713,23 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject }) 
   return (
     <div className="section-container animate-fade-in" style={{ paddingBottom: '80px' }}>
       {/* -------------------------------------------------------------------
-         HEADER & HERO BANNER
+         HEADER BANNER (COMPACT)
          ------------------------------------------------------------------- */}
       <div 
-        className="glass-panel" 
+        className="glass-panel papers-hero-panel" 
         style={{ 
-          padding: '28px 24px', 
-          marginBottom: '22px',
+          padding: '18px 22px', 
+          marginBottom: '16px',
           background: 'linear-gradient(135deg, rgba(7, 15, 30, 0.95) 0%, rgba(13, 27, 62, 0.85) 100%)',
           border: `1.5px solid ${activeExamConfig.border}`,
-          boxShadow: `0 8px 32px ${activeExamConfig.bg}`
+          boxShadow: `0 8px 28px ${activeExamConfig.bg}`
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
-              <span className="badge-neon" style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                <ClipboardCheck size={13} style={{ marginRight: '4px' }} />
-                2026 Examination Blueprint
-              </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
               <span style={{ 
-                fontSize: '0.75rem', 
+                fontSize: '0.74rem', 
                 background: activeExamConfig.bg, 
                 color: activeExamConfig.color, 
                 border: `1px solid ${activeExamConfig.border}`, 
@@ -744,7 +740,7 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject }) 
                 {activeExamConfig.dateBadge}
               </span>
               <span style={{ 
-                fontSize: '0.75rem', 
+                fontSize: '0.74rem', 
                 background: 'rgba(16, 185, 129, 0.15)', 
                 color: '#10b981', 
                 border: '1px solid #10b981', 
@@ -756,14 +752,11 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject }) 
               </span>
             </div>
 
-            <h1 style={{ fontSize: '1.9rem', fontWeight: 900, color: '#fff', margin: '4px 0 10px 0', letterSpacing: '-0.02em' }}>
-              Expected University Question Papers
+            <h1 style={{ fontSize: 'clamp(1.25rem, 2.5vw, 1.7rem)', fontWeight: 900, color: '#fff', margin: 0, letterSpacing: '-0.02em' }}>
+              Expected Question Papers
             </h1>
-            <p style={{ color: '#cbd5e1', fontSize: '0.94rem', maxWidth: '820px', lineHeight: 1.6, margin: 0 }}>
-              Currently preparing for: <strong style={{ color: activeExamConfig.color }}>{activeExamConfig.name} ({activeExamConfig.syllabusTag})</strong>.
-              All papers follow the exact university marks pattern: 
-              <strong style={{ color: '#38bdf8' }}> Section A ({activeExamConfig.secAMarks}M Compulsory)</strong> and 
-              <strong style={{ color: '#38bdf8' }}> Section B ({activeExamConfig.secBMarks}M Choice)</strong> with model answers and official marking schemes.
+            <p className="desktop-meta-line" style={{ color: '#cbd5e1', fontSize: '0.86rem', maxWidth: '760px', lineHeight: 1.5, margin: '6px 0 0' }}>
+              Active pattern: <strong style={{ color: activeExamConfig.color }}>{activeExamConfig.name}</strong> — Section A ({activeExamConfig.secAMarks}M) &amp; Section B ({activeExamConfig.secBMarks}M) with model answers.
             </p>
           </div>
 

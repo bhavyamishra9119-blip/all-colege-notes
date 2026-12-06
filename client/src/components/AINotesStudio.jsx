@@ -687,45 +687,21 @@ ${el.innerHTML}
       <div className="glass-panel ai-studio-header">
         <div className="ai-studio-brand">
           <div className="ai-studio-avatar">
-            <Bot size={22} color="#07090e" />
+            <Bot size={20} color="#07090e" />
           </div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <h1 style={{ margin: 0, fontSize: 'clamp(1.15rem, 2vw, 1.45rem)', fontWeight: 900, color: 'var(--text-main)' }}>
-                Bhavya's AI Assistant
-              </h1>
-              <span className="badge-neon" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>
-                NOTES & DIAGRAM ARCHITECT
-              </span>
-            </div>
-            <p style={{ margin: '3px 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-              Ask any academic doubt or build custom notes — text-heavy deep dives, flowchart/diagram-heavy visuals, cheat sheets & code labs.
+          <div style={{ minWidth: 0 }}>
+            <h1 style={{ margin: 0, fontSize: 'clamp(1.08rem, 2vw, 1.38rem)', fontWeight: 900, color: 'var(--text-main)' }}>
+              Bhavya&apos;s AI Assistant
+            </h1>
+            <p className="ai-studio-subtitle" style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+              Custom notes, flowcharts, cheat sheets &amp; academic Q&amp;A.
             </p>
           </div>
         </div>
 
         <div className="ai-studio-controls">
-          <button
-            type="button"
-            className="btn-outline ai-icon-btn"
-            onClick={() => onOpenAuthModal?.()}
-            title="Student Account & Daily Free AI Quota"
-            style={{
-              borderColor: isAuthenticated ? 'rgba(16, 185, 129, 0.45)' : 'rgba(245, 158, 11, 0.45)',
-              color: isAuthenticated ? '#34d399' : '#fbbf24'
-            }}
-          >
-            <span>
-              {hasPersonalKey && !isAuthenticated
-                ? '🔑 Personal Key'
-                : isAuthenticated
-                  ? `@${currentUser.username}${aiQuota ? ` · ${aiQuota.remaining}/${aiQuota.limit}` : ''}`
-                  : '🔒 Sign In (15/day)'}
-            </span>
-          </button>
-
           <select
-            className="ai-select-control"
+            className="ai-select-control ai-model-select"
             value={selectedModel}
             onChange={(e) => setSelectedModel(e.target.value)}
             title="Select Bhavya's AI Assistant Model"
@@ -744,7 +720,7 @@ ${el.innerHTML}
             title="Configure Optional API Keys"
           >
             <Settings size={15} />
-            <span>API Keys</span>
+            <span>Keys</span>
           </button>
         </div>
       </div>

@@ -391,15 +391,15 @@ export default function App() {
      ----------------------------------------------------------------------- */
   const getSectionTitle = () => {
     switch (activeTab) {
-      case 'subjects-notes': return 'Semester Notes & Subjects';
-      case 'ai-studio': return "Bhavya's AI Assistant & Notes Builder";
-      case 'notes-reader': return 'Interactive Notes Reader';
-      case 'short-notes': return 'Exam Revision & Short Notes';
-      case 'question-papers': return 'Expected University Question Papers';
-      case 'downloads-lab': return 'Practical Lab Manuals & Codes';
-      case 'admin-panel': return 'Super Admin Control Center';
-      case 'download-app': return 'Download Campus Notes App';
-      default: return 'College Academic Portal';
+      case 'subjects-notes': return 'Semester Notes';
+      case 'ai-studio': return "Bhavya AI Studio";
+      case 'notes-reader': return 'Notes Reader';
+      case 'short-notes': return 'Exam Revision';
+      case 'question-papers': return 'Question Papers';
+      case 'downloads-lab': return 'Lab Manuals';
+      case 'admin-panel': return 'Admin Center';
+      case 'download-app': return 'Campus Notes App';
+      default: return 'Academic Portal';
     }
   };
 
@@ -472,25 +472,13 @@ export default function App() {
             {/* Elevated Super Admin Pill (only if Bhavya activated admin mode) */}
             {isSuperAdmin && (
               <button 
+                type="button"
+                className="nav-admin-pill"
                 onClick={() => setActiveTab('admin-panel')}
-                style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '6px', 
-                  background: 'rgba(245, 158, 11, 0.15)', 
-                  border: '1.5px solid #f59e0b', 
-                  color: '#fef08a',
-                  padding: '6px 12px', 
-                  borderRadius: '20px',
-                  boxShadow: '0 0 15px rgba(245, 158, 11, 0.25)',
-                  cursor: 'pointer',
-                  fontSize: '0.74rem',
-                  fontWeight: 800
-                }}
                 title="Super Admin Control Active"
               >
                 <Crown size={14} color="#f59e0b" />
-                <span>ADMIN</span>
+                <span className="nav-admin-label">ADMIN</span>
               </button>
             )}
 
@@ -516,22 +504,8 @@ export default function App() {
             {/* Quick Launch Bhavya's AI Assistant & Notes Builder */}
             <button
               type="button"
+              className={`nav-ai-quick-btn ${activeTab === 'ai-studio' ? 'active' : ''}`}
               onClick={() => openAiStudio()}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: activeTab === 'ai-studio'
-                  ? 'linear-gradient(135deg, #00f0ff 0%, #3b82f6 100%)'
-                  : 'rgba(0, 240, 255, 0.12)',
-                border: '1px solid rgba(0, 240, 255, 0.45)',
-                color: activeTab === 'ai-studio' ? '#030712' : '#67e8f9',
-                padding: '6px 12px',
-                borderRadius: '20px',
-                cursor: 'pointer',
-                fontSize: '0.76rem',
-                fontWeight: 800
-              }}
               title="Open Bhavya's AI Assistant & Custom Notes Builder"
             >
               <Bot size={14} />

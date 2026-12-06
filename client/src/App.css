@@ -3248,3 +3248,155 @@ body.theme-light .nav-item.active {
     display: none;
   }
 }
+
+/* =========================================================================
+   TOP NAVBAR PILLS & CLEAN MOBILE-FIRST POLISH
+   ========================================================================= */
+.nav-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1.5px solid #f59e0b;
+  color: #fef08a;
+  padding: 6px 12px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.nav-ai-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  color: #67e8f9;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.nav-ai-quick-btn.active {
+  background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 100%);
+  color: #030712;
+}
+
+@media (max-width: 640px) {
+  .content-container {
+    padding: 10px 10px 84px !important;
+  }
+  .desktop-meta-line {
+    display: none !important;
+  }
+  .nav-admin-pill {
+    padding: 5px 8px;
+    box-shadow: none;
+  }
+  .nav-admin-label {
+    display: none;
+  }
+  /* Bottom dock already has AI Studio, so skip duplicate top-right AI icon on phones */
+  .nav-ai-quick-btn {
+    display: none !important;
+  }
+  .nav-auth-pill {
+    padding: 5px 9px;
+    font-size: 0.7rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .nav-title-group h2 {
+    font-size: 0.94rem !important;
+  }
+  .lab-workbench-panel,
+  .papers-hero-panel,
+  .revision-semester-box {
+    padding: 13px 14px !important;
+  }
+
+  /* AI Studio Mobile Ergonomics: compact header, single-row tabs, horizontal snap style strip */
+  .ai-studio-root {
+    gap: 10px;
+  }
+  .ai-studio-header {
+    padding: 11px 13px !important;
+    gap: 10px;
+  }
+  .ai-studio-brand {
+    gap: 10px;
+    flex: 1 1 100%;
+  }
+  .ai-studio-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .ai-studio-subtitle {
+    display: none;
+  }
+  .ai-studio-controls {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .ai-model-select {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.76rem;
+    padding: 7px 10px;
+  }
+  .ai-studio-tabs {
+    gap: 6px;
+  }
+  .ai-studio-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  .ai-builder-config {
+    padding: 13px !important;
+    gap: 14px;
+  }
+  .ai-style-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .ai-style-card {
+    flex: 0 0 205px;
+    scroll-snap-align: start;
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  .ai-style-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+  .ai-preset-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .ai-chip-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+}

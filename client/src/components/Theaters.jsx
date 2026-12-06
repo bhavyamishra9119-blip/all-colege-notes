@@ -155,44 +155,39 @@ export default function Theaters({ currentUser, initialSubject }) {
   ) || [];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '26px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* -------------------------------------------------------------------
-         PART A: EXAM REVISION & SHORT NOTES HEADER
+         PART A: EXAM REVISION & SHORT NOTES HEADER (CLEAN & COMPACT)
          ------------------------------------------------------------------- */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
-            <span className="badge-neon font-display">⚡ EXAM REVISION &amp; SHORT NOTES</span>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
-              Verified University Curriculum • Complete Units 1–4 Theories, Derivations &amp; Formulas
-            </span>
-          </div>
-          <h1 style={{ fontSize: '2.1rem', fontWeight: 900, color: '#fff', margin: 0 }}>
-            Exam Revision &amp; Short Notes
+          <h1 style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.85rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
+            ⚡ Exam Revision &amp; Short Notes
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', maxWidth: '780px', marginTop: '6px', lineHeight: '1.5' }}>
-            Specially engineered university cram guides: covering complete syllabus units, core theories, step-by-step derivations, essential formulas, and verified university exam questions with model answers.
+          <p className="desktop-meta-line" style={{ color: 'var(--text-muted)', fontSize: '0.86rem', margin: '4px 0 0', lineHeight: '1.4' }}>
+            Complete Units 1–4 cram guides, formulas, derivations &amp; model answers.
           </p>
         </div>
 
         {/* Search by Subject, Course Code or Topic */}
-        <div style={{ minWidth: '280px', flex: '1', maxWidth: '380px' }}>
+        <div style={{ minWidth: '240px', flex: '1 1 260px', maxWidth: '380px' }}>
           <div style={{ position: 'relative' }}>
             <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
             <input
               type="text"
-              placeholder="Search subjects, codes, or exam topics..."
+              placeholder="Search subjects, codes, or topics..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
                 width: '100%',
-                padding: '12px 18px 12px 40px',
+                padding: '10px 14px 10px 38px',
                 borderRadius: '10px',
                 background: 'rgba(14, 18, 29, 0.9)',
                 border: '1px solid var(--border-dim)',
                 color: '#fff',
-                fontSize: '0.88rem',
-                outline: 'none'
+                fontSize: '0.86rem',
+                outline: 'none',
+                boxSizing: 'border-box'
               }}
             />
           </div>
@@ -200,41 +195,17 @@ export default function Theaters({ currentUser, initialSubject }) {
       </div>
 
       {/* -------------------------------------------------------------------
-         PART B: UNIFIED FAST-TRACK EXAM REVISION BANNER
+         PART B: SEMESTER SELECTOR (Semester 1 & Semester 2)
          ------------------------------------------------------------------- */}
-      <div 
-        className="glass-panel" 
-        style={{ 
-          padding: '12px 18px', 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: '12px', 
-          borderRadius: '12px', 
-          background: 'rgba(11, 15, 25, 0.75)',
-          border: '1px solid rgba(0, 240, 255, 0.25)',
-          flexWrap: 'wrap'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--neon-cyan)', fontWeight: 800, fontSize: '0.88rem' }}>
-          <Sparkles size={18} />
-          <span>Complete 4-Unit Cram Guides &amp; 2-Page Formula Summaries</span>
-        </div>
-        <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-          Each subject includes core theories, step-by-step derivations, verified university exam questions, and rapid formula sheets.
-        </span>
-      </div>
-
-      {/* -------------------------------------------------------------------
-         PART C: SEMESTER SELECTOR (Semester 1 & Semester 2)
-         ------------------------------------------------------------------- */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         {YEAR_CONFIG['1st Year'] && (
           <div 
+            className="revision-semester-box"
             style={{ 
               display: 'flex', 
               flexDirection: 'column', 
-              gap: '14px',
-              padding: '18px 22px',
+              gap: '12px',
+              padding: '16px 18px',
               borderRadius: '14px',
               background: 'rgba(10, 15, 29, 0.7)',
               border: '1px solid rgba(0, 240, 255, 0.25)'
@@ -242,8 +213,8 @@ export default function Theaters({ currentUser, initialSubject }) {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ color: 'var(--neon-cyan)', fontSize: '0.9rem', fontWeight: 800 }}>⚡ 1st Year Semesters</span>
-                <span style={{ color: 'var(--text-dim)', fontSize: '0.8rem' }}>• Click a semester box to filter notes</span>
+                <span style={{ color: 'var(--neon-cyan)', fontSize: '0.88rem', fontWeight: 800 }}>⚡ 1st Year Semesters</span>
+                <span className="desktop-meta-line" style={{ color: 'var(--text-dim)', fontSize: '0.8rem' }}>• Tap to filter notes</span>
               </div>
               {selectedSemester !== 'All' && (
                 <button

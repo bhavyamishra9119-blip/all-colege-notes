@@ -176,7 +176,6 @@ export default function NowShowing({ onReadNotes, onOpenPapers, onOpenAiStudio }
           />
           <div style={{ position: 'relative', zIndex: 2, maxWidth: '780px', width: '100%', padding: '24px' }}>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap' }}>
-              <span className="badge-crimson font-display">VERIFIED CURRICULUM</span>
               <span className="badge-neon">1st Year • Semester {featuredSubject.semester}</span>
               <span className="badge-amber">{featuredSubject.code}</span>
               <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{featuredSubject.credits} Credits</span>

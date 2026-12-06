@@ -191,43 +191,22 @@ export default function SeatBooking({ currentUser, preselectedSubject }) {
   });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* -------------------------------------------------------------------
-         PART A: RESOURCE HUB HEADER
+         PRACTICAL LAB MANUALS & WORKING CODES (COMPACT WORKBENCH)
          ------------------------------------------------------------------- */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span className="badge-neon font-display" style={{ background: 'rgba(0, 240, 255, 0.15)', border: '1px solid var(--neon-cyan)' }}>
-            🧪 PRACTICAL LABORATORY WORKBENCH
-          </span>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)' }}>
-            100% University Aligned • Executable Codes • Viva-Voce Banks
-          </span>
-        </div>
-        <h1 style={{ fontSize: '2.2rem', fontWeight: 900, color: '#fff', margin: 0 }}>
-          Practical Lab Manuals & Code Hub
-        </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', margin: 0, maxWidth: '850px', lineHeight: 1.5 }}>
-          Official practical laboratory manuals featuring verified working programs, line-by-line algorithms, terminal output proofs, and exhaustive viva-voce question banks.
-        </p>
-      </div>
-
-      {/* -------------------------------------------------------------------
-         PRACTICAL LAB MANUALS & WORKING CODES (PROMINENT VIEW)
-         ------------------------------------------------------------------- */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <div className="glass-panel" style={{ padding: '24px', border: '1.5px solid rgba(0, 240, 255, 0.35)', background: 'linear-gradient(135deg, rgba(7, 15, 30, 0.85) 0%, rgba(10, 20, 45, 0.65) 100%)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span className="badge-neon" style={{ fontSize: '0.75rem' }}>MMEC OFFICIAL CURRICULUM</span>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#fff', margin: 0 }}>
-                  🧪 Verified Practical Laboratory Manuals with Working Codes &amp; Viva
-                </h3>
-                <span className="badge-neon" style={{ background: 'rgba(0, 240, 255, 0.15)', color: 'var(--neon-cyan)', border: '1px solid var(--neon-cyan)', fontSize: '0.75rem' }}>
-                  {filteredLabs.length} Labs Available
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="glass-panel lab-workbench-panel" style={{ padding: '20px 22px', border: '1.5px solid rgba(0, 240, 255, 0.35)', background: 'linear-gradient(135deg, rgba(7, 15, 30, 0.85) 0%, rgba(10, 20, 45, 0.65) 100%)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <h1 style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.65rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
+                  🧪 Practical Lab Manuals &amp; Code Hub
+                </h1>
+                <span className="badge-neon" style={{ background: 'rgba(0, 240, 255, 0.15)', color: 'var(--neon-cyan)', border: '1px solid var(--neon-cyan)', fontSize: '0.72rem' }}>
+                  {filteredLabs.length} Labs
                 </span>
               </div>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>Session 2025-26 • Tested Codes • Algorithms • Viva Question Banks</span>
+              <span className="desktop-meta-line" style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>Tested Codes • Algorithms • Viva Question Banks</span>
             </div>
 
             {/* Filter Toolbar: Semester Tabs + Search */}
