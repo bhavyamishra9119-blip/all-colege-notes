@@ -72,6 +72,7 @@ import { pythonUnitsData, pythonSubjectDetails } from '../data/pythonNotesData';
 import { dsaUnitsData, dsaSubjectDetails } from '../data/dsaNotesData';
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
+import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
 import katex from 'katex';
 
 // ══════════════════════════════════════════════════════════════════
@@ -1282,6 +1283,7 @@ export default function SensoryLab({
     }
     return 'sub-beee';
   });
+  const unitNotesRef = useRef(null);
   const [selectedUnitNum, setSelectedUnitNum] = useState(1);
   const [themeMode, setThemeMode] = useState(() => {
     try {
@@ -1290,6 +1292,13 @@ export default function SensoryLab({
       return 'paper';
     }
   });
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      fixAllBrokenSvgs(unitNotesRef.current);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [currentSubjectId, selectedUnitNum, themeMode]);
 
   const handleSetThemeMode = (mode) => {
     setThemeMode(mode);
@@ -2897,6 +2906,7 @@ export default function SensoryLab({
           </div>
 
           {/* Sections Loop */}
+          <div ref={unitNotesRef} style={{ display: 'contents' }}>
           {beeeUnit.sections ? (
             beeeUnit.sections.map(section => (
               <div key={section.sectionId} style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
@@ -2953,6 +2963,7 @@ export default function SensoryLab({
           ) : (
             <p style={{ color: 'var(--text-muted)' }}>Loading unit content...</p>
           )}
+          </div>
 
           {/* Guaranteed Exam Questions Section */}
           <div style={{ 

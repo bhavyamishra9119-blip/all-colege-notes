@@ -1,0 +1,307 @@
+/**
+ * Geometry-aware runtime repair for raw <svg> figures and Markdown tables.
+ * Fixes: text intersecting lines/curves, text-on-text overlap, and clipped edges.
+ * Call after rendering note HTML: requestAnimationFrame(() => fixAllBrokenSvgs(ref.current));
+ */
+export function fixAllBrokenSvgs(containerEl) {
+  if (!containerEl) return;
+
+  // 1. Wrap raw Markdown tables safely if not already wrapped
+  containerEl.querySelectorAll('table').forEach((table) => {
+    if (
+      table.parentElement?.classList.contains('table-scroll-wrap') ||
+      table.parentElement?.classList.contains('custom-table-wrap') ||
+      table.parentElement?.classList.contains('ai-table-wrap')
+    ) {
+      return;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'table-scroll-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
+  // 2. Repair every raw <svg> (skip KaTeX, Mermaid internal SVGs, and deterministic SmartDiagram SVGs)
+  containerEl.querySelectorAll('svg').forEach((svg) => {
+    if (
+      svg.dataset.svgFixed === 'true' ||
+      svg.dataset.smartDiagram === 'true' ||
+      svg.closest('.katex') ||
+      svg.closest('.mermaid-scroll-wrap') ||
+      svg.closest('.is-mermaid') ||
+      svg.classList.contains('katex-svg')
+    ) {
+      return;
+    }
+
+    const rootCTM = svg.getScreenCTM();
+    if (!rootCTM) return;
+    let invRootCTM;
+    try {
+      invRootCTM = rootCTM.inverse();
+    } catch {
+      return;
+    }
+
+    let svgBox;
+    try {
+      svgBox = svg.getBBox();
+    } catch {
+      return;
+    }
+    if (!svgBox || svgBox.width < 20 || svgBox.height < 20) return;
+
+    const containerBg = getEffectiveBackground(svg);
+    const svgCenterX = svgBox.x + svgBox.width / 2;
+    const svgCenterY = svgBox.y + svgBox.height / 2;
+
+    // Collect filled background panel rects so text halos match local SVG card fills
+    const bgRects = Array.from(svg.querySelectorAll('rect'))
+      .map((rect) => {
+        try {
+          const rectBox = getElementRootRect(rect, invRootCTM);
+          const fill = window.getComputedStyle(rect).fill;
+          if (!rectBox || !fill || fill === 'none' || fill === 'transparent') return null;
+          return { box: rectBox, fill, area: rectBox.width * rectBox.height };
+        } catch {
+          return null;
+        }
+      })
+      .filter((item) => item && item.box.width > 40 && item.box.height > 24);
+
+    // Helper: convert DOM screen rect -> root SVG user coordinates
+    const getRootRect = (el) => getElementRootRect(el, invRootCTM);
+
+    // Helper: shift any <text> cleanly via SVG transform
+    const nudgeText = (el, dx, dy) => {
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+      const prevDx = parseFloat(el.dataset.nudgeX || '0');
+      const prevDy = parseFloat(el.dataset.nudgeY || '0');
+      const nextDx = prevDx + dx;
+      const nextDy = prevDy + dy;
+      el.dataset.nudgeX = String(nextDx);
+      el.dataset.nudgeY = String(nextDy);
+
+      const baseTransform = el.dataset.baseTransform ?? (el.getAttribute('transform') || '');
+      el.dataset.baseTransform = baseTransform;
+      el.setAttribute(
+        'transform',
+        `translate(${nextDx.toFixed(1)}, ${nextDy.toFixed(1)}) ${baseTransform}`.trim()
+      );
+    };
+
+    // PASS A: Sample points + tangents along all drawn lines, paths, polygons, polylines
+    const strokeSamples = [];
+    svg.querySelectorAll('path, line, polyline, polygon').forEach((geom) => {
+      if (typeof geom.getTotalLength !== 'function') return;
+      const style = window.getComputedStyle(geom);
+      if (style.stroke === 'none' || style.opacity === '0') return;
+
+      let totalLen = 0;
+      try {
+        totalLen = geom.getTotalLength();
+      } catch {
+        return;
+      }
+      if (totalLen < 12) return;
+
+      const geomCTM = geom.getScreenCTM();
+      if (!geomCTM) return;
+      const toRoot = invRootCTM.multiply(geomCTM);
+
+      const steps = Math.min(80, Math.max(16, Math.ceil(totalLen / 8)));
+      for (let i = 0; i <= steps; i++) {
+        const d = (totalLen * i) / steps;
+        const p = geom.getPointAtLength(d);
+        const pA = geom.getPointAtLength(Math.max(0, d - 2));
+        const pB = geom.getPointAtLength(Math.min(totalLen, d + 2));
+
+        const rp = new DOMPoint(p.x, p.y).matrixTransform(toRoot);
+        const rpA = new DOMPoint(pA.x, pA.y).matrixTransform(toRoot);
+        const rpB = new DOMPoint(pB.x, pB.y).matrixTransform(toRoot);
+
+        const tx = rpB.x - rpA.x;
+        const ty = rpB.y - rpA.y;
+        const tLen = Math.hypot(tx, ty) || 1;
+
+        strokeSamples.push({
+          x: rp.x,
+          y: rp.y,
+          nx: -ty / tLen,
+          ny: tx / tLen
+        });
+      }
+    });
+
+    // PASS B: Apply readability halo + nudge labels off intersecting strokes
+    const textNodes = Array.from(svg.querySelectorAll('text'));
+    textNodes.forEach((textEl) => {
+      const tb = getRootRect(textEl);
+      if (!tb) return;
+
+      const cx = tb.x + tb.width / 2;
+      const cy = tb.y + tb.height / 2;
+      const enclosingRect = bgRects
+        .filter(
+          (r) =>
+            cx >= r.box.x &&
+            cx <= r.box.x + r.box.width &&
+            cy >= r.box.y &&
+            cy <= r.box.y + r.box.height
+        )
+        .sort((a, b) => a.area - b.area)[0];
+
+      const localHalo = enclosingRect ? enclosingRect.fill : containerBg;
+      textEl.style.paintOrder = 'stroke fill';
+      textEl.style.stroke = localHalo;
+      textEl.style.strokeWidth = '5px';
+      textEl.style.strokeLinejoin = 'round';
+      textEl.style.strokeLinecap = 'round';
+
+      // Skip top title and bottom footer caption from stroke-nudging
+      const relY = (cy - svgBox.y) / svgBox.height;
+      if (relY < 0.12 || relY > 0.88) return;
+
+      const pad = 2;
+      const hits = strokeSamples.filter(
+        (pt) =>
+          pt.x >= tb.x - pad &&
+          pt.x <= tb.x + tb.width + pad &&
+          pt.y >= tb.y - pad &&
+          pt.y <= tb.y + tb.height + pad
+      );
+
+      if (hits.length === 0) return;
+
+      const avg = hits.reduce(
+        (acc, p) => ({
+          x: acc.x + p.x / hits.length,
+          y: acc.y + p.y / hits.length,
+          nx: acc.nx + p.nx,
+          ny: acc.ny + p.ny
+        }),
+        { x: 0, y: 0, nx: 0, ny: 0 }
+      );
+
+      const nLen = Math.hypot(avg.nx, avg.ny) || 1;
+      let nx = avg.nx / nLen;
+      let ny = avg.ny / nLen;
+
+      const refCenterX = enclosingRect ? enclosingRect.box.x + enclosingRect.box.width / 2 : svgCenterX;
+      const refCenterY = enclosingRect ? enclosingRect.box.y + enclosingRect.box.height / 2 : svgCenterY;
+      const outX = avg.x - refCenterX;
+      const outY = avg.y - refCenterY;
+      if (nx * outX + ny * outY < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
+
+      const clearance =
+        Math.abs(nx) * (tb.width * 0.45) + Math.abs(ny) * (tb.height * 0.75) + 7;
+      const clampedShift = Math.min(34, Math.max(10, clearance));
+
+      nudgeText(textEl, nx * clampedShift, ny * clampedShift);
+    });
+
+    // PASS C: Resolve Text-vs-Text overlaps (2 iterations)
+    for (let iter = 0; iter < 2; iter++) {
+      const boxes = textNodes.map((el) => ({ el, r: getRootRect(el) })).filter((b) => b.r);
+
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i];
+          const b = boxes[j];
+          const overlapX =
+            Math.min(a.r.x + a.r.width, b.r.x + b.r.width) - Math.max(a.r.x, b.r.x);
+          const overlapY =
+            Math.min(a.r.y + a.r.height, b.r.y + b.r.height) - Math.max(a.r.y, b.r.y);
+
+          if (overlapX > 2 && overlapY > 1) {
+            const push = overlapY / 2 + 4;
+            if (a.r.y <= b.r.y) {
+              nudgeText(a.el, 0, -push);
+              nudgeText(b.el, 0, push);
+            } else {
+              nudgeText(a.el, 0, push);
+              nudgeText(b.el, 0, -push);
+            }
+          }
+        }
+      }
+    }
+
+    // PASS D: Shrink overly wide labels inside small rects & recompute padded viewBox
+    try {
+      const boxRects = bgRects.filter(
+        (r) => !(r.box.width > svgBox.width * 0.85 && r.box.height > svgBox.height * 0.85)
+      );
+      textNodes.forEach((textEl) => {
+        const tb = getRootRect(textEl);
+        if (!tb) return;
+        const cx = tb.x + tb.width / 2;
+        const cy = tb.y + tb.height / 2;
+        const host = boxRects
+          .filter(
+            ({ box }) =>
+              cx >= box.x &&
+              cx <= box.x + box.width &&
+              cy >= box.y &&
+              cy <= box.y + box.height
+          )
+          .sort((a, b) => a.area - b.area)[0];
+        if (!host || host.area > svgBox.width * svgBox.height * 0.45) return;
+        const maxAllowedWidth = host.box.width - 14;
+        if (maxAllowedWidth > 20 && tb.width > maxAllowedWidth) {
+          const currentFont =
+            parseFloat(window.getComputedStyle(textEl).fontSize) ||
+            parseFloat(textEl.getAttribute('font-size')) ||
+            12;
+          const ratio = maxAllowedWidth / tb.width;
+          const newSize = Math.max(9, Math.floor(currentFont * ratio * 10) / 10);
+          textEl.setAttribute('font-size', String(newSize));
+        }
+      });
+
+      const finalBox = svg.getBBox();
+      const pad = 22;
+      svg.setAttribute(
+        'viewBox',
+        `${Math.floor(finalBox.x - pad)} ${Math.floor(finalBox.y - pad)} ${Math.ceil(
+          finalBox.width + pad * 2
+        )} ${Math.ceil(finalBox.height + pad * 2)}`
+      );
+      svg.setAttribute('width', '100%');
+      svg.removeAttribute('height');
+      svg.style.overflow = 'visible';
+    } catch {
+      // Ignore if SVG detached during render
+    }
+
+    svg.dataset.svgFixed = 'true';
+  });
+}
+
+function getElementRootRect(el, invRootCTM) {
+  const r = el.getBoundingClientRect();
+  if (r.width === 0 && r.height === 0) return null;
+  const p1 = new DOMPoint(r.left, r.top).matrixTransform(invRootCTM);
+  const p2 = new DOMPoint(r.right, r.bottom).matrixTransform(invRootCTM);
+  return {
+    x: Math.min(p1.x, p2.x),
+    y: Math.min(p1.y, p2.y),
+    width: Math.abs(p2.x - p1.x),
+    height: Math.abs(p2.y - p1.y)
+  };
+}
+
+function getEffectiveBackground(el) {
+  let node = el;
+  while (node && node !== document.documentElement) {
+    const bg = window.getComputedStyle(node).backgroundColor;
+    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+      return bg;
+    }
+    node = node.parentElement;
+  }
+  return '#0f172a';
+}

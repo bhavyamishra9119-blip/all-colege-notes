@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { Copy, Check, Download, Maximize2, X, Code2, AlertTriangle, GitBranch } from 'lucide-react';
 import { formatMathText } from '../utils/mathRenderer';
+import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
+import SmartDiagramRenderer from './SmartDiagramRenderer';
 import {
   DOMPURIFY_NOTES_CONFIG,
   repairMermaidBlock,
@@ -93,104 +95,6 @@ function sanitizeSvgHtml(rawSvg = '') {
 
 function sanitizeMarkdownHtml(rawHtml = '') {
   return DOMPurify.sanitize(rawHtml, DOMPURIFY_NOTES_CONFIG);
-}
-
-function fixInlineSvgBoxFit(containerEl) {
-  if (!containerEl) return;
-  containerEl.querySelectorAll('svg').forEach((svg) => {
-    if (
-      svg.closest('.mermaid-scroll-wrap') ||
-      svg.closest('.is-mermaid') ||
-      svg.closest('.katex') ||
-      svg.classList.contains('katex-svg')
-    ) {
-      return;
-    }
-
-    let fullBox;
-    try {
-      fullBox = svg.getBBox();
-    } catch {
-      return;
-    }
-    if (!fullBox || fullBox.width === 0 || fullBox.height === 0) return;
-
-    const rects = Array.from(svg.querySelectorAll('rect'))
-      .map((rect) => {
-        try {
-          return { el: rect, b: rect.getBBox() };
-        } catch {
-          return null;
-        }
-      })
-      .filter((r) => r && r.b.width > 20 && r.b.height > 14)
-      .filter(
-        (r) => !(r.b.width > fullBox.width * 0.85 && r.b.height > fullBox.height * 0.85)
-      );
-
-    svg.querySelectorAll('text').forEach((textEl) => {
-      let tBox;
-      try {
-        tBox = textEl.getBBox();
-      } catch {
-        return;
-      }
-      if (!tBox || tBox.width === 0) return;
-
-      const cx = tBox.x + tBox.width / 2;
-      const cy = tBox.y + tBox.height / 2;
-      const host = rects
-        .filter(({ b }) => cx >= b.x && cx <= b.x + b.width && cy >= b.y && cy <= b.y + b.height)
-        .sort((a, b) => a.b.width * a.b.height - b.b.width * b.b.height)[0];
-
-      if (!host) return;
-      const maxAllowedWidth = host.b.width - 14;
-      if (maxAllowedWidth > 20 && tBox.width > maxAllowedWidth) {
-        const currentFont =
-          parseFloat(window.getComputedStyle(textEl).fontSize) ||
-          parseFloat(textEl.getAttribute('font-size')) ||
-          13;
-        const ratio = maxAllowedWidth / tBox.width;
-        const newSize = Math.max(9.5, Math.floor(currentFont * ratio * 10) / 10);
-        textEl.setAttribute('font-size', String(newSize));
-
-        const updatedBox = textEl.getBBox();
-        if (updatedBox.width > maxAllowedWidth) {
-          textEl.setAttribute('textLength', String(Math.floor(maxAllowedWidth)));
-          textEl.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-        }
-      }
-    });
-
-    const finalBox = svg.getBBox();
-    const pad = 24;
-    const vx = Math.floor(finalBox.x - pad);
-    const vy = Math.floor(finalBox.y - pad);
-    const vw = Math.ceil(finalBox.width + pad * 2);
-    const vh = Math.ceil(finalBox.height + pad * 2);
-
-    svg.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
-    svg.setAttribute('width', '100%');
-    svg.removeAttribute('height');
-  });
-}
-
-export function fixRenderedNoteLayout(containerEl) {
-  if (!containerEl) return;
-  containerEl.querySelectorAll('table').forEach((table) => {
-    if (
-      table.parentElement?.classList.contains('table-scroll-wrap') ||
-      table.parentElement?.classList.contains('ai-table-wrap') ||
-      table.parentElement?.classList.contains('custom-table-wrap')
-    ) {
-      return;
-    }
-    const wrapper = document.createElement('div');
-    wrapper.className = 'table-scroll-wrap';
-    table.parentNode.insertBefore(wrapper, table);
-    wrapper.appendChild(table);
-  });
-  fixInlineSvgBoxFit(containerEl);
 }
 
 const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, paperMode }) {
@@ -320,13 +224,14 @@ const SvgDiagramBlock = React.memo(function SvgDiagramBlock({ rawSvg, paperMode 
   const safeSvg = useMemo(() => sanitizeSvgHtml(rawSvg), [rawSvg]);
 
   useEffect(() => {
-    fixInlineSvgBoxFit(canvasRef.current);
+    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(canvasRef.current));
+    return () => cancelAnimationFrame(rafId);
   }, [safeSvg]);
 
   useEffect(() => {
-    if (zoomOpen) {
-      fixInlineSvgBoxFit(modalBodyRef.current);
-    }
+    if (!zoomOpen) return undefined;
+    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(modalBodyRef.current));
+    return () => cancelAnimationFrame(rafId);
   }, [zoomOpen, safeSvg]);
 
   const handleCopy = () => {
@@ -501,8 +406,8 @@ function renderMarkdownChunkHtml(mdText = '', paperMode = false) {
 function splitRichSegments(content = '', isStreaming = false) {
   if (!content) return [];
   const segments = [];
-  // Match completed ```mermaid or ```svg blocks, or raw <svg>...</svg>
-  const regex = /```(mermaid|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
+  // Match completed ```mermaid, ```diagram, or ```svg blocks, or raw <svg>...</svg>
+  const regex = /```(mermaid|diagram|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
   let lastIndex = 0;
   let match;
 
@@ -521,9 +426,9 @@ function splitRichSegments(content = '', isStreaming = false) {
 
   if (lastIndex < content.length) {
     const tail = content.slice(lastIndex);
-    // If streaming and an unclosed ```mermaid or ```svg fence is at the end, show live diagram placeholder
-    if (isStreaming && /```(mermaid|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
-      const idx = tail.search(/```(mermaid|svg)\b/i);
+    // If streaming and an unclosed ```mermaid, ```diagram, or ```svg fence is at the end, show live placeholder
+    if (isStreaming && /```(mermaid|diagram|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
+      const idx = tail.search(/```(mermaid|diagram|svg)\b/i);
       if (idx > 0) {
         segments.push({ type: 'markdown', content: tail.slice(0, idx) });
       }
@@ -541,7 +446,8 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
   const segments = useMemo(() => splitRichSegments(content, isStreaming), [content, isStreaming]);
 
   useEffect(() => {
-    fixRenderedNoteLayout(rootRef.current);
+    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(rootRef.current));
+    return () => cancelAnimationFrame(rafId);
   }, [segments]);
 
   return (
@@ -549,6 +455,9 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
       {segments.map((seg, idx) => {
         if (seg.type === 'mermaid') {
           return <MermaidDiagramBlock key={`mmd-${idx}`} code={seg.content} paperMode={paperMode} />;
+        }
+        if (seg.type === 'diagram') {
+          return <SmartDiagramRenderer key={`diag-${idx}`} rawJson={seg.content} paperMode={paperMode} />;
         }
         if (seg.type === 'svg') {
           return <SvgDiagramBlock key={`svg-${idx}`} rawSvg={seg.content} paperMode={paperMode} />;

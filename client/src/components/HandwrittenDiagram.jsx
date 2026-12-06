@@ -1,6 +1,15 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
 
 export default function HandwrittenDiagram({ sectionId, sectionTitle = '', sectionContent = '', themeMode = 'cyber', isHandwrittenMode = true }) {
+  const diagramWrapRef = useRef(null);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      fixAllBrokenSvgs(diagramWrapRef.current);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [sectionId, themeMode]);
   const isPaper = themeMode === 'paper';
   const isClean = themeMode === 'clean';
   const isLight = isPaper || isClean;
@@ -82,7 +91,8 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
     formulaBorder: 'rgba(255, 255, 255, 0.2)'
   };
 
-  switch (sectionId) {
+  const renderDiagram = () => {
+    switch (sectionId) {
     case 'u1-s1':
       return (
         <div className="handwritten-diagram-container">
@@ -264,40 +274,40 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
             <span>✍️ Hand-Drawn Engineering Schematic</span>
             <span className="exam-tag">FIG 1.4: SINE WAVE PARAMETERS & POWER TRIANGLE</span>
           </div>
-          <svg width="100%" style={{ height: 'auto' }} preserveAspectRatio="xMidYMid meet" viewBox="0 0 740 240" className="handwritten-svg">
-            <g transform="translate(20, 20)">
-              <rect x="0" y="0" width="380" height="195" rx="10" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
-              <text x="190" y="20" fill={colors.terminal} textAnchor="middle" fontSize="12" fontWeight="bold">SINUSOIDAL WAVEFORM: v(t) = Vm·sin(ωt)</text>
-              <line x1="30" y1="105" x2="350" y2="105" stroke={colors.ground} strokeWidth="1.5" />
-              <line x1="45" y1="35" x2="45" y2="175" stroke={colors.ground} strokeWidth="1.5" />
-              <text x="350" y="120" fill={colors.subtext} fontSize="11">ωt →</text>
-              <text x="45" y="38" fill={colors.subtext} fontSize="11">v(t) ↑</text>
-              <path d="M 45 105 Q 115 25 185 105 Q 255 185 325 105" fill="none" stroke={colors.waveform} strokeWidth="3" strokeLinecap="round" />
-              <line x1="45" y1="50" x2="115" y2="50" stroke={colors.resistor} strokeWidth="1" strokeDasharray="3 3" />
-              <circle cx="115" cy="50" r="4" fill={colors.resistor} />
-              <text x="25" y="54" fill={colors.resistor} fontSize="11" fontWeight="bold">Vm</text>
-              <line x1="45" y1="70" x2="330" y2="70" stroke={colors.source} strokeWidth="1" strokeDasharray="4 2" />
-              <text x="255" y="65" fill={colors.source} fontSize="10" fontWeight="bold">Vrms = 0.707 Vm</text>
-              <line x1="45" y1="85" x2="330" y2="85" stroke={colors.secondary} strokeWidth="1" strokeDasharray="2 2" />
-              <text x="255" y="82" fill={colors.secondary} fontSize="10" fontWeight="bold">Vavg = 0.637 Vm</text>
-              <line x1="45" y1="170" x2="325" y2="170" stroke={colors.timePeriod} strokeWidth="2" />
-              <polygon points="45,170 54,166 54,174" fill={colors.timePeriod} />
-              <polygon points="325,170 316,166 316,174" fill={colors.timePeriod} />
-              <text x="185" y="164" fill={colors.timePeriod} textAnchor="middle" fontSize="12" fontWeight="bold">Time Period T = 2π / ω</text>
+          <svg width="100%" style={{ height: 'auto' }} preserveAspectRatio="xMidYMid meet" viewBox="0 0 760 250" className="handwritten-svg">
+            <g transform="translate(15, 20)">
+              <rect x="0" y="0" width="405" height="210" rx="10" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
+              <text x="202" y="22" fill={colors.terminal} textAnchor="middle" fontSize="12" fontWeight="bold">SINUSOIDAL WAVEFORM: v(t) = Vm·sin(ωt)</text>
+              <line x1="36" y1="115" x2="275" y2="115" stroke={colors.ground} strokeWidth="1.5" />
+              <line x1="50" y1="50" x2="50" y2="178" stroke={colors.ground} strokeWidth="1.5" />
+              <text x="282" y="119" fill={colors.subtext} fontSize="11">ωt →</text>
+              <text x="50" y="42" fill={colors.subtext} textAnchor="middle" fontSize="11">v(t) ↑</text>
+              <path d="M 50 115 Q 100 35 150 115 Q 200 195 250 115" fill="none" stroke={colors.waveform} strokeWidth="3" strokeLinecap="round" />
+              <line x1="50" y1="58" x2="268" y2="58" stroke={colors.resistor} strokeWidth="1.2" strokeDasharray="3 3" />
+              <circle cx="100" cy="75" r="3.5" fill={colors.resistor} />
+              <text x="276" y="61" fill={colors.resistor} fontSize="10.5" fontWeight="bold">Vm (Peak)</text>
+              <line x1="50" y1="78" x2="268" y2="78" stroke={colors.source} strokeWidth="1.2" strokeDasharray="4 2" />
+              <text x="276" y="83" fill={colors.source} fontSize="10.5" fontWeight="bold">Vrms = 0.707 Vm</text>
+              <line x1="50" y1="95" x2="268" y2="95" stroke={colors.secondary} strokeWidth="1.2" strokeDasharray="2 2" />
+              <text x="276" y="103" fill={colors.secondary} fontSize="10.5" fontWeight="bold">Vavg = 0.637 Vm</text>
+              <line x1="50" y1="186" x2="250" y2="186" stroke={colors.timePeriod} strokeWidth="2" />
+              <polygon points="50,186 59,182 59,190" fill={colors.timePeriod} />
+              <polygon points="250,186 241,182 241,190" fill={colors.timePeriod} />
+              <text x="150" y="201" fill={colors.timePeriod} textAnchor="middle" fontSize="11" fontWeight="bold">Time Period T = 2π / ω</text>
             </g>
-            <g transform="translate(420, 20)">
-              <rect x="0" y="0" width="300" height="195" rx="10" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
-              <text x="150" y="24" fill={colors.highlight} textAnchor="middle" fontSize="12" fontWeight="bold">POWER TRIANGLE (AC POWER)</text>
-              <line x1="45" y1="140" x2="180" y2="140" stroke={colors.source} strokeWidth="3" />
-              <text x="115" y="158" fill={colors.source} textAnchor="middle" fontSize="11" fontWeight="bold">P = V·I·cosφ (Watts)</text>
-              <line x1="180" y1="140" x2="180" y2="55" stroke={colors.highlight} strokeWidth="3" />
-              <text x="235" y="100" fill={colors.highlight} textAnchor="middle" fontSize="10" fontWeight="bold">Q = V·I·sinφ (VAR)</text>
-              <line x1="45" y1="140" x2="180" y2="55" stroke={colors.wire} strokeWidth="3.5" strokeDasharray="5 2" />
-              <text x="100" y="85" fill={colors.wire} textAnchor="middle" fontSize="11" fontWeight="bold">S = V·I (VA)</text>
-              <path d="M 75 140 A 30 30 0 0 0 69 125" fill="none" stroke={colors.resistor} strokeWidth="2" />
-              <text x="80" y="130" fill={colors.resistor} fontSize="12" fontWeight="bold">φ</text>
-              <rect x="25" y="168" width="250" height="24" rx="6" fill={colors.badgeAmberBg} stroke={colors.badgeAmberBorder} strokeWidth="1" />
-              <text x="150" y="184" fill={colors.badgeAmberText} textAnchor="middle" fontSize="11" fontWeight="bold">
+            <g transform="translate(435, 20)">
+              <rect x="0" y="0" width="310" height="210" rx="10" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
+              <text x="155" y="24" fill={colors.highlight} textAnchor="middle" fontSize="12" fontWeight="bold">POWER TRIANGLE (AC POWER)</text>
+              <line x1="45" y1="145" x2="180" y2="145" stroke={colors.source} strokeWidth="3" />
+              <text x="115" y="164" fill={colors.source} textAnchor="middle" fontSize="11" fontWeight="bold">P = V·I·cosφ (W)</text>
+              <line x1="180" y1="145" x2="180" y2="60" stroke={colors.highlight} strokeWidth="3" />
+              <text x="242" y="106" fill={colors.highlight} textAnchor="middle" fontSize="10.5" fontWeight="bold">Q = V·I·sinφ</text>
+              <line x1="45" y1="145" x2="180" y2="60" stroke={colors.wire} strokeWidth="3.5" strokeDasharray="5 2" />
+              <text x="92" y="82" fill={colors.wire} textAnchor="end" fontSize="11" fontWeight="bold">S = V·I (VA)</text>
+              <path d="M 75 145 A 30 30 0 0 0 69 130" fill="none" stroke={colors.resistor} strokeWidth="2" />
+              <text x="84" y="135" fill={colors.resistor} fontSize="12" fontWeight="bold">φ</text>
+              <rect x="25" y="176" width="260" height="24" rx="6" fill={colors.badgeAmberBg} stroke={colors.badgeAmberBorder} strokeWidth="1" />
+              <text x="155" y="192" fill={colors.badgeAmberText} textAnchor="middle" fontSize="11" fontWeight="bold">
                 Power Factor = cosφ = P / S
               </text>
             </g>
@@ -1968,4 +1978,11 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
       );
     }
   }
+  };
+
+  return (
+    <div ref={diagramWrapRef} key={`${sectionId}-${themeMode}`}>
+      {renderDiagram()}
+    </div>
+  );
 }

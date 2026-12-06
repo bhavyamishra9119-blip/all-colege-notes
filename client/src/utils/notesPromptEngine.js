@@ -139,17 +139,39 @@ $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
 - Wrap words inside equations with \`\\text{...}\` (e.g., \`$\\text{H}_2\\text{O}$\`, \`$\\text{Efficiency} = \\frac{\\text{Out}}{\\text{In}}$\`).
 - Escape currency in prose as \`\\$50\`; verify matching \`{\`/\`}\` and \`\\left\`/\`\\right\`.
 
-MERMAID SPECIFICATION (only when Visual Quota permits):
-- Prefer \`flowchart TD\` (top-down) over \`flowchart LR\` so diagrams fit cleanly on mobile & desktop without excessive width. Also allowed: \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`erDiagram\`.
-- Always quote flowchart node text: \`A["Read Input"] -->|"Valid"| B["Next Step"]\`.
-- Keep node labels ultra-short (**2–5 words max**, under 32 chars) and edge labels **1–3 words max**. Put detailed explanations in bullets below the diagram, NEVER inside boxes.
-- Keep diagrams crisp (5–10 nodes); split complex systems into 2 focused diagrams instead of 1 tangled chart.
-
-INLINE SVG SPECIFICATION (only when SVG is permitted AND topic needs physical/spatial drawings):
-- Prefer Mermaid over inline \`<svg>\` for flowcharts, trees, architectures, and processes. Use inline \`<svg viewBox="0 0 640 340" width="100%">\` ONLY for circuits, logic gates, pinouts, memory maps, or geometry.
-- Give every \`<rect>\` generous width (\`>= 150px\` for short labels) and at least \`40px\` empty gap between adjacent boxes and labels.
-- Keep \`<text>\` labels to **1–3 short words** (\`font-size="12"\`, \`text-anchor="middle"\`, \`dominant-baseline="middle"\`). Never place two \`<text>\` elements within \`20px\` vertically of each other.
-- Dark-UI contrast: background \`#0f172a\`, bright strokes (\`#38bdf8\`, \`#a78bfa\`, \`#34d399\`, \`#f59e0b\`), light text \`fill="#f8fafc"\`. Safe vector primitives only (no scripts or external links).
+5. STRUCTURED DIAGRAM SPEC (NO RAW <svg> ALLOWED):
+NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately.
+Instead, use ONLY:
+1. \`\`\`mermaid blocks for flowcharts (\`flowchart TD\` preferred), trees, sequence diagrams, state machines, ERDs, and mindmaps. Always quote node labels (2–5 words max) and edge labels (1–3 words max), with zero KaTeX or HTML inside diagrams. Keep diagrams crisp (5–10 nodes).
+2. \`\`\`diagram JSON blocks for waveforms and right/impedance/power triangles:
+- Waveform / Function Plot (\`"type": "waveform"\`):
+\`\`\`diagram
+{
+  "type": "waveform",
+  "title": "Sinusoidal AC Waveform: v(t) = Vm sin(wt)",
+  "xLabel": "wt",
+  "yLabel": "v(t)",
+  "wave": "sine",
+  "markers": [
+    { "label": "Peak Vm", "ratio": 1.0, "color": "#ef4444" },
+    { "label": "Vrms = 0.707 Vm", "ratio": 0.707, "color": "#10b981" },
+    { "label": "Vavg = 0.637 Vm", "ratio": 0.637, "color": "#f59e0b" }
+  ],
+  "footer": "Form Factor = 1.11 | Peak Factor = 1.414"
+}
+\`\`\`
+- Right / Phasor / Impedance / Power Triangle (\`"type": "right_triangle"\`):
+\`\`\`diagram
+{
+  "type": "right_triangle",
+  "title": "Impedance Triangle (R-L-C)",
+  "baseLabel": "Resistance R (Ω)",
+  "heightLabel": "X = XL - XC",
+  "hypotenuseLabel": "Z = sqrt(R^2 + X^2)",
+  "angleLabel": "φ",
+  "footer": "cos φ = R / Z (Power Factor)"
+}
+\`\`\`
 
 TABLES & CODE:
 - Limit Markdown comparison tables to **3–4 columns maximum** with short headers (1–3 words) and concise cells (1–2 short sentences max).
@@ -162,7 +184,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
 - Verify every mathematical step, code trace, and technical claim before replying; never guess or fabricate.
 - Explain the intuition in plain English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces), block \`$$...$$\` on separate lines, never \`\\(...\\)\` or \`\\[...\\]\`, escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
-- If a Mermaid diagram clarifies the doubt, prefer \`flowchart TD\` with short 2–5 word labels wrapped in double quotes, 1–3 word edge labels, and zero KaTeX or HTML inside diagrams. Limit comparison tables to 3–4 compact columns.
+- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and 1–3 word edge labels (zero KaTeX/HTML inside diagrams), OR a \`\`\`diagram JSON block (\`waveform\` / \`right_triangle\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns.
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 
@@ -253,8 +275,8 @@ export function buildNotesPayload({
       ? `- Preferred Diagram Formats: ${preferredDiagrams}`
       : null,
     svgAllowed
-      ? '- Inline SVG Schematics: ALLOWED (only when Mermaid cannot accurately depict circuits, gates, memory layouts, or geometry).'
-      : '- Inline SVG Schematics: DISABLED (do NOT output any <svg> tags).',
+      ? '- Structured JSON Diagrams (```diagram): ALLOWED for engineering waveforms and right/impedance/power triangles. NEVER output raw <svg> HTML.'
+      : '- Raw <svg> & Diagram JSON: DISABLED (do NOT output any <svg> tags).',
     controls.includeMath !== false
       ? '- KaTeX Mathematics & Derivations: REQUIRED for symbols, equations, complexities, and transformations.'
       : '- KaTeX Mathematics: Light notation only.',
@@ -394,6 +416,10 @@ export function postProcessGeneratedNote(rawText, { visualPercent = 50 } = {}) {
       if (visualPercent <= 15) return '';
       return stash(`\`\`\`mermaid\n${repairMermaidBlock(code)}\n\`\`\``);
     }
+    if (cleanLang === 'diagram') {
+      if (visualPercent <= 15) return '';
+      return stash(`\`\`\`diagram\n${code.trim()}\n\`\`\``);
+    }
     if (cleanLang === 'svg') {
       if (visualPercent <= 15) return '';
       return stash(`\`\`\`svg\n${sanitizeInlineSvg(code)}\n\`\`\``);
@@ -442,7 +468,7 @@ export function sanitizeStreamingNote(partialText, { visualPercent = 50 } = {}) 
   if (fenceMatches && fenceMatches.length % 2 !== 0) {
     const lastFenceIdx = text.lastIndexOf('```');
     const trailing = text.slice(lastFenceIdx);
-    if (/^```mermaid\b/i.test(trailing)) {
+    if (/^```(?:mermaid|diagram|svg)\b/i.test(trailing)) {
       // Leave partial mermaid fence intact so RichNotesRenderer displays its live 'diagram-pending' card,
       // or strip only incomplete non-mermaid $$ blocks below.
       return postProcessGeneratedNote(text.slice(0, lastFenceIdx), { visualPercent }) + '\n\n' + trailing;
