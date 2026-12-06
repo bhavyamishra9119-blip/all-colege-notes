@@ -1,10 +1,15 @@
 const express = require('express');
+const crypto = require('crypto');
 const cors = require('cors');
 const {
   isAdminConfigured,
   verifyAdminPasscode,
   signAdminToken,
   verifyAdminToken,
+  signUserToken,
+  verifyUserToken,
+  hashPasswordScrypt,
+  verifyStoredPassword,
   extractBearerToken,
   requireAdmin
 } = require('./adminAuth');
@@ -18,7 +23,8 @@ const app = express();
 app.use(cors({
   origin: '*', // Allows Vercel preview & production domains
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Custom-Api-Key', 'X-Turnstile-Token'],
+  exposedHeaders: ['X-Quota-Used', 'X-Quota-Limit', 'X-Quota-Remaining']
 }));
 
 app.use(express.json({ limit: '250kb' })); // Mitigate Large Payload DoS while allowing AI chat context
@@ -172,6 +178,330 @@ router.get('/admin/verify', (req, res) => {
       isSuperAdmin: true
     }
   });
+});
+
+// ---------------------------------------------------------------------------
+// 1B. STUDENT AUTHENTICATION, ANTI-BOT SHIELD, QUOTAS & CLOUD SYNC
+// ---------------------------------------------------------------------------
+const DAILY_STUDENT_AI_LIMIT = 15;
+const DAILY_ADMIN_AI_LIMIT = 60;
+const memoryQuotaCache = new Map();
+const memoryRegisterIpCache = new Map();
+
+function getClientIpHash(req) {
+  const rawIp = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+  const salt = (process.env.ADMIN_JWT_SECRET || 'all-college-notes-shield').slice(0, 16);
+  return crypto.createHash('sha256').update(`${salt}:${rawIp}`).digest('hex').slice(0, 20);
+}
+
+async function verifyTurnstileToken(token, req) {
+  const secret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+  if (!secret) return true; // Auto-activates when secret key is configured
+  if (!token || typeof token !== 'string') return false;
+  try {
+    const rawIp = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: token.trim(), remoteip: rawIp }).toString()
+    });
+    const data = await res.json();
+    return Boolean(data?.success);
+  } catch {
+    return false;
+  }
+}
+
+function resolveAuthenticatedUser(req) {
+  const token = extractBearerToken(req);
+  if (!token) return null;
+  const admin = verifyAdminToken(token);
+  if (admin) {
+    return {
+      username: admin.sub || 'Bhavya Mishra',
+      role: 'superadmin',
+      isSuperAdmin: true
+    };
+  }
+  const user = verifyUserToken(token);
+  if (user) {
+    return {
+      username: user.sub,
+      role: user.role === 'superadmin' ? 'superadmin' : 'student',
+      isSuperAdmin: Boolean(user.isSuperAdmin)
+    };
+  }
+  return null;
+}
+
+function requireAuthenticatedUser(req, res, next) {
+  const user = resolveAuthenticatedUser(req);
+  if (!user) {
+    return res.status(401).json({
+      error: 'Authentication Required',
+      code: 'AUTH_REQUIRED',
+      message: 'Please sign in to access your synced notes.'
+    });
+  }
+  req.authUser = user;
+  return next();
+}
+
+async function getUserQuotaStatus(user) {
+  if (!user) return null;
+  const limit = user.isSuperAdmin ? DAILY_ADMIN_AI_LIMIT : DAILY_STUDENT_AI_LIMIT;
+  const dayKey = `${user.username}:${new Date().toISOString().slice(0, 10)}`;
+  let used = memoryQuotaCache.get(dayKey) || 0;
+
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const sbUsed = await supabaseStore.getAiUsageCountToday(user.username);
+      used = Math.max(used, sbUsed);
+      memoryQuotaCache.set(dayKey, used);
+    } catch {
+      // Fallback to in-memory count cleanly
+    }
+  }
+  return { used, limit, remaining: Math.max(0, limit - used) };
+}
+
+async function checkAiQuotaGate(req, customApiKey, providerLabel = 'auto') {
+  const trimmedKey = String(customApiKey || '').trim();
+  if (trimmedKey.length >= 16) {
+    return {
+      ok: true,
+      mode: 'custom-key',
+      user: resolveAuthenticatedUser(req),
+      quota: null,
+      consume: async () => null
+    };
+  }
+
+  const user = resolveAuthenticatedUser(req);
+  if (!user) {
+    return {
+      ok: false,
+      status: 401,
+      code: 'AUTH_REQUIRED',
+      error: 'Sign in required to use free shared AI quota (15 notes/day) — or paste your own free Gemini/Groq key in API Keys.'
+    };
+  }
+
+  const quota = await getUserQuotaStatus(user);
+  if (quota.remaining <= 0) {
+    return {
+      ok: false,
+      status: 429,
+      code: 'QUOTA_EXCEEDED',
+      quota,
+      error: `Daily free AI quota reached (${quota.limit}/${quota.limit}). Resets at 00:00 UTC, or add your own free API key in API Keys.`
+    };
+  }
+
+  const consume = async () => {
+    const dayKey = `${user.username}:${new Date().toISOString().slice(0, 10)}`;
+    const nextUsed = quota.used + 1;
+    memoryQuotaCache.set(dayKey, nextUsed);
+    const ipHash = getClientIpHash(req);
+    if (supabaseStore.isSupabaseConfigured()) {
+      supabaseStore.recordAiQuotaUsage(user.username, { provider: providerLabel, ipHash }).catch(() => {});
+    }
+    return { used: nextUsed, limit: quota.limit, remaining: Math.max(0, quota.limit - nextUsed) };
+  };
+
+  return {
+    ok: true,
+    mode: 'shared-quota',
+    user,
+    quota,
+    consume
+  };
+}
+
+router.get('/auth/config', (req, res) => {
+  res.json({
+    turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim(),
+    dailyStudentLimit: DAILY_STUDENT_AI_LIMIT,
+    openAccessStaticContent: true
+  });
+});
+
+router.get('/auth/me', async (req, res) => {
+  const user = resolveAuthenticatedUser(req);
+  if (!user) {
+    return res.json({
+      authenticated: false,
+      user: null,
+      quota: null,
+      turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim()
+    });
+  }
+  const quota = await getUserQuotaStatus(user);
+  return res.json({
+    authenticated: true,
+    user,
+    quota,
+    turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim()
+  });
+});
+
+router.post('/auth/register', postRateLimiter, async (req, res) => {
+  try {
+    const rawUser = sanitizeInput(String(req.body?.username || '')).trim();
+    const rawEmail = sanitizeInput(String(req.body?.email || '')).trim().toLowerCase();
+    const password = String(req.body?.password || '');
+    const turnstileToken = req.body?.turnstileToken || req.headers['x-turnstile-token'] || '';
+
+    if (!/^[a-zA-Z0-9_ .-]{3,32}$/.test(rawUser)) {
+      return res.status(400).json({ error: 'Username must be 3–32 characters (letters, numbers, spaces, _ or -).' });
+    }
+    if (['student', 'guest', 'admin', 'superadmin', 'bhavya mishra', 'system-shield'].includes(rawUser.toLowerCase())) {
+      return res.status(400).json({ error: 'That username is reserved. Please choose your own name or handle.' });
+    }
+    if (password.length < 6 || password.length > 128) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+    }
+
+    const turnstileOk = await verifyTurnstileToken(turnstileToken, req);
+    if (!turnstileOk) {
+      return res.status(403).json({ error: 'Bot verification failed. Please retry Turnstile check.' });
+    }
+
+    // Anti-bot persistent per-IP registration throttle (max 3 accounts per 24h)
+    const ipHash = getClientIpHash(req);
+    const dayBucket = `${ipHash}:${new Date().toISOString().slice(0, 10)}`;
+    const memCount = memoryRegisterIpCache.get(dayBucket) || 0;
+    let dbIpCount = 0;
+    if (supabaseStore.isSupabaseConfigured()) {
+      dbIpCount = await supabaseStore.getRecentIpActionCount('AUTH_REGISTER_IP', ipHash, 24 * 60 * 60 * 1000).catch(() => 0);
+    }
+    if (Math.max(memCount, dbIpCount) >= 3) {
+      return res.status(429).json({
+        error: 'Too many new accounts created from this network today (Anti-Bot Shield). Try signing in or wait 24 hours.'
+      });
+    }
+
+    if (supabaseStore.isSupabaseConfigured()) {
+      const existing = await supabaseStore.getUserWithAuthByUsername(rawUser);
+      if (existing) {
+        return res.status(409).json({ error: 'Username already taken. Please sign in or pick another username.' });
+      }
+      const { salt, hash } = hashPasswordScrypt(password);
+      const saved = await supabaseStore.upsertUser({
+        username: rawUser,
+        role: 'student',
+        isSuperAdmin: false,
+        salt,
+        passwordHash: hash,
+        bio: rawEmail ? `Verified Student (${rawEmail})` : 'Verified Student Account',
+        lastDevice: sanitizeInput(req.body?.device || 'Web / App')
+      });
+      await supabaseStore.recordIpAction('AUTH_REGISTER_IP', ipHash, `Registered @${rawUser}`).catch(() => {});
+      memoryRegisterIpCache.set(dayBucket, Math.max(memCount, dbIpCount) + 1);
+
+      const token = signUserToken(saved.username, 'student');
+      const quota = await getUserQuotaStatus(saved);
+      return res.status(201).json({ success: true, token, user: saved, quota });
+    }
+
+    // Local/fallback registration
+    const existingLocal = registeredUsers.find((u) => u.username.toLowerCase() === rawUser.toLowerCase());
+    if (existingLocal) {
+      return res.status(409).json({ error: 'Username already exists.' });
+    }
+    const { salt, hash } = hashPasswordScrypt(password);
+    const newUser = {
+      username: rawUser,
+      role: 'student',
+      isSuperAdmin: false,
+      salt,
+      passwordHash: hash,
+      bio: rawEmail ? `Verified Student (${rawEmail})` : 'Verified Student Account',
+      createdAt: new Date().toISOString()
+    };
+    registeredUsers.push(newUser);
+    memoryRegisterIpCache.set(dayBucket, memCount + 1);
+    const token = signUserToken(newUser.username, 'student');
+    const quota = { used: 0, limit: DAILY_STUDENT_AI_LIMIT, remaining: DAILY_STUDENT_AI_LIMIT };
+    return res.status(201).json({ success: true, token, user: supabaseStore.sanitizePublicUser(newUser), quota });
+  } catch (err) {
+    return res.status(500).json({ error: 'Registration failed', message: err.message });
+  }
+});
+
+router.post('/auth/login', postRateLimiter, async (req, res) => {
+  try {
+    const rawUser = sanitizeInput(String(req.body?.username || '')).trim();
+    const password = String(req.body?.password || '');
+    if (!rawUser || !password) {
+      return res.status(400).json({ error: 'Username and password are required.' });
+    }
+
+    let record = null;
+    if (supabaseStore.isSupabaseConfigured()) {
+      record = await supabaseStore.getUserWithAuthByUsername(rawUser);
+    } else {
+      record = registeredUsers.find((u) => u.username.toLowerCase() === rawUser.toLowerCase()) || null;
+    }
+
+    if (!record) {
+      return res.status(401).json({ error: 'Account not found. Please check your username or register.' });
+    }
+
+    const salt = record.password_salt || record.salt || '';
+    const storedHash = record.password_hash || record.passwordHash || '';
+    if (!verifyStoredPassword(password, salt, storedHash)) {
+      return res.status(401).json({ error: 'Incorrect password.' });
+    }
+
+    const user = supabaseStore.sanitizePublicUser(record);
+    const token = signUserToken(user.username, user.isSuperAdmin ? 'superadmin' : 'student');
+    const quota = await getUserQuotaStatus(user);
+    return res.json({ success: true, token, user, quota });
+  } catch (err) {
+    return res.status(500).json({ error: 'Login failed', message: err.message });
+  }
+});
+
+// Cloud-Synced Saved AI Notes for Signed-In Students
+router.get('/user/notes', requireAuthenticatedUser, async (req, res) => {
+  if (!supabaseStore.isSupabaseConfigured()) {
+    return res.json({ success: true, notes: [] });
+  }
+  try {
+    const notes = await supabaseStore.getUserCloudNotes(req.authUser.username);
+    return res.json({ success: true, notes });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to load cloud notes', message: err.message });
+  }
+});
+
+router.post('/user/notes', requireAuthenticatedUser, postRateLimiter, async (req, res) => {
+  const note = req.body || {};
+  if (!note.content || !String(note.content).trim()) {
+    return res.status(400).json({ error: 'Note content is required.' });
+  }
+  if (!supabaseStore.isSupabaseConfigured()) {
+    return res.json({ success: true, note, synced: false });
+  }
+  try {
+    const saved = await supabaseStore.saveUserCloudNote(req.authUser.username, note);
+    return res.json({ success: true, note: saved, synced: true });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to sync note', message: err.message });
+  }
+});
+
+router.delete('/user/notes/:id', requireAuthenticatedUser, async (req, res) => {
+  if (!supabaseStore.isSupabaseConfigured()) {
+    return res.json({ success: true });
+  }
+  try {
+    await supabaseStore.deleteUserCloudNote(req.authUser.username, req.params.id);
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to delete synced note', message: err.message });
+  }
 });
 
 router.get('/security', (req, res) => {
@@ -447,8 +777,13 @@ router.post('/solve-doubt', postRateLimiter, async (req, res) => {
   }
 
   try {
-    const apiKey = req.body.apiKey ? String(req.body.apiKey).trim() : (req.headers['x-api-key'] || null);
+    const apiKey = req.body.apiKey ? String(req.body.apiKey).trim() : (req.headers['x-custom-api-key'] || req.headers['x-api-key'] || null);
+    const gate = await checkAiQuotaGate(req, apiKey, 'solve-doubt');
+    if (!gate.ok) {
+      return res.status(gate.status).json({ error: gate.error, code: gate.code, quota: gate.quota });
+    }
     const aiResult = await callAcademicAI(subject || 'General Engineering', question, apiKey);
+    await gate.consume();
     const newDoubt = {
       id: 'f' + (doubts.length + 1),
       author: author.includes('Student') ? author : `${author} (Student)`,
@@ -728,6 +1063,132 @@ router.post('/web-grounding', async (req, res) => {
   }
 });
 
+router.post('/ai/stream', postRateLimiter, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const provider = sanitizeInput(body.provider || 'gemini').toLowerCase();
+    const model = String(body.model || 'gemini-2.5-flash').trim().slice(0, 120);
+    const systemPrompt = String(body.systemPrompt || '').slice(0, 16000);
+    const rawMessages = Array.isArray(body.messages) ? body.messages.slice(-12) : [];
+    const customApiKey = body.apiKey ? String(body.apiKey).trim() : (req.headers['x-custom-api-key'] || '');
+    const apiParams = body.apiParams && typeof body.apiParams === 'object' ? body.apiParams : {};
+
+    if (rawMessages.length === 0) {
+      return res.status(400).json({ error: 'Messages array is required.' });
+    }
+
+    const gate = await checkAiQuotaGate(req, customApiKey, `${provider}:${model}`);
+    if (!gate.ok) {
+      return res.status(gate.status).json({ error: gate.error, code: gate.code, quota: gate.quota });
+    }
+
+    let upstreamUrl = '';
+    const upstreamHeaders = { 'Content-Type': 'application/json' };
+    let upstreamPayload = null;
+
+    if (provider === 'gemini') {
+      const endpointModel = model === 'gemini-2.5-pro' ? 'gemini-2.5-pro' : 'gemini-2.5-flash';
+      const activeGeminiKey = customApiKey || GEMINI_API_KEY || '';
+      upstreamUrl = activeGeminiKey
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse&key=${encodeURIComponent(activeGeminiKey)}`
+        : `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse`;
+      upstreamPayload = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: rawMessages.map((m) => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: String(m.content || '') }]
+        })),
+        generationConfig: {
+          temperature: Number(apiParams.temperature ?? 0.25),
+          topP: Number(apiParams.top_p ?? 0.9),
+          maxOutputTokens: Math.min(8192, Math.max(1800, Number(apiParams.max_tokens || 8192)))
+        }
+      };
+    } else {
+      const routeMap = {
+        groq: customApiKey ? 'https://api.groq.com/openai/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/groq/openai/v1/chat/completions`,
+        mistral: customApiKey ? 'https://api.mistral.ai/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/mistral/v1/chat/completions`,
+        nvidia: customApiKey ? 'https://integrate.api.nvidia.com/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/nvidia/chat/completions`,
+        openrouter: customApiKey ? 'https://openrouter.ai/api/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/openrouter/api/v1/chat/completions`
+      };
+      upstreamUrl = routeMap[provider];
+      if (!upstreamUrl) {
+        return res.status(400).json({ error: `Unsupported provider: ${provider}` });
+      }
+      if (customApiKey) {
+        upstreamHeaders['Authorization'] = `Bearer ${customApiKey}`;
+      } else if (provider === 'groq' && GROQ_API_KEY) {
+        upstreamUrl = 'https://api.groq.com/openai/v1/chat/completions';
+        upstreamHeaders['Authorization'] = `Bearer ${GROQ_API_KEY}`;
+      }
+      if (provider === 'openrouter') {
+        upstreamHeaders['HTTP-Referer'] = 'https://all-colege-notes.vercel.app';
+        upstreamHeaders['X-Title'] = 'All College Notes - Bhavya AI';
+      }
+      const maxAllowed = provider === 'groq' ? 5800 : 8000;
+      upstreamPayload = {
+        model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          ...rawMessages.map((m) => ({
+            role: m.role === 'assistant' ? 'assistant' : 'user',
+            content: String(m.content || '')
+          }))
+        ],
+        max_tokens: Math.min(maxAllowed, Math.max(1800, Number(apiParams.max_tokens || 6144))),
+        temperature: Number(apiParams.temperature ?? 0.25),
+        top_p: Number(apiParams.top_p ?? 0.9),
+        stream: true
+      };
+    }
+
+    const upstreamCtrl = new AbortController();
+    req.on('close', () => upstreamCtrl.abort());
+    const timeout = setTimeout(() => upstreamCtrl.abort(), 55000);
+
+    const upstreamRes = await fetch(upstreamUrl, {
+      method: 'POST',
+      headers: upstreamHeaders,
+      signal: upstreamCtrl.signal,
+      body: JSON.stringify(upstreamPayload)
+    });
+    clearTimeout(timeout);
+
+    if (!upstreamRes.ok || !upstreamRes.body) {
+      const errText = await upstreamRes.text().catch(() => '');
+      return res.status(upstreamRes.status || 502).json({
+        error: `${provider} upstream HTTP ${upstreamRes.status}`,
+        details: errText.slice(0, 200)
+      });
+    }
+
+    const updatedQuota = await gate.consume();
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('X-Accel-Buffering', 'no');
+    if (updatedQuota) {
+      res.setHeader('X-Quota-Used', String(updatedQuota.used));
+      res.setHeader('X-Quota-Limit', String(updatedQuota.limit));
+      res.setHeader('X-Quota-Remaining', String(updatedQuota.remaining));
+    }
+    if (typeof res.flushHeaders === 'function') res.flushHeaders();
+
+    const reader = upstreamRes.body.getReader();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      res.write(Buffer.from(value));
+    }
+    return res.end();
+  } catch (err) {
+    if (err.name === 'AbortError') return res.end();
+    if (!res.headersSent) {
+      return res.status(502).json({ error: 'AI Stream Relay Error', message: err.message });
+    }
+    return res.end();
+  }
+});
+
 router.post('/ai-assistant', postRateLimiter, async (req, res) => {
   try {
     const body = req.body || {};
@@ -735,12 +1196,18 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
     const prompt = String(body.prompt || body.question || '').trim().slice(0, 4000);
     const mode = body.mode === 'custom-notes' ? 'custom-notes' : 'qa';
     const noteStyle = sanitizeInput(body.noteStyle || 'balanced');
-    const customApiKey = body.apiKey ? String(body.apiKey).trim() : (req.headers['x-api-key'] || null);
+    const customApiKey = body.apiKey ? String(body.apiKey).trim() : (req.headers['x-custom-api-key'] || req.headers['x-api-key'] || null);
     const rawMessages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
 
     if (!prompt && rawMessages.length === 0) {
       return res.status(400).json({ error: 'A prompt or message history is required.' });
     }
+
+    const gate = await checkAiQuotaGate(req, customApiKey, `fallback:${mode}`);
+    if (!gate.ok) {
+      return res.status(gate.status).json({ error: gate.error, code: gate.code, quota: gate.quota });
+    }
+    req._aiQuotaGate = gate;
 
     const systemPrompt = buildNotesBuilderSystemPrompt({
       mode,
@@ -798,7 +1265,8 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
         const json = await gRes.json();
         const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
         if (text && text.trim().length > 40) {
-          return res.json({ success: true, content: text.trim(), model: 'bhavya-ai/gemini-2.5-flash' });
+          const updatedQuota = await req._aiQuotaGate?.consume?.();
+          return res.json({ success: true, content: text.trim(), model: 'bhavya-ai/gemini-2.5-flash', quota: updatedQuota });
         }
       }
     } catch (e) {
@@ -831,7 +1299,8 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
         const json = await grRes.json();
         const text = json.choices?.[0]?.message?.content;
         if (text && text.trim().length > 40) {
-          return res.json({ success: true, content: text.trim(), model: 'bhavya-ai/groq-gpt-oss-120b' });
+          const updatedQuota = await req._aiQuotaGate?.consume?.();
+          return res.json({ success: true, content: text.trim(), model: 'bhavya-ai/groq-gpt-oss-120b', quota: updatedQuota });
         }
       }
     } catch (e) {
@@ -840,10 +1309,14 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
 
     // 3. Fallback to existing Academic AI / KB / Pollinations pipeline
     const fallbackResult = await callAcademicAI(subject, userText, customApiKey);
+    const updatedQuota = fallbackResult.model !== 'campusnotes-academic-kb' && fallbackResult.model !== 'campusnotes-analytical-synthesizer'
+      ? await req._aiQuotaGate?.consume?.()
+      : req._aiQuotaGate?.quota;
     return res.json({
       success: true,
       content: fallbackResult.content,
-      model: fallbackResult.model
+      model: fallbackResult.model,
+      quota: updatedQuota
     });
   } catch (err) {
     return res.status(500).json({ error: 'AI Assistant Error', message: err.message });

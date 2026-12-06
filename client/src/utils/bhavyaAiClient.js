@@ -8,7 +8,7 @@
  * =========================================================================
  */
 
-import { getApiUrl } from './cloudSync';
+import { getApiUrl, getActiveAuthToken } from './cloudSync';
 import {
   TUTOR_SYSTEM_PROMPT,
   buildNotesPayload,
@@ -304,42 +304,90 @@ function resolveGatewayUrl(path) {
   return `${BHAVYA_ASSISTANT_ORIGIN}${path}`;
 }
 
+function notifyQuotaUpdateFromHeaders(res) {
+  try {
+    const used = res.headers.get('X-Quota-Used');
+    const limit = res.headers.get('X-Quota-Limit');
+    const remaining = res.headers.get('X-Quota-Remaining');
+    if (remaining !== null && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('bhavya_quota_updated', {
+        detail: {
+          used: Number(used || 0),
+          limit: Number(limit || 15),
+          remaining: Number(remaining || 0)
+        }
+      }));
+    }
+  } catch {}
+}
+
+async function buildHttpError(res, label) {
+  const errText = await res.text().catch(() => '');
+  let parsed = null;
+  try {
+    parsed = JSON.parse(errText);
+  } catch {}
+  const msg = parsed?.error || parsed?.message || `${label} HTTP ${res.status}: ${errText.slice(0, 160)}`;
+  const err = new Error(msg);
+  err.status = res.status;
+  if (parsed?.code) err.code = parsed.code;
+  if (parsed?.quota) err.quota = parsed.quota;
+  if (res.status === 401 && !err.code) err.code = 'AUTH_REQUIRED';
+  if (res.status === 429 && parsed?.code === 'QUOTA_EXCEEDED') {
+    err.code = 'QUOTA_EXCEEDED';
+  }
+  return err;
+}
+
 /**
- * Streams SSE tokens from Gemini REST streamGenerateContent endpoint.
+ * Streams SSE tokens from Gemini REST streamGenerateContent (personal key) OR authenticated /api/ai/stream gate (shared key).
  */
 async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, apiParams = {}, signal, onChunk }) {
   const endpointModel = model === 'gemini-2.5-pro' ? 'gemini-2.5-pro' : 'gemini-2.5-flash';
-  const basePath = `/api/gemini/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse`;
-  const url = apiKey
-    ? `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`
-    : resolveGatewayUrl(basePath);
+  const authToken = getActiveAuthToken();
+  const isPersonalKey = Boolean(apiKey && apiKey.trim().length >= 16);
 
-  const geminiContents = messages.map((m) => ({
-    role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: String(m.content || '') }]
-  }));
+  const url = isPersonalKey
+    ? `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey.trim())}`
+    : getApiUrl('/api/ai/stream');
 
-  const body = {
-    systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: geminiContents,
-    generationConfig: {
-      temperature: apiParams.temperature ?? 0.25,
-      topP: apiParams.top_p ?? 0.9,
-      maxOutputTokens: Math.min(8192, Math.max(1800, apiParams.max_tokens || 8192))
-    }
-  };
+  const headers = { 'Content-Type': 'application/json' };
+  if (!isPersonalKey && authToken) {
+    headers['Authorization'] = `Bearer ${authToken}`;
+  }
+
+  const body = isPersonalKey
+    ? {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: messages.map((m) => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: String(m.content || '') }]
+        })),
+        generationConfig: {
+          temperature: apiParams.temperature ?? 0.25,
+          topP: apiParams.top_p ?? 0.9,
+          maxOutputTokens: Math.min(8192, Math.max(1800, apiParams.max_tokens || 8192))
+        }
+      }
+    : {
+        provider: 'gemini',
+        model: endpointModel,
+        systemPrompt,
+        messages,
+        apiParams
+      };
 
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     signal,
     body: JSON.stringify(body)
   });
 
   if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`Gemini HTTP ${res.status}: ${errText.slice(0, 160)}`);
+    throw await buildHttpError(res, 'Gemini');
   }
+  notifyQuotaUpdateFromHeaders(res);
 
   const reader = res.body?.getReader();
   if (!reader) throw new Error('ReadableStream not supported');
@@ -380,56 +428,70 @@ async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, api
 }
 
 /**
- * Streams SSE tokens from OpenAI-compatible Bhavya's AI Assistant proxy routes (Groq, Mistral, NVIDIA, OpenRouter).
+ * Streams SSE tokens from OpenAI-compatible providers: directly for personal keys or via authenticated /api/ai/stream gate for shared quota.
  */
 async function streamOpenAICompatibleResponse({ provider, modelName, systemPrompt, messages, apiKey, apiParams = {}, signal, onChunk }) {
-  const routeMap = {
-    groq: '/api/groq/openai/v1/chat/completions',
-    mistral: '/api/mistral/v1/chat/completions',
-    nvidia: '/api/nvidia/chat/completions',
-    openrouter: '/api/openrouter/api/v1/chat/completions'
+  const directEndpointMap = {
+    groq: 'https://api.groq.com/openai/v1/chat/completions',
+    mistral: 'https://api.mistral.ai/v1/chat/completions',
+    nvidia: 'https://integrate.api.nvidia.com/v1/chat/completions',
+    openrouter: 'https://openrouter.ai/api/v1/chat/completions'
   };
-  const path = routeMap[provider];
-  if (!path) throw new Error(`Unsupported provider ${provider}`);
+  if (!directEndpointMap[provider]) throw new Error(`Unsupported provider ${provider}`);
 
-  const url = resolveGatewayUrl(path);
+  const isPersonalKey = Boolean(apiKey && apiKey.trim().length >= 16);
+  const authToken = getActiveAuthToken();
+  const url = isPersonalKey ? directEndpointMap[provider] : getApiUrl('/api/ai/stream');
+
   const headers = { 'Content-Type': 'application/json' };
-  if (apiKey) {
-    headers['Authorization'] = `Bearer ${apiKey}`;
-  }
-  if (provider === 'openrouter') {
-    headers['HTTP-Referer'] = BHAVYA_ASSISTANT_ORIGIN;
-    headers['X-Title'] = 'All College Notes - Bhavya AI';
+  if (isPersonalKey) {
+    headers['Authorization'] = `Bearer ${apiKey.trim()}`;
+    if (provider === 'openrouter') {
+      headers['HTTP-Referer'] = 'https://all-colege-notes.vercel.app';
+      headers['X-Title'] = 'All College Notes - Bhavya AI';
+    }
+  } else if (authToken) {
+    headers['Authorization'] = `Bearer ${authToken}`;
   }
 
   // Groq free tier has an 8,000 TPM ceiling (input + output); clamp safely when routing to Groq
   const maxAllowed = provider === 'groq' ? 5800 : 8000;
   const effectiveMaxTokens = Math.min(maxAllowed, Math.max(1800, apiParams.max_tokens || 6144));
 
+  const requestBody = isPersonalKey
+    ? {
+        model: modelName,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          ...messages.map((m) => ({
+            role: m.role === 'assistant' ? 'assistant' : 'user',
+            content: String(m.content || '')
+          }))
+        ],
+        max_tokens: effectiveMaxTokens,
+        temperature: apiParams.temperature ?? 0.25,
+        top_p: apiParams.top_p ?? 0.9,
+        stream: true
+      }
+    : {
+        provider,
+        model: modelName,
+        systemPrompt,
+        messages,
+        apiParams: { ...apiParams, max_tokens: effectiveMaxTokens }
+      };
+
   const res = await fetch(url, {
     method: 'POST',
     headers,
     signal,
-    body: JSON.stringify({
-      model: modelName,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        ...messages.map((m) => ({
-          role: m.role === 'assistant' ? 'assistant' : 'user',
-          content: String(m.content || '')
-        }))
-      ],
-      max_tokens: effectiveMaxTokens,
-      temperature: apiParams.temperature ?? 0.25,
-      top_p: apiParams.top_p ?? 0.9,
-      stream: true
-    })
+    body: JSON.stringify(requestBody)
   });
 
   if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`${provider} HTTP ${res.status}: ${errText.slice(0, 160)}`);
+    throw await buildHttpError(res, provider);
   }
+  notifyQuotaUpdateFromHeaders(res);
 
   const reader = res.body?.getReader();
   if (!reader) throw new Error('ReadableStream not supported');
@@ -472,9 +534,13 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
  */
 async function callProjectBackendFallback({ options, messages, customKeys, signal }) {
   const endpoint = getApiUrl('/api/ai-assistant');
+  const authToken = getActiveAuthToken();
+  const headers = { 'Content-Type': 'application/json' };
+  if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
   const res = await fetch(endpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     signal,
     body: JSON.stringify({
       ...options,
@@ -484,9 +550,12 @@ async function callProjectBackendFallback({ options, messages, customKeys, signa
     })
   });
   if (!res.ok) {
-    throw new Error(`CampusNotes backend HTTP ${res.status}`);
+    throw await buildHttpError(res, 'CampusNotes backend');
   }
   const data = await res.json();
+  if (data?.quota && typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('bhavya_quota_updated', { detail: data.quota }));
+  }
   if (!data?.content) throw new Error('Backend returned empty content');
   return { content: data.content, model: data.model || 'campusnotes-fallback' };
 }
@@ -652,6 +721,10 @@ export async function generateWithBhavyaAI({
       return { content: finalContent, model: rawResult.model };
     } catch (err) {
       if (err.name === 'AbortError') throw err;
+      // Stop cascading across shared providers if user must sign in or exhausted daily quota
+      if (err.code === 'AUTH_REQUIRED' || err.code === 'QUOTA_EXCEEDED') {
+        throw err;
+      }
       lastError = err;
       console.warn(`Bhavya AI attempt (${attempt.provider || attempt.model}) failed (auto-cascading):`, err.message);
     }

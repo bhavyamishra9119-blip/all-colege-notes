@@ -32,6 +32,115 @@ export const getApiBase = () => {
 const STORAGE_KEY_USERS = 'college_notes_registered_users';
 const STORAGE_KEY_DELETED = 'college_notes_deleted_users';
 const STORAGE_KEY_ADMIN_TOKEN = 'college_notes_admin_token';
+const STORAGE_KEY_USER_TOKEN = 'college_notes_user_token';
+const STORAGE_KEY_USER_SESSION = 'college_notes_user_session';
+
+export function getUserToken() {
+  try {
+    return localStorage.getItem(STORAGE_KEY_USER_TOKEN) || sessionStorage.getItem(STORAGE_KEY_USER_TOKEN) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setUserToken(token, user = null) {
+  try {
+    if (token) {
+      localStorage.setItem(STORAGE_KEY_USER_TOKEN, token);
+      sessionStorage.setItem(STORAGE_KEY_USER_TOKEN, token);
+    }
+    if (user) {
+      localStorage.setItem(STORAGE_KEY_USER_SESSION, JSON.stringify(user));
+    }
+  } catch {}
+}
+
+export function clearUserToken() {
+  try {
+    localStorage.removeItem(STORAGE_KEY_USER_TOKEN);
+    sessionStorage.removeItem(STORAGE_KEY_USER_TOKEN);
+    localStorage.removeItem(STORAGE_KEY_USER_SESSION);
+  } catch {}
+}
+
+export function getSavedUserSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_USER_SESSION);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function getActiveAuthToken() {
+  return getAdminToken() || getUserToken() || '';
+}
+
+export function getUserAuthHeaders() {
+  const token = getActiveAuthToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export async function registerStudentAccount({ username, email = '', password, turnstileToken = '' }) {
+  const res = await fetch(getApiUrl('/api/auth/register'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username,
+      email,
+      password,
+      turnstileToken,
+      device: typeof navigator !== 'undefined' ? (navigator.userAgent?.slice(0, 60) || 'Web / App') : 'Device'
+    })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.token) {
+    throw new Error(data?.error || data?.message || `Registration failed (HTTP ${res.status})`);
+  }
+  setUserToken(data.token, data.user);
+  return data;
+}
+
+export async function loginStudentAccount({ username, password }) {
+  const res = await fetch(getApiUrl('/api/auth/login'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.token) {
+    throw new Error(data?.error || data?.message || `Login failed (HTTP ${res.status})`);
+  }
+  setUserToken(data.token, data.user);
+  return data;
+}
+
+export async function fetchCurrentAuthSession() {
+  const token = getActiveAuthToken();
+  try {
+    const res = await fetch(getApiUrl('/api/auth/me'), {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) return { authenticated: false, user: null, quota: null, turnstileSiteKey: '' };
+    const data = await res.json();
+    if (!data?.authenticated) {
+      if (token && !getAdminToken()) clearUserToken();
+    } else if (data.user && !data.user.isSuperAdmin) {
+      setUserToken(token, data.user);
+    }
+    return data;
+  } catch {
+    return { authenticated: false, user: null, quota: null, turnstileSiteKey: '' };
+  }
+}
+
+export function logoutAllSessions() {
+  clearUserToken();
+  clearAdminToken();
+  try {
+    localStorage.removeItem('college_notes_admin_session');
+  } catch {}
+}
 
 export function getAdminToken() {
   try {

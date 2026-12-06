@@ -171,8 +171,10 @@ async function deleteUserByUsername(username) {
 }
 
 // -------------------------------------------------------------------------
-// 2. TELEMETRY EVENTS
+// 2. TELEMETRY EVENTS & SYSTEM INTERNAL STORAGE HELPERS
 // -------------------------------------------------------------------------
+const INTERNAL_SYSTEM_ACTIONS = new Set(['AI_SAVED_NOTE', 'AI_QUOTA_USE', 'AUTH_REGISTER_IP']);
+
 function mapTelemetryRow(r) {
   return {
     id: r.id,
@@ -188,7 +190,7 @@ function mapTelemetryRow(r) {
 }
 
 async function getTelemetryEvents(limit = 250) {
-  const rows = await sbFetch(`/telemetry_events?select=*&order=created_at.desc&limit=${limit}`);
+  const rows = await sbFetch(`/telemetry_events?action=not.in.(AI_SAVED_NOTE,AI_QUOTA_USE,AUTH_REGISTER_IP)&select=*&order=created_at.desc&limit=${limit}`);
   return Array.isArray(rows) ? rows.map(mapTelemetryRow) : [];
 }
 
@@ -212,10 +214,128 @@ async function insertTelemetryEvent(evt) {
 }
 
 async function clearTelemetryEvents() {
-  // Delete all rows (created_at is always >= epoch)
-  await sbFetch('/telemetry_events?created_at=gte.1970-01-01T00:00:00Z', {
+  // Delete only general telemetry logs — preserve AI quota, anti-bot IP, and cloud-synced saved notes
+  await sbFetch('/telemetry_events?action=not.in.(AI_SAVED_NOTE,AI_QUOTA_USE,AUTH_REGISTER_IP)', {
     method: 'DELETE'
   });
+}
+
+// -------------------------------------------------------------------------
+// 2B. AUTH LOOKUPS, PERSISTENT AI QUOTAS & CLOUD SAVED NOTES
+// -------------------------------------------------------------------------
+async function getUserWithAuthByUsername(username) {
+  const clean = String(username || '').trim();
+  if (!clean) return null;
+  const rows = await sbFetch(`/portal_users?username=ilike.${encodeURIComponent(clean)}&select=*&limit=1`);
+  return Array.isArray(rows) && rows[0] ? rows[0] : null;
+}
+
+async function getAiUsageCountToday(username) {
+  const d = new Date();
+  const utcMidnight = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
+  const rows = await sbFetch(
+    `/telemetry_events?username=eq.${encodeURIComponent(username)}&action=eq.AI_QUOTA_USE&created_at=gte.${encodeURIComponent(utcMidnight)}&select=id`
+  );
+  return Array.isArray(rows) ? rows.length : 0;
+}
+
+async function recordAiQuotaUsage(username, { provider = 'auto', ipHash = '' } = {}) {
+  await insertTelemetryEvent({
+    id: `quota-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    username,
+    action: 'AI_QUOTA_USE',
+    resource: provider,
+    details: 'Authenticated AI quota consumption',
+    device: ipHash || 'verified-client',
+    badgeColor: '#00f0ff',
+    metadata: { provider, ipHash }
+  });
+}
+
+async function getRecentIpActionCount(action, ipHash, windowMs) {
+  const sinceIso = new Date(Date.now() - windowMs).toISOString();
+  const rows = await sbFetch(
+    `/telemetry_events?action=eq.${encodeURIComponent(action)}&device=eq.${encodeURIComponent(ipHash)}&created_at=gte.${encodeURIComponent(sinceIso)}&select=id`
+  );
+  return Array.isArray(rows) ? rows.length : 0;
+}
+
+async function recordIpAction(action, ipHash, details = '') {
+  await insertTelemetryEvent({
+    id: `ip-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    username: 'system-shield',
+    action,
+    resource: ipHash,
+    details,
+    device: ipHash,
+    badgeColor: '#f59e0b'
+  });
+}
+
+async function getUserCloudNotes(username, limit = 60) {
+  const rows = await sbFetch(
+    `/telemetry_events?username=eq.${encodeURIComponent(username)}&action=eq.AI_SAVED_NOTE&select=id,resource,metadata,created_at&order=created_at.desc&limit=${limit}`
+  );
+  if (!Array.isArray(rows)) return [];
+  return rows.map((r) => ({
+    id: r.resource || r.id,
+    title: r.metadata?.title || 'Saved Study Note',
+    subject: r.metadata?.subject || 'General Engineering',
+    noteStyle: r.metadata?.noteStyle || 'balanced',
+    visualPercent: Number.isFinite(Number(r.metadata?.visualPercent)) ? Number(r.metadata.visualPercent) : 50,
+    depthScore: Number.isFinite(Number(r.metadata?.depthScore)) ? Number(r.metadata.depthScore) : 55,
+    depthKey: r.metadata?.depthKey || 'semester_standard',
+    domainScope: r.metadata?.domainScope || 'syllabus',
+    outputLanguage: r.metadata?.outputLanguage || 'English',
+    groundedSources: Array.isArray(r.metadata?.groundedSources) ? r.metadata.groundedSources : [],
+    content: r.metadata?.content || '',
+    model: r.metadata?.model || "Bhavya's AI Assistant",
+    createdAt: r.metadata?.createdAt || r.created_at,
+    updatedAt: r.metadata?.updatedAt || r.created_at
+  }));
+}
+
+async function saveUserCloudNote(username, note) {
+  const noteId = String(note.id || `ainote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`);
+  const rowId = `note_${username.toLowerCase().replace(/[^a-z0-9]/g, '_')}_${noteId}`;
+  const now = new Date().toISOString();
+  await sbFetch('/telemetry_events?on_conflict=id', {
+    method: 'POST',
+    prefer: 'resolution=merge-duplicates',
+    body: {
+      id: rowId,
+      username,
+      action: 'AI_SAVED_NOTE',
+      resource: noteId,
+      details: String(note.title || 'Saved Note').slice(0, 120),
+      device: 'cloud-sync',
+      badge_color: '#10b981',
+      metadata: {
+        title: note.title || 'Custom AI Study Notes',
+        subject: note.subject || 'General Engineering',
+        noteStyle: note.noteStyle || 'balanced',
+        visualPercent: Number.isFinite(Number(note.visualPercent)) ? Number(note.visualPercent) : 50,
+        depthScore: Number.isFinite(Number(note.depthScore)) ? Number(note.depthScore) : 55,
+        depthKey: note.depthKey || 'semester_standard',
+        domainScope: note.domainScope || 'syllabus',
+        outputLanguage: note.outputLanguage || 'English',
+        groundedSources: Array.isArray(note.groundedSources) ? note.groundedSources : [],
+        content: String(note.content || '').slice(0, 90000),
+        model: note.model || "Bhavya's AI Assistant",
+        createdAt: note.createdAt || now,
+        updatedAt: now
+      },
+      created_at: now
+    }
+  });
+  return { ...note, id: noteId, updatedAt: now };
+}
+
+async function deleteUserCloudNote(username, noteId) {
+  await sbFetch(
+    `/telemetry_events?username=eq.${encodeURIComponent(username)}&action=eq.AI_SAVED_NOTE&resource=eq.${encodeURIComponent(noteId)}`,
+    { method: 'DELETE' }
+  );
 }
 
 // -------------------------------------------------------------------------
@@ -398,5 +518,13 @@ module.exports = {
   recordVisitor,
   getVisitorStats,
   getDoubts,
-  insertDoubt
+  insertDoubt,
+  getUserWithAuthByUsername,
+  getAiUsageCountToday,
+  recordAiQuotaUsage,
+  getRecentIpActionCount,
+  recordIpAction,
+  getUserCloudNotes,
+  saveUserCloudNote,
+  deleteUserCloudNote
 };

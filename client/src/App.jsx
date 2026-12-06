@@ -20,13 +20,16 @@ const QuickSearchPalette = React.lazy(() => import('./components/QuickSearchPale
 const DownloadApp = React.lazy(() => import('./components/DownloadApp'));
 const AINotesStudio = React.lazy(() => import('./components/AINotesStudio'));
 import { initialSubjects } from './data/mockData';
-import { Menu, ChevronLeft, ChevronRight, BookOpen, Sparkles, Code2, ClipboardCheck, Search, Crown, ArrowUp, Smartphone, Bot } from 'lucide-react';
+import { Menu, ChevronLeft, ChevronRight, BookOpen, Sparkles, Code2, ClipboardCheck, Search, Crown, ArrowUp, Smartphone, Bot, UserCheck } from 'lucide-react';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
+import AuthModal from './components/AuthModal';
 import {
   pullCloudControls,
   loginAdminWithServer,
   verifyAdminSessionWithServer,
+  fetchCurrentAuthSession,
+  getSavedUserSession,
   clearAdminToken
 } from './utils/cloudSync';
 import { recordVisit } from './utils/visitorTracker';
@@ -42,8 +45,18 @@ export default function App() {
       const savedAdmin = localStorage.getItem('college_notes_admin_session');
       if (savedAdmin) return JSON.parse(savedAdmin);
     } catch (e) {}
+    const savedStudent = getSavedUserSession();
+    if (savedStudent) return savedStudent;
     return { username: 'Student', role: 'student', isSuperAdmin: false };
   });
+
+  const [aiQuota, setAiQuota] = useState(null);
+  const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
+  const [authModalState, setAuthModalState] = useState({ open: false, tab: 'login', reason: '' });
+
+  const openAuthModal = (reason = '', tab = 'login') => {
+    setAuthModalState({ open: true, tab, reason: typeof reason === 'string' ? reason : '' });
+  };
 
   // Universal Floating Scroll-to-Top State (triggers when scrolled > 350px)
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -102,16 +115,33 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleAdminKey);
   }, [currentUser]);
 
-  // Verify saved admin session against server on launch
+  // Verify saved Student / Admin session against server on launch & listen for live quota updates
   useEffect(() => {
-    if (currentUser?.isSuperAdmin) {
-      verifyAdminSessionWithServer().then((verified) => {
-        if (!verified) {
-          setCurrentUser({ username: 'Student', role: 'student', isSuperAdmin: false });
-          localStorage.removeItem('college_notes_admin_session');
-        }
-      }).catch(() => {});
-    }
+    let active = true;
+    fetchCurrentAuthSession().then((session) => {
+      if (!active || !session) return;
+      if (session.turnstileSiteKey) setTurnstileSiteKey(session.turnstileSiteKey);
+      if (session.authenticated && session.user) {
+        setCurrentUser(session.user);
+        setAiQuota(session.quota || null);
+      } else if (currentUser?.isSuperAdmin) {
+        verifyAdminSessionWithServer().then((verified) => {
+          if (!verified && active) {
+            setCurrentUser({ username: 'Student', role: 'student', isSuperAdmin: false });
+            localStorage.removeItem('college_notes_admin_session');
+          }
+        }).catch(() => {});
+      }
+    }).catch(() => {});
+
+    const onQuotaEvent = (e) => {
+      if (e?.detail) setAiQuota(e.detail);
+    };
+    window.addEventListener('bhavya_quota_updated', onQuotaEvent);
+    return () => {
+      active = false;
+      window.removeEventListener('bhavya_quota_updated', onQuotaEvent);
+    };
   }, []);
 
   // Live Portal Announcement & System Controls from Super Admin
@@ -311,6 +341,8 @@ export default function App() {
         return (
           <AINotesStudio
             currentUser={currentUser}
+            aiQuota={aiQuota}
+            onOpenAuthModal={openAuthModal}
             prefill={aiPrefill}
             onClearPrefill={() => setAiPrefill(null)}
           />
@@ -378,6 +410,8 @@ export default function App() {
       {/* Collapsible Sidebar Navigation */}
       <Sidebar 
         currentUser={currentUser}
+        aiQuota={aiQuota}
+        onOpenAuthModal={openAuthModal}
         activeTab={activeTab} 
         setActiveTab={setActiveTab} 
         isOpen={sidebarOpen}
@@ -459,6 +493,25 @@ export default function App() {
                 <span>ADMIN</span>
               </button>
             )}
+
+            {/* Account / Sign In & Quota Pill */}
+            <button
+              type="button"
+              className={`nav-auth-pill ${currentUser?.username && currentUser.username !== 'Student' ? 'signed-in' : ''}`}
+              onClick={() => openAuthModal()}
+              title={
+                currentUser?.username && currentUser.username !== 'Student'
+                  ? `Signed in as @${currentUser.username}`
+                  : 'Sign in free for 15 daily AI notes & cloud sync'
+              }
+            >
+              <UserCheck size={14} />
+              <span>
+                {currentUser?.username && currentUser.username !== 'Student'
+                  ? `@${currentUser.username.split(' ')[0]}${aiQuota ? ` · ${aiQuota.remaining}/${aiQuota.limit}` : ''}`
+                  : 'Sign In'}
+              </span>
+            </button>
 
             {/* Quick Launch Bhavya's AI Assistant & Notes Builder */}
             <button
@@ -544,6 +597,24 @@ export default function App() {
           );
         })}
       </nav>
+
+      <AuthModal
+        isOpen={authModalState.open}
+        onClose={() => setAuthModalState((s) => ({ ...s, open: false }))}
+        currentUser={currentUser}
+        aiQuota={aiQuota}
+        turnstileSiteKey={turnstileSiteKey}
+        initialTab={authModalState.tab}
+        reasonMessage={authModalState.reason}
+        onAuthSuccess={(user, quota) => {
+          setCurrentUser(user);
+          if (quota) setAiQuota(quota);
+        }}
+        onLogout={() => {
+          setCurrentUser({ username: 'Student', role: 'student', isSuperAdmin: false });
+          setAiQuota(null);
+        }}
+      />
 
       {/* Code-Split Lazy Loaded Quick Search Palette (Ctrl+K) */}
       <React.Suspense fallback={null}>

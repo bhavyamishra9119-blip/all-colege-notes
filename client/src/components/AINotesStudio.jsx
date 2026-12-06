@@ -116,7 +116,7 @@ Switch to the **Custom Notes Builder** tab above for 1-click presets, or ask me 
   model: "Bhavya's AI Assistant"
 };
 
-export default function AINotesStudio({ currentUser, prefill = null, onClearPrefill }) {
+export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthModal, prefill = null, onClearPrefill }) {
   const [studioTab, setStudioTab] = useState('builder'); // 'builder' | 'chat' | 'saved'
   const [selectedModel, setSelectedModel] = useState('auto');
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -195,7 +195,20 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
     return () => {
       active = false;
     };
-  }, []);
+  }, [currentUser?.username]);
+
+  const isAuthenticated = Boolean(currentUser?.username && currentUser.username !== 'Student');
+  const hasPersonalKey = Boolean(
+    providerKeys?.gemini?.trim().length >= 16 ||
+    providerKeys?.groq?.trim().length >= 16 ||
+    providerKeys?.openrouter?.trim().length >= 16
+  );
+
+  const ensureAiAccessAllowed = () => {
+    if (isAuthenticated || hasPersonalKey) return true;
+    onOpenAuthModal?.('Sign in free to unlock 15 daily AI notes + cloud sync, or paste your own free Gemini/Groq key in API Keys.');
+    return false;
+  };
 
   const abortRef = useRef(null);
   const factCheckAbortRef = useRef(null);
@@ -344,6 +357,7 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   const handleBuildCustomNotes = async (overridePrompt = null) => {
     const topicText = (overridePrompt || builderTopic).trim();
     if (!topicText || isBuilding) return;
+    if (!ensureAiAccessAllowed()) return;
 
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -435,6 +449,9 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
       );
     } catch (err) {
       if (err.name !== 'AbortError') {
+        if (err.code === 'AUTH_REQUIRED') {
+          onOpenAuthModal?.(err.message);
+        }
         setBuilderError(err.message || 'Failed to generate notes. Please check your internet connection or try another model.');
       }
     } finally {
@@ -445,6 +462,7 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
 
   const handleRunFactCheck = async () => {
     if (!builderOutput || isBuilding || isFactChecking) return;
+    if (!ensureAiAccessAllowed()) return;
     factCheckAbortRef.current?.abort();
     const ctrl = new AbortController();
     factCheckAbortRef.current = ctrl;
@@ -470,6 +488,9 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
       }
     } catch (err) {
       if (err.name !== 'AbortError') {
+        if (err.code === 'AUTH_REQUIRED') {
+          onOpenAuthModal?.(err.message);
+        }
         setFactCheckError(err.message || 'Fact-check failed. Please retry.');
       }
     } finally {
@@ -480,6 +501,7 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
   const handleSendChat = async (customText = null) => {
     const text = (customText ?? chatInput).trim();
     if (!text || isChatting) return;
+    if (!ensureAiAccessAllowed()) return;
 
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -541,6 +563,9 @@ export default function AINotesStudio({ currentUser, prefill = null, onClearPref
       );
     } catch (err) {
       if (err.name !== 'AbortError') {
+        if (err.code === 'AUTH_REQUIRED') {
+          onOpenAuthModal?.(err.message);
+        }
         setChatMessages((prev) =>
           prev.map((m) =>
             m.id === botId
@@ -680,6 +705,25 @@ ${el.innerHTML}
         </div>
 
         <div className="ai-studio-controls">
+          <button
+            type="button"
+            className="btn-outline ai-icon-btn"
+            onClick={() => onOpenAuthModal?.()}
+            title="Student Account & Daily Free AI Quota"
+            style={{
+              borderColor: isAuthenticated ? 'rgba(16, 185, 129, 0.45)' : 'rgba(245, 158, 11, 0.45)',
+              color: isAuthenticated ? '#34d399' : '#fbbf24'
+            }}
+          >
+            <span>
+              {hasPersonalKey && !isAuthenticated
+                ? '🔑 Personal Key'
+                : isAuthenticated
+                  ? `@${currentUser.username}${aiQuota ? ` · ${aiQuota.remaining}/${aiQuota.limit}` : ''}`
+                  : '🔒 Sign In (15/day)'}
+            </span>
+          </button>
+
           <select
             className="ai-select-control"
             value={selectedModel}
@@ -704,6 +748,23 @@ ${el.innerHTML}
           </button>
         </div>
       </div>
+
+      {!isAuthenticated && !hasPersonalKey && (
+        <div className="ai-gate-banner">
+          <div>
+            <strong>Anti-Bot Token Protection Active:</strong> Static semester notes &amp; papers are 100% open. Sign in with a free student account for{' '}
+            <strong>15 daily AI notes + Cross-Device Cloud Sync</strong>, or add your own free API key.
+          </div>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button type="button" className="ai-primary-btn" style={{ padding: '7px 14px', fontSize: '0.78rem' }} onClick={() => onOpenAuthModal?.()}>
+              Sign In Free
+            </button>
+            <button type="button" className="btn-outline ai-icon-btn" style={{ fontSize: '0.78rem' }} onClick={() => setSettingsOpen(true)}>
+              Use Own API Key
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* 2. STUDIO MODE TABS */}
       <div className="ai-studio-tabs">
@@ -1621,11 +1682,11 @@ ${el.innerHTML}
 
       {/* Optional Custom API Keys Modal */}
       {settingsOpen && (
-        <div className="ai-diagram-modal-backdrop" onClick={() => setSettingsOpen(false)}>
+        <div className="ai-diagram-modal-backdrop" onClick={() => { setProviderKeys(getStoredProviderKeys()); setSettingsOpen(false); }}>
           <div className="glass-panel ai-settings-modal" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
               <h3 style={{ margin: 0, color: 'var(--text-main)' }}>Bhavya's AI Assistant — Key Settings</h3>
-              <button type="button" className="btn-outline" onClick={() => setSettingsOpen(false)} style={{ padding: '4px 8px' }}>
+              <button type="button" className="btn-outline" onClick={() => { setProviderKeys(getStoredProviderKeys()); setSettingsOpen(false); }} style={{ padding: '4px 8px' }}>
                 <X size={16} />
               </button>
             </div>

@@ -25,11 +25,14 @@ import {
   Activity,
   Smartphone,
   Bot,
+  UserCheck,
   X 
 } from 'lucide-react';
 
 export default function Sidebar({ 
   currentUser,
+  aiQuota = null,
+  onOpenAuthModal,
   activeTab, 
   setActiveTab, 
   isOpen, 
@@ -163,6 +166,28 @@ export default function Sidebar({
            4. SIDEBAR FOOTER (Live System / Portal Status Indicator)
            ----------------------------------------------------------------- */}
         <div className="sidebar-footer">
+          {!isCollapsed && onOpenAuthModal && (
+            <button
+              type="button"
+              className="sidebar-auth-btn"
+              onClick={() => {
+                onOpenAuthModal();
+                setIsOpen(false);
+              }}
+            >
+              <UserCheck size={16} color="#00f0ff" />
+              <div style={{ textAlign: 'left', flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#f8fafc', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {currentUser?.username && currentUser.username !== 'Student' ? `@${currentUser.username}` : 'Sign In for AI Quota'}
+                </div>
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>
+                  {currentUser?.username && currentUser.username !== 'Student'
+                    ? (aiQuota ? `${aiQuota.remaining}/${aiQuota.limit} AI notes left today` : 'Verified Account')
+                    : 'Free 15/day + Cloud Sync'}
+                </div>
+              </div>
+            </button>
+          )}
           <div className="live-auditorium-status">
             <div className="pulse-dot" />
             <div>

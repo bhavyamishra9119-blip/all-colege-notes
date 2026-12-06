@@ -8,6 +8,8 @@
  * =========================================================================
  */
 
+import { getApiUrl, getActiveAuthToken } from './cloudSync';
+
 const DB_NAME = 'AllCollegeNotesAI_DB';
 const DB_VERSION = 1;
 const STORE_NOTES = 'saved_notes';
@@ -82,25 +84,61 @@ async function migrateLegacyStorageIfNeeded() {
 
 export async function idbGetSavedNotes() {
   await migrateLegacyStorageIfNeeded();
+  let localNotes = [];
   try {
     const db = await openAiDb();
     const tx = db.transaction(STORE_NOTES, 'readonly');
     const store = tx.objectStore(STORE_NOTES);
-    const items = await new Promise((resolve, reject) => {
+    localNotes = await new Promise((resolve, reject) => {
       const req = store.getAll();
       req.onsuccess = () => resolve(req.result || []);
       req.onerror = () => reject(req.error);
     });
-    return items.sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
   } catch {
     try {
       const raw = localStorage.getItem(LEGACY_NOTES_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      localNotes = Array.isArray(parsed) ? parsed : [];
     } catch {
-      return [];
+      localNotes = [];
     }
   }
+
+  // Merge cloud-synced notes when user is signed in
+  const token = getActiveAuthToken();
+  if (token) {
+    try {
+      const res = await fetch(getApiUrl('/api/user/notes'), {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const cloudNotes = Array.isArray(data?.notes) ? data.notes : [];
+        if (cloudNotes.length > 0) {
+          const mergedMap = new Map();
+          for (const n of localNotes) mergedMap.set(n.id, n);
+          for (const c of cloudNotes) {
+            const existing = mergedMap.get(c.id);
+            if (!existing || new Date(c.updatedAt || 0) >= new Date(existing.updatedAt || 0)) {
+              mergedMap.set(c.id, c);
+            }
+          }
+          localNotes = Array.from(mergedMap.values());
+          // Cache merged cloud notes locally into IndexedDB for offline mobile access
+          try {
+            const db = await openAiDb();
+            const tx = db.transaction(STORE_NOTES, 'readwrite');
+            const store = tx.objectStore(STORE_NOTES);
+            cloudNotes.forEach((c) => store.put(c));
+          } catch {}
+        }
+      }
+    } catch {
+      // Offline / non-fatal: local IndexedDB remains intact
+    }
+  }
+
+  return localNotes.sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
 }
 
 export async function idbSaveCustomNote(note) {
@@ -137,10 +175,30 @@ export async function idbSaveCustomNote(note) {
       localStorage.setItem(LEGACY_NOTES_KEY, JSON.stringify(next));
     } catch {}
   }
+  const token = getActiveAuthToken();
+  if (token) {
+    fetch(getApiUrl('/api/user/notes'), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify(entry)
+    }).catch(() => {});
+  }
+
   return entry;
 }
 
 export async function idbDeleteCustomNote(id) {
+  const token = getActiveAuthToken();
+  if (token) {
+    await fetch(getApiUrl(`/api/user/notes/${encodeURIComponent(id)}`), {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` }
+    }).catch(() => {});
+  }
+
   try {
     const db = await openAiDb();
     const tx = db.transaction(STORE_NOTES, 'readwrite');
