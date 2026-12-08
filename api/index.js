@@ -841,8 +841,8 @@ function buildNotesBuilderSystemPrompt(opts = {}) {
 - Include formal definitions, axioms/theorems, full step-by-step derivations, intuitive analogies, edge cases, and detailed exam-ready 10-14 mark prose answers.
 - Keep diagrams minimal (at most 1 summary flowchart if essential); prioritize rich, deep written explanation.`,
     'diagram-heavy': `STYLE: DIAGRAM, FLOWCHART & VISUAL-HEAVY NOTES.
-- Visual-first structure! Explain EVERY major concept primarily through diagrams, flowcharts, state machines, mindmaps, sequence diagrams, or clean inline SVGs.
-- Include at least 3 to 5 distinct visual diagrams using \`\`\`mermaid ... \`\`\` blocks (and/or clean self-contained \`\`\`svg ... \`\`\` schematics for hardware/circuits/memory layouts).
+- Visual-first structure! Explain EVERY major concept primarily through \`\`\`mermaid diagrams, \`\`\`chart plots, \`\`\`schematic geometry, or \`\`\`illustration blocks (ZERO raw <svg>).
+- Include at least 3 to 5 distinct visual blocks matching each concept cleanly.
 - Keep prose ultra-concise (short bullet captions under each diagram instead of long paragraphs).`,
     'balanced': `STYLE: BALANCED MASTER NOTES.
 - Combine clear, structured explanations with 2-3 rich \`\`\`mermaid ... \`\`\` flowcharts/architecture diagrams, comparison tables, KaTeX equations, and exam tips.`,
@@ -861,8 +861,12 @@ CRITICAL FORMATTING RULES:
    - Use \`\`\`mermaid code fences for flowcharts (\`flowchart TD\` or \`flowchart LR\`), \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`classDiagram\`, or \`erDiagram\`.
    - ALWAYS quote node labels containing spaces, parentheses, brackets, or special chars: e.g. \`A["Input Voltage (V_in)"] --> B["Thevenin R_th"]\`.
    - NEVER put HTML tags like <br/> inside mindmap nodes or unquoted labels. Keep node IDs simple alphanumeric (A, B, N1, S1).
-2. INLINE SVG SCHEMATICS (\`\`\`svg) when drawing circuits, logic gates, pinouts, or memory maps:
-   - Provide clean dark-background-friendly SVG with explicit \`viewBox="0 0 680 260"\`, crisp strokes (\`#00f0ff\`, \`#f59e0b\`, \`#10b981\`, \`#f8fafc\`), and readable labels.
+2. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
+   - Flows/trees/sequences/ERDs -> \`\`\`mermaid
+   - Waveforms/math plots/bar-line data -> \`\`\`chart JSON (fields: title, xLabel, yLabel, preset ["sine"|"cosine"|"damped_sine"|"exponential_growth"|"exponential_decay"|"step"] or series, amplitude, cycles, markLines, footer)
+   - Right/impedance/power triangles -> \`\`\`schematic JSON ({"type":"right_triangle","title":"...","baseLabel":"...","heightLabel":"...","hypotenuseLabel":"...","angleLabel":"φ","footer":"..."})
+   - Physical hardware/circuits -> \`\`\`illustration JSON ({"prompt":"...","caption":"..."})
+   - NEVER write raw <svg> HTML code.
 3. KATEX MATH:
    - ${includeMath ? 'Use $...$ for inline math and $$...$$ on its own line for display derivations/equations.' : 'Keep mathematical notation light and intuitive.'}
 4. STRUCTURE:
@@ -2076,6 +2080,70 @@ router.get(['/stats', '/visitors/dashboard'], async (req, res) => {
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.send(html);
+});
+
+// Real AI Diagram Illustration Endpoint (Together FLUX.1-schnell or Gemini Imagen fallback)
+router.post('/generate-diagram-image', postRateLimiter, async (req, res) => {
+  const prompt = String(req.body?.prompt || '').trim();
+  if (!prompt || prompt.length > 600) {
+    return res.status(400).json({ error: 'Invalid diagram prompt' });
+  }
+
+  const engineeredPrompt = `${prompt}. Clean minimalist university textbook diagram, crisp vector-style lines, generous whitespace, high contrast, legible layout, no watermark.`;
+  const imageApiKey = (process.env.IMAGE_API_KEY || '').trim();
+  const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
+
+  try {
+    if (imageApiKey) {
+      const apiRes = await fetch('https://api.together.xyz/v1/images/generations', {
+        method: 'POST',
+        signal: AbortSignal.timeout(25000),
+        headers: {
+          Authorization: `Bearer ${imageApiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'black-forest-labs/FLUX.1-schnell',
+          prompt: engineeredPrompt,
+          width: 1024,
+          height: 640,
+          steps: 4,
+          response_format: 'b64_json'
+        })
+      });
+      const data = await apiRes.json().catch(() => ({}));
+      const b64 = data?.data?.[0]?.b64_json;
+      if (b64) {
+        return res.json({ imageUrl: `data:image/png;base64,${b64}` });
+      }
+    }
+
+    if (geminiApiKey) {
+      const gemRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${geminiApiKey}`,
+        {
+          method: 'POST',
+          signal: AbortSignal.timeout(25000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            instances: [{ prompt: engineeredPrompt }],
+            parameters: { sampleCount: 1, aspectRatio: '16:10' }
+          })
+        }
+      );
+      if (gemRes.ok) {
+        const gData = await gemRes.json().catch(() => ({}));
+        const b64 = gData?.predictions?.[0]?.bytesBase64Encoded;
+        if (b64) {
+          return res.json({ imageUrl: `data:image/png;base64,${b64}` });
+        }
+      }
+    }
+
+    return res.status(503).json({ error: 'Image generation provider not configured' });
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Image generation failed' });
+  }
 });
 
 app.use('/api', router);

@@ -139,37 +139,44 @@ $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
 - Wrap words inside equations with \`\\text{...}\` (e.g., \`$\\text{H}_2\\text{O}$\`, \`$\\text{Efficiency} = \\frac{\\text{Out}}{\\text{In}}$\`).
 - Escape currency in prose as \`\\$50\`; verify matching \`{\`/\`}\` and \`\\left\`/\`\\right\`.
 
-5. STRUCTURED DIAGRAM SPEC (NO RAW <svg> ALLOWED):
-NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately.
-Instead, use ONLY:
-1. \`\`\`mermaid blocks for flowcharts (\`flowchart TD\` preferred), trees, sequence diagrams, state machines, ERDs, and mindmaps. Always quote node labels (2–5 words max) and edge labels (1–3 words max), with zero KaTeX or HTML inside diagrams. Keep diagrams crisp (5–10 nodes).
-2. \`\`\`diagram JSON blocks for waveforms and right/impedance/power triangles:
-- Waveform / Function Plot (\`"type": "waveform"\`):
-\`\`\`diagram
+5. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
+NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately. Choose the exact visual engine that fits the concept:
+1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (\`flowchart TD\` preferred). Always quote node labels (2–5 words max) and edge labels (1–3 words max), with zero KaTeX or HTML inside diagrams.
+2. WAVEFORMS, MATH PLOTS, FUNCTION GRAPHS, BAR/LINE DATA -> Use \`\`\`chart JSON:
+\`\`\`chart
 {
-  "type": "waveform",
   "title": "Sinusoidal AC Waveform: v(t) = Vm sin(wt)",
-  "xLabel": "wt",
+  "xLabel": "wt (deg)",
   "yLabel": "v(t)",
-  "wave": "sine",
-  "markers": [
-    { "label": "Peak Vm", "ratio": 1.0, "color": "#ef4444" },
-    { "label": "Vrms = 0.707 Vm", "ratio": 0.707, "color": "#10b981" },
-    { "label": "Vavg = 0.637 Vm", "ratio": 0.637, "color": "#f59e0b" }
+  "preset": "sine",
+  "amplitude": 1,
+  "cycles": 1,
+  "markLines": [
+    { "value": 1.0, "label": "Peak Vm", "color": "#ef4444" },
+    { "value": 0.707, "label": "Vrms = 0.707 Vm", "color": "#10b981" },
+    { "value": 0.637, "label": "Vavg = 0.637 Vm", "color": "#f59e0b" }
   ],
   "footer": "Form Factor = 1.11 | Peak Factor = 1.414"
 }
 \`\`\`
-- Right / Phasor / Impedance / Power Triangle (\`"type": "right_triangle"\`):
-\`\`\`diagram
+Supported presets: "sine", "cosine", "damped_sine", "exponential_growth", "exponential_decay", "step", or supply \`"series": [{ "name": "O(n log n)", "points": [[1,0],[2,2],[4,8]] }]\`.
+3. TRIANGLES, PHASORS -> Use \`\`\`schematic JSON:
+\`\`\`schematic
 {
   "type": "right_triangle",
   "title": "Impedance Triangle (R-L-C)",
   "baseLabel": "Resistance R (Ω)",
   "heightLabel": "X = XL - XC",
-  "hypotenuseLabel": "Z = sqrt(R^2 + X^2)",
+  "hypotenuseLabel": "Z = √(R² + X²)",
   "angleLabel": "φ",
   "footer": "cos φ = R / Z (Power Factor)"
+}
+\`\`\`
+4. PHYSICAL HARDWARE, CIRCUITS, CONCEPTUAL ART -> Use \`\`\`illustration JSON (max 1–2 per note):
+\`\`\`illustration
+{
+  "prompt": "Clean flat textbook engineering diagram of a series R-L-C AC circuit with resistor, inductor coil, capacitor, and AC voltage source on a crisp white background, minimalist technical vector illustration style, high contrast",
+  "caption": "Series R-L-C Circuit Schematic"
 }
 \`\`\`
 
@@ -184,7 +191,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
 - Verify every mathematical step, code trace, and technical claim before replying; never guess or fabricate.
 - Explain the intuition in plain English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces), block \`$$...$$\` on separate lines, never \`\\(...\\)\` or \`\\[...\\]\`, escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
-- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and 1–3 word edge labels (zero KaTeX/HTML inside diagrams), OR a \`\`\`diagram JSON block (\`waveform\` / \`right_triangle\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns.
+- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and 1–3 word edge labels, a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns.
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 
@@ -416,9 +423,9 @@ export function postProcessGeneratedNote(rawText, { visualPercent = 50 } = {}) {
       if (visualPercent <= 15) return '';
       return stash(`\`\`\`mermaid\n${repairMermaidBlock(code)}\n\`\`\``);
     }
-    if (cleanLang === 'diagram') {
+    if (cleanLang === 'diagram' || cleanLang === 'chart' || cleanLang === 'schematic' || cleanLang === 'illustration') {
       if (visualPercent <= 15) return '';
-      return stash(`\`\`\`diagram\n${code.trim()}\n\`\`\``);
+      return stash(`\`\`\`${cleanLang}\n${code.trim()}\n\`\`\``);
     }
     if (cleanLang === 'svg') {
       if (visualPercent <= 15) return '';
@@ -468,7 +475,7 @@ export function sanitizeStreamingNote(partialText, { visualPercent = 50 } = {}) 
   if (fenceMatches && fenceMatches.length % 2 !== 0) {
     const lastFenceIdx = text.lastIndexOf('```');
     const trailing = text.slice(lastFenceIdx);
-    if (/^```(?:mermaid|diagram|svg)\b/i.test(trailing)) {
+    if (/^```(?:mermaid|diagram|chart|schematic|illustration|svg)\b/i.test(trailing)) {
       // Leave partial mermaid fence intact so RichNotesRenderer displays its live 'diagram-pending' card,
       // or strip only incomplete non-mermaid $$ blocks below.
       return postProcessGeneratedNote(text.slice(0, lastFenceIdx), { visualPercent }) + '\n\n' + trailing;

@@ -3571,4 +3571,63 @@ body.theme-light .nav-item.active {
     font-size: 0.72rem;
     padding: 5px 10px;
   }
+  .ai-config-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3px;
+  }
+  .ai-topic-textarea {
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    min-height: 76px;
+  }
+  .ai-grounding-bar {
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 8px;
+  }
+  .ai-lens-group {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+    gap: 5px;
+  }
+  .ai-pill-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 5px 9px;
+  }
+  .ai-grounding-toggle {
+    font-size: 0.73rem;
+    padding: 5px 11px;
+  }
+  .ai-meters-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ai-meter-card {
+    padding: 12px;
+    gap: 7px;
+  }
+  .ai-meter-title {
+    font-size: 0.78rem;
+  }
+  .ai-meter-badge {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+  }
+  .ai-meter-tick {
+    font-size: 0.68rem;
+    padding: 2px 5px;
+  }
+  .ai-meter-caption {
+    display: none;
+  }
+  .ai-gate-banner {
+    padding: 10px 12px;
+    font-size: 0.76rem;
+    gap: 8px;
+  }
 }

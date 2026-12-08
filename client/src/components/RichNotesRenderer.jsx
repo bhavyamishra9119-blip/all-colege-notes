@@ -4,6 +4,7 @@ import { Copy, Check, Download, Maximize2, X, Code2, AlertTriangle, GitBranch } 
 import { formatMathText } from '../utils/mathRenderer';
 import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
 import SmartDiagramRenderer from './SmartDiagramRenderer';
+import { VisualBlockRouter } from './VisualBlockRouter';
 import {
   DOMPURIFY_NOTES_CONFIG,
   repairMermaidBlock,
@@ -406,8 +407,8 @@ function renderMarkdownChunkHtml(mdText = '', paperMode = false) {
 function splitRichSegments(content = '', isStreaming = false) {
   if (!content) return [];
   const segments = [];
-  // Match completed ```mermaid, ```diagram, or ```svg blocks, or raw <svg>...</svg>
-  const regex = /```(mermaid|diagram|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
+  // Match completed visual code blocks (mermaid, diagram, chart, schematic, illustration, svg) or legacy raw <svg>
+  const regex = /```(mermaid|diagram|chart|schematic|illustration|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
   let lastIndex = 0;
   let match;
 
@@ -426,9 +427,9 @@ function splitRichSegments(content = '', isStreaming = false) {
 
   if (lastIndex < content.length) {
     const tail = content.slice(lastIndex);
-    // If streaming and an unclosed ```mermaid, ```diagram, or ```svg fence is at the end, show live placeholder
-    if (isStreaming && /```(mermaid|diagram|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
-      const idx = tail.search(/```(mermaid|diagram|svg)\b/i);
+    // If streaming and an unclosed visual fence is at the end, show live placeholder
+    if (isStreaming && /```(mermaid|diagram|chart|schematic|illustration|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
+      const idx = tail.search(/```(mermaid|diagram|chart|schematic|illustration|svg)\b/i);
       if (idx > 0) {
         segments.push({ type: 'markdown', content: tail.slice(0, idx) });
       }
@@ -458,6 +459,9 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
         }
         if (seg.type === 'diagram') {
           return <SmartDiagramRenderer key={`diag-${idx}`} rawJson={seg.content} paperMode={paperMode} />;
+        }
+        if (seg.type === 'chart' || seg.type === 'schematic' || seg.type === 'illustration') {
+          return <VisualBlockRouter key={`vis-${idx}`} language={seg.type} code={seg.content} paperMode={paperMode} />;
         }
         if (seg.type === 'svg') {
           return <SvgDiagramBlock key={`svg-${idx}`} rawSvg={seg.content} paperMode={paperMode} />;

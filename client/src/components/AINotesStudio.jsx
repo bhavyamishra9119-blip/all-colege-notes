@@ -68,51 +68,12 @@ const STYLE_ICONS = {
   'code-lab': Code2
 };
 
-const QUICK_BUILDER_PRESETS = [
-  {
-    label: 'Thevenin & Norton (Text-Heavy Proofs)',
-    subject: 'Basic Electrical & Electronics Engineering (BEEE)',
-    style: 'text-heavy',
-    topic: 'Thevenin Theorem, Norton Theorem, and Maximum Power Transfer Theorem with full mathematical proofs, derivations, and solved circuit numericals.'
-  },
-  {
-    label: 'OS Deadlocks (Diagram & Flowchart Heavy)',
-    subject: 'Operating Systems',
-    style: 'diagram-heavy',
-    topic: 'Operating System Deadlocks: Coffman conditions, Resource Allocation Graph, Banker Algorithm, and Recovery strategies using flowcharts, state diagrams, and mindmaps.'
-  },
-  {
-    label: 'AVL & BST Trees (Code + Flowcharts)',
-    subject: 'Data Structures',
-    style: 'code-lab',
-    topic: 'AVL Tree Rotations (LL, RR, LR, RL) and Binary Search Tree operations with C/Python code, dry-run trace, and balance-factor flowcharts.'
-  },
-  {
-    label: 'AI Search: BFS, DFS & A* (Exam Cram)',
-    subject: 'Fundamentals of AI & ML',
-    style: 'exam-cram',
-    topic: 'Uninformed vs Informed Search (BFS, DFS, Greedy Best-First, A* Search) with complexity comparison table, heuristic admissibility, and exam traps.'
-  }
-];
-
-const QUICK_CHAT_PROMPTS = [
-  'Make diagram-heavy notes with flowcharts on TCP 3-Way Handshake & Congestion Control',
-  'Write text-heavy detailed 14-mark notes on Eigenvalues, Eigenvectors & Cayley-Hamilton Theorem',
-  'Explain Pointers vs Arrays in C with a memory layout SVG diagram and dry run',
-  'Give me an exam cheat sheet on Normalization (1NF, 2NF, 3NF, BCNF) with ER diagram'
-];
-
 const DEFAULT_WELCOME_MSG = {
   id: 'welcome-bhavya-ai',
   role: 'assistant',
-  content: `### 👋 Welcome to Bhavya's AI Assistant inside All College Notes!
+  content: `### 👋 Welcome to Bhavya's AI Assistant!
 
-I can **solve any engineering doubt** AND **custom-build study notes** exactly the way you want:
-- **Need Diagram / Flowchart-heavy notes?** Ask for *flowcharts, mindmaps, sequence diagrams, or circuit schematics*.
-- **Need Text-heavy deep notes?** Ask for *exhaustive theory, derivations, proofs, and 14-mark answers*.
-- **Need Exam Cram or Lab Code?** Ask for *cheat sheets, comparison tables, runnable code & dry-run tables*.
-
-Switch to the **Custom Notes Builder** tab above for 1-click presets, or ask me anything right here!`,
+Ask any academic doubt or ask me to generate **structured study notes**, **flowcharts**, **derivations**, **cheat sheets**, or **runnable lab code**.`,
   model: "Bhavya's AI Assistant"
 };
 
@@ -848,26 +809,10 @@ ${el.innerHTML}
                 rows={3}
                 value={builderTopic}
                 onChange={(e) => setBuilderTopic(e.target.value)}
-                placeholder="Describe the notes you want... e.g., 'Build diagram-heavy notes on Deadlocks & Banker's Algorithm' or 'Text-heavy 14-mark notes on Thevenin Theorem with proofs'"
+                placeholder="Enter any topic or instructions (e.g., proofs, flowcharts, code, or exam focus)..."
               />
-              <div className="ai-preset-chips">
-                {QUICK_BUILDER_PRESETS.map((p, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className="ai-chip-btn"
-                    onClick={() => {
-                      setBuilderSubject(p.subject);
-                      handleSelectStyle(p.style);
-                      setBuilderTopic(p.topic);
-                    }}
-                  >
-                    ✨ {p.label}
-                  </button>
-                ))}
-              </div>
 
-              {/* Research Lens & Live Web Grounding Controls (Ported from DeepSearch) */}
+              {/* Research Lens & Live Web Grounding Controls */}
               <div className="ai-grounding-bar">
                 <div className="ai-lens-group">
                   <span className="ai-mini-label" style={{ margin: 0 }}>Lens:</span>
@@ -1427,21 +1372,6 @@ ${el.innerHTML}
             ))}
             <div ref={chatEndRef} />
           </div>
-
-          {chatMessages.length <= 2 && (
-            <div className="ai-preset-chips" style={{ padding: '0 14px 8px' }}>
-              {QUICK_CHAT_PROMPTS.map((q, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className="ai-chip-btn"
-                  onClick={() => handleSendChat(q)}
-                >
-                  💡 {q}
-                </button>
-              ))}
-            </div>
-          )}
 
           <div className="ai-chat-composer">
             <textarea
