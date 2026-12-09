@@ -450,17 +450,11 @@ export default function App() {
         <header className="top-navbar">
           <div className="nav-left-group">
             <button 
-              className="sidebar-toggle-btn"
-              onClick={() => {
-                if (window.innerWidth <= 900) {
-                  setSidebarOpen(!sidebarOpen);
-                } else {
-                  setIsSidebarCollapsed(!isSidebarCollapsed);
-                }
-              }}
-              title={isSidebarCollapsed ? "Expand Sidebar (>)" : "Collapse Sidebar (<)"}
+              className="sidebar-toggle-btn mobile-only-drawer-btn"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              title="Open Navigation Menu"
             >
-              {isSidebarCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+              <Menu size={20} />
             </button>
             <div className="nav-title-group">
               <h2>{getSectionTitle()}</h2>
