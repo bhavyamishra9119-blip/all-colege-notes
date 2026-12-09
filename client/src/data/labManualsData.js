@@ -657,11 +657,11 @@ export const comprehensiveLabManuals = [
       {
         "expNo": 2,
         "title": "Verification of Thevenin's and Norton's Theorems",
-        "objective": "To determine the Thevenin equivalent voltage (Vth), Thevenin resistance (Rth), and Norton short-circuit current (In) of a linear DC network.",
+        "objective": "To determine the Thevenin equivalent voltage ($V_{th}$), Thevenin resistance ($R_{th}$), and Norton short-circuit current ($I_N$) of a linear DC network.",
         "algorithm": [
-          "Step 1: Remove load resistor RL to find open circuit voltage Vth.",
-          "Step 2: Deactivate all independent sources to determine Rth.",
-          "Step 3: Calculate load current IL = Vth / (Rth + RL).",
+          "Step 1: Remove load resistor $R_L$ to find open-circuit voltage $V_{th}$.",
+          "Step 2: Deactivate all independent sources to determine $R_{th}$.",
+          "Step 3: Calculate load current $I_L = \\dfrac{V_{th}}{R_{th} + R_L}$.",
           "Step 4: Verify with experimental ammeter reading."
         ],
         "code": "#include <stdio.h>\n\nint main() {\n    double V = 15.0, R1 = 10.0, R2 = 20.0, RL = 30.0;\n    double Vth = V * (R2 / (R1 + R2));\n    double Rth = (R1 * R2) / (R1 + R2);\n    double IL = Vth / (Rth + RL);\n\n    printf(\"*** BEEE Practical 2: Thevenin's Theorem ***\\n\");\n    printf(\"Thevenin Voltage (Vth) : %.2f V\\n\", Vth);\n    printf(\"Thevenin Res (Rth)     : %.2f Ohms\\n\", Rth);\n    printf(\"Load Current (IL)      : %.4f A (%.2f mA)\\n\", IL, IL * 1000);\n    return 0;\n}",
@@ -686,13 +686,13 @@ export const comprehensiveLabManuals = [
       {
         "expNo": 4,
         "title": "Verification of Maximum Power Transfer Theorem",
-        "objective": "To experimentally demonstrate that maximum power is transferred from source to load when load resistance equals Thevenin source internal resistance (RL = Rth).",
+        "objective": "To experimentally demonstrate that maximum power is transferred from source to load when load resistance equals Thevenin source internal resistance ($R_L = R_{th}$).",
         "algorithm": [
-          "Step 1: Build DC circuit with internal source resistance Rs and variable load resistor RL.",
-          "Step 2: Vary RL from 0.2*Rs to 3*Rs in discrete steps.",
-          "Step 3: Measure voltage across RL and current through RL for each step.",
-          "Step 4: Calculate power PL = IL^2 * RL and plot PL versus RL.",
-          "Step 5: Identify that peak power occurs when RL = Rs."
+          "Step 1: Build DC circuit with internal source resistance $R_s$ and variable load resistor $R_L$.",
+          "Step 2: Vary $R_L$ from $0.2 R_s$ to $3 R_s$ in discrete steps.",
+          "Step 3: Measure voltage across $R_L$ and current through $R_L$ for each step.",
+          "Step 4: Calculate power $P_L = I_L^2 R_L$ and plot $P_L$ versus $R_L$.",
+          "Step 5: Identify that peak power occurs when $R_L = R_s$."
         ],
         "code": "#include <stdio.h>\n\nint main() {\n    double Vth = 10.0;\n    double Rth = 50.0; // Internal source resistance\n    double RL_values[] = {10.0, 25.0, 40.0, 50.0, 60.0, 75.0, 100.0};\n    int n = 7;\n\n    printf(\"*** BEEE Practical 4: Maximum Power Transfer Theorem ***\\n\");\n    printf(\"Source Vth = %.1f V | Internal Rth = %.1f Ohms\\n\\n\", Vth, Rth);\n    printf(\"RL (Ohms) \\t IL (A) \\t\\t Power PL (Watts)\\n\");\n    printf(\"-------------------------------------------------\\n\");\n\n    double max_P = 0.0;\n    double best_RL = 0.0;\n\n    for (int i = 0; i < n; i++) {\n        double RL = RL_values[i];\n        double IL = Vth / (Rth + RL);\n        double PL = IL * IL * RL;\n        printf(\"%6.1f \\t\\t %6.4f \\t\\t %6.4f W %s\\n\", \n               RL, IL, PL, (RL == Rth) ? \"<-- MAX POWER\" : \"\");\n        if (PL > max_P) {\n            max_P = PL;\n            best_RL = RL;\n        }\n    }\n    printf(\"\\nMaximum Power = %.4f W occurs at RL = %.1f Ohms (RL = Rth Verified!)\\n\", max_P, best_RL);\n    return 0;\n}",
         "sampleInput": "Vth = 10V, Rth = 50 Ohms, RL = [10, 25, 40, 50, 60, 75, 100]",
@@ -719,10 +719,10 @@ export const comprehensiveLabManuals = [
         "objective": "To study and compare the operation of Half-Wave and Full-Wave Center-Tapped / Bridge rectifiers and analyze the effect of capacitor filter on output ripple factor.",
         "algorithm": [
           "Step 1: Connect secondary of 220V/12V step-down transformer to diode rectifier circuit.",
-          "Step 2: Connect resistive load RL and observe output waveform on CRO.",
-          "Step 3: Measure DC output voltage Vdc and AC ripple voltage Vac using DMM.",
-          "Step 4: Calculate Ripple Factor = Vac / Vdc and Efficiency.",
-          "Step 5: Connect 470uF/1000uF shunt capacitor across RL and observe smoothing."
+          "Step 2: Connect resistive load $R_L$ and observe output waveform on CRO.",
+          "Step 3: Measure DC output voltage $V_{dc}$ and AC ripple voltage $V_{ac}$ using DMM.",
+          "Step 4: Calculate Ripple Factor $= \\dfrac{V_{ac}}{V_{dc}}$ and Efficiency.",
+          "Step 5: Connect $470\\,\\mu\\text{F}$ / $1000\\,\\mu\\text{F}$ shunt capacitor across $R_L$ and observe smoothing."
         ],
         "code": "#include <stdio.h>\n#define PI 3.14159265\n\nint main() {\n    double Vrms = 12.0;\n    double Vm = Vrms * 1.4142; // Peak AC = 16.97 V\n    double RL = 1000.0; // 1 kOhm\n    double C = 1000e-6; // 1000 uF\n    double f = 50.0; // 50 Hz\n\n    printf(\"*** BEEE Practical 6: Rectifier Comparison ***\\n\\n\");\n    \n    // Half Wave\n    double hwr_vdc = Vm / PI;\n    double hwr_gamma = 1.21;\n    printf(\"1. Half-Wave Rectifier (Unfiltered):\\n\");\n    printf(\"   Vdc = %.2f V | Ripple Factor gamma = %.2f | Efficiency = 40.6%%\\n\\n\", hwr_vdc, hwr_gamma);\n\n    // Full Wave Bridge\n    double fwr_vdc = (2 * Vm) / PI;\n    double fwr_gamma = 0.482;\n    printf(\"2. Full-Wave Rectifier (Unfiltered):\\n\");\n    printf(\"   Vdc = %.2f V | Ripple Factor gamma = %.3f | Efficiency = 81.2%%\\n\\n\", fwr_vdc, fwr_gamma);\n\n    // Full Wave with 1000uF Capacitor Filter\n    double fwr_filter_gamma = 1.0 / (4.0 * 1.732 * f * C * RL);\n    printf(\"3. Full-Wave with Shunt 1000uF Filter:\\n\");\n    printf(\"   Ripple Factor gamma = %.4f (< 0.05 Target Achieved)\\n\", fwr_filter_gamma);\n\n    return 0;\n}",
         "sampleInput": "Transformer: 220V/12V, 50Hz, RL = 1k, C = 1000uF",
@@ -767,7 +767,7 @@ export const comprehensiveLabManuals = [
       },
       {
         "q": "What is Thevenin's Theorem?",
-        "a": "Thevenin's Theorem states that any linear bidirectional electrical network containing voltage sources, current sources, and resistors can be replaced by an equivalent circuit containing a single voltage source (Vth) in series with a single resistance (Rth)."
+        "a": "Thevenin's Theorem states that any linear bidirectional electrical network containing voltage sources, current sources, and resistors can be replaced by an equivalent circuit containing a single voltage source ($V_{th}$) in series with a single resistance ($R_{th}$)."
       },
       {
         "q": "What is the P-N junction knee/cut-in voltage for Silicon and Germanium?",
@@ -779,7 +779,7 @@ export const comprehensiveLabManuals = [
       },
       {
         "q": "State Maximum Power Transfer Theorem for DC circuits.",
-        "a": "A resistive load will receive maximum power from a linear DC network when the resistance of the load equals the Thevenin equivalent resistance of the network as viewed from load terminals (RL = Rth). At maximum power transfer, circuit efficiency is exactly 50%."
+        "a": "A resistive load will receive maximum power from a linear DC network when the resistance of the load equals the Thevenin equivalent resistance of the network as viewed from load terminals ($R_L = R_{th}$). At maximum power transfer, circuit efficiency is exactly $50\\%$."
       },
       {
         "q": "What is the Ripple Factor of Half-Wave and Full-Wave Rectifiers?",

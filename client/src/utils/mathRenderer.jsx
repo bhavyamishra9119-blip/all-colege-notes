@@ -74,19 +74,71 @@ export function renderKaTeXSafe(rawFormula, isDisplay = false) {
   clean = clean.replace(/\[\s*([A-Za-z0-9])\s*\|\s*([A-Za-z0-9])\s*\]/g, '[$1 \\mid $2]');
 
   // 3. Fix missing backslashes on common mathematical symbols & operators
-  clean = clean.replace(/(?<!\\)\b(cos|sin|tan|sec|csc|cot|sinh|cosh|tanh|ln|log|lim|rho|theta|lambda|mu|pi|sigma|omega|phi|psi|Delta|nabla|partial|implies|iff|pm|le|ge|ne|neq|times|cdot|approx|kappa|Gamma|alpha|beta|eta|zeta|xi|tau|epsilon|oint|iint|sum|prod)\b/g, '\\$1');
+  clean = clean.replace(/(?<!\\)\b(cos|sin|tan|sec|csc|cot|sinh|cosh|tanh|ln|log|lim|rho|theta|lambda|mu|pi|sigma|omega|phi|psi|Delta|nabla|partial|implies|iff|pm|le|ge|ne|neq|times|cdot|approx|kappa|Gamma|alpha|beta|eta|zeta|xi|tau|epsilon|oint|iint|sum|prod|sqrt)\b/g, '\\$1');
 
-  // 4. Common variable conventions in engineering
-  clean = clean.replace(/\bVth\b/g, 'V_{th}');
-  clean = clean.replace(/\bRth\b/g, 'R_{th}');
+  // 4. Common variable conventions in engineering (handles both Vth and V_th, Pmax and P_max)
+  clean = clean.replace(/\bV(?:_?th)\b/g, 'V_{th}');
+  clean = clean.replace(/\bR(?:_?th)\b/g, 'R_{th}');
+  clean = clean.replace(/\bR_?eq\b/g, 'R_{eq}');
+  clean = clean.replace(/\bC_?eq\b/g, 'C_{eq}');
+  clean = clean.replace(/\bL_?eq\b/g, 'L_{eq}');
+  clean = clean.replace(/\bZ_?eq\b/g, 'Z_{eq}');
   clean = clean.replace(/\bRL\b/g, 'R_L');
-  clean = clean.replace(/\bPmax\b/g, 'P_{\\max}');
+  clean = clean.replace(/\bdRL\b/g, 'dR_L');
+  clean = clean.replace(/\bIL\b/g, 'I_L');
+  clean = clean.replace(/\bP(?:_?max)\b/g, 'P_{\\max}');
   clean = clean.replace(/\bP_L\b/g, 'P_L');
-  clean = clean.replace(/\bI_sc\b/g, 'I_{sc}');
-  clean = clean.replace(/\bV_oc\b/g, 'V_{oc}');
+  clean = clean.replace(/\bI_?sc\b/g, 'I_{sc}');
+  clean = clean.replace(/\bV_?oc\b/g, 'V_{oc}');
+  clean = clean.replace(/\bV_?rms\b/g, 'V_{rms}');
+  clean = clean.replace(/\bI_?rms\b/g, 'I_{rms}');
+  clean = clean.replace(/\bV_?avg\b/g, 'V_{avg}');
+  clean = clean.replace(/\bI_?avg\b/g, 'I_{avg}');
+  clean = clean.replace(/\bV_?in\b/g, 'V_{in}');
+  clean = clean.replace(/\bV_?out\b/g, 'V_{out}');
+  clean = clean.replace(/\bP_?cu\b/g, 'P_{cu}');
   clean = clean.replace(/\bX_L\b/g, 'X_L');
   clean = clean.replace(/\bX_C\b/g, 'X_C');
   clean = clean.replace(/\bomega_0\b/g, '\\omega_0');
+
+  // 4b. Normalize Unicode Greek, subscripts, superscripts & operators
+  clean = clean
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₀/g, '$1_0')
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₁/g, '$1_1')
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₂/g, '$1_2')
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₃/g, '$1_3')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
+    .replace(/⁴/g, '^4')
+    .replace(/⁻¹/g, '^{-1}')
+    .replace(/⁻²/g, '^{-2}')
+    .replace(/ω(?=[a-zA-Z])/g, '\\omega ')
+    .replace(/ω/g, '\\omega')
+    .replace(/Ω/g, '\\Omega ')
+    .replace(/π/g, '\\pi ')
+    .replace(/φ|ϕ/g, '\\phi ')
+    .replace(/θ/g, '\\theta ')
+    .replace(/μ/g, '\\mu ')
+    .replace(/λ/g, '\\lambda ')
+    .replace(/ρ/g, '\\rho ')
+    .replace(/σ/g, '\\sigma ')
+    .replace(/η/g, '\\eta ')
+    .replace(/α/g, '\\alpha ')
+    .replace(/β/g, '\\beta ')
+    .replace(/γ/g, '\\gamma ')
+    .replace(/Δ/g, '\\Delta ')
+    .replace(/≈/g, '\\approx ')
+    .replace(/≠/g, '\\neq ')
+    .replace(/≤/g, '\\le ')
+    .replace(/≥/g, '\\ge ')
+    .replace(/±/g, '\\pm ')
+    .replace(/×/g, '\\times ')
+    .replace(/∞/g, '\\infty ')
+    .replace(/⇒/g, '\\implies ')
+    .replace(/⇔/g, '\\iff ');
+
+  // 4c. Auto-brace ANY remaining multi-character unbraced subscript (e.g. I_entering -> I_{entering}, V_total -> V_{total})
+  clean = clean.replace(/([A-Za-z0-9])_([a-zA-Z0-9]{2,})\b/g, '$1_{$2}');
 
   // 5. Arrow corrections
   clean = clean.replace(/(?<![\\-])->/g, '\\to ');
@@ -268,6 +320,22 @@ export function formatMathText(text) {
     return key;
   }
 
+  // 2.5 Protect literal dollar signs (escaped \$, quoted '$', currency $50 / $72.39k, JS template ${var}, line-start shell prompts '$ gcc')
+  html = html.replace(/\\\$/g, '@@@ACN_LIT_DOLLAR@@@');
+  html = html.replace(/'\$'/g, "'@@@ACN_LIT_DOLLAR@@@'");
+  html = html.replace(/(@,\s*#,\s*)\$/g, '$1@@@ACN_LIT_DOLLAR@@@');
+  html = html.replace(/(\$\{[^}\n]+\})/g, (_, tpl) => tpl.replace('$', '@@@ACN_LIT_DOLLAR@@@'));
+  html = html.replace(/(^|\n)\$(?=\s+(?:gcc|g\+\+|python|node|npm|cd|ls|cat|\.\/)\b)/g, '$1@@@ACN_LIT_DOLLAR@@@');
+  html = html.replace(/\$(?=\d+(?:\.\d+)?[kKmMbB]\b)/g, '@@@ACN_LIT_DOLLAR@@@');
+  html = html.replace(/(^|\n)([^\n]+)/g, (line) => {
+    // On lines with a single $, protect currency like $50 so it won't open an orphan math delimiter
+    const count = (line.match(/\$/g) || []).length;
+    if (count === 1) {
+      return line.replace(/\$(?=\d)/g, '@@@ACN_LIT_DOLLAR@@@');
+    }
+    return line;
+  });
+
   // 3. Extract $$...$$ display math blocks
   html = html.replace(/\$\$([\s\S]*?)\$\$/g, (_, math) => {
     return addBlock(math, true);
@@ -371,6 +439,11 @@ export function formatMathText(text) {
     return addBlock(match, false);
   });
 
+  // 14b. Unsubscripted engineering symbol shorthands in prose (Vth, Rth, Pmax, Isc, Voc, Vrms, Irms, Vavg)
+  html = html.replace(/\b(Vth|Rth|Pmax|Isc|Voc|Vrms|Irms|Vavg|Iavg|Req|Ceq|Leq|ω₀|f₀)\b/g, (match) => {
+    return addBlock(match, false);
+  });
+
   // 15. Exponents: 10^{-3}, 10^6, x^2, e^{2x}, e^{-3t}
   html = html.replace(/(\b[A-Za-z0-9]+|\([^\(\)]+\))\^(?:\{([^{}]+)\}|([0-9a-zA-Z\+\-]+))(?=[^a-zA-Z0-9_\^]|$)/g, (match) => {
     return addBlock(match, false);
@@ -407,6 +480,9 @@ export function formatMathText(text) {
     const { key, html: blockHtml } = codePlaceholders[i];
     html = html.replace(key, blockHtml);
   }
+
+  // 21. Restore protected literal dollar signs
+  html = html.replace(/@@@ACN_LIT_DOLLAR@@@/g, '$');
 
   setCacheEntry(textCache, text, html);
   return html;

@@ -616,10 +616,9 @@ Your primary duty is to solve college engineering doubts immediately with 100% m
 
 2. AUTHENTIC KaTeX MATHEMATICAL NOTATION:
    - Every formula, equation, theorem, variable, integral, and matrix MUST be enclosed in standard LaTeX math delimiters:
-     * Inline math: $...$ (e.g., $V_{th}$, $P_{max} = \\frac{V_{th}^2}{4R_L}$, $\\mathcal{O}(n \\log n)$)
-     * Block / display math: $$...$$ on its own dedicated line for major derivations.
-   - Use standard KaTeX operators (\\frac{}, \\sqrt{}, \\int, \\sum, \\cdot, \\Delta, \\rightarrow) and avoid unsupported multiline LaTeX environments.
-   - NEVER use raw plaintext like "V_th", "x^2", or plain unicode symbols like "³ᐟ²". Always use genuine LaTeX like $x^2$ and $x^{3/2}$.
+     * Inline math: $...$ (e.g., $V_{th}$, $R_{th}$, $R_L$, $P_{\\max} = \\frac{V_{th}^2}{4R_L}$, $\\mathcal{O}(n \\log n)$)
+     * Block / display math: $$...$$ on its own dedicated line for major derivations (e.g., $$Q = \\frac{\\omega_0 L}{R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$$).
+   - ALWAYS write stacked fractions using \\frac{numerator}{denominator} and brace multi-character subscripts (e.g. $P_{\\max}$, $V_{rms}$, $I_{sc}$, $V_{th}$, $R_{th}$). NEVER use single-line slash fractions like "(ω₀ L) / R" or "Vth^2 / (4 Rth)" and NEVER use bare ASCII like "Vth", "Rth", "RL", "P_max", or unicode "³ᐟ²". Always use genuine LaTeX like $x^2$ and $x^{3/2}$.
 
 3. ANSWER STRUCTURE (Follow this exact 4-part format for every question):
    - 📌 **Core Concept & Principle**: 1-2 concise sentences defining the concept or theorem.
@@ -888,7 +887,7 @@ CRITICAL FORMATTING RULES:
    - Triangles & electrical circuits -> \`\`\`schematic JSON using type \`"right_triangle"\`, \`"norton_equivalent"\`, \`"thevenin_equivalent"\`, or \`"series_rlc"\`.
    - NEVER output raw \`<svg>\` HTML or raw \`\`\`illustration prompt descriptions.
 3. KATEX MATH & TABLES:
-   - ${includeMath ? 'Use $...$ for inline math (including units inside $...$, e.g. $R_{23} = \\\\frac{24}{7}\\\\,\\Omega$) and $$...$$ ONLY on its own standalone blank line for display equations.' : 'Keep mathematical notation light and intuitive.'}
+   - ${includeMath ? 'Use $...$ for inline math (including units inside $...$, e.g. $R_{23} = \\\\frac{24}{7}\\\\,\\Omega$) and $$...$$ ONLY on its own standalone blank line for display equations. ALWAYS use stacked \\\\frac{num}{den} (NEVER single-line slash fractions like (w0 L)/R or Vth^2/(4 Rth)) and brace every multi-character subscript ($V_{th}$, $R_{th}$, $R_L$, $P_{\\\\max}$, $I_{sc}$, $V_{rms}$, $R_{eq}$); NEVER write bare Vth/Rth/RL or unbraced P_max in prose or formulas.' : 'Keep mathematical notation light and intuitive.'}
    - ${includeTables ? 'Inside Markdown tables, limit to 3–4 compact columns and NEVER use raw || inside cells (always write $I_N \\\\parallel R_N$).' : ''}
 4. STRUCTURE:
    - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}`;

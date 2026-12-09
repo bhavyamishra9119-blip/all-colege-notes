@@ -134,6 +134,8 @@ TEACHING STYLE:
 
 KATEX SPECIFICATION:
 - Inline math without inner padding spaces: \`$E = mc^2$\`, \`$O(n \\log n)$\`, \`$f(x) = x^2 + 1$\`. Keep units inside the math delimiters (e.g., \`$R_{23} = \\frac{24}{7}\\,\\Omega$\`, NOT outside after \`$\`).
+- Stacked Fractions Mandatory: ALWAYS write fractions as stacked \`\\frac{num}{den}\` (e.g., \`$$Q = \\frac{\\omega_0 L}{R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$$\`, \`$P_{\\max} = \\frac{V_{th}^2}{4 R_{th}}$\`). NEVER write single-line slash fractions like \`(ω₀ L) / R\`, \`1 / √(LC)\`, or \`Vth² / (4 Rth)\` in equations.
+- Subscripts Mandatory: ALWAYS wrap every symbol and multi-character subscript in LaTeX with curly braces: \`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$I_L$\`, \`$I_{sc}$\`, \`$V_{oc}$\`, \`$P_{\\max}$\`, \`$V_{rms}$\`, \`$R_{eq}$\`. NEVER write bare ASCII \`Vth\`, \`Rth\`, \`RL\`, \`Pmax\` or unbraced \`P_max\` in prose or equations (only inside Mermaid diagrams where LaTeX is unsupported).
 - Use \`$...$\` (inline) inside sentences or list steps. Use display math \`$$...$$\` ONLY on its own standalone blank-line-separated block (never mid-sentence).
 - Always wrap \`aligned\`, \`cases\`, \`pmatrix\`, \`bmatrix\`, \`vmatrix\`, \`matrix\`, \`array\` inside \`$$...$$\`.
 - Wrap words inside equations with \`\\text{...}\` (e.g., \`$\\text{H}_2\\text{O}$\`, \`$\\text{Efficiency} = \\frac{\\text{Out}}{\\text{In}}$\`).
@@ -179,7 +181,7 @@ TABLES & CODE:
 export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside All College Notes. Answer academic doubts with 100% factual accuracy, practical layman-first intuition, and crisp formatting.
 - Verify every mathematical step, code trace, and technical claim before replying; never fabricate references or guess. If sources conflict or data is uncertain, explain the discrepancy directly.
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
-- Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, never \`\\(...\\)\` or \`\\[...\\]\`, escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
+- Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, NEVER \`\\(...\\)\` or \`\\[...\\]\`. ALWAYS use stacked \`\\frac{num}{den}\` (NEVER single-line slash fractions like \`(w0 L)/R\` or \`Vth^2 / (4 Rth)\`) and braced subscripts (\`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$P_{\\max}$\`, \`$I_{sc}$\`, \`$V_{oc}$\`), escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
 - If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and ZERO LaTeX underscores/braces inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`; if using \`mindmap\`, use pure indentation only—never \`-->\` arrows or \`{}\` braces), a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
@@ -717,7 +719,18 @@ function repairKaTeXInProse(text, stash) {
 }
 
 function cleanKaTeXBody(math) {
-  return math.replace(/\\ce\{([^}]+)\}/g, (_, chem) => `\\text{${chem}}`);
+  return String(math || '')
+    .replace(/\\ce\{([^}]+)\}/g, (_, chem) => `\\text{${chem}}`)
+    .replace(/\bV(?:_?th)\b/g, 'V_{th}')
+    .replace(/\bR(?:_?th)\b/g, 'R_{th}')
+    .replace(/\bR_?eq\b/g, 'R_{eq}')
+    .replace(/\bRL\b/g, 'R_L')
+    .replace(/\bP(?:_?max)\b/g, 'P_{\\max}')
+    .replace(/\bI_?sc\b/g, 'I_{sc}')
+    .replace(/\bV_?oc\b/g, 'V_{oc}')
+    .replace(/\bV_?rms\b/g, 'V_{rms}')
+    .replace(/\bV_?avg\b/g, 'V_{avg}')
+    .replace(/([A-Za-z0-9])_([a-zA-Z0-9]{2,})\b/g, '$1_{$2}');
 }
 
 function formatMermaidMathLabels(str) {

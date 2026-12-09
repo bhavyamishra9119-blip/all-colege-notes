@@ -14,7 +14,7 @@
       <div class="pdf-roadmap-col-header">2. AGENT CORE (PERCEPT ➔ ACTION)</div>
       <div class="pdf-roadmap-items">
         <div class="roadmap-item">• Sensors (Cameras, Microphones, Network sockets, Keyboards)</div>
-        <div class="roadmap-item">• Agent Function $f: P^* 	o A$ mapping percept sequences to actions</div>
+        <div class="roadmap-item">• Agent Function <em>f</em>: <em>P</em>* → <em>A</em> mapping percept sequences to actions</div>
         <div class="roadmap-item">• Actuators (Motors, Robotic arms, Display screens, API calls)</div>
       </div>
     </div>

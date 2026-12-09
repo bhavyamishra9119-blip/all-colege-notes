@@ -384,7 +384,7 @@ export default function Theaters({ currentUser, initialSubject }) {
                       {item.highlights && item.highlights.map((point, idx) => (
                         <div key={idx} style={{ fontSize: '0.79rem', color: '#d0d8e8', display: 'flex', alignItems: 'flex-start', gap: '7px', lineHeight: 1.35 }}>
                           <CheckCircle2 size={13} color="var(--neon-green)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                          <span>{point}</span>
+                          <MathText text={point} as="span" />
                         </div>
                       ))}
                     </div>
@@ -789,7 +789,7 @@ export default function Theaters({ currentUser, initialSubject }) {
                                 borderRadius: '4px'
                               }}
                             >
-                              ✓ {kp}
+                              ✓ <MathText text={kp} as="span" />
                             </span>
                           ))}
                         </div>
@@ -832,7 +832,7 @@ export default function Theaters({ currentUser, initialSubject }) {
                             {currentUnit.title}
                           </h3>
                           <p style={{ margin: '4px 0 0 0', fontSize: '0.84rem', color: '#94a3b8' }}>
-                            {currentUnit.summary}
+                            <MathText text={currentUnit.summary} as="span" />
                           </p>
                         </div>
                         <span className="badge-amber" style={{ fontSize: '0.78rem' }}>

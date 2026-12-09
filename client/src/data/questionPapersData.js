@@ -1571,7 +1571,7 @@ export const expectedQuestionPapers = [
           marks: 2,
           question: 'Define Atomic Packing Factor (APF). What is the APF for Face-Centered Cubic (FCC) and Body-Centered Cubic (BCC) crystals?',
           expectedFrequency: 'Solid State Physics Standard',
-          modelAnswer: '**Atomic Packing Factor (APF)** is the ratio of volume occupied by atoms in a unit cell to total unit cell volume:\\n$$\\text{APF} = \\frac{N_{eff} \\times \\frac{4}{3}\\pi r^3}{a^3}$$\\n\\n• **Body-Centered Cubic (BCC):**\\n$$\\text{APF} = \\frac{\\sqrt{3}\\pi}{8} \\approx 0.68 \\quad (68\\%)$$\\n\\n• **Face-Centered Cubic (FCC):**\\n$$\\text{APF} = \\frac{\\pi}{3\\sqrt{2}} \\approx 0.74 \\quad (74\\%)$$$',
+          modelAnswer: '**Atomic Packing Factor (APF)** is the ratio of volume occupied by atoms in a unit cell to total unit cell volume:\\n$$\\text{APF} = \\frac{N_{\\text{eff}} \\times \\frac{4}{3}\\pi r^3}{a^3}$$\\n\\n• **Body-Centered Cubic (BCC):**\\n$$\\text{APF} = \\frac{\\sqrt{3}\\pi}{8} \\approx 0.68 \\quad (68\\%)$$\\n\\n• **Face-Centered Cubic (FCC):**\\n$$\\text{APF} = \\frac{\\pi}{3\\sqrt{2}} \\approx 0.74 \\quad (74\\%)$$',
           keyMarkingPoints: ['1 Mark for APF definition ratio', '1 Mark for exact values: 68% for BCC and 74% for FCC']
         },
         {
@@ -2541,7 +2541,7 @@ export const expectedQuestionPapers = [
           marks: 2,
           question: 'Define the Wronskian of two functions $y_1$ and $y_2$. What does it indicate about the linear independence of solutions of an ODE?',
           expectedFrequency: 'High Frequency ODE Question',
-          modelAnswer: '**Wronskian** of two differentiable functions $y_1(x)$ and $y_2(x)$ is the determinant:\\\\n$$W(y_1, y_2) = \\\\begin{vmatrix} y_1 & y_2 \\\\ y_1\' & y_2\' \\end{vmatrix} = y_1 y_2\' - y_2 y_1\'$\\\\n\\\\n**Significance for Linear Independence:**\\\\n- If $W(y_1, y_2) \\\\neq 0$ at **even one point** in the interval, then $y_1$ and $y_2$ are **linearly independent** and form a fundamental set of solutions (a valid basis for the general solution).\\\\n- If $W(y_1, y_2) = 0$ **throughout** the interval, then $y_1$ and $y_2$ are **linearly dependent** (one is a scalar multiple of the other).',
+          modelAnswer: '**Wronskian** of two differentiable functions $y_1(x)$ and $y_2(x)$ is the determinant:\n$$W(y_1, y_2) = \\begin{vmatrix} y_1 & y_2 \\\\ y_1\' & y_2\' \\end{vmatrix} = y_1 y_2\' - y_2 y_1\'$$\n\n**Significance for Linear Independence:**\n- If $W(y_1, y_2) \\neq 0$ at **even one point** in the interval, then $y_1$ and $y_2$ are **linearly independent** and form a fundamental set of solutions (a valid basis for the general solution).\n- If $W(y_1, y_2) = 0$ **throughout** the interval, then $y_1$ and $y_2$ are **linearly dependent** (one is a scalar multiple of the other).',
           keyMarkingPoints: ['1 Mark for correct determinant definition W = y1 y2\' − y2 y1\'', '1 Mark for the correct interpretation: W ≠ 0 ↔ linearly independent (valid fundamental set)']
         },
         {

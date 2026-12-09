@@ -32,9 +32,9 @@ export const examRevisionNotes = [
     fileSize: '4.2 MB',
     summary: 'Comprehensive exam revision digest for DC/AC network analysis, Thevenin/Norton/Max Power theorems, single-phase transformers, DC machines, P-N junction diodes, BJT transistors, and digital logic gates.',
     highlights: [
-      'Thevenin, Norton & Maximum Power Transfer (RL = Rth) Derivations',
-      'AC R-L-C Series Resonance Condition & Q-Factor Derivation',
-      'Transformer EMF Equation (E = 4.44 f N Bm A) & OC/SC Equivalent Circuit',
+      'Thevenin, Norton & Maximum Power Transfer ($R_L = R_{th}$) Derivations',
+      'AC R-L-C Series Resonance Condition & $Q$-Factor Derivation',
+      'Transformer EMF Equation ($E = 4.44 f N B_m A$) & OC/SC Equivalent Circuit',
       'BJT Input/Output Characteristics in CE Mode & Early Effect'
     ],
     units: [
@@ -46,43 +46,43 @@ export const examRevisionNotes = [
         keyTheories: [
           {
             term: "Kirchhoff's Current Law (KCL)",
-            definition: "The algebraic sum of currents entering any electrical node is zero (Σ I_entering = Σ I_leaving). Grounded in the Conservation of Electric Charge.",
+            definition: "The algebraic sum of currents entering any electrical node is zero ($\\sum I_{\\text{entering}} = \\sum I_{\\text{leaving}}$). Grounded in the Conservation of Electric Charge.",
             bulletPoints: [
-              "Node cannot store or accumulate net charge (dq/dt = 0).",
-              "For n nodes, there are exactly (n - 1) independent nodal KCL equations."
+              "Node cannot store or accumulate net charge ($\\dfrac{dq}{dt} = 0$).",
+              "For $n$ nodes, there are exactly $(n - 1)$ independent nodal KCL equations."
             ]
           },
           {
             term: "Kirchhoff's Voltage Law (KVL)",
-            definition: "The algebraic sum of voltages in any closed loop is zero (Σ V_drops = Σ V_rises). Grounded in the Conservation of Energy.",
+            definition: "The algebraic sum of voltages in any closed loop is zero ($\\sum V_{\\text{drops}} = \\sum V_{\\text{rises}}$). Grounded in the Conservation of Energy.",
             bulletPoints: [
-              "Electrostatic field is conservative: work done in closed path is zero (∮ E·dl = 0).",
-              "For b branches and n nodes, there are l = b - n + 1 independent mesh equations."
+              "Electrostatic field is conservative: work done in closed path is zero ($\\oint \\mathbf{E} \\cdot d\\mathbf{l} = 0$).",
+              "For $b$ branches and $n$ nodes, there are $l = b - n + 1$ independent mesh equations."
             ]
           },
           {
             term: "Thevenin's Theorem",
-            definition: "Any linear two-terminal active bilateral resistive network can be replaced by an equivalent circuit consisting of a single voltage source Vth in series with a resistance Rth.",
+            definition: "Any linear two-terminal active bilateral resistive network can be replaced by an equivalent circuit consisting of a single voltage source $V_{th}$ in series with a resistance $R_{th}$.",
             bulletPoints: [
-              "Vth: Open-circuit voltage across terminals A-B with load removed.",
-              "Rth: Equivalent resistance seen from terminals A-B with all independent voltage sources short-circuited and current sources open-circuited."
+              "$V_{th}$: Open-circuit voltage across terminals A–B with load $R_L$ removed.",
+              "$R_{th}$: Equivalent resistance seen from terminals A–B with all independent voltage sources short-circuited and current sources open-circuited."
             ]
           },
           {
             term: "Maximum Power Transfer Theorem",
-            definition: "A resistive load connected to a DC network receives maximum power when load resistance RL equals Thevenin internal resistance Rth (RL = Rth). Maximum efficiency is exactly 50%.",
+            definition: "A resistive load connected to a DC network receives maximum power when load resistance $R_L$ equals Thevenin internal resistance $R_{th}$ ($R_L = R_{th}$). Maximum efficiency is exactly $50\\%$.",
             bulletPoints: [
-              "Proof: P_L = I² RL = [Vth / (Rth + RL)]² · RL. Setting dP_L / dRL = 0 yields (Rth + RL)² - 2RL(Rth + RL) = 0 ⇒ RL = Rth.",
-              "Max Power formula: P_max = Vth² / (4 Rth)."
+              "Proof: $$P_L = I^2 R_L = \\left(\\frac{V_{th}}{R_{th} + R_L}\\right)^2 R_L$$ Setting $\\dfrac{dP_L}{dR_L} = 0$ yields $(R_{th} + R_L)^2 - 2R_L(R_{th} + R_L) = 0 \\implies R_L = R_{th}$.",
+              "Max Power formula: $$P_{\\max} = \\frac{V_{th}^2}{4 R_{th}}$$"
             ]
           },
           {
             term: "AC R-L-C Series Resonance",
-            definition: "Occurs when inductive reactance equals capacitive reactance (X_L = X_C), making total impedance purely resistive (Z = R) and at its minimum, causing current to reach maximum amplitude.",
+            definition: "Occurs when inductive reactance equals capacitive reactance ($X_L = X_C$), making total impedance purely resistive ($Z = R$) and at its minimum, causing current to reach maximum amplitude.",
             bulletPoints: [
-              "Resonant Frequency: ω₀ = 1 / √(L·C)  ⇒  f₀ = 1 / [2π √(L·C)].",
-              "Power factor at resonance is unity (cos φ = 1.0).",
-              "Quality Factor: Q = (ω₀ L) / R = (1 / R) √(L / C)."
+              "Resonant Frequency: $$\\omega_0 = \\frac{1}{\\sqrt{L C}} \\implies f_0 = \\frac{1}{2\\pi \\sqrt{L C}}$$",
+              "Power factor at resonance is unity ($\\cos\\phi = 1.0$).",
+              "Quality Factor: $$Q = \\frac{\\omega_0 L}{R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$$"
             ]
           }
         ],
@@ -90,32 +90,32 @@ export const examRevisionNotes = [
           {
             title: "Maximum Power Transfer Theorem (DC Circuit)",
             steps: [
-              "1. Model network as Thevenin equivalent (Vth, Rth) driving variable load RL.",
-              "2. Circuit current: I = Vth / (Rth + RL).",
-              "3. Power dissipated in load: P_L = I² RL = Vth² · RL / (Rth + RL)².",
-              "4. To maximize P_L with respect to RL, differentiate: dP_L/dRL = 0.",
-              "5. dP_L/dRL = Vth² · [(Rth + RL)² · 1 - RL · 2(Rth + RL)] / (Rth + RL)⁴ = 0.",
-              "6. (Rth + RL) [ (Rth + RL) - 2RL ] = 0  ⇒  Rth - RL = 0  ⇒  RL = Rth.",
-              "7. Substituting RL = Rth into power equation: P_max = Vth² · Rth / (2 Rth)² = Vth² / (4 Rth)."
+              "1. Model network as Thevenin equivalent ($V_{th}$, $R_{th}$) driving variable load $R_L$.",
+              "2. Circuit current: $I = \\dfrac{V_{th}}{R_{th} + R_L}$.",
+              "3. Power dissipated in load: $P_L = I^2 R_L = \\dfrac{V_{th}^2 \\cdot R_L}{(R_{th} + R_L)^2}$.",
+              "4. To maximize $P_L$ with respect to $R_L$, differentiate: $\\dfrac{dP_L}{dR_L} = 0$.",
+              "5. $\\dfrac{dP_L}{dR_L} = V_{th}^2 \\cdot \\dfrac{(R_{th} + R_L)^2 \\cdot 1 - R_L \\cdot 2(R_{th} + R_L)}{(R_{th} + R_L)^4} = 0$.",
+              "6. $(R_{th} + R_L)[(R_{th} + R_L) - 2R_L] = 0 \\implies R_{th} - R_L = 0 \\implies R_L = R_{th}$.",
+              "7. Substituting $R_L = R_{th}$ into power equation: $$P_{\\max} = \\frac{V_{th}^2 \\cdot R_{th}}{(2 R_{th})^2} = \\frac{V_{th}^2}{4 R_{th}}$$"
             ],
-            finalFormula: "R_L = R_{th} \\implies P_{\\max} = \\frac{V_{th}^2}{4 R_{th}}",
+            finalFormula: "R_L = R_{th} \\implies P_{\\max} = \\dfrac{V_{th}^2}{4 R_{th}}",
             examFrequency: "Appears in 85% of semester exams (8-10 Marks)"
           }
         ],
         formulas: [
-          { name: "Ohm's Law & Power", formula: "V = I R, \\quad P = V I = I^2 R = \\frac{V^2}{R}", whereUsed: "Basic loop calculations" },
-          { name: "Series RLC Impedance", formula: "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad X_L = 2\\pi f L, \\quad X_C = \\frac{1}{2\\pi f C}", whereUsed: "AC circuit analysis" },
-          { name: "AC Power Factor", formula: "\\cos\\phi = \\frac{R}{Z} = \\frac{P_{\\text{active}}}{S_{\\text{apparent}}}", whereUsed: "Single-phase power calculations" }
+          { name: "Ohm's Law & Power", formula: "V = I R, \\quad P = V I = I^2 R = \\dfrac{V^2}{R}", whereUsed: "Basic loop calculations" },
+          { name: "Series RLC Impedance", formula: "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad X_L = 2\\pi f L, \\quad X_C = \\dfrac{1}{2\\pi f C}", whereUsed: "AC circuit analysis" },
+          { name: "AC Power Factor", formula: "\\cos\\phi = \\dfrac{R}{Z} = \\dfrac{P_{\\text{active}}}{S_{\\text{apparent}}}", whereUsed: "Single-phase power calculations" }
         ],
         solvedQuestions: [
           {
-            question: "State and prove Thevenin's Theorem. A circuit has V = 20V connected to R1 = 5Ω and R2 = 20Ω in parallel with load RL = 10Ω. Find current through RL.",
+            question: "State and prove Thevenin's Theorem. A circuit has $V = 20\\text{ V}$ connected to $R_1 = 5\\,\\Omega$ and $R_2 = 20\\,\\Omega$ in parallel with load $R_L = 10\\,\\Omega$. Find current through $R_L$.",
             marks: "10 Marks",
-            solution: "Step 1: Disconnect RL. Vth = open circuit voltage across R2 = 20V × [20 / (5 + 20)] = 16.0V. Step 2: Deactivate source (short 20V battery). Rth = R1 || R2 = (5 × 20) / (5 + 20) = 100 / 25 = 4.0Ω. Step 3: Reconnect RL = 10Ω to Thevenin equivalent. Total current IL = Vth / (Rth + RL) = 16.0 / (4.0 + 10.0) = 16.0 / 14.0 = 1.143 Amperes.",
-            keyPoints: ["Box final current IL = 1.143 A", "Show both open-circuit and zeroed-source circuit diagrams"]
+            solution: "Step 1: Disconnect $R_L$. $V_{th} = \\text{open circuit voltage across } R_2 = 20\\text{ V} \\times \\dfrac{20}{5 + 20} = 16.0\\text{ V}$. Step 2: Deactivate source (short $20\\text{ V}$ battery). $R_{th} = R_1 \\parallel R_2 = \\dfrac{5 \\times 20}{5 + 20} = \\dfrac{100}{25} = 4.0\\,\\Omega$. Step 3: Reconnect $R_L = 10\\,\\Omega$ to Thevenin equivalent. Total current: $$I_L = \\frac{V_{th}}{R_{th} + R_L} = \\frac{16.0}{4.0 + 10.0} = \\frac{16.0}{14.0} = 1.143\\text{ A}$$",
+            keyPoints: ["Box final current $I_L = 1.143\\text{ A}$", "Show both open-circuit and zeroed-source circuit diagrams"]
           }
         ],
-        examinerTips: "Always draw separate diagrams for finding Vth and finding Rth. For dependent sources, remember you cannot simply open/short dependent sources!"
+        examinerTips: "Always draw separate diagrams for finding $V_{th}$ and finding $R_{th}$. For dependent sources, remember you cannot simply open/short dependent sources!"
       },
       {
         unitNum: 2,
@@ -127,16 +127,16 @@ export const examRevisionNotes = [
             term: "Transformer Working Principle",
             definition: "A static electrical machine that transfers electrical energy between two or more circuits through electromagnetic induction (Faraday's Law) without changing frequency.",
             bulletPoints: [
-              "Transformation Ratio: K = V₂ / V₁ = N₂ / N₁ = I₁ / I₂.",
-              "Step-Up Transformer: N₂ > N₁ (K > 1); Step-Down: N₂ < N₁ (K < 1)."
+              "Transformation Ratio: $$K = \\frac{V_2}{V_1} = \\frac{N_2}{N_1} = \\frac{I_1}{I_2}$$",
+              "Step-Up Transformer: $N_2 > N_1$ ($K > 1$); Step-Down: $N_2 < N_1$ ($K < 1$)."
             ]
           },
           {
             term: "Transformer Losses",
             definition: "Divided into Core Losses (constant at all loads) and Copper Losses (proportional to load current squared).",
             bulletPoints: [
-              "Core / Iron Loss (P_i): Hysteresis Loss (P_h = k_h f B_m^{1.6}) + Eddy Current Loss (P_e = k_e f² B_m² t²). Determined by Open Circuit (OC) Test.",
-              "Copper / I²R Loss (P_cu): Occurs in primary and secondary windings. Determined by Short Circuit (SC) Test."
+              "Core / Iron Loss ($P_i$): Hysteresis Loss ($P_h = k_h f B_m^{1.6}$) + Eddy Current Loss ($P_e = k_e f^2 B_m^2 t^2$). Determined by Open Circuit (OC) Test.",
+              "Copper / $I^2 R$ Loss ($P_{cu}$): Occurs in primary and secondary windings. Determined by Short Circuit (SC) Test."
             ]
           }
         ],
@@ -144,31 +144,31 @@ export const examRevisionNotes = [
           {
             title: "Transformer EMF Equation Derivation",
             steps: [
-              "1. Let primary winding have N₁ turns, secondary N₂ turns, AC supply frequency f Hz.",
-              "2. Sinusoidal core flux: Φ(t) = Φ_max sin(ωt) = Φ_max sin(2πft).",
-              "3. By Faraday's Law, induced EMF per turn: e = -dΦ/dt = -d/dt [Φ_max sin(2πft)] = -2πf Φ_max cos(2πft).",
-              "4. Maximum value of induced EMF: E_max = 2πf Φ_max N₁.",
-              "5. RMS value of induced EMF: E₁ = E_max / √2 = (2π / √2) f Φ_max N₁ = 4.44 f Φ_max N₁.",
-              "6. Similarly for secondary: E₂ = 4.44 f Φ_max N₂.",
-              "7. Note: Φ_max = B_max · A (where A is core cross-sectional area)."
+              "1. Let primary winding have $N_1$ turns, secondary $N_2$ turns, AC supply frequency $f\\text{ Hz}$.",
+              "2. Sinusoidal core flux: $\\Phi(t) = \\Phi_{\\max} \\sin(\\omega t) = \\Phi_{\\max} \\sin(2\\pi f t)$.",
+              "3. By Faraday's Law, induced EMF per turn: $e = -\\dfrac{d\\Phi}{dt} = -\\dfrac{d}{dt}[\\Phi_{\\max} \\sin(2\\pi f t)] = -2\\pi f \\Phi_{\\max} \\cos(2\\pi f t)$.",
+              "4. Maximum value of induced EMF: $E_{\\max} = 2\\pi f \\Phi_{\\max} N_1$.",
+              "5. RMS value of induced EMF: $E_1 = \\dfrac{E_{\\max}}{\\sqrt{2}} = \\dfrac{2\\pi}{\\sqrt{2}} f \\Phi_{\\max} N_1 = 4.44 f \\Phi_{\\max} N_1$.",
+              "6. Similarly for secondary: $E_2 = 4.44 f \\Phi_{\\max} N_2$.",
+              "7. Note: $\\Phi_{\\max} = B_{\\max} \\cdot A$ (where $A$ is core cross-sectional area)."
             ],
             finalFormula: "E_1 = 4.44 f N_1 B_{\\max} A, \\quad E_2 = 4.44 f N_2 B_{\\max} A",
             examFrequency: "Appears in 90% of semester exams (8 Marks)"
           }
         ],
         formulas: [
-          { name: "Transformer Efficiency", formula: "\\eta = \\frac{x \\cdot S \\cdot \\cos\\phi}{x \\cdot S \\cdot \\cos\\phi + P_i + x^2 P_{cu}} \\times 100\\%", whereUsed: "Efficiency calculation at load fraction x" },
-          { name: "Condition for Maximum Efficiency", formula: "P_i = x^2 P_{cu} \\implies x = \\sqrt{\\frac{P_i}{P_{cu}}}", whereUsed: "Finding optimal load for peak efficiency" }
+          { name: "Transformer Efficiency", formula: "\\eta = \\dfrac{x \\cdot S \\cdot \\cos\\phi}{x \\cdot S \\cdot \\cos\\phi + P_i + x^2 P_{cu}} \\times 100\\%", whereUsed: "Efficiency calculation at load fraction $x$" },
+          { name: "Condition for Maximum Efficiency", formula: "P_i = x^2 P_{cu} \\implies x = \\sqrt{\\dfrac{P_i}{P_{cu}}}", whereUsed: "Finding optimal load for peak efficiency" }
         ],
         solvedQuestions: [
           {
-            question: "A 25 kVA, 2200/220 V, 50 Hz single-phase transformer has iron loss of 350 W and full-load copper loss of 400 W. Calculate efficiency at full load (0.8 pf lagging) and the load at which maximum efficiency occurs.",
+            question: "A $25\\text{ kVA}$, $2200/220\\text{ V}$, $50\\text{ Hz}$ single-phase transformer has iron loss of $350\\text{ W}$ and full-load copper loss of $400\\text{ W}$. Calculate efficiency at full load ($0.8\\text{ pf}$ lagging) and the load at which maximum efficiency occurs.",
             marks: "10 Marks",
-            solution: "1. Full Load Output = 25 kVA × 0.8 = 20,000 W = 20 kW. 2. Total Full-Load Loss = P_i + P_cu = 350 + 400 = 750 W = 0.75 kW. 3. Full-Load Efficiency = 20 / (20 + 0.75) × 100% = 20 / 20.75 × 100% = 96.38%. 4. Fraction of load for Max Efficiency: x = √(P_i / P_cu) = √(350 / 400) = √0.875 = 0.9354 (i.e. 93.54% of full load = 23.38 kVA).",
-            keyPoints: ["State efficiency formula clearly", "Specify optimal kVA = 23.38 kVA"]
+            solution: "1. Full Load Output = $25\\text{ kVA} \\times 0.8 = 20,000\\text{ W} = 20\\text{ kW}$.\\n2. Total Full-Load Loss = $P_i + P_{cu} = 350 + 400 = 750\\text{ W} = 0.75\\text{ kW}$.\\n3. Full-Load Efficiency: $$\\eta = \\frac{20}{20 + 0.75} \\times 100\\% = \\frac{20}{20.75} \\times 100\\% = 96.38\\%$$\\n4. Fraction of load for Max Efficiency: $$x = \\sqrt{\\frac{P_i}{P_{cu}}} = \\sqrt{\\frac{350}{400}} = \\sqrt{0.875} = 0.9354 \\quad (93.54\\% \\text{ of full load} = 23.38\\text{ kVA})$$",
+            keyPoints: ["State efficiency formula clearly", "Specify optimal kVA = $23.38\\text{ kVA}$"]
           }
         ],
-        examinerTips: "In transformer problems, iron loss is CONSTANT regardless of load fraction x. Only copper loss scales by x²!"
+        examinerTips: "In transformer problems, iron loss is CONSTANT regardless of load fraction $x$. Only copper loss scales by $x^2$!"
       },
       {
         unitNum: 3,
@@ -180,7 +180,7 @@ export const examRevisionNotes = [
             term: "P-N Junction Barrier Potential",
             definition: "Formed when p-type and n-type semiconductors meet. Diffusion of electrons and holes creates an uncompensated immobile ion space-charge region (depletion layer) that opposes further carrier diffusion.",
             bulletPoints: [
-              "Silicon barrier: ~0.7 V; Germanium barrier: ~0.3 V.",
+              "Silicon barrier: $\\approx 0.7\\text{ V}$; Germanium barrier: $\\approx 0.3\\text{ V}$.",
               "Forward bias narrows depletion width; reverse bias widens it."
             ]
           },
@@ -188,9 +188,9 @@ export const examRevisionNotes = [
             term: "BJT Configurations & Current Gain",
             definition: "Transistor has three regions: Emitter (heavily doped), Base (thin, lightly doped), and Collector (moderately doped, largest area).",
             bulletPoints: [
-              "Common Base current gain: α = I_C / I_E (typically 0.95 - 0.99).",
-              "Common Emitter current gain: β = I_C / I_B = α / (1 - α) (typically 50 - 300).",
-              "Fundamental Current Equation: I_E = I_B + I_C."
+              "Common Base current gain: $\\alpha = \\dfrac{I_C}{I_E}$ (typically $0.95 - 0.99$).",
+              "Common Emitter current gain: $\\beta = \\dfrac{I_C}{I_B} = \\dfrac{\\alpha}{1 - \\alpha}$ (typically $50 - 300$).",
+              "Fundamental Current Equation: $I_E = I_B + I_C$."
             ]
           }
         ],
@@ -198,28 +198,28 @@ export const examRevisionNotes = [
           {
             title: "Relationship between BJT Gains α and β",
             steps: [
-              "1. Fundamental BJT current relation: I_E = I_B + I_C.",
-              "2. By definition: α = I_C / I_E  ⇒  I_E = I_C / α.",
-              "3. By definition: β = I_C / I_B  ⇒  I_B = I_C / β.",
-              "4. Substituting into (1): I_C / α = (I_C / β) + I_C.",
-              "5. Divide both sides by I_C: 1 / α = (1 / β) + 1.",
-              "6. Rearranging: 1 / β = (1 / α) - 1 = (1 - α) / α.",
-              "7. Inverting gives: β = α / (1 - α) and α = β / (1 + β)."
+              "1. Fundamental BJT current relation: $I_E = I_B + I_C$.",
+              "2. By definition: $\\alpha = \\dfrac{I_C}{I_E} \\implies I_E = \\dfrac{I_C}{\\alpha}$.",
+              "3. By definition: $\\beta = \\dfrac{I_C}{I_B} \\implies I_B = \\dfrac{I_C}{\\beta}$.",
+              "4. Substituting into (1): $\\dfrac{I_C}{\\alpha} = \\dfrac{I_C}{\\beta} + I_C$.",
+              "5. Divide both sides by $I_C$: $\\dfrac{1}{\\alpha} = \\dfrac{1}{\\beta} + 1$.",
+              "6. Rearranging: $\\dfrac{1}{\\beta} = \\dfrac{1}{\\alpha} - 1 = \\dfrac{1 - \\alpha}{\\alpha}$.",
+              "7. Inverting gives: $\\beta = \\dfrac{\\alpha}{1 - \\alpha}$ and $\\alpha = \\dfrac{\\beta}{1 + \\beta}$."
             ],
-            finalFormula: "\\beta = \\frac{\\alpha}{1 - \\alpha}, \\quad \\alpha = \\frac{\\beta}{1 + \\beta}",
+            finalFormula: "\\beta = \\dfrac{\\alpha}{1 - \\alpha}, \\quad \\alpha = \\dfrac{\\beta}{1 + \\beta}",
             examFrequency: "Appears in 75% of semester exams (5 Marks)"
           }
         ],
         formulas: [
-          { name: "Full-Wave Bridge Rectifier Efficiency", formula: "\\eta = \\frac{81.2\\%}{1 + \\frac{2 r_d}{R_L}}, \\quad \\text{Ripple Factor } \\gamma = 0.482", whereUsed: "Power supply design" },
+          { name: "Full-Wave Bridge Rectifier Efficiency", formula: "\\eta = \\dfrac{81.2\\%}{1 + \\dfrac{2 r_d}{R_L}}, \\quad \\text{Ripple Factor } \\gamma = 0.482", whereUsed: "Power supply design" },
           { name: "Diode Shockley Equation", formula: "I = I_s \\left( e^{\\frac{V}{\\eta V_T}} - 1 \\right), \\quad V_T \\approx 26\\,\\text{mV at } 300\\,\\text{K}", whereUsed: "Diode V-I characteristics" }
         ],
         solvedQuestions: [
           {
             question: "Compare Half-Wave Rectifier and Full-Wave Center-Tapped Rectifier on the basis of: (1) Rectification Efficiency, (2) Ripple Factor, (3) Peak Inverse Voltage (PIV), (4) Transformer Utilization Factor.",
             marks: "8 Marks",
-            solution: "1. Rectification Efficiency: HWR = 40.6% | FWR = 81.2%. 2. Ripple Factor: HWR = 1.21 (severe ripple) | FWR = 0.482. 3. PIV: HWR = Vm | Center-Tapped FWR = 2Vm | Bridge FWR = Vm. 4. TUF: HWR = 0.287 | Center-Tapped FWR = 0.693 | Bridge FWR = 0.812.",
-            keyPoints: ["Tabulate the comparison clearly", "Highlight Bridge Rectifier PIV = Vm vs Center-Tapped 2Vm"]
+            solution: "1. Rectification Efficiency: HWR = $40.6\\%$ | FWR = $81.2\\%$.\\n2. Ripple Factor: HWR = $1.21$ (severe ripple) | FWR = $0.482$.\\n3. PIV: HWR = $V_m$ | Center-Tapped FWR = $2V_m$ | Bridge FWR = $V_m$.\\n4. TUF: HWR = $0.287$ | Center-Tapped FWR = $0.693$ | Bridge FWR = $0.812$.",
+            keyPoints: ["Tabulate the comparison clearly", "Highlight Bridge Rectifier PIV $= V_m$ vs Center-Tapped $2V_m$"]
           }
         ],
         examinerTips: "In BJT CE characteristic curves, always label the 3 distinct operating regions: Active (amplification), Saturation (ON switch), and Cutoff (OFF switch)."
@@ -278,30 +278,30 @@ export const examRevisionNotes = [
       'Rank of Matrix via Echelon Form & Gauss Elimination Solvability',
       'Cayley-Hamilton Theorem: Finding Inverse & High Powers of Matrices',
       'Rolle\'s, LMVT & Cauchy Mean Value Theorems with Verification Steps',
-      'Beta & Gamma Function Relationship: B(m,n) = Γ(m)Γ(n) / Γ(m+n)'
+      'Beta & Gamma Function Relationship: $B(m, n) = \\dfrac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)}$'
     ],
     units: [
       {
         unitNum: 1,
         title: 'Matrices, Eigenvalues & Cayley-Hamilton Theorem',
         weightage: '26 Marks',
-        summary: 'Row echelon form, matrix rank, consistency of linear system AX = B, characteristic equation, eigenvalues/eigenvectors, and Cayley-Hamilton theorem.',
+        summary: 'Row echelon form, matrix rank, consistency of linear system $AX = B$, characteristic equation, eigenvalues/eigenvectors, and Cayley-Hamilton theorem.',
         keyTheories: [
           {
             term: "Rank of Matrix & Consistency of AX = B",
-            definition: "The rank ρ(A) is the number of non-zero rows in its row echelon form. For a linear system with augmented matrix [A|B]:",
+            definition: "The rank $\\rho(A)$ is the number of non-zero rows in its row echelon form. For a linear system with augmented matrix $[A \\mid B]$:",
             bulletPoints: [
-              "Unique Solution: ρ(A) = ρ([A|B]) = n (number of variables).",
-              "Infinitely Many Solutions: ρ(A) = ρ([A|B]) < n (system is consistent).",
-              "No Solution (Inconsistent): ρ(A) ≠ ρ([A|B])."
+              "Unique Solution: $\\rho(A) = \\rho([A \\mid B]) = n$ (number of variables).",
+              "Infinitely Many Solutions: $\\rho(A) = \\rho([A \\mid B]) < n$ (system is consistent).",
+              "No Solution (Inconsistent): $\\rho(A) \\neq \\rho([A \\mid B])$."
             ]
           },
           {
             term: "Cayley-Hamilton Theorem",
-            definition: "Every square matrix satisfies its own characteristic equation: if |A - λI| = (-1)ⁿ (λⁿ + c_{n-1}λ^{n-1} + ... + c₀) = 0, then Aⁿ + c_{n-1}A^{n-1} + ... + c₀ I = 0.",
+            definition: "Every square matrix satisfies its own characteristic equation: if $|A - \\lambda I| = (-1)^n (\\lambda^n + c_{n-1}\\lambda^{n-1} + \\dots + c_0) = 0$, then $A^n + c_{n-1}A^{n-1} + \\dots + c_0 I = 0$.",
             bulletPoints: [
-              "Calculation of A⁻¹: Multiply Cayley-Hamilton equation by A⁻¹.",
-              "Calculation of A⁴ or A⁸ without repeated matrix multiplication."
+              "Calculation of $A^{-1}$: Multiply Cayley-Hamilton equation by $A^{-1}$.",
+              "Calculation of $A^4$ or $A^8$ without repeated matrix multiplication."
             ]
           }
         ],
@@ -309,13 +309,13 @@ export const examRevisionNotes = [
           {
             title: "Cayley-Hamilton Theorem Application to Find Matrix Inverse",
             steps: [
-              "1. Characteristic equation: |A - λI| = 0  ⇒  λ³ - c₁ λ² + c₂ λ - c₃ = 0 (where c₁ = trace(A), c₃ = det(A)).",
-              "2. By Cayley-Hamilton theorem: A³ - c₁ A² + c₂ A - c₃ I = 0.",
-              "3. Since det(A) = c₃ ≠ 0, inverse exists. Post-multiply by A⁻¹:",
-              "4. A² - c₁ A + c₂ I - c₃ A⁻¹ = 0.",
-              "5. c₃ A⁻¹ = A² - c₁ A + c₂ I  ⇒  A⁻¹ = (1 / c₃) [ A² - c₁ A + c₂ I ]."
+              "1. Characteristic equation: $|A - \\lambda I| = 0 \\implies \\lambda^3 - c_1 \\lambda^2 + c_2 \\lambda - c_3 = 0$ (where $c_1 = \\text{trace}(A)$, $c_3 = \\det(A)$).",
+              "2. By Cayley-Hamilton theorem: $A^3 - c_1 A^2 + c_2 A - c_3 I = 0$.",
+              "3. Since $\\det(A) = c_3 \\neq 0$, inverse exists. Post-multiply by $A^{-1}$:",
+              "4. $A^2 - c_1 A + c_2 I - c_3 A^{-1} = 0$.",
+              "5. $c_3 A^{-1} = A^2 - c_1 A + c_2 I \\implies$ $$A^{-1} = \\frac{1}{c_3}\\left(A^2 - c_1 A + c_2 I\\right)$$"
             ],
-            finalFormula: "A^{-1} = \\frac{1}{\\det(A)} [A^2 - \\text{trace}(A) \\cdot A + c_2 I]",
+            finalFormula: "A^{-1} = \\dfrac{1}{\\det(A)} \\left[A^2 - \\text{trace}(A) \\cdot A + c_2 I\\right]",
             examFrequency: "Appears in 95% of exams (10 Marks)"
           }
         ],
@@ -325,13 +325,13 @@ export const examRevisionNotes = [
         ],
         solvedQuestions: [
           {
-            question: "Find eigenvalues and eigenvectors of A = [[2, 2, 1], [1, 3, 1], [1, 2, 2]]. Verify Cayley-Hamilton Theorem.",
+            question: "Find eigenvalues and eigenvectors of $A = \\begin{bmatrix} 2 & 2 & 1 \\\\ 1 & 3 & 1 \\\\ 1 & 2 & 2 \\end{bmatrix}$. Verify Cayley-Hamilton Theorem.",
             marks: "10 Marks",
-            solution: "1. tr(A) = 2+3+2 = 7. Minor sum: M11 = (6-2)=4, M22 = (4-1)=3, M33 = (6-2)=4. Sum = 11. det(A) = 2(6-2) - 2(2-1) + 1(2-3) = 8 - 2 - 1 = 5. 2. Characteristic eq: λ³ - 7λ² + 11λ - 5 = 0. Solving: (λ - 1)(λ - 1)(λ - 5) = 0. Eigenvalues: λ = 1, 1, 5. 3. Eigenvector for λ=5 is [1, 1, 1]^T. For λ=1, eigenvectors are [-2, 1, 0]^T and [-1, 0, 1]^T. 4. Verify A³ - 7A² + 11A - 5I = 0 by computing powers of A.",
-            keyPoints: ["Check sum of eigenvalues = 1+1+5 = 7 = tr(A)", "Check product = 1×1×5 = 5 = det(A)"]
+            solution: "1. $\\text{tr}(A) = 2+3+2 = 7$. Minor sum: $M_{11} = (6-2)=4$, $M_{22} = (4-1)=3$, $M_{33} = (6-2)=4$. Sum = $11$. $\\det(A) = 2(6-2) - 2(2-1) + 1(2-3) = 8 - 2 - 1 = 5$.\\n2. Characteristic equation: $\\lambda^3 - 7\\lambda^2 + 11\\lambda - 5 = 0$. Solving: $(\\lambda - 1)^2(\\lambda - 5) = 0$. Eigenvalues: $\\lambda = 1, 1, 5$.\\n3. Eigenvector for $\\lambda=5$ is $[1, 1, 1]^T$. For $\\lambda=1$, eigenvectors are $[-2, 1, 0]^T$ and $[-1, 0, 1]^T$.\\n4. Verify $A^3 - 7A^2 + 11A - 5I = 0$ by computing powers of $A$.",
+            keyPoints: ["Check sum of eigenvalues $= 1+1+5 = 7 = \\text{tr}(A)$", "Check product $= 1 \\times 1 \\times 5 = 5 = \\det(A)$"]
           }
         ],
-        examinerTips: "Always verify computed eigenvalues by checking that their sum equals trace(A) and their product equals det(A). If they don't match, your quadratic factorization has an arithmetic error!"
+        examinerTips: "Always verify computed eigenvalues by checking that their sum equals $\\text{trace}(A)$ and their product equals $\\det(A)$. If they don't match, your quadratic factorization has an arithmetic error!"
       },
       {
         unitNum: 2,
@@ -341,27 +341,27 @@ export const examRevisionNotes = [
         keyTheories: [
           {
             term: "Lagrange's Mean Value Theorem (LMVT)",
-            definition: "If f(x) is continuous in [a, b] and differentiable in (a, b), there exists at least one point c ∈ (a, b) such that f'(c) = [f(b) - f(a)] / (b - a).",
+            definition: "If $f(x)$ is continuous in $[a, b]$ and differentiable in $(a, b)$, there exists at least one point $c \\in (a, b)$ such that $$f'(c) = \\frac{f(b) - f(a)}{b - a}$$",
             bulletPoints: [
-              "Geometrical interpretation: The tangent at x = c is parallel to the secant line joining endpoints (a, f(a)) and (b, f(b)).",
-              "Rolle's theorem is a special case when f(a) = f(b) = 0, giving f'(c) = 0."
+              "Geometrical interpretation: The tangent at $x = c$ is parallel to the secant line joining endpoints $(a, f(a))$ and $(b, f(b))$.",
+              "Rolle's theorem is a special case when $f(a) = f(b) = 0$, giving $f'(c) = 0$."
             ]
           }
         ],
         derivations: [],
         formulas: [
-          { name: "Radius of Curvature (Cartesian)", formula: "\\rho = \\frac{[1 + (y')^2]^{3/2}}{|y''|}, \\quad y' = \\frac{dy}{dx}, \\; y'' = \\frac{d^2y}{dx^2}", whereUsed: "Curvature calculations" },
+          { name: "Radius of Curvature (Cartesian)", formula: "\\rho = \\dfrac{[1 + (y')^2]^{3/2}}{|y''|}, \\quad y' = \\dfrac{dy}{dx}, \\; y'' = \\dfrac{d^2y}{dx^2}", whereUsed: "Curvature calculations" },
           { name: "Leibnitz Theorem for n-th Derivative", formula: "D^n (u \\cdot v) = \\sum_{r=0}^n \\binom{n}{r} D^{n-r}(u) \\cdot D^r(v)", whereUsed: "High-order derivatives of products" }
         ],
         solvedQuestions: [
           {
-            question: "Find the radius of curvature for the catenary y = c cosh(x/c) at any point (x, y).",
+            question: "Find the radius of curvature for the catenary $y = c \\cosh(x/c)$ at any point $(x, y)$.",
             marks: "8 Marks",
-            solution: "1. y = c cosh(x/c). First derivative: y' = c · (1/c) sinh(x/c) = sinh(x/c). 2. Second derivative: y'' = (1/c) cosh(x/c). 3. Numerator: [1 + (y')²]^(3/2) = [1 + sinh²(x/c)]^(3/2) = [cosh²(x/c)]^(3/2) = cosh³(x/c). 4. Radius ρ = [cosh³(x/c)] / [(1/c) cosh(x/c)] = c · cosh²(x/c) = c · (y/c)² = y² / c. Hence ρ = y²/c.",
-            keyPoints: ["Use hyperbolic identity 1 + sinh² θ = cosh² θ", "Box final answer ρ = y²/c"]
+            solution: "1. $y = c \\cosh\\!\\left(\\dfrac{x}{c}\\right)$. First derivative: $y' = c \\cdot \\dfrac{1}{c}\\sinh\\!\\left(\\dfrac{x}{c}\\right) = \\sinh\\!\\left(\\dfrac{x}{c}\\right)$.\\n2. Second derivative: $y'' = \\dfrac{1}{c}\\cosh\\!\\left(\\dfrac{x}{c}\\right)$.\\n3. Numerator: $[1 + (y')^2]^{3/2} = \\left[1 + \\sinh^2\\!\\left(\\dfrac{x}{c}\\right)\\right]^{3/2} = \\cosh^3\\!\\left(\\dfrac{x}{c}\\right)$.\\n4. Radius: $$\\rho = \\frac{\\cosh^3(x/c)}{\\frac{1}{c}\\cosh(x/c)} = c \\cosh^2\\!\\left(\\frac{x}{c}\\right) = c \\left(\\frac{y}{c}\\right)^2 = \\frac{y^2}{c}$$",
+            keyPoints: ["Use hyperbolic identity $1 + \\sinh^2 \\theta = \\cosh^2 \\theta$", "Box final answer $\\rho = \\dfrac{y^2}{c}$"]
           }
         ],
-        examinerTips: "Remember to check that hypotheses of MVT are stated first (continuity on closed interval [a, b] and differentiability on open interval (a, b)) before solving for c."
+        examinerTips: "Remember to check that hypotheses of MVT are stated first (continuity on closed interval $[a, b]$ and differentiability on open interval $(a, b)$) before solving for $c$."
       },
       {
         unitNum: 3,
@@ -371,58 +371,58 @@ export const examRevisionNotes = [
         keyTheories: [
           {
             term: "Euler's Theorem for Homogeneous Functions",
-            definition: "If u = f(x, y) is a homogeneous function of degree n, then x (∂u/∂x) + y (∂u/∂y) = n · u.",
+            definition: "If $u = f(x, y)$ is a homogeneous function of degree $n$, then $$x \\frac{\\partial u}{\\partial x} + y \\frac{\\partial u}{\\partial y} = n u$$",
             bulletPoints: [
-              "Second order form: x² (∂²u/∂x²) + 2xy (∂²u/∂x∂y) + y² (∂²u/∂y²) = n(n - 1) u.",
-              "If u = f(v) where v is homogeneous of degree n, then x (∂u/∂x) + y (∂u/∂y) = n · [f'(v) / f(v)]."
+              "Second order form: $x^2 \\dfrac{\\partial^2 u}{\\partial x^2} + 2xy \\dfrac{\\partial^2 u}{\\partial x\\partial y} + y^2 \\dfrac{\\partial^2 u}{\\partial y^2} = n(n - 1)u$.",
+              "If $u = f(v)$ where $v$ is homogeneous of degree $n$, then $x \\dfrac{\\partial u}{\\partial x} + y \\dfrac{\\partial u}{\\partial y} = n \\cdot \\dfrac{f(v)}{f'(v)}$."
             ]
           },
           {
             term: "Conditions for Extrema of f(x, y)",
-            definition: "Stationary points: ∂f/∂x = 0 and ∂f/∂y = 0. Let r = ∂²f/∂x², s = ∂²f/∂x∂y, t = ∂²f/∂y² at stationary point:",
+            definition: "Stationary points: $\\dfrac{\\partial f}{\\partial x} = 0$ and $\\dfrac{\\partial f}{\\partial y} = 0$. Let $r = \\dfrac{\\partial^2 f}{\\partial x^2}$, $s = \\dfrac{\\partial^2 f}{\\partial x\\partial y}$, $t = \\dfrac{\\partial^2 f}{\\partial y^2}$ at stationary point:",
             bulletPoints: [
-              "rt - s² > 0 and r < 0: Local Maximum.",
-              "rt - s² > 0 and r > 0: Local Minimum.",
-              "rt - s² < 0: Saddle Point (neither max nor min).",
-              "rt - s² = 0: Test Inconclusive."
+              "$rt - s^2 > 0$ and $r < 0$: Local Maximum.",
+              "$rt - s^2 > 0$ and $r > 0$: Local Minimum.",
+              "$rt - s^2 < 0$: Saddle Point (neither max nor min).",
+              "$rt - s^2 = 0$: Test Inconclusive."
             ]
           }
         ],
         derivations: [],
         formulas: [
-          { name: "Jacobian of (u, v) w.r.t (x, y)", formula: "J = \\frac{\\partial(u, v)}{\\partial(x, y)} = \\begin{vmatrix} \\frac{\\partial u}{\\partial x} & \\frac{\\partial u}{\\partial y} \\\\ \\frac{\\partial v}{\\partial x} & \\frac{\\partial v}{\\partial y} \\end{vmatrix}", whereUsed: "Coordinate transformations & double integrals" }
+          { name: "Jacobian of (u, v) w.r.t (x, y)", formula: "J = \\dfrac{\\partial(u, v)}{\\partial(x, y)} = \\begin{vmatrix} \\dfrac{\\partial u}{\\partial x} & \\dfrac{\\partial u}{\\partial y} \\\\ \\dfrac{\\partial v}{\\partial x} & \\dfrac{\\partial v}{\\partial y} \\end{vmatrix}", whereUsed: "Coordinate transformations & double integrals" }
         ],
         solvedQuestions: [
           {
-            question: "Find the maximum and minimum values of f(x, y) = x³ + y³ - 3axy.",
+            question: "Find the maximum and minimum values of $f(x, y) = x^3 + y^3 - 3axy$.",
             marks: "10 Marks",
-            solution: "1. fx = 3x² - 3ay = 0  ⇒  x² = ay. fy = 3y² - 3ax = 0  ⇒  y² = ax. 2. Substituting y = x²/a into second equation: (x²/a)² = ax  ⇒  x⁴ = a³ x  ⇒  x(x³ - a³) = 0. 3. Real critical points: (0, 0) and (a, a). 4. Second derivatives: r = fxx = 6x, s = fxy = -3a, t = fyy = 6y. 5. At (0, 0): r = 0, s = -3a, t = 0  ⇒  rt - s² = 0 - 9a² = -9a² < 0  ⇒  Saddle point at (0, 0). 6. At (a, a): r = 6a, s = -3a, t = 6a  ⇒  rt - s² = 36a² - 9a² = 27a² > 0. Since r = 6a > 0 (for a > 0), f has local minimum at (a, a) with value f(a, a) = a³ + a³ - 3a³ = -a³.",
-            keyPoints: ["Evaluate (0,0) as saddle point", "Evaluate (a, a) as local minimum = -a³"]
+            solution: "1. $f_x = 3x^2 - 3ay = 0 \\implies y = \\dfrac{x^2}{a}$. $f_y = 3y^2 - 3ax = 0 \\implies y^2 = ax$.\\n2. Substituting $y = \\dfrac{x^2}{a}$ into second equation: $\\left(\\dfrac{x^2}{a}\\right)^2 = ax \\implies x^4 = a^3 x \\implies x(x^3 - a^3) = 0$.\\n3. Real critical points: $(0, 0)$ and $(a, a)$.\\n4. Second derivatives: $r = f_{xx} = 6x$, $s = f_{xy} = -3a$, $t = f_{yy} = 6y$.\\n5. At $(0, 0)$: $r = 0, s = -3a, t = 0 \\implies rt - s^2 = -9a^2 < 0 \\implies$ Saddle point at $(0, 0)$.\\n6. At $(a, a)$: $r = 6a, s = -3a, t = 6a \\implies rt - s^2 = 36a^2 - 9a^2 = 27a^2 > 0$. Since $r = 6a > 0$ (for $a > 0$), $f$ has local minimum $f(a, a) = a^3 + a^3 - 3a^3 = -a^3$.",
+            keyPoints: ["Evaluate $(0,0)$ as saddle point", "Evaluate $(a, a)$ as local minimum $= -a^3$"]
           }
         ],
-        examinerTips: "Don't forget to evaluate rt - s² before concluding maxima or minima. If rt - s² < 0, it is immediately a saddle point."
+        examinerTips: "Don't forget to evaluate $rt - s^2$ before concluding maxima or minima. If $rt - s^2 < 0$, it is immediately a saddle point."
       },
       {
         unitNum: 4,
         title: 'Beta-Gamma Functions & Fourier Series',
         weightage: '24 Marks',
-        summary: 'Definitions of Beta and Gamma integrals, transformation properties, Γ(1/2) = √π proof, Dirichlet conditions, Euler Fourier coefficients, and half-range series.',
+        summary: 'Definitions of Beta and Gamma integrals, transformation properties, $\\Gamma\\!\\left(\\frac{1}{2}\\right) = \\sqrt{\\pi}$ proof, Dirichlet conditions, Euler Fourier coefficients, and half-range series.',
         keyTheories: [
           {
             term: "Beta and Gamma Functions",
-            definition: "Gamma integral: Γ(n) = ∫₀^∞ e^{-t} t^{n-1} dt (for n > 0). Beta integral: B(m, n) = ∫₀¹ x^{m-1} (1 - x)^{n-1} dx (for m, n > 0).",
+            definition: "Gamma integral: $\\Gamma(n) = \\int_0^\\infty e^{-t} t^{n-1} \\, dt$ ($n > 0$). Beta integral: $B(m, n) = \\int_0^1 x^{m-1}(1 - x)^{n-1} \\, dx$ ($m, n > 0$).",
             bulletPoints: [
-              "Recurrence: Γ(n + 1) = n Γ(n) = n! (for integer n).",
-              "Fundamental Link: B(m, n) = [ Γ(m) · Γ(n) ] / Γ(m + n).",
-              "Special Value: Γ(1/2) = √π."
+              "Recurrence: $\\Gamma(n + 1) = n \\Gamma(n) = n!$ (for integer $n$).",
+              "Fundamental Link: $$B(m, n) = \\frac{\\Gamma(m) \\cdot \\Gamma(n)}{\\Gamma(m + n)}$$",
+              "Special Value: $\\Gamma\\!\\left(\\dfrac{1}{2}\\right) = \\sqrt{\\pi}$."
             ]
           },
           {
             term: "Fourier Series on [-π, π]",
-            definition: "f(x) = a₀/2 + Σ [aₙ cos(nx) + bₙ sin(nx)], where a₀ = (1/π) ∫_{-π}^π f(x) dx, aₙ = (1/π) ∫_{-π}^π f(x) cos(nx) dx, bₙ = (1/π) ∫_{-π}^π f(x) sin(nx) dx.",
+            definition: "$$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left[a_n \\cos(nx) + b_n \\sin(nx)\\right]$$ where $a_0 = \\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx$, $a_n = \\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos(nx)\\,dx$, $b_n = \\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin(nx)\\,dx$.",
             bulletPoints: [
-              "Even function (f(-x) = f(x)): bₙ = 0 (only cosine terms remain).",
-              "Odd function (f(-x) = -f(x)): a₀ = 0 and aₙ = 0 (only sine terms remain)."
+              "Even function ($f(-x) = f(x)$): $b_n = 0$ (only cosine terms remain).",
+              "Odd function ($f(-x) = -f(x)$): $a_0 = 0$ and $a_n = 0$ (only sine terms remain)."
             ]
           }
         ],
@@ -430,15 +430,15 @@ export const examRevisionNotes = [
           {
             title: "Proof that Γ(1/2) = √π",
             steps: [
-              "1. Definition: Γ(1/2) = ∫₀^∞ e^{-t} t^{-1/2} dt.",
-              "2. Substitute t = x²  ⇒  dt = 2x dx  ⇒  t^{-1/2} = 1/x.",
-              "3. Γ(1/2) = ∫₀^∞ e^{-x²} (1/x) (2x dx) = 2 ∫₀^∞ e^{-x²} dx.",
-              "4. By symmetry: [ Γ(1/2) ]² = [ 2 ∫₀^∞ e^{-x²} dx ] [ 2 ∫₀^∞ e^{-y²} dy ] = 4 ∫₀^∞ ∫₀^∞ e^{-(x² + y²)} dx dy.",
-              "5. Convert to polar coordinates: x = r cos θ, y = r sin θ, dx dy = r dr dθ (r: 0 to ∞, θ: 0 to π/2).",
-              "6. [ Γ(1/2) ]² = 4 ∫₀^{π/2} dθ ∫₀^∞ e^{-r²} r dr = 4 · (π/2) · [ -e^{-r²} / 2 ]₀^∞ = 2π · (1/2) = π.",
-              "7. Taking square root: Γ(1/2) = √π."
+              "1. Definition: $\\Gamma\\!\\left(\\dfrac{1}{2}\\right) = \\int_0^\\infty e^{-t} t^{-1/2} \\, dt$.",
+              "2. Substitute $t = x^2 \\implies dt = 2x\\,dx \\implies t^{-1/2} = \\dfrac{1}{x}$.",
+              "3. $\\Gamma\\!\\left(\\dfrac{1}{2}\\right) = \\int_0^\\infty e^{-x^2} \\left(\\dfrac{1}{x}\\right) (2x\\,dx) = 2 \\int_0^\\infty e^{-x^2} \\, dx$.",
+              "4. By symmetry: $\\left[\\Gamma\\!\\left(\\dfrac{1}{2}\\right)\\right]^2 = 4 \\int_0^\\infty \\int_0^\\infty e^{-(x^2 + y^2)} \\, dx\\,dy$.",
+              "5. Convert to polar coordinates ($x = r\\cos\\theta,\\; y = r\\sin\\theta,\\; dx\\,dy = r\\,dr\\,d\\theta$):",
+              "6. $\\left[\\Gamma\\!\\left(\\dfrac{1}{2}\\right)\\right]^2 = 4 \\int_0^{\\pi/2} d\\theta \\int_0^\\infty e^{-r^2} r\\,dr = 4 \\cdot \\dfrac{\\pi}{2} \\cdot \\left[-\\dfrac{e^{-r^2}}{2}\\right]_0^\\infty = 2\\pi \\cdot \\dfrac{1}{2} = \\pi$.",
+              "7. Taking square root: $\\Gamma\\!\\left(\\dfrac{1}{2}\\right) = \\sqrt{\\pi}$."
             ],
-            finalFormula: "\\Gamma\\left(\\frac{1}{2}\\right) = \\sqrt{\\pi}",
+            finalFormula: "\\Gamma\\left(\\dfrac{1}{2}\\right) = \\sqrt{\\pi}",
             examFrequency: "Appears in 80% of exams (6 Marks)"
           }
         ],
@@ -447,13 +447,13 @@ export const examRevisionNotes = [
         ],
         solvedQuestions: [
           {
-            question: "Evaluate ∫₀^{π/2} sin⁴ θ cos² θ dθ using Beta-Gamma functions.",
+            question: "Evaluate $\\int_0^{\\pi/2} \\sin^4\\theta \\cos^2\\theta \\, d\\theta$ using Beta-Gamma functions.",
             marks: "6 Marks",
-            solution: "1. Formula: ∫₀^{π/2} sin^p θ cos^q θ dθ = (1/2) B((p+1)/2, (q+1)/2). 2. Here p = 4, q = 2. 3. (p+1)/2 = 5/2, (q+1)/2 = 3/2. 4. Integral = (1/2) B(5/2, 3/2) = (1/2) [ Γ(5/2) Γ(3/2) ] / Γ(5/2 + 3/2) = (1/2) [ Γ(5/2) Γ(3/2) ] / Γ(4). 5. Γ(5/2) = (3/2)(1/2)√π = (3/4)√π. Γ(3/2) = (1/2)√π. Γ(4) = 3! = 6. 6. Integral = (1/2) · [ (3/4)√π · (1/2)√π ] / 6 = (1/2) · [ (3/8) π ] / 6 = (3/16 π) / 6 = π / 32.",
-            keyPoints: ["State standard formula", "Box answer = π / 32"]
+            solution: "1. Standard formula: $$\\int_0^{\\pi/2} \\sin^p\\theta \\cos^q\\theta\\,d\\theta = \\frac{1}{2} B\\!\\left(\\frac{p+1}{2}, \\frac{q+1}{2}\\right)$$\\n2. Here $p = 4, q = 2$, so $\\dfrac{p+1}{2} = \\dfrac{5}{2}$ and $\\dfrac{q+1}{2} = \\dfrac{3}{2}$.\\n3. Integral $= \\dfrac{1}{2} \\cdot \\dfrac{\\Gamma(5/2)\\Gamma(3/2)}{\\Gamma(4)}$. Since $\\Gamma\\!\\left(\\dfrac{5}{2}\\right) = \\dfrac{3}{4}\\sqrt{\\pi}$, $\\Gamma\\!\\left(\\dfrac{3}{2}\\right) = \\dfrac{1}{2}\\sqrt{\\pi}$, and $\\Gamma(4) = 3! = 6$:\\n4. $$\\text{Integral} = \\frac{1}{2} \\cdot \\frac{\\frac{3}{4}\\sqrt{\\pi} \\cdot \\frac{1}{2}\\sqrt{\\pi}}{6} = \\frac{1}{2} \\cdot \\frac{\\frac{3}{8}\\pi}{6} = \\frac{\\pi}{32}$$",
+            keyPoints: ["State standard formula", "Box answer $= \\dfrac{\\pi}{32}$"]
           }
         ],
-        examinerTips: "Check if the function in Fourier series is even or odd before calculating integrals! If odd, immediately write a₀ = aₙ = 0 and save 15 minutes of exam time."
+        examinerTips: "Check if the function in Fourier series is even or odd before calculating integrals! If odd, immediately write $a_0 = a_n = 0$ and save 15 minutes of exam time."
       }
     ]
   },
@@ -976,7 +976,7 @@ export const examRevisionNotes = [
     fileSize: '3.9 MB',
     summary: 'Essential university physics cram notes: Newton\'s rings derivations, Fraunhofer single slit diffraction, Ruby & He-Ne lasers, Maxwell\'s electromagnetic equations, skin depth, 1D Schrödinger box quantization, and cubic crystal APF derivations (SC, BCC, FCC).',
     highlights: [
-      'Newton\'s Rings Diameter Derivation: D_n² = 4 n R λ (Dark Rings)',
+      'Newton\'s Rings Diameter Derivation: $D_n^2 = 4 n R \\lambda$ (Dark Rings)',
       'Maxwell\'s 4 Field Equations in Differential & Integral Forms',
       'Schrödinger Time-Independent Wave Equation & 1D Box Energy Quantization',
       'Atomic Packing Factor (APF) Derivations: SC (52%), BCC (68%), FCC (74%)'
@@ -990,12 +990,12 @@ export const examRevisionNotes = [
         keyTheories: [
           {
             term: "Newton's Rings by Reflected Light",
-            definition: "Circular interference fringes formed when a plano-convex lens of large radius of curvature R rests on a flat glass plate, enclosing a wedge-shaped air film of thickness t.",
+            definition: "Circular interference fringes formed when a plano-convex lens of large radius of curvature $R$ rests on a flat glass plate, enclosing a wedge-shaped air film of thickness $t$.",
             bulletPoints: [
-              "Path difference: Δ = 2t + λ/2 (due to Stokes' phase shift of π at denser medium reflection).",
-              "Dark Rings Condition: 2t = nλ  ⇒  D_n² = 4 n R λ  ⇒  D_n ∝ √n.",
-              "Bright Rings Condition: 2t = (2n - 1) λ/2  ⇒  D_n² = 2(2n - 1) R λ  ⇒  D_n ∝ √(2n - 1).",
-              "Central spot is DARK because at point of contact t = 0, giving Δ = λ/2."
+              "Path difference: $\\Delta = 2t + \\dfrac{\\lambda}{2}$ (due to Stokes' phase shift of $\\pi$ at denser medium reflection).",
+              "Dark Rings Condition: $2t = n\\lambda \\implies D_n^2 = 4 n R \\lambda \\implies D_n \\propto \\sqrt{n}$.",
+              "Bright Rings Condition: $2t = \\dfrac{(2n - 1)\\lambda}{2} \\implies D_n^2 = 2(2n - 1) R \\lambda \\implies D_n \\propto \\sqrt{2n - 1}$.",
+              "Central spot is DARK because at point of contact $t = 0$, giving $\\Delta = \\dfrac{\\lambda}{2}$."
             ]
           }
         ],
@@ -1003,29 +1003,29 @@ export const examRevisionNotes = [
           {
             title: "Newton's Rings: Derivation of Ring Diameters & Wavelength λ",
             steps: [
-              "1. Let R be the radius of curvature of the plano-convex lens and r_n be the radius of the n-th ring at air film thickness t.",
-              "2. From circle geometry: r_n² = t (2R - t) ≈ 2R t  (since t << R  ⇒  t² is negligible).",
-              "3. Therefore: 2t = r_n² / R.",
-              "4. Condition for destructive interference (Dark Ring): 2t = nλ.",
-              "5. Equating: r_n² / R = nλ  ⇒  r_n² = n R λ.",
-              "6. Since diameter D_n = 2 r_n  ⇒  D_n² = 4 r_n² = 4 n R λ.",
-              "7. For ring (n + p): D_{n+p}² = 4 (n + p) R λ.",
-              "8. Subtracting: D_{n+p}² - D_n² = 4 p R λ  ⇒  λ = (D_{n+p}² - D_n²) / (4 p R)."
+              "1. Let $R$ be the radius of curvature of the plano-convex lens and $r_n$ be the radius of the $n$-th ring at air film thickness $t$.",
+              "2. From circle geometry: $r_n^2 = t(2R - t) \\approx 2Rt$ (since $t \\ll R \\implies t^2$ is negligible).",
+              "3. Therefore: $2t = \\dfrac{r_n^2}{R}$.",
+              "4. Condition for destructive interference (Dark Ring): $2t = n\\lambda$.",
+              "5. Equating: $\\dfrac{r_n^2}{R} = n\\lambda \\implies r_n^2 = n R \\lambda$.",
+              "6. Since diameter $D_n = 2r_n \\implies D_n^2 = 4r_n^2 = 4n R \\lambda$.",
+              "7. For ring $(n + p)$: $D_{n+p}^2 = 4(n + p) R \\lambda$.",
+              "8. Subtracting: $D_{n+p}^2 - D_n^2 = 4p R \\lambda \\implies$ $$\\lambda = \\frac{D_{n+p}^2 - D_n^2}{4 p R}$$"
             ],
-            finalFormula: "D_n = 2\\sqrt{n R \\lambda}, \\quad \\lambda = \\frac{D_{n+p}^2 - D_n^2}{4 p R}",
+            finalFormula: "D_n = 2\\sqrt{n R \\lambda}, \\quad \\lambda = \\dfrac{D_{n+p}^2 - D_n^2}{4 p R}",
             examFrequency: "Appears in 90% of semester exams (10 Marks)"
           }
         ],
         formulas: [
-          { name: "Single Slit Diffraction Minima", formula: "a \\sin\\theta = n \\lambda \\quad (n = 1, 2, 3...)", whereUsed: "Fraunhofer diffraction" },
+          { name: "Single Slit Diffraction Minima", formula: "a \\sin\\theta = n \\lambda \\quad (n = 1, 2, 3\\dots)", whereUsed: "Fraunhofer diffraction" },
           { name: "Diffraction Grating Principal Maxima", formula: "(a + b) \\sin\\theta = n \\lambda", whereUsed: "Grating equation" }
         ],
         solvedQuestions: [
           {
-            question: "In a Newton's rings experiment, the diameter of the 4th dark ring is 4.0 mm and the diameter of the 12th dark ring is 7.0 mm. If R = 1.0 m, calculate the wavelength of light used.",
+            question: "In a Newton's rings experiment, the diameter of the 4th dark ring is $4.0\\text{ mm}$ and the diameter of the 12th dark ring is $7.0\\text{ mm}$. If $R = 1.0\\text{ m}$, calculate the wavelength of light used.",
             marks: "8 Marks",
-            solution: "1. Formula: λ = (D_{n+p}² - D_n²) / (4 p R). 2. n = 4, n+p = 12  ⇒  p = 8. 3. D₄ = 4.0 mm = 4.0 × 10⁻³ m  ⇒  D₄² = 16 × 10⁻⁶ m². 4. D₁₂ = 7.0 mm = 7.0 × 10⁻³ m  ⇒  D₁₂² = 49 × 10⁻⁶ m². 5. D₁₂² - D₄² = (49 - 16) × 10⁻⁶ = 33 × 10⁻⁶ m². 6. Denominator = 4 × p × R = 4 × 8 × 1.0 = 32 m. 7. λ = (33 × 10⁻⁶) / 32 = 1.031 × 10⁻⁶ m = 10312 Å.",
-            keyPoints: ["Show D_{n+p}² - D_n² step", "State units in both meters and Angstroms (Å)"]
+            solution: "1. Formula: $\\lambda = \\dfrac{D_{n+p}^2 - D_n^2}{4 p R}$.\\n2. $n = 4, \\; n + p = 12 \\implies p = 8$.\\n3. $D_4 = 4.0\\text{ mm} = 4.0 \\times 10^{-3}\\text{ m} \\implies D_4^2 = 16 \\times 10^{-6}\\text{ m}^2$.\\n4. $D_{12} = 7.0\\text{ mm} = 7.0 \\times 10^{-3}\\text{ m} \\implies D_{12}^2 = 49 \\times 10^{-6}\\text{ m}^2$.\\n5. $D_{12}^2 - D_4^2 = (49 - 16) \\times 10^{-6} = 33 \\times 10^{-6}\\text{ m}^2$.\\n6. Denominator $= 4 p R = 4 \\times 8 \\times 1.0 = 32\\text{ m}$.\\n7. $$\\lambda = \\frac{33 \\times 10^{-6}}{32} = 1.031 \\times 10^{-6}\\text{ m} = 10312\\,\\text{\\AA}$$",
+            keyPoints: ["Show $D_{n+p}^2 - D_n^2$ step", "State units in both meters and Angstroms (Å)"]
           }
         ],
         examinerTips: "Remember that the central fringe in Newton's rings by reflected light is always DARK. If asked about transmitted light, the central fringe is BRIGHT."
@@ -1038,23 +1038,23 @@ export const examRevisionNotes = [
         keyTheories: [
           {
             term: "Displacement Current (Maxwell's Contribution)",
-            definition: "Maxwell modified Ampere's Circuital Law by introducing displacement current density J_d = ∂D/∂t = ε₀ (∂E/∂t) to satisfy the equation of continuity in time-varying fields.",
+            definition: "Maxwell modified Ampere's Circuital Law by introducing displacement current density $J_d = \\dfrac{\\partial D}{\\partial t} = \\varepsilon_0 \\dfrac{\\partial E}{\\partial t}$ to satisfy the equation of continuity in time-varying fields.",
             bulletPoints: [
-              "Total Current Density: J_total = J_c + J_d = σ E + ε₀ (∂E/∂t).",
+              "Total Current Density: $J_{\\text{total}} = J_c + J_d = \\sigma E + \\varepsilon_0 \\dfrac{\\partial E}{\\partial t}$.",
               "Ensures current continuity through capacitors during charging/discharging."
             ]
           }
         ],
         derivations: [],
         formulas: [
-          { name: "Maxwell's Equations (Differential)", formula: "\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}, \\quad \\nabla \\cdot \\mathbf{B} = 0, \\quad \\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}, \\quad \\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t}", whereUsed: "Core EM field relationships" },
-          { name: "Skin Depth in Conductors", formula: "\\delta = \\sqrt{\\frac{2}{\\omega \\mu \\sigma}} = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}", whereUsed: "High-frequency signal attenuation" }
+          { name: "Maxwell's Equations (Differential)", formula: "\\nabla \\cdot \\mathbf{E} = \\dfrac{\\rho}{\\varepsilon_0}, \\quad \\nabla \\cdot \\mathbf{B} = 0, \\quad \\nabla \\times \\mathbf{E} = -\\dfrac{\\partial \\mathbf{B}}{\\partial t}, \\quad \\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\dfrac{\\partial \\mathbf{E}}{\\partial t}", whereUsed: "Core EM field relationships" },
+          { name: "Skin Depth in Conductors", formula: "\\delta = \\sqrt{\\dfrac{2}{\\omega \\mu \\sigma}} = \\dfrac{1}{\\sqrt{\\pi f \\mu \\sigma}}", whereUsed: "High-frequency signal attenuation" }
         ],
         solvedQuestions: [
           {
             question: "State Maxwell's four equations in differential form and explain the physical significance of each.",
             marks: "10 Marks",
-            solution: "1. ∇·E = ρ/ε₀ (Gauss's Law for Electrostatics): Electric field lines originate from positive charges and terminate on negative charges; isolated electric charges exist. 2. ∇·B = 0 (Gauss's Law for Magnetism): Magnetic flux through any closed surface is zero; isolated magnetic monopoles do not exist. 3. ∇×E = -∂B/∂t (Faraday's Law of EM Induction): A time-varying magnetic field generates a spatially circulating electric field. 4. ∇×B = μ₀J + μ₀ε₀(∂E/∂t) (Ampere-Maxwell Law): Magnetic fields are produced by both conduction currents and time-varying electric fields.",
+            solution: "1. $\\nabla \\cdot \\mathbf{E} = \\dfrac{\\rho}{\\varepsilon_0}$ (Gauss's Law for Electrostatics): Electric field lines originate from positive charges and terminate on negative charges; isolated electric charges exist.\\n2. $\\nabla \\cdot \\mathbf{B} = 0$ (Gauss's Law for Magnetism): Magnetic flux through any closed surface is zero; isolated magnetic monopoles do not exist.\\n3. $\\nabla \\times \\mathbf{E} = -\\dfrac{\\partial \\mathbf{B}}{\\partial t}$ (Faraday's Law of EM Induction): A time-varying magnetic field generates a spatially circulating electric field.\\n4. $\\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\dfrac{\\partial \\mathbf{E}}{\\partial t}$ (Ampere-Maxwell Law): Magnetic fields are produced by both conduction currents and time-varying electric fields.",
             keyPoints: ["Write both equations and physical significance", "Mention displacement current term in 4th equation"]
           }
         ],
@@ -1297,7 +1297,7 @@ export const examRevisionNotes = [
             definition: "Tests whether granting a resource request leaves the system in a 'Safe State' by simulating allocation against remaining resource Needs.",
             bulletPoints: [
               "Need Matrix: Need[i][j] = Max[i][j] - Allocation[i][j].",
-              "A state is SAFE if there exists a safe execution sequence <P₁, P₂, ... P_n> such that for each P_i, Need_i ≤ Available + Σ Alloc_prior."
+              "A state is SAFE if there exists a safe execution sequence $\\langle P_1, P_2, \\dots, P_n \\rangle$ such that for each $P_i$, $\\text{Need}_i \\le \\text{Available} + \\sum \\text{Alloc}_{\\text{prior}}$."
             ]
           }
         ],
@@ -1326,9 +1326,9 @@ export const examRevisionNotes = [
     fileSize: '3.4 MB',
     summary: 'Comprehensive exam digest for Relational Algebra, SQL queries, Functional Dependencies, Canonical Cover, Normalization (1NF, 2NF, 3NF, BCNF), Lossless Join decomposition, ACID properties, Conflict Serializability, and B+ Trees.',
     highlights: [
-      'Attribute Closure Algorithm X⁺ for finding Candidate Keys',
-      'Normalization Hierarchy: 1NF (atomic) -> 2NF (no partial FD) -> 3NF (no transitive FD) -> BCNF (LHS is superkey)',
-      'Lossless Join Decomposition Test: R₁ ∩ R₂ -> R₁ or R₁ ∩ R₂ -> R₂',
+      'Attribute Closure Algorithm $X^+$ for finding Candidate Keys',
+      'Normalization Hierarchy: 1NF (atomic) $\\to$ 2NF (no partial FD) $\\to$ 3NF (no transitive FD) $\\to$ BCNF (LHS is superkey)',
+      'Lossless Join Decomposition Test: $R_1 \\cap R_2 \\to R_1$ or $R_1 \\cap R_2 \\to R_2$',
       'ACID Properties: Atomicity (WAL), Consistency, Isolation (2PL), Durability'
     ],
     units: [
@@ -1352,7 +1352,7 @@ export const examRevisionNotes = [
         derivations: [],
         formulas: [],
         solvedQuestions: [],
-        examinerTips: "To prove a decomposition is lossless, simply check if the common attributes (R₁ ∩ R₂) form a candidate key for either R₁ or R₂."
+        examinerTips: "To prove a decomposition is lossless, simply check if the common attributes ($R_1 \\cap R_2$) form a candidate key for either $R_1$ or $R_2$."
       }
     ]
   },
@@ -1372,7 +1372,7 @@ export const examRevisionNotes = [
     fileSize: '3.6 MB',
     summary: 'Essential networking cram notes: OSI vs TCP/IP layers, CRC error checking, Sliding Window protocols (Go-Back-N, Selective Repeat), IPv4 CIDR subnetting, Distance Vector & Link State routing, TCP 3-way handshake, and TCP Congestion Control (Slow Start, AIMD).',
     highlights: [
-      'Sliding Window Efficiency: Stop-and-Wait η = 1 / (1 + 2a), where a = T_prop / T_trans',
+      'Sliding Window Efficiency: Stop-and-Wait $\\eta = \\dfrac{1}{1 + 2a}$, where $a = \\dfrac{T_{\\text{prop}}}{T_{\\text{trans}}}$',
       'CRC Polynomial Division for Error Detection Frame Check Sequence (FCS)',
       'CIDR IPv4 Subnetting & Network/Broadcast Address Calculations',
       'TCP Congestion Window Phases: Slow Start (exponential) & Congestion Avoidance (linear)'
@@ -1456,19 +1456,19 @@ export const examRevisionNotes = [
         keyTheories: [
           {
             term: "Cauchy-Euler Differential Equation",
-            definition: "Equations of the form a₀ xⁿ (dⁿy/dxⁿ) + a₁ x^{n-1} (d^{n-1}y/dx^{n-1}) + ... + a_n y = X. Solved by substituting x = e^z (z = ln x) and x (d/dx) = D, x² (d²/dx²) = D(D-1).",
+            definition: "Equations of the form $a_0 x^n \\dfrac{d^n y}{dx^n} + a_1 x^{n-1} \\dfrac{d^{n-1} y}{dx^{n-1}} + \\dots + a_n y = X$. Solved by substituting $x = e^z$ ($z = \\ln x$) and $x \\dfrac{d}{dx} = D$, $x^2 \\dfrac{d^2}{dx^2} = D(D-1)$.",
             bulletPoints: [
-              "Transforms variable-coefficient ODE into constant-coefficient ODE in variable z.",
-              "After finding general solution in z, substitute back z = ln x."
+              "Transforms variable-coefficient ODE into constant-coefficient ODE in variable $z$.",
+              "After finding general solution in $z$, substitute back $z = \\ln x$."
             ]
           }
         ],
         derivations: [],
         formulas: [
-          { name: "Particular Integral Shortcuts", formula: "PI = \\frac{1}{f(D)} e^{ax} = \\frac{e^{ax}}{f(a)} \\quad (f(a) \\ne 0)", whereUsed: "Linear ODE solutions" }
+          { name: "Particular Integral Shortcuts", formula: "\\text{PI} = \\dfrac{1}{f(D)} e^{ax} = \\dfrac{e^{ax}}{f(a)} \\quad (f(a) \\neq 0)", whereUsed: "Linear ODE solutions" }
         ],
         solvedQuestions: [],
-        examinerTips: "If f(a) = 0 in PI for e^{ax}, use the rule: PI = x · [e^{ax} / f'(a)]. Multiply by x and differentiate the operator D!"
+        examinerTips: "If $f(a) = 0$ in PI for $e^{ax}$, use the rule: $\\text{PI} = x \\cdot \\dfrac{e^{ax}}{f'(a)}$. Multiply by $x$ and differentiate the operator $D$!"
       }
     ],
     examinerTips: "In Laplace transform of derivatives, never forget the initial conditions f(0) and f'(0)."
@@ -1513,10 +1513,10 @@ export const examRevisionNotes = [
     fileSize: '3.1 MB',
     summary: 'Engineering scales (Plain, Diagonal), Conic sections (Eccentricity method), First-angle vs Third-angle projection, projections of points, lines, planes, and solids, and isometric views.',
     highlights: [
-      'Representative Fraction (RF) = Distance on Drawing / Actual Distance',
+      'Representative Fraction: $\\text{RF} = \\dfrac{\\text{Distance on Drawing}}{\\text{Actual Distance}}$',
       'First Angle (Object between Observer & Plane) vs Third Angle Projection',
-      'True Length (TL) and True Inclination (θ, φ) of Straight Lines in 3D',
-      'Isometric Scale Factor: Isometric Length = √(2/3) × True Length ≈ 0.816 × TL'
+      'True Length (TL) and True Inclination ($\\theta, \\phi$) of Straight Lines in 3D',
+      'Isometric Scale Factor: Isometric Length $= \\sqrt{\\dfrac{2}{3}} \\times \\text{True Length} \\approx 0.816 \\times \\text{TL}$'
     ],
     units: [],
     examinerTips: "Remember that Indian standard (BIS) strictly mandates FIRST ANGLE PROJECTION (top view below front view)."
@@ -1561,9 +1561,9 @@ export const examRevisionNotes = [
     fileSize: '3.6 MB',
     summary: 'Heuristic game search (Minimax & Alpha-Beta Pruning), Linear & Logistic Regression gradient descent, Support Vector Machines (Maximum Margin Hyperplane & Kernels), Neural Networks Backpropagation, and K-Means Clustering.',
     highlights: [
-      'Alpha-Beta Pruning Rules: α (max lower bound), β (min upper bound) Prune when α ≥ β',
-      'Logistic Sigmoid Hypothesis: h_θ(x) = 1 / (1 + e^{-θ^T x}) & Cross-Entropy Loss',
-      'SVM Optimization: Maximize Margin 2 / ||w|| subject to y_i (w^T x_i + b) ≥ 1',
+      'Alpha-Beta Pruning Rules: $\\alpha$ (max lower bound), $\\beta$ (min upper bound); prune when $\\alpha \\ge \\beta$',
+      'Logistic Sigmoid Hypothesis: $h_\\theta(x) = \\dfrac{1}{1 + e^{-\\theta^T x}}$ & Cross-Entropy Loss',
+      'SVM Optimization: Maximize Margin $\\dfrac{2}{\\|w\\|}$ subject to $y_i (w^T x_i + b) \\ge 1$',
       'Artificial Neural Network: Multi-layer Perceptron Backpropagation Chain Rule'
     ],
     units: [],

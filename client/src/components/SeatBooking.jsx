@@ -34,6 +34,7 @@ import {
 } from 'lucide-react';
 import { initialSubjects, initialLabManuals } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
+import { MathText } from '../utils/mathRenderer';
 
 export default function SeatBooking({ currentUser, preselectedSubject }) {
   /* -----------------------------------------------------------------------
@@ -834,7 +835,7 @@ export default function SeatBooking({ currentUser, preselectedSubject }) {
                                 <span style={{ fontWeight: 800, color: 'var(--neon-cyan)', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                   🎯 Objective:
                                 </span>
-                                <span style={{ lineHeight: 1.5 }}>{exp.objective}</span>
+                                <MathText text={exp.objective} as="span" style={{ lineHeight: 1.5 }} />
                               </div>
 
                               {/* Working Source Code Box */}
@@ -1015,7 +1016,7 @@ export default function SeatBooking({ currentUser, preselectedSubject }) {
                                     🎯 Practical Objective & Problem Statement
                                   </span>
                                   <p style={{ margin: 0, fontSize: '0.94rem', color: '#e2e8f0', lineHeight: 1.6 }}>
-                                    {exp.objective}
+                                    <MathText text={exp.objective} as="span" />
                                   </p>
                                 </div>
                               )}
@@ -1039,7 +1040,7 @@ export default function SeatBooking({ currentUser, preselectedSubject }) {
                                     {exp.algorithm.map((step, sIdx) => (
                                       <div key={sIdx} style={{ fontSize: '0.9rem', color: '#cbd5e1', lineHeight: 1.5, display: 'flex', gap: '10px' }}>
                                         <span style={{ color: '#f59e0b', fontWeight: 700, minWidth: '22px' }}>{sIdx + 1}.</span>
-                                        <span>{step.replace(/^Step \d+:\s*/i, '')}</span>
+                                        <MathText text={step.replace(/^Step \d+:\s*/i, '')} as="span" />
                                       </div>
                                     ))}
                                   </div>
@@ -1187,7 +1188,7 @@ export default function SeatBooking({ currentUser, preselectedSubject }) {
                               lineHeight: 1.6
                             }}>
                               <strong style={{ color: 'var(--neon-cyan)' }}>Examiner Model Answer: </strong>
-                              {vivaItem.a}
+                              <MathText text={vivaItem.a} as="span" />
                             </div>
                           </div>
                         ))}

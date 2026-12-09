@@ -249,16 +249,36 @@ function renderKaTeXSafe(formula, isDisplay = false) {
     return env.replace(/\\ (?=[a-zA-Z0-9_\-\+\*\(\)\^²³⁴ⁿ¹ᐟ²³ᐟ²\sλρθμπσωφΔ∇&|⋮⋱\.]|\\end)/g, '\\\\ ');
   });
 
-  // Normalize Unicode sub/superscripts for KaTeX matrices
+  // Normalize Unicode sub/superscripts for KaTeX matrices & variables
   clean = clean
-    .replace(/\bI₁\b/g, 'I_1').replace(/\bI₂\b/g, 'I_2').replace(/\bI₃\b/g, 'I_3')
+    .replace(/\bV(?:_?th)\b/g, 'V_{th}')
+    .replace(/\bR(?:_?th)\b/g, 'R_{th}')
+    .replace(/\bR_?eq\b/g, 'R_{eq}')
+    .replace(/\bC_?eq\b/g, 'C_{eq}')
+    .replace(/\bZ_?eq\b/g, 'Z_{eq}')
+    .replace(/\bRL\b/g, 'R_L')
+    .replace(/\bP(?:_?max)\b/g, 'P_{\\max}')
+    .replace(/\bV_?rms\b/g, 'V_{rms}')
+    .replace(/\bI_?rms\b/g, 'I_{rms}')
+    .replace(/\bV_?avg\b/g, 'V_{avg}')
+    .replace(/\bV_?dc\b/g, 'V_{dc}')
+    .replace(/\bI_?sc\b/g, 'I_{sc}')
+    .replace(/\bV_?oc\b/g, 'V_{oc}')
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₀/g, '$1_0')
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₁/g, '$1_1')
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₂/g, '$1_2')
+    .replace(/([A-Za-z0-9α-ωΑ-Ω])₃/g, '$1_3')
     .replace(/\bIᵣ\b/g, 'I_r').replace(/\bA⁻¹\b/g, 'A^{-1}').replace(/\bA²\b/g, 'A^2').replace(/\bA³\b/g, 'A^3').replace(/\bA⁴\b/g, 'A^4');
+
+  // Auto-brace any remaining multi-char bare subscript (e.g. P_max -> P_{max}, I_total -> I_{total})
+  clean = clean.replace(/([A-Za-z0-9])_([a-zA-Z0-9]{2,})\b/g, '$1_{$2}');
 
   // Normalize Unicode & operators for KaTeX
   clean = clean
     .replace(/\\?·/g, '\\cdot ')
     .replace(/\\?≈/g, '\\approx ')
     .replace(/\\?≠/g, '\\neq ')
+    .replace(/\\?⇄/g, '\\leftrightarrow ')
     .replace(/\\?→/g, '\\rightarrow ')
     .replace(/\\?⇒/g, '\\implies ')
     .replace(/\\?⇔/g, '\\iff ')
@@ -810,6 +830,19 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     return placeholder;
   });
 
+  // Step 0.5: Protect literal dollar signs (escaped \$, quoted '$', symbol lists '(@, #, $,', currency $50 / $72.39k)
+  html = html.replace(/\\\$/g, '\x00LIT_DOLLAR\x00');
+  html = html.replace(/'\$'/g, "'\x00LIT_DOLLAR\x00'");
+  html = html.replace(/(@,\s*#,\s*)\$/g, '$1\x00LIT_DOLLAR\x00');
+  html = html.replace(/\$(?=\d+(?:\.\d+)?[kKmMbB]\b)/g, '\x00LIT_DOLLAR\x00');
+  html = html.replace(/^([^\n]+)$/gm, (line) => {
+    const count = (line.match(/\$/g) || []).length;
+    if (count === 1) {
+      return line.replace(/\$(?=\d)/g, '\x00LIT_DOLLAR\x00');
+    }
+    return line;
+  });
+
   // Step 1: Extract and pre-render Display Math ($$...$$) into placeholders
   const mathDisplayBlocks = [];
   html = html.replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
@@ -1033,6 +1066,7 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   // Step 7.5: Post-clean any remaining raw math notation outside HTML tags
   const textSegments = html.split(/(<[^>]+>)/);
   for (let i = 0; i < textSegments.length; i += 2) {
+    if (i > 0 && /<code\b/i.test(textSegments[i - 1])) continue;
     if (textSegments[i]) {
       textSegments[i] = textSegments[i]
         .replace(/\bx\^2\b/g, 'x²')
@@ -1048,50 +1082,8 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
         .replace(/\bA\^4\b/g, 'A⁴')
         .replace(/\bA\^\{-1\}\b/g, 'A⁻¹')
         .replace(/\bA\^-1\b/g, 'A⁻¹')
-        .replace(/\bX_2\b/g, 'x₂')
-        .replace(/\bX_1\b/g, 'x₁')
-        .replace(/\bx_1\b/g, 'x₁')
-        .replace(/\bx_2\b/g, 'x₂')
-        .replace(/\bx_3\b/g, 'x₃')
-        .replace(/\bx_n\b/g, 'xₙ')
-        .replace(/\by_1\b/g, 'y₁')
-        .replace(/\by_2\b/g, 'y₂')
-        .replace(/\bR_1\b/g, 'R₁')
-        .replace(/\bR_2\b/g, 'R₂')
-        .replace(/\bR_3\b/g, 'R₃')
-        .replace(/\bV_1\b/g, 'V₁')
-        .replace(/\bV_2\b/g, 'V₂')
-        .replace(/\bV_3\b/g, 'V₃')
-        .replace(/\bI_1\b/g, 'I₁')
-        .replace(/\bI_2\b/g, 'I₂')
-        .replace(/\bI_3\b/g, 'I₃')
-        .replace(/\bS_1\b/g, 'S₁')
-        .replace(/\bS_2\b/g, 'S₂')
-        .replace(/\bR_se\b/g, 'Rₛₑ')
-        .replace(/\bR_L\b/g, 'Rₗ')
-        .replace(/\bV_L\b/g, 'Vₗ')
-        .replace(/\bI_L\b/g, 'Iₗ')
-        .replace(/\bP_L\b/g, 'Pₗ')
-        .replace(/\bR_th\b/g, 'Rₜₕ')
-        .replace(/\bV_th\b/g, 'Vₜₕ')
-        .replace(/\bR_eq\b/g, 'Rₑᵩ')
-        .replace(/\bR_p\b/g, 'Rₚ')
-        .replace(/\bR_s\b/g, 'Rₛ')
-        .replace(/\bI_s\b/g, 'Iₛ')
-        .replace(/\bV_s\b/g, 'Vₛ')
-        .replace(/\bR_a\b/g, 'Rₐ')
-        .replace(/\bR_b\b/g, 'Rᵦ')
-        .replace(/\bR_c\b/g, 'R꜀')
-        .replace(/\bI_a\b/g, 'Iₐ')
-        .replace(/\bE_b\b/g, 'Eᵦ')
-        .replace(/\bV_m\b/g, 'Vₘ')
-        .replace(/\bV_rms\b/g, 'Vᵣₘₛ')
-        .replace(/\bV_dc\b/g, 'Vdc')
-        .replace(/\bP_max\b/gi, 'Pₘₐₓ')
-        .replace(/\bI_sc\b/g, 'Iₛ꜀')
-        .replace(/\bV_oc\b/g, 'Vₒ꜀')
-        .replace(/\bI_in\b/g, 'Iᵢₙ')
-        .replace(/\bI_out\b/g, 'Iₒᵤₜ')
+        .replace(/\b([xyRVI])_([123n])\b/g, (_, v, s) => renderKaTeXSafe(`${v}_${s}`, false))
+        .replace(/\b(S_[12]|R_se|R_L|V_L|I_L|P_L|R_th|V_th|Rth|Vth|R_eq|P_max|Pmax|V_rms|I_rms|V_dc|I_sc|V_oc|I_in|I_out|R_p|R_s|I_s|V_s|R_a|R_b|R_c|I_a|E_b|V_m)\b/g, (m) => renderKaTeXSafe(m, false))
         // Purge any stray \left and \right outside KaTeX (never let literal "left" or "right" leak)
         .replace(/\\*left\s*([(\[{])/gi, '$1')
         .replace(/\\*right\s*([)\]}])/gi, '$1')
@@ -1118,6 +1110,7 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   htmlCardBlocks.forEach((rendered, i) => {
     html = html.replace(`\x00HTMLCARDBLOCK_${i}\x00`, rendered);
   });
+  html = html.replace(/\x00LIT_DOLLAR\x00/g, '$');
 
   if (noteContentCache.size > 80) {
     const firstKey = noteContentCache.keys().next().value;
