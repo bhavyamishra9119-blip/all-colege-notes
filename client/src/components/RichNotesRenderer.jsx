@@ -67,7 +67,25 @@ async function getMermaid(paperMode = false) {
             lineColor: '#334155',
             edgeLabelBackground: '#ffffff',
             secondaryColor: '#f3e8ff',
-            tertiaryColor: '#ecfdf5'
+            tertiaryColor: '#ecfdf5',
+            textColor: '#0f172a',
+            nodeTextColor: '#0f172a',
+            cScale0: '#dbeafe',
+            cScale1: '#dcfce7',
+            cScale2: '#fef3c7',
+            cScale3: '#f3e8ff',
+            cScale4: '#ffe4e6',
+            cScale5: '#cffafe',
+            cScale6: '#e0e7ff',
+            cScale7: '#fce7f3',
+            cScaleLabel0: '#0f172a',
+            cScaleLabel1: '#0f172a',
+            cScaleLabel2: '#0f172a',
+            cScaleLabel3: '#0f172a',
+            cScaleLabel4: '#0f172a',
+            cScaleLabel5: '#0f172a',
+            cScaleLabel6: '#0f172a',
+            cScaleLabel7: '#0f172a'
           }
         : {
             fontSize: '14px',
@@ -81,10 +99,28 @@ async function getMermaid(paperMode = false) {
             tertiaryColor: '#064e3b',
             background: '#070b14',
             mainBkg: '#0f172a',
-            nodeBorder: '#00f0ff',
+            nodeBorder: '#38bdf8',
             clusterBkg: '#111827',
             clusterBorder: '#334155',
-            titleColor: '#f8fafc'
+            titleColor: '#f8fafc',
+            textColor: '#f8fafc',
+            nodeTextColor: '#f8fafc',
+            cScale0: '#1e3a8a',
+            cScale1: '#0f766e',
+            cScale2: '#4338ca',
+            cScale3: '#0369a1',
+            cScale4: '#6d28d9',
+            cScale5: '#b45309',
+            cScale6: '#be123c',
+            cScale7: '#047857',
+            cScaleLabel0: '#f8fafc',
+            cScaleLabel1: '#f8fafc',
+            cScaleLabel2: '#f8fafc',
+            cScaleLabel3: '#f8fafc',
+            cScaleLabel4: '#f8fafc',
+            cScaleLabel5: '#f8fafc',
+            cScaleLabel6: '#f8fafc',
+            cScaleLabel7: '#f8fafc'
           }
     });
     mermaidThemeInitialized = targetTheme;
@@ -311,14 +347,35 @@ function renderMarkdownChunkHtml(mdText = '', paperMode = false) {
     return token;
   });
 
-  // Convert Markdown tables into styled HTML tables
+  // Convert Markdown tables into styled HTML tables (pipe-safe inside math/code/||)
   working = working.replace(
     /(?:^|\n)(\|.+\|)\n(\|[\s:\-\|]+\|)\n((?:\|.+\|\n?)+)/g,
     (_, headerLine, _sepLine, bodyLines) => {
-      const parseCells = (row) =>
-        row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+      const parseCells = (row) => {
+        const trimmed = row.trim().replace(/^\|/, '').replace(/\|$/, '');
+        // Protect escaped \| and parallel operators || before splitting on Markdown column separators
+        const protectedRow = trimmed
+          .replace(/\\\|/g, '@@ACN_ESC_PIPE@@')
+          .replace(/\|\|/g, '@@ACN_DBL_PIPE@@');
+        return protectedRow.split('|').map((c) =>
+          c
+            .replace(/@@ACN_ESC_PIPE@@/g, '|')
+            .replace(/@@ACN_DBL_PIPE@@/g, ' \\parallel ')
+            .trim()
+        );
+      };
       const headers = parseCells(headerLine);
-      const rows = bodyLines.trim().split('\n').filter(Boolean).map(parseCells);
+      const rows = bodyLines.trim().split('\n').filter(Boolean).map((line) => {
+        const cells = parseCells(line);
+        if (cells.length > headers.length) {
+          return [
+            ...cells.slice(0, headers.length - 1),
+            cells.slice(headers.length - 1).join(' | ')
+          ];
+        }
+        while (cells.length < headers.length) cells.push('');
+        return cells;
+      });
       const ths = headers.map((h) => `<th>${formatMathText(h)}</th>`).join('');
       const trs = rows
         .map((cols) => `<tr>${cols.map((c) => `<td>${formatMathText(c)}</td>`).join('')}</tr>`)

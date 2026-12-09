@@ -196,6 +196,166 @@ function WaveformSvg({ spec, paperMode }) {
   );
 }
 
+export function CircuitSchematicSvg({ type = 'norton_equivalent', spec = {}, paperMode = false }) {
+  const c = paperMode
+    ? {
+        bg: '#ffffff',
+        panelBg: '#f8fafc',
+        panelBorder: '#cbd5e1',
+        title: '#0f172a',
+        wire: '#334155',
+        source: '#2563eb',
+        current: '#059669',
+        resistor: '#d97706',
+        load: '#dc2626',
+        terminal: '#0284c7',
+        sub: '#475569'
+      }
+    : {
+        bg: '#0b1220',
+        panelBg: '#0f172a',
+        panelBorder: '#334155',
+        title: '#f8fafc',
+        wire: '#94a3b8',
+        source: '#38bdf8',
+        current: '#34d399',
+        resistor: '#fbbf24',
+        load: '#f87171',
+        terminal: '#22d3ee',
+        sub: '#cbd5e1'
+      };
+
+  const title =
+    spec.title ||
+    (type === 'thevenin_equivalent'
+      ? 'Original Two-Port Network vs. Thevenin Equivalent'
+      : type === 'series_rlc'
+        ? 'Series R-L-C AC Circuit'
+        : 'Original Two-Port Network vs. Norton Equivalent');
+
+  if (type === 'series_rlc') {
+    return (
+      <svg viewBox="0 0 640 270" width="100%" data-smart-diagram="true" style={{ display: 'block', background: c.bg, borderRadius: '8px' }}>
+        <text x="320" y="30" textAnchor="middle" fill={c.title} fontSize="16" fontWeight="700">{title}</text>
+        {/* Top wire */}
+        <line x1="90" y1="85" x2="175" y2="85" stroke={c.wire} strokeWidth="2.5" />
+        {/* Resistor zigzag R */}
+        <polyline points="175,85 185,73 197,97 209,73 221,97 233,73 245,97 255,85" fill="none" stroke={c.resistor} strokeWidth="2.8" />
+        <text x="215" y="60" textAnchor="middle" fill={c.resistor} fontSize="13.5" fontWeight="700">{spec.rLabel || 'R (Resistor)'}</text>
+        <line x1="255" y1="85" x2="310" y2="85" stroke={c.wire} strokeWidth="2.5" />
+        {/* Inductor coils L */}
+        <path d="M 310 85 Q 320 64 330 85 Q 340 64 350 85 Q 360 64 370 85 Q 380 64 390 85" fill="none" stroke={c.source} strokeWidth="2.8" />
+        <text x="350" y="60" textAnchor="middle" fill={c.source} fontSize="13.5" fontWeight="700">{spec.lLabel || 'L (Inductor)'}</text>
+        <line x1="390" y1="85" x2="455" y2="85" stroke={c.wire} strokeWidth="2.5" />
+        {/* Capacitor plates C */}
+        <line x1="455" y1="67" x2="455" y2="103" stroke={c.current} strokeWidth="3.2" />
+        <line x1="471" y1="67" x2="471" y2="103" stroke={c.current} strokeWidth="3.2" />
+        <text x="463" y="57" textAnchor="middle" fill={c.current} fontSize="13.5" fontWeight="700">{spec.cLabel || 'C (Capacitor)'}</text>
+        {/* Right return & bottom wire */}
+        <line x1="471" y1="85" x2="550" y2="85" stroke={c.wire} strokeWidth="2.5" />
+        <line x1="550" y1="85" x2="550" y2="210" stroke={c.wire} strokeWidth="2.5" />
+        <line x1="90" y1="210" x2="550" y2="210" stroke={c.wire} strokeWidth="2.5" />
+        {/* Left AC voltage source */}
+        <line x1="90" y1="85" x2="90" y2="122" stroke={c.wire} strokeWidth="2.5" />
+        <circle cx="90" cy="148" r="25" fill={c.panelBg} stroke={c.source} strokeWidth="2.8" />
+        <path d="M 78 148 Q 84 136 90 148 Q 96 160 102 148" fill="none" stroke={c.source} strokeWidth="2.4" />
+        <line x1="90" y1="173" x2="90" y2="210" stroke={c.wire} strokeWidth="2.5" />
+        <text x="52" y="152" textAnchor="end" fill={c.title} fontSize="13.5" fontWeight="700">{spec.sourceLabel || 'V(t)'}</text>
+        {/* Loop current arrow */}
+        <text x="320" y="155" textAnchor="middle" fill={c.sub} fontSize="13" fontWeight="600">Loop Current I = V / Z</text>
+        {spec.footer && (
+          <text x="320" y="248" textAnchor="middle" fill={c.sub} fontSize="13.5" fontWeight="600">{spec.footer}</text>
+        )}
+      </svg>
+    );
+  }
+
+  const isThevenin = type === 'thevenin_equivalent';
+
+  return (
+    <svg viewBox="0 0 700 290" width="100%" data-smart-diagram="true" style={{ display: 'block', background: c.bg, borderRadius: '8px' }}>
+      <text x="350" y="28" textAnchor="middle" fill={c.title} fontSize="15.5" fontWeight="700">{title}</text>
+
+      {/* Left Panel: Original Linear Two-Port Network */}
+      <text x="155" y="58" textAnchor="middle" fill={c.source} fontSize="13" fontWeight="700">1. Original Linear Network</text>
+      <rect x="40" y="76" width="150" height="142" rx="10" fill={c.panelBg} stroke={c.source} strokeWidth="2.2" />
+      <text x="115" y="138" textAnchor="middle" fill={c.title} fontSize="13" fontWeight="700">Linear Sources</text>
+      <text x="115" y="158" textAnchor="middle" fill={c.sub} fontSize="12">&amp; Resistors</text>
+      {/* Terminals a-b & Load RL on left circuit */}
+      <line x1="190" y1="106" x2="255" y2="106" stroke={c.wire} strokeWidth="2.4" />
+      <line x1="190" y1="188" x2="255" y2="188" stroke={c.wire} strokeWidth="2.4" />
+      <circle cx="225" cy="106" r="4.5" fill={c.terminal} />
+      <circle cx="225" cy="188" r="4.5" fill={c.terminal} />
+      <text x="225" y="94" textAnchor="middle" fill={c.terminal} fontSize="12.5" fontWeight="700">a</text>
+      <text x="225" y="206" textAnchor="middle" fill={c.terminal} fontSize="12.5" fontWeight="700">b</text>
+      {/* Load RL */}
+      <line x1="255" y1="106" x2="255" y2="122" stroke={c.wire} strokeWidth="2.2" />
+      <polyline points="255,122 246,129 264,137 246,145 264,153 246,161 264,169 255,174" fill="none" stroke={c.load} strokeWidth="2.5" />
+      <line x1="255" y1="174" x2="255" y2="188" stroke={c.wire} strokeWidth="2.2" />
+      <text x="270" y="152" textAnchor="start" fill={c.load} fontSize="12.5" fontWeight="700">{spec.loadLabel || 'RL'}</text>
+
+      {/* Center Conversion Arrow */}
+      <line x1="305" y1="147" x2="365" y2="147" stroke={c.terminal} strokeWidth="3" />
+      <polygon points="365,140 378,147 365,154" fill={c.terminal} />
+
+      {/* Right Panel: Norton OR Thevenin Equivalent */}
+      <text x="530" y="58" textAnchor="middle" fill={c.current} fontSize="13" fontWeight="700">
+        {isThevenin ? '2. Thevenin Equivalent' : '2. Norton Equivalent'}
+      </text>
+
+      {isThevenin ? (
+        <g>
+          {/* Vth Voltage source on left branch */}
+          <line x1="415" y1="106" x2="415" y2="124" stroke={c.wire} strokeWidth="2.4" />
+          <circle cx="415" cy="147" r="22" fill={c.panelBg} stroke={c.source} strokeWidth="2.5" />
+          <text x="415" y="143" textAnchor="middle" fill={c.title} fontSize="13" fontWeight="700">+</text>
+          <text x="415" y="159" textAnchor="middle" fill={c.title} fontSize="14" fontWeight="700">−</text>
+          <line x1="415" y1="169" x2="415" y2="188" stroke={c.wire} strokeWidth="2.4" />
+          <text x="386" y="151" textAnchor="end" fill={c.source} fontSize="13" fontWeight="700">{spec.sourceLabel || 'Vth'}</text>
+          {/* Rth series resistor */}
+          <line x1="415" y1="106" x2="455" y2="106" stroke={c.wire} strokeWidth="2.4" />
+          <polyline points="455,106 462,97 470,115 478,97 486,115 494,97 502,115 510,106" fill="none" stroke={c.resistor} strokeWidth="2.6" />
+          <text x="482" y="88" textAnchor="middle" fill={c.resistor} fontSize="13" fontWeight="700">{spec.resistorLabel || 'Rth'}</text>
+          <line x1="510" y1="106" x2="615" y2="106" stroke={c.wire} strokeWidth="2.4" />
+          <line x1="415" y1="188" x2="615" y2="188" stroke={c.wire} strokeWidth="2.4" />
+        </g>
+      ) : (
+        <g>
+          {/* IN Current source on left */}
+          <line x1="425" y1="106" x2="425" y2="124" stroke={c.wire} strokeWidth="2.4" />
+          <circle cx="425" cy="147" r="22" fill={c.panelBg} stroke={c.current} strokeWidth="2.5" />
+          <line x1="425" y1="160" x2="425" y2="136" stroke={c.current} strokeWidth="2.5" />
+          <polygon points="419,141 425,131 431,141" fill={c.current} />
+          <line x1="425" y1="169" x2="425" y2="188" stroke={c.wire} strokeWidth="2.4" />
+          <text x="396" y="151" textAnchor="end" fill={c.current} fontSize="13" fontWeight="700">{spec.sourceLabel || 'IN'}</text>
+          {/* Top & bottom rails */}
+          <line x1="425" y1="106" x2="615" y2="106" stroke={c.wire} strokeWidth="2.4" />
+          <line x1="425" y1="188" x2="615" y2="188" stroke={c.wire} strokeWidth="2.4" />
+          {/* Parallel resistor RN in middle */}
+          <line x1="515" y1="106" x2="515" y2="122" stroke={c.wire} strokeWidth="2.2" />
+          <polyline points="515,122 506,129 524,137 506,145 524,153 506,161 524,169 515,174" fill="none" stroke={c.resistor} strokeWidth="2.6" />
+          <line x1="515" y1="174" x2="515" y2="188" stroke={c.wire} strokeWidth="2.2" />
+          <text x="498" y="151" textAnchor="end" fill={c.resistor} fontSize="13" fontWeight="700">{spec.resistorLabel || 'RN'}</text>
+        </g>
+      )}
+
+      {/* Terminals a-b & Load RL on right circuit */}
+      <circle cx="572" cy="106" r="4.5" fill={c.terminal} />
+      <circle cx="572" cy="188" r="4.5" fill={c.terminal} />
+      <text x="572" y="94" textAnchor="middle" fill={c.terminal} fontSize="12.5" fontWeight="700">a</text>
+      <text x="572" y="206" textAnchor="middle" fill={c.terminal} fontSize="12.5" fontWeight="700">b</text>
+      <line x1="615" y1="106" x2="615" y2="122" stroke={c.wire} strokeWidth="2.2" />
+      <polyline points="615,122 606,129 624,137 606,145 624,153 606,161 624,169 615,174" fill="none" stroke={c.load} strokeWidth="2.5" />
+      <line x1="615" y1="174" x2="615" y2="188" stroke={c.wire} strokeWidth="2.2" />
+      <text x="632" y="152" textAnchor="start" fill={c.load} fontSize="12.5" fontWeight="700">{spec.loadLabel || 'RL'}</text>
+
+      <text x="350" y="264" textAnchor="middle" fill={c.sub} fontSize="13" fontWeight="600">
+        {spec.footer || (isThevenin ? 'IL = Vth / (Rth + RL)' : 'IL = IN × RN / (RN + RL)')}
+      </text>
+    </svg>
+  );
+}
+
 export default function SmartDiagramRenderer({ rawJson, paperMode = false }) {
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -205,7 +365,10 @@ export default function SmartDiagramRenderer({ rawJson, paperMode = false }) {
   const parsed = useMemo(() => {
     try {
       const obj = JSON.parse(rawJson);
-      if (obj && (obj.type === 'right_triangle' || obj.type === 'waveform')) {
+      if (
+        obj &&
+        ['right_triangle', 'waveform', 'norton_equivalent', 'thevenin_equivalent', 'series_rlc'].includes(obj.type)
+      ) {
         return { ok: true, spec: obj };
       }
       return { ok: false, spec: null };
@@ -246,8 +409,10 @@ export default function SmartDiagramRenderer({ rawJson, paperMode = false }) {
   const diagramSvg =
     parsed.spec.type === 'right_triangle' ? (
       <RightTriangleSvg spec={parsed.spec} paperMode={paperMode} />
-    ) : (
+    ) : parsed.spec.type === 'waveform' ? (
       <WaveformSvg spec={parsed.spec} paperMode={paperMode} />
+    ) : (
+      <CircuitSchematicSvg type={parsed.spec.type} spec={parsed.spec} paperMode={paperMode} />
     );
 
   return (

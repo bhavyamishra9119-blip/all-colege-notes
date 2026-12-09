@@ -1886,6 +1886,50 @@ body.theme-light .nav-item.active {
   overflow: visible;
 }
 
+/* Enforce high-contrast readable text & vivid non-black nodes in Mermaid mindmaps/flowcharts */
+.ai-diagram-card:not(.paper) .is-mermaid svg text,
+.ai-diagram-card:not(.paper) .is-mermaid svg tspan,
+.ai-diagram-card:not(.paper) .is-mermaid svg foreignObject div,
+.ai-diagram-card:not(.paper) .is-mermaid svg foreignObject p,
+.ai-diagram-card:not(.paper) .is-mermaid svg foreignObject span {
+  fill: #f8fafc !important;
+  color: #f8fafc !important;
+}
+
+.ai-diagram-card.paper .is-mermaid svg text,
+.ai-diagram-card.paper .is-mermaid svg tspan,
+.ai-diagram-card.paper .is-mermaid svg foreignObject div,
+.ai-diagram-card.paper .is-mermaid svg foreignObject p,
+.ai-diagram-card.paper .is-mermaid svg foreignObject span {
+  fill: #0f172a !important;
+  color: #0f172a !important;
+}
+
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-root path,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-root circle,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-root rect {
+  fill: #1d4ed8 !important;
+  stroke: #38bdf8 !important;
+  stroke-width: 2px !important;
+}
+
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-0 path,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-0 rect { fill: #0f766e !important; stroke: #2dd4bf !important; }
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-1 path,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-1 rect { fill: #4338ca !important; stroke: #818cf8 !important; }
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-2 path,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-2 rect { fill: #92400e !important; stroke: #fbbf24 !important; }
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-3 path,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-3 rect { fill: #6d28d9 !important; stroke: #c084fc !important; }
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-4 path,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-4 rect { fill: #0369a1 !important; stroke: #38bdf8 !important; }
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-5 path,
+.ai-diagram-card:not(.paper) .is-mermaid svg .mindmap-node.section-5 rect { fill: #9d174d !important; stroke: #f472b6 !important; }
+.ai-diagram-card:not(.paper) .is-mermaid svg path.edge {
+  stroke: #64748b !important;
+  stroke-opacity: 0.85 !important;
+}
+
 .ai-diagram-canvas.is-mermaid foreignObject div,
 .ai-diagram-canvas.is-mermaid foreignObject p,
 .ai-diagram-canvas.is-mermaid foreignObject span,

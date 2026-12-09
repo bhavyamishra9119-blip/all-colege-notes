@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Code2, Copy, Check, Image as ImageIcon, LineChart, Compass } from 'lucide-react';
-import SmartDiagramRenderer from './SmartDiagramRenderer';
+import SmartDiagramRenderer, { CircuitSchematicSvg } from './SmartDiagramRenderer';
+import { getApiUrl } from '../utils/cloudSync';
 
 /**
  * Unified 4-Engine Visual Block Router for Markdown fences:
@@ -336,14 +337,30 @@ function simpleHash(str = '') {
   return Math.abs(h).toString(36);
 }
 
+function detectCircuitTemplateFromText(text = '') {
+  const q = String(text || '').toLowerCase();
+  if (/norton/.test(q)) return 'norton_equivalent';
+  if (/thevenin|th[eé]venin/.test(q)) return 'thevenin_equivalent';
+  if (/r-?l-?c|series.*resistor.*inductor.*capacitor/.test(q)) return 'series_rlc';
+  return null;
+}
+
 function AiIllustrationBlock({ rawJson, paperMode }) {
   const [imgUrl, setImgUrl] = useState(null);
   const [status, setStatus] = useState('loading');
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
   const spec = parsed.spec;
   const promptText = spec?.prompt || '';
+  const detectedCircuit = useMemo(
+    () => detectCircuitTemplateFromText(`${promptText} ${spec?.caption || ''}`),
+    [promptText, spec?.caption]
+  );
 
   useEffect(() => {
+    if (detectedCircuit) {
+      setStatus('template');
+      return undefined;
+    }
     if (!promptText) {
       setStatus('error');
       return undefined;
@@ -363,12 +380,12 @@ function AiIllustrationBlock({ rawJson, paperMode }) {
     }
 
     setStatus('loading');
-    fetch('/api/generate-diagram-image', {
+    fetch(getApiUrl('/api/generate-diagram-image'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt: promptText })
     })
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (cancelled) return;
         if (data?.imageUrl) {
@@ -388,30 +405,35 @@ function AiIllustrationBlock({ rawJson, paperMode }) {
     return () => {
       cancelled = true;
     };
-  }, [promptText]);
+  }, [promptText, detectedCircuit]);
 
   if (!parsed.ok || !spec) {
-    return (
-      <pre className="ai-diagram-source">
-        <code>{rawJson}</code>
-      </pre>
-    );
+    return null;
+  }
+
+  // Never show raw internal AI image prompt text cards when no image provider returns an image
+  if (status === 'error') {
+    return null;
   }
 
   return (
     <div className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
       <div className="ai-diagram-header">
         <span className="ai-diagram-badge">
-          <ImageIcon size={13} /> Engineering Illustration
+          <ImageIcon size={13} /> {detectedCircuit ? 'Circuit Schematic Diagram' : 'Engineering Illustration'}
         </span>
       </div>
       <div style={{ padding: '12px 14px', textAlign: 'center' }}>
         {status === 'loading' && (
           <div className="ai-diagram-loading">Generating visual diagram illustration...</div>
         )}
-        {status === 'error' && (
-          <div style={{ fontSize: '0.84rem', color: paperMode ? '#475569' : '#94a3b8', lineHeight: 1.5 }}>
-            <strong>Illustration Specification:</strong> {spec.prompt}
+        {status === 'template' && detectedCircuit && (
+          <div className="ai-diagram-canvas is-inline-svg" style={{ padding: 0 }}>
+            <CircuitSchematicSvg
+              type={detectedCircuit}
+              spec={{ title: spec.caption || undefined }}
+              paperMode={paperMode}
+            />
           </div>
         )}
         {status === 'done' && imgUrl && (
@@ -421,7 +443,7 @@ function AiIllustrationBlock({ rawJson, paperMode }) {
             style={{ width: '100%', maxHeight: '380px', objectFit: 'contain', borderRadius: '8px', display: 'block' }}
           />
         )}
-        {spec.caption && (
+        {status === 'done' && spec.caption && (
           <p style={{
             textAlign: 'center',
             color: paperMode ? '#334155' : '#cbd5e1',

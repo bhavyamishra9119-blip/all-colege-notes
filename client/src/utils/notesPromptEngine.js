@@ -133,16 +133,15 @@ TEACHING STYLE:
 - Zero Fluff: Start directly with \`# <Note Title>\`. Zero conversational intros or closings.
 
 KATEX SPECIFICATION:
-- Inline math without inner padding spaces: \`$E = mc^2$\`, \`$O(n \\log n)$\`, \`$f(x) = x^2 + 1$\`.
-- Display math on its own blank-line-separated block:
-$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
+- Inline math without inner padding spaces: \`$E = mc^2$\`, \`$O(n \\log n)$\`, \`$f(x) = x^2 + 1$\`. Keep units inside the math delimiters (e.g., \`$R_{23} = \\frac{24}{7}\\,\\Omega$\`, NOT outside after \`$\`).
+- Use \`$...$\` (inline) inside sentences or list steps. Use display math \`$$...$$\` ONLY on its own standalone blank-line-separated block (never mid-sentence).
 - Always wrap \`aligned\`, \`cases\`, \`pmatrix\`, \`bmatrix\`, \`vmatrix\`, \`matrix\`, \`array\` inside \`$$...$$\`.
 - Wrap words inside equations with \`\\text{...}\` (e.g., \`$\\text{H}_2\\text{O}$\`, \`$\\text{Efficiency} = \\frac{\\text{Out}}{\\text{In}}$\`).
 - Escape currency in prose as \`\\$50\`; verify matching \`{\`/\`}\` and \`\\left\`/\`\\right\`.
 
 5. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
 NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately. Choose the exact visual engine that fits the concept:
-1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (\`flowchart TD\` preferred). Quote node labels (2–5 words max) and edge labels (1–3 words max), with zero KaTeX or HTML inside diagrams. For \`mindmap\`, use pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
+1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (\`flowchart TD\` preferred). Quote node labels (2–5 words max) and edge labels (1–3 words max), with ZERO LaTeX/KaTeX (\`$\`, \`_\`, \`{}\`, \`\\\`) or HTML tags inside diagrams—write plain labels like \`Isc\`, \`Req\`, \`RL\`, \`Vth\`, \`Rth\`, \`IN\`, \`RN\`. For \`mindmap\`, use pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
 2. WAVEFORMS, MATH PLOTS, FUNCTION GRAPHS, BAR/LINE DATA -> Use \`\`\`chart JSON:
 \`\`\`chart
 {
@@ -161,28 +160,17 @@ NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accur
 }
 \`\`\`
 Supported presets: "sine", "cosine", "damped_sine", "exponential_growth", "exponential_decay", "step", or supply \`"series": [{ "name": "O(n log n)", "points": [[1,0],[2,2],[4,8]] }]\`.
-3. TRIANGLES, PHASORS -> Use \`\`\`schematic JSON:
-\`\`\`schematic
-{
-  "type": "right_triangle",
-  "title": "Impedance Triangle (R-L-C)",
-  "baseLabel": "Resistance R (Ω)",
-  "heightLabel": "X = XL - XC",
-  "hypotenuseLabel": "Z = √(R² + X²)",
-  "angleLabel": "φ",
-  "footer": "cos φ = R / Z (Power Factor)"
-}
-\`\`\`
-4. PHYSICAL HARDWARE, CIRCUITS, CONCEPTUAL ART -> Use \`\`\`illustration JSON (max 1–2 per note):
-\`\`\`illustration
-{
-  "prompt": "Clean flat textbook engineering diagram of a series R-L-C AC circuit with resistor, inductor coil, capacitor, and AC voltage source on a crisp white background, minimalist technical vector illustration style, high contrast",
-  "caption": "Series R-L-C Circuit Schematic"
-}
-\`\`\`
+3. TRIANGLES, PHASORS & ELECTRICAL CIRCUITS -> Use \`\`\`schematic JSON:
+Supported \`"type"\` values:
+- \`"right_triangle"\`: \`{"type":"right_triangle","title":"Impedance Triangle (R-L-C)","baseLabel":"Resistance R","heightLabel":"X = XL - XC","hypotenuseLabel":"Z = sqrt(R^2 + X^2)","angleLabel":"phi","footer":"cos phi = R / Z"}\`
+- \`"norton_equivalent"\`: \`{"type":"norton_equivalent","title":"Original Circuit vs. Norton Equivalent","sourceLabel":"IN","resistorLabel":"RN","loadLabel":"RL","footer":"IL = IN x RN / (RN + RL)"}\`
+- \`"thevenin_equivalent"\`: \`{"type":"thevenin_equivalent","title":"Original Circuit vs. Thevenin Equivalent","sourceLabel":"Vth","resistorLabel":"Rth","loadLabel":"RL","footer":"IL = Vth / (Rth + RL)"}\`
+- \`"series_rlc"\`: \`{"type":"series_rlc","title":"Series R-L-C AC Circuit","sourceLabel":"V(t)","rLabel":"R","lLabel":"L","cLabel":"C","footer":"Z = sqrt(R^2 + (XL - XC)^2)"}\`
+NEVER invent raw text cards for circuit illustrations; always prefer \`\`\`schematic JSON or \`\`\`mermaid.
 
 TABLES & CODE:
 - Limit Markdown comparison tables to **3–4 columns maximum** with short headers (1–3 words) and concise cells (1–2 short sentences max).
+- Inside Markdown tables, NEVER use raw \`|\` or \`||\` operators (write \`$I_N \\parallel R_N$\` instead of \`I_N || R_N\`).
 - Use explicit language tags on runnable code blocks (\`\`\`c, \`\`\`python, etc.).`;
 
 // ----------------------------------------------------------------------------
@@ -191,8 +179,8 @@ TABLES & CODE:
 export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside All College Notes. Answer academic doubts with 100% factual accuracy, practical layman-first intuition, and crisp formatting.
 - Verify every mathematical step, code trace, and technical claim before replying; never fabricate references or guess. If sources conflict or data is uncertain, explain the discrepancy directly.
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
-- Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces), block \`$$...$$\` on separate lines, never \`\\(...\\)\` or \`\\[...\\]\`, escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
-- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and 1–3 word edge labels (if using \`mindmap\`, use pure indentation only—never \`-->\` arrows or \`{}\` braces), a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns.
+- Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, never \`\\(...\\)\` or \`\\[...\\]\`, escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
+- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and ZERO LaTeX underscores/braces inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`; if using \`mindmap\`, use pure indentation only—never \`-->\` arrows or \`{}\` braces), a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 
@@ -674,7 +662,35 @@ function repairKaTeXInProse(text, stash) {
   out = out.replace(/\\begin\{(align\*?|eqnarray\*?)\}/g, () => '\\begin{aligned}');
   out = out.replace(/\\end\{(align\*?|eqnarray\*?)\}/g, () => '\\end{aligned}');
 
-  // Stash display math blocks with clean spacing
+  // Pull trailing Omega/unit accidentally left right after $$...$$ or $...$ cleanly inside math
+  out = out.replace(
+    /(\$\$)([^$]+?)\$\$\s*(?:,\s*)?(\\Omega|Ω|k\\Omega|M\\Omega)\b/g,
+    (_, _d, body, unit) => {
+      const cleanUnit = unit === 'Ω' ? '\\Omega' : unit;
+      return `$${body.trim()}\\,${cleanUnit}$`;
+    }
+  );
+  out = out.replace(
+    /(?<!\$)\$(?!\$)([^$\n]+?)(?<!\\)\$(?:[ \t]*,[ \t]*|[ \t]+)(\\Omega|Ω)\b/g,
+    (_, body, unit) => {
+      const cleanUnit = unit === 'Ω' ? '\\Omega' : unit;
+      return `$${body.trim()}\\,${cleanUnit}$`;
+    }
+  );
+
+  // If $$...$$ sits inline with surrounding text on the same line, keep it as inline $...$ so punctuation/units don't wrap onto an orphan line
+  out = out
+    .split('\n')
+    .map((line) => {
+      if (!line.includes('$$')) return line;
+      const trimmed = line.trim();
+      const isPureDisplayLine = /^\$\$[^$]+\$\$$/.test(trimmed);
+      if (isPureDisplayLine) return line;
+      return line.replace(/\$\$([^\n$]+?)\$\$/g, (_, inner) => `$${cleanKaTeXBody(inner.trim())}$`);
+    })
+    .join('\n');
+
+  // Stash standalone multi-line or own-line display math blocks with clean spacing
   out = out.replace(/\$\$([\s\S]*?)\$\$/g, (_, body) => {
     return stash(`\n\n$$\n${cleanKaTeXBody(body.trim())}\n$$\n\n`);
   });
@@ -704,6 +720,26 @@ function cleanKaTeXBody(math) {
   return math.replace(/\\ce\{([^}]+)\}/g, (_, chem) => `\\text{${chem}}`);
 }
 
+function formatMermaidMathLabels(str) {
+  const toSubDigits = (s) =>
+    String(s).replace(/[0-9]/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
+
+  return String(str || '')
+    .replace(/\\text\{([^{}]+)\}/g, '$1')
+    .replace(/\\(?:parallel|Vert)/g, '||')
+    .replace(/\\Omega\b/g, 'Ω')
+    .replace(/\\(?:to|rightarrow)/g, '→')
+    .replace(/\\leftrightarrow\b/g, '↔')
+    // Convert numeric subscripts R_{23} / R_1 -> R₂₃ / R₁
+    .replace(/\b([A-Za-z]+)_\{?(\d+)\}?/g, (_, sym, digits) => `${sym}${toSubDigits(digits)}`)
+    // Convert symbolic LaTeX subscripts I_{SC}, R_{eq}, R_L, V_{th}, I_N -> clean readable Isc, Req, RL, Vth, IN
+    .replace(/\b([A-Za-z])_\{([A-Za-z0-9]+)\}/g, (_, sym, sub) => {
+      const cleanSub = sub.toLowerCase() === 'sc' ? 'sc' : sub.toLowerCase() === 'oc' ? 'oc' : sub;
+      return `${sym}${cleanSub}`;
+    })
+    .replace(/\b([A-Za-z])_([A-Za-z]{1,4})\b/g, (_, sym, sub) => `${sym}${sub}`);
+}
+
 export function repairMermaidBlock(rawCode) {
   let code = (rawCode || '')
     .trim()
@@ -711,11 +747,12 @@ export function repairMermaidBlock(rawCode) {
     .replace(/```$/i, '')
     .trim();
 
-  // Strip KaTeX delimiters and HTML tags inside diagram text
+  // Strip KaTeX delimiters, HTML tags, and raw LaTeX subscript braces inside diagram text
   code = code.replace(/\$\$([^$]+)\$\$/g, (_, expr) => expr.trim());
   code = code.replace(/\$([^$\n]+)\$/g, (_, expr) => expr.trim());
   code = code.replace(/<br\s*\/?>/gi, ' ');
   code = code.replace(/<\/?(?:b|strong|i|em|code|span|sub|sup)>/gi, '');
+  code = formatMermaidMathLabels(code);
 
   // Quote unquoted flowchart/graph labels containing parentheses, colons, or brackets
   if (/^\s*(flowchart|graph)\b/i.test(code)) {

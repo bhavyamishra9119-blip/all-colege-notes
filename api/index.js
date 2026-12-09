@@ -878,19 +878,20 @@ Mode: ${mode === 'custom-notes' ? 'Custom Notes & Diagram Builder' : 'Interactiv
 CRITICAL FORMATTING RULES:
 1. MERMAID DIAGRAMS (\`\`\`mermaid):
    - Use \`\`\`mermaid code fences for flowcharts (\`flowchart TD\` or \`flowchart LR\`), \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`classDiagram\`, or \`erDiagram\`.
-   - ALWAYS quote node labels containing spaces, parentheses, brackets, or special chars: e.g. \`A["Input Voltage (V_in)"] --> B["Thevenin R_th"]\`.
+   - ALWAYS quote node labels containing spaces, parentheses, brackets, or special chars: e.g. \`A["Input Voltage (Vin)"] --> B["Thevenin Rth"]\`.
+   - NEVER use LaTeX underscores or curly braces inside Mermaid diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`Rth\` instead of \`I_{SC}\` or \`R_{eq}\`).
    - For \`mindmap\`, use pure indentation ONLY (never \`-->\` arrows or \`{}\` braces inside mindmap nodes).
    - NEVER put HTML tags like <br/> inside mindmap nodes or unquoted labels. Keep node IDs simple alphanumeric (A, B, N1, S1).
 2. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
    - Flows/trees/sequences/ERDs -> \`\`\`mermaid
    - Waveforms/math plots/bar-line data -> \`\`\`chart JSON (fields: title, xLabel, yLabel, preset ["sine"|"cosine"|"damped_sine"|"exponential_growth"|"exponential_decay"|"step"] or series, amplitude, cycles, markLines, footer)
-   - Right/impedance/power triangles -> \`\`\`schematic JSON ({"type":"right_triangle","title":"...","baseLabel":"...","heightLabel":"...","hypotenuseLabel":"...","angleLabel":"φ","footer":"..."})
-   - Physical hardware/circuits -> \`\`\`illustration JSON ({"prompt":"...","caption":"..."})
-   - NEVER write raw <svg> HTML code.
-3. KATEX MATH:
-   - ${includeMath ? 'Use $...$ for inline math and $$...$$ on its own line for display derivations/equations.' : 'Keep mathematical notation light and intuitive.'}
+   - Triangles & electrical circuits -> \`\`\`schematic JSON using type \`"right_triangle"\`, \`"norton_equivalent"\`, \`"thevenin_equivalent"\`, or \`"series_rlc"\`.
+   - NEVER output raw \`<svg>\` HTML or raw \`\`\`illustration prompt descriptions.
+3. KATEX MATH & TABLES:
+   - ${includeMath ? 'Use $...$ for inline math (including units inside $...$, e.g. $R_{23} = \\\\frac{24}{7}\\\\,\\Omega$) and $$...$$ ONLY on its own standalone blank line for display equations.' : 'Keep mathematical notation light and intuitive.'}
+   - ${includeTables ? 'Inside Markdown tables, limit to 3–4 compact columns and NEVER use raw `||` inside cells (always write `$I_N \\\\parallel R_N$`).' : ''}
 4. STRUCTURE:
-   - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}`;
+   - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}\`;
 
   const scopeRules = {
     'academic': 'Source Focus: Academic & Research Rigor — emphasize formal theorems, peer-reviewed terminology, mathematical proofs, and standard textbook formulations.',
@@ -2179,6 +2180,22 @@ router.post('/generate-diagram-image', postRateLimiter, async (req, res) => {
           return res.json({ imageUrl: `data:image/png;base64,${b64}` });
         }
       }
+    }
+
+    // Free Pollinations Flux fallback so non-schematic illustrations still produce a real raster diagram
+    try {
+      const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(engineeredPrompt)}?width=960&height=560&nologo=true&model=flux`;
+      const pRes = await fetch(pollUrl, { signal: AbortSignal.timeout(20000) });
+      const contentType = pRes.headers.get('content-type') || '';
+      if (pRes.ok && contentType.startsWith('image/')) {
+        const arrBuf = await pRes.arrayBuffer();
+        if (arrBuf.byteLength > 1000) {
+          const b64 = Buffer.from(arrBuf).toString('base64');
+          return res.json({ imageUrl: `data:${contentType.split(';')[0]};base64,${b64}` });
+        }
+      }
+    } catch {
+      // Fall through cleanly if Pollinations times out
     }
 
     return res.status(503).json({ error: 'Image generation provider not configured' });
