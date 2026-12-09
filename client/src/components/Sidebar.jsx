@@ -88,7 +88,6 @@ export default function Sidebar({
           {!isCollapsed && (
             <div className="brand-text">
               <h1>CAMPUS NOTES</h1>
-              <span>YEAR & SEMESTER HUB</span>
             </div>
           )}
 
@@ -131,9 +130,6 @@ export default function Sidebar({
            Renders the 6 tabs with active glow indicators
            ----------------------------------------------------------------- */}
         <nav className="nav-menu">
-          <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: 'var(--text-dim)', letterSpacing: '1px', padding: '0 8px 6px' }}>
-            {isSuperAdmin ? 'Academic & Admin • 5 Portals' : 'Academic Sections • 4 Portals'}
-          </div>
           {navSections.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -188,13 +184,6 @@ export default function Sidebar({
               </div>
             </button>
           )}
-          <div className="live-auditorium-status">
-            <div className="pulse-dot" />
-            <div>
-              <div style={{ color: 'var(--text-main)', fontWeight: 600, fontSize: '0.82rem' }}>Academic Portal Active</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>Semester 1 & 2 Core Curriculum Ready</div>
-            </div>
-          </div>
         </div>
       </aside>
     </>
