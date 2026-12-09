@@ -142,7 +142,7 @@ $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
 
 5. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
 NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately. Choose the exact visual engine that fits the concept:
-1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (\`flowchart TD\` preferred). Always quote node labels (2–5 words max) and edge labels (1–3 words max), with zero KaTeX or HTML inside diagrams.
+1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (\`flowchart TD\` preferred). Quote node labels (2–5 words max) and edge labels (1–3 words max), with zero KaTeX or HTML inside diagrams. For \`mindmap\`, use pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
 2. WAVEFORMS, MATH PLOTS, FUNCTION GRAPHS, BAR/LINE DATA -> Use \`\`\`chart JSON:
 \`\`\`chart
 {
@@ -192,7 +192,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
 - Verify every mathematical step, code trace, and technical claim before replying; never fabricate references or guess. If sources conflict or data is uncertain, explain the discrepancy directly.
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces), block \`$$...$$\` on separate lines, never \`\\(...\\)\` or \`\\[...\\]\`, escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
-- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and 1–3 word edge labels, a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns.
+- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and 1–3 word edge labels (if using \`mindmap\`, use pure indentation only—never \`-->\` arrows or \`{}\` braces), a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns.
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 
@@ -498,12 +498,48 @@ export function sanitizeStreamingNote(partialText, { visualPercent = 50 } = {}) 
 // ----------------------------------------------------------------------------
 // 7. CRASH-PROOF MERMAID RENDER HELPER
 // ----------------------------------------------------------------------------
+function cleanupOrphanedMermaidDom(elementId) {
+  if (typeof document === 'undefined' || !elementId) return;
+  document.getElementById(`d${elementId}`)?.remove();
+  document.getElementById(elementId)?.remove();
+}
+
 export async function safeRenderMermaid(mermaidInstance, elementId, rawCode) {
   const repaired = repairMermaidBlock(rawCode);
   try {
     const { svg } = await mermaidInstance.render(elementId, repaired);
+    cleanupOrphanedMermaidDom(elementId);
     return { ok: true, svg, repairedCode: repaired };
   } catch (err) {
+    cleanupOrphanedMermaidDom(elementId);
+    // Secondary defensive retry for mindmap blocks: strip all delimiter punctuation to guarantee clean visual tree
+    if (/^\s*mindmap\b/i.test(repaired)) {
+      const strippedMindmap = repaired
+        .split('\n')
+        .map((line, idx) => {
+          if (idx === 0 || /^\s*%%/.test(line) || !line.trim()) return line;
+          const indent = line.match(/^\s*/)?.[0] || '';
+          const cleanText = line
+            .trim()
+            .replace(/^([A-Za-z0-9_-]+)\s*(?:\(\(|\(\[|\{\{|\[|\()\s*"?(.*?)"?\s*(?:\)\)|\]\)|\}\}|\]|\))$/, '$2')
+            .replace(/["`(){}[\]]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          return cleanText ? `${indent}["${cleanText}"]` : '';
+        })
+        .filter(Boolean)
+        .join('\n');
+
+      try {
+        const retryId = `${elementId}-retry`;
+        const { svg } = await mermaidInstance.render(retryId, strippedMindmap);
+        cleanupOrphanedMermaidDom(retryId);
+        return { ok: true, svg, repairedCode: strippedMindmap };
+      } catch {
+        cleanupOrphanedMermaidDom(`${elementId}-retry`);
+      }
+    }
+
     const escaped = repaired
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -711,6 +747,50 @@ export function repairMermaidBlock(rawCode) {
             return full;
           }
         );
+      })
+      .join('\n');
+  }
+
+  // Sanitize Mermaid mindmap blocks: strip flowchart edge lines, clean braces, and quote node labels
+  if (/^\s*mindmap\b/i.test(code)) {
+    const cleanMindmapLabel = (txt) =>
+      String(txt || '')
+        .replace(/_\{([^}]+)\}/g, '_$1')
+        .replace(/\^\{([^}]+)\}/g, '^$1')
+        .replace(/[{}]/g, '')
+        .replace(/"/g, "'")
+        .replace(/`/g, "'")
+        .trim();
+
+    return code
+      .split('\n')
+      .filter((line) => !/^\s*[A-Za-z0-9_-]+\s*(?:-->|-.->|==>|---|--)\s*[A-Za-z0-9_-]+.*$/.test(line))
+      .map((line, idx) => {
+        if (idx === 0 || /^\s*%%/.test(line) || !line.trim()) return line;
+        const indent = line.match(/^\s*/)?.[0] || '';
+        const body = line.trim();
+
+        const doubleParen = body.match(/^([A-Za-z0-9_-]*)\(\((.+?)\)\)$/);
+        if (doubleParen) {
+          const inner = doubleParen[2].replace(/^"|"$/g, '');
+          return `${indent}${doubleParen[1]}(("${cleanMindmapLabel(inner)}"))`;
+        }
+        const hex = body.match(/^([A-Za-z0-9_-]*)\{\{(.+?)\}\}$/);
+        if (hex) {
+          const inner = hex[2].replace(/^"|"$/g, '');
+          return `${indent}${hex[1]}{{"${cleanMindmapLabel(inner)}"}}`;
+        }
+        const bracket = body.match(/^([A-Za-z0-9_-]*)\[(.+?)\]$/);
+        if (bracket) {
+          const inner = bracket[2].replace(/^"|"$/g, '');
+          return `${indent}${bracket[1]}["${cleanMindmapLabel(inner)}"]`;
+        }
+        const paren = body.match(/^([A-Za-z0-9_-]*)\((.+?)\)$/);
+        if (paren) {
+          const inner = paren[2].replace(/^"|"$/g, '');
+          return `${indent}${paren[1]}("${cleanMindmapLabel(inner)}")`;
+        }
+        return `${indent}${cleanMindmapLabel(body)}`;
       })
       .join('\n');
   }

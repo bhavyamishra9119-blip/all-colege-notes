@@ -464,43 +464,62 @@ router.post('/auth/login', postRateLimiter, async (req, res) => {
 });
 
 // Cloud-Synced Saved AI Notes for Signed-In Students
+const memoryUserNotesCache = new Map();
+
 router.get('/user/notes', requireAuthenticatedUser, async (req, res) => {
+  const username = req.authUser.username;
   if (!supabaseStore.isSupabaseConfigured()) {
-    return res.json({ success: true, notes: [] });
+    return res.json({ success: true, notes: memoryUserNotesCache.get(username) || [], synced: false });
   }
   try {
-    const notes = await supabaseStore.getUserCloudNotes(req.authUser.username);
-    return res.json({ success: true, notes });
+    const notes = await supabaseStore.getUserCloudNotes(username);
+    return res.json({ success: true, notes, synced: true });
   } catch (err) {
-    return res.status(500).json({ error: 'Failed to load cloud notes', message: err.message });
+    console.warn('Supabase getUserCloudNotes fallback:', err.message);
+    return res.json({
+      success: true,
+      notes: memoryUserNotesCache.get(username) || [],
+      synced: false
+    });
   }
 });
 
 router.post('/user/notes', requireAuthenticatedUser, postRateLimiter, async (req, res) => {
+  const username = req.authUser.username;
   const note = req.body || {};
   if (!note.content || !String(note.content).trim()) {
     return res.status(400).json({ error: 'Note content is required.' });
   }
+  const existing = memoryUserNotesCache.get(username) || [];
+  const nextLocal = [note, ...existing.filter((n) => n.id !== note.id)].slice(0, 60);
+  memoryUserNotesCache.set(username, nextLocal);
+
   if (!supabaseStore.isSupabaseConfigured()) {
     return res.json({ success: true, note, synced: false });
   }
   try {
-    const saved = await supabaseStore.saveUserCloudNote(req.authUser.username, note);
+    const saved = await supabaseStore.saveUserCloudNote(username, note);
     return res.json({ success: true, note: saved, synced: true });
   } catch (err) {
-    return res.status(500).json({ error: 'Failed to sync note', message: err.message });
+    console.warn('Supabase saveUserCloudNote fallback:', err.message);
+    return res.json({ success: true, note, synced: false });
   }
 });
 
 router.delete('/user/notes/:id', requireAuthenticatedUser, async (req, res) => {
+  const username = req.authUser.username;
+  const existing = memoryUserNotesCache.get(username) || [];
+  memoryUserNotesCache.set(username, existing.filter((n) => n.id !== req.params.id));
+
   if (!supabaseStore.isSupabaseConfigured()) {
-    return res.json({ success: true });
+    return res.json({ success: true, synced: false });
   }
   try {
-    await supabaseStore.deleteUserCloudNote(req.authUser.username, req.params.id);
-    return res.json({ success: true });
+    await supabaseStore.deleteUserCloudNote(username, req.params.id);
+    return res.json({ success: true, synced: true });
   } catch (err) {
-    return res.status(500).json({ error: 'Failed to delete synced note', message: err.message });
+    console.warn('Supabase deleteUserCloudNote fallback:', err.message);
+    return res.json({ success: true, synced: false });
   }
 });
 
@@ -860,6 +879,7 @@ CRITICAL FORMATTING RULES:
 1. MERMAID DIAGRAMS (\`\`\`mermaid):
    - Use \`\`\`mermaid code fences for flowcharts (\`flowchart TD\` or \`flowchart LR\`), \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`classDiagram\`, or \`erDiagram\`.
    - ALWAYS quote node labels containing spaces, parentheses, brackets, or special chars: e.g. \`A["Input Voltage (V_in)"] --> B["Thevenin R_th"]\`.
+   - For \`mindmap\`, use pure indentation ONLY (never \`-->\` arrows or \`{}\` braces inside mindmap nodes).
    - NEVER put HTML tags like <br/> inside mindmap nodes or unquoted labels. Keep node IDs simple alphanumeric (A, B, N1, S1).
 2. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
    - Flows/trees/sequences/ERDs -> \`\`\`mermaid
@@ -1150,18 +1170,39 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
     req.on('close', () => upstreamCtrl.abort());
     const timeout = setTimeout(() => upstreamCtrl.abort(), 55000);
 
-    const upstreamRes = await fetch(upstreamUrl, {
+    let upstreamRes = await fetch(upstreamUrl, {
       method: 'POST',
       headers: upstreamHeaders,
       signal: upstreamCtrl.signal,
       body: JSON.stringify(upstreamPayload)
     });
+
+    // If direct server GEMINI_API_KEY / GROQ_API_KEY fails, transparently retry via Bhavya AI Gateway
+    if ((!upstreamRes.ok || !upstreamRes.body) && !customApiKey) {
+      let gatewayFallbackUrl = '';
+      if (provider === 'gemini' && GEMINI_API_KEY) {
+        const endpointModel = model === 'gemini-2.5-pro' ? 'gemini-2.5-pro' : 'gemini-2.5-flash';
+        gatewayFallbackUrl = `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse`;
+      } else if (provider === 'groq' && GROQ_API_KEY) {
+        gatewayFallbackUrl = `${BHAVYA_AI_GATEWAY}/api/groq/openai/v1/chat/completions`;
+      }
+      if (gatewayFallbackUrl) {
+        upstreamRes = await fetch(gatewayFallbackUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: upstreamCtrl.signal,
+          body: JSON.stringify(upstreamPayload)
+        });
+      }
+    }
     clearTimeout(timeout);
 
     if (!upstreamRes.ok || !upstreamRes.body) {
       const errText = await upstreamRes.text().catch(() => '');
-      return res.status(upstreamRes.status || 502).json({
+      return res.status(502).json({
         error: `${provider} upstream HTTP ${upstreamRes.status}`,
+        code: 'UPSTREAM_ERROR',
+        upstreamStatus: upstreamRes.status,
         details: errText.slice(0, 200)
       });
     }

@@ -668,7 +668,9 @@ export async function generateWithBhavyaAI({
   addFallback({ type: 'openai', provider: 'groq', model: 'openai/gpt-oss-120b', key: customKeys.groq });
   addFallback({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });
   addFallback({ type: 'openai', provider: 'nvidia', model: 'nvidia/nemotron-3.5-lightning-30b-a3b', key: '' });
-  addFallback({ type: 'openai', provider: 'openrouter', model: 'openrouter/free', key: customKeys.openrouter });
+  if (customKeys.openrouter) {
+    addFallback({ type: 'openai', provider: 'openrouter', model: 'openrouter/free', key: customKeys.openrouter });
+  }
 
   let lastError = null;
   let bestPartialResult = null;

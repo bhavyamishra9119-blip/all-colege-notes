@@ -1814,6 +1814,15 @@ body.theme-light .nav-item.active {
   font-size: 0.74rem;
   font-weight: 800;
   color: #00f0ff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ai-diagram-badge svg {
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  flex-shrink: 0;
 }
 
 .ai-diagram-card.paper .ai-diagram-badge {
@@ -1822,12 +1831,16 @@ body.theme-light .nav-item.active {
 
 .ai-diagram-actions {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .ai-diagram-actions button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   padding: 4px 8px;
   border-radius: 6px;
@@ -1836,7 +1849,17 @@ body.theme-light .nav-item.active {
   color: #e2e8f0;
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: auto !important;
   cursor: pointer;
+}
+
+.ai-diagram-actions button svg {
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  flex-shrink: 0;
 }
 
 .ai-diagram-card.paper .ai-diagram-actions button {

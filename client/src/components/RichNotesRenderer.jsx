@@ -24,6 +24,7 @@ async function getMermaid(paperMode = false) {
   if (mermaidThemeInitialized !== targetTheme) {
     mermaid.initialize({
       startOnLoad: false,
+      suppressErrorRendering: true,
       theme: targetTheme,
       securityLevel: 'strict',
       fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -45,6 +46,10 @@ async function getMermaid(paperMode = false) {
         messageMargin: 40,
         wrap: true,
         wrapPadding: 12
+      },
+      mindmap: {
+        useMaxWidth: false,
+        padding: 16
       },
       state: {
         useMaxWidth: false

@@ -21,16 +21,35 @@ export function fixAllBrokenSvgs(containerEl) {
     wrap.appendChild(table);
   });
 
-  // 2. Repair every raw <svg> (skip KaTeX, Mermaid internal SVGs, and deterministic SmartDiagram SVGs)
+  // 2. Repair every raw <svg> diagram (skip UI icons, KaTeX, Mermaid internal SVGs, and deterministic SmartDiagram SVGs)
   containerEl.querySelectorAll('svg').forEach((svg) => {
+    const attrW = parseFloat(svg.getAttribute('width') || '');
+    const attrH = parseFloat(svg.getAttribute('height') || '');
+    const isSmallAttrIcon =
+      (Number.isFinite(attrW) && attrW > 0 && attrW <= 32) ||
+      (Number.isFinite(attrH) && attrH > 0 && attrH <= 32);
+
     if (
       svg.dataset.svgFixed === 'true' ||
       svg.dataset.smartDiagram === 'true' ||
+      svg.dataset.uiIcon === 'true' ||
+      isSmallAttrIcon ||
+      svg.classList.contains('lucide') ||
+      svg.classList.contains('katex-svg') ||
+      svg.closest('.ai-diagram-header') ||
+      svg.closest('.ai-diagram-actions') ||
+      svg.closest('.ai-diagram-modal-bar') ||
+      svg.closest('.ai-diagram-badge') ||
+      svg.closest('button, a, .ai-source-chip') ||
       svg.closest('.katex') ||
       svg.closest('.mermaid-scroll-wrap') ||
-      svg.closest('.is-mermaid') ||
-      svg.classList.contains('katex-svg')
+      svg.closest('.is-mermaid')
     ) {
+      return;
+    }
+
+    const domRect = svg.getBoundingClientRect();
+    if (domRect.width > 0 && domRect.height > 0 && Math.max(domRect.width, domRect.height) <= 44) {
       return;
     }
 

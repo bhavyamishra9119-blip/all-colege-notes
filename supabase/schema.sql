@@ -148,3 +148,9 @@ create policy "Deny direct client access visitor_logs"
   to anon, authenticated
   using (false)
   with check (false);
+
+-- Explicit role grants so service_role backend REST calls never hit SQLSTATE 42501
+grant usage on schema public to anon, authenticated, service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant select on public.system_controls, public.community_doubts to anon, authenticated;
