@@ -1138,7 +1138,10 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
         groq: customApiKey ? 'https://api.groq.com/openai/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/groq/openai/v1/chat/completions`,
         mistral: customApiKey ? 'https://api.mistral.ai/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/mistral/v1/chat/completions`,
         nvidia: customApiKey ? 'https://integrate.api.nvidia.com/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/nvidia/chat/completions`,
-        openrouter: customApiKey ? 'https://openrouter.ai/api/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/openrouter/api/v1/chat/completions`
+        openrouter: customApiKey ? 'https://openrouter.ai/api/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/openrouter/api/v1/chat/completions`,
+        cohere: customApiKey ? 'https://api.cohere.com/v2/chat' : `${BHAVYA_AI_GATEWAY}/api/cohere/v2/chat`,
+        zenmux: customApiKey ? 'https://zenmux.ai/api/v1/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/zenmux/api/v1/chat/completions`,
+        github: customApiKey ? 'https://models.inference.ai.azure.com/chat/completions' : `${BHAVYA_AI_GATEWAY}/api/github/chat/completions`
       };
       upstreamUrl = routeMap[provider];
       if (!upstreamUrl) {
@@ -1154,9 +1157,12 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
         upstreamHeaders['HTTP-Referer'] = 'https://all-colege-notes.vercel.app';
         upstreamHeaders['X-Title'] = 'All College Notes - Bhavya AI';
       }
-      const effectiveModel = (provider === 'groq' && !customApiKey && model === 'llama-3.3-70b-versatile')
+      let effectiveModel = (provider === 'groq' && !customApiKey && model === 'llama-3.3-70b-versatile')
         ? 'qwen/qwen3.8-27b'
-        : model;
+        : String(model || '');
+      if (provider === 'github' && effectiveModel.startsWith('github/')) {
+        effectiveModel = effectiveModel.replace(/^github\//, '');
+      }
       const maxAllowed = provider === 'groq' ? 5800 : 8000;
       upstreamPayload = {
         model: effectiveModel,
@@ -1176,14 +1182,25 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
 
     const upstreamCtrl = new AbortController();
     req.on('close', () => upstreamCtrl.abort());
-    const timeout = setTimeout(() => upstreamCtrl.abort(), 55000);
+    // Fail fast (14s) if upstream provider hangs before returning headers so client cascades to fallback cleanly
+    let headerTimedOut = false;
+    const headerTimeout = setTimeout(() => {
+      headerTimedOut = true;
+      upstreamCtrl.abort();
+    }, 14000);
+    const totalTimeout = setTimeout(() => upstreamCtrl.abort(), 55000);
 
-    let upstreamRes = await fetch(upstreamUrl, {
-      method: 'POST',
-      headers: upstreamHeaders,
-      signal: upstreamCtrl.signal,
-      body: JSON.stringify(upstreamPayload)
-    });
+    let upstreamRes;
+    try {
+      upstreamRes = await fetch(upstreamUrl, {
+        method: 'POST',
+        headers: upstreamHeaders,
+        signal: upstreamCtrl.signal,
+        body: JSON.stringify(upstreamPayload)
+      });
+    } finally {
+      clearTimeout(headerTimeout);
+    }
 
     // If direct server GEMINI_API_KEY / GROQ_API_KEY fails, transparently retry via Bhavya AI Gateway
     if ((!upstreamRes.ok || !upstreamRes.body) && !customApiKey) {
@@ -1202,9 +1219,9 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
         });
       }
     }
-    clearTimeout(timeout);
 
     if (!upstreamRes.ok || !upstreamRes.body) {
+      clearTimeout(totalTimeout);
       const errText = await upstreamRes.text().catch(() => '');
       return res.status(502).json({
         error: `${provider} upstream HTTP ${upstreamRes.status}`,
@@ -1215,7 +1232,11 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
     }
 
     const updatedQuota = await gate.consume();
-    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    const upstreamCT = (upstreamRes.headers.get('content-type') || '').toLowerCase();
+    res.setHeader(
+      'Content-Type',
+      upstreamCT.includes('text/plain') ? 'text/plain; charset=utf-8' : 'text/event-stream; charset=utf-8'
+    );
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('X-Accel-Buffering', 'no');
     if (updatedQuota) {
@@ -1231,9 +1252,16 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
       if (done) break;
       res.write(Buffer.from(value));
     }
+    clearTimeout(totalTimeout);
     return res.end();
   } catch (err) {
-    if (err.name === 'AbortError') return res.end();
+    if (typeof totalTimeout !== 'undefined') clearTimeout(totalTimeout);
+    if (err.name === 'AbortError') {
+      if (!res.headersSent) {
+        return res.status(504).json({ error: 'Upstream provider timed out (cascading to fallback)', code: 'UPSTREAM_TIMEOUT' });
+      }
+      return res.end();
+    }
     if (!res.headersSent) {
       return res.status(502).json({ error: 'AI Stream Relay Error', message: err.message });
     }

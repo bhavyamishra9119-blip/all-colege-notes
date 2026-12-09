@@ -27,14 +27,20 @@ import {
 export const BHAVYA_ASSISTANT_ORIGIN = 'https://bhavyas-ai-assistant.vercel.app';
 
 export const AI_MODELS = [
-  { id: 'auto', label: 'Auto (Bhavya Smart Router)', badge: 'Recommended', provider: 'auto' },
-  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', badge: 'Fast + Visual', provider: 'gemini' },
-  { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash', badge: 'Next-Gen Deep', provider: 'gemini' },
-  { id: 'groq::openai/gpt-oss-120b', label: 'Groq GPT-OSS 120B', badge: 'Ultra Fast', provider: 'groq' },
-  { id: 'groq::qwen/qwen3.8-27b', label: 'Qwen 3.8 27B (Groq)', badge: 'Math & Logic', provider: 'groq' },
-  { id: 'groq::openai/gpt-oss-20b', label: 'Groq GPT-OSS 20B', badge: 'Instant Cram', provider: 'groq' },
-  { id: 'mistral::codestral-latest', label: 'Mistral Codestral', badge: 'Code & CS', provider: 'mistral' },
-  { id: 'nvidia::nvidia/nemotron-3.5-lightning-30b-a3b', label: 'NVIDIA NIM Nemotron', badge: 'GPU Burst', provider: 'nvidia' }
+  { id: 'auto', label: 'Auto (Bhavya Smart Router)', badge: 'Recommended • 8-Provider Cascade', provider: 'auto' },
+  { id: 'gemini-3-flash-preview', label: '#1 Gemini 3 Flash', badge: 'Best Visuals & Depth', provider: 'gemini' },
+  { id: 'nvidia::nvidia/nemotron-3-ultra-550b-a55b', label: '#2 NVIDIA Nemotron Ultra 550B', badge: 'Deep STEM Reasoning', provider: 'nvidia' },
+  { id: 'groq::openai/gpt-oss-120b', label: '#3 Groq GPT-OSS 120B', badge: 'Ultra Fast Full Notes', provider: 'groq' },
+  { id: 'gemini-2.5-flash', label: '#4 Gemini 2.5 Flash', badge: 'Fast All-Rounder', provider: 'gemini' },
+  { id: 'groq::qwen/qwen3.8-27b', label: '#5 Qwen 3.8 27B (Groq)', badge: 'Math & Derivations', provider: 'groq' },
+  { id: 'cohere::command-r-plus-08-2024', label: '#6 Cohere Command R+', badge: 'Text-Heavy Prose', provider: 'cohere' },
+  { id: 'mistral::codestral-latest', label: '#7 Mistral Codestral', badge: 'Code & Lab Guide', provider: 'mistral' },
+  { id: 'github::gpt-4o-mini', label: '#8 GitHub GPT-4o Mini', badge: 'Balanced Notes', provider: 'github' },
+  { id: 'nvidia::nvidia/nemotron-3.5-lightning-30b-a3b', label: '#9 NVIDIA Nemotron 30B', badge: 'GPU Burst', provider: 'nvidia' },
+  { id: 'github::Phi-4', label: '#10 GitHub Phi-4', badge: 'Compact STEM Logic', provider: 'github' },
+  { id: 'groq::openai/gpt-oss-20b', label: '#11 Groq GPT-OSS 20B', badge: 'Instant Cram', provider: 'groq' },
+  { id: 'zenmux::z-ai/glm-4.7-flash-free', label: '#12 ZenMux GLM 4.7 Flash', badge: 'Overflow Free', provider: 'zenmux' },
+  { id: 'openrouter::openrouter/free', label: '#13 OpenRouter Free', badge: 'BYO Key Overflow', provider: 'openrouter' }
 ];
 
 export const NOTE_DOMAIN_SCOPES = [
@@ -398,12 +404,15 @@ async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, api
 
   const decoder = new TextDecoder();
   let buffer = '';
+  let rawAll = '';
   let fullText = '';
 
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    buffer += decoder.decode(value, { stream: true });
+    const chunk = decoder.decode(value, { stream: true });
+    rawAll += chunk;
+    buffer += chunk;
     const lines = buffer.split('\n');
     buffer = lines.pop() || '';
 
@@ -427,19 +436,39 @@ async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, api
     }
   }
 
+  // Gateway fallback: some Gemini endpoints return JSON array instead of SSE lines
+  if (!fullText.trim() && rawAll.trim().startsWith('[')) {
+    try {
+      const arr = JSON.parse(rawAll.trim());
+      if (Array.isArray(arr)) {
+        for (const item of arr) {
+          for (const part of item?.candidates?.[0]?.content?.parts || []) {
+            if (part.text) fullText += part.text;
+          }
+        }
+        if (fullText.trim()) onChunk?.(fullText.trim());
+      }
+    } catch {
+      // Ignore malformed JSON array
+    }
+  }
+
   if (!fullText.trim()) throw new Error('Empty Gemini stream output');
   return { content: fullText.trim(), model: `Bhavya AI • ${endpointModel}` };
 }
 
 /**
- * Streams SSE tokens from OpenAI-compatible providers: directly for personal keys or via authenticated /api/ai/stream gate for shared quota.
+ * Streams SSE tokens from OpenAI-compatible, Cohere v2, or GitHub plain-stream providers.
  */
 async function streamOpenAICompatibleResponse({ provider, modelName, systemPrompt, messages, apiKey, apiParams = {}, signal, onChunk }) {
   const directEndpointMap = {
     groq: 'https://api.groq.com/openai/v1/chat/completions',
     mistral: 'https://api.mistral.ai/v1/chat/completions',
     nvidia: 'https://integrate.api.nvidia.com/v1/chat/completions',
-    openrouter: 'https://openrouter.ai/api/v1/chat/completions'
+    openrouter: 'https://openrouter.ai/api/v1/chat/completions',
+    cohere: 'https://api.cohere.com/v2/chat',
+    zenmux: 'https://zenmux.ai/api/v1/chat/completions',
+    github: 'https://models.inference.ai.azure.com/chat/completions'
   };
   if (!directEndpointMap[provider]) throw new Error(`Unsupported provider ${provider}`);
 
@@ -458,13 +487,13 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
     headers['Authorization'] = `Bearer ${authToken}`;
   }
 
-  // Groq free tier has an 8,000 TPM ceiling (input + output); clamp safely when routing to Groq
   const maxAllowed = provider === 'groq' ? 5800 : 8000;
   const effectiveMaxTokens = Math.min(maxAllowed, Math.max(1800, apiParams.max_tokens || 6144));
+  const cleanModel = provider === 'github' ? String(modelName).replace(/^github\//, '') : modelName;
 
   const requestBody = isPersonalKey
     ? {
-        model: modelName,
+        model: cleanModel,
         messages: [
           { role: 'system', content: systemPrompt },
           ...messages.map((m) => ({
@@ -479,7 +508,7 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
       }
     : {
         provider,
-        model: modelName,
+        model: cleanModel,
         systemPrompt,
         messages,
         apiParams: { ...apiParams, max_tokens: effectiveMaxTokens }
@@ -500,6 +529,8 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
   const reader = res.body?.getReader();
   if (!reader) throw new Error('ReadableStream not supported');
 
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  const isPlainTextStream = ct.includes('text/plain') || provider === 'github';
   const decoder = new TextDecoder();
   let buffer = '';
   let fullText = '';
@@ -507,7 +538,15 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    buffer += decoder.decode(value, { stream: true });
+    const chunk = decoder.decode(value, { stream: true });
+
+    if (isPlainTextStream && !chunk.includes('data:')) {
+      fullText += chunk;
+      onChunk?.(fullText);
+      continue;
+    }
+
+    buffer += chunk;
     const lines = buffer.split('\n');
     buffer = lines.pop() || '';
 
@@ -518,7 +557,12 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
       if (!payload || payload === '[DONE]') continue;
       try {
         const parsed = JSON.parse(payload);
-        const delta = parsed.choices?.[0]?.delta?.content;
+        // OpenAI / Groq / NVIDIA / Mistral / ZenMux / OpenRouter delta
+        let delta = parsed.choices?.[0]?.delta?.content;
+        // Cohere v2 SSE delta
+        if (!delta && (parsed.type === 'content-delta' || parsed.delta?.message)) {
+          delta = parsed.delta?.message?.content?.text || parsed.delta?.text || '';
+        }
         if (delta) {
           fullText += delta;
           onChunk?.(fullText);
@@ -529,8 +573,13 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
     }
   }
 
+  if (buffer.trim() && isPlainTextStream && !buffer.includes('data:')) {
+    fullText += buffer;
+    onChunk?.(fullText);
+  }
+
   if (!fullText.trim()) throw new Error(`Empty ${provider} stream output`);
-  return { content: fullText.trim(), model: `Bhavya AI • ${modelName}` };
+  return { content: fullText.trim(), model: `Bhavya AI • ${cleanModel}` };
 }
 
 /**
@@ -645,44 +694,56 @@ export async function generateWithBhavyaAI({
       }
     : undefined;
 
-  // Build ordered attempt chain based on selected model (all verified live HTTP 200)
+  // Build ranked multi-provider attempt & load-transfer cascade across ALL 8 providers
   const attempts = [];
-  if (modelId === 'gemini-3-flash-preview' || modelId === 'gemini-2.5-pro') {
-    if (customKeys.gemini && modelId === 'gemini-2.5-pro') {
-      attempts.push({ type: 'gemini', model: 'gemini-2.5-pro', key: customKeys.gemini });
-    }
-    attempts.push({ type: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
-    attempts.push({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
-  } else if (modelId === 'gemini-2.5-flash') {
-    attempts.push({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
-    attempts.push({ type: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
-  } else if (modelId.startsWith('groq::')) {
-    const rawGroqModel = modelId.replace('groq::', '');
-    const resolvedGroq = rawGroqModel === 'llama-3.3-70b-versatile' ? 'qwen/qwen3.8-27b' : rawGroqModel;
-    attempts.push({ type: 'openai', provider: 'groq', model: resolvedGroq, key: customKeys.groq });
-  } else if (modelId.startsWith('mistral::')) {
-    attempts.push({ type: 'openai', provider: 'mistral', model: modelId.replace('mistral::', ''), key: '' });
-  } else if (modelId.startsWith('nvidia::')) {
-    attempts.push({ type: 'openai', provider: 'nvidia', model: modelId.replace('nvidia::', ''), key: '' });
-  } else if (modelId.startsWith('openrouter::')) {
-    attempts.push({ type: 'openai', provider: 'openrouter', model: modelId.replace('openrouter::', ''), key: customKeys.openrouter });
-  } else {
-    attempts.push({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
-    attempts.push({ type: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
-  }
-
-  // Always append automatic failover tiers if not already listed
-  const addFallback = (entry) => {
+  const addAttempt = (entry) => {
     const exists = attempts.some((a) => a.type === entry.type && a.provider === entry.provider && a.model === entry.model);
     if (!exists) attempts.push(entry);
   };
-  addFallback({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
-  addFallback({ type: 'openai', provider: 'groq', model: 'openai/gpt-oss-120b', key: customKeys.groq });
-  addFallback({ type: 'openai', provider: 'groq', model: 'qwen/qwen3.8-27b', key: customKeys.groq });
-  addFallback({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });
-  addFallback({ type: 'openai', provider: 'nvidia', model: 'nvidia/nemotron-3.5-lightning-30b-a3b', key: '' });
+
+  if (modelId === 'gemini-3-flash-preview' || modelId === 'gemini-2.5-pro') {
+    if (customKeys.gemini && modelId === 'gemini-2.5-pro') {
+      addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-pro', key: customKeys.gemini });
+    }
+    addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
+  } else if (modelId === 'gemini-2.5-flash') {
+    addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
+  } else if (modelId.startsWith('groq::')) {
+    const rawGroqModel = modelId.replace('groq::', '');
+    const resolvedGroq = rawGroqModel === 'llama-3.3-70b-versatile' ? 'qwen/qwen3.8-27b' : rawGroqModel;
+    addAttempt({ type: 'openai', provider: 'groq', model: resolvedGroq, key: customKeys.groq });
+  } else if (modelId.startsWith('mistral::')) {
+    addAttempt({ type: 'openai', provider: 'mistral', model: modelId.replace('mistral::', ''), key: '' });
+  } else if (modelId.startsWith('nvidia::')) {
+    addAttempt({ type: 'openai', provider: 'nvidia', model: modelId.replace('nvidia::', ''), key: '' });
+  } else if (modelId.startsWith('cohere::')) {
+    addAttempt({ type: 'openai', provider: 'cohere', model: modelId.replace('cohere::', ''), key: '' });
+  } else if (modelId.startsWith('github::')) {
+    addAttempt({ type: 'openai', provider: 'github', model: modelId.replace('github::', ''), key: '' });
+  } else if (modelId.startsWith('zenmux::')) {
+    addAttempt({ type: 'openai', provider: 'zenmux', model: modelId.replace('zenmux::', ''), key: '' });
+  } else if (modelId.startsWith('openrouter::')) {
+    addAttempt({ type: 'openai', provider: 'openrouter', model: modelId.replace('openrouter::', ''), key: customKeys.openrouter });
+  }
+
+  // Ranked 8-provider automatic load-transfer cascade (if primary fails, transfers down rank order):
+  if (options.noteStyle === 'code-lab') {
+    addAttempt({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });
+  }
+  addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
+  addAttempt({ type: 'openai', provider: 'nvidia', model: 'nvidia/nemotron-3-ultra-550b-a55b', key: '' });
+  addAttempt({ type: 'openai', provider: 'groq', model: 'openai/gpt-oss-120b', key: customKeys.groq });
+  addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
+  addAttempt({ type: 'openai', provider: 'groq', model: 'qwen/qwen3.8-27b', key: customKeys.groq });
+  addAttempt({ type: 'openai', provider: 'cohere', model: 'command-r-plus-08-2024', key: '' });
+  addAttempt({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });
+  addAttempt({ type: 'openai', provider: 'github', model: 'gpt-4o-mini', key: '' });
+  addAttempt({ type: 'openai', provider: 'nvidia', model: 'nvidia/nemotron-3.5-lightning-30b-a3b', key: '' });
+  addAttempt({ type: 'openai', provider: 'github', model: 'Phi-4', key: '' });
+  addAttempt({ type: 'openai', provider: 'groq', model: 'openai/gpt-oss-20b', key: customKeys.groq });
+  addAttempt({ type: 'openai', provider: 'zenmux', model: 'z-ai/glm-4.7-flash-free', key: '' });
   if (customKeys.openrouter) {
-    addFallback({ type: 'openai', provider: 'openrouter', model: 'openrouter/free', key: customKeys.openrouter });
+    addAttempt({ type: 'openai', provider: 'openrouter', model: 'openrouter/free', key: customKeys.openrouter });
   }
 
   let lastError = null;
