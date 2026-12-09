@@ -10,7 +10,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Sidebar from './components/Sidebar';
-import NowShowing from './components/NowShowing';
+import NowShowing, { isSubjectCardActive } from './components/NowShowing';
 const SensoryLab = React.lazy(() => import('./components/SensoryLab'));
 const Theaters = React.lazy(() => import('./components/Theaters'));
 const ExpectedQuestionPapers = React.lazy(() => import('./components/ExpectedQuestionPapers'));
@@ -421,7 +421,11 @@ export default function App() {
         aiQuota={aiQuota}
         onOpenAuthModal={openAuthModal}
         activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
+        setActiveTab={setActiveTab}
+        subjects={initialSubjects.filter(isSubjectCardActive)}
+        onSelectSubject={handleOpenNotesReader}
+        onOpenQuickSearch={() => setQuickSearchOpen(true)}
+        onOpenAiStudio={openAiStudio}
         isOpen={sidebarOpen}
         setIsOpen={setSidebarOpen}
         isCollapsed={isSidebarCollapsed}

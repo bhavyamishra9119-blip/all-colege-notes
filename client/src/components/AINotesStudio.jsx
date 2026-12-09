@@ -222,10 +222,14 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
     return () => window.removeEventListener('keydown', onKey);
   }, [slidesModalOpen, slideIndex, slidesDeck.length]);
 
-  // Apply external prefill (from SensoryLab, NowShowing, QuickSearchPalette)
+  // Apply external prefill (from SensoryLab, NowShowing, QuickSearchPalette, Sidebar)
   useEffect(() => {
     if (!prefill) return;
-    if (prefill.mode === 'chat') {
+    if (prefill.mode === 'saved') {
+      setStudioTab('saved');
+    } else if (prefill.mode === 'settings') {
+      setSettingsOpen(true);
+    } else if (prefill.mode === 'chat') {
       setStudioTab('chat');
       if (prefill.subject) setChatSubject(prefill.subject);
       if (prefill.topic) setChatInput(prefill.topic);
