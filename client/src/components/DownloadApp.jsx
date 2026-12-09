@@ -11,9 +11,9 @@ import { Download, Smartphone, Shield, Zap, Star, CheckCircle, ExternalLink, Inf
 
 /* ─── APK METADATA — UPDATE THIS WHEN YOU RELEASE A NEW APK ─────────────── */
 const APK_FILE  = '/downloads/campus-notes.apk';
-const APK_VERSION = '1.5.0';
+const APK_VERSION = '1.6.0';
 const APK_DATE    = 'December 2026';
-const APK_SIZE    = '~33 MB';
+const APK_SIZE    = '~33.3 MB';
 /* ─────────────────────────────────────────────────────────────────────────── */
 
 const FEATURES = [
@@ -222,10 +222,10 @@ export default function DownloadApp() {
             v{APK_VERSION} — Latest Release &nbsp; <span style={{ color: '#94a3b8', fontWeight: 400 }}>({APK_DATE})</span>
           </div>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.8rem', color: 'rgba(148,163,184,0.85)', lineHeight: 1.6 }}>
-            <li>Official MMDU 60-Mark End-Sem &amp; 30-Mark Sessional 4-Section Question Papers</li>
-            <li>100% MMDU Syllabus-aligned Mathematics I (BMAT-001) Notes &amp; Model Answers</li>
-            <li>Verified standalone C &amp; Python Lab Manual codes with preserved formatting</li>
-            <li>Universal search across all subjects (Ctrl+K)</li>
+            <li>Textbook-grade stacked KaTeX fractions &amp; clean engineering subscripts across all notes, revision cards &amp; AI Studio</li>
+            <li>Fixed Mermaid mindmaps, flowchart legibility, schematic SVGs &amp; mobile layout spacing</li>
+            <li>Cleaner uncluttered mobile &amp; desktop navigation without redundant headers or buttons</li>
+            <li>Official MMDU 60-Mark End-Sem papers, lab manual codes &amp; instant search (Ctrl+K)</li>
           </ul>
         </div>
       </div>
