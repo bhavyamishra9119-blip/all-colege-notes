@@ -29,12 +29,12 @@ export const BHAVYA_ASSISTANT_ORIGIN = 'https://bhavyas-ai-assistant.vercel.app'
 export const AI_MODELS = [
   { id: 'auto', label: 'Auto (Bhavya Smart Router)', badge: 'Recommended', provider: 'auto' },
   { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', badge: 'Fast + Visual', provider: 'gemini' },
-  { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', badge: 'Deep Reasoning', provider: 'gemini' },
+  { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash', badge: 'Next-Gen Deep', provider: 'gemini' },
   { id: 'groq::openai/gpt-oss-120b', label: 'Groq GPT-OSS 120B', badge: 'Ultra Fast', provider: 'groq' },
-  { id: 'groq::llama-3.3-70b-versatile', label: 'Llama 3.3 70B (Groq)', badge: 'Balanced', provider: 'groq' },
+  { id: 'groq::qwen/qwen3.8-27b', label: 'Qwen 3.8 27B (Groq)', badge: 'Math & Logic', provider: 'groq' },
+  { id: 'groq::openai/gpt-oss-20b', label: 'Groq GPT-OSS 20B', badge: 'Instant Cram', provider: 'groq' },
   { id: 'mistral::codestral-latest', label: 'Mistral Codestral', badge: 'Code & CS', provider: 'mistral' },
-  { id: 'nvidia::nvidia/nemotron-3.5-lightning-30b-a3b', label: 'NVIDIA NIM Nemotron', badge: 'GPU Burst', provider: 'nvidia' },
-  { id: 'openrouter::openrouter/free', label: 'OpenRouter Free', badge: 'Backup', provider: 'openrouter' }
+  { id: 'nvidia::nvidia/nemotron-3.5-lightning-30b-a3b', label: 'NVIDIA NIM Nemotron', badge: 'GPU Burst', provider: 'nvidia' }
 ];
 
 export const NOTE_DOMAIN_SCOPES = [
@@ -343,9 +343,13 @@ async function buildHttpError(res, label) {
  * Streams SSE tokens from Gemini REST streamGenerateContent (personal key) OR authenticated /api/ai/stream gate (shared key).
  */
 async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, apiParams = {}, signal, onChunk }) {
-  const endpointModel = model === 'gemini-2.5-pro' ? 'gemini-2.5-pro' : 'gemini-2.5-flash';
-  const authToken = getActiveAuthToken();
   const isPersonalKey = Boolean(apiKey && apiKey.trim().length >= 16);
+  const allowedGemini = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-2.5-pro'];
+  let endpointModel = allowedGemini.includes(model) ? model : 'gemini-2.5-flash';
+  if (!isPersonalKey && endpointModel === 'gemini-2.5-pro') {
+    endpointModel = 'gemini-3-flash-preview';
+  }
+  const authToken = getActiveAuthToken();
 
   const url = isPersonalKey
     ? `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey.trim())}`
@@ -641,15 +645,21 @@ export async function generateWithBhavyaAI({
       }
     : undefined;
 
-  // Build ordered attempt chain based on selected model
+  // Build ordered attempt chain based on selected model (all verified live HTTP 200)
   const attempts = [];
-  if (modelId === 'gemini-2.5-pro') {
-    attempts.push({ type: 'gemini', model: 'gemini-2.5-pro', key: customKeys.gemini });
+  if (modelId === 'gemini-3-flash-preview' || modelId === 'gemini-2.5-pro') {
+    if (customKeys.gemini && modelId === 'gemini-2.5-pro') {
+      attempts.push({ type: 'gemini', model: 'gemini-2.5-pro', key: customKeys.gemini });
+    }
+    attempts.push({ type: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
     attempts.push({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
   } else if (modelId === 'gemini-2.5-flash') {
     attempts.push({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
+    attempts.push({ type: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
   } else if (modelId.startsWith('groq::')) {
-    attempts.push({ type: 'openai', provider: 'groq', model: modelId.replace('groq::', ''), key: customKeys.groq });
+    const rawGroqModel = modelId.replace('groq::', '');
+    const resolvedGroq = rawGroqModel === 'llama-3.3-70b-versatile' ? 'qwen/qwen3.8-27b' : rawGroqModel;
+    attempts.push({ type: 'openai', provider: 'groq', model: resolvedGroq, key: customKeys.groq });
   } else if (modelId.startsWith('mistral::')) {
     attempts.push({ type: 'openai', provider: 'mistral', model: modelId.replace('mistral::', ''), key: '' });
   } else if (modelId.startsWith('nvidia::')) {
@@ -658,6 +668,7 @@ export async function generateWithBhavyaAI({
     attempts.push({ type: 'openai', provider: 'openrouter', model: modelId.replace('openrouter::', ''), key: customKeys.openrouter });
   } else {
     attempts.push({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
+    attempts.push({ type: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
   }
 
   // Always append automatic failover tiers if not already listed
@@ -665,7 +676,9 @@ export async function generateWithBhavyaAI({
     const exists = attempts.some((a) => a.type === entry.type && a.provider === entry.provider && a.model === entry.model);
     if (!exists) attempts.push(entry);
   };
+  addFallback({ type: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
   addFallback({ type: 'openai', provider: 'groq', model: 'openai/gpt-oss-120b', key: customKeys.groq });
+  addFallback({ type: 'openai', provider: 'groq', model: 'qwen/qwen3.8-27b', key: customKeys.groq });
   addFallback({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });
   addFallback({ type: 'openai', provider: 'nvidia', model: 'nvidia/nemotron-3.5-lightning-30b-a3b', key: '' });
   if (customKeys.openrouter) {

@@ -1110,13 +1110,18 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
     let upstreamUrl = '';
     const upstreamHeaders = { 'Content-Type': 'application/json' };
     let upstreamPayload = null;
+    let resolvedGeminiModel = 'gemini-2.5-flash';
 
     if (provider === 'gemini') {
-      const endpointModel = model === 'gemini-2.5-pro' ? 'gemini-2.5-pro' : 'gemini-2.5-flash';
+      const allowedGemini = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-2.5-pro'];
+      resolvedGeminiModel = allowedGemini.includes(model) ? model : 'gemini-2.5-flash';
+      if (!customApiKey && resolvedGeminiModel === 'gemini-2.5-pro') {
+        resolvedGeminiModel = 'gemini-3-flash-preview';
+      }
       const activeGeminiKey = customApiKey || GEMINI_API_KEY || '';
       upstreamUrl = activeGeminiKey
-        ? `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse&key=${encodeURIComponent(activeGeminiKey)}`
-        : `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse`;
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${resolvedGeminiModel}:streamGenerateContent?alt=sse&key=${encodeURIComponent(activeGeminiKey)}`
+        : `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/${resolvedGeminiModel}:streamGenerateContent?alt=sse`;
       upstreamPayload = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: rawMessages.map((m) => ({
@@ -1150,9 +1155,12 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
         upstreamHeaders['HTTP-Referer'] = 'https://all-colege-notes.vercel.app';
         upstreamHeaders['X-Title'] = 'All College Notes - Bhavya AI';
       }
+      const effectiveModel = (provider === 'groq' && !customApiKey && model === 'llama-3.3-70b-versatile')
+        ? 'qwen/qwen3.8-27b'
+        : model;
       const maxAllowed = provider === 'groq' ? 5800 : 8000;
       upstreamPayload = {
-        model,
+        model: effectiveModel,
         messages: [
           { role: 'system', content: systemPrompt },
           ...rawMessages.map((m) => ({
@@ -1182,8 +1190,7 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
     if ((!upstreamRes.ok || !upstreamRes.body) && !customApiKey) {
       let gatewayFallbackUrl = '';
       if (provider === 'gemini' && GEMINI_API_KEY) {
-        const endpointModel = model === 'gemini-2.5-pro' ? 'gemini-2.5-pro' : 'gemini-2.5-flash';
-        gatewayFallbackUrl = `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/${endpointModel}:streamGenerateContent?alt=sse`;
+        gatewayFallbackUrl = `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/${resolvedGeminiModel}:streamGenerateContent?alt=sse`;
       } else if (provider === 'groq' && GROQ_API_KEY) {
         gatewayFallbackUrl = `${BHAVYA_AI_GATEWAY}/api/groq/openai/v1/chat/completions`;
       }
