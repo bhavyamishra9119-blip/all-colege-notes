@@ -889,9 +889,9 @@ CRITICAL FORMATTING RULES:
    - NEVER output raw \`<svg>\` HTML or raw \`\`\`illustration prompt descriptions.
 3. KATEX MATH & TABLES:
    - ${includeMath ? 'Use $...$ for inline math (including units inside $...$, e.g. $R_{23} = \\\\frac{24}{7}\\\\,\\Omega$) and $$...$$ ONLY on its own standalone blank line for display equations.' : 'Keep mathematical notation light and intuitive.'}
-   - ${includeTables ? 'Inside Markdown tables, limit to 3–4 compact columns and NEVER use raw `||` inside cells (always write `$I_N \\\\parallel R_N$`).' : ''}
+   - ${includeTables ? 'Inside Markdown tables, limit to 3–4 compact columns and NEVER use raw || inside cells (always write $I_N \\\\parallel R_N$).' : ''}
 4. STRUCTURE:
-   - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}\`;
+   - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}`;
 
   const scopeRules = {
     'academic': 'Source Focus: Academic & Research Rigor — emphasize formal theorems, peer-reviewed terminology, mathematical proofs, and standard textbook formulations.',
