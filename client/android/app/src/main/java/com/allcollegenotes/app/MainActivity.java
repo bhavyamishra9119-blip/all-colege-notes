@@ -182,7 +182,15 @@ public class MainActivity extends BridgeActivity {
                         if (cleanPath.startsWith("/")) {
                             cleanPath = cleanPath.substring(1);
                         }
-                        cleanPath = cleanPath.replace("..", "");
+                        int qIdx = cleanPath.indexOf('?');
+                        if (qIdx >= 0) {
+                            cleanPath = cleanPath.substring(0, qIdx);
+                        }
+                        int hIdx = cleanPath.indexOf('#');
+                        if (hIdx >= 0) {
+                            cleanPath = cleanPath.substring(0, hIdx);
+                        }
+                        cleanPath = Uri.decode(cleanPath).replace("..", "");
 
                         // Try loading from assets (public/...)
                         AssetManager assetManager = getAssets();

@@ -15,3 +15,7 @@ scratch/
 build/
 .env.local
 .env.*.local
+
+*.jks
+*.keystore
+keystore.properties

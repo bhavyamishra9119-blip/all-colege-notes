@@ -31,6 +31,15 @@ export default defineConfig({
             // Let dynamic imports (like mermaid and its graph engines) split into async chunks automatically
             return undefined;
           }
+          if (id.includes('src/data/questionPapersData')) {
+            return 'data-question-papers';
+          }
+          if (id.includes('src/data/labManualsData')) {
+            return 'data-lab-manuals';
+          }
+          if (id.includes('src/data/examRevisionNotesData')) {
+            return 'data-exam-revision';
+          }
           if (id.includes('src/data/')) {
             return 'curriculum-notes-data';
           }

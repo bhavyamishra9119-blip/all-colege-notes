@@ -20,6 +20,7 @@ import {
 import {
   loginStudentAccount,
   registerStudentAccount,
+  loginWithGoogleCredential,
   loginAdminWithServer,
   logoutAllSessions
 } from '../utils/cloudSync';
@@ -30,6 +31,7 @@ export default function AuthModal({
   currentUser,
   aiQuota,
   turnstileSiteKey = '',
+  googleClientId = '',
   initialTab = 'login',
   reasonMessage = '',
   onAuthSuccess,
@@ -49,6 +51,7 @@ export default function AuthModal({
 
   const turnstileRef = useRef(null);
   const turnstileWidgetIdRef = useRef(null);
+  const googleBtnRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -58,6 +61,65 @@ export default function AuthModal({
       setShowAdminPass(false);
     }
   }, [isOpen, initialTab]);
+
+  // Dynamically load & render Google Sign-In ONLY if GOOGLE_CLIENT_ID is configured on backend
+  useEffect(() => {
+    if (!isOpen || !googleClientId || !googleBtnRef.current) return;
+    if (mode !== 'login' && mode !== 'register') return;
+    const isSignedInNow = Boolean(currentUser && currentUser.username && currentUser.username !== 'Student');
+    if (isSignedInNow) return;
+
+    const initGoogleButton = () => {
+      if (!window.google?.accounts?.id || !googleBtnRef.current) return;
+      try {
+        window.google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: async (response) => {
+            if (!response?.credential) return;
+            setLoading(true);
+            setErrorMsg('');
+            try {
+              const data = await loginWithGoogleCredential(response.credential);
+              onAuthSuccess?.(data.user, data.quota || null);
+              onClose();
+            } catch (err) {
+              setErrorMsg(err?.message || 'Google Sign-In failed.');
+            } finally {
+              setLoading(false);
+            }
+          }
+        });
+        googleBtnRef.current.innerHTML = '';
+        window.google.accounts.id.renderButton(googleBtnRef.current, {
+          theme: 'filled_black',
+          size: 'large',
+          shape: 'pill',
+          text: 'continue_with',
+          width: Math.min(340, googleBtnRef.current.offsetWidth || 320)
+        });
+      } catch {}
+    };
+
+    if (window.google?.accounts?.id) {
+      initGoogleButton();
+      return;
+    }
+
+    const gScriptId = 'google-gsi-client';
+    let script = document.getElementById(gScriptId);
+    if (!script) {
+      script = document.createElement('script');
+      script.id = gScriptId;
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = initGoogleButton;
+      document.head.appendChild(script);
+    } else {
+      script.addEventListener('load', initGoogleButton);
+      return () => script.removeEventListener('load', initGoogleButton);
+    }
+  }, [isOpen, mode, googleClientId, currentUser, onAuthSuccess, onClose]);
 
   // Dynamically load & render Cloudflare Turnstile ONLY if site key is configured on backend
   useEffect(() => {
@@ -340,6 +402,31 @@ export default function AuthModal({
               </div>
 
               {errorMsg && <div className="auth-error-shake">{errorMsg}</div>}
+
+              {googleClientId && (mode === 'login' || mode === 'register') && (
+                <div style={{ marginBottom: '14px' }}>
+                  <div
+                    ref={googleBtnRef}
+                    style={{ display: 'flex', justifyContent: 'center', minHeight: '42px' }}
+                  />
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      margin: '12px 0 4px',
+                      color: '#64748b',
+                      fontSize: '0.72rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em'
+                    }}
+                  >
+                    <span style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.08)' }} />
+                    <span>or use account</span>
+                    <span style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.08)' }} />
+                  </div>
+                </div>
+              )}
 
               {mode === 'login' && (
                 <form onSubmit={handleStudentLogin} className="auth-form-anim" key="login">

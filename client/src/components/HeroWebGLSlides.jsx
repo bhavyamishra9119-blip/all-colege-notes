@@ -51,7 +51,7 @@ const getSlides = (isNative) => [
   },
   {
     id: 'labs',
-    tag: isNative ? '55+ LABS • VERIFIED PROGRAMS' : '55+ LABS & ANDROID APK v1.9',
+    tag: isNative ? '55+ LABS • OFFLINE PDFS READY' : '55+ LABS & SIGNED APK v2.0',
     title: isNative ? 'Verified Lab Codes & Viva Bank' : 'Verified Lab Codes & Mobile App',
     desc: isNative
       ? 'Standalone C, Python & BEEE practical codes with outputs, algorithms and examiner Viva Q&As.'

@@ -11,13 +11,13 @@ import { Download, Smartphone, Shield, Zap, Star, CheckCircle, ExternalLink, Inf
 
 /* ─── APK METADATA — UPDATE THIS WHEN YOU RELEASE A NEW APK ─────────────── */
 const APK_FILE  = '/downloads/campus-notes.apk';
-const APK_VERSION = '1.9.0';
+const APK_VERSION = '2.0.0';
 const APK_DATE    = 'December 2026';
 const APK_SIZE    = '~33.3 MB';
 /* ─────────────────────────────────────────────────────────────────────────── */
 
 const FEATURES = [
-  { icon: '📚', title: 'All Semester Notes', desc: 'MMDU B.Tech Sem 1 & 2 subjects — C, BEEE, Maths I & II, Physics, Python, DSA, Web Tech, AI/ML — fully offline after first load.' },
+  { icon: '📚', title: 'All Semester Notes + 58 Offline PDFs', desc: 'MMDU B.Tech Sem 1 & 2 subjects, unit PDFs, revision sheets, and lab manuals — bundled 100% offline inside both the Android app & Web PWA.' },
   { icon: '🤖', title: "Bhavya's AI & Notes Builder", desc: 'Custom study notes with sliding Text/Diagram meters, KaTeX derivations, Mermaid flowcharts, 16:9 Slides, Fact-Check & Cloud Sync.' },
   { icon: '📝', title: 'Expected Question Papers', desc: 'Official MMDU 30-Mark Sessional & 60-Mark End-Semester papers (Sections A, B, C, D) with detailed model answers.' },
   { icon: '⚡', title: 'Exam Revision Cards', desc: 'Bite-sized short notes and quick-revision cards for last-minute preparation.' },

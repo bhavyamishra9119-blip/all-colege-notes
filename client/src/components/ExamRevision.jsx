@@ -1,5 +1,5 @@
 /* =========================================================================
-   SECTION 4: EXAM REVISION & SHORT NOTES HUB (Theaters.jsx)
+   SECTION 4: EXAM REVISION & SHORT NOTES HUB (ExamRevision.jsx)
    =========================================================================
    Features:
    1. "⚡ Exam Revision Notes (Balanced Length)" - The Golden Medium notes
@@ -58,7 +58,7 @@ const YEAR_CONFIG = {
   }
 };
 
-export default function Theaters({ currentUser, initialSubject }) {
+export default function ExamRevision({ currentUser, initialSubject }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - searchQuery: Filter notes by typed query

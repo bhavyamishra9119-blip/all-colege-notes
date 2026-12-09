@@ -1,6 +1,6 @@
 import { logUserActivity } from '../utils/activityTracker';
 /* =========================================================================
-   SECTION 5: LAB MANUALS & DOWNLOAD HUB (SeatBooking.jsx)
+   SECTION 5: LAB MANUALS & DOWNLOAD HUB (LabManuals.jsx)
    =========================================================================
    EDIT THIS FILE to:
    1. Modify the verified Practical Laboratory Manuals list
@@ -36,7 +36,7 @@ import { initialSubjects, initialLabManuals } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
 import { MathText } from '../utils/mathRenderer';
 
-export default function SeatBooking({ currentUser, preselectedSubject }) {
+export default function LabManuals({ currentUser, preselectedSubject }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - selectedSubjectId: Chosen subject for bundle compilation

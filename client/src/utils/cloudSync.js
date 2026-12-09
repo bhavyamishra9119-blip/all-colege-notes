@@ -115,13 +115,30 @@ export async function loginStudentAccount({ username, password }) {
   return data;
 }
 
+export async function loginWithGoogleCredential(credential) {
+  const res = await fetch(getApiUrl('/api/auth/google'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      credential,
+      device: typeof navigator !== 'undefined' ? (navigator.userAgent?.slice(0, 60) || 'Google Web') : 'Google Web'
+    })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.token) {
+    throw new Error(data?.error || data?.message || `Google Sign-In failed (HTTP ${res.status})`);
+  }
+  setUserToken(data.token, data.user);
+  return data;
+}
+
 export async function fetchCurrentAuthSession() {
   const token = getActiveAuthToken();
   try {
     const res = await fetch(getApiUrl('/api/auth/me'), {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
-    if (!res.ok) return { authenticated: false, user: null, quota: null, turnstileSiteKey: '' };
+    if (!res.ok) return { authenticated: false, user: null, quota: null, turnstileSiteKey: '', googleClientId: '' };
     const data = await res.json();
     if (!data?.authenticated) {
       if (token && !getAdminToken()) clearUserToken();
@@ -130,7 +147,7 @@ export async function fetchCurrentAuthSession() {
     }
     return data;
   } catch {
-    return { authenticated: false, user: null, quota: null, turnstileSiteKey: '' };
+    return { authenticated: false, user: null, quota: null, turnstileSiteKey: '', googleClientId: '' };
   }
 }
 

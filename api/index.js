@@ -122,6 +122,8 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
+    apkVersion: '2.0.0',
+    apkDownloadUrl: 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk',
     storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
     adminAuthConfigured: isAdminConfigured(),
     security: {
@@ -321,6 +323,7 @@ async function checkAiQuotaGate(req, customApiKey, providerLabel = 'auto') {
 router.get('/auth/config', (req, res) => {
   res.json({
     turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim(),
+    googleClientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
     dailyStudentLimit: DAILY_STUDENT_AI_LIMIT,
     openAccessStaticContent: true
   });
@@ -328,12 +331,15 @@ router.get('/auth/config', (req, res) => {
 
 router.get('/auth/me', async (req, res) => {
   const user = resolveAuthenticatedUser(req);
+  const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+  const turnstileSiteKey = (process.env.TURNSTILE_SITE_KEY || '').trim();
   if (!user) {
     return res.json({
       authenticated: false,
       user: null,
       quota: null,
-      turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim()
+      turnstileSiteKey,
+      googleClientId
     });
   }
   const quota = await getUserQuotaStatus(user);
@@ -341,7 +347,8 @@ router.get('/auth/me', async (req, res) => {
     authenticated: true,
     user,
     quota,
-    turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim()
+    turnstileSiteKey,
+    googleClientId
   });
 });
 
@@ -450,6 +457,9 @@ router.post('/auth/login', postRateLimiter, async (req, res) => {
 
     const salt = record.password_salt || record.salt || '';
     const storedHash = record.password_hash || record.passwordHash || '';
+    if (!salt || !storedHash) {
+      return res.status(401).json({ error: 'This account uses Google Sign-In. Please continue with Google.' });
+    }
     if (!verifyStoredPassword(password, salt, storedHash)) {
       return res.status(401).json({ error: 'Incorrect password.' });
     }
@@ -460,6 +470,90 @@ router.post('/auth/login', postRateLimiter, async (req, res) => {
     return res.json({ success: true, token, user, quota });
   } catch (err) {
     return res.status(500).json({ error: 'Login failed', message: err.message });
+  }
+});
+
+router.post('/auth/google', postRateLimiter, async (req, res) => {
+  try {
+    const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+    if (!googleClientId) {
+      return res.status(503).json({
+        error: 'Google Sign-In is not configured yet on the server (set GOOGLE_CLIENT_ID).'
+      });
+    }
+
+    const credential = String(req.body?.credential || '').trim();
+    if (!credential) {
+      return res.status(400).json({ error: 'Missing Google ID token.' });
+    }
+
+    const tokenRes = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+    );
+    const info = await tokenRes.json().catch(() => ({}));
+    if (!tokenRes.ok || !info?.email) {
+      return res.status(401).json({ error: 'Invalid or expired Google Sign-In token.' });
+    }
+
+    const emailVerified = info.email_verified === true || info.email_verified === 'true';
+    const validIssuer = info.iss === 'https://accounts.google.com' || info.iss === 'accounts.google.com';
+    if (!emailVerified || !validIssuer || info.aud !== googleClientId) {
+      return res.status(401).json({ error: 'Google token audience or email verification check failed.' });
+    }
+
+    const cleanEmail = sanitizeInput(String(info.email)).trim().toLowerCase();
+    const displayTag = `Google Verified (${cleanEmail})`;
+    const emailHash = crypto.createHash('sha256').update(cleanEmail).digest('hex').slice(0, 5);
+    const localSlug = (cleanEmail.split('@')[0] || 'student')
+      .replace(/[^a-zA-Z0-9._-]/g, '_')
+      .slice(0, 22);
+    const fallbackUsername = `${localSlug}_${emailHash}`;
+    const device = sanitizeInput(req.body?.device || 'Google Web').slice(0, 80);
+
+    if (supabaseStore.isSupabaseConfigured()) {
+      const allUsers = await supabaseStore.getUsers().catch(() => []);
+      const existingByEmail = allUsers.find(
+        (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
+      );
+      let targetUsername = existingByEmail?.username || fallbackUsername;
+      if (!existingByEmail) {
+        const collision = allUsers.find((u) => u.username.toLowerCase() === targetUsername.toLowerCase());
+        if (collision) {
+          targetUsername = `${localSlug}_${emailHash}`;
+        }
+      }
+
+      const saved = await supabaseStore.upsertUser({
+        username: targetUsername,
+        role: existingByEmail?.isSuperAdmin ? 'superadmin' : 'student',
+        isSuperAdmin: Boolean(existingByEmail?.isSuperAdmin),
+        bio: existingByEmail?.bio || displayTag,
+        lastDevice: device
+      });
+      const token = signUserToken(saved.username, saved.isSuperAdmin ? 'superadmin' : 'student');
+      const quota = await getUserQuotaStatus(saved);
+      return res.json({ success: true, token, user: saved, quota });
+    }
+
+    let localUser = registeredUsers.find(
+      (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
+    );
+    if (!localUser) {
+      localUser = {
+        username: fallbackUsername,
+        role: 'student',
+        isSuperAdmin: false,
+        bio: displayTag,
+        createdAt: new Date().toISOString()
+      };
+      registeredUsers.push(localUser);
+    }
+    const sanitized = supabaseStore.sanitizePublicUser(localUser);
+    const token = signUserToken(sanitized.username, 'student');
+    const quota = await getUserQuotaStatus(sanitized);
+    return res.json({ success: true, token, user: sanitized, quota });
+  } catch (err) {
+    return res.status(500).json({ error: 'Google Sign-In failed', message: err.message });
   }
 });
 

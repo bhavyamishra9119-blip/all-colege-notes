@@ -12,9 +12,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import Sidebar from './components/Sidebar';
 import NowShowing, { isSubjectCardActive } from './components/NowShowing';
 const SensoryLab = React.lazy(() => import('./components/SensoryLab'));
-const Theaters = React.lazy(() => import('./components/Theaters'));
+const ExamRevision = React.lazy(() => import('./components/ExamRevision'));
 const ExpectedQuestionPapers = React.lazy(() => import('./components/ExpectedQuestionPapers'));
-const SeatBooking = React.lazy(() => import('./components/SeatBooking'));
+const LabManuals = React.lazy(() => import('./components/LabManuals'));
 const SuperAdminPanel = React.lazy(() => import('./components/SuperAdminPanel'));
 const QuickSearchPalette = React.lazy(() => import('./components/QuickSearchPalette'));
 const DownloadApp = React.lazy(() => import('./components/DownloadApp'));
@@ -26,6 +26,7 @@ import { Capacitor } from '@capacitor/core';
 import AuthModal from './components/AuthModal';
 import {
   pullCloudControls,
+  getApiUrl,
   loginAdminWithServer,
   verifyAdminSessionWithServer,
   fetchCurrentAuthSession,
@@ -52,6 +53,8 @@ export default function App() {
 
   const [aiQuota, setAiQuota] = useState(null);
   const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
+  const [googleClientId, setGoogleClientId] = useState('');
+  const [apkUpdateInfo, setApkUpdateInfo] = useState(null);
   const [authModalState, setAuthModalState] = useState({ open: false, tab: 'login', reason: '' });
 
   const openAuthModal = (reason = '', tab = 'login') => {
@@ -121,6 +124,7 @@ export default function App() {
     fetchCurrentAuthSession().then((session) => {
       if (!active || !session) return;
       if (session.turnstileSiteKey) setTurnstileSiteKey(session.turnstileSiteKey);
+      if (session.googleClientId) setGoogleClientId(session.googleClientId);
       if (session.authenticated && session.user) {
         setCurrentUser(session.user);
         setAiQuota(session.quota || null);
@@ -142,6 +146,32 @@ export default function App() {
       active = false;
       window.removeEventListener('bhavya_quota_updated', onQuotaEvent);
     };
+  }, []);
+
+  // Native Android APK version check (compares bundled version against /api/status)
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const CURRENT_APK_VERSION = '2.0.0';
+    const isNewer = (latest, current) => {
+      const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
+      const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        if ((a[i] || 0) > (b[i] || 0)) return true;
+        if ((a[i] || 0) < (b[i] || 0)) return false;
+      }
+      return false;
+    };
+    fetch(getApiUrl('/api/status'))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.apkVersion && isNewer(data.apkVersion, CURRENT_APK_VERSION)) {
+          setApkUpdateInfo({
+            version: data.apkVersion,
+            url: data.apkDownloadUrl || 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk'
+          });
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Live Portal Announcement & System Controls from Super Admin
@@ -367,11 +397,11 @@ export default function App() {
           />
         );
       case 'short-notes':
-        return <Theaters currentUser={currentUser} initialSubject={selectedSubject} />;
+        return <ExamRevision currentUser={currentUser} initialSubject={selectedSubject} />;
       case 'question-papers':
         return <ExpectedQuestionPapers currentUser={currentUser} initialSubject={selectedSubject} />;
       case 'downloads-lab':
-        return <SeatBooking currentUser={currentUser} preselectedSubject={selectedSubject} />;
+        return <LabManuals currentUser={currentUser} preselectedSubject={selectedSubject} />;
       case 'admin-panel':
         return <SuperAdminPanel />;
       case 'download-app':
@@ -583,6 +613,7 @@ export default function App() {
         currentUser={currentUser}
         aiQuota={aiQuota}
         turnstileSiteKey={turnstileSiteKey}
+        googleClientId={googleClientId}
         initialTab={authModalState.tab}
         reasonMessage={authModalState.reason}
         onAuthSuccess={(user, quota) => {
@@ -618,6 +649,65 @@ export default function App() {
         >
           <ArrowUp size={20} />
         </button>
+      )}
+
+      {/* Native Android APK Update Toast */}
+      {apkUpdateInfo && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '74px',
+            right: '16px',
+            left: '16px',
+            maxWidth: '420px',
+            marginLeft: 'auto',
+            background: '#0b1021',
+            border: '1px solid rgba(0, 240, 255, 0.45)',
+            borderRadius: '12px',
+            padding: '10px 14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            zIndex: 9998,
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7)'
+          }}
+        >
+          <Smartphone size={18} color="#00f0ff" style={{ flexShrink: 0 }} />
+          <div style={{ flex: 1, fontSize: '0.8rem', color: '#e2e8f0' }}>
+            Update <strong>v{apkUpdateInfo.version}</strong> is available
+          </div>
+          <a
+            href={apkUpdateInfo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              background: '#00f0ff',
+              color: '#07090e',
+              padding: '5px 10px',
+              borderRadius: '7px',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              textDecoration: 'none'
+            }}
+          >
+            Get APK
+          </a>
+          <button
+            type="button"
+            onClick={() => setApkUpdateInfo(null)}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#94a3b8',
+              cursor: 'pointer',
+              fontSize: '1rem',
+              lineHeight: 1
+            }}
+            aria-label="Dismiss update notification"
+          >
+            ×
+          </button>
+        </div>
       )}
 
       {/* Android Back Button Double-Tap Confirmation Toast */}
