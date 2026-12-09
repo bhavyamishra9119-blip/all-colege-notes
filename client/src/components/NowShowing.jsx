@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { initialSubjects, academicYears } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
+import HeroWebGLSlides from './HeroWebGLSlides';
 
 /* -------------------------------------------------------------------------
    ACTIVE 5 CORE SUBJECTS (All other subject cards are inactive / dead)
@@ -104,7 +105,7 @@ export const getSubjectPdf = (sub) => {
   return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: `${sub.code || 'College'}_Notes.pdf` };
 };
 
-export default function NowShowing({ onReadNotes, onOpenPapers }) {
+export default function NowShowing({ onReadNotes, onOpenPapers, onNavigateTab }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - selectedSem: Active Semester filter ('All', '1', '2')
@@ -112,6 +113,7 @@ export default function NowShowing({ onReadNotes, onOpenPapers }) {
      ----------------------------------------------------------------------- */
   const [selectedSem, setSelectedSem] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const catalogRef = React.useRef(null);
   
   // Only present verified, active subjects with full notes ready
   const activeSubjects = initialSubjects.filter(isSubjectCardActive);
@@ -128,12 +130,26 @@ export default function NowShowing({ onReadNotes, onOpenPapers }) {
   });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+
+      {/* PART A: HYBRID LIGHTWEIGHT 4DX WEBGL + 3-SECOND AUTO-SLIDES */}
+      <HeroWebGLSlides
+        onNavigate={(tab) => {
+          if (tab === 'question-papers' && onOpenPapers) {
+            onOpenPapers();
+          } else if (onNavigateTab) {
+            onNavigateTab(tab);
+          }
+        }}
+        onScrollToCatalog={() => {
+          catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+      />
 
       {/* -------------------------------------------------------------------
          PART B: SEMESTER FILTER TABS + SEARCH BAR (Clean, fast, no dead buttons)
          ------------------------------------------------------------------- */}
-      <div className="glass-panel" style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div ref={catalogRef} className="glass-panel" style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: 0 }}>Subject Catalog</h2>

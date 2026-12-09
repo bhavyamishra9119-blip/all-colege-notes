@@ -335,6 +335,10 @@ export default function App() {
               setActiveTab('question-papers');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            onNavigateTab={(tab) => {
+              setActiveTab(tab);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         );
       case 'ai-studio':
@@ -380,7 +384,11 @@ export default function App() {
       default:
         return (
           <NowShowing 
-            onReadNotes={handleOpenNotesReader} 
+            onReadNotes={handleOpenNotesReader}
+            onNavigateTab={(tab) => {
+              setActiveTab(tab);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         );
     }
