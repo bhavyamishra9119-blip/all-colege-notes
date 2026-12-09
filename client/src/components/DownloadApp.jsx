@@ -6,14 +6,14 @@
    Update APK_VERSION below whenever you build a new APK.
    ========================================================================= */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Download, Smartphone, Shield, Zap, Star, CheckCircle, ExternalLink, Info } from 'lucide-react';
 
 /* ─── APK METADATA — UPDATE THIS WHEN YOU RELEASE A NEW APK ─────────────── */
 const APK_FILE  = '/downloads/campus-notes.apk';
 const APK_VERSION = '2.0.0';
 const APK_DATE    = 'December 2026';
-const APK_SIZE    = '~33.3 MB';
+const APK_SIZE    = '~34.4 MB';
 /* ─────────────────────────────────────────────────────────────────────────── */
 
 const FEATURES = [
@@ -36,6 +36,21 @@ const STEPS = [
 export default function DownloadApp() {
   const [downloading, setDownloading] = useState(false);
   const [downloaded, setDownloaded]   = useState(false);
+  const [liveSizeLabel, setLiveSizeLabel] = useState(APK_SIZE);
+
+  useEffect(() => {
+    let active = true;
+    fetch(APK_FILE, { method: 'HEAD' })
+      .then((res) => {
+        if (!active || !res.ok) return;
+        const bytes = Number(res.headers.get('content-length') || 0);
+        if (bytes > 1024 * 1024) {
+          setLiveSizeLabel(`${(bytes / (1024 * 1024)).toFixed(1)} MB`);
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   const handleDownload = () => {
     setDownloading(true);
@@ -100,7 +115,7 @@ export default function DownloadApp() {
           Android App &nbsp;·&nbsp; v{APK_VERSION} &nbsp;·&nbsp; {APK_DATE}
         </p>
         <p style={{ fontSize: '0.82rem', color: 'rgba(148,163,184,0.8)', margin: '0 0 24px' }}>
-          File size: {APK_SIZE} &nbsp;·&nbsp; Requires Android 7.0+
+          File size: {liveSizeLabel} &nbsp;·&nbsp; Requires Android 7.0+
         </p>
 
         {/* Download Button */}
