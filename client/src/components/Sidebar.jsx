@@ -98,6 +98,7 @@ export default function Sidebar({
               title={isCollapsed ? "Expand Sidebar (☰)" : "Collapse Sidebar (☰)"}
               style={{
                 marginLeft: isCollapsed ? 0 : 'auto',
+                flexShrink: 0,
                 background: 'rgba(255,255,255,0.06)',
                 border: '1px solid var(--border-dim)',
                 color: 'var(--neon-cyan)',
