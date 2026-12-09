@@ -104,21 +104,17 @@ export const getSubjectPdf = (sub) => {
   return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: `${sub.code || 'College'}_Notes.pdf` };
 };
 
-export default function NowShowing({ onReadNotes, onOpenPapers, onOpenAiStudio }) {
+export default function NowShowing({ onReadNotes, onOpenPapers }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - selectedSem: Active Semester filter ('All', '1', '2')
      - searchQuery: User text input in search field
-     - featuredSubject: Subject shown in the top hero spotlight banner
      ----------------------------------------------------------------------- */
   const [selectedSem, setSelectedSem] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   
   // Only present verified, active subjects with full notes ready
   const activeSubjects = initialSubjects.filter(isSubjectCardActive);
-  const [featuredSubject, setFeaturedSubject] = useState(
-    activeSubjects.find(s => s.id === 'sub-beee') || activeSubjects[0]
-  );
 
   /* -----------------------------------------------------------------------
      FILTER LOGIC
@@ -133,136 +129,6 @@ export default function NowShowing({ onReadNotes, onOpenPapers, onOpenAiStudio }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      {/* -------------------------------------------------------------------
-         PART A: HERO SPOTLIGHT SUBJECT BANNER (Desktop/Tablet Hero)
-         ------------------------------------------------------------------- */}
-      {featuredSubject && (
-        <div 
-          className="glass-panel hero-spotlight-panel" 
-          style={{
-            position: 'relative',
-            overflow: 'hidden',
-            minHeight: '280px',
-            display: 'flex',
-            alignItems: 'flex-end',
-            border: '1px solid rgba(0, 240, 255, 0.3)',
-            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.6)'
-          }}
-        >
-          <img 
-            src={featuredSubject.banner || '/images/dsa.jpg'} 
-            alt={featuredSubject.name}
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = '/images/dsa.jpg';
-            }}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: 'brightness(0.25) contrast(1.1)',
-              zIndex: 0
-            }}
-          />
-          <div 
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(to top, #07090e 15%, rgba(7,9,14,0.7) 65%, transparent 100%)',
-              zIndex: 1
-            }}
-          />
-          <div style={{ position: 'relative', zIndex: 2, maxWidth: '780px', width: '100%', padding: '24px' }}>
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap' }}>
-              <span className="badge-neon">1st Year • Semester {featuredSubject.semester}</span>
-              <span className="badge-amber">{featuredSubject.code}</span>
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{featuredSubject.credits} Credits</span>
-            </div>
-
-            <h1 style={{ fontSize: 'clamp(1.4rem, 3vw, 2.2rem)', fontWeight: 900, marginBottom: '8px', lineHeight: 1.2, color: '#fff', wordBreak: 'break-word' }}>
-              {featuredSubject.name}
-            </h1>
-            <p style={{ color: '#d0d8e8', fontSize: '0.9rem', marginBottom: '16px', lineHeight: 1.5 }}>
-              {featuredSubject.description}
-            </p>
-
-            <div className="hero-btn-group" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <button 
-                className="btn-primary"
-                onClick={() => onReadNotes && onReadNotes(featuredSubject)}
-              >
-                <BookOpen size={16} /> Open Notes Reader <ChevronRight size={18} />
-              </button>
-              {onOpenPapers && (
-                <button 
-                  type="button"
-                  className="btn-outline"
-                  style={{ 
-                    borderColor: '#10b981', 
-                    color: '#34d399', 
-                    background: 'rgba(16, 185, 129, 0.14)',
-                    display: 'inline-flex', 
-                    alignItems: 'center', 
-                    gap: '8px', 
-                    cursor: 'pointer',
-                    fontWeight: 700 
-                  }}
-                  onClick={() => onOpenPapers(featuredSubject)}
-                  title={`View 2026 Expected Question Paper for ${featuredSubject.name}`}
-                >
-                  <ClipboardCheck size={16} /> 2026 Solved Papers
-                </button>
-              )}
-              {onOpenAiStudio && (
-                <button
-                  type="button"
-                  className="btn-outline"
-                  style={{
-                    borderColor: '#a855f7',
-                    color: '#e9d5ff',
-                    background: 'rgba(168, 85, 247, 0.16)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    cursor: 'pointer',
-                    fontWeight: 700
-                  }}
-                  onClick={() =>
-                    onOpenAiStudio({
-                      mode: 'builder',
-                      style: 'diagram-heavy',
-                      subject: `${featuredSubject.name} (${featuredSubject.code})`,
-                      topic: `Complete custom notes & flowcharts for ${featuredSubject.name}`
-                    })
-                  }
-                  title={`Build custom Text-Heavy or Diagram-Heavy notes for ${featuredSubject.name} with Bhavya's AI Assistant`}
-                >
-                  <Bot size={16} /> Build Custom AI Notes
-                </button>
-              )}
-              {(() => {
-                const pdf = getSubjectPdf(featuredSubject);
-                return (
-                  <button 
-                    type="button"
-                    className="btn-outline"
-                    style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      downloadPdf(pdf.url, pdf.name, featuredSubject.name);
-                    }}
-                    title={`Download ${pdf.name}`}
-                  >
-                    <Download size={16} color="var(--neon-cyan)" /> Download Study Materials
-                  </button>
-                );
-              })()}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* -------------------------------------------------------------------
          PART B: SEMESTER FILTER TABS + SEARCH BAR (Clean, fast, no dead buttons)
@@ -345,8 +211,6 @@ export default function NowShowing({ onReadNotes, onOpenPapers, onOpenAiStudio }
 
         <div className="subject-cards-grid">
           {filteredSubjects.map(sub => {
-            const isFeatured = featuredSubject?.id === sub.id;
-
             return (
               <div 
                 key={sub.id}
