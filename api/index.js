@@ -332,11 +332,236 @@ function getAllowedGoogleClientIds() {
   );
 }
 
+const OAUTH_PROVIDERS = {
+  github: {
+    label: 'GitHub',
+    clientIdEnv: 'GITHUB_CLIENT_ID',
+    clientSecretEnv: 'GITHUB_CLIENT_SECRET',
+    authUrl: 'https://github.com/login/oauth/authorize',
+    tokenUrl: 'https://github.com/login/oauth/access_token',
+    scope: 'read:user user:email'
+  },
+  microsoft: {
+    label: 'Microsoft',
+    clientIdEnv: 'MICROSOFT_CLIENT_ID',
+    clientSecretEnv: 'MICROSOFT_CLIENT_SECRET',
+    authUrl: 'https://login.microsoftonline.com/common/oauth2/v2.0/authorize',
+    tokenUrl: 'https://login.microsoftonline.com/common/oauth2/v2.0/token',
+    scope: 'openid email profile User.Read'
+  },
+  discord: {
+    label: 'Discord',
+    clientIdEnv: 'DISCORD_CLIENT_ID',
+    clientSecretEnv: 'DISCORD_CLIENT_SECRET',
+    authUrl: 'https://discord.com/api/oauth2/authorize',
+    tokenUrl: 'https://discord.com/api/oauth2/token',
+    scope: 'identify email'
+  },
+  linkedin: {
+    label: 'LinkedIn',
+    clientIdEnv: 'LINKEDIN_CLIENT_ID',
+    clientSecretEnv: 'LINKEDIN_CLIENT_SECRET',
+    authUrl: 'https://www.linkedin.com/oauth/v2/authorization',
+    tokenUrl: 'https://www.linkedin.com/oauth/v2/accessToken',
+    scope: 'openid profile email'
+  },
+  facebook: {
+    label: 'Facebook',
+    clientIdEnv: 'FACEBOOK_CLIENT_ID',
+    clientSecretEnv: 'FACEBOOK_CLIENT_SECRET',
+    authUrl: 'https://www.facebook.com/v19.0/dialog/oauth',
+    tokenUrl: 'https://graph.facebook.com/v19.0/oauth/access_token',
+    scope: 'email,public_profile'
+  }
+};
+
+function getEnabledOAuthProviders() {
+  return Object.entries(OAUTH_PROVIDERS)
+    .filter(([, cfg]) => (process.env[cfg.clientIdEnv] || '').trim() && (process.env[cfg.clientSecretEnv] || '').trim())
+    .map(([id]) => id);
+}
+
+function getOAuthStateSecret() {
+  return (process.env.ADMIN_JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || 'campus-notes-oauth-state').trim();
+}
+
+function signOAuthState(payload) {
+  const data = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', getOAuthStateSecret()).update(data).digest('base64url');
+  return `${data}.${sig}`;
+}
+
+function verifyOAuthState(stateToken) {
+  if (!stateToken || typeof stateToken !== 'string' || !stateToken.includes('.')) return null;
+  const [data, sig] = stateToken.split('.');
+  const expected = crypto.createHmac('sha256', getOAuthStateSecret()).update(data).digest('base64url');
+  if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
+    if (!parsed?.ts || Date.now() - parsed.ts > 10 * 60 * 1000) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function getAllowedAppOrigin(rawOrigin) {
+  const allowed = [
+    'https://all-colege-notes.vercel.app',
+    'https://all-college-notes.vercel.app',
+    'http://localhost:5174',
+    'http://127.0.0.1:5174',
+    'https://localhost',
+    'capacitor://localhost'
+  ];
+  const candidate = String(rawOrigin || '').trim().replace(/\/+$/, '');
+  return allowed.includes(candidate) ? candidate : 'https://all-colege-notes.vercel.app';
+}
+
+function getPublicCallbackOrigin(req) {
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'all-colege-notes.vercel.app').split(',')[0].trim();
+  const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+  return `${proto}://${host}`;
+}
+
+function renderOAuthCallbackPage({ ok, targetOrigin, payload, errorMessage }) {
+  const safeJson = JSON.stringify(payload || {}).replace(/</g, '\\u003c');
+  const safeOrigin = JSON.stringify(targetOrigin);
+  const safeErr = JSON.stringify(errorMessage || 'OAuth authentication failed.');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>Signing in...</title></head>
+<body style="background:#07090e;color:#f8fafc;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+  <div style="text-align:center;padding:24px;">
+    <p>${ok ? 'Signed in! Returning to Campus Notes...' : 'Sign-in could not be completed.'}</p>
+  </div>
+  <script>
+    (function() {
+      var ok = ${ok ? 'true' : 'false'};
+      var origin = ${safeOrigin};
+      var payload = ${safeJson};
+      var errMsg = ${safeErr};
+      if (window.opener && !window.opener.closed) {
+        window.opener.postMessage(ok ? { type: 'CAMPUS_OAUTH_SUCCESS', ...payload } : { type: 'CAMPUS_OAUTH_ERROR', error: errMsg }, origin);
+        window.close();
+        return;
+      }
+      if (ok && payload.token) {
+        window.location.replace(origin + '/?oauth_token=' + encodeURIComponent(payload.token));
+      } else {
+        window.location.replace(origin + '/?oauth_error=' + encodeURIComponent(errMsg));
+      }
+    })();
+  </script>
+</body>
+</html>`;
+}
+
+async function fetchOAuthProfile(provider, accessToken) {
+  if (provider === 'github') {
+    const [uRes, eRes] = await Promise.all([
+      fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${accessToken}`, 'User-Agent': 'CampusNotesApp' } }),
+      fetch('https://api.github.com/user/emails', { headers: { Authorization: `Bearer ${accessToken}`, 'User-Agent': 'CampusNotesApp' } })
+    ]);
+    const user = await uRes.json().catch(() => ({}));
+    const emails = await eRes.json().catch(() => []);
+    const primary = Array.isArray(emails)
+      ? (emails.find((e) => e.primary && e.verified) || emails.find((e) => e.verified) || emails[0])
+      : null;
+    const email = primary?.email || user?.email || (user?.id ? `gh_${user.id}@users.noreply.github.com` : '');
+    return { email, displayName: user?.login || user?.name || 'github_user' };
+  }
+  if (provider === 'microsoft') {
+    const res = await fetch('https://graph.microsoft.com/v1.0/me', {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    const u = await res.json().catch(() => ({}));
+    return { email: u?.mail || u?.userPrincipalName || '', displayName: u?.displayName || 'ms_student' };
+  }
+  if (provider === 'discord') {
+    const res = await fetch('https://discord.com/api/users/@me', {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    const u = await res.json().catch(() => ({}));
+    if (!u?.email || u?.verified === false) return { email: '', displayName: '' };
+    return { email: u.email, displayName: u.username || u.global_name || 'discord_user' };
+  }
+  if (provider === 'linkedin') {
+    const res = await fetch('https://api.linkedin.com/v2/userinfo', {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    const u = await res.json().catch(() => ({}));
+    return { email: u?.email || '', displayName: u?.name || 'linkedin_user' };
+  }
+  if (provider === 'facebook') {
+    const res = await fetch(
+      `https://graph.facebook.com/me?fields=id,name,email&access_token=${encodeURIComponent(accessToken)}`
+    );
+    const u = await res.json().catch(() => ({}));
+    const email = u?.email || (u?.id ? `fb_${u.id}@facebook.user` : '');
+    return { email, displayName: u?.name || 'facebook_user' };
+  }
+  return { email: '', displayName: '' };
+}
+
+async function upsertOAuthStudentAccount({ email, displayName = '', providerLabel = 'OAuth', device = 'Web' }) {
+  const cleanEmail = sanitizeInput(String(email)).trim().toLowerCase();
+  const displayTag = `${providerLabel} Verified (${cleanEmail})`;
+  const emailHash = crypto.createHash('sha256').update(cleanEmail).digest('hex').slice(0, 5);
+  const baseName = displayName ? String(displayName) : (cleanEmail.split('@')[0] || 'student');
+  const localSlug = baseName.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 22) || 'student';
+  const fallbackUsername = `${localSlug}_${emailHash}`;
+  const cleanDevice = sanitizeInput(device || `${providerLabel} Web`).slice(0, 80);
+
+  if (supabaseStore.isSupabaseConfigured()) {
+    try {
+      const allUsers = await supabaseStore.getUsers().catch(() => []);
+      const existingByEmail = allUsers.find(
+        (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
+      );
+      const targetUsername = existingByEmail?.username || fallbackUsername;
+      const saved = await supabaseStore.upsertUser({
+        username: targetUsername,
+        role: existingByEmail?.isSuperAdmin ? 'superadmin' : 'student',
+        isSuperAdmin: Boolean(existingByEmail?.isSuperAdmin),
+        bio: existingByEmail?.bio || displayTag,
+        lastDevice: cleanDevice
+      });
+      const token = signUserToken(saved.username, saved.isSuperAdmin ? 'superadmin' : 'student');
+      const quota = await getUserQuotaStatus(saved);
+      return { token, user: saved, quota };
+    } catch (sbErr) {
+      console.warn(`Supabase ${providerLabel} Sign-In fallback:`, sbErr.message);
+    }
+  }
+
+  let localUser = registeredUsers.find(
+    (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
+  );
+  if (!localUser) {
+    localUser = {
+      username: fallbackUsername,
+      role: 'student',
+      isSuperAdmin: false,
+      bio: displayTag,
+      createdAt: new Date().toISOString()
+    };
+    registeredUsers.push(localUser);
+  }
+  const sanitized = supabaseStore.sanitizePublicUser(localUser);
+  const token = signUserToken(sanitized.username, 'student');
+  const quota = await getUserQuotaStatus(sanitized);
+  return { token, user: sanitized, quota };
+}
+
 router.get('/auth/config', (req, res) => {
   const allowedGoogleIds = getAllowedGoogleClientIds();
   res.json({
     turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim(),
     googleClientId: allowedGoogleIds[0] || '',
+    enabledOAuthProviders: getEnabledOAuthProviders(),
     dailyStudentLimit: DAILY_STUDENT_AI_LIMIT,
     openAccessStaticContent: true
   });
@@ -345,6 +570,7 @@ router.get('/auth/config', (req, res) => {
 router.get('/auth/me', async (req, res) => {
   const user = resolveAuthenticatedUser(req);
   const googleClientId = getAllowedGoogleClientIds()[0] || '';
+  const enabledOAuthProviders = getEnabledOAuthProviders();
   const turnstileSiteKey = (process.env.TURNSTILE_SITE_KEY || '').trim();
   if (!user) {
     return res.json({
@@ -352,7 +578,8 @@ router.get('/auth/me', async (req, res) => {
       user: null,
       quota: null,
       turnstileSiteKey,
-      googleClientId
+      googleClientId,
+      enabledOAuthProviders
     });
   }
   const quota = await getUserQuotaStatus(user);
@@ -361,7 +588,8 @@ router.get('/auth/me', async (req, res) => {
     user,
     quota,
     turnstileSiteKey,
-    googleClientId
+    googleClientId,
+    enabledOAuthProviders
   });
 });
 
@@ -523,63 +751,122 @@ router.post('/auth/google', postRateLimiter, async (req, res) => {
       return res.status(401).json({ error: 'Google token audience or email verification check failed.' });
     }
 
-    const cleanEmail = sanitizeInput(String(info.email)).trim().toLowerCase();
-    const displayTag = `Google Verified (${cleanEmail})`;
-    const emailHash = crypto.createHash('sha256').update(cleanEmail).digest('hex').slice(0, 5);
-    const localSlug = (cleanEmail.split('@')[0] || 'student')
-      .replace(/[^a-zA-Z0-9._-]/g, '_')
-      .slice(0, 22);
-    const fallbackUsername = `${localSlug}_${emailHash}`;
-    const device = sanitizeInput(req.body?.device || 'Google Web').slice(0, 80);
-
-    if (supabaseStore.isSupabaseConfigured()) {
-      try {
-        const allUsers = await supabaseStore.getUsers().catch(() => []);
-        const existingByEmail = allUsers.find(
-          (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
-        );
-        let targetUsername = existingByEmail?.username || fallbackUsername;
-        if (!existingByEmail) {
-          const collision = allUsers.find((u) => u.username.toLowerCase() === targetUsername.toLowerCase());
-          if (collision) {
-            targetUsername = `${localSlug}_${emailHash}`;
-          }
-        }
-
-        const saved = await supabaseStore.upsertUser({
-          username: targetUsername,
-          role: existingByEmail?.isSuperAdmin ? 'superadmin' : 'student',
-          isSuperAdmin: Boolean(existingByEmail?.isSuperAdmin),
-          bio: existingByEmail?.bio || displayTag,
-          lastDevice: device
-        });
-        const token = signUserToken(saved.username, saved.isSuperAdmin ? 'superadmin' : 'student');
-        const quota = await getUserQuotaStatus(saved);
-        return res.json({ success: true, token, user: saved, quota });
-      } catch (sbErr) {
-        console.warn('Supabase Google Sign-In fallback:', sbErr.message);
-      }
-    }
-
-    let localUser = registeredUsers.find(
-      (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
-    );
-    if (!localUser) {
-      localUser = {
-        username: fallbackUsername,
-        role: 'student',
-        isSuperAdmin: false,
-        bio: displayTag,
-        createdAt: new Date().toISOString()
-      };
-      registeredUsers.push(localUser);
-    }
-    const sanitized = supabaseStore.sanitizePublicUser(localUser);
-    const token = signUserToken(sanitized.username, 'student');
-    const quota = await getUserQuotaStatus(sanitized);
-    return res.json({ success: true, token, user: sanitized, quota });
+    const result = await upsertOAuthStudentAccount({
+      email: info.email,
+      displayName: String(info.email).split('@')[0],
+      providerLabel: 'Google',
+      device: req.body?.device || 'Google Web'
+    });
+    return res.json({ success: true, ...result });
   } catch (err) {
     return res.status(500).json({ error: 'Google Sign-In failed', message: err.message });
+  }
+});
+
+router.get('/auth/oauth/:provider', (req, res) => {
+  const provider = String(req.params.provider || '').toLowerCase();
+  const cfg = OAUTH_PROVIDERS[provider];
+  if (!cfg) {
+    return res.status(404).json({ error: 'Unsupported OAuth provider.' });
+  }
+
+  const clientId = (process.env[cfg.clientIdEnv] || '').trim();
+  const clientSecret = (process.env[cfg.clientSecretEnv] || '').trim();
+  if (!clientId || !clientSecret) {
+    return res.status(503).json({
+      error: `${cfg.label} Sign-In is not configured yet (set ${cfg.clientIdEnv} & ${cfg.clientSecretEnv}).`
+    });
+  }
+
+  const origin = getAllowedAppOrigin(req.query.origin);
+  const state = signOAuthState({ provider, origin, ts: Date.now() });
+  const redirectUri = `${getPublicCallbackOrigin(req)}/api/auth/oauth/${provider}/callback`;
+
+  const params = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    response_type: 'code',
+    scope: cfg.scope,
+    state
+  });
+  if (provider === 'microsoft') params.set('response_mode', 'query');
+  if (provider === 'discord') params.set('prompt', 'consent');
+
+  return res.redirect(`${cfg.authUrl}?${params.toString()}`);
+});
+
+router.get('/auth/oauth/:provider/callback', async (req, res) => {
+  const provider = String(req.params.provider || '').toLowerCase();
+  const cfg = OAUTH_PROVIDERS[provider];
+  const stateData = verifyOAuthState(String(req.query.state || ''));
+  const targetOrigin = getAllowedAppOrigin(stateData?.origin);
+
+  if (!cfg || !stateData || stateData.provider !== provider) {
+    return res.status(400).send(renderOAuthCallbackPage({
+      ok: false,
+      targetOrigin,
+      errorMessage: 'Invalid or expired OAuth state.'
+    }));
+  }
+
+  const code = String(req.query.code || '').trim();
+  if (!code) {
+    return res.status(400).send(renderOAuthCallbackPage({
+      ok: false,
+      targetOrigin,
+      errorMessage: String(req.query.error_description || req.query.error || `${cfg.label} login cancelled.`)
+    }));
+  }
+
+  try {
+    const clientId = (process.env[cfg.clientIdEnv] || '').trim();
+    const clientSecret = (process.env[cfg.clientSecretEnv] || '').trim();
+    const redirectUri = `${getPublicCallbackOrigin(req)}/api/auth/oauth/${provider}/callback`;
+
+    const body = new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      code,
+      redirect_uri: redirectUri,
+      grant_type: 'authorization_code'
+    });
+
+    const tokenRes = await fetch(cfg.tokenUrl, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: body.toString()
+    });
+    const tokenJson = await tokenRes.json().catch(() => ({}));
+    const accessToken = tokenJson?.access_token;
+    if (!tokenRes.ok || !accessToken) {
+      throw new Error(tokenJson?.error_description || tokenJson?.error || `${cfg.label} token exchange failed.`);
+    }
+
+    const profile = await fetchOAuthProfile(provider, accessToken);
+    if (!profile?.email) {
+      throw new Error(`Could not retrieve verified email from ${cfg.label}.`);
+    }
+
+    const result = await upsertOAuthStudentAccount({
+      email: profile.email,
+      displayName: profile.displayName,
+      providerLabel: cfg.label,
+      device: `${cfg.label} OAuth`
+    });
+    return res.send(renderOAuthCallbackPage({
+      ok: true,
+      targetOrigin,
+      payload: result
+    }));
+  } catch (err) {
+    return res.status(500).send(renderOAuthCallbackPage({
+      ok: false,
+      targetOrigin,
+      errorMessage: err?.message || `${cfg.label} sign-in failed.`
+    }));
   }
 });
 

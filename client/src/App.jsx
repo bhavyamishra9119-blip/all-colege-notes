@@ -27,6 +27,7 @@ import AuthModal from './components/AuthModal';
 import {
   pullCloudControls,
   getApiUrl,
+  setUserToken,
   loginAdminWithServer,
   verifyAdminSessionWithServer,
   fetchCurrentAuthSession,
@@ -54,6 +55,7 @@ export default function App() {
   const [aiQuota, setAiQuota] = useState(null);
   const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
   const [googleClientId, setGoogleClientId] = useState('');
+  const [enabledOAuthProviders, setEnabledOAuthProviders] = useState([]);
   const [apkUpdateInfo, setApkUpdateInfo] = useState(null);
   const [authModalState, setAuthModalState] = useState({ open: false, tab: 'login', reason: '' });
 
@@ -121,10 +123,20 @@ export default function App() {
   // Verify saved Student / Admin session against server on launch & listen for live quota updates
   useEffect(() => {
     let active = true;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const oauthTok = params.get('oauth_token');
+      if (oauthTok) {
+        setUserToken(oauthTok);
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    } catch {}
+
     fetchCurrentAuthSession().then((session) => {
       if (!active || !session) return;
       if (session.turnstileSiteKey) setTurnstileSiteKey(session.turnstileSiteKey);
       if (session.googleClientId) setGoogleClientId(session.googleClientId);
+      if (Array.isArray(session.enabledOAuthProviders)) setEnabledOAuthProviders(session.enabledOAuthProviders);
       if (session.authenticated && session.user) {
         setCurrentUser(session.user);
         setAiQuota(session.quota || null);
@@ -630,6 +642,7 @@ export default function App() {
         aiQuota={aiQuota}
         turnstileSiteKey={turnstileSiteKey}
         googleClientId={googleClientId}
+        enabledOAuthProviders={enabledOAuthProviders}
         initialTab={authModalState.tab}
         reasonMessage={authModalState.reason}
         onAuthSuccess={(user, quota) => {

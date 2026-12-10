@@ -24,9 +24,63 @@ import {
   registerStudentAccount,
   loginWithGoogleCredential,
   updateStudentUsername,
+  getOAuthStartUrl,
+  setUserToken,
+  VERCEL_PROD_ORIGIN,
   loginAdminWithServer,
   logoutAllSessions
 } from '../utils/cloudSync';
+
+const SOCIAL_OAUTH_META = [
+  {
+    id: 'github',
+    label: 'GitHub',
+    svg: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+      </svg>
+    )
+  },
+  {
+    id: 'microsoft',
+    label: 'Microsoft',
+    svg: (
+      <svg width="14" height="14" viewBox="0 0 21 21" aria-hidden="true">
+        <rect x="1" y="1" width="9" height="9" fill="#f25022" />
+        <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
+        <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
+        <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
+      </svg>
+    )
+  },
+  {
+    id: 'discord',
+    label: 'Discord',
+    svg: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#818cf8" aria-hidden="true">
+        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z" />
+      </svg>
+    )
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    svg: (
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#38bdf8" aria-hidden="true">
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+      </svg>
+    )
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    svg: (
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#60a5fa" aria-hidden="true">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+      </svg>
+    )
+  }
+];
 
 export default function AuthModal({
   isOpen,
@@ -35,6 +89,7 @@ export default function AuthModal({
   aiQuota,
   turnstileSiteKey = '',
   googleClientId = '',
+  enabledOAuthProviders = [],
   initialTab = 'login',
   reasonMessage = '',
   onAuthSuccess,
@@ -169,10 +224,47 @@ export default function AuthModal({
     }
   }, [isOpen, mode, turnstileSiteKey]);
 
+  // Listen for OAuth popup completion messages from /api/auth/oauth/:provider/callback
+  useEffect(() => {
+    if (!isOpen) return;
+    const onMessage = (event) => {
+      if (event.origin !== VERCEL_PROD_ORIGIN && event.origin !== window.location.origin) return;
+      if (event.data?.type === 'CAMPUS_OAUTH_SUCCESS' && event.data?.token) {
+        setUserToken(event.data.token, event.data.user);
+        onAuthSuccess?.(event.data.user, event.data.quota || null);
+        setLoading(false);
+        onClose();
+      } else if (event.data?.type === 'CAMPUS_OAUTH_ERROR') {
+        setLoading(false);
+        setErrorMsg(event.data.error || 'Social sign-in failed.');
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [isOpen, onAuthSuccess, onClose]);
+
   if (!isOpen) return null;
 
   const isSignedIn = Boolean(currentUser && currentUser.username && currentUser.username !== 'Student');
   const activeTabIdx = mode === 'login' ? 0 : mode === 'register' ? 1 : 2;
+  const activeSocialProviders = SOCIAL_OAUTH_META.filter((p) => enabledOAuthProviders.includes(p.id));
+  const hasAnySocialAuth = Boolean(googleClientId) || activeSocialProviders.length > 0;
+
+  const handleOAuthPopup = (providerId) => {
+    const startUrl = getOAuthStartUrl(providerId);
+    const width = 520;
+    const height = 640;
+    const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
+    const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
+    const popup = window.open(
+      startUrl,
+      `campus_oauth_${providerId}`,
+      `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+    if (!popup) {
+      window.location.href = startUrl;
+    }
+  };
 
   const passwordStrength = (() => {
     if (!password) return 0;
@@ -532,12 +624,50 @@ export default function AuthModal({
 
               {errorMsg && <div className="auth-error-shake">{errorMsg}</div>}
 
-              {googleClientId && (mode === 'login' || mode === 'register') && (
+              {hasAnySocialAuth && (mode === 'login' || mode === 'register') && (
                 <div style={{ marginBottom: '14px' }}>
-                  <div
-                    ref={googleBtnRef}
-                    style={{ display: 'flex', justifyContent: 'center', minHeight: '42px' }}
-                  />
+                  {googleClientId && (
+                    <div
+                      ref={googleBtnRef}
+                      style={{ display: 'flex', justifyContent: 'center', minHeight: '42px', marginBottom: activeSocialProviders.length ? '8px' : 0 }}
+                    />
+                  )}
+                  {activeSocialProviders.length > 0 && (
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: activeSocialProviders.length === 1 ? '1fr' : 'repeat(auto-fit, minmax(112px, 1fr))',
+                        gap: '8px'
+                      }}
+                    >
+                      {activeSocialProviders.map((provider) => (
+                        <button
+                          key={provider.id}
+                          type="button"
+                          onClick={() => handleOAuthPopup(provider.id)}
+                          disabled={loading}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '7px',
+                            padding: '9px 10px',
+                            borderRadius: '999px',
+                            background: 'rgba(255, 255, 255, 0.06)',
+                            border: '1px solid rgba(255, 255, 255, 0.14)',
+                            color: '#f8fafc',
+                            fontSize: '0.8rem',
+                            fontWeight: 600,
+                            cursor: loading ? 'wait' : 'pointer',
+                            transition: 'background 0.18s ease, border-color 0.18s ease'
+                          }}
+                        >
+                          {provider.svg}
+                          <span>{provider.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <div
                     style={{
                       display: 'flex',

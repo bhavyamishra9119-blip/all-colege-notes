@@ -151,13 +151,18 @@ export async function updateStudentUsername(username) {
   return data;
 }
 
+export function getOAuthStartUrl(provider) {
+  const origin = typeof window !== 'undefined' ? window.location.origin : VERCEL_PROD_ORIGIN;
+  return `${getApiUrl(`/api/auth/oauth/${encodeURIComponent(provider)}`)}?origin=${encodeURIComponent(origin)}`;
+}
+
 export async function fetchCurrentAuthSession() {
   const token = getActiveAuthToken();
   try {
     const res = await fetch(getApiUrl('/api/auth/me'), {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
-    if (!res.ok) return { authenticated: false, user: null, quota: null, turnstileSiteKey: '', googleClientId: '' };
+    if (!res.ok) return { authenticated: false, user: null, quota: null, turnstileSiteKey: '', googleClientId: '', enabledOAuthProviders: [] };
     const data = await res.json();
     if (!data?.authenticated) {
       if (token && !getAdminToken()) clearUserToken();
@@ -166,7 +171,7 @@ export async function fetchCurrentAuthSession() {
     }
     return data;
   } catch {
-    return { authenticated: false, user: null, quota: null, turnstileSiteKey: '', googleClientId: '' };
+    return { authenticated: false, user: null, quota: null, turnstileSiteKey: '', googleClientId: '', enabledOAuthProviders: [] };
   }
 }
 
