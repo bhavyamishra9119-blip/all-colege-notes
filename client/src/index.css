@@ -787,16 +787,47 @@ button,
 
 .theme-cyber .sticky-postit {
   background: linear-gradient(135deg, #fef08a, #fde047);
-  color: #713f12;
+  color: #451a03 !important;
   padding: 18px 24px;
   border-radius: 6px;
   box-shadow: 6px 8px 20px rgba(0, 0, 0, 0.45);
-  transform: rotate(-1deg);
-  font-family: 'Patrick Hand', cursive, sans-serif;
-  font-size: 1.15rem;
+  transform: rotate(-0.6deg);
+  font-family: inherit;
+  font-size: 1.02rem;
+  line-height: 1.7;
   margin: 22px 0;
   position: relative;
-  border-left: 8px solid #eab308;
+  border-left: 8px solid #d97706;
+}
+
+.sticky-postit,
+.sticky-postit *:not(.katex):not(.katex *) {
+  color: #451a03 !important;
+}
+
+.sticky-postit strong,
+.sticky-postit .yellow-highlighter {
+  background: rgba(217, 119, 6, 0.22) !important;
+  color: #451a03 !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+  font-weight: 800 !important;
+}
+
+.sticky-postit .katex,
+.sticky-postit .katex * {
+  color: #1e3a8a !important;
+}
+
+.note-step-header {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  line-height: 1.65;
+}
+
+.note-para-gap {
+  height: 10px;
 }
 
 .theme-cyber .sticky-postit::before {

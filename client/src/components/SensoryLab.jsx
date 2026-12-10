@@ -852,7 +852,16 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     return placeholder;
   });
 
-  // Step 1.5: Auto-extract any UNWRAPPED LaTeX environments (cases, aligned, bmatrix, matrix, array) into display blocks
+  // Step 2: Extract and pre-render Inline Math ($...$) BEFORE unwrapped \begin{bmatrix} so "$A = \begin{bmatrix}...\end{bmatrix}$" stays intact!
+  const mathInlineBlocks = [];
+  html = html.replace(/\$([^\$\n]+?)\$/g, (match, formula) => {
+    const rendered = renderKaTeXSafe(formula, false);
+    const placeholder = `\x00MATH_INLINE_${mathInlineBlocks.length}\x00`;
+    mathInlineBlocks.push(rendered);
+    return placeholder;
+  });
+
+  // Step 2.1: Auto-extract any truly UNWRAPPED LaTeX environments (cases, aligned, bmatrix, matrix, array) into display blocks
   html = html.replace(/(\\+begin\{(?:cases|aligned|bmatrix|matrix|array)\}[\s\S]*?\\+end\{(?:cases|aligned|bmatrix|matrix|array)\})/g, (match, formula) => {
     const rendered = renderKaTeXSafe(formula, true);
     const placeholder = `\x00MATH_DISPLAY_${mathDisplayBlocks.length}\x00`;
@@ -860,20 +869,11 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     return placeholder;
   });
 
-  // Step 1.6: Auto-extract any UNWRAPPED augmented matrices (\left[ ... \right])
+  // Step 2.2: Auto-extract any truly UNWRAPPED augmented matrices (\left[ ... \right])
   html = html.replace(/(\\+left\[\s*\\+begin\{[^}]+\}[\s\S]*?\\+end\{[^}]+\}\s*\\+right\])/g, (match, formula) => {
     const rendered = renderKaTeXSafe(formula, true);
     const placeholder = `\x00MATH_DISPLAY_${mathDisplayBlocks.length}\x00`;
     mathDisplayBlocks.push(`<div class="katex-display-box">${rendered}</div>`);
-    return placeholder;
-  });
-
-  // Step 2: Extract and pre-render Inline Math ($...$) into placeholders
-  const mathInlineBlocks = [];
-  html = html.replace(/\$([^\$\n]+?)\$/g, (match, formula) => {
-    const rendered = renderKaTeXSafe(formula, false);
-    const placeholder = `\x00MATH_INLINE_${mathInlineBlocks.length}\x00`;
-    mathInlineBlocks.push(rendered);
     return placeholder;
   });
 
@@ -1064,6 +1064,13 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
 
   // Step 7: Inline Monospace Code Badges (e.g. `break`, `for`, `int x`)
   html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code-badge">$1</code>');
+
+  // Step 7.2: Keep Step/Problem/Question lines as distinct blocks & preserve paragraph breaks
+  html = html.replace(
+    /^[ \t]*(<strong class="yellow-highlighter">(?:Step\s+\d+|Problem:|University Question[^<]*|Method\s+\d+[^<]*)<\/strong>.*)$/gm,
+    '<div class="note-step-header">$1</div>'
+  );
+  html = html.replace(/\n[ \t]*\n+/g, '\n<div class="note-para-gap"></div>\n');
 
   // Step 7.5: Post-clean any remaining raw math notation outside HTML tags
   const textSegments = html.split(/(<[^>]+>)/);
@@ -2645,7 +2652,7 @@ export default function SensoryLab({
               </button>
             </div>
 
-            <h2 className={themeMode !== 'clean' ? 'handwritten-heading' : ''} style={{ 
+            <h2 className={themeMode === 'paper' ? 'handwritten-heading' : ''} style={{ 
               fontSize: 'clamp(1.35rem, 2.2vw, 1.95rem)', 
               fontWeight: 900, 
               color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fef08a',
@@ -2905,7 +2912,7 @@ export default function SensoryLab({
           {beeeUnit.sections ? (
             beeeUnit.sections.map(section => (
               <div key={section.sectionId} style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
-                <h3 id={`section-${section.sectionId}`} className={themeMode !== 'clean' ? 'handwritten-heading' : ''} style={{ 
+                <h3 id={`section-${section.sectionId}`} className={themeMode === 'paper' ? 'handwritten-heading' : ''} style={{ 
                   scrollMarginTop: '90px',
                   fontSize: '1.45rem', 
                   fontWeight: 900, 

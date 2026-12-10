@@ -79,8 +79,11 @@ export function fixAllBrokenSvgs(containerEl) {
       .map((rect) => {
         try {
           const rectBox = getElementRootRect(rect, invRootCTM);
-          const fill = window.getComputedStyle(rect).fill;
-          if (!rectBox || !isOpaqueRgbColor(fill)) return null;
+          const style = window.getComputedStyle(rect);
+          const fill = style.fill;
+          const fillOpacity = parseFloat(style.fillOpacity ?? '1');
+          const opacity = parseFloat(style.opacity ?? '1');
+          if (!rectBox || !isOpaqueRgbColor(fill) || fillOpacity < 0.85 || opacity < 0.85) return null;
           return { box: rectBox, fill, area: rectBox.width * rectBox.height };
         } catch {
           return null;
@@ -178,12 +181,6 @@ export function fixAllBrokenSvgs(containerEl) {
           textEl.style.fill = '#e2e8f0';
         }
       }
-      textEl.style.paintOrder = 'stroke fill';
-      textEl.style.stroke = localHalo;
-      textEl.style.strokeWidth = '4px';
-      textEl.style.strokeLinejoin = 'round';
-      textEl.style.strokeLinecap = 'round';
-
       // Skip top title and bottom footer caption from stroke-nudging
       const relY = (cy - svgBox.y) / svgBox.height;
       if (relY < 0.12 || relY > 0.88) return;
@@ -198,6 +195,13 @@ export function fixAllBrokenSvgs(containerEl) {
       );
 
       if (hits.length === 0) return;
+
+      // Apply readability halo only when text actually intersects a stroke
+      textEl.style.paintOrder = 'stroke fill';
+      textEl.style.stroke = localHalo;
+      textEl.style.strokeWidth = '3px';
+      textEl.style.strokeLinejoin = 'round';
+      textEl.style.strokeLinecap = 'round';
 
       const avg = hits.reduce(
         (acc, p) => ({

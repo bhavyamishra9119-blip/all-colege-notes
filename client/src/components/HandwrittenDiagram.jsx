@@ -846,15 +846,15 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
             {/* Box 3: Normal Form */}
             <rect x="530" y="45" width="180" height="135" rx="10" fill="rgba(16, 185, 129, 0.1)" stroke={colors.source} strokeWidth="2" />
             <text x="620" y="75" fill={colors.source} textAnchor="middle" fontSize="13" fontWeight="900">NORMAL FORM</text>
-            <rect x="560" y="90" width="55" height="40" rx="4" fill={colors.source} fillOpacity="0.2" stroke={colors.source} strokeWidth="1.5" />
-            <text x="587" y="115" fill={colors.source} textAnchor="middle" fontSize="14" fontWeight="bold">Iᵣ</text>
+            <rect x="560" y="90" width="55" height="40" rx="4" fill={colors.source} fillOpacity="0.22" stroke={colors.source} strokeWidth="1.5" />
+            <text x="587" y="115" fill={colors.text} textAnchor="middle" fontSize="14" fontWeight="bold">Iᵣ</text>
             <text x="655" y="115" fill={colors.subtext} textAnchor="middle" fontSize="14">0</text>
             <text x="587" y="150" fill={colors.subtext} textAnchor="middle" fontSize="14">0</text>
             <text x="655" y="150" fill={colors.subtext} textAnchor="middle" fontSize="14">0</text>
             
             {/* Rank Result Ribbon */}
-            <rect x="165" y="195" width="410" height="28" rx="14" fill={colors.source} fillOpacity="0.15" stroke={colors.source} strokeWidth="1.5" />
-            <text x="370" y="214" fill={colors.source} textAnchor="middle" fontSize="11" fontWeight="bold">
+            <rect x="165" y="195" width="410" height="28" rx="14" fill={colors.source} fillOpacity="0.16" stroke={colors.source} strokeWidth="1.5" />
+            <text x="370" y="214" fill={colors.text} textAnchor="middle" fontSize="11.5" fontWeight="bold">
               ★ RANK: ρ(A) = r (Order of Non-Zero Identity Block Iᵣ)
             </text>
           </svg>
