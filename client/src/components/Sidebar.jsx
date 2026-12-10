@@ -17,7 +17,6 @@ import {
   Search,
   FolderOpen,
   Key,
-  ChevronRight,
   X
 } from 'lucide-react';
 
@@ -27,8 +26,6 @@ export default function Sidebar({
   onOpenAuthModal,
   activeTab,
   setActiveTab,
-  subjects = [],
-  onSelectSubject,
   onOpenQuickSearch,
   onOpenAiStudio,
   isOpen,
@@ -194,9 +191,9 @@ export default function Sidebar({
 
         {/* -----------------------------------------------------------------
            SCROLLABLE MENU:
-           - Desktop: Primary 5 tabs + Quick Subject Jump + Study Tools
+           - Desktop: Primary 5 tabs + Tools & Resources
            - Mobile (<=768px): Bottom bar handles the 5 main tabs, so drawer
-             focuses cleanly on Quick Subject Jump + Study Tools (no duplication!)
+             focuses cleanly on Tools & Resources (no duplication!)
            ----------------------------------------------------------------- */}
         <nav className="nav-menu custom-scroll">
           {!isMobileNavActive && (
@@ -223,28 +220,6 @@ export default function Sidebar({
                 );
               })}
             </>
-          )}
-
-          {/* Direct Subject Jump (All 8 Core Subjects) */}
-          {!isCollapsed && subjects.length > 0 && (
-            <div className="sidebar-group">
-              <div className="sidebar-section-label">QUICK SUBJECT JUMP</div>
-              {subjects.map((sub) => (
-                <button
-                  key={sub.id}
-                  type="button"
-                  className="sidebar-sub-item"
-                  onClick={() => {
-                    onSelectSubject?.(sub);
-                    setIsOpen(false);
-                  }}
-                >
-                  <span className="sidebar-sub-code">{sub.code}</span>
-                  <span className="sidebar-sub-name">{sub.shortName || sub.name}</span>
-                  <ChevronRight size={13} style={{ opacity: 0.45, flexShrink: 0 }} />
-                </button>
-              ))}
-            </div>
           )}
 
           {/* Study Tools, Saved Notes, Search, Keys & Admin */}

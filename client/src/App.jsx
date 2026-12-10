@@ -10,7 +10,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Sidebar from './components/Sidebar';
-import NowShowing, { isSubjectCardActive } from './components/NowShowing';
+import NowShowing from './components/NowShowing';
 const SensoryLab = React.lazy(() => import('./components/SensoryLab'));
 const ExamRevision = React.lazy(() => import('./components/ExamRevision'));
 const ExpectedQuestionPapers = React.lazy(() => import('./components/ExpectedQuestionPapers'));
@@ -151,7 +151,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.0.0';
+    const CURRENT_APK_VERSION = '2.0.1';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -452,8 +452,6 @@ export default function App() {
         onOpenAuthModal={openAuthModal}
         activeTab={activeTab} 
         setActiveTab={setActiveTab}
-        subjects={initialSubjects.filter(isSubjectCardActive)}
-        onSelectSubject={handleOpenNotesReader}
         onOpenQuickSearch={() => setQuickSearchOpen(true)}
         onOpenAiStudio={openAiStudio}
         isOpen={sidebarOpen}
