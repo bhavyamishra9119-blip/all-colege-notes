@@ -1543,15 +1543,15 @@ export default function SensoryLab({
       : isPhysics
         ? "BPHY-001 • 12 Pages Long Notes"
         : isWebTech
-          ? "BCSE-012 • 17 Pages Long Notes"
+          ? "BCSE-012 • 69 Pages Long Notes"
           : isC
-            ? "BCSE-008 • 16 Pages Long Notes"
+            ? "BCSE-008 • 77 Pages Long Notes"
             : isAIML
-              ? "BCSE-011 • 13 Pages Long Notes"
+              ? "BCSE-011 • 69 Pages Long Notes"
               : isMath1
-                ? "BMAT-001 • 11 Pages Long Notes"
+                ? "BMAT-001 • 48 Pages Long Notes"
                 : isBEEE
-                  ? "BELE-001 • 13 Pages Long Notes"
+                  ? "BELE-001 • 78 Pages Long Notes"
                   : "University Long Notes";
 
   const activePdfDescription = isDSA

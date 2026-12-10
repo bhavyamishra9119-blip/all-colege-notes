@@ -72,10 +72,10 @@ export const initialSubjects = [
     banner: '/images/beee.jpg',
     textbook: '1. Basic Electrical Engineering by D. P. Kothari & I. J. Nagrath | 2. Electronic Devices and Circuit Theory by Boylestad',
     units: [
-      { num: 1, title: 'DC Circuits & AC Circuit Analysis', pages: 48, status: 'Verified' },
-      { num: 2, title: 'Transformers & Electrical Machines', pages: 52, status: 'Verified' },
-      { num: 3, title: 'Semiconductor Devices & Transistors (BJT)', pages: 46, status: 'Verified' },
-      { num: 4, title: 'Number Systems & Boolean Algebra', pages: 38, status: 'Verified' }
+      { num: 1, title: 'DC Circuits & AC Circuit Analysis', pages: 17, status: 'Verified' },
+      { num: 2, title: 'Transformers & Electrical Machines', pages: 18, status: 'Verified' },
+      { num: 3, title: 'Semiconductor Devices & Transistors (BJT)', pages: 27, status: 'Verified' },
+      { num: 4, title: 'Number Systems & Boolean Algebra', pages: 16, status: 'Verified' }
     ]
   },
   {
@@ -92,10 +92,10 @@ export const initialSubjects = [
     banner: '/images/math1.jpg',
     textbook: '1. Higher Engineering Mathematics by B. S. Grewal | 2. Advanced Engineering Mathematics by Erwin Kreyszig',
     units: [
-      { num: 1, title: 'Matrices, Rank, Gauss-Jordan & Eigenvalues (10 Hrs)', pages: 34, status: 'Verified' },
-      { num: 2, title: 'Calculus, Curvature, L\'Hospital & Beta-Gamma (10 Hrs)', pages: 46, status: 'Verified' },
-      { num: 3, title: 'Multivariable Calculus (Differentiation) & Vectors (10 Hrs)', pages: 38, status: 'Verified' },
-      { num: 4, title: 'Sequences & Series (05 Hrs) and Fourier Series (05 Hrs)', pages: 44, status: 'Verified' }
+      { num: 1, title: 'Matrices, Rank, Gauss-Jordan & Eigenvalues (10 Hrs)', pages: 16, status: 'Verified' },
+      { num: 2, title: 'Calculus, Curvature, L\'Hospital & Beta-Gamma (10 Hrs)', pages: 15, status: 'Verified' },
+      { num: 3, title: 'Multivariable Calculus (Differentiation) & Vectors (10 Hrs)', pages: 10, status: 'Verified' },
+      { num: 4, title: 'Sequences & Series (05 Hrs) and Fourier Series (05 Hrs)', pages: 7, status: 'Verified' }
     ]
   },
   {
@@ -112,10 +112,10 @@ export const initialSubjects = [
     banner: '/images/c_prog.jpg',
     textbook: '1. Programming in ANSI C by E. Balagurusamy | 2. The C Programming Language by Brian Kernighan & Dennis Ritchie',
     units: [
-      { num: 1, title: 'Programming Fundamentals, Compilation Pipeline & Problem Solving', pages: 36, status: 'Verified' },
-      { num: 2, title: 'Core Programming Concepts, Operators & Control Structures', pages: 34, status: 'Verified' },
-      { num: 3, title: 'Arrays, Strings, Functions & Modular Programming', pages: 42, status: 'Verified' },
-      { num: 4, title: 'Advanced Data Handling, Pointers, Structures, DMA & File I/O', pages: 48, status: 'Verified' }
+      { num: 1, title: 'Programming Fundamentals, Compilation Pipeline & Problem Solving', pages: 19, status: 'Verified' },
+      { num: 2, title: 'Core Programming Concepts, Operators & Control Structures', pages: 26, status: 'Verified' },
+      { num: 3, title: 'Arrays, Strings, Functions & Modular Programming', pages: 18, status: 'Verified' },
+      { num: 4, title: 'Advanced Data Handling, Pointers, Structures, DMA & File I/O', pages: 14, status: 'Verified' }
     ]
   },
   {
@@ -132,10 +132,10 @@ export const initialSubjects = [
     banner: '/images/aiml.jpg',
     textbook: '1. Artificial Intelligence: A Modern Approach by Stuart Russell & Peter Norvig | 2. Pattern Recognition and Machine Learning by Christopher Bishop',
     units: [
-      { num: 1, title: 'Foundations of Artificial Intelligence', pages: 32, status: 'Verified' },
-      { num: 2, title: 'Searching Algorithms & Knowledge Representation', pages: 44, status: 'Verified' },
-      { num: 3, title: 'Expert Systems Architecture & Acquisition', pages: 28, status: 'Verified' },
-      { num: 4, title: 'Machine Learning Concepts & Algorithms', pages: 50, status: 'Verified' }
+      { num: 1, title: 'Foundations of Artificial Intelligence', pages: 16, status: 'Verified' },
+      { num: 2, title: 'Searching Algorithms & Knowledge Representation', pages: 15, status: 'Verified' },
+      { num: 3, title: 'Expert Systems Architecture & Acquisition', pages: 21, status: 'Verified' },
+      { num: 4, title: 'Machine Learning Concepts & Algorithms', pages: 17, status: 'Verified' }
     ]
   },
   {
@@ -152,10 +152,10 @@ export const initialSubjects = [
     banner: '/images/webtech.jpg',
     textbook: '1. HTML & CSS: Design and Build Websites by Jon Duckett | 2. Internet and World Wide Web How to Program by Deitel & Deitel',
     units: [
-      { num: 1, title: 'Internet & World Wide Web Architecture', pages: 42, status: 'Verified' },
-      { num: 2, title: 'Basics of HTML & Website Engineering', pages: 38, status: 'Verified' },
-      { num: 3, title: 'HTML5 & Modern Web Application APIs', pages: 46, status: 'Verified' },
-      { num: 4, title: 'Cascading Style Sheets (CSS) Architecture', pages: 44, status: 'Verified' }
+      { num: 1, title: 'Internet & World Wide Web Architecture', pages: 17, status: 'Verified' },
+      { num: 2, title: 'Basics of HTML & Website Engineering', pages: 15, status: 'Verified' },
+      { num: 3, title: 'HTML5 & Modern Web Application APIs', pages: 17, status: 'Verified' },
+      { num: 4, title: 'Cascading Style Sheets (CSS) Architecture', pages: 20, status: 'Verified' }
     ]
   },
 
@@ -174,10 +174,10 @@ export const initialSubjects = [
     banner: '/images/physics.jpg',
     textbook: '1. Engineering Physics by H. K. Malik & A. K. Singh | 2. Optics by Ajoy Ghatak',
     units: [
-      { num: 1, title: 'Wave Optics & Lasers', pages: 28, status: 'Verified' },
-      { num: 2, title: 'Electrostatics, Magnetostatics & EM Waves', pages: 26, status: 'Verified' },
-      { num: 3, title: 'Wave Nature of Particles & Schrödinger Equation', pages: 30, status: 'Verified' },
-      { num: 4, title: 'Crystal Structures & Free Electron Theory', pages: 32, status: 'Verified' }
+      { num: 1, title: 'Wave Optics & Lasers', pages: 8, status: 'Verified' },
+      { num: 2, title: 'Electrostatics, Magnetostatics & EM Waves', pages: 6, status: 'Verified' },
+      { num: 3, title: 'Wave Nature of Particles & Schrödinger Equation', pages: 6, status: 'Verified' },
+      { num: 4, title: 'Crystal Structures & Free Electron Theory', pages: 5, status: 'Verified' }
     ]
   },
   {
@@ -194,10 +194,10 @@ export const initialSubjects = [
     banner: '/images/python.jpg',
     textbook: '1. Python Crash Course by Eric Matthes | 2. Learning Python by Mark Lutz',
     units: [
-      { num: 1, title: 'Introduction to Programming and Python', pages: 32, status: 'Verified' },
-      { num: 2, title: 'Decision Making, Branching & Functions', pages: 28, status: 'Verified' },
-      { num: 3, title: 'Data Types in Python (Lists, Tuples, Dictionaries)', pages: 34, status: 'Verified' },
-      { num: 4, title: 'File Handling & Object-Oriented Programming (OOP)', pages: 36, status: 'Verified' }
+      { num: 1, title: 'Introduction to Programming and Python', pages: 3, status: 'Verified' },
+      { num: 2, title: 'Decision Making, Branching & Functions', pages: 3, status: 'Verified' },
+      { num: 3, title: 'Data Types in Python (Lists, Tuples, Dictionaries)', pages: 2, status: 'Verified' },
+      { num: 4, title: 'File Handling & Object-Oriented Programming (OOP)', pages: 3, status: 'Verified' }
     ]
   },
   {
@@ -214,10 +214,10 @@ export const initialSubjects = [
     banner: '/images/dsa.jpg',
     textbook: '1. Fundamentals of Data Structures in C by Horowitz & Sahni | 2. Data Structures Using C by Reema Thareja',
     units: [
-      { num: 1, title: 'Foundations, Arrays, Searching & Sorting', pages: 38, status: 'Verified' },
-      { num: 2, title: 'Stacks, Expressions & Recursion (Tower of Hanoi)', pages: 42, status: 'Verified' },
-      { num: 3, title: 'Queues & Linked Lists Topologies', pages: 44, status: 'Verified' },
-      { num: 4, title: 'Trees, BST & Graph Algorithms (BFS/DFS)', pages: 48, status: 'Verified' }
+      { num: 1, title: 'Foundations, Arrays, Searching & Sorting', pages: 4, status: 'Verified' },
+      { num: 2, title: 'Stacks, Expressions & Recursion (Tower of Hanoi)', pages: 4, status: 'Verified' },
+      { num: 3, title: 'Queues & Linked Lists Topologies', pages: 4, status: 'Verified' },
+      { num: 4, title: 'Trees, BST & Graph Algorithms (BFS/DFS)', pages: 3, status: 'Verified' }
     ]
   },
   {
