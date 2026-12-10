@@ -126,7 +126,8 @@ export async function loginWithGoogleCredential(credential) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.token) {
-    throw new Error(data?.error || data?.message || `Google Sign-In failed (HTTP ${res.status})`);
+    const detail = data?.message && data?.error ? `${data.error}: ${data.message}` : (data?.error || data?.message);
+    throw new Error(detail || `Google Sign-In failed (HTTP ${res.status})`);
   }
   setUserToken(data.token, data.user);
   return data;

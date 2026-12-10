@@ -402,26 +402,30 @@ router.post('/auth/register', postRateLimiter, async (req, res) => {
     }
 
     if (supabaseStore.isSupabaseConfigured()) {
-      const existing = await supabaseStore.getUserWithAuthByUsername(rawUser);
-      if (existing) {
-        return res.status(409).json({ error: 'Username already taken. Please sign in or pick another username.' });
-      }
-      const { salt, hash } = hashPasswordScrypt(password);
-      const saved = await supabaseStore.upsertUser({
-        username: rawUser,
-        role: 'student',
-        isSuperAdmin: false,
-        salt,
-        passwordHash: hash,
-        bio: rawEmail ? `Verified Student (${rawEmail})` : 'Verified Student Account',
-        lastDevice: sanitizeInput(req.body?.device || 'Web / App')
-      });
-      await supabaseStore.recordIpAction('AUTH_REGISTER_IP', ipHash, `Registered @${rawUser}`).catch(() => {});
-      memoryRegisterIpCache.set(dayBucket, Math.max(memCount, dbIpCount) + 1);
+      try {
+        const existing = await supabaseStore.getUserWithAuthByUsername(rawUser);
+        if (existing) {
+          return res.status(409).json({ error: 'Username already taken. Please sign in or pick another username.' });
+        }
+        const { salt, hash } = hashPasswordScrypt(password);
+        const saved = await supabaseStore.upsertUser({
+          username: rawUser,
+          role: 'student',
+          isSuperAdmin: false,
+          salt,
+          passwordHash: hash,
+          bio: rawEmail ? `Verified Student (${rawEmail})` : 'Verified Student Account',
+          lastDevice: sanitizeInput(req.body?.device || 'Web / App')
+        });
+        await supabaseStore.recordIpAction('AUTH_REGISTER_IP', ipHash, `Registered @${rawUser}`).catch(() => {});
+        memoryRegisterIpCache.set(dayBucket, Math.max(memCount, dbIpCount) + 1);
 
-      const token = signUserToken(saved.username, 'student');
-      const quota = await getUserQuotaStatus(saved);
-      return res.status(201).json({ success: true, token, user: saved, quota });
+        const token = signUserToken(saved.username, 'student');
+        const quota = await getUserQuotaStatus(saved);
+        return res.status(201).json({ success: true, token, user: saved, quota });
+      } catch (sbErr) {
+        console.warn('Supabase register fallback:', sbErr.message);
+      }
     }
 
     // Local/fallback registration
@@ -459,8 +463,13 @@ router.post('/auth/login', postRateLimiter, async (req, res) => {
 
     let record = null;
     if (supabaseStore.isSupabaseConfigured()) {
-      record = await supabaseStore.getUserWithAuthByUsername(rawUser);
-    } else {
+      try {
+        record = await supabaseStore.getUserWithAuthByUsername(rawUser);
+      } catch (sbErr) {
+        console.warn('Supabase login fallback:', sbErr.message);
+      }
+    }
+    if (!record) {
       record = registeredUsers.find((u) => u.username.toLowerCase() === rawUser.toLowerCase()) || null;
     }
 
@@ -524,28 +533,32 @@ router.post('/auth/google', postRateLimiter, async (req, res) => {
     const device = sanitizeInput(req.body?.device || 'Google Web').slice(0, 80);
 
     if (supabaseStore.isSupabaseConfigured()) {
-      const allUsers = await supabaseStore.getUsers().catch(() => []);
-      const existingByEmail = allUsers.find(
-        (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
-      );
-      let targetUsername = existingByEmail?.username || fallbackUsername;
-      if (!existingByEmail) {
-        const collision = allUsers.find((u) => u.username.toLowerCase() === targetUsername.toLowerCase());
-        if (collision) {
-          targetUsername = `${localSlug}_${emailHash}`;
+      try {
+        const allUsers = await supabaseStore.getUsers().catch(() => []);
+        const existingByEmail = allUsers.find(
+          (u) => typeof u.bio === 'string' && u.bio.toLowerCase().includes(`(${cleanEmail})`)
+        );
+        let targetUsername = existingByEmail?.username || fallbackUsername;
+        if (!existingByEmail) {
+          const collision = allUsers.find((u) => u.username.toLowerCase() === targetUsername.toLowerCase());
+          if (collision) {
+            targetUsername = `${localSlug}_${emailHash}`;
+          }
         }
-      }
 
-      const saved = await supabaseStore.upsertUser({
-        username: targetUsername,
-        role: existingByEmail?.isSuperAdmin ? 'superadmin' : 'student',
-        isSuperAdmin: Boolean(existingByEmail?.isSuperAdmin),
-        bio: existingByEmail?.bio || displayTag,
-        lastDevice: device
-      });
-      const token = signUserToken(saved.username, saved.isSuperAdmin ? 'superadmin' : 'student');
-      const quota = await getUserQuotaStatus(saved);
-      return res.json({ success: true, token, user: saved, quota });
+        const saved = await supabaseStore.upsertUser({
+          username: targetUsername,
+          role: existingByEmail?.isSuperAdmin ? 'superadmin' : 'student',
+          isSuperAdmin: Boolean(existingByEmail?.isSuperAdmin),
+          bio: existingByEmail?.bio || displayTag,
+          lastDevice: device
+        });
+        const token = signUserToken(saved.username, saved.isSuperAdmin ? 'superadmin' : 'student');
+        const quota = await getUserQuotaStatus(saved);
+        return res.json({ success: true, token, user: saved, quota });
+      } catch (sbErr) {
+        console.warn('Supabase Google Sign-In fallback:', sbErr.message);
+      }
     }
 
     let localUser = registeredUsers.find(
