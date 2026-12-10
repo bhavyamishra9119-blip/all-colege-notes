@@ -569,6 +569,24 @@ export default function App() {
             {renderActiveSection()}
           </React.Suspense>
         </main>
+
+        <footer
+          style={{
+            padding: '14px 20px 24px',
+            textAlign: 'center',
+            fontSize: '0.74rem',
+            color: '#64748b',
+            borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '16px',
+            flexWrap: 'wrap'
+          }}
+        >
+          <span>Campus Notes &amp; AI Ecosystem</span>
+          <a href="/privacy.html" style={{ color: '#94a3b8', textDecoration: 'none' }}>Privacy Policy</a>
+          <a href="/terms.html" style={{ color: '#94a3b8', textDecoration: 'none' }}>Terms of Service</a>
+        </footer>
       </div>
 
       {/* -----------------------------------------------------------------
