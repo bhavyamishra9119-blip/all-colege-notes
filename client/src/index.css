@@ -677,32 +677,37 @@ button,
 }
 
 .theme-cyber h1, .theme-cyber h2 {
-  color: #fef08a !important;
-  text-shadow: 0 0 16px rgba(254, 240, 138, 0.3);
+  background: linear-gradient(90deg, #22d3ee, #818cf8, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: 0.3px;
 }
 
 .theme-cyber h3, .theme-cyber .note-h3 {
-  color: #00f0ff !important;
-  text-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
-  font-size: 1.45rem;
-  margin-top: 24px;
+  color: #38bdf8 !important;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+  font-size: 1.42rem;
+  margin-top: 26px;
   margin-bottom: 12px;
   font-weight: 900;
-  border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.28);
   padding-bottom: 8px;
 }
 
 .theme-cyber h4, .theme-cyber .note-h4 {
-  color: #38bdf8 !important;
-  font-size: 1.25rem;
+  color: #34d399 !important;
+  font-size: 1.2rem;
   margin-top: 20px;
   margin-bottom: 10px;
   font-weight: 800;
+  border-left: 3px solid #34d399;
+  padding-left: 10px;
 }
 
 .theme-cyber h5, .theme-cyber .note-h5 {
-  color: #fde047 !important;
-  font-size: 1.1rem;
+  color: #f472b6 !important;
+  font-size: 1.08rem;
   margin-top: 18px;
   margin-bottom: 8px;
   font-weight: 800;
@@ -816,12 +821,37 @@ button,
 }
 
 .theme-cyber .yellow-highlighter {
-  background: rgba(250, 204, 21, 0.22);
-  color: #fef08a;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border-bottom: 2px solid #facc15;
+  background: rgba(56, 189, 248, 0.13);
+  color: #7dd3fc;
+  padding: 1px 6px;
+  border-radius: 5px;
   font-weight: 700;
+}
+
+/* 6-color cycling palette for key terms & modern bullets in Cyber notes */
+.theme-cyber .handwritten-list-item:nth-of-type(6n+1) .yellow-highlighter {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+2) .yellow-highlighter {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+3) .yellow-highlighter {
+  background: rgba(192, 132, 252, 0.14);
+  color: #d8b4fe;
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+4) .yellow-highlighter {
+  background: rgba(251, 113, 133, 0.14);
+  color: #fda4af;
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+5) .yellow-highlighter {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+6) .yellow-highlighter {
+  background: rgba(129, 140, 248, 0.14);
+  color: #a5b4fc;
 }
 
 
@@ -2470,24 +2500,51 @@ button,
 }
 
 .theme-cyber .colorful-table th {
-  background: linear-gradient(90deg, rgba(0, 240, 255, 0.28), rgba(168, 85, 247, 0.28));
-  color: #fff;
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.28), rgba(139, 92, 246, 0.28), rgba(236, 72, 153, 0.22));
+  color: #f8fafc;
   font-weight: 800;
-  padding: 13px 16px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-bottom: 2px solid #00f0ff;
-  letter-spacing: 0.4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-bottom: 2px solid #38bdf8;
+  letter-spacing: 0.3px;
 }
 
 .theme-cyber .colorful-table td {
-  padding: 12px 16px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 11px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
   color: #e2e8f0;
 }
 
+.theme-cyber .colorful-table td:first-child,
 .theme-cyber .colorful-table td:first-child strong {
-  color: #fde047 !important;
-  font-weight: 800;
+  color: #67e8f9 !important;
+  font-weight: 700;
+}
+
+/* Strip yellow pill/underline inside tables so cells stay compact & mobile-safe */
+.colorful-table .yellow-highlighter,
+.table-scroll-wrap .yellow-highlighter {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-weight: 700 !important;
+}
+
+.theme-cyber .colorful-table .yellow-highlighter {
+  color: #a5b4fc !important;
+}
+
+.theme-cyber .colorful-table td:first-child .yellow-highlighter {
+  color: #67e8f9 !important;
+}
+
+.theme-paper .colorful-table .yellow-highlighter,
+.theme-clean .colorful-table .yellow-highlighter {
+  color: #1e40af !important;
 }
 
 .theme-cyber .notes-html-content strong,
@@ -2718,18 +2775,23 @@ button,
   font-weight: 700 !important;
 }
 
-/* Handwritten List Item Styling */
+/* Modern Clean List Item Styling */
 .handwritten-list-item,
 .theme-paper .handwritten-list-item {
   display: flex !important;
   align-items: flex-start !important;
-  gap: 10px !important;
-  margin: 6px 0 !important;
-  line-height: 42px !important;
+  gap: 11px !important;
+  margin: 7px 0 !important;
+  line-height: 1.72 !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
+}
+
+.handwritten-list-item.sub-list-item {
+  padding-left: 24px !important;
+  margin: 4px 0 !important;
 }
 
 .handwritten-list-item > span:last-child,
@@ -2742,18 +2804,101 @@ button,
   white-space: normal !important;
 }
 
+.modern-bullet {
+  width: 8px;
+  height: 8px;
+  margin-top: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #22d3ee, #818cf8);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.55);
+}
+
+.modern-bullet.sub-bullet {
+  width: 6px;
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: transparent;
+  border: 1.5px solid #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.4);
+}
+
+.theme-cyber .handwritten-list-item:nth-of-type(6n+1) .modern-bullet:not(.sub-bullet) {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+2) .modern-bullet:not(.sub-bullet) {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+3) .modern-bullet:not(.sub-bullet) {
+  background: #c084fc;
+  box-shadow: 0 0 8px rgba(192, 132, 252, 0.55);
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+4) .modern-bullet:not(.sub-bullet) {
+  background: #fb7185;
+  box-shadow: 0 0 8px rgba(251, 113, 133, 0.55);
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+5) .modern-bullet:not(.sub-bullet) {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+}
+.theme-cyber .handwritten-list-item:nth-of-type(6n+6) .modern-bullet:not(.sub-bullet) {
+  background: #818cf8;
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.55);
+}
+
+.theme-paper .modern-bullet,
+.theme-clean .modern-bullet {
+  background: #2563eb;
+  box-shadow: none;
+}
+
+.theme-paper .modern-bullet.sub-bullet,
+.theme-clean .modern-bullet.sub-bullet {
+  background: transparent;
+  border-color: #0d9488;
+  box-shadow: none;
+}
+
+.handwritten-num {
+  color: #38bdf8;
+  font-weight: 700;
+  min-width: 24px;
+  flex-shrink: 0;
+}
+
 .theme-paper .handwritten-num {
   color: #b91c1c !important; /* Teacher red pen numbers */
   font-weight: 700 !important;
-  font-size: 1.55rem !important;
-  min-width: 26px !important;
+  font-size: 1.15rem !important;
+  min-width: 24px !important;
   flex-shrink: 0 !important;
 }
 
 .theme-paper .handwritten-bullet {
   color: #0284c7 !important;
-  font-size: 1.4rem !important;
+  font-size: 1.1rem !important;
   flex-shrink: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .theme-cyber {
+    padding: 18px 14px !important;
+  }
+  .handwritten-list-item.sub-list-item {
+    padding-left: 14px !important;
+  }
+  .colorful-table {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .colorful-table th,
+  .colorful-table td {
+    padding: 9px 10px !important;
+  }
 }
 
 

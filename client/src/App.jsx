@@ -163,7 +163,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.1.2';
+    const CURRENT_APK_VERSION = '2.1.3';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);

@@ -1795,7 +1795,7 @@ body.theme-light .nav-item.active {
 .note-content .table-scroll-wrap table,
 .custom-table-wrap table {
   width: 100%;
-  min-width: 520px;
+  min-width: 100%;
   border-collapse: collapse;
   table-layout: auto;
   font-size: 0.88rem;
@@ -1811,7 +1811,7 @@ body.theme-light .nav-item.active {
   text-align: left;
   vertical-align: top;
   line-height: 1.5;
-  min-width: 115px;
+  min-width: 90px;
   max-width: 340px;
   white-space: normal;
   overflow-wrap: break-word;
@@ -1823,13 +1823,13 @@ body.theme-light .nav-item.active {
   background: rgba(0, 240, 255, 0.12);
   color: #67e8f9;
   font-weight: 800;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .custom-table-wrap th,
 .custom-table-wrap td {
-  min-width: 115px;
-  max-width: 340px;
+  min-width: 90px;
+  max-width: 320px;
   white-space: normal;
   overflow-wrap: break-word;
   word-break: normal;

@@ -1059,9 +1059,11 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   // Step 6.5: Inline Monospace Code Badges (e.g. `break`, `for`, `int x`)
   html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code-badge">$1</code>');
 
-  // Step 7: Numbered Lists & Bullets transformed to handwritten items
+  // Step 7: Numbered Lists & Bullets transformed to sleek modern items (supports indented sub-lists)
+  html = html.replace(/^[ \t]+(\d+)\.\s+(.*?)$/gm, '<div class="handwritten-list-item sub-list-item"><span class="handwritten-num">$1.</span><span>$2</span></div>');
   html = html.replace(/^(\d+)\.\s+(.*?)$/gm, '<div class="handwritten-list-item"><span class="handwritten-num">$1.</span><span>$2</span></div>');
-  html = html.replace(/^[-*]\s+(.*?)$/gm, '<div class="handwritten-list-item"><span class="handwritten-bullet">✎</span><span>$1</span></div>');
+  html = html.replace(/^[ \t]+[-*]\s+(.*?)$/gm, '<div class="handwritten-list-item sub-list-item"><span class="modern-bullet sub-bullet" aria-hidden="true"></span><span>$1</span></div>');
+  html = html.replace(/^[-*]\s+(.*?)$/gm, '<div class="handwritten-list-item"><span class="modern-bullet" aria-hidden="true"></span><span>$1</span></div>');
 
   // Step 7.5: Post-clean any remaining raw math notation outside HTML tags
   const textSegments = html.split(/(<[^>]+>)/);
