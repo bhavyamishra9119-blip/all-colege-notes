@@ -583,6 +583,101 @@ router.post('/auth/google', postRateLimiter, async (req, res) => {
   }
 });
 
+router.post('/auth/username', requireAuthenticatedUser, postRateLimiter, async (req, res) => {
+  try {
+    const oldUsername = req.authUser.username;
+    if (req.authUser.isSuperAdmin) {
+      return res.status(403).json({ error: 'Super Admin display handle cannot be changed.' });
+    }
+
+    const newUsername = sanitizeInput(String(req.body?.username || '')).trim();
+    if (!/^[a-zA-Z0-9_ .-]{3,32}$/.test(newUsername)) {
+      return res.status(400).json({ error: 'Username must be 3–32 characters (letters, numbers, spaces, _, . or -).' });
+    }
+    if (['student', 'guest', 'admin', 'superadmin', 'bhavya mishra', 'system-shield'].includes(newUsername.toLowerCase())) {
+      return res.status(400).json({ error: 'That username is reserved. Please choose another one.' });
+    }
+
+    const isSameExact = newUsername === oldUsername;
+    const isSameCaseInsensitive = newUsername.toLowerCase() === oldUsername.toLowerCase();
+
+    let updatedPublicUser = null;
+    if (supabaseStore.isSupabaseConfigured()) {
+      try {
+        if (!isSameCaseInsensitive) {
+          const existingTarget = await supabaseStore.getUserWithAuthByUsername(newUsername);
+          if (existingTarget) {
+            return res.status(409).json({ error: 'Username already taken. Please pick another username.' });
+          }
+        }
+        const existingOld = await supabaseStore.getUserWithAuthByUsername(oldUsername);
+        updatedPublicUser = await supabaseStore.upsertUser({
+          username: newUsername,
+          role: 'student',
+          isSuperAdmin: false,
+          salt: existingOld?.password_salt || undefined,
+          passwordHash: existingOld?.password_hash || undefined,
+          bio: existingOld?.bio || 'Verified Student Account',
+          lastDevice: existingOld?.last_device || sanitizeInput(req.body?.device || 'Web / App')
+        });
+        if (!isSameExact && existingOld) {
+          await supabaseStore.deleteUserByUsername(oldUsername).catch(() => {});
+        }
+      } catch (sbErr) {
+        console.warn('Supabase username update fallback:', sbErr.message);
+      }
+    }
+
+    if (!updatedPublicUser) {
+      if (!isSameCaseInsensitive) {
+        const takenLocal = registeredUsers.find(
+          (u) => u.username.toLowerCase() === newUsername.toLowerCase()
+        );
+        if (takenLocal) {
+          return res.status(409).json({ error: 'Username already taken. Please pick another username.' });
+        }
+      }
+      let localRecord = registeredUsers.find((u) => u.username.toLowerCase() === oldUsername.toLowerCase());
+      if (localRecord) {
+        localRecord.username = newUsername;
+        localRecord.updatedAt = new Date().toISOString();
+      } else {
+        localRecord = {
+          username: newUsername,
+          role: 'student',
+          isSuperAdmin: false,
+          bio: 'Verified Student Account',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        registeredUsers.push(localRecord);
+      }
+      updatedPublicUser = supabaseStore.sanitizePublicUser(localRecord);
+    }
+
+    // Preserve today's AI quota count and in-memory saved notes across rename
+    if (!isSameExact) {
+      const todaySuffix = new Date().toISOString().slice(0, 10);
+      const oldDayKey = `${oldUsername}:${todaySuffix}`;
+      const newDayKey = `${newUsername}:${todaySuffix}`;
+      if (memoryQuotaCache.has(oldDayKey)) {
+        memoryQuotaCache.set(newDayKey, memoryQuotaCache.get(oldDayKey));
+        memoryQuotaCache.delete(oldDayKey);
+      }
+      if (memoryUserNotesCache.has(oldUsername)) {
+        memoryUserNotesCache.set(newUsername, memoryUserNotesCache.get(oldUsername));
+        memoryUserNotesCache.delete(oldUsername);
+      }
+    }
+
+    const token = signUserToken(updatedPublicUser.username, 'student');
+    const quota = await getUserQuotaStatus(updatedPublicUser);
+    return res.json({ success: true, token, user: updatedPublicUser, quota });
+  } catch (err) {
+    return res.status(500).json({ error: 'Could not update username', message: err.message });
+  }
+});
+
 // Cloud-Synced Saved AI Notes for Signed-In Students
 const memoryUserNotesCache = new Map();
 

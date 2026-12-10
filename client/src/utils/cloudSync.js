@@ -133,6 +133,24 @@ export async function loginWithGoogleCredential(credential) {
   return data;
 }
 
+export async function updateStudentUsername(username) {
+  const res = await fetch(getApiUrl('/api/auth/username'), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getUserAuthHeaders()
+    },
+    body: JSON.stringify({ username })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.token) {
+    const detail = data?.message && data?.error ? `${data.error}: ${data.message}` : (data?.error || data?.message);
+    throw new Error(detail || `Username update failed (HTTP ${res.status})`);
+  }
+  setUserToken(data.token, data.user);
+  return data;
+}
+
 export async function fetchCurrentAuthSession() {
   const token = getActiveAuthToken();
   try {

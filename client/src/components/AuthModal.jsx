@@ -15,12 +15,15 @@ import {
   Mail,
   KeyRound,
   Cpu,
-  Cloud
+  Cloud,
+  Pencil,
+  Check
 } from 'lucide-react';
 import {
   loginStudentAccount,
   registerStudentAccount,
   loginWithGoogleCredential,
+  updateStudentUsername,
   loginAdminWithServer,
   logoutAllSessions
 } from '../utils/cloudSync';
@@ -47,6 +50,9 @@ export default function AuthModal({
   const [turnstileToken, setTurnstileToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [editingUsername, setEditingUsername] = useState(false);
+  const [newUsernameInput, setNewUsernameInput] = useState('');
+  const [usernameSuccessMsg, setUsernameSuccessMsg] = useState('');
   const [pointerPos, setPointerPos] = useState({ x: 50, y: 50 });
 
   const turnstileRef = useRef(null);
@@ -57,10 +63,13 @@ export default function AuthModal({
     if (isOpen) {
       setMode(initialTab || 'login');
       setErrorMsg('');
+      setUsernameSuccessMsg('');
+      setEditingUsername(false);
+      setNewUsernameInput(currentUser?.username || '');
       setShowPassword(false);
       setShowAdminPass(false);
     }
-  }, [isOpen, initialTab]);
+  }, [isOpen, initialTab, currentUser?.username]);
 
   // Dynamically load & render Google Sign-In ONLY if GOOGLE_CLIENT_ID is configured on backend
   useEffect(() => {
@@ -250,6 +259,28 @@ export default function AuthModal({
     onClose();
   };
 
+  const handleSaveUsername = async (e) => {
+    e.preventDefault();
+    const cleaned = newUsernameInput.trim();
+    if (!/^[a-zA-Z0-9_ .-]{3,32}$/.test(cleaned)) {
+      setErrorMsg('Username must be 3–32 characters (letters, numbers, spaces, _, . or -).');
+      return;
+    }
+    setLoading(true);
+    setErrorMsg('');
+    setUsernameSuccessMsg('');
+    try {
+      const data = await updateStudentUsername(cleaned);
+      onAuthSuccess?.(data.user, data.quota || aiQuota || null);
+      setEditingUsername(false);
+      setUsernameSuccessMsg('Username updated!');
+    } catch (err) {
+      setErrorMsg(err?.message || 'Could not update username.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="auth-stage-backdrop" onClick={onClose}>
       <div
@@ -318,9 +349,39 @@ export default function AuthModal({
 
               <div className="ai-auth-profile-card">
                 <div className="ai-auth-profile-top">
-                  <div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
-                      @{currentUser.username}
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', wordBreak: 'break-word' }}>
+                        @{currentUser.username}
+                      </div>
+                      {!currentUser.isSuperAdmin && !editingUsername && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNewUsernameInput(currentUser.username || '');
+                            setEditingUsername(true);
+                            setErrorMsg('');
+                            setUsernameSuccessMsg('');
+                          }}
+                          title="Change username"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            background: 'rgba(56, 189, 248, 0.14)',
+                            border: '1px solid rgba(56, 189, 248, 0.35)',
+                            color: '#38bdf8',
+                            borderRadius: '6px',
+                            padding: '3px 8px',
+                            fontSize: '0.72rem',
+                            fontWeight: 600,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          <Pencil size={11} />
+                          <span>Edit</span>
+                        </button>
+                      )}
                     </div>
                     <div style={{ fontSize: '0.78rem', color: currentUser.isSuperAdmin ? '#fde047' : '#67e8f9', marginTop: '3px' }}>
                       {currentUser.isSuperAdmin ? '👑 Super Admin Access' : '🎓 Verified Student'}
@@ -331,6 +392,74 @@ export default function AuthModal({
                     <span>Sign Out</span>
                   </button>
                 </div>
+
+                {editingUsername && !currentUser.isSuperAdmin && (
+                  <form onSubmit={handleSaveUsername} style={{ marginTop: '12px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <input
+                      type="text"
+                      value={newUsernameInput}
+                      onChange={(e) => setNewUsernameInput(e.target.value)}
+                      placeholder="New username (3–32 chars)"
+                      minLength={3}
+                      maxLength={32}
+                      required
+                      autoFocus
+                      style={{
+                        flex: '1 1 160px',
+                        minWidth: 0,
+                        background: 'rgba(7, 9, 14, 0.75)',
+                        border: '1px solid rgba(56, 189, 248, 0.4)',
+                        borderRadius: '8px',
+                        padding: '8px 10px',
+                        color: '#f8fafc',
+                        fontSize: '0.85rem',
+                        outline: 'none'
+                      }}
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        background: '#00f0ff',
+                        color: '#07090e',
+                        border: 'none',
+                        borderRadius: '8px',
+                        padding: '8px 12px',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        cursor: loading ? 'wait' : 'pointer'
+                      }}
+                    >
+                      <Check size={14} />
+                      <span>{loading ? 'Saving...' : 'Save'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setEditingUsername(false); setErrorMsg(''); }}
+                      style={{
+                        background: 'rgba(255,255,255,0.06)',
+                        color: '#cbd5e1',
+                        border: '1px solid rgba(255,255,255,0.14)',
+                        borderRadius: '8px',
+                        padding: '8px 10px',
+                        fontSize: '0.8rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      Cancel
+                    </button>
+                  </form>
+                )}
+
+                {errorMsg && <div className="auth-error-shake" style={{ marginTop: '10px', marginBottom: 0 }}>{errorMsg}</div>}
+                {usernameSuccessMsg && (
+                  <div style={{ marginTop: '10px', fontSize: '0.78rem', color: '#6ee7b7', fontWeight: 600 }}>
+                    ✅ {usernameSuccessMsg}
+                  </div>
+                )}
 
                 {aiQuota && (
                   <div className="ai-auth-quota-box">
