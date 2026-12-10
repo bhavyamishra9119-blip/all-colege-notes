@@ -94,7 +94,7 @@ export default function Sidebar({
       ? [
           {
             id: 'download-app',
-            label: 'Download Android App',
+            label: 'Android App',
             icon: Smartphone,
             badge: 'APK',
             isActive: activeTab === 'download-app',
