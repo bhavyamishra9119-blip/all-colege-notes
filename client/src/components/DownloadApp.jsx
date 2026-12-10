@@ -7,11 +7,11 @@
    ========================================================================= */
 
 import React, { useEffect, useState } from 'react';
-import { Download, Smartphone, Shield, Zap, Star, CheckCircle, ExternalLink, Info } from 'lucide-react';
+import { BookOpen, Download, Smartphone, Shield, Zap, Star, CheckCircle, ExternalLink, Info } from 'lucide-react';
 
 /* ─── APK METADATA — UPDATE THIS WHEN YOU RELEASE A NEW APK ─────────────── */
 const APK_FILE  = '/downloads/campus-notes.apk';
-const APK_VERSION = '2.0.1';
+const APK_VERSION = '2.1.0';
 const APK_DATE    = 'December 2026';
 const APK_SIZE    = '~34.4 MB';
 /* ─────────────────────────────────────────────────────────────────────────── */
@@ -100,12 +100,12 @@ export default function DownloadApp() {
         {/* App icon */}
         <div style={{
           width: 80, height: 80, borderRadius: 20,
-          background: 'linear-gradient(135deg, #0ea5e9 0%, #7c3aed 100%)',
+          background: 'linear-gradient(135deg, #00f0ff 0%, #ff2a6d 100%)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           margin: '0 auto 16px',
-          boxShadow: '0 8px 32px rgba(6,182,212,0.35)'
+          boxShadow: '0 0 32px rgba(0, 240, 255, 0.35)'
         }}>
-          <span style={{ fontSize: 38 }}>📖</span>
+          <BookOpen size={40} color="#07090e" strokeWidth={2.5} />
         </div>
 
         <h1 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 6px', color: '#f0f4fc' }}>
