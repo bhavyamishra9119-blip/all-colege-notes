@@ -2763,16 +2763,69 @@ button,
   font-weight: 700 !important;
 }
 
-/* Authentic chisel-tip fluorescent highlighter stroke */
-.theme-paper .yellow-highlighter {
-  background: rgba(254, 240, 138, 0.88) !important;
-  color: #0c2340 !important;
-  padding: 1px 7px !important;
-  border-radius: 3px !important;
-  box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.8) !important;
-  transform: rotate(-0.5deg) !important;
-  display: inline-block !important;
+/* Modern colorful key-term highlights for Paper & Clean themes */
+.theme-paper .yellow-highlighter,
+.theme-clean .yellow-highlighter {
+  background: rgba(37, 99, 235, 0.1) !important;
+  color: #1e40af !important;
+  padding: 1px 6px !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  transform: none !important;
+  display: inline !important;
   font-weight: 700 !important;
+}
+
+.theme-paper .handwritten-list-item:nth-of-type(6n+1) .yellow-highlighter,
+.theme-clean .handwritten-list-item:nth-of-type(6n+1) .yellow-highlighter {
+  background: rgba(37, 99, 235, 0.1) !important;
+  color: #1d4ed8 !important;
+}
+.theme-paper .handwritten-list-item:nth-of-type(6n+2) .yellow-highlighter,
+.theme-clean .handwritten-list-item:nth-of-type(6n+2) .yellow-highlighter {
+  background: rgba(5, 150, 105, 0.1) !important;
+  color: #047857 !important;
+}
+.theme-paper .handwritten-list-item:nth-of-type(6n+3) .yellow-highlighter,
+.theme-clean .handwritten-list-item:nth-of-type(6n+3) .yellow-highlighter {
+  background: rgba(124, 58, 237, 0.1) !important;
+  color: #6d28d9 !important;
+}
+.theme-paper .handwritten-list-item:nth-of-type(6n+4) .yellow-highlighter,
+.theme-clean .handwritten-list-item:nth-of-type(6n+4) .yellow-highlighter {
+  background: rgba(225, 29, 72, 0.1) !important;
+  color: #be123c !important;
+}
+.theme-paper .handwritten-list-item:nth-of-type(6n+5) .yellow-highlighter,
+.theme-clean .handwritten-list-item:nth-of-type(6n+5) .yellow-highlighter {
+  background: rgba(217, 119, 6, 0.12) !important;
+  color: #b45309 !important;
+}
+.theme-paper .handwritten-list-item:nth-of-type(6n+6) .yellow-highlighter,
+.theme-clean .handwritten-list-item:nth-of-type(6n+6) .yellow-highlighter {
+  background: rgba(79, 70, 229, 0.1) !important;
+  color: #4338ca !important;
+}
+
+/* Always keep table cells clean without pill backgrounds or underlines in ANY theme */
+.theme-cyber .colorful-table .yellow-highlighter,
+.theme-paper .colorful-table .yellow-highlighter,
+.theme-clean .colorful-table .yellow-highlighter,
+.table-scroll-wrap .yellow-highlighter {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-weight: 700 !important;
+}
+
+.theme-paper .colorful-table .yellow-highlighter,
+.theme-clean .colorful-table .yellow-highlighter {
+  color: #1e40af !important;
 }
 
 /* Modern Clean List Item Styling */
@@ -2855,6 +2908,19 @@ button,
   background: #2563eb;
   box-shadow: none;
 }
+
+.theme-paper .handwritten-list-item:nth-of-type(6n+1) .modern-bullet:not(.sub-bullet),
+.theme-clean .handwritten-list-item:nth-of-type(6n+1) .modern-bullet:not(.sub-bullet) { background: #2563eb; }
+.theme-paper .handwritten-list-item:nth-of-type(6n+2) .modern-bullet:not(.sub-bullet),
+.theme-clean .handwritten-list-item:nth-of-type(6n+2) .modern-bullet:not(.sub-bullet) { background: #059669; }
+.theme-paper .handwritten-list-item:nth-of-type(6n+3) .modern-bullet:not(.sub-bullet),
+.theme-clean .handwritten-list-item:nth-of-type(6n+3) .modern-bullet:not(.sub-bullet) { background: #7c3aed; }
+.theme-paper .handwritten-list-item:nth-of-type(6n+4) .modern-bullet:not(.sub-bullet),
+.theme-clean .handwritten-list-item:nth-of-type(6n+4) .modern-bullet:not(.sub-bullet) { background: #e11d48; }
+.theme-paper .handwritten-list-item:nth-of-type(6n+5) .modern-bullet:not(.sub-bullet),
+.theme-clean .handwritten-list-item:nth-of-type(6n+5) .modern-bullet:not(.sub-bullet) { background: #d97706; }
+.theme-paper .handwritten-list-item:nth-of-type(6n+6) .modern-bullet:not(.sub-bullet),
+.theme-clean .handwritten-list-item:nth-of-type(6n+6) .modern-bullet:not(.sub-bullet) { background: #4f46e5; }
 
 .theme-paper .modern-bullet.sub-bullet,
 .theme-clean .modern-bullet.sub-bullet {

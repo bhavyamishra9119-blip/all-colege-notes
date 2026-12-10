@@ -1053,17 +1053,17 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   // Step 5: Bold Highlighting
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="yellow-highlighter">$1</strong>');
 
-  // Step 6: Markdown Italics
-  html = html.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
-
-  // Step 6.5: Inline Monospace Code Badges (e.g. `break`, `for`, `int x`)
-  html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code-badge">$1</code>');
-
-  // Step 7: Numbered Lists & Bullets transformed to sleek modern items (supports indented sub-lists)
+  // Step 6: Numbered Lists & Bullets BEFORE italics so "* *Text:*" doesn't match leading bullet "*"
   html = html.replace(/^[ \t]+(\d+)\.\s+(.*?)$/gm, '<div class="handwritten-list-item sub-list-item"><span class="handwritten-num">$1.</span><span>$2</span></div>');
   html = html.replace(/^(\d+)\.\s+(.*?)$/gm, '<div class="handwritten-list-item"><span class="handwritten-num">$1.</span><span>$2</span></div>');
   html = html.replace(/^[ \t]+[-*]\s+(.*?)$/gm, '<div class="handwritten-list-item sub-list-item"><span class="modern-bullet sub-bullet" aria-hidden="true"></span><span>$1</span></div>');
   html = html.replace(/^[-*]\s+(.*?)$/gm, '<div class="handwritten-list-item"><span class="modern-bullet" aria-hidden="true"></span><span>$1</span></div>');
+
+  // Step 6.5: Markdown Italics
+  html = html.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
+
+  // Step 7: Inline Monospace Code Badges (e.g. `break`, `for`, `int x`)
+  html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code-badge">$1</code>');
 
   // Step 7.5: Post-clean any remaining raw math notation outside HTML tags
   const textSegments = html.split(/(<[^>]+>)/);
