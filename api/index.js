@@ -320,10 +320,23 @@ async function checkAiQuotaGate(req, customApiKey, providerLabel = 'auto') {
   };
 }
 
+function getAllowedGoogleClientIds() {
+  const raw = `${process.env.GOOGLE_CLIENT_ID || ''},${process.env.GOOGLE_CLIENT_IDS || ''}`;
+  return Array.from(
+    new Set(
+      raw
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean)
+    )
+  );
+}
+
 router.get('/auth/config', (req, res) => {
+  const allowedGoogleIds = getAllowedGoogleClientIds();
   res.json({
     turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim(),
-    googleClientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
+    googleClientId: allowedGoogleIds[0] || '',
     dailyStudentLimit: DAILY_STUDENT_AI_LIMIT,
     openAccessStaticContent: true
   });
@@ -331,7 +344,7 @@ router.get('/auth/config', (req, res) => {
 
 router.get('/auth/me', async (req, res) => {
   const user = resolveAuthenticatedUser(req);
-  const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+  const googleClientId = getAllowedGoogleClientIds()[0] || '';
   const turnstileSiteKey = (process.env.TURNSTILE_SITE_KEY || '').trim();
   if (!user) {
     return res.json({
@@ -475,10 +488,10 @@ router.post('/auth/login', postRateLimiter, async (req, res) => {
 
 router.post('/auth/google', postRateLimiter, async (req, res) => {
   try {
-    const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
-    if (!googleClientId) {
+    const allowedGoogleIds = getAllowedGoogleClientIds();
+    if (allowedGoogleIds.length === 0) {
       return res.status(503).json({
-        error: 'Google Sign-In is not configured yet on the server (set GOOGLE_CLIENT_ID).'
+        error: 'Google Sign-In is not configured yet on the server (set GOOGLE_CLIENT_ID or GOOGLE_CLIENT_IDS).'
       });
     }
 
@@ -497,7 +510,7 @@ router.post('/auth/google', postRateLimiter, async (req, res) => {
 
     const emailVerified = info.email_verified === true || info.email_verified === 'true';
     const validIssuer = info.iss === 'https://accounts.google.com' || info.iss === 'accounts.google.com';
-    if (!emailVerified || !validIssuer || info.aud !== googleClientId) {
+    if (!emailVerified || !validIssuer || !allowedGoogleIds.includes(info.aud)) {
       return res.status(401).json({ error: 'Google token audience or email verification check failed.' });
     }
 
