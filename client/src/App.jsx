@@ -19,6 +19,7 @@ const SuperAdminPanel = React.lazy(() => import('./components/SuperAdminPanel'))
 const QuickSearchPalette = React.lazy(() => import('./components/QuickSearchPalette'));
 const DownloadApp = React.lazy(() => import('./components/DownloadApp'));
 const AINotesStudio = React.lazy(() => import('./components/AINotesStudio'));
+const Assignments = React.lazy(() => import('./components/Assignments'));
 import { initialSubjects } from './data/mockData';
 import { Menu, ChevronLeft, ChevronRight, BookOpen, Sparkles, Code2, ClipboardCheck, Search, Crown, ArrowUp, Smartphone, Bot, UserCheck } from 'lucide-react';
 import { App as CapApp } from '@capacitor/app';
@@ -163,7 +164,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.1.9';
+    const CURRENT_APK_VERSION = '2.2.0';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -219,6 +220,7 @@ export default function App() {
      - 'doubt-forum'    : Student Q&A Community Forum (Section 6)
      ----------------------------------------------------------------------- */
   const [activeTab, setActiveTab] = useState('subjects-notes');
+  const [assignmentTarget, setAssignmentTarget] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isUnitsCollapsed, setIsUnitsCollapsed] = useState(false);
@@ -401,8 +403,13 @@ export default function App() {
             isUnitsCollapsed={isUnitsCollapsed}
             setIsUnitsCollapsed={setIsUnitsCollapsed}
             onOpenAiStudio={openAiStudio}
-            onNavigateTab={(tab, sub) => {
-              if (sub) setSelectedSubject(sub);
+            onNavigateTab={(tab, payload) => {
+              if (tab === 'assignments' && payload && payload.sectionId) {
+                setAssignmentTarget(payload);
+                if (payload.subject) setSelectedSubject(payload.subject);
+              } else if (payload) {
+                setSelectedSubject(payload);
+              }
               setActiveTab(tab);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
@@ -414,6 +421,17 @@ export default function App() {
         return <ExpectedQuestionPapers currentUser={currentUser} initialSubject={selectedSubject} />;
       case 'downloads-lab':
         return <LabManuals currentUser={currentUser} preselectedSubject={selectedSubject} />;
+      case 'assignments':
+        return (
+          <Assignments
+            initialTarget={assignmentTarget || { subject: selectedSubject }}
+            onBackToNotes={(sub) => {
+              if (sub) setSelectedSubject(sub);
+              setActiveTab('notes-reader');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        );
       case 'admin-panel':
         return <SuperAdminPanel />;
       case 'download-app':
@@ -447,6 +465,7 @@ export default function App() {
       case 'short-notes': return 'Exam Revision';
       case 'question-papers': return 'Question Papers';
       case 'downloads-lab': return 'Lab Manuals';
+      case 'assignments': return 'Assignments';
       case 'admin-panel': return 'Admin Center';
       case 'download-app': return 'Campus Notes App';
       default: return 'Academic Portal';

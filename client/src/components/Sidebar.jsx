@@ -17,6 +17,7 @@ import {
   Search,
   FolderOpen,
   Key,
+  ListChecks,
   X
 } from 'lucide-react';
 
@@ -59,7 +60,8 @@ export default function Sidebar({
     { id: 'ai-studio', label: "Bhavya's AI Studio", icon: Bot },
     { id: 'short-notes', label: 'Exam Revision', icon: Sparkles },
     { id: 'question-papers', label: 'Expected Papers', icon: ClipboardCheck },
-    { id: 'downloads-lab', label: 'Lab Manuals', icon: Code2 }
+    { id: 'downloads-lab', label: 'Lab Manuals', icon: Code2 },
+    { id: 'assignments', label: 'Assignments', icon: ListChecks }
   ];
 
   const utilityItems = [

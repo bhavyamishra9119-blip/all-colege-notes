@@ -3009,6 +3009,37 @@ export default function SensoryLab({
                 {section.sectionId === 'u1-s3' && (
                   <InteractiveTheveninLab themeMode={themeMode} />
                 )}
+
+                {/* Topic-End Redirect Button to Practice Questions & Assignments */}
+                {!section.sectionId.endsWith('-solved-exam') && (
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab?.('assignments', {
+                        subject: activeSubject,
+                        unitNum: selectedUnitNum,
+                        sectionId: section.sectionId
+                      })}
+                      style={{
+                        background: 'linear-gradient(135deg, #06b6d4, #6366f1, #ec4899)',
+                        color: '#ffffff',
+                        border: 'none',
+                        borderRadius: '10px',
+                        padding: '10px 18px',
+                        fontSize: '0.84rem',
+                        fontWeight: 800,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        boxShadow: '0 0 20px rgba(6, 182, 212, 0.42)'
+                      }}
+                    >
+                      <span>📝 Practice Questions &amp; Assignment</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                )}
               </div>
             ))
           ) : (

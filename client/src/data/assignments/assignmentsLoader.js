@@ -1,0 +1,113 @@
+// Lazy-loaded Assignment & Practice Question Banks (code-split per subject)
+import { beeeUnitsData, beeeSubjectDetails } from '../beeeNotesData';
+import { math1UnitsData, math1SubjectDetails } from '../math1NotesData';
+import { cUnitsData, cSubjectDetails } from '../cNotesData';
+import { aimlUnitsData, aimlSubjectDetails } from '../aimlNotesData';
+import { webTechUnitsData, webTechSubjectDetails } from '../webTechNotesData';
+import { physicsUnitsData, physicsSubjectDetails } from '../physicsNotesData';
+import { pythonUnitsData, pythonSubjectDetails } from '../pythonNotesData';
+import { dsaUnitsData, dsaSubjectDetails } from '../dsaNotesData';
+
+export const ASSIGNMENT_SUBJECTS = [
+  {
+    key: 'math1',
+    id: math1SubjectDetails.id,
+    code: math1SubjectDetails.code,
+    name: math1SubjectDetails.name,
+    shortName: 'Mathematics I',
+    units: math1UnitsData
+  },
+  {
+    key: 'beee',
+    id: beeeSubjectDetails.id,
+    code: beeeSubjectDetails.code,
+    name: beeeSubjectDetails.name,
+    shortName: 'BEEE',
+    units: beeeUnitsData
+  },
+  {
+    key: 'c',
+    id: cSubjectDetails.id,
+    code: cSubjectDetails.code,
+    name: cSubjectDetails.name,
+    shortName: 'C Programming',
+    units: cUnitsData
+  },
+  {
+    key: 'aiml',
+    id: aimlSubjectDetails.id,
+    code: aimlSubjectDetails.code,
+    name: aimlSubjectDetails.name,
+    shortName: 'AI & ML',
+    units: aimlUnitsData
+  },
+  {
+    key: 'webTech',
+    id: webTechSubjectDetails.id,
+    code: webTechSubjectDetails.code,
+    name: webTechSubjectDetails.name,
+    shortName: 'Web Tech',
+    units: webTechUnitsData
+  },
+  {
+    key: 'physics',
+    id: physicsSubjectDetails.id,
+    code: physicsSubjectDetails.code,
+    name: physicsSubjectDetails.name,
+    shortName: 'Applied Physics',
+    units: physicsUnitsData
+  },
+  {
+    key: 'python',
+    id: pythonSubjectDetails.id,
+    code: pythonSubjectDetails.code,
+    name: pythonSubjectDetails.name,
+    shortName: 'Python',
+    units: pythonUnitsData
+  },
+  {
+    key: 'dsa',
+    id: dsaSubjectDetails.id,
+    code: dsaSubjectDetails.code,
+    name: dsaSubjectDetails.name,
+    shortName: 'DSA',
+    units: dsaUnitsData
+  }
+];
+
+const cache = new Map();
+
+export function resolveAssignmentSubjectKey(subjectContext) {
+  if (!subjectContext) return 'math1';
+  const id = (subjectContext.id || '').toLowerCase();
+  const code = (subjectContext.code || '').toUpperCase();
+  const name = (subjectContext.name || '').toLowerCase();
+  if (id === 'sub-m1' || code === 'BMAT-001' || name.includes('math')) return 'math1';
+  if (id === 'sub-ee1' || code === 'BELE-001' || name.includes('beee') || name.includes('electrical')) return 'beee';
+  if (id === 'sub-c1' || code === 'BCSE-008' || name.includes('using c')) return 'c';
+  if (id === 'sub-aiml' || code === 'BCSE-011' || name.includes('ai')) return 'aiml';
+  if (id === 'sub-webtech' || code === 'BCSE-012' || name.includes('web')) return 'webTech';
+  if (id === 'sub-p1' || code === 'PHYS102' || code === 'BPHY-001' || name.includes('physics')) return 'physics';
+  if (id === 'sub-py' || code === 'BCSE-004' || name.includes('python')) return 'python';
+  if (id === 'sub-dsa-bcse007' || code === 'BCSE-007' || name.includes('data structure')) return 'dsa';
+  return 'math1';
+}
+
+export async function loadSubjectAssignments(subjectKey) {
+  if (cache.has(subjectKey)) return cache.get(subjectKey);
+  let mod;
+  switch (subjectKey) {
+    case 'math1': mod = await import('./math1Assignments.js'); break;
+    case 'beee': mod = await import('./beeeAssignments.js'); break;
+    case 'c': mod = await import('./cAssignments.js'); break;
+    case 'aiml': mod = await import('./aimlAssignments.js'); break;
+    case 'webTech': mod = await import('./webTechAssignments.js'); break;
+    case 'physics': mod = await import('./physicsAssignments.js'); break;
+    case 'python': mod = await import('./pythonAssignments.js'); break;
+    case 'dsa': mod = await import('./dsaAssignments.js'); break;
+    default: mod = await import('./math1Assignments.js'); break;
+  }
+  const data = mod?.default || {};
+  cache.set(subjectKey, data);
+  return data;
+}
