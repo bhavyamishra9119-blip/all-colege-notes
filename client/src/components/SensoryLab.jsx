@@ -1155,6 +1155,7 @@ function cleanRoadmapLabel(raw) {
       return `${base}${converted}`;
     })
     .replace(/\\[a-zA-Z]+/g, '')
+    .replace(/\\[,;! ]/g, ' ')
     .replace(/[{}]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
