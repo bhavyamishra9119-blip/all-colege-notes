@@ -5,52 +5,52 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
   math1: {
     1: [
       { name: "Rank of a Matrix (Echelon Form)", eq: "\\rho(A) = \\text{Number of non-zero rows in Row Echelon Form}", tip: "0 ≤ ρ(A) ≤ min(m, n); ρ(A) = 0 iff A = O" },
-      { name: "Normal (Canonical) Form of a Matrix", eq: "P A Q = \\begin{bmatrix} I_r & 0 \\\\ 0 & 0 \\end{bmatrix}, \\quad \\text{where } r = \\rho(A)", tip: "P and Q are non-singular matrices from row & column operations" },
+      { name: "Normal (Canonical) Form of a Matrix", important: true, eq: "P A Q = \\begin{bmatrix} I_r & 0 \\\\ 0 & 0 \\end{bmatrix}, \\quad \\text{where } r = \\rho(A)", tip: "P and Q are non-singular matrices from row & column operations" },
       { name: "Sylvester's Rank Inequalities", eq: "\\rho(A) + \\rho(B) - n \\le \\rho(AB) \\le \\min(\\rho(A), \\rho(B))", tip: "For A (m×n) and B (n×p); also ρ(A + B) ≤ ρ(A) + ρ(B)" },
       { name: "Rank of Transpose & Product", eq: "\\rho(A^T) = \\rho(A), \\quad \\rho(A^T A) = \\rho(AA^T) = \\rho(A)", tip: "Elementary row/column operations never change matrix rank" },
-      { name: "Gauss-Jordan Matrix Inversion", eq: "[A \\mid I_n] \\xrightarrow{\\text{Row Ops}} [I_n \\mid A^{-1}]", tip: "Exists iff |A| ≠ 0 (ρ(A) = n); do NOT mix column ops with row ops" },
-      { name: "Rouché–Capelli Consistency Theorem", eq: "\\text{Consistent} \\iff \\rho(A) = \\rho([A \\mid B])", tip: "Unique if r = n; Infinite solutions with (n − r) free parameters if r < n" },
+      { name: "Gauss-Jordan Matrix Inversion", important: true, eq: "[A \\mid I_n] \\xrightarrow{\\text{Row Ops}} [I_n \\mid A^{-1}]", tip: "Exists iff |A| ≠ 0 (ρ(A) = n); do NOT mix column ops with row ops" },
+      { name: "Rouché–Capelli Consistency Theorem", important: true, eq: "\\text{Consistent} \\iff \\rho(A) = \\rho([A \\mid B])", tip: "Unique if r = n; Infinite solutions with (n − r) free parameters if r < n" },
       { name: "Homogeneous System AX = 0", eq: "\\text{Non-trivial solution } (X \\ne 0) \\iff \\rho(A) < n \\iff |A| = 0", tip: "Always consistent; trivial solution X = 0 only when |A| ≠ 0" },
-      { name: "Characteristic Equation & 3×3 Invariants", eq: "|A - \\lambda I| = 0 \\implies \\lambda^3 - S_1 \\lambda^2 + S_2 \\lambda - |A| = 0", tip: "S₁ = Trace(A), S₂ = M₁₁ + M₂₂ + M₃₃ (sum of diagonal cofactors)" },
-      { name: "Eigenvalues Sum & Determinant Relations", eq: "\\sum_{i=1}^n \\lambda_i = \\text{Trace}(A), \\quad \\prod_{i=1}^n \\lambda_i = \\det(A)", tip: "Quickest verification check for all eigenvalue calculations" },
+      { name: "Characteristic Equation & 3×3 Invariants", important: true, eq: "|A - \\lambda I| = 0 \\implies \\lambda^3 - S_1 \\lambda^2 + S_2 \\lambda - |A| = 0", tip: "S₁ = Trace(A), S₂ = M₁₁ + M₂₂ + M₃₃ (sum of diagonal cofactors)" },
+      { name: "Eigenvalues Sum & Determinant Relations", important: true, eq: "\\sum_{i=1}^n \\lambda_i = \\text{Trace}(A), \\quad \\prod_{i=1}^n \\lambda_i = \\det(A)", tip: "Quickest verification check for all eigenvalue calculations" },
       { name: "Eigenvalues of Matrix Powers & Inverse", eq: "AX = \\lambda X \\implies A^k X = \\lambda^k X, \\quad A^{-1}X = \\frac{1}{\\lambda}X", tip: "Also adj(A) has eigenvalues |A|/λ; triangular matrix eigenvalues = diagonal" },
-      { name: "Cayley-Hamilton Theorem & Inverse", eq: "A^n + c_1 A^{n-1} + \\dots + c_n I = 0 \\implies A^{-1} = -\\frac{1}{c_n}(A^{n-1} + \\dots + c_{n-1}I)", tip: "Every square matrix satisfies its own characteristic equation (cₙ ≠ 0)" }
+      { name: "Cayley-Hamilton Theorem & Inverse", important: true, eq: "A^n + c_1 A^{n-1} + \\dots + c_n I = 0 \\implies A^{-1} = -\\frac{1}{c_n}(A^{n-1} + \\dots + c_{n-1}I)", tip: "Every square matrix satisfies its own characteristic equation (cₙ ≠ 0)" }
     ],
     2: [
       { name: "Rolle's Theorem", eq: "f(a) = f(b) \\implies \\exists\\, c \\in (a,b) \\text{ such that } f'(c) = 0", tip: "Requires continuity on [a, b] and differentiability on (a, b)" },
-      { name: "Lagrange's Mean Value Theorem (LMVT)", eq: "f'(c) = \\frac{f(b) - f(a)}{b - a}, \\quad c \\in (a, b)", tip: "Tangent at c is parallel to the secant chord joining (a, f(a)) and (b, f(b))" },
+      { name: "Lagrange's Mean Value Theorem (LMVT)", important: true, eq: "f'(c) = \\frac{f(b) - f(a)}{b - a}, \\quad c \\in (a, b)", tip: "Tangent at c is parallel to the secant chord joining (a, f(a)) and (b, f(b))" },
       { name: "Cauchy's Mean Value Theorem (CMVT)", eq: "\\frac{f'(c)}{g'(c)} = \\frac{f(b) - f(a)}{g(b) - g(a)}, \\quad g'(c) \\ne 0", tip: "Reduces to LMVT when g(x) = x" },
-      { name: "Taylor's Series Expansion (about x = a)", eq: "f(x) = \\sum_{n=0}^\\infty \\frac{f^{(n)}(a)}{n!}(x - a)^n", tip: "Remainder Rₙ → 0 as n → ∞ for convergence" },
-      { name: "Maclaurin's Series Expansion (about x = 0)", eq: "f(x) = f(0) + x f'(0) + \\frac{x^2}{2!}f''(0) + \\frac{x^3}{3!}f'''(0) + \\dots", tip: "Special case of Taylor's series at a = 0" },
+      { name: "Taylor's Series Expansion (about x = a)", important: true, eq: "f(x) = \\sum_{n=0}^\\infty \\frac{f^{(n)}(a)}{n!}(x - a)^n", tip: "Remainder Rₙ → 0 as n → ∞ for convergence" },
+      { name: "Maclaurin's Series Expansion (about x = 0)", important: true, eq: "f(x) = f(0) + x f'(0) + \\frac{x^2}{2!}f''(0) + \\frac{x^3}{3!}f'''(0) + \\dots", tip: "Special case of Taylor's series at a = 0" },
       { name: "Standard Series Expansions", eq: "e^x = \\sum_{n=0}^\\infty \\frac{x^n}{n!}, \\quad \\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots", tip: "cos x = 1 − x²/2! + x⁴/4! − ... ; ln(1+x) = x − x²/2 + x³/3 − ..." },
-      { name: "L'Hôpital's Rule (Indeterminate Forms)", eq: "\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\quad \\left(\\frac{0}{0} \\text{ or } \\frac{\\infty}{\\infty}\\right)", tip: "Convert 0·∞, ∞−∞, 0⁰, 1^∞, ∞⁰ into 0/0 or ∞/∞ before differentiating" },
-      { name: "Radius of Curvature (Cartesian & Parametric)", eq: "\\rho = \\frac{(1 + y_1^2)^{3/2}}{|y_2|}, \\quad \\rho = \\frac{(\\dot{x}^2 + \\dot{y}^2)^{3/2}}{|\\dot{x}\\ddot{y} - \\dot{y}\\ddot{x}|}", tip: "y₁ = dy/dx, y₂ = d²y/dx²; curvature κ = 1/ρ" },
+      { name: "L'Hôpital's Rule (Indeterminate Forms)", important: true, eq: "\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\quad \\left(\\frac{0}{0} \\text{ or } \\frac{\\infty}{\\infty}\\right)", tip: "Convert 0·∞, ∞−∞, 0⁰, 1^∞, ∞⁰ into 0/0 or ∞/∞ before differentiating" },
+      { name: "Radius of Curvature (Cartesian & Parametric)", important: true, eq: "\\rho = \\frac{(1 + y_1^2)^{3/2}}{|y_2|}, \\quad \\rho = \\frac{(\\dot{x}^2 + \\dot{y}^2)^{3/2}}{|\\dot{x}\\ddot{y} - \\dot{y}\\ddot{x}|}", tip: "y₁ = dy/dx, y₂ = d²y/dx²; curvature κ = 1/ρ" },
       { name: "Radius of Curvature (Polar Form)", eq: "\\rho = \\frac{(r^2 + r_1^2)^{3/2}}{r^2 + 2r_1^2 - r r_2}, \\quad r_1 = \\frac{dr}{d\\theta},\\; r_2 = \\frac{d^2 r}{d\\theta^2}", tip: "For pedal equation p = f(r): ρ = r · (dr/dp)" },
       { name: "Centre of Curvature (α, β)", eq: "\\alpha = x - \\frac{y_1(1 + y_1^2)}{y_2}, \\quad \\beta = y + \\frac{1 + y_1^2}{y_2}", tip: "Locus of (α, β) is called the Evolute of the curve" },
-      { name: "Beta & Gamma Functions", eq: "B(m,n) = \\int_0^1 x^{m-1}(1-x)^{n-1}\\,dx = \\frac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)}", tip: "Γ(n+1) = n·Γ(n); Γ(1/2) = √π; B(m,n) = B(n,m)" },
+      { name: "Beta & Gamma Functions", important: true, eq: "B(m,n) = \\int_0^1 x^{m-1}(1-x)^{n-1}\\,dx = \\frac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)}", tip: "Γ(n+1) = n·Γ(n); Γ(1/2) = √π; B(m,n) = B(n,m)" },
       { name: "Euler's Reflection & Legendre Duplication", eq: "\\Gamma(n)\\Gamma(1-n) = \\frac{\\pi}{\\sin(n\\pi)}, \\quad \\int_0^{\\pi/2} \\sin^p\\theta \\cos^q\\theta\\,d\\theta = \\frac{\\Gamma(\\frac{p+1}{2})\\Gamma(\\frac{q+1}{2})}{2\\Gamma(\\frac{p+q+2}{2})}", tip: "Wallis' formula shortcut for definite trigonometric integrals" }
     ],
     3: [
       { name: "Total Differential & Chain Rule", eq: "dz = \\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy, \\quad \\frac{dz}{dt} = \\frac{\\partial z}{\\partial x}\\frac{dx}{dt} + \\frac{\\partial z}{\\partial y}\\frac{dy}{dt}", tip: "Used in error approximation: δz ≈ (∂z/∂x)δx + (∂z/∂y)δy" },
-      { name: "Euler's Theorem (1st & 2nd Order)", eq: "x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} = n u, \\quad x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = n(n-1)u", tip: "For homogeneous function u(tx, ty) = tⁿ u(x, y) of degree n" },
+      { name: "Euler's Theorem (1st & 2nd Order)", important: true, eq: "x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} = n u, \\quad x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = n(n-1)u", tip: "For homogeneous function u(tx, ty) = tⁿ u(x, y) of degree n" },
       { name: "Euler's Theorem (Composite f(u) = g)", eq: "x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} = n \\frac{f(u)}{f'(u)}", tip: "Apply when u itself is not homogeneous, e.g. u = sin⁻¹((x²+y²)/(x+y))" },
-      { name: "Jacobian of Transformation", eq: "J = \\frac{\\partial(u, v)}{\\partial(x, y)} = \\begin{vmatrix} u_x & u_y \\\\ v_x & v_y \\end{vmatrix}, \\quad J \\cdot J' = 1", tip: "Functions u, v are functionally dependent iff J = 0" },
-      { name: "Maxima & Minima (2-Variable Hessian Test)", eq: "rt - s^2 > 0 \\implies \\text{Extremum } (r < 0: \\text{Max}, \\; r > 0: \\text{Min})", tip: "Here r = fₓₓ, s = fₓᵧ, t = fᵧᵧ at stationary point; rt − s² < 0 gives Saddle Point" },
-      { name: "Lagrange's Method of Undetermined Multipliers", eq: "F(x,y,z) = f(x,y,z) + \\lambda \\phi(x,y,z), \\quad \\nabla f + \\lambda \\nabla \\phi = 0", tip: "Solve Fₓ = 0, Fᵧ = 0, F_z = 0 together with constraint φ(x, y, z) = 0" },
+      { name: "Jacobian of Transformation", important: true, eq: "J = \\frac{\\partial(u, v)}{\\partial(x, y)} = \\begin{vmatrix} u_x & u_y \\\\ v_x & v_y \\end{vmatrix}, \\quad J \\cdot J' = 1", tip: "Functions u, v are functionally dependent iff J = 0" },
+      { name: "Maxima & Minima (2-Variable Hessian Test)", important: true, eq: "rt - s^2 > 0 \\implies \\text{Extremum } (r < 0: \\text{Max}, \\; r > 0: \\text{Min})", tip: "Here r = fₓₓ, s = fₓᵧ, t = fᵧᵧ at stationary point; rt − s² < 0 gives Saddle Point" },
+      { name: "Lagrange's Method of Undetermined Multipliers", important: true, eq: "F(x,y,z) = f(x,y,z) + \\lambda \\phi(x,y,z), \\quad \\nabla f + \\lambda \\nabla \\phi = 0", tip: "Solve Fₓ = 0, Fᵧ = 0, F_z = 0 together with constraint φ(x, y, z) = 0" },
       { name: "Gradient & Directional Derivative", eq: "\\nabla \\phi = \\hat{i}\\frac{\\partial \\phi}{\\partial x} + \\hat{j}\\frac{\\partial \\phi}{\\partial y} + \\hat{k}\\frac{\\partial \\phi}{\\partial z}, \\quad D_{\\hat{u}}\\phi = \\nabla \\phi \\cdot \\hat{u}", tip: "Maximum rate of change = |∇φ| along unit normal n̂ = ∇φ/|∇φ|" },
       { name: "Divergence & Curl of Vector Field", eq: "\\nabla \\cdot \\mathbf{F} = \\frac{\\partial F_1}{\\partial x} + \\frac{\\partial F_2}{\\partial y} + \\frac{\\partial F_3}{\\partial z}, \\quad \\nabla \\times \\mathbf{F} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ \\partial_x & \\partial_y & \\partial_z \\\\ F_1 & F_2 & F_3 \\end{vmatrix}", tip: "Solenoidal iff ∇·F = 0; Irrotational iff ∇×F = 0" },
       { name: "Fundamental Vector Identities", eq: "\\nabla \\times (\\nabla \\phi) = 0, \\quad \\nabla \\cdot (\\nabla \\times \\mathbf{F}) = 0, \\quad \\nabla^2 \\phi = \\nabla \\cdot (\\nabla \\phi)", tip: "∇²φ = 0 is Laplace's Equation" }
     ],
     4: [
       { name: "Geometric & p-Series Convergence", eq: "\\sum_{n=1}^\\infty \\frac{1}{n^p} \\text{ converges iff } p > 1 \\text{ (diverges for } p \\le 1\\text{)}", tip: "Geometric series ∑ rⁿ converges iff |r| < 1 with sum a/(1 − r)" },
-      { name: "D'Alembert's Ratio Test", eq: "L = \\lim_{n \\to \\infty} \\left|\\frac{u_{n+1}}{u_n}\\right|: \\; L < 1 \\text{ Conv.}, \\; L > 1 \\text{ Div.}", tip: "If L = 1, test fails — switch to Raabe's or Comparison test" },
+      { name: "D'Alembert's Ratio Test", important: true, eq: "L = \\lim_{n \\to \\infty} \\left|\\frac{u_{n+1}}{u_n}\\right|: \\; L < 1 \\text{ Conv.}, \\; L > 1 \\text{ Div.}", tip: "If L = 1, test fails — switch to Raabe's or Comparison test" },
       { name: "Cauchy's nth Root Test", eq: "L = \\lim_{n \\to \\infty} (u_n)^{1/n}: \\; L < 1 \\text{ Conv.}, \\; L > 1 \\text{ Div.}", tip: "Ideal when uₙ contains n-th powers like ((n+1)/2n)ⁿ" },
       { name: "Raabe's Test (Higher Ratio Test)", eq: "L = \\lim_{n \\to \\infty} n\\left(\\frac{u_n}{u_{n+1}} - 1\\right): \\; L > 1 \\text{ Conv.}, \\; L < 1 \\text{ Div.}", tip: "Used when D'Alembert's Ratio Test gives L = 1" },
       { name: "Leibnitz Alternating Series Test", eq: "\\sum (-1)^{n-1} u_n \\text{ converges if } u_{n+1} \\le u_n \\text{ and } \\lim_{n\\to\\infty} u_n = 0", tip: "Absolutely convergent if ∑|uₙ| converges; conditionally convergent otherwise" },
-      { name: "Fourier Series on (-π, π)", eq: "f(x) = \\frac{a_0}{2} + \\sum_{n=1}^\\infty \\left(a_n \\cos nx + b_n \\sin nx\\right)", tip: "Dirichlet conditions: f(x) is periodic, single-valued, piecewise continuous" },
-      { name: "Euler's Fourier Coefficients (-π, π)", eq: "a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos nx\\,dx, \\quad b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin nx\\,dx", tip: "a₀ = (1/π) ∫₋π^π f(x) dx; Even function ⇒ bₙ = 0; Odd function ⇒ a₀ = aₙ = 0" },
+      { name: "Fourier Series on (-π, π)", important: true, eq: "f(x) = \\frac{a_0}{2} + \\sum_{n=1}^\\infty \\left(a_n \\cos nx + b_n \\sin nx\\right)", tip: "Dirichlet conditions: f(x) is periodic, single-valued, piecewise continuous" },
+      { name: "Euler's Fourier Coefficients (-π, π)", important: true, eq: "a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos nx\\,dx, \\quad b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin nx\\,dx", tip: "a₀ = (1/π) ∫₋π^π f(x) dx; Even function ⇒ bₙ = 0; Odd function ⇒ a₀ = aₙ = 0" },
       { name: "Fourier Series on Arbitrary Interval (-L, L)", eq: "f(x) = \\frac{a_0}{2} + \\sum_{n=1}^\\infty \\left(a_n \\cos\\frac{n\\pi x}{L} + b_n \\sin\\frac{n\\pi x}{L}\\right)", tip: "aₙ = (1/L) ∫₋L^L f(x)cos(nπx/L)dx; bₙ = (1/L) ∫₋L^L f(x)sin(nπx/L)dx" },
-      { name: "Parseval's Identity", eq: "\\frac{1}{L}\\int_{-L}^{L} [f(x)]^2\\,dx = \\frac{a_0^2}{2} + \\sum_{n=1}^\\infty (a_n^2 + b_n^2)", tip: "Used to prove infinite series sums like ∑ 1/n² = π²/6 or ∑ 1/n⁴ = π⁴/90" }
+      { name: "Parseval's Identity", important: true, eq: "\\frac{1}{L}\\int_{-L}^{L} [f(x)]^2\\,dx = \\frac{a_0^2}{2} + \\sum_{n=1}^\\infty (a_n^2 + b_n^2)", tip: "Used to prove infinite series sums like ∑ 1/n² = π²/6 or ∑ 1/n⁴ = π⁴/90" }
     ]
   },
 
@@ -60,39 +60,39 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "Kirchhoff's Current & Voltage Laws", eq: "\\sum_{k=1}^n I_k = 0 \\text{ (KCL)}, \\quad \\sum_{k=1}^n V_k = 0 \\text{ (KVL)}", tip: "KCL = Conservation of Charge; KVL = Conservation of Energy" },
       { name: "Voltage & Current Divider Rules", eq: "V_1 = V\\frac{R_1}{R_1 + R_2}, \\quad I_1 = I\\frac{R_2}{R_1 + R_2}", tip: "Current divides inversely to branch resistances" },
       { name: "Delta to Star (Δ → Y) & Star to Delta (Y → Δ)", eq: "R_A = \\frac{R_{AB}R_{CA}}{R_{AB}+R_{BC}+R_{CA}}, \\quad R_{AB} = R_A + R_B + \\frac{R_A R_B}{R_C}", tip: "For 3 equal resistors R_Y = R_Δ / 3" },
-      { name: "Thevenin's & Norton's Theorems", eq: "I_N = I_{sc} = \\frac{V_{th}}{R_{th}}, \\quad R_N = R_{th}, \\quad I_L = \\frac{V_{th}}{R_{th} + R_L}", tip: "Deactivate independent sources: V → Short, I → Open" },
-      { name: "Maximum Power Transfer Theorem (DC)", eq: "P_{\\max} = \\frac{V_{th}^2}{4 R_{th}} \\quad (\\text{at } R_L = R_{th}, \\; \\eta = 50\\%)", tip: "Half the power is dissipated inside Rₜₕ at maximum transfer" },
-      { name: "AC Sinusoid RMS, Average & Factors", eq: "V_{rms} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707 V_m, \\quad V_{avg} = \\frac{2V_m}{\\pi} \\approx 0.637 V_m", tip: "Form Factor = Vᵣₘₛ/Vₐᵥg = 1.11; Peak Factor = Vₘ/Vᵣₘₛ = 1.414" },
+      { name: "Thevenin's & Norton's Theorems", important: true, eq: "I_N = I_{sc} = \\frac{V_{th}}{R_{th}}, \\quad R_N = R_{th}, \\quad I_L = \\frac{V_{th}}{R_{th} + R_L}", tip: "Deactivate independent sources: V → Short, I → Open" },
+      { name: "Maximum Power Transfer Theorem (DC)", important: true, eq: "P_{\\max} = \\frac{V_{th}^2}{4 R_{th}} \\quad (\\text{at } R_L = R_{th}, \\; \\eta = 50\\%)", tip: "Half the power is dissipated inside Rₜₕ at maximum transfer" },
+      { name: "AC Sinusoid RMS, Average & Factors", important: true, eq: "V_{rms} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707 V_m, \\quad V_{avg} = \\frac{2V_m}{\\pi} \\approx 0.637 V_m", tip: "Form Factor = Vᵣₘₛ/Vₐᵥg = 1.11; Peak Factor = Vₘ/Vᵣₘₛ = 1.414" },
       { name: "Series RLC Impedance & Power Triangle", eq: "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad P = VI\\cos\\phi, \\; Q = VI\\sin\\phi, \\; S = VI", tip: "Power Factor cos φ = R/Z = P/S; X_L = 2πfL, X_C = 1/(2πfC)" },
-      { name: "Series RLC Resonance, Q-Factor & Bandwidth", eq: "f_r = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad \\text{BW} = \\frac{f_r}{Q} = \\frac{R}{2\\pi L}", tip: "At resonance: X_L = X_C, Z = R (min), I = V/R (max), PF = 1" },
+      { name: "Series RLC Resonance, Q-Factor & Bandwidth", important: true, eq: "f_r = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad \\text{BW} = \\frac{f_r}{Q} = \\frac{R}{2\\pi L}", tip: "At resonance: X_L = X_C, Z = R (min), I = V/R (max), PF = 1" },
       { name: "3-Phase Star & Delta Line/Phase Relations", eq: "\\text{Star: } V_L = \\sqrt{3}V_{ph},\\; I_L = I_{ph}; \\quad \\text{Delta: } V_L = V_{ph},\\; I_L = \\sqrt{3}I_{ph}", tip: "Total 3-phase active power P = √3 V_L I_L cos φ" }
     ],
     2: [
       { name: "MMF, Reluctance & Magnetic Ohm's Law", eq: "\\mathcal{F} = N I, \\quad \\mathcal{R} = \\frac{l}{\\mu_0 \\mu_r A}, \\quad \\Phi = \\frac{\\mathcal{F}}{\\mathcal{R}}", tip: "μ₀ = 4π × 10⁻⁷ H/m; Total reluctance in series = ∑(lᵢ / μ₀μᵣᵢAᵢ)" },
       { name: "Magnetic Flux Density & Field Intensity", eq: "B = \\frac{\\Phi}{A} = \\mu_0 \\mu_r H, \\quad H = \\frac{NI}{l}", tip: "Units: B in Tesla (Wb/m²), H in A-turns/m, Φ in Weber" },
-      { name: "Single-Phase Transformer EMF Equation", eq: "E_1 = 4.44 f N_1 \\Phi_m, \\quad E_2 = 4.44 f N_2 \\Phi_m", tip: "Φₘ = Bₘ × A_net; E₁/N₁ = E₂/N₂ = 4.44 f Φₘ (EMF per turn)" },
+      { name: "Single-Phase Transformer EMF Equation", important: true, eq: "E_1 = 4.44 f N_1 \\Phi_m, \\quad E_2 = 4.44 f N_2 \\Phi_m", tip: "Φₘ = Bₘ × A_net; E₁/N₁ = E₂/N₂ = 4.44 f Φₘ (EMF per turn)" },
       { name: "Transformer Turns Ratio & Impedance Referral", eq: "K = \\frac{N_2}{N_1} = \\frac{E_2}{E_1} = \\frac{I_1}{I_2}, \\quad R_{01} = R_1 + \\frac{R_2}{K^2}, \\quad X_{01} = X_1 + \\frac{X_2}{K^2}", tip: "Equivalent impedance referred to secondary: Z₀₂ = K² Z₀₁" },
-      { name: "Transformer Efficiency & Max Efficiency", eq: "\\eta = \\frac{x \\cdot S \\cos\\phi}{x \\cdot S \\cos\\phi + P_i + x^2 P_{cu}}, \\quad x_{\\max} = \\sqrt{\\frac{P_i}{P_{cu(FL)}}}", tip: "Max efficiency occurs when Iron Loss Pᵢ = Copper Loss x²P_cu" },
+      { name: "Transformer Efficiency & Max Efficiency", important: true, eq: "\\eta = \\frac{x \\cdot S \\cos\\phi}{x \\cdot S \\cos\\phi + P_i + x^2 P_{cu}}, \\quad x_{\\max} = \\sqrt{\\frac{P_i}{P_{cu(FL)}}}", tip: "Max efficiency occurs when Iron Loss Pᵢ = Copper Loss x²P_cu" },
       { name: "Transformer Voltage Regulation", eq: "\\%\\text{Reg} = \\frac{I_2(R_{02}\\cos\\phi \\pm X_{02}\\sin\\phi)}{E_2} \\times 100\\%", tip: "Use (+) for lagging PF and (−) for leading PF" },
-      { name: "DC Machine EMF & Armature Torque", eq: "E_b = \\frac{\\Phi Z N P}{60 A}, \\quad T_a = 0.159\\,\\Phi Z I_a \\frac{P}{A}", tip: "Lap winding: A = P; Wave winding: A = 2; V = E_b + I_a R_a (Motor)" },
-      { name: "3-Phase Induction Motor Speed & Slip", eq: "N_s = \\frac{120 f}{P}, \\quad s = \\frac{N_s - N_r}{N_s}, \\quad f_r = s \\cdot f", tip: "Nᵣ = Nₛ(1 − s); at standstill s = 1, at no-load s ≈ 0" }
+      { name: "DC Machine EMF & Armature Torque", important: true, eq: "E_b = \\frac{\\Phi Z N P}{60 A}, \\quad T_a = 0.159\\,\\Phi Z I_a \\frac{P}{A}", tip: "Lap winding: A = P; Wave winding: A = 2; V = E_b + I_a R_a (Motor)" },
+      { name: "3-Phase Induction Motor Speed & Slip", important: true, eq: "N_s = \\frac{120 f}{P}, \\quad s = \\frac{N_s - N_r}{N_s}, \\quad f_r = s \\cdot f", tip: "Nᵣ = Nₛ(1 − s); at standstill s = 1, at no-load s ≈ 0" }
     ],
     3: [
-      { name: "Mass Action Law & Conductivity", eq: "n \\cdot p = n_i^2, \\quad \\sigma = q(n\\mu_n + p\\mu_p)", tip: "For N-type: n ≈ N_d, p = nᵢ²/N_d; for P-type: p ≈ N_a, n = nᵢ²/N_a" },
-      { name: "Shockley Diode Equation & Thermal Voltage", eq: "I_D = I_0\\left(e^{V_D / \\eta V_T} - 1\\right), \\quad V_T = \\frac{kT}{q} \\approx 26\\text{ mV (at } 300\\text{ K)}", tip: "η = 1 (Ge), η = 2 (Si at low current); Vγ ≈ 0.7 V (Si), 0.3 V (Ge)" },
+      { name: "Mass Action Law & Conductivity", important: true, eq: "n \\cdot p = n_i^2, \\quad \\sigma = q(n\\mu_n + p\\mu_p)", tip: "For N-type: n ≈ N_d, p = nᵢ²/N_d; for P-type: p ≈ N_a, n = nᵢ²/N_a" },
+      { name: "Shockley Diode Equation & Thermal Voltage", important: true, eq: "I_D = I_0\\left(e^{V_D / \\eta V_T} - 1\\right), \\quad V_T = \\frac{kT}{q} \\approx 26\\text{ mV (at } 300\\text{ K)}", tip: "η = 1 (Ge), η = 2 (Si at low current); Vγ ≈ 0.7 V (Si), 0.3 V (Ge)" },
       { name: "Diode Static & Dynamic Resistance", eq: "R_{DC} = \\frac{V_D}{I_D}, \\quad r_d = \\frac{\\eta V_T}{I_D}", tip: "Reverse saturation current I₀ roughly doubles for every 10°C rise" },
       { name: "Half-Wave Rectifier Parameters", eq: "I_{dc} = \\frac{I_m}{\\pi}, \\quad I_{rms} = \\frac{I_m}{2}, \\quad \\gamma = 1.21, \\quad \\eta_{\\max} = 40.6\\%", tip: "Peak Inverse Voltage (PIV) = Vₘ; ripple frequency = f_in" },
-      { name: "Full-Wave & Bridge Rectifier Parameters", eq: "I_{dc} = \\frac{2I_m}{\\pi}, \\quad I_{rms} = \\frac{I_m}{\\sqrt{2}}, \\quad \\gamma = 0.482, \\quad \\eta_{\\max} = 81.2\\%", tip: "Center-tap PIV = 2Vₘ; Bridge PIV = Vₘ; ripple frequency = 2f_in" },
+      { name: "Full-Wave & Bridge Rectifier Parameters", important: true, eq: "I_{dc} = \\frac{2I_m}{\\pi}, \\quad I_{rms} = \\frac{I_m}{\\sqrt{2}}, \\quad \\gamma = 0.482, \\quad \\eta_{\\max} = 81.2\\%", tip: "Center-tap PIV = 2Vₘ; Bridge PIV = Vₘ; ripple frequency = 2f_in" },
       { name: "Zener Voltage Regulator Design", eq: "I_Z = I_S - I_L, \\quad I_S = \\frac{V_{in} - V_Z}{R_S}, \\quad P_Z = V_Z I_Z", tip: "Maintain I_Z(min) ≤ I_Z ≤ I_Z(max) for proper regulation" },
-      { name: "BJT Current Gains α, β & Terminal Currents", eq: "I_E = I_B + I_C, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}, \\quad \\alpha = \\frac{\\beta}{1 + \\beta}", tip: "I_C = β·I_B + (1+β)·I_CBO; Saturation check: I_B > I_C(sat)/β" }
+      { name: "BJT Current Gains α, β & Terminal Currents", important: true, eq: "I_E = I_B + I_C, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}, \\quad \\alpha = \\frac{\\beta}{1 + \\beta}", tip: "I_C = β·I_B + (1+β)·I_CBO; Saturation check: I_B > I_C(sat)/β" }
     ],
     4: [
       { name: "Base-r to Decimal Conversion", eq: "N_{10} = \\sum_{i=-k}^{m} d_i \\cdot r^i", tip: "Binary (r=2), Octal (r=8, 3-bit groups), Hexadecimal (r=16, 4-bit groups)" },
       { name: "1's & 2's Complement Representation", eq: "\\text{2's Comp}(N) = \\text{1's Comp}(N) + 1 = 2^n - N", tip: "n-bit signed 2's complement range: −2^(n−1) to +(2^(n−1) − 1)" },
       { name: "BCD & Excess-3 Code", eq: "\\text{Excess-3} = \\text{8421 BCD} + 0011_2", tip: "If 4-bit BCD sum > 9 or Carry = 1, add 0110 (+6) for correction" },
       { name: "Boolean Algebra Core Laws", eq: "A + \\bar{A} = 1, \\; A\\cdot\\bar{A} = 0, \\; A + AB = A, \\; A + \\bar{A}B = A + B", tip: "Consensus Theorem: AB + ĀC + BC = AB + ĀC" },
-      { name: "De Morgan's Theorems", eq: "\\overline{A + B} = \\bar{A} \\cdot \\bar{B}, \\quad \\overline{A \\cdot B} = \\bar{A} + \\bar{B}", tip: "Break the bar, change the sign (OR ↔ AND)" },
-      { name: "XOR, XNOR & Universal Gates", eq: "A \\oplus B = A\\bar{B} + \\bar{A}B, \\quad A \\odot B = AB + \\bar{A}\\bar{B}", tip: "XOR requires 4 NAND gates (or 5 NOR gates); NAND & NOR are universal" },
+      { name: "De Morgan's Theorems", important: true, eq: "\\overline{A + B} = \\bar{A} \\cdot \\bar{B}, \\quad \\overline{A \\cdot B} = \\bar{A} + \\bar{B}", tip: "Break the bar, change the sign (OR ↔ AND)" },
+      { name: "XOR, XNOR & Universal Gates", important: true, eq: "A \\oplus B = A\\bar{B} + \\bar{A}B, \\quad A \\odot B = AB + \\bar{A}\\bar{B}", tip: "XOR requires 4 NAND gates (or 5 NOR gates); NAND & NOR are universal" },
       { name: "Canonical SOP & POS Minterm-Maxterm", eq: "\\sum m(\\text{indices}) = \\prod M(\\text{complement indices})", tip: "n-variable K-map has 2ⁿ cells; group sizes must be powers of 2 (1,2,4,8,16)" }
     ]
   },
@@ -100,36 +100,36 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
   physics: {
     1: [
       { name: "Optical Path & Phase Difference", eq: "\\delta = \\frac{2\\pi}{\\lambda}\\Delta, \\quad \\Delta_{\\text{opt}} = \\mu \\cdot t", tip: "Constructive: Δ = nλ; Destructive: Δ = (2n − 1)λ/2" },
-      { name: "Thin Film Interference (Reflected Light)", eq: "2\\mu t \\cos r = n\\lambda \\text{ (Minima)}, \\quad 2\\mu t \\cos r = (2n-1)\\frac{\\lambda}{2} \\text{ (Maxima)}", tip: "Stokes' λ/2 phase reversal occurs upon reflection from denser medium" },
+      { name: "Thin Film Interference (Reflected Light)", important: true, eq: "2\\mu t \\cos r = n\\lambda \\text{ (Minima)}, \\quad 2\\mu t \\cos r = (2n-1)\\frac{\\lambda}{2} \\text{ (Maxima)}", tip: "Stokes' λ/2 phase reversal occurs upon reflection from denser medium" },
       { name: "Wedge-Shaped Film Fringe Width", eq: "\\beta = \\frac{\\lambda}{2\\mu\\theta}", tip: "θ is wedge angle in radians; fringes are equally spaced straight lines" },
-      { name: "Newton's Rings (Dark & Bright Diameters)", eq: "D_n^2 = 4n\\lambda R \\text{ (Dark)}, \\quad D_n^2 = 2(2n-1)\\lambda R \\text{ (Bright)}", tip: "Wavelength: λ = (D²_{n+p} − D²_n) / (4pR); Liquid RI: μ = D²_air / D²_liquid" },
-      { name: "Fraunhofer Single-Slit Diffraction", eq: "a\\sin\\theta = m\\lambda \\text{ (Minima)}, \\quad \\text{Central Max Width} = \\frac{2\\lambda D}{a}", tip: "Secondary maxima at a sin θ ≈ (2m + 1)λ/2" },
-      { name: "Diffraction Grating & Dispersive Power", eq: "(a + b)\\sin\\theta = n\\lambda, \\quad \\frac{d\\theta}{d\\lambda} = \\frac{n}{(a+b)\\cos\\theta}", tip: "Grating element e = a + b = 1/N (lines per cm); max order n_max ≤ (a+b)/λ" },
+      { name: "Newton's Rings (Dark & Bright Diameters)", important: true, eq: "D_n^2 = 4n\\lambda R \\text{ (Dark)}, \\quad D_n^2 = 2(2n-1)\\lambda R \\text{ (Bright)}", tip: "Wavelength: λ = (D²_{n+p} − D²_n) / (4pR); Liquid RI: μ = D²_air / D²_liquid" },
+      { name: "Fraunhofer Single-Slit Diffraction", important: true, eq: "a\\sin\\theta = m\\lambda \\text{ (Minima)}, \\quad \\text{Central Max Width} = \\frac{2\\lambda D}{a}", tip: "Secondary maxima at a sin θ ≈ (2m + 1)λ/2" },
+      { name: "Diffraction Grating & Dispersive Power", important: true, eq: "(a + b)\\sin\\theta = n\\lambda, \\quad \\frac{d\\theta}{d\\lambda} = \\frac{n}{(a+b)\\cos\\theta}", tip: "Grating element e = a + b = 1/N (lines per cm); max order n_max ≤ (a+b)/λ" },
       { name: "Rayleigh Criterion & Grating Resolving Power", eq: "R = \\frac{\\lambda}{d\\lambda} = n \\cdot N", tip: "N = total illuminated rulings on the grating; n = order of spectrum" }
     ],
     2: [
-      { name: "Maxwell I (Gauss's Law in Electrostatics)", eq: "\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0} \\iff \\oint \\mathbf{E}\\cdot d\\mathbf{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}", tip: "ε₀ = 8.854 × 10⁻¹² F/m" },
-      { name: "Maxwell II (Gauss's Law in Magnetism)", eq: "\\nabla \\cdot \\mathbf{B} = 0 \\iff \\oint \\mathbf{B}\\cdot d\\mathbf{A} = 0", tip: "No isolated magnetic monopoles exist; B-lines always form closed loops" },
-      { name: "Maxwell III (Faraday's Law of Induction)", eq: "\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t} \\iff \\oint \\mathbf{E}\\cdot d\\mathbf{l} = -\\frac{d\\Phi_B}{dt}", tip: "Time-varying magnetic field creates circulating electric field" },
-      { name: "Maxwell IV (Ampère–Maxwell Law)", eq: "\\nabla \\times \\mathbf{B} = \\mu_0\\mathbf{J} + \\mu_0\\varepsilon_0\\frac{\\partial \\mathbf{E}}{\\partial t}, \\quad \\mathbf{J}_d = \\varepsilon_0\\frac{\\partial \\mathbf{E}}{\\partial t}", tip: "J_d is Maxwell's displacement current density" },
+      { name: "Maxwell I (Gauss's Law in Electrostatics)", important: true, eq: "\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0} \\iff \\oint \\mathbf{E}\\cdot d\\mathbf{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}", tip: "ε₀ = 8.854 × 10⁻¹² F/m" },
+      { name: "Maxwell II (Gauss's Law in Magnetism)", important: true, eq: "\\nabla \\cdot \\mathbf{B} = 0 \\iff \\oint \\mathbf{B}\\cdot d\\mathbf{A} = 0", tip: "No isolated magnetic monopoles exist; B-lines always form closed loops" },
+      { name: "Maxwell III (Faraday's Law of Induction)", important: true, eq: "\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t} \\iff \\oint \\mathbf{E}\\cdot d\\mathbf{l} = -\\frac{d\\Phi_B}{dt}", tip: "Time-varying magnetic field creates circulating electric field" },
+      { name: "Maxwell IV (Ampère–Maxwell Law)", important: true, eq: "\\nabla \\times \\mathbf{B} = \\mu_0\\mathbf{J} + \\mu_0\\varepsilon_0\\frac{\\partial \\mathbf{E}}{\\partial t}, \\quad \\mathbf{J}_d = \\varepsilon_0\\frac{\\partial \\mathbf{E}}{\\partial t}", tip: "J_d is Maxwell's displacement current density" },
       { name: "EM Wave Velocity & Impedance in Free Space", eq: "c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} \\approx 3\\times 10^8\\text{ m/s}, \\quad Z_0 = \\frac{E_0}{H_0} = \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}} \\approx 377\\,\\Omega", tip: "In dielectric medium: v = c / √(μᵣεᵣ) = c / n" },
       { name: "Poynting Vector & Average Intensity", eq: "\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E} \\times \\mathbf{B}), \\quad \\langle S \\rangle = \\frac{1}{2}c\\varepsilon_0 E_0^2", tip: "Represents electromagnetic power flow per unit area (W/m²)" },
-      { name: "Conductor Skin Depth (Penetration Depth)", eq: "\\delta = \\sqrt{\\frac{2}{\\omega\\mu\\sigma}} = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}", tip: "Depth where EM wave amplitude drops to 1/e (≈ 36.8%)" }
+      { name: "Conductor Skin Depth (Penetration Depth)", important: true, eq: "\\delta = \\sqrt{\\frac{2}{\\omega\\mu\\sigma}} = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}", tip: "Depth where EM wave amplitude drops to 1/e (≈ 36.8%)" }
     ],
     3: [
-      { name: "de Broglie Matter Wave Wavelength", eq: "\\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2mE}} = \\frac{12.27}{\\sqrt{V}}\\text{ \\AA (for electrons)}", tip: "h = 6.626 × 10⁻³⁴ J·s; phase velocity v_p = c²/v_g" },
-      { name: "Heisenberg's Uncertainty Principle", eq: "\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}, \\quad \\Delta E \\cdot \\Delta t \\ge \\frac{\\hbar}{2}, \\quad \\hbar = \\frac{h}{2\\pi}", tip: "Proves electrons cannot exist inside the atomic nucleus" },
-      { name: "Schrödinger Wave Equations", eq: "i\\hbar\\frac{\\partial\\Psi}{\\partial t} = \\left(-\\frac{\\hbar^2}{2m}\\nabla^2 + V\\right)\\Psi, \\quad \\frac{d^2\\psi}{dx^2} + \\frac{2m}{\\hbar^2}(E - V)\\psi = 0", tip: "Born probability density: P(x) = |ψ(x)|²; Normalization: ∫|ψ|² dx = 1" },
-      { name: "Particle in 1D Infinite Potential Well", eq: "E_n = \\frac{n^2 h^2}{8mL^2} = n^2 E_1, \\quad \\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)", tip: "Zero-point energy E₁ = h²/(8mL²) ≠ 0; nodes = n − 1 inside (0, L)" },
+      { name: "de Broglie Matter Wave Wavelength", important: true, eq: "\\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2mE}} = \\frac{12.27}{\\sqrt{V}}\\text{ \\AA (for electrons)}", tip: "h = 6.626 × 10⁻³⁴ J·s; phase velocity v_p = c²/v_g" },
+      { name: "Heisenberg's Uncertainty Principle", important: true, eq: "\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}, \\quad \\Delta E \\cdot \\Delta t \\ge \\frac{\\hbar}{2}, \\quad \\hbar = \\frac{h}{2\\pi}", tip: "Proves electrons cannot exist inside the atomic nucleus" },
+      { name: "Schrödinger Wave Equations", important: true, eq: "i\\hbar\\frac{\\partial\\Psi}{\\partial t} = \\left(-\\frac{\\hbar^2}{2m}\\nabla^2 + V\\right)\\Psi, \\quad \\frac{d^2\\psi}{dx^2} + \\frac{2m}{\\hbar^2}(E - V)\\psi = 0", tip: "Born probability density: P(x) = |ψ(x)|²; Normalization: ∫|ψ|² dx = 1" },
+      { name: "Particle in 1D Infinite Potential Well", important: true, eq: "E_n = \\frac{n^2 h^2}{8mL^2} = n^2 E_1, \\quad \\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)", tip: "Zero-point energy E₁ = h²/(8mL²) ≠ 0; nodes = n − 1 inside (0, L)" },
       { name: "Compton Scattering Shift", eq: "\\Delta\\lambda = \\lambda' - \\lambda = \\frac{h}{m_e c}(1 - \\cos\\phi)", tip: "Compton wavelength λ_c = h/(mₑc) = 0.02426 Å; max shift at φ = 180°" }
     ],
     4: [
       { name: "Boltzmann Thermal Equilibrium Ratio", eq: "\\frac{N_2}{N_1} = e^{-(E_2 - E_1)/(k_B T)}", tip: "Population inversion requires non-equilibrium pumping so N₂ > N₁" },
-      { name: "Einstein A & B Coefficients Relation", eq: "\\frac{A_{21}}{B_{21}} = \\frac{8\\pi h \\nu^3}{c^3}, \\quad B_{12} = B_{21}", tip: "Spontaneous/Stimulated ratio = e^(hν/k_B T) − 1" },
+      { name: "Einstein A & B Coefficients Relation", important: true, eq: "\\frac{A_{21}}{B_{21}} = \\frac{8\\pi h \\nu^3}{c^3}, \\quad B_{12} = B_{21}", tip: "Spontaneous/Stimulated ratio = e^(hν/k_B T) − 1" },
       { name: "Laser Photon Energy & Wavelength", eq: "\\Delta E = E_2 - E_1 = h\\nu = \\frac{hc}{\\lambda}", tip: "hc ≈ 12400 eV·Å" },
-      { name: "Optical Fiber Acceptance Angle & NA", eq: "\\text{NA} = n_0\\sin\\theta_a = \\sqrt{n_1^2 - n_2^2} \\approx n_1\\sqrt{2\\Delta}", tip: "n₁ = core RI, n₂ = cladding RI (n₁ > n₂); Δ = (n₁ − n₂)/n₁" },
+      { name: "Optical Fiber Acceptance Angle & NA", important: true, eq: "\\text{NA} = n_0\\sin\\theta_a = \\sqrt{n_1^2 - n_2^2} \\approx n_1\\sqrt{2\\Delta}", tip: "n₁ = core RI, n₂ = cladding RI (n₁ > n₂); Δ = (n₁ − n₂)/n₁" },
       { name: "Critical Angle & Total Internal Reflection", eq: "\\sin\\theta_c = \\frac{n_2}{n_1}", tip: "Light stays guided in core when core–cladding incidence angle θ > θ_c" },
-      { name: "V-Number & Number of Guided Modes", eq: "V = \\frac{2\\pi a}{\\lambda}\\text{NA}, \\quad M \\approx \\frac{V^2}{2} \\text{ (Step-Index)}", tip: "Single-mode condition: V < 2.405; Graded-index modes M ≈ V²/4" }
+      { name: "V-Number & Number of Guided Modes", important: true, eq: "V = \\frac{2\\pi a}{\\lambda}\\text{NA}, \\quad M \\approx \\frac{V^2}{2} \\text{ (Step-Index)}", tip: "Single-mode condition: V < 2.405; Graded-index modes M ≈ V²/4" }
     ]
   },
 
@@ -147,9 +147,9 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "Recursion Base Case & Stack Frame", eq: "T(n) = T(n-1) + O(1) \\text{ (Linear)}, \\quad F(n) = F(n-1) + F(n-2)", tip: "Missing base case causes Stack Overflow" }
     ],
     3: [
-      { name: "Pointer Arithmetic & Array Equivalence", eq: "*(p + i) \\equiv p[i], \\quad \\&p[i] \\equiv (p + i)", tip: "p + k advances memory address by k × sizeof(*p) bytes" },
+      { name: "Pointer Arithmetic & Array Equivalence", important: true, eq: "*(p + i) \\equiv p[i], \\quad \\&p[i] \\equiv (p + i)", tip: "p + k advances memory address by k × sizeof(*p) bytes" },
       { name: "Pointer Subtraction & Size", eq: "p_2 - p_1 = \\frac{\\text{Addr}(p_2) - \\text{Addr}(p_1)}{\\text{sizeof}(\\text{type})}", tip: "All pointers on 64-bit systems occupy 8 bytes regardless of target type" },
-      { name: "Dynamic Memory Allocation (Heap)", eq: "\\text{malloc}(n\\cdot s), \\quad \\text{calloc}(n, s), \\quad \\text{realloc}(p, n_{\\text{new}}\\cdot s)", tip: "calloc zero-initializes; always call free(p); p = NULL; to prevent dangling pointers" },
+      { name: "Dynamic Memory Allocation (Heap)", important: true, eq: "\\text{malloc}(n\\cdot s), \\quad \\text{calloc}(n, s), \\quad \\text{realloc}(p, n_{\\text{new}}\\cdot s)", tip: "calloc zero-initializes; always call free(p); p = NULL; to prevent dangling pointers" },
       { name: "Structure vs. Union Memory Size", eq: "\\text{sizeof}(\\text{struct}) \\ge \\sum \\text{sizeof}(\\text{members}), \\quad \\text{sizeof}(\\text{union}) = \\max(\\text{sizeof}(\\text{members}))", tip: "Struct includes alignment padding; Union shares one memory block across members" }
     ],
     4: [
@@ -164,12 +164,12 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
     1: [
       { name: "Asymptotic Time Complexity Ordering", eq: "O(1) < O(\\log n) < O(n) < O(n\\log n) < O(n^2) < O(2^n) < O(n!)", tip: "Big-O = upper bound, Ω = lower bound, Θ = tight bound" },
       { name: "1D Array Address (Arbitrary Lower Bound)", eq: "\\text{Loc}(A[i]) = \\text{Base} + (i - \\text{LB}) \\times c", tip: "c = sizeof(element) in bytes" },
-      { name: "2D Array Row-Major & Column-Major", eq: "\\text{Row: } B + [(i-LB_r)N + (j-LB_c)]c, \\quad \\text{Col: } B + [(j-LB_c)M + (i-LB_r)]c", tip: "M = rows, N = columns" },
-      { name: "Linear vs. Binary Search Complexity", eq: "\\text{Linear: } O(n), \\quad \\text{Binary: } T(n) = T(n/2) + O(1) \\implies O(\\log_2 n)", tip: "Binary search requires a sorted random-access array" }
+      { name: "2D Array Row-Major & Column-Major", important: true, eq: "\\text{Row: } B + [(i-LB_r)N + (j-LB_c)]c, \\quad \\text{Col: } B + [(j-LB_c)M + (i-LB_r)]c", tip: "M = rows, N = columns" },
+      { name: "Linear vs. Binary Search Complexity", important: true, eq: "\\text{Linear: } O(n), \\quad \\text{Binary: } T(n) = T(n/2) + O(1) \\implies O(\\log_2 n)", tip: "Binary search requires a sorted random-access array" }
     ],
     2: [
       { name: "Stack Overflow & Underflow", eq: "\\text{Overflow: } \\text{top} == \\text{MAX} - 1, \\quad \\text{Underflow: } \\text{top} == -1", tip: "Push/Pop/Peek all run in O(1) time" },
-      { name: "Circular Queue Full & Empty", eq: "\\text{Full: } (\\text{rear} + 1) \\% N == \\text{front}, \\quad \\text{Empty: } \\text{front} == -1", tip: "Advance index with (idx + 1) % N" },
+      { name: "Circular Queue Full & Empty", important: true, eq: "\\text{Full: } (\\text{rear} + 1) \\% N == \\text{front}, \\quad \\text{Empty: } \\text{front} == -1", tip: "Advance index with (idx + 1) % N" },,
       { name: "Infix to Postfix Operator Precedence", eq: "\\wedge\\;(\\text{R}\\to\\text{L}) > *,/\\;(\\text{L}\\to\\text{R}) > +,-\\;(\\text{L}\\to\\text{R})", tip: "Postfix evaluation scans left-to-right using a single operand stack in O(n)" },
       { name: "Linked List Operation Complexities", eq: "\\text{Insert/Delete at Head: } O(1), \\quad \\text{Search/Tail (no tail ptr): } O(n)", tip: "Doubly linked list allows O(1) deletion given node pointer" }
     ],
@@ -181,7 +181,7 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
     ],
     4: [
       { name: "Comparison Sorting Lower Bound", eq: "\\Omega(n \\log n) \\text{ comparisons in worst case}", tip: "Merge Sort & Heap Sort guarantee O(n log n) worst-case time" },
-      { name: "QuickSort Recurrence & Cases", eq: "T_{\\text{avg}}(n) = 2T(n/2) + O(n) = O(n\\log n), \\quad T_{\\text{worst}}(n) = O(n^2)", tip: "Worst case occurs when pivot is always min/max (sorted input)" },
+      { name: "QuickSort Recurrence & Cases", important: true, eq: "T_{\\text{avg}}(n) = 2T(n/2) + O(n) = O(n\\log n), \\quad T_{\\text{worst}}(n) = O(n^2)", tip: "Worst case occurs when pivot is always min/max (sorted input)" },,
       { name: "Linear-Time Non-Comparison Sorts", eq: "\\text{Counting: } O(n + k), \\quad \\text{Radix: } O(d(n + b))", tip: "Stable when implemented with prefix sums" },
       { name: "Hashing Load Factor & Probing", eq: "\\alpha = \\frac{n}{m}, \\quad h_i(k) = (h(k) + i) \\bmod m \\text{ (Linear Probing)}", tip: "Double hashing hᵢ(k) = (h₁(k) + i·h₂(k)) mod m eliminates secondary clustering" }
     ]
@@ -191,20 +191,20 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
     1: [
       { name: "PEAS Agent Specification & Rationality", eq: "\\text{Rationality: } \\arg\\max_{a} \\mathbb{E}[\\text{Performance}(a \\mid \\text{Percepts})]", tip: "PEAS = Performance measure, Environment, Actuators, Sensors" },
       { name: "Uninformed Search Complexities (BFS / DFS)", eq: "\\text{BFS: Time/Space } O(b^d), \\quad \\text{DFS: Time } O(b^m), \\; \\text{Space } O(bm)", tip: "b = branching factor, d = shallowest goal depth, m = max depth" },
-      { name: "A* Search Evaluation Function", eq: "f(n) = g(n) + h(n), \\quad h(n) \\le h^*(n) \\text{ (Admissible)}", tip: "Consistent h(n) ≤ c(n, n') + h(n') guarantees optimal path in graph search" },
+      { name: "A* Search Evaluation Function", important: true, eq: "f(n) = g(n) + h(n), \\quad h(n) \\le h^*(n) \\text{ (Admissible)}", tip: "Consistent h(n) ≤ c(n, n') + h(n') guarantees optimal path in graph search" },,
       { name: "Minimax & Alpha-Beta Pruning", eq: "V(s) = \\max_{a} \\min_{s'} V(s'), \\quad \\text{Prune when } \\alpha \\ge \\beta", tip: "Optimal move ordering reduces time complexity from O(bᵐ) to O(b^(m/2))" }
     ],
     2: [
       { name: "Propositional Logic Equivalences", eq: "(P \\to Q) \\equiv (\\neg P \\lor Q), \\quad \\neg(P \\land Q) \\equiv (\\neg P \\lor \\neg Q)", tip: "Modus Ponens: (P ∧ (P → Q)) ⊨ Q; Resolution: (A ∨ B) ∧ (¬B ∨ C) ⊨ (A ∨ C)" },
       { name: "First-Order Logic Quantifier Duality", eq: "\\neg(\\forall x\\, P(x)) \\equiv \\exists x\\, \\neg P(x), \\quad \\neg(\\exists x\\, P(x)) \\equiv \\forall x\\, \\neg P(x)", tip: "Skolemization eliminates existential quantifiers ∃ before CNF resolution" },
-      { name: "Bayes' Theorem & Conditional Independence", eq: "P(H \\mid E) = \\frac{P(E \\mid H) \\cdot P(H)}{P(E)}", tip: "Naive Bayes assumes P(x₁,...,xₙ | C) = ∏ P(xᵢ | C)" },
+      { name: "Bayes' Theorem & Conditional Independence", important: true, eq: "P(H \\mid E) = \\frac{P(E \\mid H) \\cdot P(H)}{P(E)}", tip: "Naive Bayes assumes P(x₁,...,xₙ | C) = ∏ P(xᵢ | C)" },,
       { name: "Bayesian Network Joint Distribution", eq: "P(X_1, \\dots, X_n) = \\prod_{i=1}^n P(X_i \\mid \\text{Parents}(X_i))", tip: "Exploits conditional independence to compactly factorize joint probabilities" }
     ],
     3: [
       { name: "Linear Regression & Normal Equation", eq: "\\hat{y} = w^T x + b, \\quad \\theta = (X^T X)^{-1} X^T y", tip: "MSE Loss: J(θ) = (1/m) ∑(ŷᵢ − yᵢ)²" },
-      { name: "Gradient Descent Weight Update", eq: "\\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)", tip: "η = learning rate; too large diverges, too small converges slowly" },
+      { name: "Gradient Descent Weight Update", important: true, eq: "\\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta J(\\theta_t)", tip: "η = learning rate; too large diverges, too small converges slowly" },
       { name: "Logistic Regression & Binary Cross-Entropy", eq: "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\quad \\mathcal{L} = -\\left[y\\log\\hat{y} + (1-y)\\log(1-\\hat{y})\\right]", tip: "Outputs probability in (0, 1)" },
-      { name: "Decision Tree Entropy & Information Gain", eq: "H(S) = -\\sum_{c} p_c \\log_2 p_c, \\quad \\text{IG}(S, A) = H(S) - \\sum_v \\frac{|S_v|}{|S|}H(S_v)", tip: "Gini Impurity: Gini(S) = 1 − ∑ p_c²" },
+      { name: "Decision Tree Entropy & Information Gain", important: true, eq: "H(S) = -\\sum_{c} p_c \\log_2 p_c, \\quad \\text{IG}(S, A) = H(S) - \\sum_v \\frac{|S_v|}{|S|}H(S_v)", tip: "Gini Impurity: Gini(S) = 1 − ∑ p_c²" },
       { name: "SVM Margin & K-Means Objective", eq: "\\text{Margin} = \\frac{2}{\\|w\\|}, \\quad J_{\\text{K-Means}} = \\sum_{k=1}^K \\sum_{x_i \\in C_k} \\|x_i - \\mu_k\\|^2", tip: "SVM maximizes margin 2/‖w‖ subject to yᵢ(w·xᵢ + b) ≥ 1" }
     ],
     4: [
@@ -258,8 +258,8 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "HTML5 Semantic & Media Elements", eq: "<\\text{header}>, <\\text{nav}>, <\\text{main}>, <\\text{article}>, <\\text{video controls}>", tip: "Autoplay requires muted attribute in modern browsers" }
     ],
     4: [
-      { name: "CSS Specificity Tuple (a, b, c, d)", eq: "\\text{Inline }(1,0,0,0) > \\text{ID }(0,1,0,0) > \\text{Class/Attr }(0,0,1,0) > \\text{Tag }(0,0,0,1)", tip: "Higher tuple wins left-to-right; equal specificity uses last declared rule" },
-      { name: "CSS Box Model Total Dimensions", eq: "\\text{content-box: } W_{\\text{total}} = W + 2(P + B + M), \\quad \\text{border-box: } W_{\\text{inner}} = W - 2(P + B)", tip: "box-sizing: border-box prevents padding/border from overflowing containers" },
+      { name: "CSS Specificity Tuple (a, b, c, d)", important: true, eq: "\\text{Inline }(1,0,0,0) > \\text{ID }(0,1,0,0) > \\text{Class/Attr }(0,0,1,0) > \\text{Tag }(0,0,0,1)", tip: "Higher tuple wins left-to-right; equal specificity uses last declared rule" },
+      { name: "CSS Box Model Total Dimensions", important: true, eq: "\\text{content-box: } W_{\\text{total}} = W + 2(P + B + M), \\quad \\text{border-box: } W_{\\text{inner}} = W - 2(P + B)", tip: "box-sizing: border-box prevents padding/border from overflowing containers" },
       { name: "Responsive Units & Media Queries", eq: "1\\text{vw} = 1\\%\\text{ viewport width}, \\quad 1\\text{rem} = \\text{root html font-size}", tip: "@media (max-width: 768px) targets tablet/mobile breakpoints" },
       { name: "Positioning & Stacking Context", eq: "\\text{static} \\to \\text{relative} \\to \\text{absolute (nearest positioned ancestor)} \\to \\text{fixed/sticky}", tip: "z-index only applies to positioned elements or flex/grid children" },
       { name: "Flexbox & Grid Alignment Axes", eq: "\\text{justify-content (main axis)}, \\quad \\text{align-items (cross axis)}", tip: "display: flex; flex-wrap: wrap; prevents overflow on narrow mobile screens" }

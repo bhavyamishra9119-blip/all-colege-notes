@@ -1900,6 +1900,74 @@ export default function SensoryLab({
 
   const getSubjectFormulas = () => getUnitFormulas(selectedUnitNum);
 
+  const handleDownloadFormulaSheet = () => {
+    const groups = showAllUnitsFormulas
+      ? getAllSubjectUnitsFormulas()
+      : [{ unitNum: selectedUnitNum, formulas: getUnitFormulas(selectedUnitNum) }];
+
+    const sectionsHtml = groups.map(group => {
+      const cardsHtml = group.formulas.map(f => {
+        let eqHtml = '';
+        try {
+          eqHtml = katex.renderToString(f.eq, { displayMode: true, throwOnError: false, strict: 'ignore' });
+        } catch (e) {
+          eqHtml = `<div style="font-family:monospace;font-weight:bold;text-align:center;">${f.eq}</div>`;
+        }
+        return `
+          <div style="border:${f.important ? '1.8px solid #f59e0b' : '1.5px solid #cbd5e1'};border-radius:10px;padding:12px;background:${f.important ? '#fffbeb' : '#f8fafc'};page-break-inside:avoid;break-inside:avoid;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10pt;font-weight:800;color:#1e3a8a;margin-bottom:6px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;">
+              <span>📌 ${f.name}</span>
+              ${f.important ? '<span style="font-size:7.5pt;background:#f59e0b;color:#fff;padding:2px 7px;border-radius:999px;">⭐ IMPORTANT</span>' : ''}
+            </div>
+            <div style="padding:6px 0;overflow-x:auto;">${eqHtml}</div>
+            ${f.tip ? `<div style="font-size:8pt;color:#475569;margin-top:4px;">💡 ${f.tip}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      return `
+        <h2 style="font-size:11.5pt;color:#0f172a;margin:16px 0 8px;border-left:4px solid #2563eb;padding-left:8px;">UNIT ${group.unitNum} FORMULAE &amp; LAWS</h2>
+        <div class="cheat-grid">${cardsHtml}</div>
+      `;
+    }).join('');
+
+    const scopeLabel = showAllUnitsFormulas ? 'All_Units' : `Unit_${selectedUnitNum}`;
+    const sheetHTML = `<!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8"/>
+      <title>${activeSubject.code} ${scopeLabel} Formula Sheet</title>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+      <style>
+        @page { size: A4 portrait; margin: 10mm; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { font-family: 'Inter', -apple-system, sans-serif; margin: 20px; padding: 0; color: #0f172a; }
+        .cheat-header { border-bottom: 2.5px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+      </style>
+    </head>
+    <body>
+      <div class="cheat-header">
+        <div>
+          <h1 style="font-size:15pt;margin:0;color:#0f172a;font-weight:900;">${activeSubject.name} (${activeSubject.code})</h1>
+          <div style="font-size:9pt;color:#2563eb;font-weight:700;margin-top:2px;">⚡ COMPLETE FORMULA &amp; THEOREM SHEET &bull; ${showAllUnitsFormulas ? 'ALL UNITS' : `UNIT ${selectedUnitNum}`}</div>
+        </div>
+        <div style="text-align:right;font-size:8pt;color:#64748b;">Campus Notes &amp; AI Ecosystem</div>
+      </div>
+      ${sectionsHtml}
+    </body>
+    </html>`;
+
+    const blob = new Blob([sheetHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${activeSubject.code}_${scopeLabel}_Formula_Sheet.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  };
+
   const handlePrintFormulaSheetWindow = () => {
     const formulas = getSubjectFormulas();
     const rows = formulas.map(f => {
@@ -3415,6 +3483,27 @@ export default function SensoryLab({
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <button
                   type="button"
+                  onClick={handleDownloadFormulaSheet}
+                  style={{
+                    fontSize: '0.8rem',
+                    padding: '7px 14px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    borderRadius: '8px',
+                    background: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+                    color: '#ffffff',
+                    fontWeight: 800,
+                    border: 'none',
+                    cursor: 'pointer',
+                    boxShadow: '0 0 18px rgba(6, 182, 212, 0.5)'
+                  }}
+                  title="Download Formula Sheet"
+                >
+                  <Download size={14} /> Download Sheet
+                </button>
+                <button
+                  type="button"
                   onClick={() => setShowFormulaSheet(false)}
                   style={{
                     background: 'rgba(255, 255, 255, 0.08)',
@@ -3486,8 +3575,9 @@ export default function SensoryLab({
                         <div
                           key={`${group.unitNum}-${idx}`}
                           style={{
-                            background: 'rgba(15, 23, 42, 0.6)',
-                            border: '1px solid rgba(56, 189, 248, 0.25)',
+                            background: item.important ? 'rgba(30, 27, 15, 0.55)' : 'rgba(15, 23, 42, 0.6)',
+                            border: item.important ? '1px solid rgba(251, 191, 36, 0.45)' : '1px solid rgba(56, 189, 248, 0.25)',
+                            boxShadow: item.important ? '0 0 16px rgba(251, 191, 36, 0.14)' : 'none',
                             borderRadius: '12px',
                             padding: '14px 16px',
                             display: 'flex',
@@ -3501,15 +3591,32 @@ export default function SensoryLab({
                             <div style={{
                               fontSize: '0.86rem',
                               fontWeight: 800,
-                              color: '#38bdf8',
+                              color: item.important ? '#fde047' : '#38bdf8',
                               display: 'flex',
                               alignItems: 'center',
-                              gap: '6px',
+                              justifyContent: 'space-between',
+                              gap: '8px',
                               borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
                               paddingBottom: '6px'
                             }}>
-                              <span>📌</span>
-                              <span>{item.name}</span>
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                <span>📌</span>
+                                <span>{item.name}</span>
+                              </span>
+                              {item.important && (
+                                <span style={{
+                                  fontSize: '0.66rem',
+                                  fontWeight: 900,
+                                  padding: '2px 8px',
+                                  borderRadius: '999px',
+                                  background: 'linear-gradient(135deg, #f59e0b, #ec4899)',
+                                  color: '#ffffff',
+                                  whiteSpace: 'nowrap',
+                                  boxShadow: '0 0 10px rgba(245, 158, 11, 0.45)'
+                                }}>
+                                  ⭐ IMPORTANT
+                                </span>
+                              )}
                             </div>
                             <div
                               style={{ padding: '8px 0', overflowX: 'auto', color: '#f8fafc', fontSize: '0.92rem' }}
@@ -3560,10 +3667,10 @@ export default function SensoryLab({
                 onClick={() => setShowAllUnitsFormulas((prev) => !prev)}
                 style={{
                   background: showAllUnitsFormulas
-                    ? 'linear-gradient(135deg, #334155, #1e293b)'
+                    ? 'linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b)'
                     : 'linear-gradient(135deg, #06b6d4, #6366f1, #ec4899)',
                   color: '#ffffff',
-                  border: showAllUnitsFormulas ? '1px solid rgba(148, 163, 184, 0.4)' : 'none',
+                  border: 'none',
                   borderRadius: '10px',
                   padding: '10px 20px',
                   fontSize: '0.86rem',
@@ -3572,7 +3679,9 @@ export default function SensoryLab({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  boxShadow: showAllUnitsFormulas ? 'none' : '0 4px 18px rgba(6, 182, 212, 0.35)'
+                  boxShadow: showAllUnitsFormulas
+                    ? '0 0 22px rgba(236, 72, 153, 0.52), 0 4px 16px rgba(139, 92, 246, 0.4)'
+                    : '0 0 22px rgba(6, 182, 212, 0.48), 0 4px 16px rgba(99, 102, 241, 0.35)'
                 }}
               >
                 {showAllUnitsFormulas
