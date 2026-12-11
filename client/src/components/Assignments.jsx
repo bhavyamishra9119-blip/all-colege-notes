@@ -7,47 +7,86 @@ import {
   resolveAssignmentSubjectKey
 } from '../data/assignments/assignmentsLoader';
 
-function renderRichMathText(raw) {
+function renderRichMathText(raw, isAnswer = false) {
   if (!raw) return '';
-  let text = String(raw)
+  let text = String(raw);
+
+  // 1. Extract code blocks / inline code FIRST so nothing inside them gets touched
+  const codeBlocks = [];
+  text = text.replace(/`([^`\n]+)`/g, (_, code) => {
+    const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const ph = `\x00CODE_${codeBlocks.length}\x00`;
+    codeBlocks.push(`<code class="inline-code-badge">${escaped}</code>`);
+    return ph;
+  });
+
+  // 2. Extract Display Math $$...$$ BEFORE HTML escaping (& and < stay intact for KaTeX!)
+  const mathDisplay = [];
+  text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, formula) => {
+    const ph = `\x00MDISP_${mathDisplay.length}\x00`;
+    try {
+      mathDisplay.push(
+        `<div class="katex-display-box" style="margin:10px 0;padding:10px 14px;">${katex.renderToString(formula.trim(), { displayMode: true, throwOnError: false, strict: 'ignore' })}</div>`
+      );
+    } catch {
+      mathDisplay.push(`<code>${formula}</code>`);
+    }
+    return ph;
+  });
+
+  // 3. Extract Inline Math $...$ BEFORE HTML escaping (& and < stay intact for KaTeX!)
+  const mathInline = [];
+  text = text.replace(/\$([^\$\n]+?)\$/g, (_, formula) => {
+    const ph = `\x00MINL_${mathInline.length}\x00`;
+    const hasMatrix = /\\begin\{(?:bmatrix|pmatrix|matrix|vmatrix|array)\}/.test(formula);
+    try {
+      const rendered = katex.renderToString(formula.trim(), { displayMode: hasMatrix, throwOnError: false, strict: 'ignore' });
+      mathInline.push(
+        hasMatrix
+          ? `<div class="katex-display-box" style="margin:10px 0;padding:10px 14px;">${rendered}</div>`
+          : rendered
+      );
+    } catch {
+      mathInline.push(`<code>${formula}</code>`);
+    }
+    return ph;
+  });
+
+  // 4. Escape HTML only in remaining plain prose
+  text = text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-  // Display math $$...$$
-  text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, formula) => {
-    try {
-      return `<div class="katex-display-box" style="margin:10px 0;padding:10px 14px;">${katex.renderToString(formula.trim(), { displayMode: true, throwOnError: false, strict: 'ignore' })}</div>`;
-    } catch {
-      return `<code>${formula}</code>`;
-    }
-  });
-
-  // Inline math $...$
-  text = text.replace(/\$([^\$\n]+?)\$/g, (_, formula) => {
-    try {
-      return katex.renderToString(formula.trim(), { displayMode: false, throwOnError: false, strict: 'ignore' });
-    } catch {
-      return `<code>${formula}</code>`;
-    }
-  });
-
-  // Inline code `...`
-  text = text.replace(/`([^`\n]+)`/g, '<code class="inline-code-badge">$1</code>');
-  // Bold **...**
+  // 5. Bold **...**
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  // Line breaks
+
+  // 6. In answers, break numbered steps (1., 2., 3., ...) onto clean separate lines
+  if (isAnswer) {
+    text = text.replace(/(^|\.\s+|\n)(\d+)\.\s+/g, (_, lead, num) => {
+      const prefix = lead.startsWith('.') ? '.<br/><br/>' : (lead === '\n' ? '<br/>' : '');
+      return `${prefix}<strong style="color:#67e8f9;">Step ${num}:</strong> `;
+    });
+  }
+
   text = text.replace(/\n/g, '<br/>');
+
+  // 7. Restore placeholders
+  mathDisplay.forEach((html, i) => { text = text.replace(`\x00MDISP_${i}\x00`, html); });
+  mathInline.forEach((html, i) => { text = text.replace(`\x00MINL_${i}\x00`, html); });
+  codeBlocks.forEach((html, i) => { text = text.replace(`\x00CODE_${i}\x00`, html); });
+
   return text;
 }
 
 export default function Assignments({
   initialTarget = null,
+  defaultSubject = null,
   onBackToNotes
 }) {
   const initialKey = useMemo(
-    () => resolveAssignmentSubjectKey(initialTarget?.subject),
-    [initialTarget]
+    () => resolveAssignmentSubjectKey(initialTarget?.subject || defaultSubject),
+    [initialTarget, defaultSubject]
   );
 
   const [subjectKey, setSubjectKey] = useState(initialKey);
@@ -65,15 +104,18 @@ export default function Assignments({
     }
   });
 
-  // Sync when redirected from Notes Reader topic button
+  // Sync ONLY when explicit navigation target values change (never reset on unrelated parent re-renders)
+  const targetSubKey = initialTarget?.subject ? resolveAssignmentSubjectKey(initialTarget.subject) : null;
+  const targetUnit = initialTarget?.unitNum || null;
+  const targetSec = initialTarget?.sectionId || null;
+
   useEffect(() => {
-    if (!initialTarget) return;
-    const nextKey = resolveAssignmentSubjectKey(initialTarget.subject);
-    setSubjectKey(nextKey);
-    if (initialTarget.unitNum) setUnitNum(initialTarget.unitNum);
-    if (initialTarget.sectionId) setSectionId(initialTarget.sectionId);
+    if (!targetSubKey && !targetUnit && !targetSec) return;
+    if (targetSubKey) setSubjectKey(targetSubKey);
+    if (targetUnit) setUnitNum(targetUnit);
+    if (targetSec) setSectionId(targetSec);
     setRevealedMap({});
-  }, [initialTarget]);
+  }, [targetSubKey, targetUnit, targetSec]);
 
   const activeSubjectMeta = useMemo(
     () => ASSIGNMENT_SUBJECTS.find((s) => s.key === subjectKey) || ASSIGNMENT_SUBJECTS[0],
@@ -468,7 +510,7 @@ export default function Assignments({
                         fontWeight: 500,
                         lineHeight: 1.7
                       }}
-                      dangerouslySetInnerHTML={{ __html: `<strong style="color:#6ee7b7;">✅ Solution:</strong><br/>${renderRichMathText(item.ans)}` }}
+                      dangerouslySetInnerHTML={{ __html: `<strong style="color:#6ee7b7;display:block;margin-bottom:6px;">✅ Solution:</strong>${renderRichMathText(item.ans, true)}` }}
                     />
                   )}
                 </div>

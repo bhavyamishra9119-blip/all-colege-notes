@@ -164,7 +164,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.0';
+    const CURRENT_APK_VERSION = '2.2.1';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -424,7 +424,8 @@ export default function App() {
       case 'assignments':
         return (
           <Assignments
-            initialTarget={assignmentTarget || { subject: selectedSubject }}
+            initialTarget={assignmentTarget}
+            defaultSubject={selectedSubject}
             onBackToNotes={(sub) => {
               if (sub) setSelectedSubject(sub);
               setActiveTab('notes-reader');
