@@ -981,17 +981,21 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     const anchorId = `roadmap-${sectionId}-ex-${exIdx}`;
     const titleMatch = attrs.match(/title="([^"]*)"/);
     const levelMatch = attrs.match(/level="([^"]*)"/);
-    const title = titleMatch ? titleMatch[1] : 'UNIVERSITY WORKED EXAMPLE';
+    const rawTitle = titleMatch ? titleMatch[1] : 'University Worked Example';
+    const cleanTitle = rawTitle.replace(/^(?:Easy|Medium|Hard)\s*[:\-–—]\s*/i, '').trim() || rawTitle;
     const lvl = (levelMatch ? levelMatch[1] : '').toLowerCase();
 
     let badgeClass = 'level-easy';
-    let badgeLabel = '🟢 LEVEL 1: EASY & SIMPLE';
+    let badgeLabel = 'EASY';
+    let levelTag = 'Level 1';
     if (lvl === 'medium' || lvl === 'med' || lvl === '2') {
       badgeClass = 'level-medium';
-      badgeLabel = '🟡 LEVEL 2: MEDIUM STANDARD';
+      badgeLabel = 'MEDIUM';
+      levelTag = 'Level 2';
     } else if (lvl === 'hard' || lvl === 'hardest' || lvl === '3') {
       badgeClass = 'level-hard';
-      badgeLabel = '🔴 LEVEL 3: HARDEST ADVANCED';
+      badgeLabel = 'HARD';
+      levelTag = 'Level 3';
     }
 
     const maskOverlay = activeRecallMode ? `
@@ -1002,10 +1006,15 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
 
     return `<div id="${anchorId}" style="scroll-margin-top: 90px;" class="worked-example-box ${badgeClass} ${activeRecallMode ? 'active-recall-masked' : ''}">
       <div class="example-tag-header">
-        <span class="difficulty-pill ${badgeClass}">${badgeLabel}</span>
-        <span>📘 ${title}</span>
+        <div class="example-header-left">
+          <span class="difficulty-pill ${badgeClass}">${badgeLabel}</span>
+          <span class="example-header-title">${cleanTitle}</span>
+        </div>
+        <span class="example-level-tag">${levelTag}</span>
       </div>
-      ${body}
+      <div class="worked-example-body">
+        ${body}
+      </div>
       ${maskOverlay}
     </div>`;
   });
