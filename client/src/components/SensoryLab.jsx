@@ -923,17 +923,37 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     return placeholder;
   });
 
-  // Step 3: Callout Cards (Red Trap, Purple Mnemonic, Green Law, Yellow Sticky, Blue Analogy, Cyan Takeaway)
-  html = html
-    .replace(/^> 🔴 (.*?)$/gm, '<div class="exam-trap-box"><strong>🚨 EXAMINER TRAP / PITFALL:</strong><br/>$1</div>')
-    .replace(/^> 💡 (.*?)$/gm, '<div class="topper-mnemonic-box"><strong>💡 TOPPER MEMORY HACK:</strong><br/>$1</div>')
-    .replace(/^> 🟢 (.*?)$/gm, '<div class="green-law-box"><strong>✅ FUNDAMENTAL LAW / RULE:</strong><br/>$1</div>')
-    .replace(/^> 📌 (.*?)$/gm, '<div class="sticky-postit">📌 <strong>CRITICAL EXAM DERIVATION:</strong><br/>$1</div>')
-    .replace(/^> 🔵 (.*?)$/gm, '<div class="blue-analogy-box"><strong>🧠 SIMPLE REAL-LIFE INTUITION (ELI5):</strong><br/>$1</div>')
-    .replace(/^> ⚡ (.*?)$/gm, '<div class="cyan-keytakeaway-box"><strong>⚡ KEY TAKEAWAY & BOTTOM LINE:</strong><br/>$1</div>')
-    .replace(/^> 🟠 (.*?)$/gm, '<div class="orange-warning-box"><strong>⚠️ WATCH OUT / COMMON CONFUSION:</strong><br/>$1</div>')
-    .replace(/^> 🎯 (.*?)$/gm, '<div class="purple-exam-goal-box"><strong>🎯 10-MARK SCORING SECRET:</strong><br/>$1</div>')
-    .replace(/^> 🌈 (.*?)$/gm, '<div class="rainbow-concept-box"><strong>✨ THE BIG PICTURE (WHY DOES THIS MATTER?):</strong><br/>$1</div>');
+  // Step 3: Multi-line Callout Cards & Blockquotes (captures all consecutive ">" lines so "> 1. > 2." never leaks)
+  const calloutDefs = [
+    { prefix: '🔴', cls: 'exam-trap-box', label: '🚨 EXAMINER TRAP / PITFALL:' },
+    { prefix: '💡', cls: 'topper-mnemonic-box', label: '💡 TOPPER MEMORY HACK:' },
+    { prefix: '🟢', cls: 'green-law-box', label: '✅ FUNDAMENTAL LAW / RULE:' },
+    { prefix: '📌', cls: 'sticky-postit', label: '📌 CRITICAL EXAM DERIVATION:' },
+    { prefix: '🔵', cls: 'blue-analogy-box', label: '🧠 SIMPLE REAL-LIFE INTUITION (ELI5):' },
+    { prefix: '⚡', cls: 'cyan-keytakeaway-box', label: '⚡ KEY TAKEAWAY & BOTTOM LINE:' },
+    { prefix: '🟠', cls: 'orange-warning-box', label: '⚠️ WATCH OUT / COMMON CONFUSION:' },
+    { prefix: '🎯', cls: 'purple-exam-goal-box', label: '🎯 10-MARK SCORING SECRET:' },
+    { prefix: '🌈', cls: 'rainbow-concept-box', label: '✨ THE BIG PICTURE (WHY DOES THIS MATTER?):' }
+  ];
+
+  html = html.replace(/((?:^[ \t]*>.*(?:\r?\n|$))+)/gm, (block) => {
+    const lines = block
+      .replace(/\r?\n$/, '')
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^[ \t]*>[ \t]?/, ''));
+
+    const first = (lines[0] || '').trimStart();
+    const matched = calloutDefs.find((def) => first.startsWith(def.prefix));
+
+    if (matched) {
+      lines[0] = first.slice(matched.prefix.length).trimStart();
+      const inner = lines.join('\n').trim();
+      return `<div class="${matched.cls}"><strong>${matched.label}</strong>\n${inner}\n</div>\n`;
+    }
+
+    const inner = lines.join('\n').trim();
+    return `<div class="blue-analogy-box">\n${inner}\n</div>\n`;
+  });
 
   // Step 3.2: Pill Badges
   html = html.replace(/<pill ([a-z\-]+)>([\s\S]*?)<\/pill>/g, '<span class="pill-badge pill-$1">$2</span>');
