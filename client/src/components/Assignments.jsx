@@ -64,9 +64,12 @@ function renderRichMathText(raw, isAnswer = false) {
   // 6. In answers, break numbered steps (1., 2., 3., ...) onto clean separate lines
   if (isAnswer) {
     text = text.replace(/(^|\.\s+|\n)(\d+)\.\s+/g, (_, lead, num) => {
-      const prefix = lead.startsWith('.') ? '.<br/><br/>' : (lead === '\n' ? '<br/>' : '');
+      const prefix = lead.startsWith('.') ? '.</div><div style="margin-top:8px;">' : (lead === '\n' ? '</div><div style="margin-top:8px;">' : '<div>');
       return `${prefix}<strong style="color:#67e8f9;">Step ${num}:</strong> `;
     });
+    if (text.includes('<strong style="color:#67e8f9;">Step ')) {
+      text = `${text}</div>`;
+    }
   }
 
   text = text.replace(/\n/g, '<br/>');
@@ -245,95 +248,100 @@ export default function Assignments({
           )}
         </div>
 
-        {/* Subject Pills */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '16px' }}>
-          {ASSIGNMENT_SUBJECTS.map((sub) => {
-            const active = sub.key === subjectKey;
-            return (
-              <button
-                key={sub.key}
-                type="button"
-                onClick={() => {
-                  setSubjectKey(sub.key);
-                  setUnitNum(1);
-                  setRevealedMap({});
-                }}
-                style={{
-                  padding: '6px 13px',
-                  borderRadius: '8px',
-                  fontSize: '0.78rem',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  border: active ? '1px solid #38bdf8' : '1px solid rgba(148,163,184,0.22)',
-                  background: active ? 'linear-gradient(135deg, #06b6d4, #6366f1)' : 'rgba(15, 23, 42, 0.7)',
-                  color: active ? '#ffffff' : '#cbd5e1',
-                  boxShadow: active ? '0 0 16px rgba(56, 189, 248, 0.45)' : 'none'
-                }}
-              >
-                {sub.shortName}
-              </button>
-            );
-          })}
-        </div>
+        {/* Compact Subject, Unit & Topic Selectors (Saves Screen Space) */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
+          gap: '12px',
+          marginTop: '16px'
+        }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '0.72rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            Subject
+            <select
+              value={subjectKey}
+              onChange={(e) => {
+                setSubjectKey(e.target.value);
+                setUnitNum(1);
+                setRevealedMap({});
+              }}
+              style={{
+                background: 'rgba(15, 23, 42, 0.9)',
+                color: '#f8fafc',
+                border: '1px solid rgba(56, 189, 248, 0.45)',
+                borderRadius: '10px',
+                padding: '9px 12px',
+                fontSize: '0.86rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                outline: 'none',
+                boxShadow: '0 0 12px rgba(56, 189, 248, 0.18)'
+              }}
+            >
+              {ASSIGNMENT_SUBJECTS.map((sub) => (
+                <option key={sub.key} value={sub.key} style={{ background: '#0f172a', color: '#f8fafc' }}>
+                  {sub.shortName} ({sub.code})
+                </option>
+              ))}
+            </select>
+          </label>
 
-        {/* Unit Pills */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
-          {activeSubjectMeta.units.map((u) => {
-            const active = u.unitNum === activeUnit?.unitNum;
-            return (
-              <button
-                key={u.unitNum}
-                type="button"
-                onClick={() => {
-                  setUnitNum(u.unitNum);
-                  setRevealedMap({});
-                }}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: '8px',
-                  fontSize: '0.76rem',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  border: active ? '1px solid #34d399' : '1px solid rgba(148,163,184,0.2)',
-                  background: active ? 'linear-gradient(135deg, #059669, #0891b2)' : 'rgba(15, 23, 42, 0.6)',
-                  color: active ? '#ffffff' : '#94a3b8',
-                  boxShadow: active ? '0 0 14px rgba(52, 211, 153, 0.4)' : 'none'
-                }}
-              >
-                Unit {u.unitNum}
-              </button>
-            );
-          })}
-        </div>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '0.72rem', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            Unit
+            <select
+              value={activeUnit?.unitNum || 1}
+              onChange={(e) => {
+                setUnitNum(Number(e.target.value));
+                setRevealedMap({});
+              }}
+              style={{
+                background: 'rgba(15, 23, 42, 0.9)',
+                color: '#f8fafc',
+                border: '1px solid rgba(52, 211, 153, 0.45)',
+                borderRadius: '10px',
+                padding: '9px 12px',
+                fontSize: '0.86rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                outline: 'none',
+                boxShadow: '0 0 12px rgba(52, 211, 153, 0.18)'
+              }}
+            >
+              {activeSubjectMeta.units.map((u) => (
+                <option key={u.unitNum} value={u.unitNum} style={{ background: '#0f172a', color: '#f8fafc' }}>
+                  {u.title || `Unit ${u.unitNum}`}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        {/* Topic Pills */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
-          {topicSections.map((sec) => {
-            const active = sec.sectionId === activeTopic?.sectionId;
-            return (
-              <button
-                key={sec.sectionId}
-                type="button"
-                onClick={() => {
-                  setSectionId(sec.sectionId);
-                  setRevealedMap({});
-                }}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: '8px',
-                  fontSize: '0.76rem',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  border: active ? '1px solid #f472b6' : '1px solid rgba(148,163,184,0.18)',
-                  background: active ? 'linear-gradient(135deg, #ec4899, #8b5cf6)' : 'rgba(15, 23, 42, 0.5)',
-                  color: active ? '#ffffff' : '#cbd5e1',
-                  boxShadow: active ? '0 0 14px rgba(236, 72, 153, 0.4)' : 'none'
-                }}
-              >
-                {sec.title}
-              </button>
-            );
-          })}
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '0.72rem', fontWeight: 800, color: '#f472b6', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            Topic
+            <select
+              value={activeTopic?.sectionId || ''}
+              onChange={(e) => {
+                setSectionId(e.target.value);
+                setRevealedMap({});
+              }}
+              style={{
+                background: 'rgba(15, 23, 42, 0.9)',
+                color: '#f8fafc',
+                border: '1px solid rgba(244, 114, 182, 0.45)',
+                borderRadius: '10px',
+                padding: '9px 12px',
+                fontSize: '0.86rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                outline: 'none',
+                boxShadow: '0 0 12px rgba(244, 114, 182, 0.18)'
+              }}
+            >
+              {topicSections.map((sec) => (
+                <option key={sec.sectionId} value={sec.sectionId} style={{ background: '#0f172a', color: '#f8fafc' }}>
+                  {sec.title}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </div>
 
