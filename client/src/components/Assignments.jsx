@@ -7,6 +7,15 @@ import {
   resolveAssignmentSubjectKey
 } from '../data/assignments/assignmentsLoader';
 
+function formatUnitLabel(u) {
+  if (!u) return '';
+  const cleanTitle = (u.title || '')
+    .replace(/\s*\(\s*\d+\s*(?:Hours?|Hrs?)\s*\)/gi, '')
+    .replace(/^Unit\s+[IVX\d]+\s*[:\-–—]\s*/i, '')
+    .trim();
+  return cleanTitle ? `Unit ${u.unitNum}: ${cleanTitle}` : `Unit ${u.unitNum}`;
+}
+
 function renderRichMathText(raw, isAnswer = false) {
   if (!raw) return '';
   let text = String(raw);
@@ -61,17 +70,23 @@ function renderRichMathText(raw, isAnswer = false) {
   // 5. Bold **...**
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 
-  // 6. In answers, ALWAYS format into clean vertical numbered steps (even when source has no "1. 2. 3.")
+  // 6. In answers, ALWAYS format into clean vertical numbered steps (handles \n, Step N —, 1. 2. 3., ;, and sentences)
   if (isAnswer) {
-    const hasExplicitNums = /(?:^|\.\s+|\n)\d+\.\s+/.test(text);
     let steps = [];
-    if (hasExplicitNums) {
+    const lines = text.split(/\r?\n+/).map((l) => l.trim()).filter(Boolean);
+    if (lines.length >= 2) {
+      steps = lines;
+    } else if (/(?:^|\.\s+)\d+\.\s+/.test(text)) {
       steps = text
-        .split(/(?:^|\.\s+|\n)\d+\.\s+/)
+        .split(/(?:^|\.\s+)\d+\.\s+/)
         .map((s) => s.trim().replace(/^\.+/, '').trim())
         .filter(Boolean);
+    } else if (/<strong>Step\s+\d+/i.test(text) || /\bStep\s+\d+\s*[—:\-]/i.test(text)) {
+      steps = text
+        .split(/(?=(?:<strong>)?Step\s+\d+\s*[—:\-])/i)
+        .map((s) => s.trim())
+        .filter(Boolean);
     } else {
-      // Split on real sentence boundaries (ignoring abbreviations like e.g., i.e., vs., etc., decimals, and ...)
       steps = text
         .split(/(?<!\be\.g|\bi\.e|\bvs|\betc|\bfig|\beq|\bno|\.\.)\.(?!\d|\.)\s+(?=[A-Z\x00])/g)
         .map((s) => s.trim())
@@ -80,14 +95,34 @@ function renderRichMathText(raw, isAnswer = false) {
     }
 
     if (steps.length >= 2) {
+      let stepCounter = 0;
       text = steps
-        .map(
-          (stepText, i) =>
-            `<div style="display:flex;align-items:flex-start;gap:10px;margin-top:${i === 0 ? '2px' : '10px'};line-height:1.75;">` +
-            `<span style="flex-shrink:0;font-size:0.74rem;font-weight:800;color:#67e8f9;background:rgba(6,182,212,0.16);border:1px solid rgba(34,211,238,0.35);padding:2px 8px;border-radius:6px;margin-top:2px;">Step ${i + 1}</span>` +
-            `<span style="flex:1;min-width:0;">${stepText}</span>` +
+        .map((rawStep, i) => {
+          const isFinal = /^(?:<strong>)?Final Answer\s*:/i.test(rawStep);
+          const cleaned = rawStep
+            .replace(/^(?:<strong>)?Step\s+\d+\s*(?:[—:\-–]+\s*[^<:]*:\s*|<\/strong>\s*[—:\-–]*\s*|[—:\-–]+\s*)/i, (m) => {
+              // Preserve descriptive step title like "Client Initiation:" if present
+              const titleMatch = m.match(/Step\s+\d+\s*[—:\-–]+\s*([^<:]+):/i);
+              return titleMatch ? `<strong>${titleMatch[1].trim()}:</strong> ` : '';
+            })
+            .replace(/^[-•]\s+/, '')
+            .trim();
+
+          if (isFinal) {
+            return (
+              `<div style="margin-top:10px;padding:9px 12px;border-radius:8px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.4);line-height:1.7;">` +
+              `${cleaned}` +
+              `</div>`
+            );
+          }
+          stepCounter++;
+          return (
+            `<div style="display:flex;align-items:flex-start;gap:10px;margin-top:${i === 0 ? '2px' : '9px'};padding:8px 10px;border-radius:8px;background:rgba(15,23,42,0.52);border-left:3px solid #22d3ee;line-height:1.75;">` +
+            `<span style="flex-shrink:0;font-size:0.72rem;font-weight:800;color:#67e8f9;background:rgba(6,182,212,0.18);border:1px solid rgba(34,211,238,0.38);padding:2px 8px;border-radius:6px;margin-top:2px;">Step ${stepCounter}</span>` +
+            `<span style="flex:1;min-width:0;">${cleaned}</span>` +
             `</div>`
-        )
+          );
+        })
         .join('');
     }
   }
@@ -328,7 +363,7 @@ export default function Assignments({
             >
               {activeSubjectMeta.units.map((u) => (
                 <option key={u.unitNum} value={u.unitNum} style={{ background: '#0f172a', color: '#f8fafc' }}>
-                  {u.title || `Unit ${u.unitNum}`}
+                  {formatUnitLabel(u)}
                 </option>
               ))}
             </select>
