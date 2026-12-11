@@ -248,3 +248,77 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 - **Forgetting that margins can collapse vertically between adjacent elements.**
 - **Expecting percentage widths to fit when padding is added under content-box.**
 
+---
+
+<example level="easy" title="Easy: Margin Collapsing & display: none vs. visibility: hidden">
+**Question:**
+1. Box A has `margin-bottom: 24px;` and sits directly above Box B with `margin-top: 16px;`. What is the final vertical gap between Box A and Box B?
+2. If you apply `display: none;` vs. `visibility: hidden;` to Box A, which one leaves a blank empty space on screen?
+
+**Step-by-Step Solution:**
+1. **Vertical Margin Collapse:** Adjacent vertical block margins collapse to $\max(M_1, M_2) = \max(24\text{ px}, 16\text{ px}) = \mathbf{24\text{ px}}$ (not $40\text{ px}$).
+2. **`display: none` vs. `visibility: hidden`:** **`visibility: hidden`** hides Box A visually while **preserving its empty layout space**; `display: none` removes it completely from the layout tree (zero space reserved).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Collapsed vertical gap = `24px`; `visibility: hidden` keeps the empty space, whereas `display: none` collapses it.
+</div>
+</example>
+
+<example level="medium" title="Medium: Numerical Box Model Calculation (content-box vs. border-box)">
+**Question:**
+A `<div class="panel">` has:
+`width: 240px; height: 100px; padding: 10px 15px; border: 4px solid #1e293b; margin: 12px 20px;`
+Compute the **Visible Width**, **Actual Content Width**, and **Total Horizontal Space Occupied** under:
+1. `box-sizing: content-box`
+2. `box-sizing: border-box`
+
+**Step-by-Step Solution:**
+Extract horizontal values: `PL = PR = 15px`, `BL = BR = 4px`, `ML = MR = 20px`.
+1. **Under `content-box`:**
+   - Actual Content Width = `240px`
+   - Visible Width = $240 + 15 + 15 + 4 + 4 = \mathbf{278\text{ px}}$
+   - Total Horizontal Space = $278 + 20 + 20 = \mathbf{318\text{ px}}$
+2. **Under `border-box`:**
+   - Visible Width = **`240px`**
+   - Actual Content Width = $240 - (15 + 15 + 4 + 4) = 240 - 38 = \mathbf{202\text{ px}}$
+   - Total Horizontal Space = $240 + 20 + 20 = \mathbf{280\text{ px}}$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `content-box`: Visible=`278px`, Content=`240px`, Total=`318px`; `border-box`: Visible=`240px`, Content=`202px`, Total=`280px`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Designing a Multi-Column Newspaper Layout & Calculating Column Width">
+**Question:**
+A magazine article container has `width: 1000px; padding: 20px; box-sizing: border-box;`, `column-count: 4;`, `column-gap: 24px;`, and a `2px solid #94a3b8` vertical divider rule. Its `<h2>` headline must span across all 4 columns.
+1. Compute the exact **effective width of each column**.
+2. Write the complete CSS for `.magazine` and `.magazine h2`.
+
+**Step-by-Step Solution:**
+1. **Effective Column Width:**
+   - Because `box-sizing: border-box` is set, Content Width = $1000 - (20 + 20) = 960\text{ px}$.
+   - Number of gaps between $N = 4$ columns is $N - 1 = 3$.
+   - Total gap width = $3 \times 24\text{ px} = 72\text{ px}$ (`column-rule` takes zero extra space).
+   - Effective Column Width = $(960 - 72) \div 4 = 888 \div 4 = \mathbf{222\text{ px}}$.
+2. **CSS Implementation:**
+```css
+.magazine {
+  width: 1000px;
+  padding: 20px;
+  box-sizing: border-box;
+  column-count: 4;
+  column-gap: 24px;
+  column-rule: 2px solid #94a3b8;
+}
+
+.magazine h2 {
+  column-span: all;
+  text-align: center;
+}
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Content width = `960px`, total gap = `72px`, effective width per column = `222px`; `column-span: all;` stretches `<h2>` across all 4 columns.
+</div>
+</example>
+

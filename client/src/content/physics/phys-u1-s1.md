@@ -44,3 +44,60 @@ $$\frac{D_n^2}{4R} = (2n - 1)\frac{\lambda}{2} \implies D_n = \sqrt{2(2n - 1)\la
 #### (C) Measurement of Wavelength $\lambda$ & Refractive Index $\mu$
 $$\lambda = \frac{D_{n+p}^2 - D_n^2}{4pR} \qquad \mu = \frac{(D_{n+p}^2 - D_n^2)_{\text{air}}}{(D_{n+p}^2 - D_n^2)_{\text{liquid}}}$$
 *Why is the center dark in reflection?* At point of contact $O$, film thickness $t = 0$. Hence path difference $\Delta = -\lambda/2$, fulfilling the exact condition for destructive interference!
+
+---
+
+<example level="easy" title="Easy: Diameter of a Dark Ring in Newton's Rings">
+**Question:**
+In a Newton's rings experiment using monochromatic light of wavelength $\lambda = 500\text{ nm}$ and a plano-convex lens of radius of curvature $R = 2.0\text{ m}$, calculate the diameter of the $4^{\text{th}}$ dark ring.
+
+**Step-by-Step Solution:**
+1. The diameter of the $n^{\text{th}}$ dark ring in reflected light is given by:
+   $$D_n = 2\sqrt{n\lambda R}$$
+2. Substitute $n = 4$, $\lambda = 500 \times 10^{-9}\text{ m}$, and $R = 2.0\text{ m}$:
+   $$D_4 = 2\sqrt{4 \times 500 \times 10^{-9} \times 2.0} = 2\sqrt{4 \times 10^{-6}}$$
+3. Simplify the square root:
+   $$D_4 = 2 \times 2 \times 10^{-3}\text{ m} = 4 \times 10^{-3}\text{ m} = 4.0\text{ mm}$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $D_4 = 4.0\text{ mm}$
+</div>
+</example>
+
+<example level="medium" title="Medium: Determining Wavelength from Ring Diameter Differences">
+**Question:**
+In a Newton's rings setup with a lens of radius of curvature $R = 0.5\text{ m}$, the diameter of the $4^{\text{th}}$ dark ring is $2.0\text{ mm}$ and the diameter of the $14^{\text{th}}$ dark ring is $4.0\text{ mm}$. Determine the wavelength $\lambda$ of the light used.
+
+**Step-by-Step Solution:**
+1. Use the difference of squares formula for dark rings separated by $p$ orders:
+   $$\lambda = \frac{D_{n+p}^2 - D_n^2}{4pR}$$
+2. Here $n = 4$, $n + p = 14 \implies p = 10$, $D_4 = 2.0 \times 10^{-3}\text{ m}$, and $D_{14} = 4.0 \times 10^{-3}\text{ m}$.
+3. Compute $D_{14}^2 - D_4^2$:
+   $$D_{14}^2 - D_4^2 = (4.0 \times 10^{-3})^2 - (2.0 \times 10^{-3})^2 = (16 - 4) \times 10^{-6}\text{ m}^2 = 12 \times 10^{-6}\text{ m}^2$$
+4. Substitute into the wavelength formula with $R = 0.5\text{ m}$:
+   $$\lambda = \frac{12 \times 10^{-6}}{4 \times 10 \times 0.5} = \frac{12 \times 10^{-6}}{20} = 6.0 \times 10^{-7}\text{ m} = 600\text{ nm}$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $\lambda = 600\text{ nm}$
+</div>
+</example>
+
+<example level="hard" title="Hard: Refractive Index of a Liquid and Lens Curvature">
+**Question:**
+In a Newton's rings experiment using light of wavelength $\lambda = 600\text{ nm}$, the difference in the squares of the diameters of the $12^{\text{th}}$ and $2^{\text{nd}}$ dark rings in an air film is $24 \times 10^{-6}\text{ m}^2$. When a transparent liquid is introduced between the lens and the glass plate, the difference for the same ring pair becomes $18 \times 10^{-6}\text{ m}^2$. Calculate:
+(a) the refractive index $\mu$ of the liquid, and
+(b) the radius of curvature $R$ of the plano-convex lens.
+
+**Step-by-Step Solution:**
+1. **(a) Refractive index of the liquid:**
+   $$\mu = \frac{(D_{12}^2 - D_2^2)_{\text{air}}}{(D_{12}^2 - D_2^2)_{\text{liquid}}} = \frac{24 \times 10^{-6}}{18 \times 10^{-6}} = \frac{4}{3} \approx 1.33$$
+2. **(b) Radius of curvature $R$ of the lens:**
+   Using the air-film data with $p = 12 - 2 = 10$ and $\lambda = 600 \times 10^{-9}\text{ m}$:
+   $$\lambda = \frac{(D_{12}^2 - D_2^2)_{\text{air}}}{4pR} \implies R = \frac{(D_{12}^2 - D_2^2)_{\text{air}}}{4p\lambda}$$
+3. Substitute values:
+   $$R = \frac{24 \times 10^{-6}}{4 \times 10 \times 600 \times 10^{-9}} = \frac{24 \times 10^{-6}}{24 \times 10^{-6}} = 1.0\text{ m}$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $\mu = 1.33$ and $R = 1.0\text{ m}$
+</div>
+</example>

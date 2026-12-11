@@ -252,3 +252,74 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 - **Using position: absolute without a relative parent, causing the element to anchor to <html>.**
 - **Uncontrolled z-index wars without established stacking contexts.**
 
+---
+
+<example level="easy" title="Easy: Fixing display: inline Sizing & list-style-position">
+**Question:**
+1. A developer sets `width: 120px; height: 40px;` on `<span class="tag">CSS</span>`, but the browser ignores both dimensions. Why, and what single CSS property fixes it while keeping the element inline?
+2. How does `list-style-position: inside` differ visually from `outside` on wrapped multi-line `<li>` items?
+
+**Step-by-Step Solution:**
+1. **Why `<span>` Ignores Width/Height:** `<span>` defaults to `display: inline`, which ignores `width`, `height`, and top/bottom margins. Setting **`display: inline-block;`** allows it to flow inline while respecting `width` and `height`.
+2. **`inside` vs. `outside`:** `outside` (default) places the bullet in the left padding area so wrapped lines align neatly under the text (hanging indent); `inside` places the bullet inside the content box so wrapped lines flow directly beneath the bullet.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Use `display: inline-block;` to apply `width`/`height` to inline elements; `outside` creates a hanging indent while `inside` wraps text beneath the bullet.
+</div>
+</example>
+
+<example level="medium" title="Medium: Tracing Absolute Positioning Coordinates & z-index Stacking">
+**Question:**
+A container `.board` (`position: relative; width: 500px; height: 300px;`) has its top-left corner at screen coordinates $(100, 80)$. Inside `.board` are two overlapping badges:
+- `.badge-1`: `position: absolute; top: 15px; left: 25px; z-index: 10;`
+- `.badge-2`: `position: absolute; top: 20px; left: 30px; z-index: 3;`
+
+Find the exact screen $(x, y)$ coordinates of both badges and state which badge appears on top.
+
+**Step-by-Step Solution:**
+1. **Containing Block:** Because `.board` has `position: relative`, its top-left $(100, 80)$ acts as $(0, 0)$ for both absolute children.
+2. **`.badge-1` Coordinates:** $x = 100 + 25 = \mathbf{125\text{ px}}$, $y = 80 + 15 = \mathbf{95\text{ px}}$.
+3. **`.badge-2` Coordinates:** $x = 100 + 30 = \mathbf{130\text{ px}}$, $y = 80 + 20 = \mathbf{100\text{ px}}$.
+4. **Stacking Order:** Since `z-index` of `.badge-1` ($10$) $>$ `.badge-2` ($3$), **`.badge-1`** renders on top.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `.badge-1` at `(125, 95)`, `.badge-2` at `(130, 100)`; **`.badge-1`** stacks on top (`z-index: 10 > 3`).
+</div>
+</example>
+
+<example level="hard" title="Hard: Solving Float Parent Collapse with Clearfix & Sticky Header">
+**Question:**
+A page has a `.toolbar` that should stick to the top of the viewport once scrolled past `top: 0`, and a `.gallery` container holding two floated cards (`.left-card { float: left; width: 48%; }` and `.right-card { float: right; width: 48%; }`), followed by a `<footer>`.
+1. Why does `.gallery` collapse to `0px` height and why might `<footer>` slide up between the cards?
+2. Write the complete CSS fixing `.toolbar` (`sticky`), `.gallery` (`::after` clearfix), and `<footer>` (`clear: both`).
+
+**Step-by-Step Solution:**
+1. **Root Cause:** Floated children are removed from normal document flow, so `.gallery` has zero in-flow height (collapsing to `0px`) and `<footer>` flows up into the remaining space.
+2. **Complete CSS Fix:**
+```css
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+}
+
+.gallery::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.left-card  { float: left;  width: 48%; }
+.right-card { float: right; width: 48%; }
+
+footer {
+  clear: both;
+}
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `.gallery::after { content: ""; display: table; clear: both; }` restores parent height, `footer { clear: both; }` drops the footer below floats, and `position: sticky; top: 0;` pins `.toolbar`.
+</div>
+</example>
+

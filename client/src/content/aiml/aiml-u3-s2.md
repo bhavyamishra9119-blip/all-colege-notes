@@ -336,3 +336,62 @@ machinery; Offline ES allows interactive human Q&A without hard timing limits.
 > - **Hardcoding domain rules directly into procedural algorithms instead of the declarative knowledge base.**
 > - **Confusing procedural knowledge (step-by-step how-to) with declarative knowledge (what-is facts).**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Classifying Expert System Problem Areas & Paradigms">
+**Question:**
+Match each real-world system to its **ES Problem Category** (among the 10 classic areas) and its **ES Paradigm Type** (`Rule-Based`, `Fuzzy`, `Case-Based Reasoning`, or `Model-Based`):
+1. An air-conditioner controller using linguistic rules like `IF Temp is Warm AND Humidity is High THEN Fan is Fast`.
+2. An IT helpdesk tool that searches $50{,}000$ past resolved support tickets to adapt a fix for a new ticket.
+3. A spacecraft fault diagnostic system that compares live sensor telemetry against physics equations of the thruster.
+
+**Step-by-Step Solution:**
+1. **Smart AC Controller:** Regulates live physical hardware $\rightarrow$ **Control** problem area; uses continuous linguistic degrees of truth $\rightarrow$ **Fuzzy Expert System**.
+2. **IT Helpdesk Ticket Tool:** Identifies faults and prescribes fixes from past records $\rightarrow$ **Diagnosis / Debugging**; uses the Retrieve–Reuse–Revise–Retain cycle $\rightarrow$ **Case-Based Reasoning (CBR) ES**.
+3. **Spacecraft Thruster Fault System:** Identifies novel hardware faults from first-principles equations $\rightarrow$ **Diagnosis**; uses causal physical equations $\rightarrow$ **Model-Based Expert System**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) Control + Fuzzy ES; (2) Diagnosis/Debugging + CBR ES; (3) Diagnosis + Model-Based ES.
+</div>
+</example>
+
+<example level="medium" title="Medium: Evaluating ES Feasibility Using Success Factors">
+**Question:**
+A startup proposes building a Rule-Based Expert System to *"predict stock market crashes 6 months in advance using 5,000 rules."* Evaluate this proposal against the **Expert System Success Factors** (Domain Feasibility, Human/Org Support, Technical Excellence) and give a **GO / NO-GO** verdict.
+
+**Step-by-Step Solution:**
+1. **Narrow, Well-Bounded Domain?** **Fail.** Global financial markets are open, chaotic, and influenced by geopolitics and human psychology.
+2. **Reasonably Stable Knowledge?** **Fail.** Market dynamics and regulations evolve constantly, making static `IF–THEN` rules stale rapidly.
+3. **Verifiable Consensus Among Experts?** **Fail.** Economists and traders frequently disagree on crash indicators, so no unambiguous test-case ground truth exists.
+4. **Heuristic vs. Statistical Nature:** Financial time-series forecasting is better suited to **Machine Learning / Quantitative Models** than static symbolic rules.
+5. **Verdict:** **NO-GO** for a Rule-Based Expert System.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** **NO-GO** — fails narrow-domain, stable-knowledge, and expert-consensus feasibility criteria; use ML/statistical modeling instead.
+</div>
+</example>
+
+<example level="hard" title="Hard: Forward vs. Backward Chaining Efficiency & Fuzzy Membership Calculation">
+**Question:**
+**(a)** A diagnostic ES has $5$ possible disease hypotheses ($H_1 \dots H_5$) and $120$ possible patient lab tests/symptoms. Explain quantitatively why **Backward Chaining** asks far fewer questions than **Forward Chaining**.
+**(b)** In a **Fuzzy Expert System** for room cooling, the linguistic set `Warm` has a triangular membership function peaking at $30^\circ\text{C}$ ($\mu = 1.0$) and dropping linearly to $0.0$ at $20^\circ\text{C}$ and $40^\circ\text{C}$:
+$$\mu_{\text{Warm}}(T) = \begin{cases} \frac{T - 20}{10} & 20 \le T \le 30 \\ \frac{40 - T}{10} & 30 < T \le 40 \\ 0 & \text{otherwise} \end{cases}$$
+Compute $\mu_{\text{Warm}}(26^\circ\text{C})$ and $\mu_{\text{Warm}}(33^\circ\text{C})$.
+
+**Step-by-Step Solution:**
+1. **Part (a) — Forward vs. Backward Chaining:**
+   - **Forward Chaining** starts from data and could demand all $120$ lab tests up front to fire every possible rule.
+   - **Backward Chaining** starts from the $5$ candidate hypotheses ($H_1 \dots H_5$) and asks **only** the specific symptoms appearing in the `IF` premises of rules concluding those $5$ goals—typically $5\text{–}15$ targeted questions instead of $120$.
+2. **Part (b) — Fuzzy Membership Values:**
+   - For $T = 26^\circ\text{C}$ (in $[20, 30]$):
+     $$\mu_{\text{Warm}}(26) = \frac{26 - 20}{10} = \frac{6}{10} = 0.60$$
+   - For $T = 33^\circ\text{C}$ (in $(30, 40]$):
+     $$\mu_{\text{Warm}}(33) = \frac{40 - 33}{10} = \frac{7}{10} = 0.70$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (a) Backward chaining targets only the 5 hypotheses instead of all 120 inputs; (b) $\mu_{\text{Warm}}(26^\circ\text{C}) = 0.60$ and $\mu_{\text{Warm}}(33^\circ\text{C}) = 0.70$.
+</div>
+</example>
+

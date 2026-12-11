@@ -212,3 +212,123 @@ strcmp('Apple', 'Banana'): -1 (negative: Apple < Banana)
 - **Buffer overflow when destination array is smaller than source.**
 - **Using == to compare string contents (compares pointers instead of chars).**
 
+
+
+---
+
+<example level="easy" title="Easy: Comparing Strings Safely with strcmp() vs. ==">
+**Question:**
+Write a C program demonstrating why `s1 == s2` is `0` (False) for two separate arrays holding `"C_LANG"`, while `strcmp(s1, s2) == 0` correctly detects equality.
+
+**Step-by-Step Solution:**
+1. `char s1[] = "C_LANG";` and `char s2[] = "C_LANG";` are stored at different Stack addresses.
+2. `s1 == s2` compares their base pointers, which are unequal (`0`).
+3. `strcmp(s1, s2)` compares characters lexicographically until `'\0'`, returning `0` for identical strings.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char s1[] = "C_LANG";
+    char s2[] = "C_LANG";
+
+    printf("Pointer comparison (s1 == s2): %d\n", (s1 == s2));
+    printf("Content comparison (strcmp == 0): %d\n", (strcmp(s1, s2) == 0));
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Pointer comparison (s1 == s2): 0
+Content comparison (strcmp == 0): 1
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `s1 == s2` returns `0` (different addresses), while `strcmp(s1, s2) == 0` returns `1` (equal contents).
+</div>
+</example>
+
+<example level="medium" title="Medium: Safe Bounded Copy with strncpy() & Substring Search with strstr()">
+**Question:**
+Write a C program that safely copies at most 4 characters from `"Engineering"` into a 5-byte buffer `buf[5]` using `strncpy()` (manually ensuring `'\0'`), and uses `strstr()` to check if `"ring"` is a substring of `"Engineering"`.
+
+**Step-by-Step Solution:**
+1. `strncpy(buf, src, 4)` copies `"Engi"` without guaranteeing `'\0'`, so we explicitly set `buf[4] = '\0';`.
+2. `strstr("Engineering", "ring")` returns a pointer to index 7 (`"ring"`), which is non-NULL.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char src[] = "Engineering";
+    char buf[5];
+
+    strncpy(buf, src, 4);
+    buf[4] = '\0';
+    printf("Bounded copy: '%s'\n", buf);
+
+    char *pos = strstr(src, "ring");
+    if (pos != NULL) {
+        printf("Substring \"ring\" found at index %ld\n", (long)(pos - src));
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Bounded copy: 'Engi'
+Substring "ring" found at index 7
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `buf` holds `'Engi'` safely, and `"ring"` is found at index `7`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Sorting an Array of Strings Using strcmp() & strcpy()">
+**Question:**
+Write a C program that sorts a 2D array of 4 student names `{"Zara", "Amit", "Neha", "Deep"}` in alphabetical order using Bubble Sort with `strcmp()` and `strcpy()`.
+
+**Step-by-Step Solution:**
+1. Compare adjacent rows `names[j]` and `names[j+1]` using `strcmp(names[j], names[j+1]) > 0`.
+2. Swap rows using a temporary buffer `char temp[20];` and `strcpy()`.
+3. Alphabetical order: `Amit`, `Deep`, `Neha`, `Zara`.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char names[4][20] = {"Zara", "Amit", "Neha", "Deep"};
+    char temp[20];
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3 - i; j++) {
+            if (strcmp(names[j], names[j + 1]) > 0) {
+                strcpy(temp, names[j]);
+                strcpy(names[j], names[j + 1]);
+                strcpy(names[j + 1], temp);
+            }
+        }
+    }
+
+    printf("Sorted Names: ");
+    for (int i = 0; i < 4; i++) printf("%s ", names[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Sorted Names: Amit Deep Neha Zara 
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Sorted Names: Amit Deep Neha Zara`
+</div>
+</example>

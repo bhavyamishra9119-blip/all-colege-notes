@@ -225,3 +225,96 @@ in a crisp side-by-side tabular matrix with named comparison criteria rather tha
 - **Using 'display: none' keyword stuffing (penalized by search engines).**
 - **Invalid JSON syntax inside ld+json script blocks.**
 
+---
+
+<example level="easy" title="Easy: Memorizing Core Protocol Ports & Fixing Exam Traps">
+**Question:**
+Correct the 3 factual errors in this student's exam note:
+1. *"DNS runs on Port 80, HTTP on Port 443, and SSH on Port 21."*
+2. *"A Search Engine like Google is a Web Browser."*
+3. *"HTTP is a stateful protocol."*
+
+**Step-by-Step Solution:**
+1. **Port Corrections:** **DNS** = Port **53** (UDP/TCP), **HTTP** = Port **80** (TCP), **HTTPS** = Port **443** (TCP), **SSH** = Port **22** (TCP), **FTP** = Ports **20/21** (TCP).
+2. **Browser vs. Search Engine:** A **Web Browser** (Chrome, Firefox) is client software that renders URLs; a **Search Engine** (Google, Bing) is a remote web service that crawls, indexes, and ranks pages.
+3. **Statelessness:** **HTTP is strictly stateless**; each request is independent. Login state is simulated on top of HTTP using **Cookies**, **Sessions**, or **Tokens**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Ports: DNS=53, HTTP=80, HTTPS=443, SSH=22, FTP=20/21; Browser $\neq$ Search Engine; HTTP is stateless.
+</div>
+</example>
+
+<example level="medium" title="Medium: Writing Valid Open Graph & Schema.org JSON-LD Metadata">
+**Question:**
+A university course page needs rich search-engine snippets and social preview cards, but the following `<head>` snippet has 2 bugs (one invalid JSON syntax error and one wrong property). Fix it so crawlers can parse it cleanly:
+```html
+<head>
+  <meta name="og:title" content="Web Tech Unit 1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Web Technologies",
+  }
+  </script>
+</head>
+```
+
+**Step-by-Step Solution:**
+1. **Bug 1 (Open Graph attribute):** Open Graph tags must use `property="og:title"` instead of `name="og:title"`.
+2. **Bug 2 (Trailing comma in JSON-LD):** `"name": "Web Technologies",` has an invalid trailing comma before `}`, which breaks `JSON.parse()` in search crawlers.
+3. **Corrected Markup:**
+```html
+<head>
+  <meta property="og:title" content="Web Tech Unit 1">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Web Technologies"
+  }
+  </script>
+</head>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Changed `name="og:title"` to `property="og:title"` and removed the trailing comma inside `<script type="application/ld+json">` for valid JSON-LD.
+</div>
+</example>
+
+<example level="hard" title="Hard: Tracing Search Engine Inverted Index Lookup & Ranking">
+**Question:**
+Suppose a web crawler indexes three documents:
+- **Doc 1 (`/http.html`):** `"HTTP stateless protocol port 80"`
+- **Doc 2 (`/https.html`):** `"HTTPS encrypted protocol port 443"`
+- **Doc 3 (`/dns.html`):** `"DNS translates domain to IP port 53"`
+
+1. Build the **Inverted Index** mapping each lowercase keyword (excluding stop word `"to"`) to its matching document IDs.
+2. Using the inverted index, evaluate the Boolean query **`protocol AND (443 OR 80)`** and explain how **Crawling → Indexing → Ranking** produces the final SERP.
+
+**Step-by-Step Solution:**
+1. **Inverted Index Construction:**
+   - `443` → `[Doc 2]`
+   - `53` → `[Doc 3]`
+   - `80` → `[Doc 1]`
+   - `dns` → `[Doc 3]`
+   - `domain` → `[Doc 3]`
+   - `encrypted` → `[Doc 2]`
+   - `http` → `[Doc 1]`
+   - `https` → `[Doc 2]`
+   - `ip` → `[Doc 3]`
+   - `port` → `[Doc 1, Doc 2, Doc 3]`
+   - `protocol` → `[Doc 1, Doc 2]`
+   - `stateless` → `[Doc 1]`
+   - `translates` → `[Doc 3]`
+2. **Boolean Query Evaluation:**
+   - `443 OR 80` = `[Doc 2] ∪ [Doc 1]` = `[Doc 1, Doc 2]`.
+   - `protocol AND (443 OR 80)` = `[Doc 1, Doc 2] ∩ [Doc 1, Doc 2]` = **`[Doc 1, Doc 2]`**.
+3. **Pipeline to SERP:** **Crawler** fetches HTML obeying `robots.txt` → **Indexer** tokenizes text into the inverted index above → **Ranker** scores `[Doc 1, Doc 2]` by keyword relevance, PageRank authority, and freshness to render the SERP.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Query `protocol AND (443 OR 80)` matches `[Doc 1 (/http.html), Doc 2 (/https.html)]` via set intersection on the inverted index, then sorted by the Ranking Engine.
+</div>
+</example>
+

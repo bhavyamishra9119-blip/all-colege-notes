@@ -148,3 +148,135 @@ data.f = 3.14 (data.i is now corrupted: 1078523331)
 - **Attempting to read from a member other than the one most recently written.**
 - **Using unions when concurrent access to all fields is needed (use struct).**
 
+
+
+---
+
+<example level="easy" title="Easy: Union Memory Sharing & Size Calculation">
+**Question:**
+Define `union Packet { char tag; int code; double value; };`, print `sizeof(union Packet)` (on a 64-bit system where `double` is 8 bytes), assign `pkt.code = 404;`, and print `pkt.code`.
+
+**Step-by-Step Solution:**
+1. A union's size equals the size of its largest member (`double value` = 8 bytes).
+2. All members share the same base address, so `pkt.code` holds `404` cleanly as long as it is the most recently written member.
+
+```c
+#include <stdio.h>
+
+union Packet {
+    char tag;
+    int code;
+    double value;
+};
+
+int main(void) {
+    union Packet pkt;
+    pkt.code = 404;
+    printf("sizeof(union Packet) = %zu bytes\n", sizeof(pkt));
+    printf("pkt.code = %d\n", pkt.code);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+sizeof(union Packet) = 8 bytes
+pkt.code = 404
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `sizeof(union Packet) = 8 bytes` and `pkt.code = 404`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Tagged Union (struct + union) for Variant Data">
+**Question:**
+In real C systems, a `union` is paired with a type tag inside a `struct` so you always know which union member is currently valid. Write a C program implementing a tagged union `struct Variant` that safely prints either an `int` or a `float`.
+
+**Step-by-Step Solution:**
+1. Define `struct Variant { int isFloat; union { int i; float f; } val; };`.
+2. When `isFloat == 0`, read `val.i`; when `isFloat == 1`, read `val.f`.
+3. This prevents reading a corrupted/overwritten union member.
+
+```c
+#include <stdio.h>
+
+struct Variant {
+    int isFloat;
+    union {
+        int i;
+        float f;
+    } val;
+};
+
+void printVariant(struct Variant v) {
+    if (v.isFloat) printf("Float: %.2f\n", v.val.f);
+    else printf("Int:   %d\n", v.val.i);
+}
+
+int main(void) {
+    struct Variant a = {0, .val.i = 42};
+    struct Variant b = {1, .val.f = 9.75f};
+    printVariant(a);
+    printVariant(b);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Int:   42
+Float: 9.75
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Tagged union safely prints `Int: 42` and `Float: 9.75`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Safe realloc() Growth Loop & Shrinking Heap Block">
+**Question:**
+Write a C program that starts with a `malloc()` block of 2 integers `{10, 20}`, expands it to 4 integers `{10, 20, 30, 40}` using safe `realloc()`, then shrinks it to 3 integers `{10, 20, 30}`, and prints the sum of the final 3 elements.
+
+**Step-by-Step Solution:**
+1. Always capture `realloc()` in a temporary pointer `int *tmp` before overwriting `arr`.
+2. Shrinking from 4 to 3 preserves the first 3 elements `{10, 20, 30}`.
+3. Sum = $10 + 20 + 30 = 60$.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *arr = (int *)malloc(2 * sizeof(int));
+    if (arr == NULL) return 1;
+    arr[0] = 10; arr[1] = 20;
+
+    int *tmp = (int *)realloc(arr, 4 * sizeof(int));
+    if (tmp == NULL) { free(arr); return 1; }
+    arr = tmp;
+    arr[2] = 30; arr[3] = 40;
+
+    tmp = (int *)realloc(arr, 3 * sizeof(int));
+    if (tmp == NULL) { free(arr); return 1; }
+    arr = tmp;
+
+    int sum = 0;
+    for (int i = 0; i < 3; i++) sum += arr[i];
+    printf("Final 3-element sum = %d\n", sum);
+
+    free(arr);
+    arr = NULL;
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Final 3-element sum = 60
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Final 3-element sum = 60` after safe expansion and shrinking.
+</div>
+</example>

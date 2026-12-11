@@ -420,3 +420,77 @@ each object is located.
 > - **Believing that the Turing Test requires physical embodiment (it is strictly text-terminal based to prevent visual bias).**
 > - **Confusing Artificial General Intelligence (AGI) with Narrow/Weak AI.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Classifying AI Systems by Capability & Functionality">
+**Question:**
+Classify each of the following AI systems along **both** axes—(i) **Capability** (ANI, AGI, ASI) and (ii) **Functionality** (Reactive Machines, Limited Memory, Theory of Mind, Self-Aware):
+1. IBM Deep Blue (1997 chess-playing computer)
+2. Waymo Autonomous Robo-Taxi
+3. ChatGPT (Large Language Model chatbot)
+
+**Step-by-Step Solution:**
+1. **IBM Deep Blue:**
+   - *Capability:* Plays only chess and cannot transfer skills to another domain $\rightarrow$ **Artificial Narrow AI (ANI)**.
+   - *Functionality:* Evaluates only the current chessboard state without learning from past games or storing historical episodes $\rightarrow$ **Reactive Machine**.
+2. **Waymo Autonomous Robo-Taxi:**
+   - *Capability:* Operates strictly in the driving domain $\rightarrow$ **Artificial Narrow AI (ANI)**.
+   - *Functionality:* Tracks recent vehicle speeds, trajectories, and sensor history over short time windows to make decisions $\rightarrow$ **Limited Memory**.
+3. **ChatGPT (LLM):**
+   - *Capability:* Excels at text/language generation and coding tasks, but lacks true cross-domain human consciousness or physical-world agency $\rightarrow$ **Artificial Narrow AI (ANI)** (still not AGI).
+   - *Functionality:* Uses learned statistical weights from massive training data plus short-term conversation context window $\rightarrow$ **Limited Memory**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) Deep Blue: ANI + Reactive Machine; (2) Waymo: ANI + Limited Memory; (3) ChatGPT: ANI + Limited Memory.
+</div>
+</example>
+
+<example level="medium" title="Medium: Tracing the 5-Stage NLP Pipeline on Ambiguous User Text">
+**Question:**
+Trace the **five stages of the NLP pipeline** (Lexical, Syntactic, Semantic, Discourse, Pragmatic) on the following two-sentence input:
+> *"Riya ordered a laptop online. Can you track it for her?"*
+
+**Step-by-Step Solution:**
+1. **Lexical Analysis (Tokenization & Normalization):**
+   - Split into tokens: `["Riya", "ordered", "a", "laptop", "online", "Can", "you", "track", "it", "for", "her"]`.
+   - Remove stop words (`a`, `for`) and lemmatize verbs: `"ordered"` $\rightarrow$ `"order"`.
+2. **Syntactic Analysis (POS Tagging & Parsing):**
+   - Assign Parts of Speech: `Riya (NNP)`, `ordered (VBD)`, `laptop (NN)`, `track (VB)`, `it (PRP)`.
+   - Build parse trees confirming both sentences follow valid English Subject–Verb–Object / Auxiliary–Subject–Verb grammar.
+3. **Semantic Analysis:**
+   - Extract literal meaning: `order(agent=Riya, object=laptop, channel=online)` and `track(agent=you, object=it, beneficiary=her)`. Verify logical compatibility (a laptop can be ordered and tracked).
+4. **Discourse Integration:**
+   - Perform coreference resolution across sentences: `"it"` $\rightarrow$ `"a laptop"`, and `"her"` $\rightarrow$ `"Riya"`.
+5. **Pragmatic Analysis:**
+   - Interpret real-world speaker intent: `"Can you track it..."` is not a literal yes/no question about ability; it is a **polite action request** (`Intent = TRACK_ORDER`, `Item = laptop`, `Customer = Riya`).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Coreferences resolved (`it = laptop`, `her = Riya`); Pragmatic intent extracted as `TRACK_ORDER(customer=Riya, item=laptop)`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Computer Vision Image Memory & Turing Test Probability Analysis">
+**Question:**
+**(a)** A Computer Vision pipeline captures a $1920 \times 1080$ **RGB color image** with 8-bit intensity values ($0$ to $255$) per channel. Calculate the total number of pixel values stored in the 3D matrix and the uncompressed image size in **Megabytes (MB)** (using $1\text{ MB} = 1024^2\text{ bytes}$).
+**(b)** In a Turing Test experiment with $20$ independent 5-minute rounds, a human interrogator correctly identifies the AI system $11$ times and misidentifies the human as the AI $9$ times. Does the AI pass the standard $30\%$ deception benchmark (Loebner/Turing 5-minute rule), and what is its deception rate?
+
+**Step-by-Step Solution:**
+1. **Part (a) — RGB 3D Matrix Size:**
+   - Total spatial pixels $= 1920 \times 1080 = 2{,}073{,}600\text{ pixels}$.
+   - An RGB image has $3$ channels (Red, Green, Blue), so total numerical entries in the 3D matrix:
+     $$N_{\text{values}} = 2{,}073{,}600 \times 3 = 6{,}220{,}800\text{ values}$$
+   - Since each 8-bit value occupies $1\text{ byte}$, uncompressed size $= 6{,}220{,}800\text{ bytes}$.
+   - Convert to Megabytes:
+     $$\text{Size (MB)} = \frac{6{,}220{,}800}{1024 \times 1024} = \frac{6{,}220{,}800}{1{,}048{,}576} \approx 5.93\text{ MB}$$
+2. **Part (b) — Turing Test Deception Rate:**
+   - Out of $20$ rounds, the interrogator failed to identify the AI (was fooled into thinking the AI was human) in $9$ rounds.
+   - Deception Rate $= \frac{9}{20} \times 100\% = 45\%$.
+   - Since $45\% > 30\%$ (Turing's classic 1950 prediction that a machine would fool an average interrogator at least $30\%$ of the time after 5 minutes), the AI **passes** the $30\%$ deception benchmark.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (a) $6{,}220{,}800$ matrix values $\approx 5.93\text{ MB}$; (b) Deception rate $= 45\% \ge 30\%$ (Passes Turing's 30% benchmark).
+</div>
+</example>
+

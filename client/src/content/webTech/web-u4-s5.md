@@ -278,3 +278,114 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 - **Confusing align-items (single line) with align-content (multi-line wrapping).**
 - **Using floats or table hacks for layouts instead of Flexbox or CSS Grid.**
 
+---
+
+<example level="easy" title="Easy: Fixing Common CSS Table & Opacity Mistakes">
+**Question:**
+1. A student writes `table { border-collapse: collapse; border-spacing: 10px; }`, but no gap appears between table cells. Why?
+2. Compare `opacity: 0` vs. `visibility: hidden` on a `<button>`: which one still triggers `onclick` when clicked?
+
+**Step-by-Step Solution:**
+1. **`border-spacing` Rule:** `border-spacing` **only works when `border-collapse: separate;`** is active. Under `border-collapse: collapse`, adjacent borders merge into a single shared line with zero gap.
+2. **`opacity: 0` vs. `visibility: hidden`:** **`opacity: 0`** makes the button invisible on the GPU compositor layer while keeping it in the layout **and still clickable** (`onclick` fires). `visibility: hidden` disables pointer clicks.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `border-spacing` requires `border-collapse: separate;`; `opacity: 0` remains clickable whereas `visibility: hidden` ignores clicks.
+</div>
+</example>
+
+<example level="medium" title="Medium: Styling a Zebra-Striped Fixed-Layout Data Table">
+**Question:**
+Write CSS for a `<table class="report">` that:
+1. Uses `table-layout: fixed` with `100%` width and single-line collapsed borders.
+2. Places the `<caption>` at the **bottom** of the table.
+3. Applies `#f1f5f9` zebra striping on **even** `<tbody>` rows and `#dbeafe` on row hover.
+
+**Step-by-Step Solution:**
+```css
+table.report {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  caption-side: bottom;
+}
+
+table.report th,
+table.report td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+table.report th {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+table.report tbody tr:nth-child(even) {
+  background-color: #f1f5f9;
+}
+
+table.report tbody tr:hover {
+  background-color: #dbeafe;
+}
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `table-layout: fixed` + `border-collapse: collapse` + `caption-side: bottom` + `tbody tr:nth-child(even)` produces a fast, predictable, zebra-striped table.
+</div>
+</example>
+
+<example level="hard" title="Hard: Replacing a Float-Based List Navbar with Modern Flexbox">
+**Question:**
+Refactor a legacy `float: left` `<ul>` navigation bar into a modern **CSS Flexbox** navbar (`.nav-bar`) that:
+1. Removes default bullets and padding from `<ul>`.
+2. Places the `.brand` on the left, `.menu` items (`Home`, `Notes`, `Lab`) centered/grouped with `16px` gap, and `.login-btn` on the far right, all vertically centered.
+3. Wraps gracefully on narrow screens (`flex-wrap: wrap`).
+
+**Step-by-Step Solution:**
+```html
+<nav class="nav-bar">
+  <div class="brand">WebTech</div>
+  <ul class="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#notes">Notes</a></li>
+    <li><a href="#lab">Lab</a></li>
+  </ul>
+  <a href="#login" class="login-btn">Login</a>
+</nav>
+```
+```css
+.nav-bar {
+  display: flex;
+  justify-content: space-between; /* Main axis */
+  align-items: center;            /* Cross axis */
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 12px 20px;
+}
+
+.menu {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a, .login-btn {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px 10px;
+}
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Replacing `float: left` with `display: flex; justify-content: space-between; align-items: center;` eliminates parent collapse and aligns items cleanly on both axes.
+</div>
+</example>
+

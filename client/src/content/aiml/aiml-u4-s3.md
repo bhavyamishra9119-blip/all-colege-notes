@@ -173,3 +173,85 @@ MAE, MSE, RMSE, R2 Score
 > - **Data leakage: Evaluating machine learning models on training data rather than an isolated test set.**
 > - **Confusing correlation with causation in feature importance.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Computing Confusion Matrix Metrics (Accuracy, Precision, Recall, F1)">
+**Question:**
+A medical screening classifier is evaluated on $200$ patients and produces the following Confusion Matrix:
+- **True Positives (TP):** $50$
+- **True Negatives (TN):** $130$
+- **False Positives (FP):** $10$
+- **False Negatives (FN):** $10$
+
+Calculate **Accuracy**, **Precision**, **Recall**, and **F1-Score**.
+
+**Step-by-Step Solution:**
+1. **Accuracy:**
+   $$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN} = \frac{50 + 130}{200} = \frac{180}{200} = 0.90 = 90.0\%$$
+2. **Precision:**
+   $$\text{Precision} = \frac{TP}{TP + FP} = \frac{50}{50 + 10} = \frac{50}{60} \approx 0.8333 = 83.33\%$$
+3. **Recall (Sensitivity):**
+   $$\text{Recall} = \frac{TP}{TP + FN} = \frac{50}{50 + 10} = \frac{50}{60} \approx 0.8333 = 83.33\%$$
+4. **F1-Score:**
+   $$F_1 = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}} = \frac{2 \times 0.8333 \times 0.8333}{0.8333 + 0.8333} = 0.8333 = 83.33\%$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Accuracy $= 90.0\%$, Precision $= 83.33\%$, Recall $= 83.33\%$, F1-Score $= 83.33\%$.
+</div>
+</example>
+
+<example level="medium" title="Medium: Evaluating a Linear Regression Model (MAE, MSE, RMSE, R²)">
+**Question:**
+A Simple Linear Regression model $\hat{y} = 2x + 1$ is tested on 3 data points:
+- $(x_1=1, y_1=4)$, $(x_2=2, y_2=5)$, $(x_3=3, y_3=6)$.
+
+Compute **MAE**, **MSE**, **RMSE**, and the **$R^2$ Score**.
+
+**Step-by-Step Solution:**
+1. **Compute Predictions $\hat{y}_i$ and Residuals $e_i = y_i - \hat{y}_i$:**
+   - $x_1 = 1$: $\hat{y}_1 = 2(1)+1 = 3$, $e_1 = 4 - 3 = 1$, $e_1^2 = 1$
+   - $x_2 = 2$: $\hat{y}_2 = 2(2)+1 = 5$, $e_2 = 5 - 5 = 0$, $e_2^2 = 0$
+   - $x_3 = 3$: $\hat{y}_3 = 2(3)+1 = 7$, $e_3 = 6 - 7 = -1$, $e_3^2 = 1$
+2. **MAE, MSE, RMSE:**
+   - $\text{MAE} = \frac{|1| + |0| + |-1|}{3} = \frac{2}{3} \approx 0.667$
+   - $\text{MSE} = \frac{1 + 0 + 1}{3} = \frac{2}{3} \approx 0.667$
+   - $\text{RMSE} = \sqrt{\frac{2}{3}} \approx 0.816$
+3. **$R^2$ Score:**
+   - Mean actual value $\bar{y} = \frac{4 + 5 + 6}{3} = 5$.
+   - Total Sum of Squares: $TSS = (4-5)^2 + (5-5)^2 + (6-5)^2 = 1 + 0 + 1 = 2$.
+   - Residual Sum of Squares: $RSS = 1 + 0 + 1 = 2$.
+   - $$R^2 = 1 - \frac{RSS}{TSS} = 1 - \frac{2}{2} = 0.0$$
+   *(Note: $R^2 = 0$ means this particular line has the same squared error as simply predicting the mean $\bar{y} = 5$!)*
+
+<div class="example-answer-box">
+🎯 **Verified Result:** MAE $\approx 0.667$, MSE $\approx 0.667$, RMSE $\approx 0.816$, $R^2 = 0.0$.
+</div>
+</example>
+
+<example level="hard" title="Hard: Naive Bayes Text Classification & SVM Margin Intuition">
+**Question:**
+A **Naive Bayes** spam filter is trained on $100$ emails: $40$ `Spam` and $60$ `Ham` (Not Spam).
+- The word `"prize"` appears in $30$ of the $40$ Spam emails and $6$ of the $60$ Ham emails.
+- The word `"invoice"` appears in $4$ of the $40$ Spam emails and $30$ of the $60$ Ham emails.
+
+Assuming conditional independence, compute the unnormalized posterior scores $P(C) \cdot P(\text{"prize"} \mid C) \cdot P(\text{"invoice"} \mid C)$ for both `Spam` and `Ham` on a new email containing `"prize"` and `"invoice"`, and determine the predicted class.
+
+**Step-by-Step Solution:**
+1. **Prior Probabilities:**
+   - $P(\text{Spam}) = \frac{40}{100} = 0.40$
+   - $P(\text{Ham}) = \frac{60}{100} = 0.60$
+2. **Likelihoods:**
+   - $P(\text{"prize"} \mid \text{Spam}) = \frac{30}{40} = 0.75$, $\quad P(\text{"invoice"} \mid \text{Spam}) = \frac{4}{40} = 0.10$
+   - $P(\text{"prize"} \mid \text{Ham}) = \frac{6}{60} = 0.10$, $\quad P(\text{"invoice"} \mid \text{Ham}) = \frac{30}{60} = 0.50$
+3. **Unnormalized Posterior Scores:**
+   - $\text{Score}(\text{Spam}) = 0.40 \times 0.75 \times 0.10 = 0.030$
+   - $\text{Score}(\text{Ham}) = 0.60 \times 0.10 \times 0.50 = 0.030$
+   - Both scores are equal ($0.030 = 0.030$), so the email sits **exactly on the decision boundary** ($P(\text{Spam} \mid X) = 0.50$). In practice, Laplace smoothing or a tie-breaker to `Ham` (to avoid false-positive blocking of legitimate invoices) is applied.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $\text{Score}(\text{Spam}) = 0.030$ and $\text{Score}(\text{Ham}) = 0.030$ ($P(\text{Spam} \mid X) = 0.50$, exact tie on the decision boundary).
+</div>
+</example>
+

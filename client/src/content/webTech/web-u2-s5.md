@@ -190,3 +190,102 @@ Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 - **Mismatched radio button 'name' attributes (prevents single-choice mutual exclusivity).**
 - **Missing required form field validation attributes.**
 
+---
+
+<example level="easy" title="Easy: Classic <frameset> Rules vs. HTML5 <iframe>">
+**Question:**
+1. Why is the following HTML4 frameset invalid?
+```html
+<html>
+<body>
+  <frameset cols="30%, 70%">
+    <frame src="menu.html">
+    <frame src="home.html">
+  </frameset>
+</body>
+</html>
+```
+2. Write the modern HTML5 way to embed `map.html` inside a normal page body using `<iframe>`.
+
+**Step-by-Step Solution:**
+1. **Frameset Rule Violation:** A `<frameset>` document **replaces `<body>` completely**; placing `<frameset>` inside `<body>` causes browsers to ignore the frameset. Remove `<body>` (only use `<body>` inside `<noframes>`).
+2. **HTML5 `<iframe>` Replacement:**
+```html
+<iframe src="map.html" width="600" height="350" title="Embedded Campus Map"></iframe>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Never wrap `<frameset>` inside `<body>`; in HTML5, use `<iframe src="map.html" title="..."></iframe>` directly inside `<body>`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Building a Nested Frameset with Cross-Frame Link Targeting">
+**Question:**
+Design an HTML4 frameset layout with:
+- A top banner row (`15%` height, `banner.html`, non-resizable, no scrollbars).
+- A bottom row (`85%` height) split vertically into a `25%` left sidebar (`menu.html`) and the remaining width (`*`) as the main content area (`welcome.html`, named `contentPane`).
+- Also write the exact `<a>` tag inside `menu.html` so clicking "Unit 2" loads `unit2.html` inside `contentPane`.
+
+**Step-by-Step Solution:**
+1. **Nested Frameset (`index.html`):**
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN">
+<html>
+<head><title>Course Portal</title></head>
+<frameset rows="15%, 85%">
+  <frame src="banner.html" name="topFrame" noresize scrolling="no">
+  <frameset cols="25%, *">
+    <frame src="menu.html" name="leftMenu">
+    <frame src="welcome.html" name="contentPane">
+  </frameset>
+  <noframes><body>Frames not supported.</body></noframes>
+</frameset>
+</html>
+```
+2. **Cross-Frame Link inside `menu.html`:**
+```html
+<a href="unit2.html" target="contentPane">Unit 2</a>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Nested `<frameset cols="25%, *">` inside `<frameset rows="15%, 85%">` creates the 3-pane layout, and `target="contentPane"` routes sidebar clicks into the main pane.
+</div>
+</example>
+
+<example level="hard" title="Hard: Accessible HTML5 Registration Form with Native Validation">
+**Question:**
+Build an HTML5 student exam registration form (`POST` to `/api/register`) inside a `<fieldset>` that enforces:
+1. A required student roll number matching the pattern `24CS` followed by 3 digits (`pattern="24CS\d{3}"`).
+2. A required institutional email input (`type="email"`).
+3. Mutually exclusive radio buttons for exam mode (`Online` vs. `Offline`).
+4. Accessible `<label for="...">` bindings for every control.
+
+**Step-by-Step Solution:**
+```html
+<form action="/api/register" method="POST">
+  <fieldset>
+    <legend>Exam Registration</legend>
+
+    <label for="rollNo">Roll Number:</label>
+    <input type="text" id="rollNo" name="rollNo" pattern="24CS\d{3}"
+           placeholder="24CS101" required><br><br>
+
+    <label for="stuEmail">Email:</label>
+    <input type="email" id="stuEmail" name="stuEmail" required><br><br>
+
+    <span>Exam Mode:</span>
+    <input type="radio" id="modeOnline" name="examMode" value="online" checked>
+    <label for="modeOnline">Online</label>
+    <input type="radio" id="modeOffline" name="examMode" value="offline">
+    <label for="modeOffline">Offline</label><br><br>
+
+    <button type="submit">Submit Registration</button>
+  </fieldset>
+</form>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Shared `name="examMode"` ensures radio mutual exclusivity, `pattern="24CS\d{3}"` + `required` validates input natively, and `<label for="id">` pairs every control for accessibility.
+</div>
+</example>
+

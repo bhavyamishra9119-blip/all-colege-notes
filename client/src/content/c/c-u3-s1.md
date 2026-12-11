@@ -287,3 +287,151 @@ matrix[1][2] = 60 at addr 0x7ffd24
 - **Array index out-of-bounds (C does not perform runtime bounds checks!).**
 - **Assigning arrays directly (arr1 = arr2 is illegal in C).**
 
+
+
+---
+
+<example level="easy" title="Easy: Partial Array Initialization & Sum/Max Traversal">
+**Question:**
+Write a C program that partially initializes `int arr[5] = {12, 45, 7};`, prints all 5 elements (verifying auto-zero-fill), and finds the maximum element in $O(n)$ time.
+
+**Step-by-Step Solution:**
+1. In `int arr[5] = {12, 45, 7};`, `arr[0]=12`, `arr[1]=45`, `arr[2]=7`, and the remaining `arr[3], arr[4]` are automatically initialized to `0`.
+2. Initialize `max = arr[0]` and scan `i = 1..4` to find `45`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int arr[5] = {12, 45, 7};
+    int max = arr[0];
+
+    printf("Elements: ");
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", arr[i]);
+        if (arr[i] > max) max = arr[i];
+    }
+    printf("\nMax = %d\n", max);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Elements: 12 45 7 0 0 
+Max = 45
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Unspecified elements auto-fill to `0`, and `Max = 45`.
+</div>
+</example>
+
+<example level="medium" title="Medium: 2D Matrix Row-Major Address Calculation & Transpose">
+**Question:**
+Given a $3 \times 4$ integer matrix `M[3][4]` with `Base_Address = 2000` and `sizeof(int) = 4` bytes, calculate the Row-Major address of `M[2][1]`. Also write a C program to compute and print the transpose of a $2 \times 3$ matrix.
+
+**Step-by-Step Solution:**
+1. **Row-Major Formula:** $\text{Address}(M[i][j]) = \text{Base} + (i \times \text{Cols} + j) \times w$.
+2. Substitute $i = 2$, $j = 1$, $\text{Cols} = 4$, $w = 4$:
+   $$\text{Address}(M[2][1]) = 2000 + (2 \times 4 + 1) \times 4 = 2000 + 9 \times 4 = 2036$$
+3. Transpose swaps row and column indices: `T[j][i] = A[i][j]`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int base = 2000, cols = 4, w = 4;
+    int addr = base + (2 * cols + 1) * w;
+    printf("Row-Major Address of M[2][1] = %d\n", addr);
+
+    int A[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int T[3][2];
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            T[j][i] = A[i][j];
+        }
+    }
+    printf("Transpose (3x2):\n");
+    for (int i = 0; i < 3; i++) {
+        printf("%d %d\n", T[i][0], T[i][1]);
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Row-Major Address of M[2][1] = 2036
+Transpose (3x2):
+1 4
+2 5
+3 6
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $\text{Address}(M[2][1]) = 2036$ and $3 \times 2$ transpose rows are `{1,4}`, `{2,5}`, `{3,6}`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Binary Search with Step-by-Step Comparison Count">
+**Question:**
+Write a C program implementing iterative **Binary Search** on sorted array `{10, 18, 25, 30, 35, 42, 50}` for `key = 35` and `key = 19`. Print the exact `(low, mid, high)` window at each comparison and the total comparisons made.
+
+**Step-by-Step Solution:**
+1. For `key = 35`:
+   - Pass 1: `low=0, high=6, mid=3` (`a[3]=30 < 35`) $\to$ `low=4`.
+   - Pass 2: `low=4, high=6, mid=5` (`a[5]=42 > 35`) $\to$ `high=4`.
+   - Pass 3: `low=4, high=4, mid=4` (`a[4]=35 == 35`) $\to$ Found at index `4` in `3` comparisons!
+2. For `key = 19`: exhausts window in `3` comparisons and returns `-1`.
+
+```c
+#include <stdio.h>
+
+int binarySearchTrace(int a[], int n, int key, int *comps) {
+    int low = 0, high = n - 1;
+    *comps = 0;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        (*comps)++;
+        printf("  [low=%d, mid=%d, high=%d] a[mid]=%d\n", low, mid, high, a[mid]);
+        if (a[mid] == key) return mid;
+        if (key < a[mid]) high = mid - 1;
+        else low = mid + 1;
+    }
+    return -1;
+}
+
+int main(void) {
+    int a[] = {10, 18, 25, 30, 35, 42, 50};
+    int comps, idx;
+
+    printf("Searching 35:\n");
+    idx = binarySearchTrace(a, 7, 35, &comps);
+    printf("Result: index=%d, comparisons=%d\n", idx, comps);
+
+    printf("Searching 19:\n");
+    idx = binarySearchTrace(a, 7, 19, &comps);
+    printf("Result: index=%d, comparisons=%d\n", idx, comps);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Searching 35:
+  [low=0, mid=3, high=6] a[mid]=30
+  [low=4, mid=5, high=6] a[mid]=42
+  [low=4, mid=4, high=4] a[mid]=35
+Result: index=4, comparisons=3
+Searching 19:
+  [low=0, mid=3, high=6] a[mid]=30
+  [low=0, mid=1, high=2] a[mid]=18
+  [low=2, mid=2, high=2] a[mid]=25
+Result: index=-1, comparisons=3
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `35` found at `index=4` in `3` comparisons; `19` returns `-1` in `3` comparisons.
+</div>
+</example>

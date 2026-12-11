@@ -183,3 +183,81 @@ supports; fallback text displays only on ancient unsupported browsers.
 - **Autoplaying audio with sound on page load (blocked by modern browser policies).**
 - **Missing MIME type attributes on <source> tags.**
 
+---
+
+<example level="easy" title="Easy: Distinguishing <progress> vs. <meter> and <section> vs. <article>">
+**Question:**
+1. Which HTML5 element should be used for:
+   - (a) A file upload at $65\%$ completion
+   - (b) A disk quota usage gauge at $8\text{ GB}$ out of $10\text{ GB}$
+2. When should you use `<article>` instead of `<section>`?
+
+**Step-by-Step Solution:**
+1. **Indicators:**
+   - **(a) File upload:** `<progress value="65" max="100">65%</progress>` — represents an active, changing task completion.
+   - **(b) Disk quota:** `<meter value="8" min="0" max="10">80%</meter>` — represents a static scalar measurement within a known range.
+2. **`<article>` vs. `<section>`:** Use `<article>` for **self-contained, independent** content that makes sense if syndicated on its own (e.g., a blog post or news story). Use `<section>` for a **thematic grouping** of related content within a document.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Active upload = `<progress>`; static disk gauge = `<meter>`; independent syndicatable post = `<article>`, thematic group = `<section>`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Embedding Multi-Format HTML5 Video with Autoplay Rules">
+**Question:**
+A product landing page needs a background hero video (`hero.mp4` and `hero.webm`) that:
+1. Autoplays and loops automatically without being blocked by Chrome/Safari autoplay policies.
+2. Shows `hero-poster.jpg` before playback and includes a fallback download link.
+
+Write the exact HTML5 `<video>` markup with proper MIME types.
+
+**Step-by-Step Solution:**
+- Modern browsers block `autoplay` unless `muted` is also present.
+- Include `playsinline` (best practice for mobile) and explicit `type` attributes on `<source>`.
+```html
+<video width="640" height="360" autoplay muted loop playsinline poster="hero-poster.jpg">
+  <source src="hero.mp4" type="video/mp4">
+  <source src="hero.webm" type="video/webm">
+  <p>Your browser does not support HTML5 video.
+     <a href="hero.mp4">Download MP4</a>.</p>
+</video>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Adding `muted` alongside `autoplay loop` satisfies browser autoplay policies, while `<source type="video/mp4">` and `video/webm` provide cross-browser fallback.
+</div>
+</example>
+
+<example level="hard" title="Hard: Building a Zero-JS Semantic FAQ Accordion with <figure> & <time>">
+**Question:**
+Create a self-contained HTML5 `<article>` for a lab manual announcement that uses:
+1. `<time datetime="...">` for the machine-readable publication date `2026-11-20`.
+2. `<figure>` and `<figcaption>` wrapping a diagram `arch.png`.
+3. `<details>` and `<summary>` to create a collapsible "Grading Policy" FAQ with **zero JavaScript**.
+4. `<mark>` to highlight `"100% attendance"` inside the policy.
+
+**Step-by-Step Solution:**
+```html
+<article>
+  <header>
+    <h2>Web Tech Lab Manual</h2>
+    <p>Published on <time datetime="2026-11-20">November 20, 2026</time></p>
+  </header>
+
+  <figure>
+    <img src="arch.png" alt="HTML5 Semantic Architecture" width="480" height="240">
+    <figcaption>Figure 1: Semantic HTML5 Page Wireframe</figcaption>
+  </figure>
+
+  <details>
+    <summary>View Lab Grading Policy</summary>
+    <p>Students must maintain <mark>100% attendance</mark> in weekly lab evaluations.</p>
+  </details>
+</article>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `<details>`/`<summary>` provides a native zero-JS accordion, `<time datetime="2026-11-20">` encodes ISO dates, and `<figure>`/`<figcaption>` binds the diagram to its caption.
+</div>
+</example>
+

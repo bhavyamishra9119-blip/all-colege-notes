@@ -385,3 +385,123 @@ int main() {
 - **Using float/string expressions in switch expressions.**
 - **Duplicate case constant values.**
 
+
+
+---
+
+<example level="easy" title="Easy: Intentional Fall-Through in switch-case (Vowel Check)">
+**Question:**
+Write a C program using `switch-case` with intentional fall-through (grouping multiple `case` labels without `break`) to test whether `'E'` and `'k'` are vowels or consonants.
+
+**Step-by-Step Solution:**
+1. Group `'a', 'e', 'i', 'o', 'u'` and `'A', 'E', 'I', 'O', 'U'` together so any match falls through to `printf("Vowel\n"); break;`.
+2. `'E'` matches `case 'E':` and prints `Vowel`.
+3. `'k'` matches none of the vowel cases and hits `default:`, printing `Consonant`.
+
+```c
+#include <stdio.h>
+
+void checkChar(char ch) {
+    switch (ch) {
+        case 'a': case 'e': case 'i': case 'o': case 'u':
+        case 'A': case 'E': case 'I': case 'O': case 'U':
+            printf("'%c' is a Vowel\n", ch);
+            break;
+        default:
+            printf("'%c' is a Consonant\n", ch);
+    }
+}
+
+int main(void) {
+    checkChar('E');
+    checkChar('k');
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+'E' is a Vowel
+'k' is a Consonant
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `'E' is a Vowel` and `'k' is a Consonant`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Unintentional Fall-Through Bug vs. Proper break">
+**Question:**
+Trace the output of a `switch(x)` statement where `x = 2` and `break;` is omitted from `case 2:` and `case 3:`, stopping only at `case 4:`.
+
+**Step-by-Step Solution:**
+1. `switch (2)` jumps directly to `case 2:`, setting `total += 20` (`total = 20`).
+2. Because `case 2:` has no `break;`, execution falls through into `case 3:` (`total += 30` $\to$ `50`).
+3. Because `case 3:` has no `break;`, execution falls through into `case 4:` (`total += 40` $\to$ `90`), then hits `break;`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int x = 2, total = 0;
+    switch (x) {
+        case 1: total += 10; break;
+        case 2: total += 20;
+        case 3: total += 30;
+        case 4: total += 40; break;
+        default: total += 100;
+    }
+    printf("total = %d\n", total);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+total = 90
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `total = 90` ($20 + 30 + 40$ due to fall-through).
+</div>
+</example>
+
+<example level="hard" title="Hard: Nested if-else Triangle Validity & Type Classification">
+**Question:**
+Write a C program using nested `if-else` to check if three sides `a = 5, b = 5, c = 8` form a valid triangle ($a + b > c$, $a + c > b$, $b + c > a$), and if valid, classify it as **Equilateral**, **Isosceles**, or **Scalene**.
+
+**Step-by-Step Solution:**
+1. Outer `if`: $5 + 5 > 8$ ($10 > 8$, T), $5 + 8 > 5$ (T), $5 + 8 > 5$ (T) $\to$ Valid Triangle.
+2. Inner `if`: `a == b && b == c` is False ($5 \ne 8$).
+3. Inner `else if`: `a == b || b == c || a == c` is True (`5 == 5`) $\to$ **Isosceles**.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a = 5, b = 5, c = 8;
+
+    if (a + b > c && a + c > b && b + c > a) {
+        if (a == b && b == c) {
+            printf("Valid: Equilateral Triangle\n");
+        } else if (a == b || b == c || a == c) {
+            printf("Valid: Isosceles Triangle\n");
+        } else {
+            printf("Valid: Scalene Triangle\n");
+        }
+    } else {
+        printf("Invalid Triangle\n");
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Valid: Isosceles Triangle
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Valid: Isosceles Triangle`
+</div>
+</example>

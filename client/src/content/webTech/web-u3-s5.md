@@ -267,3 +267,96 @@ because Canvas Y increases downward!
 - **Using SVG for complex photographic scenes (causes massive DOM node bloat; use canvas/images).**
 - **Missing viewBox causing scaling cutoff.**
 
+---
+
+<example level="easy" title="Easy: Computing Canvas Bar Chart Y-Coordinates & Pie Wedge Angles">
+**Question:**
+On a `<canvas>` of height $200\text{ px}$ with baseline at $y_{\text{base}} = 180$:
+1. A bar has height $h = 110\text{ px}$. What is its top-left `y` coordinate for `ctx.fillRect(x, y, width, h)`?
+2. In a Pie Chart with data `[50, 30, 20]` (Total = $100$), calculate the exact **radian angle** (`sliceAngle`) of the $30\%$ slice.
+
+**Step-by-Step Solution:**
+1. **Bar Chart `y` Coordinate:** Because Canvas $Y$ increases downward from $(0, 0)$, subtract height from the baseline:
+   $$y_{\text{top}} = y_{\text{base}} - h = 180 - 110 = 70\text{ px}$$
+2. **Pie Wedge Angle:**
+   $$\theta = \frac{v_i}{\text{Total}} \times 2\pi = \frac{30}{100} \times 2\pi = 0.6\pi \approx 1.885\text{ radians}$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Bar `yTop = 70 px` (`180 - 110`); 30% pie slice angle = $0.6\pi \approx 1.885\text{ rad}$.
+</div>
+</example>
+
+<example level="medium" title="Medium: Plotting a Multi-Point Line Chart on HTML5 Canvas">
+**Question:**
+Given 4 data points in Canvas pixel coordinates: `(40, 140)`, `(110, 90)`, `(180, 110)`, `(250, 50)`, write JavaScript on `<canvas id="lineChart" width="300" height="180">` to draw the connected blue trend line (`#2563eb`) and mark each vertex with a circular dot of radius $4$.
+
+**Step-by-Step Solution:**
+```html
+<canvas id="lineChart" width="300" height="180"></canvas>
+<script>
+  const ctx = document.getElementById('lineChart').getContext('2d');
+  const pts = [[40, 140], [110, 90], [180, 110], [250, 50]];
+
+  // Connect trend line
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) {
+    ctx.lineTo(pts[i][0], pts[i][1]);
+  }
+  ctx.strokeStyle = '#2563eb';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Draw vertex dots
+  ctx.fillStyle = '#1e40af';
+  pts.forEach(([x, y]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, 2 * Math.PI);
+    ctx.fill();
+  });
+</script>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `moveTo` starts at `(40, 140)`, `lineTo` connects all 4 points, `stroke()` renders the trend line, and `arc(x, y, 4, 0, 2*Math.PI)` marks each vertex.
+</div>
+</example>
+
+<example level="hard" title="Hard: Building a Complete Canvas Pie Chart & Interactive SVG Bar">
+**Question:**
+1. Write JavaScript to render a proportional **Pie Chart** on `<canvas id="pie" width="220" height="220">` centered at $(110, 110)$ with radius $80$ for `[50, 30, 20]` using colors `['#3b82f6', '#10b981', '#f59e0b']`.
+2. Write an inline `<svg viewBox="0 0 200 120">` containing a `<rect>` bar that changes color on hover or logs `"Clicked Bar 1"` when clicked (demonstrating SVG's DOM advantage over Canvas).
+
+**Step-by-Step Solution:**
+1. **Canvas Pie Chart:**
+```javascript
+const ctx = document.getElementById('pie').getContext('2d');
+const data = [50, 30, 20];
+const colors = ['#3b82f6', '#10b981', '#f59e0b'];
+const total = data.reduce((sum, v) => sum + v, 0);
+let startAngle = 0;
+
+data.forEach((val, idx) => {
+  const sliceAngle = (val / total) * 2 * Math.PI;
+  ctx.beginPath();
+  ctx.moveTo(110, 110);
+  ctx.arc(110, 110, 80, startAngle, startAngle + sliceAngle);
+  ctx.closePath();
+  ctx.fillStyle = colors[idx];
+  ctx.fill();
+  startAngle += sliceAngle;
+});
+```
+2. **Interactive SVG Bar (DOM Node):**
+```html
+<svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="30" width="40" height="80" fill="#2563eb"
+        onclick="console.log('Clicked Bar 1')" style="cursor: pointer;" />
+</svg>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Pie wedges sum to $2\pi$ via `sliceAngle = (val / total) * 2 * Math.PI` and `moveTo(110, 110)` closes each sector; SVG `<rect>` sits in the DOM and accepts `onclick` directly.
+</div>
+</example>
+

@@ -293,3 +293,74 @@ binary tasks.
 > - **Data leakage: Evaluating machine learning models on training data rather than an isolated test set.**
 > - **Confusing correlation with causation in feature importance.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Diagnosing Underfitting vs. Optimal Fit vs. Overfitting">
+**Question:**
+Three candidate models are trained to predict student exam scores:
+- **Model A:** Training Error $= 28\%$, Test Error $= 30\%$
+- **Model B:** Training Error $= 0.5\%$, Test Error $= 26\%$
+- **Model C:** Training Error $= 4\%$, Test Error $= 5\%$
+
+Identify which model is **Underfitting**, **Overfitting**, and **Optimal Fit**, and state one corrective action for each flawed model.
+
+**Step-by-Step Solution:**
+1. **Model A (Train $28\%$, Test $30\%$) $\rightarrow$ Underfitting (High Bias):**
+   - Both training and test errors are high; the model is too simple to capture the underlying pattern.
+   - *Fix:* Increase model complexity, add informative features, or reduce regularization.
+2. **Model B (Train $0.5\%$, Test $26\%$) $\rightarrow$ Overfitting (High Variance):**
+   - Near-zero training error but huge test error; the model memorized training noise.
+   - *Fix:* Collect more training data, apply $L_1/L_2$ regularization, or prune deep trees.
+3. **Model C (Train $4\%$, Test $5\%$) $\rightarrow$ Optimal Fit:**
+   - Low training error and low test error with a tiny generalization gap ($1\%$).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Model A = Underfitting (High Bias); Model B = Overfitting (High Variance); Model C = Optimal Fit.
+</div>
+</example>
+
+<example level="medium" title="Medium: Feature Scaling (Min-Max & Z-Score) and Logistic Regression Prediction">
+**Question:**
+**(a)** In a dataset, `Age` has values $[20, 30, 40]$ (mean $\mu = 30$, std $\sigma = 8.165$). Compute the **Min-Max normalized** value in $[0, 1]$ and the **Z-score standardized** value for `Age = 35`.
+**(b)** A Logistic Regression model has weights $w \cdot x + b = 1.386$. Compute the predicted probability $P(y = 1) = \frac{1}{1 + e^{-(w \cdot x + b)}}$ and classify the sample (threshold $0.5$).
+
+**Step-by-Step Solution:**
+1. **Part (a) — Feature Scaling for `Age = 35`:**
+   - *Min-Max Normalization* ($\min = 20, \max = 40$):
+     $$x_{\text{norm}} = \frac{35 - 20}{40 - 20} = \frac{15}{20} = 0.75$$
+   - *Z-Score Standardization* ($\mu = 30, \sigma = 8.165$):
+     $$z = \frac{35 - 30}{8.165} = \frac{5}{8.165} \approx 0.612$$
+2. **Part (b) — Logistic Regression Sigmoid:**
+   - Given $z = w \cdot x + b = 1.386$, note $e^{-1.386} \approx 0.250$:
+     $$P(y = 1) = \frac{1}{1 + e^{-1.386}} = \frac{1}{1 + 0.250} = \frac{1}{1.250} = 0.80$$
+   - Since $0.80 \ge 0.50$, the model predicts **Class 1**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (a) Min-Max $= 0.75$, Z-score $\approx 0.612$; (b) $P(y=1) = 0.80 \Rightarrow$ **Class 1**.
+</div>
+</example>
+
+<example level="hard" title="Hard: Computing k-NN Classification & Decision Tree Entropy / Information Gain">
+**Question:**
+**(a) k-NN:** A 2D dataset has 4 labeled points: $P_1(1,1)\text{: Red}$, $P_2(2,2)\text{: Red}$, $P_3(4,4)\text{: Blue}$, $P_4(5,3)\text{: Blue}$. Classify query point $Q(2,3)$ using **$k = 3$ Nearest Neighbors** (Euclidean distance).
+**(b) Decision Tree:** A parent node has $10$ samples: $6$ `Pass` and $4$ `Fail`. Compute the **Entropy** $H(S) = -p_+\log_2 p_+ - p_-\log_2 p_-$. (Use $\log_2(0.6) \approx -0.737$, $\log_2(0.4) \approx -1.322$).
+
+**Step-by-Step Solution:**
+1. **Part (a) — k-NN ($k = 3$) for $Q(2,3)$:**
+   - $d(Q, P_1) = \sqrt{(2-1)^2 + (3-1)^2} = \sqrt{1 + 4} = \sqrt{5} \approx 2.24$ (`Red`)
+   - $d(Q, P_2) = \sqrt{(2-2)^2 + (3-2)^2} = \sqrt{0 + 1} = 1.00$ (`Red`)
+   - $d(Q, P_3) = \sqrt{(2-4)^2 + (3-4)^2} = \sqrt{4 + 1} = \sqrt{5} \approx 2.24$ (`Blue`)
+   - $d(Q, P_4) = \sqrt{(2-5)^2 + (3-3)^2} = \sqrt{9 + 0} = 3.00$ (`Blue`)
+   - The $k = 3$ nearest neighbors are $P_2\text{ (Red, 1.00)}$, $P_1\text{ (Red, 2.24)}$, and $P_3\text{ (Blue, 2.24)}$.
+   - Majority vote: $2\text{ Red}$ vs. $1\text{ Blue}$ $\Rightarrow$ **$Q(2,3)$ is classified as Red**.
+2. **Part (b) — Decision Tree Entropy:**
+   - $p_+ = \frac{6}{10} = 0.6$, $p_- = \frac{4}{10} = 0.4$.
+   - $$H(S) = -\big(0.6 \times (-0.737) + 0.4 \times (-1.322)\big) = -(-0.4422 - 0.5288) = 0.971\text{ bits}$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (a) $Q(2,3)$ classified as **Red** ($2$ Red vs $1$ Blue); (b) Parent Entropy $H(S) \approx 0.971\text{ bits}$.
+</div>
+</example>
+

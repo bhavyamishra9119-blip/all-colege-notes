@@ -270,3 +270,90 @@ function loadData() {
 - **Storing sensitive auth passwords or unencrypted credit card numbers in localStorage (vulnerable to XSS).**
 - **Storing objects directly without JSON.stringify().**
 
+---
+
+<example level="easy" title="Easy: Choosing Between Canvas vs. SVG & Cookies vs. Web Storage">
+**Question:**
+1. Should you use **HTML5 Canvas** or **SVG** for:
+   - (a) A company logo that must stay razor-sharp on 4K screens and support hover CSS effects
+   - (b) A 2D particle game rendering $10,000$ moving dots at 60 FPS
+2. Why does `localStorage.setItem('user', { name: 'Riya' })` fail to store the object's properties?
+
+**Step-by-Step Solution:**
+1. **Canvas vs. SVG:**
+   - **(a) Logo:** **SVG** — vector XML scales infinitely without pixelation and each shape is a DOM node supporting CSS `:hover` and JS events.
+   - **(b) Particle game:** **Canvas** — single raster bitmap handles $10,000+$ fast per-frame pixel updates without DOM overhead.
+2. **String-Only Rule:** Web Storage only stores strings, so passing an object converts it to `"[object Object]"`. You must serialize with `JSON.stringify(obj)` and deserialize with `JSON.parse(str)`.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Logo = SVG (vector/DOM); 10k-dot game = Canvas (fast raster); Web Storage requires `JSON.stringify()` / `JSON.parse()` for objects.
+</div>
+</example>
+
+<example level="medium" title="Medium: Persisting & Updating a JSON Array in localStorage">
+**Question:**
+Write JavaScript functions `addCourse(courseName)` and `getCourses()` that store an array of enrolled courses (e.g., `["Web Tech", "DBMS"]`) under the key `"courses"` in `localStorage` without overwriting existing entries.
+
+**Step-by-Step Solution:**
+```javascript
+function getCourses() {
+  const raw = localStorage.getItem('courses');
+  return raw ? JSON.parse(raw) : [];
+}
+
+function addCourse(courseName) {
+  const courses = getCourses();
+  if (!courses.includes(courseName)) {
+    courses.push(courseName);
+    localStorage.setItem('courses', JSON.stringify(courses));
+  }
+  return courses;
+}
+
+// Usage:
+addCourse('Web Tech');
+addCourse('DBMS');
+console.log(getCourses()); // ["Web Tech", "DBMS"]
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Reading with `JSON.parse(raw || '[]')`, pushing safely, and saving with `JSON.stringify(courses)` preserves the array across browser restarts.
+</div>
+</example>
+
+<example level="hard" title="Hard: HTML5 Smart Form with <datalist>, <output> & Native Validation">
+**Question:**
+Build an HTML5 workshop registration form (`POST` to `/workshop`) that:
+1. Uses `<input list="tracks">` + `<datalist>` so users can pick `"AI/ML"`, `"Web Dev"`, or `"Cloud"`, or type a custom track.
+2. Uses `<input type="range" min="1" max="5">` paired with an `<output>` element that live-updates the selected number of seats.
+3. Validates a 10-digit Indian mobile number using `type="tel"` and `pattern="[0-9]{10}"`.
+
+**Step-by-Step Solution:**
+```html
+<form action="/workshop" method="POST"
+      oninput="seatOut.value = seats.value">
+  <label for="track">Track:</label>
+  <input id="track" name="track" list="tracks" required placeholder="Choose or type track">
+  <datalist id="tracks">
+    <option value="AI/ML">
+    <option value="Web Dev">
+    <option value="Cloud">
+  </datalist><br><br>
+
+  <label for="seats">Seats (1–5):</label>
+  <input type="range" id="seats" name="seats" min="1" max="5" value="2">
+  <output name="seatOut" for="seats">2</output><br><br>
+
+  <label for="phone">Mobile (10 digits):</label>
+  <input type="tel" id="phone" name="phone" pattern="[0-9]{10}"
+         placeholder="9876543210" required><br><br>
+
+  <button type="submit">Book Seats</button>
+</form>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `<datalist>` enables hybrid dropdown/custom text, `oninput="seatOut.value = seats.value"` updates `<output>` live, and `pattern="[0-9]{10}"` enforces 10 digits natively.
+</div>
+</example>
+

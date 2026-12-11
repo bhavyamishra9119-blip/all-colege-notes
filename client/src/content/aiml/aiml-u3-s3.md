@@ -320,3 +320,69 @@ decisions made.
 > - **Hardcoding domain rules directly into procedural algorithms instead of the declarative knowledge base.**
 > - **Confusing procedural knowledge (step-by-step how-to) with declarative knowledge (what-is facts).**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Classifying Domain Statements Along the DIKW Hierarchy & Knowledge Types">
+**Question:**
+Classify each statement along **(a) DIKW Hierarchy** (`Data`, `Information`, `Knowledge`, `Wisdom`) and **(b) Knowledge Scope Type** (`Declarative`, `Procedural`, `Heuristic`, `Meta-Knowledge`, `Structural`):
+1. `104.2`
+2. `"Patient temperature is 104.2°F."`
+3. `"If an engine clicks rapidly on startup, check the battery terminals first."`
+4. `"Always run high-probability common fault rules before rare edge-case rules."`
+
+**Step-by-Step Solution:**
+1. `104.2` $\rightarrow$ **Data** (raw uncontextualized number).
+2. `"Patient temperature is 104.2°F."` $\rightarrow$ **Information** (contextualized measurement); as a static fact, it is **Declarative Knowledge**.
+3. `"If engine clicks rapidly, check battery first."` $\rightarrow$ **Knowledge** (actionable rule); specifically **Heuristic Knowledge** (experience-based rule of thumb).
+4. `"Run high-probability fault rules before rare ones."` $\rightarrow$ **Meta-Knowledge** (knowledge about how to select/order other knowledge).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) Data; (2) Information / Declarative; (3) Knowledge / Heuristic; (4) Meta-Knowledge.
+</div>
+</example>
+
+<example level="medium" title="Medium: Mitigating the Knowledge Acquisition (KA) Bottleneck">
+**Question:**
+A hospital is building a Pediatric Triage Expert System and encounters three **Knowledge Acquisition Bottleneck** obstacles:
+1. Senior nurses cannot explain why they immediately flag certain infants as critical (*"I just know it when I see it"*).
+2. Two senior pediatricians disagree on the fever threshold ($101.5^\circ\text{F}$ vs. $102.0^\circ\text{F}$) for ordering a blood culture.
+3. The Knowledge Engineer misinterprets clinical abbreviations like `SOB` and `NPO` during interviews.
+
+Identify each KA difficulty and prescribe the best **elicitation/mitigation method**.
+
+**Step-by-Step Solution:**
+1. **"I just know it when I see it"** $\rightarrow$ **Tacit / Subconscious Expertise (Polanyi's Paradox)**.
+   - *Mitigation:* Use **Protocol Analysis (Think-Aloud Method)** and **Direct Observation** while the nurse triages real or simulated cases, recording verbalized cues.
+2. **Two pediatricians disagree on thresholds** $\rightarrow$ **Multi-Expert Conflict**.
+   - *Mitigation:* Apply the **Delphi Method** (anonymous structured consensus rounds) or designate one **Lead Domain Authority** to finalize policy.
+3. **Misinterpreting `SOB` / `NPO` jargon** $\rightarrow$ **Vocabulary & Communication Gap**.
+   - *Mitigation:* Have the KE study clinical manuals beforehand and build a **shared domain glossary** before conducting **Structured Interviews**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) Tacit expertise $\rightarrow$ Protocol Analysis & Observation; (2) Multi-expert conflict $\rightarrow$ Delphi Method / Lead Authority; (3) Vocabulary gap $\rightarrow$ Shared glossary + Structured Interviews.
+</div>
+</example>
+
+<example level="hard" title="Hard: Designing a 5-Stage Knowledge Engineering Plan for Automated Server Recovery">
+**Question:**
+You are the Lead Knowledge Engineer building an **Automated Cloud Server Recovery Expert System** with an initial target of $40$ production rules. Outline a concrete **5-Stage Knowledge Engineering Plan** (Acquisition, Validation, Representation, Inferencing, Explanation) and explain how you will handle **Dynamic / Evolving Knowledge** after deployment.
+
+**Step-by-Step Solution:**
+1. **Stage 1 — Knowledge Acquisition:**
+   - Start with **Unstructured Interviews** of SREs to scope outage categories, followed by **Protocol Analysis** (SREs thinking aloud during incident post-mortems) and **Structured Interviews** to pin down exact metric thresholds (CPU $> 95\%$, disk $> 90\%$).
+2. **Stage 2 — Knowledge Validation:**
+   - Run the $40$ rules against $25$ historical outage incident logs to check for **contradictory rules**, **dead-end rules**, and **diagnostic accuracy** before launch.
+3. **Stage 3 — Knowledge Representation:**
+   - Encode static topology (`Server-A part-of Cluster-1`) as **Structural/Frame Knowledge** and troubleshooting steps as modular **`IF–THEN` Production Rules**.
+4. **Stage 4 — Inferencing:**
+   - Use **Forward Chaining** for real-time monitoring alerts (sensor metrics $\rightarrow$ root cause) and **Meta-Knowledge** to check common network/disk faults before rare kernel bugs.
+5. **Stage 5 — Explanation & Maintenance:**
+   - Log every fired rule in an **Explanation Facility** (`HOW/WHY`) for on-call engineers. To prevent **stale rules** as cloud architecture evolves, enforce a modular KB with quarterly **Knowledge Refining Audits**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** 5-stage KE plan integrates Protocol Analysis, historical-log validation, Frame+Rule KB, Forward Chaining with Meta-Knowledge, and quarterly KB audits.
+</div>
+</example>
+

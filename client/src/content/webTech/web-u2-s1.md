@@ -302,3 +302,84 @@ and <mark>highlighted keywords</mark>. Formulas can use H<sub>2</sub>O and x<sup
 - **Using <b> and <i> for styling instead of CSS (use semantic <strong> and <em>).**
 - **Using heading tags purely to adjust font size.**
 
+---
+
+<example level="easy" title="Easy: Block-Level vs. Inline HTML Elements & Void Tags">
+**Question:**
+Classify each of the following HTML tags as **Block-level** or **Inline**, and identify which ones are **Void (Empty)** tags:
+`<div>`, `<span>`, `<p>`, `<img>`, `<br>`, `<h1>`, `<a>`, `<hr>`
+
+**Step-by-Step Solution:**
+1. **Block-Level Elements** (start on a new line, span full parent width): `<div>`, `<p>`, `<h1>`, `<hr>`.
+2. **Inline Elements** (flow within the current line, take only content width): `<span>`, `<img>`, `<a>`, `<br>`.
+3. **Void (Empty) Tags** (have no closing tag and no inner text): `<img>`, `<br>`, `<hr>`.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Block = `<div>, <p>, <h1>, <hr>`; Inline = `<span>, <img>, <a>, <br>`; Void tags = `<img>, <br>, <hr>`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Static vs. Dynamic Website Hosting Selection">
+**Question:**
+A student wants to publish two projects:
+- **Project 1:** A personal portfolio/resume with 3 fixed pages (`index.html`, `projects.html`, `contact.html`) and zero user login.
+- **Project 2:** A college attendance portal where 1,200 students log in daily to view live subject-wise percentages stored in MySQL.
+
+Compare **Static vs. Dynamic** architecture for both projects and list the 5 steps to publish Project 1 live on the Web.
+
+**Step-by-Step Solution:**
+1. **Project 1 → Static Website:** Uses fixed HTML/CSS/JS files with no database. Fast, cheap, and ideal for Shared Hosting or GitHub Pages.
+2. **Project 2 → Dynamic Website:** Requires a server-side runtime (Node.js/PHP/Python) + MySQL database to generate per-user pages; best hosted on a VPS or Cloud Hosting.
+3. **5-Step Publishing Workflow for Project 1:**
+   1. Register a domain name (e.g., `studentname.in`).
+   2. Choose a hosting plan (Shared / GitHub Pages).
+   3. Configure DNS `A` record / Nameservers to point to the host IP.
+   4. Upload `index.html` and assets to `public_html` via SFTP or Git.
+   5. Enable an SSL/TLS certificate for `https://` access.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Project 1 = Static (HTML/CSS/JS, Shared/GitHub Pages); Project 2 = Dynamic (Backend + MySQL, VPS/Cloud); homepage file must be named `index.html`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Refactoring Non-Semantic Headings & Formatting into Accessible HTML5">
+**Question:**
+The following HTML snippet violates semantic hierarchy and accessibility rules:
+```html
+<h3>College Portal</h3>
+<h1>Welcome</h1>
+<p><b>Important:</b> Exam starts at <font color="red">9:00 AM</font>. Water formula is H2O.</p>
+```
+Identify all 4 markup issues and rewrite the snippet using valid, semantic HTML5.
+
+**Step-by-Step Solution:**
+1. **Issues Found:**
+   - Heading order skipped/inverted (`<h3>` appears before `<h1>`).
+   - `<b>` used for semantic importance instead of `<strong>`.
+   - Deprecated HTML4 `<font>` tag used instead of CSS styling / `<mark>`.
+   - Chemical formula `H2O` lacks `<sub>` subscript markup.
+2. **Semantic HTML5 Rewrite:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Portal</title>
+</head>
+<body>
+  <header>
+    <h1>College Portal</h1>
+    <h2>Welcome</h2>
+  </header>
+  <main>
+    <p><strong>Important:</strong> Exam starts at <mark style="color: #dc2626;">9:00 AM</mark>. Water formula is H<sub>2</sub>O.</p>
+  </main>
+</body>
+</html>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Fixed heading order (`<h1>` → `<h2>`), replaced `<b>` with `<strong>`, replaced `<font>` with CSS/semantic `<mark>`, and formatted `H<sub>2</sub>O`.
+</div>
+</example>
+

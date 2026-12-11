@@ -499,3 +499,76 @@ modify, and consistency-check rules without altering the Inference Engine code.
 > - **Hardcoding domain rules directly into procedural algorithms instead of the declarative knowledge base.**
 > - **Confusing procedural knowledge (step-by-step how-to) with declarative knowledge (what-is facts).**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Mapping Historical Expert Systems & Human Roles">
+**Question:**
+Identify (a) the **landmark Expert System** (`DENDRAL`, `MYCIN`, `PROSPECTOR`, or `XCON/R1`) and (b) the **primary Human Role** (`Domain Expert`, `Knowledge Engineer`, `End User`, or `Tool Builder`) for each scenario:
+1. Diagnosed bacterial blood infections and introduced Certainty Factors.
+2. Configured custom VAX computer hardware orders for DEC.
+3. Interviews a senior cardiologist and encodes her heuristics into `IF–THEN` rules inside CLIPS.
+4. Develops the reusable CLIPS inference engine shell used by multiple teams.
+
+**Step-by-Step Solution:**
+1. **Bacterial blood infections + Certainty Factors** $\rightarrow$ **MYCIN** (Stanford, 1972).
+2. **Custom VAX hardware configuration** $\rightarrow$ **XCON / R1** (DEC, 1980).
+3. **Interviews expert and encodes rules** $\rightarrow$ **Knowledge Engineer (KE)** (the human bridge between expert and ES).
+4. **Develops reusable ES shell (CLIPS)** $\rightarrow$ **Tool Builder**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) MYCIN; (2) XCON/R1; (3) Knowledge Engineer; (4) Tool Builder.
+</div>
+</example>
+
+<example level="medium" title="Medium: Tracing the Match–Resolve–Act Cycle & Explanation Facility">
+**Question:**
+An Expert System for server troubleshooting has the following Knowledge Base:
+- **R1:** `IF (ping_loss == 100%) THEN (network = DOWN)` *(Priority: 1)*
+- **R2:** `IF (ping_loss == 100%) AND (link_light == OFF) THEN (fault = CABLE_UNPLUGGED)` *(Priority: 2, more specific)*
+- **R3:** `IF (fault == CABLE_UNPLUGGED) THEN (advice = RECONNECT_ETHERNET)`
+
+Working Memory initially holds: `{ping_loss = 100%, link_light = OFF}`.
+1. Trace the **Match–Resolve–Act** cycle using **Specificity Conflict Resolution** (prefer the rule with more conditions).
+2. Show what the **Explanation Facility** outputs when the user asks **"HOW did you reach `advice = RECONNECT_ETHERNET`?"**.
+
+**Step-by-Step Solution:**
+1. **Cycle 1:**
+   - *Match:* Both **R1** (1 condition) and **R2** (2 conditions) match Working Memory. Conflict Set = `{R1, R2}`.
+   - *Resolve:* By **Specificity**, **R2** has 2 conditions vs. 1 for R1, so **R2 wins**.
+   - *Act:* Fire **R2** $\rightarrow$ add `fault = CABLE_UNPLUGGED` to Working Memory.
+2. **Cycle 2:**
+   - *Match:* **R3** now matches `fault == CABLE_UNPLUGGED` (plus R1). Fire **R3** $\rightarrow$ add `advice = RECONNECT_ETHERNET`.
+3. **Explanation Facility (`HOW?`):**
+   - Traces backward through fired rules: `advice = RECONNECT_ETHERNET` was concluded by **R3**, because `fault = CABLE_UNPLUGGED` was concluded by **R2** from initial user facts `ping_loss = 100%` and `link_light = OFF`.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Specificity selects **R2** over **R1**, then **R3** fires to conclude `advice = RECONNECT_ETHERNET`; `HOW?` traces `R3 <- R2 <- {ping_loss=100%, link_light=OFF}`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Combining MYCIN Certainty Factors (CF) in a Medical ES">
+**Question:**
+In a MYCIN-style Expert System, two independent rules both conclude the same hypothesis `Infection = Bacterial`:
+- **Rule A** fires with Certainty Factor $CF_1 = 0.70$.
+- **Rule B** fires with Certainty Factor $CF_2 = 0.50$.
+
+Using MYCIN's standard combination formula for two positive Certainty Factors:
+$$CF_{\text{combined}}(CF_1, CF_2) = CF_1 + CF_2 \cdot (1 - CF_1)$$
+Calculate the combined Certainty Factor, and explain why the **Development Environment** and **Consultation Environment** must have different access permissions for this Knowledge Base.
+
+**Step-by-Step Solution:**
+1. **Certainty Factor Combination:**
+   - Substitute $CF_1 = 0.70$ and $CF_2 = 0.50$:
+     $$CF_{\text{combined}} = 0.70 + 0.50 \times (1 - 0.70) = 0.70 + 0.50 \times 0.30 = 0.70 + 0.15 = 0.85$$
+   - Notice that independent corroborating evidence increases confidence from $0.70$ to $0.85$ while staying strictly $\le 1.0$.
+2. **Development vs. Consultation Environment Access:**
+   - **Development Environment** (Knowledge Engineer + Domain Expert) requires **Read + Write** access via the KB Editor and Refining System to add, test, and validate rules.
+   - **Consultation Environment** (Non-Expert End User) must have **Read-Only** access to the Knowledge Base so clinicians/technicians cannot accidentally corrupt validated medical rules at runtime.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $CF_{\text{combined}} = 0.85$; Development Environment = Read+Write (KE/Expert), Consultation Environment = Read-Only (End User).
+</div>
+</example>
+

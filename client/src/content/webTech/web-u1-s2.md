@@ -306,3 +306,95 @@ Set-Cookie: session_id=xyz789; Secure; HttpOnly
 - **Transmitting sensitive passwords via GET query string (use POST!).**
 - **Confusing 401 Unauthorized (unauthenticated) with 403 Forbidden (unauthorized).**
 
+---
+
+<example level="easy" title="Easy: Breaking Down a Complete URL into Its 6 Components">
+**Question:**
+Deconstruct the following URL into its 6 standard structural components:
+`https://portal.btech.edu.in:8443/results/sem2.html?roll=24CS105&mode=pdf#summary`
+
+**Step-by-Step Solution:**
+1. **Scheme (Protocol):** `https` (encrypted HTTP over TLS).
+2. **Host / Domain:** `portal.btech.edu.in` (Subdomain `portal`, Second-Level Domain `btech`, TLD `.edu.in`).
+3. **Port:** `8443` (explicit non-default TCP port; default HTTPS is `443`).
+4. **Resource Path:** `/results/sem2.html` (file/route location on the server).
+5. **Query String:** `roll=24CS105&mode=pdf` (two `key=value` pairs separated by `&`).
+6. **Fragment:** `#summary` (client-side anchor target; never sent to the server in the HTTP request).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Scheme=`https`, Host=`portal.btech.edu.in`, Port=`8443`, Path=`/results/sem2.html`, Query=`roll=24CS105&mode=pdf`, Fragment=`#summary`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Constructing a Secure HTTP POST Request & Comparing 401 vs. 403">
+**Question:**
+A student logs into `university.edu` using a form.
+1. Why must the browser send an **HTTP POST** request over **HTTPS (Port 443)** instead of **HTTP GET**?
+2. Write the raw HTTP/1.1 request and a `401 Unauthorized` response, and explain how `401` differs from `403 Forbidden`.
+
+**Step-by-Step Solution:**
+1. **Why POST over HTTPS:**
+   - `GET` appends credentials to the URL query string (`?user=...&pass=...`), exposing passwords in browser history, proxy logs, and shoulder-surfing. `POST` places credentials inside the **request body**, and **HTTPS** encrypts both headers and body via TLS on Port 443.
+2. **Raw HTTP Exchange:**
+```http
+POST /api/login HTTP/1.1
+Host: university.edu
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 29
+
+username=alice&pass=Secret123
+```
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+WWW-Authenticate: Bearer realm="university.edu"
+
+{"error": "Invalid or missing credentials"}
+```
+3. **401 vs. 403:**
+   - `401 Unauthorized` means **unauthenticated** (identity not verified; valid login/token required).
+   - `403 Forbidden` means **authenticated but lacking permission** (server knows who you are, but denies access to the resource).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Use `POST` over HTTPS (Port 443) to hide and encrypt credentials; `401` = missing/invalid authentication, `403` = authenticated user lacks authorization.
+</div>
+</example>
+
+<example level="hard" title="Hard: End-to-End Browser Rendering Pipeline & Fetch Error Handling">
+**Question:**
+Explain what happens inside the browser's **Rendering Engine** and **JS Engine** when a `fetch()` call receives JSON and updates the DOM, and write a robust `fetch()` snippet that properly distinguishes network failures from HTTP `401`/`403`/`404` responses (since `fetch()` does not reject on HTTP error status codes).
+
+**Step-by-Step Solution:**
+1. **Browser Pipeline Behavior:**
+   - The **Networking Layer** resolves DNS, completes TCP/TLS, and receives the JSON payload.
+   - The **JS Engine** (e.g., V8) parses JSON and mutates the **DOM Tree**.
+   - The **Rendering Engine** (e.g., Blink) recalculates affected styles (**CSSOM**), updates the **Render Tree**, triggers **Layout (Reflow)** for changed geometry, and **Paints** the updated pixels.
+2. **Robust Fetch Implementation:**
+```javascript
+async function fetchStudentProfile(token) {
+  const statusEl = document.getElementById('outputArea');
+  try {
+    const res = await fetch('https://university.edu/api/v1/profile', {
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    if (res.status === 401) throw new Error('401: Please log in again.');
+    if (res.status === 403) throw new Error('403: Access denied.');
+    if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+
+    const profile = await res.json();
+    statusEl.textContent = `Welcome, ${profile.name}`;
+  } catch (err) {
+    statusEl.textContent = err.message;
+  }
+}
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Checking `res.ok` / `res.status` handles `401`/`403` HTTP errors explicitly before `res.json()`, and DOM mutation triggers Render Tree → Layout → Paint.
+</div>
+</example>
+

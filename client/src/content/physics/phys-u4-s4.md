@@ -36,3 +36,56 @@ Thermal ejection of electrons when thermal kinetic energy exceeds the work funct
 $$J = A T^2 e^{-\phi / (k_B T)}$$
 - Universal Richardson constant: $A = \frac{4\pi m e k_B^2}{h^3} \approx 1.2 \times 10^6\text{ A}\cdot\text{m}^{-2}\cdot\text{K}^{-2} = 120\text{ A/cm}^2\text{K}^2$.
 - $\phi$: Cathode work function ($2\text{ to }5\text{ eV}$).
+
+---
+
+<example level="easy" title="Easy: Fermi-Dirac Occupation Probability Above the Fermi Level">
+**Question:**
+Calculate the Fermi-Dirac occupation probability $f(E)$ for an electron energy level located $0.10\text{ eV}$ above the Fermi energy ($E - E_F = 0.10\text{ eV}$) at room temperature $T = 300\text{ K}$. ($k_B = 8.617 \times 10^{-5}\text{ eV/K}$.)
+
+**Step-by-Step Solution:**
+1. Compute thermal energy $k_B T$:
+   $$k_B T = 8.617 \times 10^{-5} \times 300 = 0.02585\text{ eV}$$
+2. Compute the exponent $\frac{E - E_F}{k_B T} = \frac{0.10}{0.02585} \approx 3.8685$.
+3. Substitute into the Fermi-Dirac function:
+   $$f(E) = \frac{1}{e^{3.8685} + 1} = \frac{1}{47.87 + 1} = \frac{1}{48.87} \approx 0.0205$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $f(E) \approx 0.0205$ ($2.05\%$)
+</div>
+</example>
+
+<example level="medium" title="Medium: Fermi Energy of Sodium at 0 K">
+**Question:**
+Sodium has a free-electron number density $n = 2.54 \times 10^{28}\text{ m}^{-3}$. Calculate its Fermi energy $E_F(0)$ in $\text{eV}$. ($\hbar = 1.054 \times 10^{-34}\text{ J}\cdot\text{s}$, $m_e = 9.11 \times 10^{-31}\text{ kg}$, $1\text{ eV} = 1.6 \times 10^{-19}\text{ J}$.)
+
+**Step-by-Step Solution:**
+1. Compute $(3\pi^2 n)^{2/3}$:
+   $$3\pi^2 n = 3(9.8696)(2.54 \times 10^{28}) \approx 7.521 \times 10^{29}\text{ m}^{-3}$$
+   $$(7.521 \times 10^{29})^{2/3} = (752.1 \times 10^{27})^{2/3} \approx 8.273 \times 10^{19}\text{ m}^{-2}$$
+2. Substitute into $E_F(0) = \frac{\hbar^2}{2m_e}(3\pi^2 n)^{2/3}$:
+   $$E_F(0) = \frac{(1.054 \times 10^{-34})^2}{2 \times 9.11 \times 10^{-31}} \times 8.273 \times 10^{19} \approx 5.044 \times 10^{-19}\text{ J}$$
+3. Convert to $\text{eV}$:
+   $$E_F(0) = \frac{5.044 \times 10^{-19}}{1.6 \times 10^{-19}} \approx 3.15\text{ eV}$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $E_F(0) \approx 3.15\text{ eV}$
+</div>
+</example>
+
+<example level="hard" title="Hard: Thermionic Emission Current Density via Richardson-Dushman">
+**Question:**
+A tungsten cathode with work function $\phi = 4.5\text{ eV}$ and Richardson constant $A = 60\text{ A/cm}^2\text{K}^2$ is heated to $T = 2500\text{ K}$. Calculate the thermionic emission current density $J$ in $\text{A/cm}^2$. ($k_B = 8.617 \times 10^{-5}\text{ eV/K}$.)
+
+**Step-by-Step Solution:**
+1. Compute the dimensionless barrier ratio $\frac{\phi}{k_B T}$:
+   $$\frac{\phi}{k_B T} = \frac{4.5}{8.617 \times 10^{-5} \times 2500} = \frac{4.5}{0.215425} \approx 20.889$$
+2. Evaluate the exponential factor:
+   $$e^{-20.889} \approx 8.473 \times 10^{-10}$$
+3. Substitute into the Richardson-Dushman equation $J = A T^2 e^{-\phi / (k_B T)}$:
+   $$J = 60 \times (2500)^2 \times 8.473 \times 10^{-10} = 3.75 \times 10^8 \times 8.473 \times 10^{-10} \approx 0.318\text{ A/cm}^2$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $J \approx 0.318\text{ A/cm}^2$
+</div>
+</example>

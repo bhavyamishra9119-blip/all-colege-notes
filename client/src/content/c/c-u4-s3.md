@@ -204,3 +204,135 @@ Resized 5 Elements: 10 20 30 40 50
 - **Memory leaks caused by forgetting to call free().**
 - **Double-freeing memory causing heap corruption.**
 
+
+
+---
+
+<example level="easy" title="Easy: Accessing Structure Members with Dot (.) and Arrow (->)">
+**Question:**
+Define `struct Book { int id; float price; };`, initialize `b1 = {101, 299.50f}`, create a pointer `struct Book *ptr = &b1;`, and update `price` to `349.00f` using `ptr->price`. Print both via `b1.price` and `(*ptr).price`.
+
+**Step-by-Step Solution:**
+1. `ptr->price = 349.00f;` is equivalent to `(*ptr).price = 349.00f;`.
+2. Both `b1.price` and `(*ptr).price` reflect the updated value `349.00`.
+
+```c
+#include <stdio.h>
+
+struct Book {
+    int id;
+    float price;
+};
+
+int main(void) {
+    struct Book b1 = {101, 299.50f};
+    struct Book *ptr = &b1;
+
+    ptr->price = 349.00f;
+    printf("ID = %d | b1.price = %.2f | (*ptr).price = %.2f\n",
+           b1.id, b1.price, (*ptr).price);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+ID = 101 | b1.price = 349.00 | (*ptr).price = 349.00
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `ID = 101 | b1.price = 349.00 | (*ptr).price = 349.00`
+</div>
+</example>
+
+<example level="medium" title="Medium: Array of Structures — Finding Top-Scoring Student">
+**Question:**
+Create an array of 3 `struct Student` records `{ {1, "Riya", 82.5}, {2, "Aman", 91.0}, {3, "Karan", 87.5} }` and write a C function `const struct Student *getTopper(const struct Student s[], int n)` to find and print the topper.
+
+**Step-by-Step Solution:**
+1. Scan `i = 1..2`, comparing `s[i].marks > s[topIdx].marks`.
+2. `Aman` has the highest marks (`91.0`).
+
+```c
+#include <stdio.h>
+
+struct Student {
+    int roll;
+    char name[20];
+    float marks;
+};
+
+const struct Student *getTopper(const struct Student s[], int n) {
+    int topIdx = 0;
+    for (int i = 1; i < n; i++) {
+        if (s[i].marks > s[topIdx].marks) topIdx = i;
+    }
+    return &s[topIdx];
+}
+
+int main(void) {
+    struct Student cls[3] = {
+        {1, "Riya", 82.5f},
+        {2, "Aman", 91.0f},
+        {3, "Karan", 87.5f}
+    };
+    const struct Student *top = getTopper(cls, 3);
+    printf("Topper: Roll %d, %s (%.1f)\n", top->roll, top->name, top->marks);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Topper: Roll 2, Aman (91.0)
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Topper: Roll 2, Aman (91.0)`
+</div>
+</example>
+
+<example level="hard" title="Hard: Nested Structures & Passing Structure by Pointer">
+**Question:**
+Define `struct Date { int d, m, y; };` nested inside `struct Employee { int id; double salary; struct Date doj; };`. Write a function `void giveRaise(struct Employee *e, double pct)` that increases salary by `pct`% in place, and print the employee's updated salary and joining date.
+
+**Step-by-Step Solution:**
+1. Initialize `emp = {501, 50000.0, {15, 7, 2024}}`.
+2. `giveRaise(&emp, 10.0)` computes `e->salary *= (1.0 + 10.0 / 100.0)` = `55000.00`.
+3. Access nested date via `emp.doj.d`, `emp.doj.m`, `emp.doj.y`.
+
+```c
+#include <stdio.h>
+
+struct Date {
+    int d, m, y;
+};
+
+struct Employee {
+    int id;
+    double salary;
+    struct Date doj;
+};
+
+void giveRaise(struct Employee *e, double pct) {
+    e->salary *= (1.0 + pct / 100.0);
+}
+
+int main(void) {
+    struct Employee emp = {501, 50000.0, {15, 7, 2024}};
+    giveRaise(&emp, 10.0);
+    printf("Emp %d | New Salary = %.2lf | DOJ = %02d/%02d/%d\n",
+           emp.id, emp.salary, emp.doj.d, emp.doj.m, emp.doj.y);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Emp 501 | New Salary = 55000.00 | DOJ = 15/07/2024
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Emp 501 | New Salary = 55000.00 | DOJ = 15/07/2024`
+</div>
+</example>

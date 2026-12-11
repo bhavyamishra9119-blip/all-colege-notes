@@ -166,3 +166,80 @@ Fundamentals of
 > - **Designing an inadmissible heuristic in A* search (causes sub-optimal path selection).**
 > - **Failing to maintain a visited/explored set in graph search, leading to infinite loops in cyclic state spaces.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Property Inheritance & Exception Overriding in Semantic Networks">
+**Question:**
+Consider a Semantic Network with these links:
+- `Animal --CAN--> Breathe`
+- `Bird --AKO--> Animal`, `Bird --HAS--> Wings`, `Bird --CAN--> Fly`
+- `Ostrich --AKO--> Bird`, `Ostrich --CANNOT--> Fly`
+- `Ozzy --IS-A--> Ostrich`
+
+Using **property inheritance with exception overriding**, determine whether **Ozzy** can: (a) Breathe, (b) Has Wings, and (c) Fly.
+
+**Step-by-Step Solution:**
+1. **Can Ozzy Breathe?**
+   - Traverse `Ozzy -> Ostrich -> Bird -> Animal`. `Animal --CAN--> Breathe` has no overriding exception along the chain $\rightarrow$ **Yes**.
+2. **Does Ozzy have Wings?**
+   - Traverse `Ozzy -> Ostrich -> Bird`. `Bird --HAS--> Wings` has no exception $\rightarrow$ **Yes**.
+3. **Can Ozzy Fly?**
+   - At `Ostrich`, there is a specific local link `Ostrich --CANNOT--> Fly`, which **overrides** the inherited default `Bird --CAN--> Fly` $\rightarrow$ **No (Cannot Fly)**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Ozzy **can Breathe** and **has Wings** (inherited), but **cannot Fly** (local exception at `Ostrich` overrides `Bird`).
+</div>
+</example>
+
+<example level="medium" title="Medium: Drawing a Bipartite Conceptual Graph & Converting to FOL">
+**Question:**
+Represent the sentence *"A student reads a book in the library"* as:
+1. A **Bipartite Conceptual Graph (CG)** in linear notation (strictly alternating `[Concept]` boxes and `(Relation)` ovals).
+2. Its equivalent **First-Order Predicate Logic (FOL)** formula.
+
+**Step-by-Step Solution:**
+1. **Identify Concepts `[...]` and Relations `(...)`:**
+   - Concepts: `[STUDENT]`, `[READ]`, `[BOOK]`, `[LIBRARY]`.
+   - Relations: `(AGNT)` (Agent), `(OBJ)` (Object), `(LOC)` (Location).
+2. **Linear Conceptual Graph (Bipartite Rule: only Box $\leftrightarrow$ Oval):**
+   `[STUDENT] <- (AGNT) <- [READ] -> (OBJ) -> [BOOK]`
+   `[READ] -> (LOC) -> [LIBRARY]`
+   (Compact linear form: `[READ] - (AGNT) -> [STUDENT], (OBJ) -> [BOOK], (LOC) -> [LIBRARY]`).
+3. **Equivalent First-Order Logic (FOL):**
+   $$\exists x \, \exists y \, \exists z \, \exists w \, \big(\text{Student}(x) \land \text{Read}(y) \land \text{Book}(z) \land \text{Library}(w) \land \text{Agent}(y, x) \land \text{Object}(y, z) \land \text{Location}(y, w)\big)$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Bipartite CG connects `[READ]` to `[STUDENT]`, `[BOOK]`, `[LIBRARY]` strictly via `(AGNT)`, `(OBJ)`, `(LOC)` ovals; mapped 1-to-1 to existentially quantified FOL.
+</div>
+</example>
+
+<example level="hard" title="Hard: Designing a Complete Schank & Abelson Script + Frame with Demons">
+**Question:**
+**(a)** Design a **Script** for *"Boarding a Flight at an Airport"* specifying all **6 standard components** (Entry Conditions, Props, Roles, Track, Scenes, Results).
+**(b)** Design a **Frame** for `FlightTicket` with a **Default Value** and an **IF-NEEDED Demon** that computes `TotalFare` from `BaseFare` and `TaxRate`.
+
+**Step-by-Step Solution:**
+1. **Part (a) — `BOARD_FLIGHT` Script:**
+   - **Entry Conditions:** Passenger has a valid ticket and government ID; flight is scheduled.
+   - **Props:** Ticket/Boarding Pass, Passport/ID, Luggage, Security Scanner, Boarding Gate, Seat.
+   - **Roles:** Passenger, Check-in Agent, Security Officer, Gate Agent, Flight Attendant.
+   - **Track:** Domestic Economy Class.
+   - **Scenes:**
+     - *Scene 1 (Check-in):* Passenger presents ID $\rightarrow$ drops luggage $\rightarrow$ receives Boarding Pass.
+     - *Scene 2 (Security):* Passenger places bags on X-ray belt $\rightarrow$ passes metal detector.
+     - *Scene 3 (Boarding):* Gate Agent scans Boarding Pass $\rightarrow$ Passenger walks down jet bridge $\rightarrow$ sits in assigned seat.
+   - **Results:** Passenger is seated inside the aircraft; luggage is loaded in cargo hold.
+2. **Part (b) — `FlightTicket` Frame:**
+   - `Class`: `AKO: TravelDocument`
+   - `CabinClass`: `Default: Economy`
+   - `BaseFare`: `Type: Numeric (INR)`
+   - `TaxRate`: `Default: 0.05` ($5\%$)
+   - `TotalFare`: `IF-NEEDED Demon: return BaseFare * (1 + TaxRate)` (e.g., if `BaseFare = 4000`, demon computes $4000 \times 1.05 = 4200$).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Complete 6-component `BOARD_FLIGHT` Script constructed, plus `FlightTicket` Frame with `Default: Economy` and `IF-NEEDED` fare-calculation demon.
+</div>
+</example>
+

@@ -24,3 +24,52 @@ For recurrences of the standard form T(n) = a·T(n/b) + f(n) where a ≥ 1, b > 
    - If p > -1 ⟹ T(n) = Θ(n^k · log^(p+1) n).
    - If p = -1 ⟹ T(n) = Θ(n^k · log log n).
 3. **Case 3:** If log_b(a) < k and regularity condition a·f(n/b) ≤ c·f(n) holds ⟹ T(n) = Θ(f(n)).
+
+---
+
+<example level="easy" title="Easy: Ordering Asymptotic Growth Rates">
+**Question:**
+Arrange the following time complexities in strictly increasing asymptotic order from fastest (smallest growth) to slowest (largest growth):
+$$n^2,\quad 2^n,\quad \log n,\quad n\log n,\quad \sqrt{n},\quad 1,\quad n$$
+
+**Step-by-Step Solution:**
+1. Constant time $O(1)$ grows slowest, followed by logarithmic $O(\log n)$ and sub-linear root $O(\sqrt{n})$.
+2. Linear $O(n)$ precedes linearithmic $O(n\log n)$ and quadratic $O(n^2)$.
+3. Exponential $O(2^n)$ dominates all polynomial functions.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $O(1) < O(\log n) < O(\sqrt{n}) < O(n) < O(n\log n) < O(n^2) < O(2^n)$
+</div>
+</example>
+
+<example level="medium" title="Medium: Formal Big-O Proof">
+**Question:**
+Prove using the formal mathematical definition of Big-O that $f(n) = 5n^2 + 3n + 7 = O(n^2)$ by finding explicit positive constants $c$ and $n_0$.
+
+**Step-by-Step Solution:**
+1. We need constants $c > 0$ and $n_0 \ge 1$ such that $0 \le 5n^2 + 3n + 7 \le c \cdot n^2$ for all $n \ge n_0$.
+2. For all $n \ge 1$, $n \le n^2$ and $1 \le n^2$, so:
+   $$5n^2 + 3n + 7 \le 5n^2 + 3n^2 + 7n^2 = 15n^2$$
+3. Choosing $c = 15$ and $n_0 = 1$ satisfies $0 \le f(n) \le 15n^2$ for every $n \ge 1$.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $f(n) = O(n^2)$ with $c = 15$ and $n_0 = 1$.
+</div>
+</example>
+
+<example level="hard" title="Hard: Solving Recurrences with the Master Theorem">
+**Question:**
+Solve the following recurrences using the Master Theorem ($T(n) = aT(n/b) + f(n)$):
+(a) $T(n) = 4T(n/2) + n$
+(b) $T(n) = 2T(n/2) + n\log n$
+(c) $T(n) = 3T(n/4) + n\log n$
+
+**Step-by-Step Solution:**
+1. **(a) $T(n) = 4T(n/2) + n$:** Here $a = 4, b = 2 \implies \log_2 4 = 2$, and $f(n) = n^1$ ($k = 1$). Since $\log_b a = 2 > k = 1$, **Case 1** applies: $T(n) = \Theta(n^2)$.
+2. **(b) $T(n) = 2T(n/2) + n\log n$:** Here $a = 2, b = 2 \implies \log_2 2 = 1$, and $f(n) = n^1 \log^1 n$ ($k = 1, p = 1$). Since $\log_b a = k = 1$ and $p > -1$, **Case 2** applies: $T(n) = \Theta(n \log^2 n)$.
+3. **(c) $T(n) = 3T(n/4) + n\log n$:** Here $a = 3, b = 4 \implies \log_4 3 \approx 0.792 < k = 1$. Regularity holds since $3\left(\frac{n}{4}\log\frac{n}{4}\right) \le \frac{3}{4}n\log n$ ($c = \frac{3}{4} < 1$). **Case 3** applies: $T(n) = \Theta(n\log n)$.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (a) $\Theta(n^2)$, (b) $\Theta(n\log^2 n)$, (c) $\Theta(n\log n)$
+</div>
+</example>

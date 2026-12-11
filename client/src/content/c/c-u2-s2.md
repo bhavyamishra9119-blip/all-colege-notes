@@ -324,3 +324,117 @@ Shift Right (a >> 1): 6 (divide by 2)
 - **Modulus operator (%) cannot be applied to floating-point numbers.**
 - **Confusing bitwise & with logical &&.**
 
+
+
+---
+
+<example level="easy" title="Easy: Short-Circuit Evaluation in Logical AND / OR">
+**Question:**
+Predict the exact values of `r1`, `r2`, `a`, and `b` after executing:
+`int a = 0, b = 5; int r1 = (a && ++b); int r2 = (b || ++a);`
+Verify with a C program.
+
+**Step-by-Step Solution:**
+1. In `r1 = (a && ++b)`: `a` is `0` (False), so `&&` short-circuits and `++b` is **never executed**. Thus `r1 = 0`, `b` stays `5`.
+2. In `r2 = (b || ++a)`: `b` is `5` (True), so `||` short-circuits and `++a` is **never executed**. Thus `r2 = 1`, `a` stays `0`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a = 0, b = 5;
+    int r1 = (a && ++b);
+    int r2 = (b || ++a);
+
+    printf("r1 = %d, r2 = %d, a = %d, b = %d\n", r1, r2, a, b);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+r1 = 0, r2 = 1, a = 0, b = 5
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `r1 = 0, r2 = 1, a = 0, b = 5` (both increments were skipped by short-circuiting).
+</div>
+</example>
+
+<example level="medium" title="Medium: Operator Precedence & Explicit Type Casting">
+**Question:**
+Evaluate `int res = 10 + 20 * 3 - 8 / 4 % 3;` and compare `float f1 = 7 / 2;` vs `float f2 = (float)7 / 2;` in a C program.
+
+**Step-by-Step Solution:**
+1. In `10 + 20 * 3 - 8 / 4 % 3`, `*`, `/`, `%` have equal precedence (L $\to$ R):
+   - `20 * 3 = 60`
+   - `8 / 4 = 2`
+   - `2 % 3 = 2`
+2. Then `+` and `-` (L $\to$ R): `10 + 60 - 2 = 68`.
+3. `7 / 2` performs integer division (`3`), stored as `3.00`, whereas `(float)7 / 2` performs float division (`3.50`).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int res = 10 + 20 * 3 - 8 / 4 % 3;
+    float f1 = 7 / 2;
+    float f2 = (float)7 / 2;
+
+    printf("res = %d\n", res);
+    printf("f1 = %.2f, f2 = %.2f\n", f1, f2);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+res = 68
+f1 = 3.00, f2 = 3.50
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `res = 68`, `f1 = 3.00`, and `f2 = 3.50`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Bitwise Odd/Even Check & XOR Swap Without Temporary Variable">
+**Question:**
+Write a C program that checks if `n = 27` is odd using bitwise AND (`& 1`), swaps `x = 12` and `y = 25` using bitwise XOR (`^`) without a temporary variable, and computes `~12`.
+
+**Step-by-Step Solution:**
+1. `27 & 1`: binary `11011 & 00001 = 1` (True $\to$ Odd).
+2. XOR Swap (`x = 12, y = 25`):
+   - `x = x ^ y` ($12 \oplus 25 = 21$)
+   - `y = x ^ y` ($21 \oplus 25 = 12$)
+   - `x = x ^ y` ($21 \oplus 12 = 25$)
+3. Bitwise NOT: `~12 = -(12 + 1) = -13`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n = 27;
+    printf("%d is %s\n", n, (n & 1) ? "Odd" : "Even");
+
+    int x = 12, y = 25;
+    x = x ^ y;
+    y = x ^ y;
+    x = x ^ y;
+    printf("After XOR swap: x = %d, y = %d\n", x, y);
+    printf("~12 = %d\n", ~12);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+27 is Odd
+After XOR swap: x = 25, y = 12
+~12 = -13
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `27 is Odd`, `x = 25, y = 12`, and `~12 = -13`.
+</div>
+</example>

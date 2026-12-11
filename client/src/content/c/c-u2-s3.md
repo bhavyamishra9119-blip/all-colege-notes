@@ -237,3 +237,140 @@ Score: 85 -> Grade: B | Result: PASS
 - **Dangling-else ambiguity without braces.**
 - **Writing if (x = 5) instead of if (x == 5).**
 
+
+
+---
+
+<example level="easy" title="Easy: Using <ctype.h> & Simple if for Character Classification">
+**Question:**
+Write a C program using `<ctype.h>` (`isalpha`, `isdigit`, `toupper`) and `if-else` statements to classify the characters `'a'`, `'7'`, and `'#'`.
+
+**Step-by-Step Solution:**
+1. Include `<ctype.h>` for standard character functions.
+2. For `'a'`: `isalpha('a')` is non-zero (True) $\to$ convert with `toupper('a') = 'A'`.
+3. For `'7'`: `isdigit('7')` is non-zero (True) $\to$ print Digit.
+4. For `'#'`: neither alpha nor digit $\to$ print Special Symbol.
+
+```c
+#include <stdio.h>
+#include <ctype.h>
+
+int main(void) {
+    char chars[3] = {'a', '7', '#'};
+    for (int i = 0; i < 3; i++) {
+        char c = chars[i];
+        if (isalpha((unsigned char)c)) {
+            printf("'%c' -> Letter (Upper: '%c')\n", c, toupper((unsigned char)c));
+        } else if (isdigit((unsigned char)c)) {
+            printf("'%c' -> Digit\n", c);
+        } else {
+            printf("'%c' -> Special Symbol\n", c);
+        }
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+'a' -> Letter (Upper: 'A')
+'7' -> Digit
+'#' -> Special Symbol
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `'a'` $\to$ Letter (`'A'`), `'7'` $\to$ Digit, `'#'` $\to$ Special Symbol.
+</div>
+</example>
+
+<example level="medium" title="Medium: Electricity Bill Slab Calculation Using if-else-if Ladder">
+**Question:**
+Compute the electricity bill for `units = 250` using an `if-else-if` ladder:
+- First 100 units: ₹1.50/unit
+- Next 100 units (101–200): ₹2.50/unit
+- Above 200 units: ₹4.00/unit
+
+**Step-by-Step Solution:**
+1. Since `units = 250 > 200`, it enters the `else` branch.
+2. First 100 units: $100 \times 1.50 = 150.00$.
+3. Next 100 units: $100 \times 2.50 = 250.00$.
+4. Remaining 50 units: $50 \times 4.00 = 200.00$.
+5. Total bill = $150 + 250 + 200 = 600.00$.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int units = 250;
+    double bill = 0.0;
+
+    if (units <= 100) {
+        bill = units * 1.50;
+    } else if (units <= 200) {
+        bill = (100 * 1.50) + (units - 100) * 2.50;
+    } else {
+        bill = (100 * 1.50) + (100 * 2.50) + (units - 200) * 4.00;
+    }
+
+    printf("Units = %d, Total Bill = Rs. %.2lf\n", units, bill);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Units = 250, Total Bill = Rs. 600.00
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Units = 250, Total Bill = Rs. 600.00`
+</div>
+</example>
+
+<example level="hard" title="Hard: Quadratic Equation Discriminant & Roots (<math.h> + if-else-if)">
+**Question:**
+Write a C program using `<math.h>` to classify and compute the roots of $ax^2 + bx + c = 0$ for `(a=1, b=-5, c=6)` and `(a=1, b=2, c=5)`.
+
+**Step-by-Step Solution:**
+1. Discriminant $D = b^2 - 4ac$.
+2. Case 1 `(1, -5, 6)`: $D = (-5)^2 - 4(1)(6) = 25 - 24 = 1 > 0$ (Real & Distinct).
+   - $r_1 = \frac{5 + 1}{2} = 3.00$, $r_2 = \frac{5 - 1}{2} = 2.00$.
+3. Case 2 `(1, 2, 5)`: $D = 4 - 20 = -16 < 0$ (Complex Conjugate).
+   - Real part $= \frac{-2}{2} = -1.00$, Imaginary part $= \frac{\sqrt{16}}{2} = 2.00$.
+
+```c
+#include <stdio.h>
+#include <math.h>
+
+void solveQuadratic(double a, double b, double c) {
+    double d = b * b - 4 * a * c;
+    if (d > 0) {
+        double r1 = (-b + sqrt(d)) / (2 * a);
+        double r2 = (-b - sqrt(d)) / (2 * a);
+        printf("Real & Distinct: r1 = %.2f, r2 = %.2f\n", r1, r2);
+    } else if (d == 0) {
+        printf("Real & Equal: r = %.2f\n", -b / (2 * a));
+    } else {
+        double real = -b / (2 * a);
+        double imag = sqrt(-d) / (2 * a);
+        printf("Complex: %.2f + %.2fi and %.2f - %.2fi\n", real, imag, real, imag);
+    }
+}
+
+int main(void) {
+    solveQuadratic(1, -5, 6);
+    solveQuadratic(1, 2, 5);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Real & Distinct: r1 = 3.00, r2 = 2.00
+Complex: -1.00 + 2.00i and -1.00 - 2.00i
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Roots are `3.00, 2.00` for $x^2 - 5x + 6 = 0$ and `-1.00 ± 2.00i` for $x^2 + 2x + 5 = 0$.
+</div>
+</example>

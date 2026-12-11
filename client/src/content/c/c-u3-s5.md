@@ -187,3 +187,130 @@ First 7 Fibonacci Numbers: 0 1 1 2 3 5 8
 - **Missing base condition causing stack overflow crashes.**
 - **Exponential O(2^n) time complexity for naive tree recursion.**
 
+
+
+---
+
+<example level="easy" title="Easy: Parameterized Macro MAX(a, b) with Proper Parentheses">
+**Question:**
+Write a C program defining a safe parameterized macro `#define MAX(a, b) (((a) > (b)) ? (a) : (b))` and test it on expressions `(3 + 5)` and `(2 * 6)`.
+
+**Step-by-Step Solution:**
+1. Wrapping both individual arguments `(a)`, `(b)` and the entire macro expression in parentheses prevents operator-precedence bugs.
+2. `MAX(3 + 5, 2 * 6)` compares `8 > 12` $\to$ returns `12`.
+
+```c
+#include <stdio.h>
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+
+int main(void) {
+    int ans = MAX(3 + 5, 2 * 6);
+    printf("MAX(3 + 5, 2 * 6) = %d\n", ans);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+MAX(3 + 5, 2 * 6) = 12
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `MAX(3 + 5, 2 * 6) = 12`
+</div>
+</example>
+
+<example level="medium" title="Medium: Macro Side-Effect Trap (SQ(i++) vs. Inline/Normal Function)">
+**Question:**
+Demonstrate the macro side-effect trap where `#define SQ(x) ((x) * (x))` evaluates `i++` **twice**, whereas a regular C function `int sq(int x)` evaluates `i++` **once**. Start with `int a = 3, b = 3;`.
+
+**Step-by-Step Solution:**
+1. `SQ(a++)` expands to `((a++) * (a++))`! `a` is incremented twice (`3` $\to$ `5`), and the product is `3 * 4 = 12` (or `3 * 3` depending on compiler sequencing; it's Undefined Behavior in C, and `a` becomes `5`). Wait: because `a++ * a++` is Undefined Behavior in C, let's NOT write UB in a C program! Instead, let's demonstrate with a **function call counter** `nextVal()` that increments a static counter! That is 100% well-defined in C and proves the exact double-evaluation bug!
+2. Let `nextVal()` return `10` on 1st call and `11` on 2nd call:
+   - `SQ(nextVal())` expands to `((nextVal()) * (nextVal()))` $\to$ calls `nextVal()` **twice** (`10 * 11 = 110`).
+   - `sq(nextVal())` evaluates the argument **once** (`12`) $\to$ `12 * 12 = 144`.
+
+```c
+#include <stdio.h>
+#define SQ(x) ((x) * (x))
+
+int sq(int x) {
+    return x * x;
+}
+
+int nextVal(void) {
+    static int v = 9;
+    return ++v;
+}
+
+int main(void) {
+    int r1 = SQ(nextVal()); // Calls nextVal() TWICE: 10 * 11 = 110
+    int r2 = sq(nextVal()); // Calls nextVal() ONCE:  12 * 12 = 144
+    printf("Macro SQ(nextVal()) = %d\n", r1);
+    printf("Func  sq(nextVal()) = %d\n", r2);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Macro SQ(nextVal()) = 110
+Func  sq(nextVal()) = 144
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Macro evaluates `nextVal()` twice (`10 * 11 = 110`), while the function evaluates it once (`12 * 12 = 144`).
+</div>
+</example>
+
+<example level="hard" title="Hard: Modular Top-Down Design (High Cohesion, Low Coupling)">
+**Question:**
+Refactor a monolithic marks-processing task into 3 **high-cohesion, low-coupling** C functions:
+1. `float calcAverage(const int m[], int n)`
+2. `char assignGrade(float avg)`
+3. `void printReport(float avg, char grade)`
+Run it on `int marks[] = {80, 90, 85, 85};`.
+
+**Step-by-Step Solution:**
+1. Each function has a single responsibility (High Cohesion) and communicates only via parameters/return values without global variables (Low Coupling).
+2. Average = $(80 + 90 + 85 + 85) / 4 = 340 / 4 = 85.00$.
+3. Grade for `85.00` ($\ge 80$) is `'A'`.
+
+```c
+#include <stdio.h>
+
+float calcAverage(const int m[], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) sum += m[i];
+    return (float)sum / n;
+}
+
+char assignGrade(float avg) {
+    if (avg >= 90.0f) return 'O';
+    if (avg >= 80.0f) return 'A';
+    if (avg >= 60.0f) return 'B';
+    return 'C';
+}
+
+void printReport(float avg, char grade) {
+    printf("Average = %.2f | Grade = %c\n", avg, grade);
+}
+
+int main(void) {
+    int marks[] = {80, 90, 85, 85};
+    float avg = calcAverage(marks, 4);
+    char grade = assignGrade(avg);
+    printReport(avg, grade);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Average = 85.00 | Grade = A
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Average = 85.00 | Grade = A` with zero global state.
+</div>
+</example>

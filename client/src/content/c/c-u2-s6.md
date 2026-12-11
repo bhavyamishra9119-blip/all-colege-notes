@@ -224,3 +224,116 @@ Loop demonstrating continue (skips 3) and break (stops at 7):
 - **Using continue inside a while loop without advancing counter (infinite loop).**
 - **Overusing goto causing spaghetti control flow.**
 
+
+
+---
+
+<example level="easy" title="Easy: Fixing the Chained Relational Trap (10 < x < 20)">
+**Question:**
+In C, `if (10 < x < 20)` is a classic exam trap. Show what it evaluates to when `x = 5`, and write a C program comparing it with the correct logical AND expression `if (x > 10 && x < 20)`.
+
+**Step-by-Step Solution:**
+1. Relational operators associate Left-to-Right: `10 < x < 20` is parsed as `(10 < x) < 20`.
+2. When `x = 5`: `(10 < 5)` evaluates to `0`, and `0 < 20` evaluates to `1` (True!) — even though `5` is NOT between 10 and 20!
+3. Using `x > 10 && x < 20`: `5 > 10` is `0` (False), so the condition correctly evaluates to `0` (False).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int x = 5;
+    printf("Buggy  (10 < x < 20)     = %d\n", 10 < x < 20);
+    printf("Correct (x > 10 && x < 20) = %d\n", (x > 10 && x < 20));
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Buggy  (10 < x < 20)     = 1
+Correct (x > 10 && x < 20) = 0
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `10 < x < 20` falsely returns `1` for `x = 5`, while `x > 10 && x < 20` returns `0`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Safe continue in a while Loop vs. for Loop">
+**Question:**
+Write a C program that prints odd numbers from `1` to `7` using a `while` loop with `continue`, ensuring the loop counter is incremented **before** `continue` so no infinite loop occurs.
+
+**Step-by-Step Solution:**
+1. In a `while` loop, `continue` jumps directly to the condition `while (i < 7)`, skipping anything below it.
+2. Increment `i++` at the top of the loop body (`i` goes `1..7`).
+3. If `i % 2 == 0`, execute `continue;` to skip printing even numbers (`2, 4, 6`).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int i = 0;
+    while (i < 7) {
+        i++;
+        if (i % 2 == 0) continue;
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+1 3 5 7 
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Prints `1 3 5 7` cleanly without hanging.
+</div>
+</example>
+
+<example level="hard" title="Hard: Breaking Out of Nested Loops Using goto vs. Flag">
+**Question:**
+Write a C program that searches a $3 \times 3$ matrix `mat` for the first pair `(i, j)` whose product `mat[i][j] == 14`, and exits both loops immediately using a forward `goto exit_search;`.
+
+**Step-by-Step Solution:**
+1. `break;` inside the inner loop would only exit the `j` loop, leaving the outer `i` loop running.
+2. A forward `goto exit_search;` cleanly jumps out of both nested loops as soon as `(i=1, j=2)` (`mat[1][2] == 14`) is found.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int mat[3][3] = {
+        {2, 4, 6},
+        {8, 10, 14},
+        {16, 18, 20}
+    };
+    int found_i = -1, found_j = -1;
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (mat[i][j] == 14) {
+                found_i = i;
+                found_j = j;
+                goto exit_search;
+            }
+        }
+    }
+
+exit_search:
+    printf("Found 14 at row=%d, col=%d\n", found_i, found_j);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Found 14 at row=1, col=2
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Found 14 at row=1, col=2`
+</div>
+</example>

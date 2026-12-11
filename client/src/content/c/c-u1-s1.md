@@ -333,3 +333,121 @@ Guaranteed logarithmic convergence O(log(min(a,b))). Demonstrates the Knuth Fini
 - **Infinite loops violating the Finiteness property.**
 - **Using rectangles for decisions (decisions must always use diamonds).**
 
+
+
+---
+
+<example level="easy" title="Easy: Propositional Logic & De Morgan's Law in C">
+**Question:**
+Write a C program to verify De Morgan's First Law $\neg(P \land Q) \equiv (\neg P) \lor (\neg Q)$ for `P = 1` (True) and `Q = 0` (False), and print both sides of the equivalence.
+
+**Step-by-Step Solution:**
+1. In C, boolean logic uses `&&` (AND), `||` (OR), and `!` (NOT), where `0` is False and any non-zero value (`1`) is True.
+2. Left-hand side (LHS): `!(P && Q)` = `!(1 && 0)` = `!(0)` = `1`.
+3. Right-hand side (RHS): `(!P || !Q)` = `(!1 || !0)` = `(0 || 1)` = `1`.
+4. Since both evaluate to `1`, De Morgan's Law holds.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int P = 1, Q = 0;
+    int lhs = !(P && Q);
+    int rhs = (!P || !Q);
+
+    printf("LHS !(P && Q) = %d\n", lhs);
+    printf("RHS (!P || !Q) = %d\n", rhs);
+    printf("Law Verified: %s\n", (lhs == rhs) ? "TRUE" : "FALSE");
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+LHS !(P && Q) = 1
+RHS (!P || !Q) = 1
+Law Verified: TRUE
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Both `!(P && Q)` and `(!P || !Q)` evaluate to `1`, confirming De Morgan's equivalence.
+</div>
+</example>
+
+<example level="medium" title="Medium: Decision Problem — Leap Year Check Algorithm in C">
+**Question:**
+Classify the problem "Determine whether a given year $Y$ is a leap year" and write a C program implementing the exact decision algorithm for `Y = 1900` and `Y = 2024`.
+
+**Step-by-Step Solution:**
+1. **Classification:** This is a **Decision Problem** because the output is a strict YES/NO (True/False) answer.
+2. **Algorithm Rule:** A year $Y$ is a leap year if `(Y % 4 == 0 && Y % 100 != 0) || (Y % 400 == 0)`.
+3. For `Y = 1900`: `1900 % 100 == 0` and `1900 % 400 != 0`, so it is **Not a Leap Year**.
+4. For `Y = 2024`: `2024 % 4 == 0` and `2024 % 100 != 0`, so it is a **Leap Year**.
+
+```c
+#include <stdio.h>
+
+int isLeapYear(int y) {
+    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+}
+
+int main(void) {
+    int years[2] = {1900, 2024};
+    for (int i = 0; i < 2; i++) {
+        printf("%d -> %s\n", years[i], isLeapYear(years[i]) ? "Leap Year" : "Not a Leap Year");
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+1900 -> Not a Leap Year
+2024 -> Leap Year
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `1900` is Not a Leap Year (divisible by 100 but not 400), while `2024` is a Leap Year.
+</div>
+</example>
+
+<example level="hard" title="Hard: Knuth's Finiteness & Euclidean GCD with Step Count">
+**Question:**
+Write a C program that computes $\gcd(a, b)$ for `a = 1071` and `b = 462` using the Euclidean algorithm, counts the exact number of iterations (proving Knuth's **Finiteness** property), and prints each step.
+
+**Step-by-Step Solution:**
+1. Initialize `a = 1071`, `b = 462`, `steps = 0`.
+2. Pass 1: `rem = 1071 % 462 = 147`, `a = 462`, `b = 147`, `steps = 1`.
+3. Pass 2: `rem = 462 % 147 = 21`, `a = 147`, `b = 21`, `steps = 2`.
+4. Pass 3: `rem = 147 % 21 = 0`, `a = 21`, `b = 0`, `steps = 3`.
+5. Loop terminates because $b = 0$ (strictly decreasing non-negative remainders guarantee termination in $O(\log(\min(a,b)))$ steps).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a = 1071, b = 462, steps = 0;
+    while (b != 0) {
+        int rem = a % b;
+        steps++;
+        printf("Step %d: %d mod %d = %d\n", steps, a, b, rem);
+        a = b;
+        b = rem;
+    }
+    printf("GCD = %d (terminated in %d steps)\n", a, steps);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Step 1: 1071 mod 462 = 147
+Step 2: 462 mod 147 = 21
+Step 3: 147 mod 21 = 0
+GCD = 21 (terminated in 3 steps)
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** $\gcd(1071, 462) = 21$, terminating in `3` steps.
+</div>
+</example>

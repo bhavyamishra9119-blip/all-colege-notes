@@ -374,3 +374,76 @@ support ticket routing, resume screening, and real-time credit-card fraud blocki
 > - **Data leakage: Evaluating machine learning models on training data rather than an isolated test set.**
 > - **Confusing correlation with causation in feature importance.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Formulating Tom Mitchell's T-E-P & Identifying Learning Categories">
+**Question:**
+For each ML problem, specify **(a) Learning Category** (`Supervised`, `Unsupervised`, or `Reinforcement`), **(b) Sub-Type** (e.g., Classification, Regression, Clustering, Association, Control), and **(c) Tom Mitchell's Task (T), Experience (E), Performance (P)**:
+1. Predicting tomorrow's peak electricity demand in Megawatts from historical weather and load logs.
+2. Grouping 200,000 unlabeled e-commerce shoppers into distinct purchasing personas.
+3. Training a warehouse robot to navigate aisles while avoiding collisions.
+
+**Step-by-Step Solution:**
+1. **Electricity Demand Forecasting:**
+   - *Category / Sub-Type:* **Supervised Learning $\rightarrow$ Regression** (continuous MW output).
+   - *T-E-P:* **T:** Predict peak MW demand; **E:** Historical weather & load records with known MW; **P:** Root Mean Squared Error (RMSE) on unseen days.
+2. **Shopper Segmentation:**
+   - *Category / Sub-Type:* **Unsupervised Learning $\rightarrow$ Clustering** (no labels).
+   - *T-E-P:* **T:** Group shoppers into personas; **E:** Unlabeled purchase & browsing logs; **P:** Intra-cluster similarity / cluster compactness.
+3. **Warehouse Robot Navigation:**
+   - *Category / Sub-Type:* **Reinforcement Learning $\rightarrow$ Sequential Control**.
+   - *T-E-P:* **T:** Navigate from shelf A to dock B; **E:** Trial-and-error episodes with $+10$ goal reward and $-50$ collision penalty; **P:** Cumulative reward / collision-free delivery rate.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) Supervised Regression; (2) Unsupervised Clustering; (3) Reinforcement Learning (Policy/Control).
+</div>
+</example>
+
+<example level="medium" title="Medium: Choosing Content-Based, Collaborative, or Hybrid Recommendations">
+**Question:**
+An online video streaming platform faces two scenarios:
+- **Scenario A:** A brand-new user signs up today and watches only one 2-minute sci-fi trailer.
+- **Scenario B:** A returning user has rated 150 movies, and the platform wants to surprise her with a critically acclaimed documentary she has never searched for.
+
+Which **Recommendation Approach** (`Content-Based`, `Collaborative Filtering`, or `Hybrid`) works best for each scenario, and why?
+
+**Step-by-Step Solution:**
+1. **Scenario A (New User / Cold-Start Problem):**
+   - Pure **Collaborative Filtering** struggles because the new user has almost no rating history to match against other users (*User Cold-Start*).
+   - **Content-Based Filtering** (or a **Hybrid** model using item metadata like genre=`Sci-Fi`) can immediately recommend similar sci-fi titles using attributes of that single trailer.
+2. **Scenario B (Discovering Fresh Genres):**
+   - Pure **Content-Based Filtering** suffers from over-specialization ("filter bubble") and won't suggest a documentary if she mostly watched sci-fi.
+   - **Collaborative Filtering** (or **Hybrid**) finds other users who liked the same 150 movies and also loved the documentary, enabling serendipitous cross-genre discovery.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Scenario A $\rightarrow$ **Content-Based / Hybrid** (avoids Cold-Start); Scenario B $\rightarrow$ **Collaborative / Hybrid** (breaks filter bubble).
+</div>
+</example>
+
+<example level="hard" title="Hard: Reinforcement Learning Discounted Cumulative Return Calculation">
+**Question:**
+In a **Reinforcement Learning** predictive-maintenance environment, an agent takes a 4-step sequence of actions and receives rewards:
+$$R_0 = +2, \quad R_1 = -1, \quad R_2 = +5, \quad R_3 = +10$$
+Using the standard discounted return formula $G = \sum_{t=0}^{3} \gamma^t R_t$ with discount factor $\gamma = 0.8$:
+1. Compute the exact **discounted cumulative return $G$**.
+2. Explain how the **Exploration vs. Exploitation** trade-off affects the agent's policy $\pi$.
+
+**Step-by-Step Solution:**
+1. **Compute Discounted Return $G$:**
+   $$G = \gamma^0 R_0 + \gamma^1 R_1 + \gamma^2 R_2 + \gamma^3 R_3$$
+   - $\gamma^0 R_0 = 1 \times 2 = 2.00$
+   - $\gamma^1 R_1 = 0.8 \times (-1) = -0.80$
+   - $\gamma^2 R_2 = 0.8^2 \times 5 = 0.64 \times 5 = 3.20$
+   - $\gamma^3 R_3 = 0.8^3 \times 10 = 0.512 \times 10 = 5.12$
+   - Sum all terms:
+     $$G = 2.00 - 0.80 + 3.20 + 5.12 = 9.52$$
+2. **Exploration vs. Exploitation:**
+   - **Exploitation** picks the action currently known to yield high return (e.g., $+2$ now), while **Exploration** occasionally tries untested actions to discover paths leading to delayed larger rewards (like $+10$ at $t=3$). Pure exploitation can get stuck in a sub-optimal policy.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Discounted cumulative return $G = 9.52$; balancing Exploration and Exploitation prevents premature convergence to sub-optimal policies.
+</div>
+</example>
+

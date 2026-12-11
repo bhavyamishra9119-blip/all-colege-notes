@@ -238,3 +238,121 @@ Illustrates preprocessing, global scope, main execution entry, and subprogram li
 - **Placing a semicolon directly after #define (#define PI 3.14; is an error).**
 - **Missing prototype declarations causing implicit return type warnings.**
 
+
+
+---
+
+<example level="easy" title="Easy: Complete 6-Section C Program for Temperature Conversion">
+**Question:**
+Write a well-structured C program following the 6-section standard layout (Documentation, Link, Definition, Global Declaration/Prototype, `main()`, Subprogram) to convert `37.0` °C to Fahrenheit using $F = C \times \frac{9}{5} + 32$.
+
+**Step-by-Step Solution:**
+1. Use `#define SCALE (9.0f / 5.0f)` and `#define OFFSET 32.0f` in the Definition section (no trailing semicolons).
+2. Declare prototype `float toFahrenheit(float c);` before `main()`.
+3. Compute `37.0 * 1.8 + 32.0 = 66.6 + 32.0 = 98.60`.
+
+```c
+/* Program: Celsius to Fahrenheit Converter */
+#include <stdio.h>
+#define SCALE (9.0f / 5.0f)
+#define OFFSET 32.0f
+
+float toFahrenheit(float c);
+
+int main(void) {
+    float celsius = 37.0f;
+    printf("%.1f C = %.2f F\n", celsius, toFahrenheit(celsius));
+    return 0;
+}
+
+float toFahrenheit(float c) {
+    return (c * SCALE) + OFFSET;
+}
+```
+
+**Expected Output:**
+```text
+37.0 C = 98.60 F
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `37.0 C = 98.60 F`
+</div>
+</example>
+
+<example level="medium" title="Medium: Macro Semicolon Trap & Parenthesis Precedence">
+**Question:**
+Explain why `#define SQUARE(x) x * x` produces a semantic bug for `SQUARE(3 + 2)`, and write a C program showing both the buggy expansion and the corrected macro `#define SAFE_SQ(x) ((x) * (x))`.
+
+**Step-by-Step Solution:**
+1. The preprocessor performs literal text substitution before compilation.
+2. `SQUARE(3 + 2)` expands to `3 + 2 * 3 + 2` = `3 + 6 + 2` = `11` (wrong!).
+3. `SAFE_SQ(3 + 2)` expands to `((3 + 2) * (3 + 2))` = `5 * 5` = `25` (correct!).
+
+```c
+#include <stdio.h>
+#define SQUARE(x) x * x
+#define SAFE_SQ(x) ((x) * (x))
+
+int main(void) {
+    printf("Buggy SQUARE(3 + 2)  = %d\n", SQUARE(3 + 2));
+    printf("Safe  SAFE_SQ(3 + 2) = %d\n", SAFE_SQ(3 + 2));
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Buggy SQUARE(3 + 2)  = 11
+Safe  SAFE_SQ(3 + 2) = 25
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `SQUARE(3 + 2)` evaluates to `11` due to missing parentheses, while `SAFE_SQ(3 + 2)` evaluates to `25`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Syntax vs. Semantics & Compilation Stage Diagnostics">
+**Question:**
+Classify each of the following 3 C defects by its exact compilation/execution stage (**Preprocessor**, **Compiler Syntax**, **Linker**, or **Semantic/Runtime**) and write a valid C program demonstrating safe handling of the semantic case:
+1. `#include <stdio.h>;`
+2. `int Main(void) { return 0; }` (with no `main`)
+3. `int avg = (10 + 20) / 0;`
+
+**Step-by-Step Solution:**
+1. `#include <stdio.h>;` → **Compiler Syntax Error** (the trailing `;` remains after preprocessing as an extra empty statement outside a function or invalid token).
+2. `int Main(void)` → **Linker Error** (`ld` cannot find the mandatory entry point `main`).
+3. `(10 + 20) / 0` → **Semantic / Runtime Error** (valid C grammar, but division by zero is undefined behavior). Guarding with `if (divisor != 0)` prevents the crash.
+
+```c
+#include <stdio.h>
+
+int safeDivide(int num, int den, int *ok) {
+    if (den == 0) {
+        *ok = 0;
+        return 0;
+    }
+    *ok = 1;
+    return num / den;
+}
+
+int main(void) {
+    int ok, res1, res2;
+    res1 = safeDivide(30, 0, &ok);
+    printf("30 / 0 -> ok=%d, res=%d\n", ok, res1);
+    res2 = safeDivide(30, 5, &ok);
+    printf("30 / 5 -> ok=%d, res=%d\n", ok, res2);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+30 / 0 -> ok=0, res=0
+30 / 5 -> ok=1, res=6
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Guarded division safely catches `den == 0` (`ok=0`) and returns `6` for `30 / 5`.
+</div>
+</example>

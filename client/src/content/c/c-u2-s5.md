@@ -230,3 +230,121 @@ For sum = 15, While sum = 15
 - **Placing semicolon after for header: for(...);**
 - **Missing loop update causing an infinite loop.**
 
+
+
+---
+
+<example level="easy" title="Easy: Sum of Digits Using a while Loop">
+**Question:**
+Write a C program using a `while` loop to compute the sum of digits of `n = 9482`.
+
+**Step-by-Step Solution:**
+1. Extract digits from right to left using `n % 10` and remove them via `n /= 10`.
+2. Digits: `2 + 8 + 4 + 9 = 23`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n = 9482, sum = 0;
+    int orig = n;
+    while (n > 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+    printf("Sum of digits of %d = %d\n", orig, sum);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Sum of digits of 9482 = 23
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Sum of digits of 9482 = 23`
+</div>
+</example>
+
+<example level="medium" title="Medium: Nested Loop Multiplication Grid (1 to 3)">
+**Question:**
+Write a C program using nested `for` loops to print a $3 \times 3$ multiplication table where each cell prints `i * j`.
+
+**Step-by-Step Solution:**
+1. Outer loop `i` runs from `1` to `3` (rows).
+2. Inner loop `j` runs from `1` to `3` (columns), printing `i * j`.
+3. Total inner executions = $3 \times 3 = 9$.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 3; i++) {
+        for (int j = 1; j <= 3; j++) {
+            printf("%2d ", i * j);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+ 1  2  3 
+ 2  4  6 
+ 3  6  9 
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Prints the $3 \times 3$ multiplication grid (`1 2 3`, `2 4 6`, `3 6 9`).
+</div>
+</example>
+
+<example level="hard" title="Hard: Floyd's Triangle Pattern & Armstrong Number Check">
+**Question:**
+Write a C program that:
+1. Checks whether `153` is an Armstrong number ($1^3 + 5^3 + 3^3 = 153$) using a `while` loop.
+2. Prints a 4-row Floyd's Triangle (`1`, `2 3`, `4 5 6`, `7 8 9 10`) using nested `for` loops.
+
+**Step-by-Step Solution:**
+1. For `153`: $1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153$ $\to$ Armstrong Number.
+2. For Floyd's Triangle: maintain a running counter `num = 1` across `i = 1..4` and `j = 1..i`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n = 153, temp = n, sum = 0;
+    while (temp > 0) {
+        int d = temp % 10;
+        sum += d * d * d;
+        temp /= 10;
+    }
+    printf("%d is %s\n", n, (sum == n) ? "Armstrong" : "Not Armstrong");
+
+    int num = 1;
+    for (int i = 1; i <= 4; i++) {
+        for (int j = 1; j <= i; j++) {
+            printf("%d ", num++);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+153 is Armstrong
+1 
+2 3 
+4 5 6 
+7 8 9 10 
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `153 is Armstrong` and 4-row Floyd's Triangle prints numbers `1` through `10`.
+</div>
+</example>

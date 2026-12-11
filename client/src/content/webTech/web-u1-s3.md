@@ -381,3 +381,79 @@ document.getElementById('fetchBtn').addEventListener('click', async () => {
 - **Blocking the main UI thread with synchronous XMLHttpRequest.**
 - **Failing to handle network fetch Promise rejections.**
 
+---
+
+<example level="easy" title="Easy: Mapping Browsers to Rendering & JavaScript Engines">
+**Question:**
+Identify the **Rendering Engine** and **JavaScript Engine** used by each of the following browsers:
+1. Google Chrome
+2. Mozilla Firefox
+3. Apple Safari
+
+Also state which TCP port is used by default for **HTTP** vs. **HTTPS**.
+
+**Step-by-Step Solution:**
+1. **Google Chrome:** Rendering Engine = **Blink**, JS Engine = **V8**.
+2. **Mozilla Firefox:** Rendering Engine = **Gecko**, JS Engine = **SpiderMonkey**.
+3. **Apple Safari:** Rendering Engine = **WebKit**, JS Engine = **JavaScriptCore (Nitro)**.
+4. **Default Ports:** Plain **HTTP** uses TCP **Port 80**; encrypted **HTTPS** uses TCP **Port 443**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Chrome (Blink/V8), Firefox (Gecko/SpiderMonkey), Safari (WebKit/JavaScriptCore); HTTP = Port 80, HTTPS = Port 443.
+</div>
+</example>
+
+<example level="medium" title="Medium: Virtual Hosting & Static vs. Dynamic Web Server Routing">
+**Question:**
+A single physical server at IP `203.0.113.10` runs **Nginx** and hosts both `siteA.edu` (a static HTML/CSS site) and `siteB.edu` (a Node.js + MySQL student portal).
+1. Which HTTP/1.1 header allows Nginx to distinguish requests for `siteA.edu` from `siteB.edu` on the same IP?
+2. Write a minimal Nginx `server` block configuration showing static file serving for `siteA.edu` and reverse-proxying `/api` to Node.js (`localhost:3000`) for `siteB.edu`.
+
+**Step-by-Step Solution:**
+1. **Virtual Hosting Header:** The mandatory HTTP/1.1 **`Host`** request header (e.g., `Host: siteA.edu`) tells the web server which virtual domain is being requested.
+2. **Nginx Virtual Host Configuration:**
+```nginx
+server {
+    listen 80;
+    server_name siteA.edu;
+    root /var/www/siteA;
+    index index.html;
+}
+
+server {
+    listen 80;
+    server_name siteB.edu;
+    location /api/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+    }
+}
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** The HTTP/1.1 `Host` header enables name-based virtual hosting, allowing Nginx to serve static files for `siteA.edu` and reverse-proxy dynamic requests for `siteB.edu`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Tracing an HTTP/1.1 Keep-Alive Request–Response & Critical Rendering Path">
+**Question:**
+A browser requests `/notes/unit1.html` from `www.college-portal.edu` over HTTP/1.1. The HTML file links one external stylesheet `style.css` ($12\text{ KB}$) and one script `app.js` ($8\text{ KB}$).
+1. Explain how **HTTP/1.1 Persistent Connections (Keep-Alive)** reduce latency compared to HTTP/1.0 when fetching these 3 files.
+2. Trace the **Critical Rendering Path** from receiving `unit1.html` to painting pixels on screen.
+
+**Step-by-Step Solution:**
+1. **HTTP/1.0 vs. HTTP/1.1 Keep-Alive:**
+   - Under **HTTP/1.0**, each file (`unit1.html`, `style.css`, `app.js`) requires a separate TCP 3-way handshake (`SYN`, `SYN-ACK`, `ACK`) — $3$ round-trip handshakes.
+   - Under **HTTP/1.1** (`Connection: keep-alive` by default), the browser opens **1 TCP connection** and reuses it for all 3 HTTP requests/responses, saving $2$ full TCP handshakes.
+2. **Critical Rendering Path:**
+   - **Step 1:** Parse HTML bytes → tokens → **DOM Tree**.
+   - **Step 2:** Parse `style.css` bytes → **CSSOM Tree** (render-blocking).
+   - **Step 3:** Combine DOM + CSSOM → **Render Tree** (excludes `display: none` nodes).
+   - **Step 4:** **Layout (Reflow)** computes exact $(x, y, \text{width}, \text{height})$ box coordinates.
+   - **Step 5:** **Paint** rasterizes layers and **Composites** pixels to the display.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** HTTP/1.1 Keep-Alive reuses 1 TCP socket for all 3 assets (avoiding 2 extra handshakes), and the browser executes `HTML → DOM` + `CSS → CSSOM` → `Render Tree` → `Layout` → `Paint`.
+</div>
+</example>
+

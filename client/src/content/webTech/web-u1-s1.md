@@ -339,3 +339,110 @@ Flipkart).
 - **Omitting <!DOCTYPE html> triggering Quirks Mode in modern browsers.**
 - **Missing charset='UTF-8' causing character encoding glitches.**
 
+---
+
+<example level="easy" title="Easy: Distinguishing Internet vs. WWW & Valid HTML5 Document Skeleton">
+**Question:**
+A student claims: *"The Internet and the World Wide Web are the same thing, and `<!DOCTYPE html>` is optional in modern browsers."*
+1. Identify the two conceptual errors in the claim.
+2. Write a minimal valid HTML5 page skeleton with `UTF-8` encoding and responsive viewport support.
+
+**Step-by-Step Solution:**
+1. **Conceptual Corrections:**
+   - **Internet vs. WWW:** The **Internet** is the global physical network of interconnected hardware (routers, fiber-optic cables, servers) operating on **TCP/IP**. The **World Wide Web (WWW)** is an application-layer information service running *on top of* the Internet using **HTTP/HTTPS**, **URLs**, and **HTML**.
+   - **`<!DOCTYPE html>`:** It is **not** optional; omitting it forces browsers into **Quirks Mode**, breaking modern CSS box-model and layout rendering.
+2. **Valid HTML5 Skeleton:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1 Demo</title>
+</head>
+<body>
+  <main>
+    <h1>Internet &amp; WWW</h1>
+    <p>HTML5 Standards Mode enabled.</p>
+  </main>
+</body>
+</html>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Internet = TCP/IP physical network; WWW = HTTP/HTML service over it; `<!DOCTYPE html>` prevents Quirks Mode and enables HTML5 Standards Mode.
+</div>
+</example>
+
+<example level="medium" title="Medium: Classifying Web 1.0, Web 2.0, and Web 3.0 Architectures">
+**Question:**
+Classify the following three web applications into **Web 1.0**, **Web 2.0**, or **Web 3.0**, and justify each classification based on interaction mode and underlying technologies:
+- **App A:** A university department's static HTML notice board updated once a semester via FTP.
+- **App B:** A collaborative student forum where users post questions, upvote answers, and receive live updates via AJAX/REST APIs.
+- **App C:** An AI-assisted academic portal using Schema.org RDF/JSON-LD knowledge graphs to link courses, prerequisites, and decentralized credentials.
+
+**Step-by-Step Solution:**
+1. **App A → Web 1.0 (Read-Only Web):**
+   - *Interaction Mode:* One-way passive consumption; visitors only read static HTML pages without contributing content.
+   - *Core Tech:* Static HTML files served over HTTP without client-side interactivity or user-generated databases.
+2. **App B → Web 2.0 (Social / Read-Write Web):**
+   - *Interaction Mode:* Two-way participatory platform supporting User-Generated Content (UGC).
+   - *Core Tech:* JavaScript, AJAX/Fetch, JSON REST APIs, and dynamic backend databases.
+3. **App C → Web 3.0 (Semantic / Intelligent Web):**
+   - *Interaction Mode:* Read-Write-Execute with machine-understandable metadata.
+   - *Core Tech:* Semantic Web standards (RDF, JSON-LD, Linked Data) and AI-driven reasoning.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** App A = Web 1.0 (Static/Read-Only), App B = Web 2.0 (Interactive/Read-Write UGC), App C = Web 3.0 (Semantic/Intelligent Read-Write-Execute).
+</div>
+</example>
+
+<example level="hard" title="Hard: Designing a Semantic HTML5 Page & Tracing Client–Server Data Flow">
+**Question:**
+A B.Tech college portal serves `/api/notices` from a Node.js + MySQL backend behind Nginx.
+1. Trace the exact 4-step request–response path when a browser loads the page and fetches notices.
+2. Write clean semantic HTML5 + JavaScript (`fetch`) code that renders the fetched JSON array `[{ "id": 1, "title": "Exam Schedule" }]` safely into a `<ul>` without XSS risk.
+
+**Step-by-Step Solution:**
+1. **Client–Server Trace:**
+   - **Step 1:** Browser resolves the domain via **DNS** to the server IP and opens a **TCP/TLS** connection (Port 443).
+   - **Step 2:** Browser sends an `HTTP GET /` request; **Nginx** serves the static HTML5 shell (`200 OK`).
+   - **Step 3:** Browser executes JS, sending an asynchronous `HTTP GET /api/notices` request; Nginx reverse-proxies it to **Node.js**, which queries **MySQL**.
+   - **Step 4:** Node.js returns `200 OK` with `Content-Type: application/json`, and JS updates the DOM.
+2. **Safe Semantic HTML5 + JS Implementation:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Notices</title>
+</head>
+<body>
+  <main>
+    <h1>Latest Notices</h1>
+    <ul id="noticeList"></ul>
+  </main>
+  <script>
+    async function loadNotices() {
+      const res = await fetch('/api/notices');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const notices = await res.json();
+      const list = document.getElementById('noticeList');
+      notices.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.title; // Prevents XSS vs innerHTML
+        list.appendChild(li);
+      });
+    }
+    loadNotices().catch(console.error);
+  </script>
+</body>
+</html>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Using `document.createElement('li')` with `textContent` safely renders dynamic JSON from the Node.js/MySQL backend while preventing HTML/script injection.
+</div>
+</example>
+

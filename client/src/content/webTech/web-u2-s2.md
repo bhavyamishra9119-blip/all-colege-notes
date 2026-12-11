@@ -210,3 +210,90 @@ Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 - **Placing text directly inside <ul> or <ol> without wrapping inside <li>.**
 - **Nesting lists improperly without placing child <ul> inside a parent <li>.**
 
+---
+
+<example level="easy" title="Easy: Paired vs. Empty Tags & HTML Whitespace Collapsing">
+**Question:**
+1. Predict how a browser renders the following HTML inside `<body>`:
+```html
+<p>Hello     HTML
+World</p>
+```
+2. How do you force a line break between `Hello` and `World` without creating a second `<p>` paragraph?
+
+**Step-by-Step Solution:**
+1. **Whitespace Collapsing:** HTML collapses multiple consecutive spaces and line breaks (Enter keystrokes) into a **single space**. Therefore, the browser renders: `Hello HTML World` on one line.
+2. **Forcing a Line Break:** Insert the empty (void) `<br>` tag:
+```html
+<p>Hello<br>World</p>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Consecutive spaces/newlines collapse into one space (`Hello HTML World`); use the void `<br>` tag to force a line break inside a paragraph.
+</div>
+</example>
+
+<example level="medium" title="Medium: Building a Valid Nested Ordered & Unordered List">
+**Question:**
+Write valid HTML to render a two-level syllabus outline where:
+- The outer list uses **uppercase Roman numerals** starting at **`III`** (`III`, `IV`).
+- Item `III` ("Web Basics") contains a nested **square-bulleted** unordered list (`HTML`, `CSS`).
+- Item `IV` is "Scripting".
+
+**Step-by-Step Solution:**
+1. Use `<ol type="I" start="3">` for the outer ordered list (`type="I"` = Roman numerals, `start="3"` begins at `III`).
+2. Place the nested `<ul type="square">` **inside** the first `<li>...</li>` (never directly inside `<ol>`).
+```html
+<ol type="I" start="3">
+  <li>Web Basics
+    <ul type="square">
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </li>
+  <li>Scripting</li>
+</ol>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `<ol type="I" start="3">` starts at `III`, and the child `<ul type="square">` is nested cleanly inside the parent `<li>` element.
+</div>
+</example>
+
+<example level="hard" title="Hard: Creating a Complete Glossary with Definition Lists (<dl>) & Document Metadata">
+**Question:**
+Create a complete, valid HTML5 document titled `"Unit 2 Glossary"` that:
+1. Sets `UTF-8` encoding inside `<head>`.
+2. Uses a `<dl>` definition list to define **HTML**, **DOM**, and **Void Tag** with `<dt>` and `<dd>`.
+3. Separates the header from the glossary with a horizontal rule (`<hr>`).
+
+**Step-by-Step Solution:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unit 2 Glossary</title>
+</head>
+<body>
+  <h1>Web Technology Glossary</h1>
+  <hr>
+  <dl>
+    <dt><strong>HTML</strong></dt>
+    <dd>HyperText Markup Language used to structure webpage content.</dd>
+
+    <dt><strong>DOM</strong></dt>
+    <dd>Document Object Model representing HTML elements as a tree.</dd>
+
+    <dt><strong>Void Tag</strong></dt>
+    <dd>A self-contained HTML tag with no closing tag, such as &lt;br&gt; or &lt;img&gt;.</dd>
+  </dl>
+</body>
+</html>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Valid HTML5 document with `<meta charset="UTF-8">`, `<title>`, `<hr>`, and a `<dl>` pairing `<dt>` terms with `<dd>` descriptions (using `&lt;`/`&gt;` entities for literal tag display).
+</div>
+</example>
+

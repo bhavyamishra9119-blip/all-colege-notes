@@ -279,3 +279,69 @@ Drones, Warehouse Robots
 > - **Believing that the Turing Test requires physical embodiment (it is strictly text-terminal based to prevent visual bias).**
 > - **Confusing Artificial General Intelligence (AGI) with Narrow/Weak AI.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Identifying SAE Driving Autonomy Levels & AI Domains">
+**Question:**
+Match each real-world system to its primary **AI Domain(s)** and, where applicable, its **SAE Driving Autonomy Level (0–5)**:
+1. A smartphone voice assistant that sets an alarm when you say *"Hey Siri, set an alarm for 6 AM."*
+2. A highway car feature that controls steering and acceleration simultaneously, but requires the driver to keep hands ready and monitor the road at all times.
+3. A bank system that blocks a suspicious ₹85,000 card swipe in 12 milliseconds.
+
+**Step-by-Step Solution:**
+1. **Smartphone Voice Assistant:** Uses **Wake-Word Detection**, **ASR (Automatic Speech Recognition)**, **NLU (Intent/Entity Extraction)**, **NLG**, and **TTS** (all within **NLP & Speech AI**).
+2. **Highway Steering + Acceleration with Human Supervision:** Controls both lateral (steering) and longitudinal (acceleration) motion simultaneously while requiring continuous human monitoring $\rightarrow$ **SAE Level 2 (Partial Automation)**, powered by **Computer Vision & Sensor Fusion**.
+3. **Bank Card Fraud Blocker:** Evaluates transaction amount, merchant, and location in milliseconds $\rightarrow$ **Machine Learning (Anomaly Detection)** in **Finance**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) NLP/ASR/NLU/TTS; (2) SAE Level 2 Partial Automation (CV + Sensor Fusion); (3) ML Anomaly Detection (Finance).
+</div>
+</example>
+
+<example level="medium" title="Medium: End-to-End Chatbot NLU Intent & Entity Parsing">
+**Question:**
+A university campus chatbot receives the following student query:
+> *"Book a shuttle bus from Main Gate to Hostel Block C at 8:30 PM today."*
+
+Identify the **Chatbot Generation** required if the user also says *"Make it 9 PM instead"* in the next turn, and construct the **JSON NLU output** (`intent`, `entities`, `action`) for the first message.
+
+**Step-by-Step Solution:**
+1. **Chatbot Generation:** Because the bot must handle multi-turn context (`"Make it 9 PM instead"` refers back to the previous shuttle booking), a **Rule-Based Menu Bot** is insufficient; an **AI/NLP-Powered (Intent + Dialog Management)** or **Generative AI** chatbot is required.
+2. **NLU Parsing of Turn 1:**
+   - **Intent:** `BOOK_SHUTTLE_BUS`
+   - **Entities:**
+     - `origin`: `"Main Gate"`
+     - `destination`: `"Hostel Block C"`
+     - `time`: `"20:30"` (`8:30 PM`)
+     - `date`: `"TODAY"`
+   - **Action Triggered:** Query Campus Transit API for available shuttles matching route and time, and store booking context in session state for follow-up turns.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Requires **AI/NLP-Powered Chatbot** with Dialog Management; NLU extracts `intent = BOOK_SHUTTLE_BUS` and 4 entities (`origin`, `destination`, `time`, `date`).
+</div>
+</example>
+
+<example level="hard" title="Hard: Smart City Precision-Irrigation & Traffic-Signal Savings Calculation">
+**Question:**
+**(a) Agriculture:** A 50-hectare farm uses $12{,}000\text{ m}^3$ of water per month under fixed timer irrigation. After deploying IoT soil-moisture sensors + ML precision irrigation, water consumption drops by $35\%$. How much water (in $\text{m}^3$) is saved over a 4-month growing season?
+**(b) Smart Cities:** An intersection handles $1{,}800$ vehicles/hour during peak hours. Fixed traffic signals cause an average delay of $50\text{ seconds/vehicle}$. An AI Computer-Vision adaptive signal reduces average delay by $28\%$. Calculate the total vehicle-hours saved per peak hour across the intersection.
+
+**Step-by-Step Solution:**
+1. **Part (a) — Precision Irrigation Water Savings:**
+   - Monthly water saved $= 12{,}000 \times 0.35 = 4{,}200\text{ m}^3/\text{month}$.
+   - Over a $4$-month season:
+     $$\text{Total Water Saved} = 4{,}200 \times 4 = 16{,}800\text{ m}^3$$
+2. **Part (b) — Adaptive Traffic Signal Time Savings:**
+   - Time saved per vehicle $= 50\text{ s} \times 0.28 = 14\text{ seconds/vehicle}$.
+   - Total seconds saved across $1{,}800$ vehicles in one peak hour:
+     $$\text{Total Seconds Saved} = 1{,}800 \times 14 = 25{,}200\text{ seconds}$$
+   - Convert seconds to hours ($1\text{ hour} = 3{,}600\text{ seconds}$):
+     $$\text{Vehicle-Hours Saved} = \frac{25{,}200}{3{,}600} = 7\text{ vehicle-hours per peak hour}$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (a) $16{,}800\text{ m}^3$ water saved over 4 months; (b) $7\text{ vehicle-hours}$ saved per peak hour.
+</div>
+</example>
+

@@ -310,3 +310,82 @@ Fundamentals of
 > - **Designing an inadmissible heuristic in A* search (causes sub-optimal path selection).**
 > - **Failing to maintain a visited/explored set in graph search, leading to infinite loops in cyclic state spaces.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Formulating the 5 Components of a State-Space Search Problem">
+**Question:**
+Formulate the **8-Puzzle** problem (sliding tiles $1\text{–}8$ and one blank space on a $3 \times 3$ grid to reach a sorted target configuration) using the **5 formal components of a Search Problem**.
+
+**Step-by-Step Solution:**
+1. **Initial State ($S_0$):** Any given starting $3 \times 3$ arrangement of tiles $\{1, 2, \dots, 8, \text{Blank}\}$.
+2. **Actions / Operators:** Slide the blank tile `Up`, `Down`, `Left`, or `Right` (subject to grid boundaries).
+3. **Transition Model (Successor Function):** Given state $s$ and legal action $a$, returns the new $3 \times 3$ board configuration $s'$ with the blank swapped with the adjacent tile.
+4. **Goal Test:** Checks whether the current board matches the target sorted grid (e.g., `1 2 3 / 4 5 6 / 7 8 Blank`).
+5. **Path Cost ($g(n)$):** Each single tile slide has step cost $= 1$, so $g(n)$ equals the total number of moves from $S_0$ to node $n$.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** 8-Puzzle formally defined via Initial State ($3\times 3$ grid), Actions (Blank Up/Down/Left/Right), Transition Model (tile swap), Goal Test (target grid), and Path Cost ($1$ per move).
+</div>
+</example>
+
+<example level="medium" title="Medium: Step-by-Step BFS vs. DFS Traversal Trace on a Graph">
+**Question:**
+Consider a directed tree with root `S` and edges: `S -> A`, `S -> B`, `A -> C`, `A -> D`, `B -> E`, `B -> F`, `D -> G` (children ordered alphabetically). Start state = `S`, Goal state = `E`.
+Trace the exact **node expansion order** and **path returned** for:
+1. **Breadth-First Search (BFS)** using a FIFO Queue
+2. **Depth-First Search (DFS)** using a LIFO Stack (pushing right-to-left so left child `A` is popped first)
+
+**Step-by-Step Solution:**
+1. **BFS Trace (FIFO Queue):**
+   - Init Queue: `[S]`
+   - Pop `S` (not goal) $\rightarrow$ Enqueue `A, B`. Queue: `[A, B]`
+   - Pop `A` (not goal) $\rightarrow$ Enqueue `C, D`. Queue: `[B, C, D]`
+   - Pop `B` (not goal) $\rightarrow$ Enqueue `E, F`. Queue: `[C, D, E, F]`
+   - Pop `C` (leaf) $\rightarrow$ Queue: `[D, E, F]`
+   - Pop `D` (not goal) $\rightarrow$ Enqueue `G`. Queue: `[E, F, G]`
+   - Pop `E` $\rightarrow$ **Goal!**
+   - *BFS Expansion Order:* `S -> A -> B -> C -> D -> E`
+   - *Path Found:* `S -> B -> E` (depth $2$, optimal).
+2. **DFS Trace (LIFO Stack):**
+   - Init Stack: `[S]`
+   - Pop `S` $\rightarrow$ Push `B`, then `A` (top = `A`). Stack: `[B, A]`
+   - Pop `A` $\rightarrow$ Push `D`, then `C` (top = `C`). Stack: `[B, D, C]`
+   - Pop `C` (leaf) $\rightarrow$ Stack: `[B, D]`
+   - Pop `D` $\rightarrow$ Push `G`. Stack: `[B, G]`
+   - Pop `G` (leaf) $\rightarrow$ Stack: `[B]`
+   - Pop `B` $\rightarrow$ Push `F`, then `E` (top = `E`). Stack: `[F, E]`
+   - Pop `E` $\rightarrow$ **Goal!**
+   - *DFS Expansion Order:* `S -> A -> C -> D -> G -> B -> E`
+   - *Path Found:* `S -> B -> E`.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** BFS visits `S, A, B, C, D, E` (6 nodes); DFS visits `S, A, C, D, G, B, E` (7 nodes). Both find `S -> B -> E`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Comparing BFS vs. DFS Time & Memory Complexity at Scale">
+**Question:**
+A state-space search tree has a uniform branching factor $b = 4$, shallowest goal depth $d = 6$, and maximum tree depth $m = 15$. Suppose each node in memory occupies $512\text{ bytes}$.
+1. Compute the worst-case number of nodes stored in memory by **BFS** ($b^d$) and its RAM requirement in **Megabytes (MB)** ($1\text{ MB} = 1024^2\text{ bytes}$).
+2. Compute the worst-case number of nodes stored in memory by **DFS** ($b \cdot m$) and its RAM requirement in **Kilobytes (KB)** ($1\text{ KB} = 1024\text{ bytes}$).
+3. Why is BFS still preferred when step costs are uniform and $d$ is small?
+
+**Step-by-Step Solution:**
+1. **BFS Space Complexity ($O(b^d)$):**
+   - Nodes at depth $d = 6$: $4^6 = 4{,}096$ nodes (and total tree up to depth 6 is $\frac{4^7 - 1}{3} = 5{,}461$ nodes; using standard $b^d = 4{,}096$ frontier nodes):
+   - $\text{RAM}_{\text{BFS}} = 4{,}096 \times 512\text{ bytes} = 2{,}097{,}152\text{ bytes}$.
+   - In MB: $\frac{2{,}097{,}152}{1{,}048{,}576} = 2.0\text{ MB}$ (and if $d = 12$, $4^{12} \times 512\text{ B} = 8\text{ GB}$!).
+2. **DFS Space Complexity ($O(b \cdot m)$):**
+   - Max nodes in memory $= b \cdot m = 4 \times 15 = 60\text{ nodes}$.
+   - $\text{RAM}_{\text{DFS}} = 60 \times 512\text{ bytes} = 30{,}720\text{ bytes}$.
+   - In KB: $\frac{30{,}720}{1{,}024} = 30\text{ KB}$.
+3. **Why BFS is Preferred for Shallow Goals:**
+   - BFS is **complete** and **optimal** for uniform step costs, whereas DFS can get trapped in an infinite/deep branch of depth $m = 15$ and return a non-optimal path.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** BFS frontier $= 4{,}096$ nodes ($2.0\text{ MB}$); DFS stack $= 60$ nodes ($30\text{ KB}$). BFS guarantees completeness and shortest-path optimality.
+</div>
+</example>
+

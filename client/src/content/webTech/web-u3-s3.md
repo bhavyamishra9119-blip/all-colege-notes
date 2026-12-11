@@ -208,3 +208,89 @@ ctx.fillText('Canvas 2D API', 150, 105);
 - **Setting canvas width/height via CSS instead of HTML attributes (causes distortion).**
 - **Forgetting ctx.beginPath() before drawing new paths causing bleed.**
 
+---
+
+<example level="easy" title="Easy: HTML5 Canvas Coordinate System & Default Dimensions">
+**Question:**
+1. If you write `<canvas id="c"></canvas>` without `width` or `height` attributes, what are its default pixel dimensions?
+2. Where is the origin `(0, 0)` located, and in which direction do $+X$ and $+Y$ increase?
+3. Why should you set `width="400" height="200"` as HTML attributes instead of CSS `style="width:400px; height:200px;"`?
+
+**Step-by-Step Solution:**
+1. **Default Size:** $300\text{ px} \times 150\text{ px}$.
+2. **Coordinate System:** `(0, 0)` is at the **top-left corner**; $+X$ increases **rightward** and $+Y$ increases **downward**.
+3. **HTML Attributes vs. CSS:** CSS scales the $300 \times 150$ bitmap like a stretched image (causing blurriness/distortion), whereas HTML `width`/`height` attributes set the actual internal pixel buffer resolution.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Default = `300 × 150` px; origin `(0, 0)` = top-left ($+X$ right, $+Y$ down); always set canvas size via HTML `width`/`height` attributes to prevent bitmap stretching.
+</div>
+</example>
+
+<example level="medium" title="Medium: Adding WebVTT Subtitles to HTML5 <video> & Drawing Canvas Paths">
+**Question:**
+1. Add English WebVTT subtitles (`captions_en.vtt`) to an HTML5 `<video>` player.
+2. Draw a **green triangle** on a $300 \times 200$ `<canvas>` with vertices $(50, 150)$, $(150, 40)$, and $(250, 150)$, without bleeding into any previous path.
+
+**Step-by-Step Solution:**
+1. **Video with `<track>` Subtitles:**
+```html
+<video width="480" height="270" controls>
+  <source src="lecture.mp4" type="video/mp4">
+  <track src="captions_en.vtt" kind="subtitles" srclang="en" label="English" default>
+</video>
+```
+2. **Canvas Triangle:**
+```javascript
+const ctx = document.getElementById('triCanvas').getContext('2d');
+ctx.beginPath();          // Prevents path bleed
+ctx.moveTo(50, 150);
+ctx.lineTo(150, 40);
+ctx.lineTo(250, 150);
+ctx.closePath();
+ctx.fillStyle = '#16a34a';
+ctx.fill();
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `<track kind="subtitles" srclang="en">` attaches WebVTT captions, and `beginPath() → moveTo() → lineTo() → closePath() → fill()` draws an isolated green triangle.
+</div>
+</example>
+
+<example level="hard" title="Hard: Drawing a Composite Traffic Light on HTML5 Canvas">
+**Question:**
+Using a $120 \times 280$ `<canvas id="signal">`, write JavaScript using the 2D Context API to draw:
+- A dark gray housing rectangle at $(20, 20)$ of width $80$ and height $240$.
+- Three vertically stacked circles of radius $28$ centered at $x = 60$ and $y \in \{70, 140, 210\}$ colored Red (`#ef4444`), Amber (`#f59e0b`), and Green (`#22c55e`).
+Explain why `ctx.beginPath()` must be called before **each** circle.
+
+**Step-by-Step Solution:**
+- Calling `ctx.beginPath()` before each `ctx.arc(...)` clears the previous subpath. Without it, `ctx.fill()` would re-fill earlier circles with the newest `fillStyle` (turning all three lights green!).
+```html
+<canvas id="signal" width="120" height="280"></canvas>
+<script>
+  const ctx = document.getElementById('signal').getContext('2d');
+
+  // Housing rectangle
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(20, 20, 80, 240);
+
+  const lights = [
+    { y: 70,  color: '#ef4444' },
+    { y: 140, color: '#f59e0b' },
+    { y: 210, color: '#22c55e' }
+  ];
+
+  lights.forEach(({ y, color }) => {
+    ctx.beginPath();
+    ctx.arc(60, y, 28, 0, 2 * Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+  });
+</script>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Calling `ctx.beginPath()` inside the loop isolates each `arc(60, y, 28, 0, 2*Math.PI)` so Red, Amber, and Green circles do not overwrite each other.
+</div>
+</example>
+

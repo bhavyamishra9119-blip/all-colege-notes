@@ -333,3 +333,100 @@ main { display: flex; gap: 10px; } article { flex: 3; } aside { flex: 1; backgro
 - **Using multiple <main> elements on a single page.**
 - **Using <section> or <article> purely as styling wrappers instead of <div>.**
 
+---
+
+<example level="easy" title="Easy: Replacing HTML4 'Div Soup' with HTML5 Semantic Tags">
+**Question:**
+Refactor the following HTML4 "div soup" into semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`):
+```html
+<div id="top"><h1>My Blog</h1></div>
+<div id="menu"><a href="/">Home</a></div>
+<div id="body"><p>Main article text...</p></div>
+<div id="sidebar"><p>Recent Posts</p></div>
+<div id="bottom"><p>&copy; 2026</p></div>
+```
+
+**Step-by-Step Solution:**
+- `<div id="top">` → `<header>`
+- `<div id="menu">` → `<nav>`
+- `<div id="body">` → `<main>` (or `<main><article>...</article></main>`)
+- `<div id="sidebar">` → `<aside>`
+- `<div id="bottom">` → `<footer>`
+
+```html
+<header><h1>My Blog</h1></header>
+<nav><a href="/">Home</a></nav>
+<main>
+  <article><p>Main article text...</p></article>
+  <aside><p>Recent Posts</p></aside>
+</main>
+<footer><p>&copy; 2026</p></footer>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Replaced generic `<div>` IDs with `<header>`, `<nav>`, `<main>`, `<article>`, `<aside>`, and `<footer>` for SEO and screen-reader accessibility.
+</div>
+</example>
+
+<example level="medium" title="Medium: Overcoming HTML4 Limitations Using HTML5 Native Features">
+**Question:**
+For each HTML4 limitation below, name the exact HTML5 feature that solves it and state one measurable technical benefit:
+1. Playing video/audio required Adobe Flash plugins.
+2. Client-side storage was limited to $4\text{ KB}$ HTTP Cookies.
+3. Form inputs like email and date required manual JavaScript regex/calendar widgets.
+
+**Step-by-Step Solution:**
+1. **Multimedia:** HTML5 introduces native `<video>` and `<audio>` tags. **Benefit:** Zero plugin security risks, lower battery drain, and native mobile playback.
+2. **Client Storage:** HTML5 introduces `localStorage` ($5\text{–}10\text{ MB}$) and `sessionStorage` ($5\text{ MB}$). **Benefit:** Much larger capacity and **never sent automatically in HTTP headers**, eliminating network overhead.
+3. **Smart Forms:** HTML5 introduces `type="email"`, `type="date"`, `required`, and `pattern`. **Benefit:** Native browser validation and context-aware mobile keyboards with zero extra JS.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** HTML5 replaces Flash with `<audio>`/`<video>`, 4 KB cookies with 5–10 MB Web Storage (zero HTTP overhead), and manual JS checks with native HTML5 form validation.
+</div>
+</example>
+
+<example level="hard" title="Hard: Designing an Accessible HTML5 Page & Choosing Storage Mechanisms">
+**Question:**
+A university portal needs to store three pieces of data on the client:
+- **Item 1:** User's preferred UI theme (`"dark"`), which must persist across browser restarts.
+- **Item 2:** Current step (`"step_2"`) of a multi-step scholarship form, which must reset if the user closes the tab.
+- **Item 3:** An authentication session ID (`sid=abc123`) that the server must receive automatically on every HTTP request.
+
+Choose the right storage mechanism for each item and write the JavaScript/HTML5 snippet for Items 1 and 2 inside a valid semantic `<main>` layout (only one `<main>`!).
+
+**Step-by-Step Solution:**
+1. **Storage Selection:**
+   - **Item 1 → `localStorage`** (permanent across browser restarts, not sent in HTTP headers).
+   - **Item 2 → `sessionStorage`** (tab-scoped, automatically wiped when the tab closes).
+   - **Item 3 → HTTP Cookie** (`HttpOnly; Secure`; automatically attached to every HTTP request).
+2. **Implementation:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal</title>
+</head>
+<body>
+  <header><h1>Student Portal</h1></header>
+  <main>
+    <section>
+      <h2>Preferences &amp; Form State</h2>
+      <p id="status"></p>
+    </section>
+  </main>
+  <script>
+    localStorage.setItem('uiTheme', 'dark');
+    sessionStorage.setItem('formStep', 'step_2');
+    document.getElementById('status').textContent =
+      `Theme: ${localStorage.getItem('uiTheme')} | Step: ${sessionStorage.getItem('formStep')}`;
+  </script>
+</body>
+</html>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Item 1 = `localStorage`, Item 2 = `sessionStorage`, Item 3 = HTTP Cookie (`HttpOnly; Secure`), rendered inside a single semantic `<main>` element.
+</div>
+</example>
+

@@ -268,3 +268,156 @@ Binary Search: Key 25 found at index 3 (O(log n))
 - **Integer overflow in mid calculation (use low + (high-low)/2).**
 - **Attempting binary search on unsorted data.**
 
+
+
+---
+
+<example level="easy" title="Easy: Manual String Length & Null Terminator Verification">
+**Question:**
+Write a C program that initializes `char word[] = "HELLO";`, computes its length manually without `<string.h>` by scanning until `'\0'`, and prints both the manual length and `sizeof(word)`.
+
+**Step-by-Step Solution:**
+1. `"HELLO"` has 5 visible characters plus 1 null terminator `'\0'` at index 5.
+2. Scanning `while (word[len] != '\0') len++;` stops at index `5`, so `len = 5`.
+3. `sizeof(word)` includes `'\0'`, returning `6` bytes.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char word[] = "HELLO";
+    int len = 0;
+    while (word[len] != '\0') {
+        len++;
+    }
+    printf("String = \"%s\", Manual strlen = %d, sizeof = %zu bytes\n",
+           word, len, sizeof(word));
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+String = "HELLO", Manual strlen = 5, sizeof = 6 bytes
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Manual strlen = 5, sizeof = 6 bytes`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Selection Sort with Exact Swap Counter">
+**Question:**
+Implement **Selection Sort** in C on `{50, 20, 40, 10, 30}` and count the exact number of swaps performed (verifying Selection Sort's $\le n - 1$ swap bound).
+
+**Step-by-Step Solution:**
+1. Pass `i=0`: min is `10` at index 3 $\to$ swap `50` and `10` (swaps=1): `{10, 20, 40, 50, 30}`.
+2. Pass `i=1`: min is `20` at index 1 $\to$ `minIdx == i`, no swap.
+3. Pass `i=2`: min is `30` at index 4 $\to$ swap `40` and `30` (swaps=2): `{10, 20, 30, 50, 40}`.
+4. Pass `i=3`: min is `40` at index 4 $\to$ swap `50` and `40` (swaps=3): `{10, 20, 30, 40, 50}`.
+5. Total swaps = `3` ($\le 5 - 1 = 4$).
+
+```c
+#include <stdio.h>
+
+int selectionSort(int a[], int n) {
+    int swaps = 0;
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] < a[minIdx]) minIdx = j;
+        }
+        if (minIdx != i) {
+            int tmp = a[i];
+            a[i] = a[minIdx];
+            a[minIdx] = tmp;
+            swaps++;
+        }
+    }
+    return swaps;
+}
+
+int main(void) {
+    int a[] = {50, 20, 40, 10, 30};
+    int n = 5;
+    int swaps = selectionSort(a, n);
+
+    printf("Sorted: ");
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\nTotal swaps = %d\n", swaps);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Sorted: 10 20 30 40 50 
+Total swaps = 3
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Sorted array is `10 20 30 40 50` using only `3` swaps.
+</div>
+</example>
+
+<example level="hard" title="Hard: Insertion Sort & In-Place String Reversal">
+**Question:**
+Write a C program that:
+1. Sorts `{12, 11, 13, 5, 6}` using **Insertion Sort** and prints the array.
+2. Reverses the mutable string `char s[] = "BTECH";` in place using two indices (`left` and `right`).
+
+**Step-by-Step Solution:**
+1. Insertion Sort shifts larger elements right and inserts each `key = a[i]` into its sorted prefix: `{5, 6, 11, 12, 13}`.
+2. In-place reversal swaps `s[0] <-> s[4]` (`'B' <-> 'H'`), `s[1] <-> s[3]` (`'T' <-> 'C'`), leaving `'E'` at index 2 $\to$ `"HCETB"`.
+
+```c
+#include <stdio.h>
+
+void insertionSort(int a[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = a[i], j = i - 1;
+        while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}
+
+void reverseStr(char s[]) {
+    int l = 0, r = 0;
+    while (s[r] != '\0') r++;
+    r--;
+    while (l < r) {
+        char tmp = s[l];
+        s[l] = s[r];
+        s[r] = tmp;
+        l++;
+        r--;
+    }
+}
+
+int main(void) {
+    int a[] = {12, 11, 13, 5, 6};
+    insertionSort(a, 5);
+    printf("Insertion Sorted: ");
+    for (int i = 0; i < 5; i++) printf("%d ", a[i]);
+    printf("\n");
+
+    char s[] = "BTECH";
+    reverseStr(s);
+    printf("Reversed String: %s\n", s);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Insertion Sorted: 5 6 11 12 13 
+Reversed String: HCETB
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Insertion Sort yields `5 6 11 12 13` and `"BTECH"` reverses to `"HCETB"`.
+</div>
+</example>

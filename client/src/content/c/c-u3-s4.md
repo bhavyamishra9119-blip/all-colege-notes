@@ -249,3 +249,139 @@ After swap_by_reference: x = 20, y = 10 (Swapped!)
 - **Passing uninitialized pointers to functions.**
 - **Returning pointers to local stack variables (dangling pointer).**
 
+
+
+---
+
+<example level="easy" title="Easy: Returning Multiple Results via Call by Reference">
+**Question:**
+Write a C function `void minMax(int a, int b, int *mn, int *mx)` that uses Call by Reference (pointers) to return both the minimum and maximum of `18` and `7` to `main()`.
+
+**Step-by-Step Solution:**
+1. Pass `&minVal` and `&maxVal` into `minMax()`.
+2. Inside `minMax`, dereference `*mn` and `*mx` to write directly to `main()`'s variables.
+
+```c
+#include <stdio.h>
+
+void minMax(int a, int b, int *mn, int *mx) {
+    if (a < b) {
+        *mn = a;
+        *mx = b;
+    } else {
+        *mn = b;
+        *mx = a;
+    }
+}
+
+int main(void) {
+    int minVal, maxVal;
+    minMax(18, 7, &minVal, &maxVal);
+    printf("Min = %d, Max = %d\n", minVal, maxVal);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Min = 7, Max = 18
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Min = 7, Max = 18`
+</div>
+</example>
+
+<example level="medium" title="Medium: Recursive Power Function x^n & Sum of Digits">
+**Question:**
+Write two recursive C functions:
+1. `long power(int x, int n)` computing $x^n$ for `x = 2, n = 5`
+2. `int sumDigits(int n)` computing the sum of digits for `n = 482`
+
+**Step-by-Step Solution:**
+1. `power(2, 5)`: Base case `n == 0` returns `1`; recursive step `2 * power(2, 4)` $\to 2^5 = 32$.
+2. `sumDigits(482)`: Base case `n == 0` returns `0`; recursive step `(482 % 10) + sumDigits(48)` = $2 + 8 + 4 = 14$.
+
+```c
+#include <stdio.h>
+
+long power(int x, int n) {
+    if (n == 0) return 1;
+    return x * power(x, n - 1);
+}
+
+int sumDigits(int n) {
+    if (n == 0) return 0;
+    return (n % 10) + sumDigits(n / 10);
+}
+
+int main(void) {
+    printf("2^5 = %ld\n", power(2, 5));
+    printf("Sum of digits of 482 = %d\n", sumDigits(482));
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+2^5 = 32
+Sum of digits of 482 = 14
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `2^5 = 32` and `Sum of digits of 482 = 14`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Recursive Tower of Hanoi with Move Counter">
+**Question:**
+Write a recursive C program to solve the **Tower of Hanoi** for `N = 3` disks (moving from peg `'A'` to `'C'` using auxiliary `'B'`), printing each move and verifying the total number of moves equals $2^N - 1 = 7$.
+
+**Step-by-Step Solution:**
+1. Base case: if `n == 1`, move disk 1 directly from `src` to `dst`.
+2. Recursive case:
+   - Move `n - 1` disks from `src` to `aux` (using `dst`).
+   - Move disk `n` from `src` to `dst`.
+   - Move `n - 1` disks from `aux` to `dst` (using `src`).
+3. For $N = 3$, total moves = $2^3 - 1 = 7$.
+
+```c
+#include <stdio.h>
+
+int moves = 0;
+
+void hanoi(int n, char src, char aux, char dst) {
+    if (n == 1) {
+        moves++;
+        printf("Move %d: Disk 1 from %c -> %c\n", moves, src, dst);
+        return;
+    }
+    hanoi(n - 1, src, dst, aux);
+    moves++;
+    printf("Move %d: Disk %d from %c -> %c\n", moves, n, src, dst);
+    hanoi(n - 1, aux, src, dst);
+}
+
+int main(void) {
+    hanoi(3, 'A', 'B', 'C');
+    printf("Total moves = %d\n", moves);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Move 1: Disk 1 from A -> C
+Move 2: Disk 2 from A -> B
+Move 3: Disk 1 from C -> B
+Move 4: Disk 3 from A -> C
+Move 5: Disk 1 from B -> A
+Move 6: Disk 2 from B -> C
+Move 7: Disk 1 from A -> C
+Total moves = 7
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Tower of Hanoi for `N = 3` completes in `7` moves ($2^3 - 1$).
+</div>
+</example>

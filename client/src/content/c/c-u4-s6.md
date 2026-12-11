@@ -160,3 +160,136 @@ Read from file: Roll: 101, Name: Alice, Marks: 92.50
 - **Reading from a non-existent file in 'r' mode without NULL check.**
 - **Leaving files open causing file descriptor leaks.**
 
+
+
+---
+
+<example level="easy" title="Easy: Safe File Existence Check in Read Mode ('r')">
+**Question:**
+Write a C program that attempts to open a non-existent file `"missing_file.txt"` in `"r"` mode, checks `if (fp == NULL)` to avoid a crash, and prints a clean diagnostic message.
+
+**Step-by-Step Solution:**
+1. `"r"` mode never creates a file; if `"missing_file.txt"` does not exist, `fopen()` returns `NULL`.
+2. Passing `NULL` to `fscanf()` or `fclose()` causes a crash, so checking `if (fp == NULL)` first is mandatory.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    FILE *fp = fopen("missing_file.txt", "r");
+    if (fp == NULL) {
+        printf("Safe handling: File not found (fp == NULL).\n");
+        return 0;
+    }
+    fclose(fp);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Safe handling: File not found (fp == NULL).
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Safe handling: File not found (fp == NULL).`
+</div>
+</example>
+
+<example level="medium" title="Medium: Writing & Reading Multiple Records with fscanf() EOF Loop">
+**Question:**
+Write a C program that writes 3 integer scores `{75, 88, 92}` to `"scores.txt"` using `fprintf()`, closes the file, re-opens it in `"r"` mode, and computes the sum using `while (fscanf(fp, "%d", &val) == 1)`.
+
+**Step-by-Step Solution:**
+1. `fprintf(fp, "%d\n", ...)` writes each score on its own line.
+2. `fscanf(fp, "%d", &val)` returns `1` for each integer matched, and `EOF` (`-1`) at end-of-file.
+3. Sum = $75 + 88 + 92 = 255$.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    FILE *fp = fopen("scores.txt", "w");
+    if (fp == NULL) return 1;
+    fprintf(fp, "%d\n%d\n%d\n", 75, 88, 92);
+    fclose(fp);
+
+    fp = fopen("scores.txt", "r");
+    if (fp == NULL) return 1;
+    int val, sum = 0, count = 0;
+    while (fscanf(fp, "%d", &val) == 1) {
+        sum += val;
+        count++;
+    }
+    fclose(fp);
+
+    printf("Read %d scores, Sum = %d\n", count, sum);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Read 3 scores, Sum = 255
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Read 3 scores, Sum = 255`
+</div>
+</example>
+
+<example level="hard" title="Hard: Persisting an Array of Structures to a Text File & Computing Average">
+**Question:**
+Combine **Structures**, **Dynamic Memory (`calloc`)**, and **File I/O** in a single C program: write 2 `struct Student { int id; float gpa; }` records (`{101, 8.50}` and `{102, 9.50}`) to `"students.txt"`, read them back into a `calloc`-allocated array, compute the average GPA, and free all resources.
+
+**Step-by-Step Solution:**
+1. Write 2 records with `fprintf(fp, "%d %.2f\n", ...)`, then `fclose(fp)`.
+2. Allocate `struct Student *arr = calloc(2, sizeof(struct Student));`.
+3. Read back via `fscanf(fp, "%d %f", &arr[i].id, &arr[i].gpa) == 2`.
+4. Average GPA = $(8.50 + 9.50) / 2 = 9.00$. Free `arr` and close `fp`.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Student {
+    int id;
+    float gpa;
+};
+
+int main(void) {
+    FILE *fp = fopen("students.txt", "w");
+    if (fp == NULL) return 1;
+    fprintf(fp, "101 8.50\n102 9.50\n");
+    fclose(fp);
+
+    struct Student *arr = (struct Student *)calloc(2, sizeof(struct Student));
+    if (arr == NULL) return 1;
+
+    fp = fopen("students.txt", "r");
+    if (fp == NULL) { free(arr); return 1; }
+
+    int n = 0;
+    float sum = 0.0f;
+    while (n < 2 && fscanf(fp, "%d %f", &arr[n].id, &arr[n].gpa) == 2) {
+        sum += arr[n].gpa;
+        n++;
+    }
+    fclose(fp);
+
+    printf("Loaded %d records | Average GPA = %.2f\n", n, sum / n);
+    free(arr);
+    arr = NULL;
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Loaded 2 records | Average GPA = 9.00
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Loaded 2 records | Average GPA = 9.00` with clean `fclose()` and `free()`.
+</div>
+</example>

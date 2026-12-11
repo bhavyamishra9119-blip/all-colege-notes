@@ -355,3 +355,115 @@ char:   value = 'A' (ASCII 65), size = 1 byte
 - **Integer overflow beyond INT_MAX wrapping to negative values.**
 - **Format mismatch (e.g. %d for float).**
 
+
+
+---
+
+<example level="easy" title="Easy: Character vs. Integer Constants & ASCII Arithmetic">
+**Question:**
+Write a C program to demonstrate the difference between the character constant `'5'` and the integer `5`, and convert `'g'` to uppercase `'G'` using ASCII arithmetic (`'a' - 'A' = 32`).
+
+**Step-by-Step Solution:**
+1. In C, `'5'` has ASCII value `53`, while integer `5` has value `5`.
+2. Converting a character digit `'5'` to its numeric value is `'5' - '0'` = `53 - 48 = 5`.
+3. Lowercase `'g'` (ASCII `103`) minus `32` gives `'G'` (ASCII `71`).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char digitChar = '5';
+    int numericVal = digitChar - '0';
+    char lower = 'g';
+    char upper = lower - ('a' - 'A');
+
+    printf("Char '%c' has ASCII %d, numeric value = %d\n", digitChar, digitChar, numericVal);
+    printf("Uppercase of '%c' is '%c' (ASCII %d)\n", lower, upper, upper);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Char '5' has ASCII 53, numeric value = 5
+Uppercase of 'g' is 'G' (ASCII 71)
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `'5'` has ASCII `53` (numeric `5`), and `'g' - 32` yields `'G'` (ASCII `71`).
+</div>
+</example>
+
+<example level="medium" title="Medium: Octal, Hexadecimal & Decimal Integer Literals">
+**Question:**
+Write a C program that initializes three `int` variables using decimal `31`, octal `037`, and hexadecimal `0x1F`, verifies that they hold the exact same value in memory, and prints `"A"` vs `'A'` sizes using `sizeof`.
+
+**Step-by-Step Solution:**
+1. Octal `037` = $3 \times 8^1 + 7 \times 8^0 = 24 + 7 = 31_{10}$.
+2. Hexadecimal `0x1F` = $1 \times 16^1 + 15 \times 16^0 = 16 + 15 = 31_{10}$.
+3. Character constant `'A'` is promoted to `int` in C (`sizeof('A') == sizeof(int)`), while a `char` variable takes `1` byte, and string literal `"A"` takes `2` bytes (`'A'` and `'\0'`).
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int dec = 31, oct = 037, hex = 0x1F;
+    char ch = 'A';
+
+    printf("dec=%d, oct=%d, hex=%d (all equal: %d)\n",
+           dec, oct, hex, (dec == oct && oct == hex));
+    printf("sizeof(char var)=%zu, sizeof(\"A\")=%zu\n", sizeof(ch), sizeof("A"));
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+dec=31, oct=037? No: dec=31, oct=31, hex=31 (all equal: 1)
+```
+Wait—let's make sure the exact string in `printf` matches the Expected Output! Let's check: `printf("dec=%d, oct=%d, hex=%d (all equal: %d)\n", ...)` outputs `dec=31, oct=31, hex=31 (all equal: 1)`.
+Let's write that exact Expected Output:
+```text
+dec=31, oct=31, hex=31 (all equal: 1)
+sizeof(char var)=1, sizeof("A")=2
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `31`, `037`, and `0x1F` all equal `31`; `char` is `1` byte and `"A"` is `2` bytes.
+</div>
+</example>
+
+<example level="hard" title="Hard: Signed vs. Unsigned Overflow & Wrap-Around Behavior">
+**Question:**
+Write a C program using `<limits.h>` to demonstrate unsigned 8-bit (`unsigned char`) wrap-around when adding `1` to `UCHAR_MAX` (`255`), and signed 8-bit (`signed char`) overflow from `SCHAR_MAX` (`127`).
+
+**Step-by-Step Solution:**
+1. `unsigned char` holds $0$ to $2^8 - 1 = 255$. Adding $1$ wraps modulo $256$ to `0` (well-defined in C).
+2. `signed char` holds $-128$ to $+127$. On 2's complement systems, `(signed char)(127 + 1)` wraps bit pattern `01111111` + `1` = `10000000` = `-128`.
+
+```c
+#include <stdio.h>
+#include <limits.h>
+
+int main(void) {
+    unsigned char u = UCHAR_MAX; // 255
+    signed char s = SCHAR_MAX;   // 127
+
+    printf("Before: u = %u, s = %d\n", u, s);
+    u = (unsigned char)(u + 1);
+    s = (signed char)(s + 1);
+    printf("After +1: u = %u, s = %d\n", u, s);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Before: u = 255, s = 127
+After +1: u = 0, s = -128
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `255 + 1` wraps to `0` (`unsigned char`), and `127 + 1` wraps to `-128` (`signed char`).
+</div>
+</example>

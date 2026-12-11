@@ -275,3 +275,76 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 - **Setting font-size in fixed pixels (px) preventing user browser zoom accessibility.**
 - **Line-height under 1.2 causing cramped, unreadable text lines.**
 
+---
+
+<example level="easy" title="Easy: Expanding Shorthand Hex Colors & Validating Font Shorthand">
+**Question:**
+1. Expand the 3-digit shorthand hex color `#3A9` to its full 6-digit `#RRGGBB` equivalent.
+2. Why does the browser ignore `font: bold 18px;` in CSS? Fix it using a valid generic fallback family.
+
+**Step-by-Step Solution:**
+1. **Hex Expansion:** Each hex digit is duplicated: `#3A9` $\rightarrow$ **`#33AA99`**.
+2. **`font` Shorthand Rule:** Both **`font-size`** and **`font-family`** are strictly mandatory in the `font` shorthand; omitting `font-family` invalidates the entire rule.
+   - **Valid Fix:** `font: bold 18px/1.5 Arial, sans-serif;`
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `#3A9` = `#33AA99`; valid shorthand requires both size and family: `font: bold 18px/1.5 Arial, sans-serif;`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Computing Nested em vs. rem Font Sizes & Unitless line-height">
+**Question:**
+Given:
+```css
+html { font-size: 16px; }
+.wrapper { font-size: 1.25em; }
+.note-em { font-size: 1.5em; line-height: 1.6; }
+.note-rem { font-size: 1.5rem; }
+```
+If `.note-em` and `.note-rem` are placed inside `<div class="wrapper">`, compute the exact pixel `font-size` of `.wrapper`, `.note-em`, `.note-rem`, and the computed `line-height` of `.note-em`.
+
+**Step-by-Step Solution:**
+1. **`.wrapper` (`1.25em`):** Parent is `html` ($16\text{ px}$) $\Rightarrow 1.25 \times 16 = \mathbf{20\text{ px}}$.
+2. **`.note-em` (`1.5em`):** Compounds relative to parent `.wrapper` ($20\text{ px}$) $\Rightarrow 1.5 \times 20 = \mathbf{30\text{ px}}$.
+   - Its `line-height: 1.6` multiplies its own font size: $1.6 \times 30 = \mathbf{48\text{ px}}$.
+3. **`.note-rem` (`1.5rem`):** References root `html` ($16\text{ px}$) directly $\Rightarrow 1.5 \times 16 = \mathbf{24\text{ px}}$ (no compounding).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `.wrapper` = `20px`, `.note-em` = `30px` (`line-height` = `48px`), `.note-rem` = `24px`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Designing a Hero Banner with Layered Linear Gradient & Background Sizing">
+**Question:**
+Create a `.hero-banner` CSS rule that:
+1. Overlays a semi-transparent diagonal linear gradient (`135deg`, from `rgba(30, 64, 175, 0.85)` at `0%` to `rgba(15, 118, 110, 0.85)` at `100%`) **on top of** `campus.jpg`.
+2. Scales the image with `cover`, centers it without repeating, and includes a solid `#1e40af` fallback color.
+3. Formats the heading inside with uppercase text, `2px` letter spacing, and a subtle drop shadow.
+
+**Step-by-Step Solution:**
+```css
+.hero-banner {
+  background-color: #1e40af; /* Solid fallback */
+  background-image:
+    linear-gradient(135deg, rgba(30, 64, 175, 0.85) 0%, rgba(15, 118, 110, 0.85) 100%),
+    url("campus.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  padding: 48px 24px;
+}
+
+.hero-banner h1 {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+```
+*(Note: Comma-separated `background-image` layers stack front-to-back, so the gradient must come **before** `url("campus.jpg")`.)*
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Listing `linear-gradient(...)` before `url("campus.jpg")` in `background-image` overlays the translucent tint over the `cover`-scaled photo with `#1e40af` fallback.
+</div>
+</example>
+

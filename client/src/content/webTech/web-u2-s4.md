@@ -212,3 +212,94 @@ Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 - **Confusing rowspan (merging vertical rows) with colspan (merging horizontal columns).**
 - **Missing closing </td> or </tr> tags breaking table layout.**
 
+---
+
+<example level="easy" title="Easy: Converting Color Formats & Choosing Web Image Types">
+**Question:**
+1. Express pure **Red** and **White** in both **Hexadecimal (`#RRGGBB`)** and **RGB (`rgb(R, G, B)`)** formats.
+2. Choose the best image format (**JPEG**, **PNG**, or **SVG**) for:
+   - (a) A campus photograph
+   - (b) A transparent university logo that must scale crisply on 4K displays
+
+**Step-by-Step Solution:**
+1. **Color Representations:**
+   - **Red:** `#FF0000` and `rgb(255, 0, 0)`.
+   - **White:** `#FFFFFF` and `rgb(255, 255, 255)`.
+2. **Image Formats:**
+   - **(a) Campus photograph:** **JPEG (`.jpg`)** — lossy compression gives small file sizes for rich real-world photos.
+   - **(b) Scalable transparent logo:** **SVG (`.svg`)** — vector XML format scales infinitely without pixelation (PNG is second-best for raster transparency).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Red = `#FF0000` / `rgb(255, 0, 0)`; White = `#FFFFFF` / `rgb(255, 255, 255)`; Photo = JPEG, Scalable Logo = SVG.
+</div>
+</example>
+
+<example level="medium" title="Medium: Building an HTML Data Table with colspan and rowspan">
+**Question:**
+Write valid semantic HTML for a 3-row, 3-column semester schedule table where:
+- Row 1 header has columns `Day`, `9:00 AM`, `10:00 AM`.
+- Row 2 (`Monday`) has `Web Tech` spanning **2 columns** (`colspan="2"`).
+- Row 3 (`Tuesday`) has `DBMS` at `9:00 AM` and `Lab` at `10:00 AM`.
+
+**Step-by-Step Solution:**
+```html
+<table border="1" cellpadding="6" cellspacing="0">
+  <caption>B.Tech Timetable</caption>
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>9:00 AM</th>
+      <th>10:00 AM</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Monday</td>
+      <td colspan="2">Web Tech (Double Lecture)</td>
+    </tr>
+    <tr>
+      <td>Tuesday</td>
+      <td>DBMS</td>
+      <td>Lab</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Each `<tr>` totals 3 column slots (`Monday` = 1 + `colspan="2"` = 3 slots), wrapped in semantic `<thead>`, `<tbody>`, and `<caption>`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Designing a Client-Side Image Map & Modern Semantic Page Layout">
+**Question:**
+1. Write a client-side image map for `campus.jpg` ($600 \times 400$ px) with two clickable hotspots:
+   - A **rectangular** library region from $(20, 30)$ to $(220, 180)$ linking to `library.html`.
+   - A **circular** auditorium centered at $(450, 200)$ with radius $60$ px linking to `audi.html`.
+2. Rewrite a legacy `<table>`-based 2-column layout into modern semantic HTML5 (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`) with CSS Flexbox.
+
+**Step-by-Step Solution:**
+1. **Client-Side Image Map:**
+```html
+<img src="campus.jpg" alt="Campus Map" usemap="#campusMap" width="600" height="400">
+<map name="campusMap">
+  <area shape="rect" coords="20,30,220,180" href="library.html" alt="Library">
+  <area shape="circle" coords="450,200,60" href="audi.html" alt="Auditorium">
+</map>
+```
+2. **Modern Semantic + Flexbox Layout:**
+```html
+<header><h1>Campus Portal</h1></header>
+<div style="display: flex; gap: 16px;">
+  <nav style="width: 25%;">Menu Links</nav>
+  <main style="flex: 1;">Main Content</main>
+  <aside style="width: 20%;">Notices</aside>
+</div>
+<footer><p>&copy; 2026 College</p></footer>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `usemap="#campusMap"` binds to `<map name="campusMap">` with `rect(20,30,220,180)` and `circle(450,200,60)`, while semantic HTML5 + Flexbox replaces rigid `<table>` page layouts.
+</div>
+</example>
+

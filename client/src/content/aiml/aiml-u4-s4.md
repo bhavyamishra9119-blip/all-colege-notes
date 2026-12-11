@@ -176,3 +176,87 @@ T5 Milk, Bread, Butter, Eggs
 > - **Data leakage: Evaluating machine learning models on training data rather than an isolated test set.**
 > - **Confusing correlation with causation in feature importance.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Selecting the Right Clustering Algorithm (K-Means vs. Hierarchical vs. DBSCAN)">
+**Question:**
+Recommend the best clustering algorithm (**K-Means**, **Hierarchical**, or **DBSCAN**) for each scenario and justify your choice:
+1. Segmenting $2{,}000{,}000$ e-commerce customers into $K = 5$ spending tiers based on annual spend and visit frequency.
+2. Clustering GPS coordinates of city potholes into arbitrarily shaped road-corridor clusters while automatically ignoring isolated GPS noise points.
+3. Building a nested evolutionary taxonomy tree of $80$ plant species without knowing the number of clusters $K$ beforehand.
+
+**Step-by-Step Solution:**
+1. **$2{,}000{,}000$ customers into $K = 5$ tiers $\rightarrow$ K-Means:**
+   - *Why:* Fast and scalable on large numerical datasets when $K$ is known upfront and clusters are roughly spherical.
+2. **GPS potholes with arbitrary road shapes + noise $\rightarrow$ DBSCAN:**
+   - *Why:* Discovers non-spherical curved clusters using $(\varepsilon, \text{MinPts})$ and naturally flags isolated points as Noise/Outliers.
+3. **Nested taxonomy of $80$ species without $K$ $\rightarrow$ Hierarchical Clustering (Agglomerative):**
+   - *Why:* Produces a visual Dendrogram tree showing nested relationships at every similarity level without requiring $K$ upfront.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) K-Means; (2) DBSCAN; (3) Hierarchical Clustering.
+</div>
+</example>
+
+<example level="medium" title="Medium: Step-by-Step 1D K-Means Clustering Iteration">
+**Question:**
+Given 1D data points $X = \{2, 4, 10, 12, 20, 30\}$ and $K = 2$ with initial centroids $\mu_1 = 3$ and $\mu_2 = 15$:
+1. Perform **one Assignment Step** (assign each point to its nearest centroid).
+2. Perform **one Update Step** (recompute new centroids $\mu_1', \mu_2'$).
+3. Perform a **second Assignment Step** and check if K-Means has **converged**.
+
+**Step-by-Step Solution:**
+1. **Iteration 1 — Assignment Step** ($\mu_1 = 3, \mu_2 = 15$):
+   - $x=2$: $|2-3|=1 < |2-15|=13 \Rightarrow C_1$
+   - $x=4$: $|4-3|=1 < |4-15|=11 \Rightarrow C_1$
+   - $x=10$: $|10-3|=7 > |10-15|=5 \Rightarrow C_2$
+   - $x=12$: $|12-3|=9 > |12-15|=3 \Rightarrow C_2$
+   - $x=20$: $|20-3|=17 > |20-15|=5 \Rightarrow C_2$
+   - $x=30$: $|30-3|=27 > |30-15|=15 \Rightarrow C_2$
+   - Clusters: $C_1 = \{2, 4\}$, $C_2 = \{10, 12, 20, 30\}$.
+2. **Iteration 1 — Update Step:**
+   - $\mu_1' = \frac{2 + 4}{2} = 3.0$
+   - $\mu_2' = \frac{10 + 12 + 20 + 30}{4} = \frac{72}{4} = 18.0$
+3. **Iteration 2 — Assignment Step** ($\mu_1' = 3.0, \mu_2' = 18.0$):
+   - $x=2, 4 \Rightarrow C_1$
+   - $x=10$: $|10-3|=7 < |10-18|=8 \Rightarrow$ **moves to $C_1$!**
+   - $x=12$: $|12-3|=9 > |12-18|=6 \Rightarrow C_2$
+   - $x=20, 30 \Rightarrow C_2$
+   - New clusters: $C_1 = \{2, 4, 10\}$, $C_2 = \{12, 20, 30\}$. Since assignments changed, **not yet converged** (one more update gives $\mu_1'' = 5.33, \mu_2'' = 20.67$, after which assignments stabilize).
+
+<div class="example-answer-box">
+🎯 **Verified Result:** After Update 1: $\mu_1' = 3.0, \mu_2' = 18.0$; Iteration 2 shifts $x=10$ to $C_1$, so convergence is not yet reached.
+</div>
+</example>
+
+<example level="hard" title="Hard: Computing Support, Confidence, and Lift for Association Rules">
+**Question:**
+Using the $N = 5$ Market Basket transactions from Section 8.3:
+- `T1`: {Milk, Bread, Butter}
+- `T2`: {Milk, Bread}
+- `T3`: {Milk, Eggs}
+- `T4`: {Bread, Butter}
+- `T5`: {Milk, Bread, Butter, Eggs}
+
+Evaluate the association rule **$\{\text{Bread}\} \rightarrow \{\text{Butter}\}$** by computing its **Support**, **Confidence**, and **Lift**, and interpret whether buying Bread genuinely increases the likelihood of buying Butter.
+
+**Step-by-Step Solution:**
+1. **Count Itemset Occurrences ($N = 5$):**
+   - `Count(Bread)` $= 4$ (in T1, T2, T4, T5) $\Rightarrow \text{Support}(\text{Bread}) = \frac{4}{5} = 0.80$
+   - `Count(Butter)` $= 3$ (in T1, T4, T5) $\Rightarrow \text{Support}(\text{Butter}) = \frac{3}{5} = 0.60$
+   - `Count(Bread ∪ Butter)` $= 3$ (in T1, T4, T5)
+2. **Support:**
+   $$\text{Support}(\text{Bread} \rightarrow \text{Butter}) = \frac{3}{5} = 0.60\; (60\%)$$
+3. **Confidence:**
+   $$\text{Confidence}(\text{Bread} \rightarrow \text{Butter}) = \frac{\text{Support}(\text{Bread} \cup \text{Butter})}{\text{Support}(\text{Bread})} = \frac{0.60}{0.80} = 0.75\; (75\%)$$
+4. **Lift:**
+   $$\text{Lift}(\text{Bread} \rightarrow \text{Butter}) = \frac{\text{Confidence}(\text{Bread} \rightarrow \text{Butter})}{\text{Support}(\text{Butter})} = \frac{0.75}{0.60} = 1.25$$
+5. **Interpretation:** Since $\text{Lift} = 1.25 > 1$, there is a **positive association**—customers who buy Bread are $1.25\times$ more likely to buy Butter than a random customer.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Support $= 0.60\;(60\%)$, Confidence $= 0.75\;(75\%)$, Lift $= 1.25 > 1$ (Positive Association).
+</div>
+</example>
+

@@ -311,3 +311,125 @@ Linear traversal requires n comparisons in worst case. Space complexity is O(1) 
 - **Confusing Time Complexity (operation count) with clock-time in seconds.**
 - **Assuming faster hardware changes the Big-O complexity class.**
 
+
+
+---
+
+<example level="easy" title="Easy: Fixing a Logical Error in Average Calculation">
+**Question:**
+The following C snippet compiles without warnings, but produces a wrong result due to a logical error: `int a = 10, b = 20; float avg = a + b / 2;`. Identify the logical error, fix it, and show the corrected output.
+
+**Step-by-Step Solution:**
+1. **Logical Error:** Operator precedence evaluates `b / 2` before `+`, computing `10 + 10 = 20` instead of `(10 + 20) / 2 = 15`. Also, integer division truncates fractional parts if `a + b` is odd.
+2. **Fix:** Parenthesize `(a + b)` and divide by `2.0f` to force floating-point division.
+3. Let `a = 10, b = 21`: buggy code gives `20.00`, fixed code gives `15.50`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a = 10, b = 21;
+    float buggy_avg = a + b / 2;
+    float fixed_avg = (a + b) / 2.0f;
+
+    printf("Buggy Output = %.2f\n", buggy_avg);
+    printf("Fixed Output = %.2f\n", fixed_avg);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Buggy Output = 20.00
+Fixed Output = 15.50
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Parentheses and `2.0f` fix both precedence and integer truncation, yielding `15.50`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Dry-Run Trace of Digit Reversal">
+**Question:**
+Perform a dry run and write a C program to reverse the integer `n = 1234`, printing each iteration's state `(d, rev, n)` in a trace-table format.
+
+**Step-by-Step Solution:**
+1. Initialize `n = 1234`, `rev = 0`.
+2. Pass 1: `d = 4`, `rev = 0*10 + 4 = 4`, `n = 123`.
+3. Pass 2: `d = 3`, `rev = 4*10 + 3 = 43`, `n = 12`.
+4. Pass 3: `d = 2`, `rev = 43*10 + 2 = 432`, `n = 1`.
+5. Pass 4: `d = 1`, `rev = 432*10 + 1 = 4321`, `n = 0`. Loop terminates.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n = 1234, rev = 0, step = 1;
+    while (n > 0) {
+        int d = n % 10;
+        rev = rev * 10 + d;
+        n /= 10;
+        printf("Pass %d: d=%d, rev=%d, n=%d\n", step++, d, rev, n);
+    }
+    printf("Reversed = %d\n", rev);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Pass 1: d=4, rev=4, n=123
+Pass 2: d=3, rev=43, n=12
+Pass 3: d=2, rev=432, n=1
+Pass 4: d=1, rev=4321, n=0
+Reversed = 4321
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Reversed = 4321` after 4 iterations ($O(\log_{10} n)$ time).
+</div>
+</example>
+
+<example level="hard" title="Hard: Operation Counting & Complexity Verification ($O(\log n)$ vs $O(n^2)$)">
+**Question:**
+Write a C program that empirically counts the exact number of loop iterations executed by:
+1. A logarithmic loop `for (i = 1; i < n; i *= 2)` for `n = 64`
+2. A triangular nested loop `for (i = 0; i < m; i++) for (j = 0; j <= i; j++)` for `m = 10`
+Verify that the counts match $\lceil \log_2 n \rceil$ and $\frac{m(m+1)}{2}$.
+
+**Step-by-Step Solution:**
+1. Logarithmic loop with `n = 64`: `i` takes values `1, 2, 4, 8, 16, 32` (6 iterations). Indeed, $\log_2 64 = 6$.
+2. Triangular loop with `m = 10`: inner body runs $1 + 2 + \dots + 10 = \frac{10 \times 11}{2} = 55$ times, which is $O(m^2)$.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n = 64, log_ops = 0;
+    for (int i = 1; i < n; i *= 2) {
+        log_ops++;
+    }
+
+    int m = 10, quad_ops = 0;
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j <= i; j++) {
+            quad_ops++;
+        }
+    }
+
+    printf("O(log n) ops for n=%d: %d\n", n, log_ops);
+    printf("O(m^2) triangular ops for m=%d: %d\n", m, quad_ops);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+O(log n) ops for n=64: 6
+O(m^2) triangular ops for m=10: 55
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Logarithmic loop executes `6` times ($O(\log n)$) and triangular nested loop executes `55` times ($O(m^2)$).
+</div>
+</example>

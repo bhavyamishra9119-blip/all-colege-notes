@@ -205,3 +205,125 @@ Traversing array via pointer arithmetic:
 - **Incrementing array name directly (arr++ is illegal; arr is a constant pointer).**
 - **Subtracting pointers pointing to elements of different arrays.**
 
+
+
+---
+
+<example level="easy" title="Easy: Array-Pointer Equivalence (a[i] == *(p + i) == i[a])">
+**Question:**
+Write a C program verifying the indexing identities `a[2]`, `*(a + 2)`, `*(p + 2)`, `p[2]`, and `2[a]` for `int a[] = {5, 15, 25, 35};` and `int *p = a;`.
+
+**Step-by-Step Solution:**
+1. In C, `x[y]` is defined as `*((x) + (y))`.
+2. Therefore `a[2]`, `*(a + 2)`, `*(p + 2)`, `p[2]`, and `2[a]` (`*(2 + a)`) all evaluate to the element at index 2, which is `25`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a[] = {5, 15, 25, 35};
+    int *p = a;
+
+    printf("a[2]=%d, *(a+2)=%d, *(p+2)=%d, p[2]=%d, 2[a]=%d\n",
+           a[2], *(a + 2), *(p + 2), p[2], 2[a]);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+a[2]=25, *(a+2)=25, *(p+2)=25, p[2]=25, 2[a]=25
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** All five expressions evaluate to `25`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Pointer to Array (int (*p)[3]) vs. Array of Pointers (int *q[3])">
+**Question:**
+Write a C program demonstrating:
+1. A **Pointer to Array** `int (*p)[3]` traversing a $2 \times 3$ matrix `mat` using `*(*(p + i) + j)`.
+2. An **Array of Pointers** `const char *dept[3] = {"CSE", "ECE", "AI"};` printing each string.
+
+**Step-by-Step Solution:**
+1. `p = mat;` points to Row 0 (`int [3]`). `p + 1` advances by `3 * sizeof(int)` (12 bytes) to Row 1.
+2. `dept` holds 3 separate `const char *` pointers to string literals.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int mat[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int (*p)[3] = mat;
+
+    printf("Matrix via Pointer-to-Array:\n");
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("%d ", *(*(p + i) + j));
+        }
+        printf("\n");
+    }
+
+    const char *dept[3] = {"CSE", "ECE", "AI"};
+    printf("Array of Pointers: %s, %s, %s\n", dept[0], dept[1], dept[2]);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Matrix via Pointer-to-Array:
+1 2 3 
+4 5 6 
+Array of Pointers: CSE, ECE, AI
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `int (*p)[3]` traverses rows `{1,2,3}` and `{4,5,6}`; `dept` prints `CSE, ECE, AI`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Safe Function Returning a Pointer (Minimum Element)">
+**Question:**
+Write a C function `int *findMin(int *arr, int n)` that safely returns a pointer to the minimum element in the caller's array `{42, 17, 89, 11, 63}`, and use the returned pointer in `main()` to update that minimum element to `0`.
+
+**Step-by-Step Solution:**
+1. Returning `&arr[minIdx]` is 100% safe because `arr` lives in `main()`'s stack frame, which outlives `findMin()`.
+2. Minimum element is `11` at index `3`.
+3. Dereferencing `*minPtr = 0;` mutates `arr[3]` in `main()` directly.
+
+```c
+#include <stdio.h>
+
+int *findMin(int *arr, int n) {
+    int *minPtr = &arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] < *minPtr) minPtr = &arr[i];
+    }
+    return minPtr;
+}
+
+int main(void) {
+    int arr[] = {42, 17, 89, 11, 63};
+    int *minPtr = findMin(arr, 5);
+    printf("Min found = %d\n", *minPtr);
+    *minPtr = 0;
+
+    printf("Updated array: ");
+    for (int i = 0; i < 5; i++) printf("%d ", arr[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Min found = 11
+Updated array: 42 17 89 0 63 
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Min found = 11` and mutating `*minPtr = 0` updates `arr[3]` to `0`.
+</div>
+</example>

@@ -169,3 +169,130 @@ Call 3: auto_var = 1 | static_var = 3
 - **Applying the address-of operator (&) to a register variable.**
 - **Redefining extern variables with conflicting types across modules.**
 
+
+
+---
+
+<example level="easy" title="Easy: Default Values of Local auto vs. static Variables">
+**Question:**
+Write a C program showing that an uninitialized `static int s;` automatically defaults to `0`, and compare its persistence across 2 function calls with an `auto int a = 5;`.
+
+**Step-by-Step Solution:**
+1. `static int s;` lives in `.bss`, so it is auto-initialized to `0` once.
+2. `auto int a = 5;` is re-created on the Stack on every call, always resetting to `5`.
+
+```c
+#include <stdio.h>
+
+void testStorage(void) {
+    auto int a = 5;
+    static int s; // auto-initialized to 0
+    a += 1;
+    s += 10;
+    printf("a = %d, s = %d\n", a, s);
+}
+
+int main(void) {
+    testStorage();
+    testStorage();
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+a = 6, s = 10
+a = 6, s = 20
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `a` resets to `5` (`a = 6` each time), while `s` starts at `0` and persists (`10`, `20`).
+</div>
+</example>
+
+<example level="medium" title="Medium: Static Global (File Scope) & extern Linkage Simulation">
+**Question:**
+Write a single-file C program demonstrating `extern` forward declaration (accessing a global variable defined *below* `main()`) and `static` file-scope variable usage.
+
+**Step-by-Step Solution:**
+1. `extern int shared_config;` inside `main()` declares the variable without allocating memory; the actual definition `int shared_config = 42;` appears below `main()`.
+2. `static int file_secret = 7;` is restricted to the current `.c` file (internal linkage).
+
+```c
+#include <stdio.h>
+
+static int file_secret = 7; // Internal linkage (file scope)
+
+int main(void) {
+    extern int shared_config; // Forward declaration of global defined below
+    printf("shared_config = %d, file_secret = %d\n", shared_config, file_secret);
+    return 0;
+}
+
+int shared_config = 42; // Actual definition in .data segment
+```
+
+**Expected Output:**
+```text
+shared_config = 42, file_secret = 7
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `shared_config = 42, file_secret = 7`
+</div>
+</example>
+
+<example level="hard" title="Hard: Bottom-Up Utility Assembly (Validate + Sort + Binary Search)">
+**Question:**
+Demonstrate **Bottom-Up Modular Design** by building two reusable low-level utility functions (`bubbleSort` and `binarySearch`), then assembling them in `main()` to sort `{44, 12, 89, 23, 5}` and search for `23`.
+
+**Step-by-Step Solution:**
+1. `bubbleSort` sorts `{44, 12, 89, 23, 5}` into `{5, 12, 23, 44, 89}`.
+2. `binarySearch` locates `23` at index `2` in the sorted array.
+
+```c
+#include <stdio.h>
+
+void bubbleSort(int a[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int swapped = 0;
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+                swapped = 1;
+            }
+        }
+        if (!swapped) break;
+    }
+}
+
+int binarySearch(const int a[], int n, int key) {
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == key) return mid;
+        if (key < a[mid]) hi = mid - 1;
+        else lo = mid + 1;
+    }
+    return -1;
+}
+
+int main(void) {
+    int arr[] = {44, 12, 89, 23, 5};
+    int n = 5;
+    bubbleSort(arr, n);
+    int idx = binarySearch(arr, n, 23);
+    printf("Sorted[2] = %d, Key 23 found at index %d\n", arr[2], idx);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Sorted[2] = 23, Key 23 found at index 2
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Key 23 found at index 2` after sorting `{5, 12, 23, 44, 89}`.
+</div>
+</example>

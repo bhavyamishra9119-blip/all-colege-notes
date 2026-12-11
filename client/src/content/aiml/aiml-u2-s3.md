@@ -225,3 +225,91 @@ Fundamentals of
 > - **Designing an inadmissible heuristic in A* search (causes sub-optimal path selection).**
 > - **Failing to maintain a visited/explored set in graph search, leading to infinite loops in cyclic state spaces.**
 
+---
+
+### Graded Worked Examples
+
+<example level="easy" title="Easy: Translating English Statements into First-Order Logic (FOL)">
+**Question:**
+Convert the following three English sentences into **First-Order Predicate Logic (FOL)** using the predicates `Student(x)`, `Course(y)`, `Enrolled(x, y)`, and `Passes(x, y)`:
+1. *"Every student is enrolled in at least one course."*
+2. *"Some student passes AI."*
+3. *"Riya is a student who does not pass AI."*
+
+**Step-by-Step Solution:**
+1. *"Every student is enrolled in at least one course"*:
+   $$\forall x \, (\text{Student}(x) \rightarrow \exists y \, (\text{Course}(y) \land \text{Enrolled}(x, y)))$$
+2. *"Some student passes AI"*:
+   $$\exists x \, (\text{Student}(x) \land \text{Passes}(x, \text{AI}))$$
+3. *"Riya is a student who does not pass AI"*:
+   $$\text{Student}(\text{Riya}) \land \neg \text{Passes}(\text{Riya}, \text{AI})$$
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) $\forall x (\text{Student}(x) \rightarrow \exists y (\text{Course}(y) \land \text{Enrolled}(x, y)))$; (2) $\exists x (\text{Student}(x) \land \text{Passes}(x, \text{AI}))$; (3) $\text{Student}(\text{Riya}) \land \neg \text{Passes}(\text{Riya}, \text{AI})$.
+</div>
+</example>
+
+<example level="medium" title="Medium: Computing Most General Unifiers (MGU) in Predicate Logic">
+**Question:**
+Find the **Most General Unifier (MGU)** $\theta$ for each pair of FOL atomic expressions, or state why unification **FAILS**:
+1. $P(x, f(y))$ and $P(\text{John}, f(\text{Mary}))$
+2. $Q(x, g(x))$ and $Q(y, y)$
+3. $R(x, a, y)$ and $R(b, z, h(z))$
+
+**Step-by-Step Solution:**
+1. **Pair 1:** $P(x, f(y))$ vs. $P(\text{John}, f(\text{Mary}))$
+   - Match arg 1: $x / \text{John}$.
+   - Match arg 2: $f(y)$ vs. $f(\text{Mary}) \Rightarrow y / \text{Mary}$.
+   - **MGU:** $\theta = \{x/\text{John},\; y/\text{Mary}\}$.
+2. **Pair 2:** $Q(x, g(x))$ vs. $Q(y, y)$
+   - Match arg 1: $x / y$ (substitute $x \to y$ everywhere).
+   - Now arg 2 becomes $g(y)$ vs. $y$.
+   - Since $y$ appears inside $g(y)$, the **Occurs Check fails** ($y$ cannot unify with a function containing itself).
+   - **Result:** **FAIL (Occurs Check)**.
+3. **Pair 3:** $R(x, a, y)$ vs. $R(b, z, h(z))$
+   - Arg 1: $x / b$.
+   - Arg 2: $z / a$.
+   - Arg 3: $y / h(z) \Rightarrow y / h(a)$ after substituting $z/a$.
+   - **MGU:** $\theta = \{x/b,\; z/a,\; y/h(a)\}$.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** (1) $\theta = \{x/\text{John}, y/\text{Mary}\}$; (2) FAIL (Occurs Check); (3) $\theta = \{x/b, z/a, y/h(a)\}$.
+</div>
+</example>
+
+<example level="hard" title="Hard: Complete Resolution Refutation Proof in First-Order Logic">
+**Question:**
+Given the following Knowledge Base:
+1. All students who study hard pass the exam: $\forall x \, (\text{Student}(x) \land \text{StudiesHard}(x) \rightarrow \text{Passes}(x))$
+2. Anyone who passes the exam is happy: $\forall y \, (\text{Passes}(y) \rightarrow \text{Happy}(y))$
+3. Aman is a student: $\text{Student}(\text{Aman})$
+4. Aman studies hard: $\text{StudiesHard}(\text{Aman})$
+
+Prove **Happy(Aman)** using **Resolution Refutation** (convert to CNF, negate the goal, unify, and derive $\square$).
+
+**Step-by-Step Solution:**
+1. **Convert KB to Conjunctive Normal Form (CNF):**
+   - Clause C1 (from 1, using $A \land B \rightarrow C \equiv \neg A \lor \neg B \lor C$):
+     $$\neg \text{Student}(x) \lor \neg \text{StudiesHard}(x) \lor \text{Passes}(x)$$
+   - Clause C2 (from 2):
+     $$\neg \text{Passes}(y) \lor \text{Happy}(y)$$
+   - Clause C3: $\text{Student}(\text{Aman})$
+   - Clause C4: $\text{StudiesHard}(\text{Aman})$
+2. **Negate the Goal and Add to Clause Set:**
+   - Clause C5 ($\neg \text{Goal}$): $\neg \text{Happy}(\text{Aman})$
+3. **Resolution Steps:**
+   - Resolve **C2** and **C5** with $\theta_1 = \{y/\text{Aman}\}$:
+     $\text{Happy}(y)$ and $\neg \text{Happy}(\text{Aman})$ cancel $\Rightarrow$ **C6:** $\neg \text{Passes}(\text{Aman})$.
+   - Resolve **C1** and **C6** with $\theta_2 = \{x/\text{Aman}\}$:
+     $\text{Passes}(x)$ and $\neg \text{Passes}(\text{Aman})$ cancel $\Rightarrow$ **C7:** $\neg \text{Student}(\text{Aman}) \lor \neg \text{StudiesHard}(\text{Aman})$.
+   - Resolve **C7** and **C3**:
+     $\neg \text{Student}(\text{Aman})$ and $\text{Student}(\text{Aman})$ cancel $\Rightarrow$ **C8:** $\neg \text{StudiesHard}(\text{Aman})$.
+   - Resolve **C8** and **C4**:
+     $\neg \text{StudiesHard}(\text{Aman})$ and $\text{StudiesHard}(\text{Aman})$ cancel $\Rightarrow$ **$\square$ (Empty Clause / Contradiction)**.
+4. Since $\neg \text{Happy}(\text{Aman})$ leads to a contradiction, **Happy(Aman)** is proved true.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Empty clause $\square$ derived in 4 resolution steps; **Happy(Aman)** is proved by refutation.
+</div>
+</example>
+

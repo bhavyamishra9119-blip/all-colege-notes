@@ -322,3 +322,132 @@ Stack grows downward toward lower memory; Heap grows upward toward higher memory
 - **Dereferencing dangling pointers after calling free().**
 - **Stack overflow caused by unbounded recursion.**
 
+
+
+---
+
+<example level="easy" title="Easy: Return Value of printf() and Formatted Width Specifiers">
+**Question:**
+Predict the exact output of a C program that prints a formatted floating-point number `%7.2f` for `val = 45.678` and captures the return value of `printf()`.
+
+**Step-by-Step Solution:**
+1. `45.678` rounded to 2 decimal places is `45.68` (5 characters).
+2. `%7.2f` right-aligns `45.68` in a 7-character field: `"  45.68"` (2 leading spaces + 5 chars = 7 chars).
+3. `printf("Val=[%7.2f]", val)` prints `Val=[  45.68]`, which has $4 + 1 + 7 + 1 = 13$ characters, so `count` receives `13`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    float val = 45.678f;
+    int count = printf("Val=[%7.2f]", val);
+    printf("\nCharacters printed = %d\n", count);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Val=[  45.68]
+Characters printed = 13
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Val=[  45.68]` and `Characters printed = 13`.
+</div>
+</example>
+
+<example level="medium" title="Medium: BSS vs. Data Segment & Static Variable Persistence">
+**Question:**
+Write a C program with an uninitialized global variable `g_bss`, an initialized global `g_data = 10`, and a `static int calls` inside a helper function `counter()`. Show how BSS zero-initialization and static lifetime behave across 3 calls.
+
+**Step-by-Step Solution:**
+1. `g_bss` lives in the `.bss` segment and is automatically zero-initialized to `0` by the OS loader.
+2. `g_data` lives in the `.data` segment with initial value `10`.
+3. `static int calls;` inside `counter()` also starts at `0` in `.bss` and retains its value across function calls (unlike a stack local variable).
+
+```c
+#include <stdio.h>
+
+int g_bss;          // .bss segment (auto-initialized to 0)
+int g_data = 10;    // .data segment
+
+int counter(void) {
+    static int calls; // .bss segment, persists across calls
+    calls++;
+    return calls;
+}
+
+int main(void) {
+    printf("g_bss = %d, g_data = %d\n", g_bss, g_data);
+    printf("Call 1: %d\n", counter());
+    printf("Call 2: %d\n", counter());
+    printf("Call 3: %d\n", counter());
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+g_bss = 0, g_data = 10
+Call 1: 1
+Call 2: 2
+Call 3: 3
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `g_bss` initializes to `0`, and `static int calls` persists (`1`, `2`, `3`).
+</div>
+</example>
+
+<example level="hard" title="Hard: Safe Heap Allocation, Reallocation & Dangling Pointer Prevention">
+**Question:**
+Write a C program that dynamically allocates an integer array of size 2 on the **Heap** using `calloc()`, populates `{10, 20}`, expands it to size 4 using `realloc()`, populates `{30, 40}`, prints the sum, and safely frees the memory while setting the pointer to `NULL` to prevent a dangling pointer.
+
+**Step-by-Step Solution:**
+1. `calloc(2, sizeof(int))` allocates 2 zero-initialized `int`s on the Heap. Always check `ptr == NULL`.
+2. `realloc(arr, 4 * sizeof(int))` resizes the heap block to 4 `int`s while preserving existing elements `{10, 20}`.
+3. Assign `arr[2] = 30; arr[3] = 40;`. Sum = $10 + 20 + 30 + 40 = 100$.
+4. Call `free(arr); arr = NULL;` so `arr` cannot be accidentally dereferenced.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *arr = (int *)calloc(2, sizeof(int));
+    if (arr == NULL) return 1;
+
+    arr[0] = 10;
+    arr[1] = 20;
+
+    int *tmp = (int *)realloc(arr, 4 * sizeof(int));
+    if (tmp == NULL) {
+        free(arr);
+        return 1;
+    }
+    arr = tmp;
+    arr[2] = 30;
+    arr[3] = 40;
+
+    int sum = 0;
+    for (int i = 0; i < 4; i++) sum += arr[i];
+    printf("Heap Array Sum = %d\n", sum);
+
+    free(arr);
+    arr = NULL;
+    printf("Pointer safely reset: %s\n", (arr == NULL) ? "NULL" : "DANGLING");
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Heap Array Sum = 100
+Pointer safely reset: NULL
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Heap Array Sum = 100` and pointer safely reset to `NULL`.
+</div>
+</example>

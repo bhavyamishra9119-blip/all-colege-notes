@@ -269,3 +269,124 @@ Demonstrates two-level relational evaluation and compound logical AND (&&) gatin
 - **Omitting arrowheads on connecting lines.**
 - **Confusing assignment (=) with equality comparison (==) in condition checks.**
 
+
+
+---
+
+<example level="easy" title="Easy: Translating Flowchart Logic (Sum of 1 to N) into C">
+**Question:**
+Translate the flowchart logic for computing the sum of the first $N$ natural numbers ($1 + 2 + \dots + N$) into a C program for `N = 10` using an accumulator and counter.
+
+**Step-by-Step Solution:**
+1. Initialize accumulator `sum = 0` and counter `i = 1`.
+2. Repeat while `i <= N`: add `i` to `sum`, then increment `i`.
+3. For $N = 10$: $\sum_{i=1}^{10} i = \frac{10 \times 11}{2} = 55$.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int N = 10, sum = 0, i = 1;
+    while (i <= N) {
+        sum += i;
+        i++;
+    }
+    printf("Sum of 1 to %d = %d\n", N, sum);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Sum of 1 to 10 = 55
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Sum of 1 to 10 = 55`
+</div>
+</example>
+
+<example level="medium" title="Medium: Pseudocode to C — Prime Number Check">
+**Question:**
+Convert the standard prime-checking pseudocode (looping from `2` to $\sqrt{N}$) into a working C program and test it on `N = 29` and `N = 35`.
+
+**Step-by-Step Solution:**
+1. If $N \le 1$, it is not prime.
+2. Use a flag `isPrime = 1`. Loop `i` from `2` while `i * i <= N`.
+3. If `N % i == 0`, set `isPrime = 0` and `break`.
+4. For `29`: $\sqrt{29} \approx 5.38$; none of `2, 3, 4, 5` divide `29`, so `29` is Prime.
+5. For `35`: `35 % 5 == 0`, so `35` is Not Prime.
+
+```c
+#include <stdio.h>
+
+int isPrime(int n) {
+    if (n <= 1) return 0;
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) return 0;
+    }
+    return 1;
+}
+
+int main(void) {
+    int tests[2] = {29, 35};
+    for (int k = 0; k < 2; k++) {
+        printf("%d is %s\n", tests[k], isPrime(tests[k]) ? "Prime" : "Not Prime");
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+29 is Prime
+35 is Not Prime
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `29 is Prime` and `35 is Not Prime`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Stepwise Refinement — Sentinel-Controlled Class Average">
+**Question:**
+Using stepwise refinement (Sequence + Selection + Iteration + Sentinel `-1`), write a C program that processes a stream of student marks `{78, 85, 92, 65, -1}` until sentinel `-1` is encountered, and computes the exact floating-point average.
+
+**Step-by-Step Solution:**
+1. **Level 1:** Initialize `sum = 0`, `count = 0`.
+2. **Level 2:** Iterate through the array until `marks[i] == -1`; accumulate `sum += marks[i]` and increment `count++`.
+3. **Level 3:** Selection guard `if (count > 0)` prevents division-by-zero; cast `(float)sum / count` to avoid integer truncation.
+4. Calculation: $(78 + 85 + 92 + 65) / 4 = 320 / 4 = 80.00$.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int marks[] = {78, 85, 92, 65, -1};
+    int sum = 0, count = 0, i = 0;
+
+    while (marks[i] != -1) {
+        sum += marks[i];
+        count++;
+        i++;
+    }
+
+    if (count > 0) {
+        float avg = (float)sum / count;
+        printf("Count = %d, Total = %d, Average = %.2f\n", count, sum, avg);
+    } else {
+        printf("No valid marks entered.\n");
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Count = 4, Total = 320, Average = 80.00
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Count = 4, Total = 320, Average = 80.00`
+</div>
+</example>

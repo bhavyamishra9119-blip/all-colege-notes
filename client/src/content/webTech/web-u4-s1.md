@@ -273,3 +273,82 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 - **Overusing !important to bypass cascade hierarchy.**
 - **Missing semicolons between CSS declarations breaking subsequent rules.**
 
+---
+
+<example level="easy" title="Easy: Computing CSS Selector Specificity Tuples (a, b, c, d)">
+**Question:**
+Compute the 4-tuple specificity `(a, b, c, d)` for each selector below and determine which rule wins if all target `<p id="intro" class="lead">`:
+1. `p`
+2. `.lead`
+3. `div p.lead`
+4. `#intro`
+
+**Step-by-Step Solution:**
+Recall `(a = Inline, b = ID, c = Class/Pseudo-class/Attr, d = Element/Pseudo-element)`:
+1. `p` → `(0, 0, 0, 1)`
+2. `.lead` → `(0, 0, 1, 0)`
+3. `div p.lead` → 1 class + 2 elements → `(0, 0, 1, 2)`
+4. `#intro` → 1 ID → `(0, 1, 0, 0)`
+
+Comparing left-to-right, `#intro` has `b = 1` (highest non-inline column), so `#intro` wins.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Specificities are `(0,0,0,1)`, `(0,0,1,0)`, `(0,0,1,2)`, and `(0,1,0,0)`; **`#intro`** wins with `(0, 1, 0, 0)`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Resolving Cascade Conflicts Across External, Embedded & Inline CSS">
+**Question:**
+An HTML page links `theme.css` first and has an embedded `<style>` block immediately after:
+- `theme.css`: `h1 { color: navy; font-size: 28px; }`
+- `<style>`: `h1 { color: teal; }`
+- `<body>`: `<h1 style="color: crimson;">Unit IV</h1>`
+
+Determine the final rendered `color` and `font-size` of the `<h1>`, and explain why.
+
+**Step-by-Step Solution:**
+1. **`color` Resolution:** Three declarations compete (`navy`, `teal`, `crimson`). Inline CSS has specificity `(1, 0, 0, 0)`, which beats both Embedded and External `(0, 0, 0, 1)`. Thus, final `color` = **`crimson`**.
+2. **`font-size` Resolution:** Only `theme.css` sets `font-size: 28px;`; neither `<style>` nor inline overrides it, so declarations merge. Final `font-size` = **`28px`**.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Final `color` = `crimson` (Inline wins), final `font-size` = `28px` (inherited from `theme.css` via cascade merging).
+</div>
+</example>
+
+<example level="hard" title="Hard: Debugging Broken CSS Declarations & Refactoring to External CSS">
+**Question:**
+A student writes the following CSS, but the card background is missing and the text color is ignored. Identify both syntax bugs and refactor the page to use clean **External CSS** (`card.css`) with a reusable `.notice-card` class and hover state:
+```html
+<p style="color: #1e40af font-size: 16px; background: #eff6ff;">Notice</p>
+```
+*(Assume `card.css` will be linked from 20 HTML pages.)*
+
+**Step-by-Step Solution:**
+1. **Syntax Bug:** Missing semicolon `;` after `#1e40af` causes the browser to parse `#1e40af font-size: 16px` as an invalid color value and drop both declarations.
+2. **Design Limitation:** Inline CSS cannot style `:hover` states and must be duplicated across all 20 pages.
+3. **External CSS Refactor (`card.css` + HTML `<link>`):**
+```html
+<!-- In <head> of each HTML page -->
+<link rel="stylesheet" href="card.css">
+<!-- In <body> -->
+<p class="notice-card">Notice</p>
+```
+```css
+/* card.css (Pure CSS only — NO <style> tags!) */
+.notice-card {
+  color: #1e40af;
+  font-size: 16px;
+  background-color: #eff6ff;
+  padding: 12px;
+  border-radius: 6px;
+}
+.notice-card:hover {
+  background-color: #dbeafe;
+}
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Fixed the missing semicolon after `#1e40af` and moved rules into an external `card.css` file so all 20 pages share cached styling and `:hover` support.
+</div>
+</example>
+

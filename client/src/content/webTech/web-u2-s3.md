@@ -250,3 +250,87 @@ Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 - **Empty href='#' causing page jump to top on click.**
 - **Missing alt text on linked images.**
 
+---
+
+<example level="easy" title="Easy: Choosing Anchor Attributes & Physical vs. Logical Formatting">
+**Question:**
+1. Write an HTML anchor tag that opens `https://www.w3.org` in a **new browser tab** securely.
+2. Explain the difference between `<b>` vs. `<strong>` and `<i>` vs. `<em>`.
+
+**Step-by-Step Solution:**
+1. **Secure External Link:**
+```html
+<a href="https://www.w3.org" target="_blank" rel="noopener noreferrer">Visit W3C</a>
+```
+   - `target="_blank"` opens a new tab; `rel="noopener noreferrer"` prevents reverse-tabnabbing security issues.
+2. **Physical vs. Logical Tags:**
+   - `<b>` and `<i>` are **physical** tags that only change visual appearance (bold/italic).
+   - `<strong>` and `<em>` are **logical (semantic)** tags that convey strong importance or vocal stress to screen readers and search engines.
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Use `target="_blank" rel="noopener noreferrer"` for new-tab external links, and prefer semantic `<strong>`/`<em>` over physical `<b>`/`<i>`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Building Relative Paths, Fragment Bookmarks & Clickable Image Links">
+**Question:**
+Suppose a file `index.html` is in `/site/`, and `unit2.html` is in `/site/notes/`. Inside `unit2.html`, there is `<h2 id="lists">Lists</h2>`.
+Write HTML links for:
+1. Navigating from `unit2.html` back up to `index.html`.
+2. Jumping from the top of `unit2.html` directly to the `#lists` section on the same page.
+3. Making `logo.png` (inside `/site/images/`) a clickable link to `index.html` with proper accessibility.
+
+**Step-by-Step Solution:**
+1. **Parent-Directory Relative Link:** Use `../` to step up one folder from `/site/notes/` to `/site/`:
+```html
+<a href="../index.html">Back to Home</a>
+```
+2. **Same-Page Fragment Bookmark:**
+```html
+<a href="#lists">Jump to Lists Section</a>
+```
+3. **Clickable Image Link:**
+```html
+<a href="../index.html">
+  <img src="../images/logo.png" alt="University Home Logo" width="120" height="40">
+</a>
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `../index.html` navigates up one folder, `#lists` jumps to the element with `id="lists"`, and `<a><img></a>` creates an accessible clickable image link.
+</div>
+</example>
+
+<example level="hard" title="Hard: DOM Tree Traversal & Semantic Text Formatting Showcase">
+**Question:**
+Given the HTML below, sketch the hierarchical **DOM Tree** nodes under `<body>` and write a JavaScript snippet using `document.querySelectorAll` to highlight every `<del>` price with a gray color and log all `<a>` `href` values:
+```html
+<body>
+  <h1>Bookstore</h1>
+  <p>Price: <del>&#8377;500</del> <strong>&#8377;399</strong></p>
+  <a href="mailto:books@college.edu">Contact</a>
+</body>
+```
+
+**Step-by-Step Solution:**
+1. **DOM Tree under `<body>`:**
+   - `body`
+     - `h1` → `#text("Bookstore")`
+     - `p` → `#text("Price: ")`, `del` → `#text("₹500")`, `strong` → `#text("₹399")`
+     - `a (href="mailto:books@college.edu")` → `#text("Contact")`
+2. **DOM Traversal Script:**
+```javascript
+document.querySelectorAll('del').forEach(el => {
+  el.style.color = '#64748b';
+});
+
+document.querySelectorAll('a').forEach(link => {
+  console.log('Link target:', link.getAttribute('href'));
+});
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** The DOM tree branches `body → {h1, p → {del, strong}, a}`, and `querySelectorAll` traverses those exact nodes to style `<del>` and read `href`.
+</div>
+</example>
+

@@ -195,3 +195,132 @@ Manual dry-run tracking confirms loop invariants and termination state.
 - **Failure to initialize accumulator variables (e.g. sum=0, fact=1).**
 - **Incrementing loop counters inside the body when already specified in the for header.**
 
+
+
+---
+
+<example level="easy" title="Easy: Proper Block Comments vs. Nested Comment Trap">
+**Question:**
+Show how to safely comment out a block of C code that already contains `//` single-line comments without triggering the nested `/* ... */` compile error, and print the remaining active computation.
+
+**Step-by-Step Solution:**
+1. Nesting `/* outer /* inner */ */` fails in C because the first `*/` closes the entire comment.
+2. Using `//` for inner annotations inside a `/* ... */` block (or `#if 0 ... #endif` for disabling code blocks) is 100% valid in C.
+3. Active code computes `int res = 15 * 4;`, printing `60`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    /* Valid block comment:
+       // Single-line comment inside block comment is completely safe!
+    */
+#if 0
+    /* Even nested block comments are safely ignored inside #if 0 */
+    int unused = 999;
+#endif
+    int res = 15 * 4;
+    printf("Result = %d\n", res);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Result = 60
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Result = 60` (zero comment syntax errors).
+</div>
+</example>
+
+<example level="medium" title="Medium: Dry-Run Trace of Fibonacci Sequence (First 6 Terms)">
+**Question:**
+Write a C program that prints the first 6 Fibonacci terms (`0, 1, 1, 2, 3, 5`) and trace each iteration's `(i, a, b, next)` values.
+
+**Step-by-Step Solution:**
+1. Initialize `a = 0, b = 1`.
+2. Iteration 1: print `0`, `next = 0 + 1 = 1`, `a = 1`, `b = 1`.
+3. Iteration 2: print `1`, `next = 1 + 1 = 2`, `a = 1`, `b = 2`.
+4. Iteration 3: print `1`, `next = 1 + 2 = 3`, `a = 2`, `b = 3`.
+5. Iteration 4: print `2`, `next = 2 + 3 = 5`, `a = 3`, `b = 5`.
+6. Iteration 5: print `3`, `next = 3 + 5 = 8`, `a = 5`, `b = 8`.
+7. Iteration 6: print `5`, `next = 5 + 8 = 13`, `a = 8`, `b = 13`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n = 6, a = 0, b = 1;
+    for (int i = 1; i <= n; i++) {
+        int next = a + b;
+        printf("Step %d: term=%d (next=%d)\n", i, a, next);
+        a = b;
+        b = next;
+    }
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Step 1: term=0 (next=1)
+Step 2: term=1 (next=2)
+Step 3: term=1 (next=3)
+Step 4: term=2 (next=5)
+Step 5: term=3 (next=8)
+Step 6: term=5 (next=13)
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** First 6 Fibonacci terms are `0, 1, 1, 2, 3, 5`.
+</div>
+</example>
+
+<example level="hard" title="Hard: Fixing the Dangling-Else Indentation Trap">
+**Question:**
+In C, indentation does not define block scope. Predict the deceptive output of an unbraced nested `if-if-else` when `x = 5, y = 10`, and write a C program comparing the unbraced (dangling-else) behavior against the properly braced version.
+
+**Step-by-Step Solution:**
+1. In `if (x > 10) if (y > 5) A; else B;`, C always pairs `else B;` with the **nearest** unmatched `if (y > 5)`, regardless of indentation.
+2. Since `x = 5` makes `x > 10` False, the inner `if (y > 5)` and its `else B;` are both skipped! Nothing prints in the unbraced case.
+3. Adding explicit braces `{ if (y > 5) ... } else { ... }` pairs `else` with the outer `if (x > 10)`, so the `else` branch executes.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int x = 5, y = 10;
+
+    printf("Unbraced: ");
+    if (x > 10)
+        if (y > 5)
+            printf("A");
+    else
+        printf("B"); // Actually pairs with inner if (y > 5)!
+    printf("(done)\n");
+
+    printf("Braced:   ");
+    if (x > 10) {
+        if (y > 5)
+            printf("A");
+    } else {
+        printf("B"); // Properly pairs with outer if (x > 10)
+    }
+    printf("(done)\n");
+
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Unbraced: (done)
+Braced:   B(done)
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** Unbraced prints `(done)` because `else` binds to `if (y > 5)`; braced prints `B(done)`.
+</div>
+</example>

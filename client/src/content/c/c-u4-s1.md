@@ -217,3 +217,119 @@ After *ptr = 99 -> num = 99
 - **Dereferencing uninitialized wild pointers (causes segmentation fault).**
 - **Confusing pointer declaration (int *p) with dereferencing (*p = 10).**
 
+
+
+---
+
+<example level="easy" title="Easy: Void Pointer Typecasting & Safe NULL Check">
+**Question:**
+Write a C program that stores the address of an `int x = 25` and a `float y = 7.5f` sequentially in a single `void *vp` generic pointer, and prints both values using mandatory explicit typecasting. Also show a safe `NULL` pointer guard.
+
+**Step-by-Step Solution:**
+1. A `void *` pointer cannot be dereferenced directly (`*vp` is a compile error) because the compiler does not know the byte width or type.
+2. Cast to `(int *)vp` before dereferencing for `x`, and `(float *)vp` for `y`.
+3. Always check `if (p != NULL)` before dereferencing any nullable pointer.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int x = 25;
+    float y = 7.5f;
+    void *vp;
+
+    vp = &x;
+    printf("Int via void*:   %d\n", *(int *)vp);
+
+    vp = &y;
+    printf("Float via void*: %.1f\n", *(float *)vp);
+
+    int *p = NULL;
+    printf("Safe NULL check: %s\n", (p == NULL) ? "Pointer is NULL" : "Valid");
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Int via void*:   25
+Float via void*: 7.5
+Safe NULL check: Pointer is NULL
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Int via void*: 25`, `Float via void*: 7.5`, and `Pointer is NULL`.
+</div>
+</example>
+
+<example level="medium" title="Medium: Pointer Arithmetic Difference & Byte Scaling">
+**Question:**
+Write a C program with `int arr[] = {10, 20, 30, 40, 50};`, `int *p1 = &arr[1];`, and `int *p2 = &arr[4];`. Print `p2 - p1` (element difference) and `(char *)p2 - (char *)p1` (exact byte difference).
+
+**Step-by-Step Solution:**
+1. `p1` points to index `1`, `p2` points to index `4`.
+2. Pointer subtraction `p2 - p1` divides the byte difference by `sizeof(int)` (4 bytes): $(4 - 1) = 3$ elements.
+3. Casting to `char *` (`sizeof(char) == 1`) gives the raw byte distance: $3 \times 4 = 12$ bytes.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int arr[] = {10, 20, 30, 40, 50};
+    int *p1 = &arr[1];
+    int *p2 = &arr[4];
+
+    printf("Element difference (p2 - p1) = %td\n", p2 - p1);
+    printf("Byte difference    ((char*)p2 - (char*)p1) = %td\n",
+           (char *)p2 - (char *)p1);
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Element difference (p2 - p1) = 3
+Byte difference    ((char*)p2 - (char*)p1) = 12
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Element difference = 3`, `Byte difference = 12` (assuming 4-byte `int`).
+</div>
+</example>
+
+<example level="hard" title="Hard: Function Pointer Callback Dispatch">
+**Question:**
+Write a C program using a **Function Pointer** `int (*op)(int, int)` to dynamically invoke `add(12, 8)` and `mul(12, 8)` through a helper `compute(int a, int b, int (*op)(int, int))`.
+
+**Step-by-Step Solution:**
+1. Define `int add(int a, int b)` and `int mul(int a, int b)`.
+2. `compute()` accepts a function pointer `int (*op)(int, int)` and invokes `op(a, b)`.
+3. `compute(12, 8, add)` returns `20`; `compute(12, 8, mul)` returns `96`.
+
+```c
+#include <stdio.h>
+
+int add(int a, int b) { return a + b; }
+int mul(int a, int b) { return a * b; }
+
+int compute(int a, int b, int (*op)(int, int)) {
+    return op(a, b);
+}
+
+int main(void) {
+    printf("Add via function pointer: %d\n", compute(12, 8, add));
+    printf("Mul via function pointer: %d\n", compute(12, 8, mul));
+    return 0;
+}
+```
+
+**Expected Output:**
+```text
+Add via function pointer: 20
+Mul via function pointer: 96
+```
+
+<div class="example-answer-box">
+🎯 **Verified Result:** `Add via function pointer: 20` and `Mul via function pointer: 96`.
+</div>
+</example>
