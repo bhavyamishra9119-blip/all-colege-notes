@@ -61,14 +61,34 @@ function renderRichMathText(raw, isAnswer = false) {
   // 5. Bold **...**
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 
-  // 6. In answers, break numbered steps (1., 2., 3., ...) onto clean separate lines
+  // 6. In answers, ALWAYS format into clean vertical numbered steps (even when source has no "1. 2. 3.")
   if (isAnswer) {
-    text = text.replace(/(^|\.\s+|\n)(\d+)\.\s+/g, (_, lead, num) => {
-      const prefix = lead.startsWith('.') ? '.</div><div style="margin-top:8px;">' : (lead === '\n' ? '</div><div style="margin-top:8px;">' : '<div>');
-      return `${prefix}<strong style="color:#67e8f9;">Step ${num}:</strong> `;
-    });
-    if (text.includes('<strong style="color:#67e8f9;">Step ')) {
-      text = `${text}</div>`;
+    const hasExplicitNums = /(?:^|\.\s+|\n)\d+\.\s+/.test(text);
+    let steps = [];
+    if (hasExplicitNums) {
+      steps = text
+        .split(/(?:^|\.\s+|\n)\d+\.\s+/)
+        .map((s) => s.trim().replace(/^\.+/, '').trim())
+        .filter(Boolean);
+    } else {
+      // Split on real sentence boundaries (ignoring abbreviations like e.g., i.e., vs., etc., decimals, and ...)
+      steps = text
+        .split(/(?<!\be\.g|\bi\.e|\bvs|\betc|\bfig|\beq|\bno|\.\.)\.(?!\d|\.)\s+(?=[A-Z\x00])/g)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => (s.endsWith('.') || s.endsWith(':') || s.endsWith('?') || s.endsWith('!') ? s : `${s}.`));
+    }
+
+    if (steps.length >= 2) {
+      text = steps
+        .map(
+          (stepText, i) =>
+            `<div style="display:flex;align-items:flex-start;gap:10px;margin-top:${i === 0 ? '2px' : '10px'};line-height:1.75;">` +
+            `<span style="flex-shrink:0;font-size:0.74rem;font-weight:800;color:#67e8f9;background:rgba(6,182,212,0.16);border:1px solid rgba(34,211,238,0.35);padding:2px 8px;border-radius:6px;margin-top:2px;">Step ${i + 1}</span>` +
+            `<span style="flex:1;min-width:0;">${stepText}</span>` +
+            `</div>`
+        )
+        .join('');
     }
   }
 
