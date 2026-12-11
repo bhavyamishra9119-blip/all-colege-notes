@@ -70,6 +70,7 @@ import { cUnitsData, cSubjectDetails } from '../data/cNotesData';
 import { physicsUnitsData, physicsSubjectDetails } from '../data/physicsNotesData';
 import { pythonUnitsData, pythonSubjectDetails } from '../data/pythonNotesData';
 import { dsaUnitsData, dsaSubjectDetails } from '../data/dsaNotesData';
+import { FORMULA_SHEETS_BY_SUBJECT, getSubjectKeyFromFlags } from '../data/formulaSheetsData';
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
 import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
@@ -93,7 +94,7 @@ const SUBSCRIPTS_MAP = {
   '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎',
   'a': 'ₐ', 'e': 'ₑ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ',
   'm': 'ₘ', 'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ',
-  's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ'
+  's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ', 'y': 'ᵧ'
 };
 
 function cleanMathTypography(str) {
@@ -1138,9 +1139,21 @@ function cleanRoadmapLabel(raw) {
     .replace(/\*\*(.*?)\*\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\$([^$]+)\$/g, '$1')
+    .replace(/\\begin\{(?:bmatrix|pmatrix|matrix|vmatrix|array)\}([\s\S]*?)\\end\{(?:bmatrix|pmatrix|matrix|vmatrix|array)\}/g, (_, inner) => {
+      const cleaned = inner.replace(/\\\\/g, '; ').replace(/&/g, ' ').replace(/\s+/g, ' ').trim();
+      return `[${cleaned}]`;
+    })
     .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1/$2)')
     .replace(/\\(?:times|cdot)/g, '×')
     .replace(/\\(?:rightarrow|to|implies)/g, '→')
+    .replace(/\^\{-1\}/g, '⁻¹')
+    .replace(/I_r\b/g, 'Iᵣ')
+    .replace(/I_n\b/g, 'Iₙ')
+    .replace(/I_([0-9])/g, (_, d) => `I${SUBSCRIPTS_MAP[d] || d}`)
+    .replace(/([a-zA-Z])_([0-9a-zA-Z]{1,2})\b/g, (_, base, sub) => {
+      const converted = sub.split('').map(ch => SUBSCRIPTS_MAP[ch] || ch).join('');
+      return `${base}${converted}`;
+    })
     .replace(/\\[a-zA-Z]+/g, '')
     .replace(/[{}]/g, '')
     .replace(/\s+/g, ' ')
@@ -1322,6 +1335,7 @@ export default function SensoryLab({
   const setIsUnitsCollapsed = controlledSetIsUnitsCollapsed || setInternalUnitsCollapsed;
   
   const [showFormulaSheet, setShowFormulaSheet] = useState(false);
+  const [showAllUnitsFormulas, setShowAllUnitsFormulas] = useState(false);
 
   const [masteryData, setMasteryData] = useState(() => {
     try {
@@ -1860,87 +1874,21 @@ export default function SensoryLab({
     setDownloadModal({ isOpen: false, type: 'unit', unitNum: 1, subjectName: '', unitTitle: '' });
   };
 
-  const getSubjectFormulas = () => {
-    if (isBEEE) {
-      return [
-        { name: "Ohm's Law & Power", eq: "V = I \\cdot R, \\quad P = V \\cdot I = I^2 R = \\frac{V^2}{R}", tip: "Essential for DC and AC network calculations" },
-        { name: "Kirchhoff's Current Law (KCL)", eq: "\\sum I_{\\text{enter}} = \\sum I_{\\text{leave}} \\implies \\sum_{k=1}^n I_k = 0", tip: "Based on Conservation of Electric Charge" },
-        { name: "Kirchhoff's Voltage Law (KVL)", eq: "\\sum V_{\\text{drops}} = \\sum V_{\\text{sources}} \\implies \\sum_{k=1}^n V_k = 0", tip: "Based on Conservation of Energy" },
-        { name: "Thevenin's Equivalent Circuit", eq: "V_{th} = V_{oc}, \\quad R_{th} = \\frac{V_{oc}}{I_{sc}}, \\quad I_L = \\frac{V_{th}}{R_{th} + R_L}", tip: "Deactivate independent sources (V: short, I: open)" },
-        { name: "Norton's Equivalent Circuit", eq: "I_N = I_{sc} = \\frac{V_{th}}{R_{th}}, \\quad R_N = R_{th}", tip: "Dual of Thevenin's theorem" },
-        { name: "Maximum Power Transfer Theorem (DC)", eq: "P_{\\max} = \\frac{V_{th}^2}{4 R_{th}} \\quad (\\text{when } R_L = R_{th}, \\; \\eta = 50\\%)", tip: "Efficiency is strictly 50% at maximum power transfer" },
-        { name: "Delta to Star Conversion (Δ → Y)", eq: "R_A = \\frac{R_{AB} \\cdot R_{CA}}{R_{AB} + R_{BC} + R_{CA}}", tip: "Product of adjacent arms / sum of all three arms" },
-        { name: "Star to Delta Conversion (Y → Δ)", eq: "R_{AB} = R_A + R_B + \\frac{R_A R_B}{R_C}", tip: "Sum of two arms + product / opposite arm" },
-        { name: "AC Sinusoid RMS & Average Values", eq: "V_{rms} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707 V_m, \\quad V_{avg} = \\frac{2 V_m}{\\pi} \\approx 0.637 V_m", tip: "Form factor = 1.11, Peak factor = 1.414" },
-        { name: "AC Series RLC Resonance & Q-Factor", eq: "f_r = \\frac{1}{2\\pi \\sqrt{LC}}, \\quad Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad \\text{BW} = \\frac{f_r}{Q}", tip: "At resonance: Z = R (minimum), I = V/R (maximum)" }
-      ];
-    }
-    if (isPhysics) {
-      return [
-        { name: "Stokes' Phase Reversal Condition", eq: "\\Delta = 2\\mu t \\cos r + \\frac{\\lambda}{2} = n\\lambda \\quad (\\text{Destructive Interference})", tip: "Reflection at denser medium adds λ/2 path difference" },
-        { name: "Newton's Rings (Dark Ring Diameter)", eq: "D_n^2 = 4n\\lambda R \\implies D_n = 2\\sqrt{n\\lambda R}", tip: "Dark ring diameter proportional to square root of integers" },
-        { name: "Newton's Rings (Bright Ring Diameter)", eq: "D_n^2 = 2(2n - 1)\\lambda R \\implies D_n = \\sqrt{2(2n-1)\\lambda R}", tip: "Bright ring diameter proportional to square root of odd numbers" },
-        { name: "Fraunhofer Single-Slit Minima", eq: "a \\sin \\theta = m\\lambda \\quad (m = \\pm 1, \\pm 2, \\dots)", tip: "Central maximum width is 2λ/a" },
-        { name: "Maxwell I (Gauss's Law for Electrostatics)", eq: "\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}", tip: "Integral: ∮ E·dA = Q_enc / ε₀" },
-        { name: "Maxwell II (Gauss's Law for Magnetism)", eq: "\\nabla \\cdot \\mathbf{B} = 0", tip: "Absence of isolated magnetic monopoles" },
-        { name: "Maxwell III (Faraday's Law of Induction)", eq: "\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}", tip: "Time-varying B-field induces circulating E-field" },
-        { name: "Maxwell IV (Ampere-Maxwell Law)", eq: "\\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t}", tip: "Displacement current J_d = ε₀ ∂E/∂t" },
-        { name: "Conductor Skin Depth (Penetration Depth)", eq: "\\delta = \\sqrt{\\frac{2}{\\omega \\mu \\sigma}} = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}", tip: "Depth where EM wave amplitude drops to 1/e (37%)" },
-        { name: "1D Infinite Potential Well Quantized Energy", eq: "E_n = \\frac{n^2 h^2}{8mL^2} = \\frac{n^2 \\pi^2 \\hbar^2}{2mL^2}, \\quad \\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)", tip: "Ground state energy E₁ > 0 (zero-point energy)" }
-      ];
-    }
-    if (isMath1) {
-      return [
-        { name: "Euler's Homogeneous Function Theorem", eq: "x \\frac{\\partial u}{\\partial x} + y \\frac{\\partial u}{\\partial y} = n \\cdot u", tip: "For function of degree n homogeneous in x and y" },
-        { name: "Euler's 2nd Order Derivative Form", eq: "x^2 \\frac{\\partial^2 u}{\\partial x^2} + 2xy \\frac{\\partial^2 u}{\\partial x\\partial y} + y^2 \\frac{\\partial^2 u}{\\partial y^2} = n(n-1)u", tip: "Frequent university 6-mark problem" },
-        { name: "Taylor Series (1-Variable Power Expansion)", eq: "f(x) = \\sum_{n=0}^\\infty \\frac{f^{(n)}(a)}{n!} (x - a)^n", tip: "Power series expansion about point x = a" },
-        { name: "Maclaurin Series (Expansion about a = 0)", eq: "f(x) = \\sum_{n=0}^\\infty \\frac{f^{(n)}(0)}{n!} x^n", tip: "Special case of Taylor series when a = 0" },
-        { name: "Maxima & Minima (2 Variables Hessian Test)", eq: "rt - s^2 > 0 \\implies \\text{Extremum } (r < 0: \\text{Max}, \\; r > 0: \\text{Min})", tip: "r = f_xx, s = f_xy, t = f_yy at stationary point" },
-        { name: "Lagrange's Mean Value Theorem (LMVT)", eq: "f'(c) = \\frac{f(b) - f(a)}{b - a} \\quad \\text{for } c \\in (a, b)", tip: "f must be continuous in [a,b] and differentiable in (a,b)" },
-        { name: "Cayley-Hamilton Theorem Statement", eq: "p(A) = A^n + c_{n-1}A^{n-1} + \\dots + c_0 I = 0", tip: "Every square matrix satisfies its own characteristic polynomial" },
-        { name: "Eigenvalues Sum & Determinant Relations", eq: "\\sum_{i=1}^n \\lambda_i = \\text{Trace}(A), \\quad \\prod_{i=1}^n \\lambda_i = \\det(A)", tip: "Quickest check for eigenvalue calculations" }
-      ];
-    }
-    if (isDSA) {
-      return [
-        { name: "1D Array Element Address Calculation", eq: "\\text{Loc}(A[i]) = \\text{Base} + (i - \\text{LB}) \\times c", tip: "c = element size in bytes" },
-        { name: "2D Array Row-Major Memory Mapping", eq: "\\text{Loc}(A[i][j]) = \\text{Base} + [ (i - \\text{LB}_r) \\cdot N + (j - \\text{LB}_c) ] \\times c", tip: "N = total number of columns" },
-        { name: "2D Array Column-Major Memory Mapping", eq: "\\text{Loc}(A[i][j]) = \\text{Base} + [ (j - \\text{LB}_c) \\cdot M + (i - \\text{LB}_r) ] \\times c", tip: "M = total number of rows" },
-        { name: "Circular Queue Full & Empty Conditions", eq: "\\text{Full}: (\\text{rear} + 1) \\% N = \\text{front}, \\quad \\text{Empty}: \\text{front} = -1", tip: "Eliminates false queue-overflow memory waste" },
-        { name: "Binary Tree Structural Invariant", eq: "N_{\\max} = 2^h - 1, \\quad \\text{Leaves } L = I + 1", tip: "Height h tree contains at most 2^h - 1 nodes" },
-        { name: "QuickSort Master Recurrence", eq: "T(n) = 2T(n/2) + O(n) \\implies O(n \\log n) \\text{ best/avg}, \\; O(n^2) \\text{ worst}", tip: "Worst case occurs with already sorted array" }
-      ];
-    }
-    if (isC) {
-      return [
-        { name: "1D Array Address Formula", eq: "\\text{Address}(A[i]) = \\text{Base} + i \\times \\text{sizeof}(\\text{type})", tip: "Zero-based indexing in C" },
-        { name: "2D Array Row-Major Offset", eq: "\\text{Address}(A[i][j]) = \\text{Base} + (i \\cdot \\text{Cols} + j) \\times \\text{sizeof}(\\text{type})", tip: "Stored consecutively row by row in RAM" },
-        { name: "Pointer Arithmetic Relation", eq: "*(p + i) \\equiv p[i], \\quad \\&p[i] \\equiv (p + i)", tip: "p + 1 advances by sizeof(*p) bytes" },
-        { name: "Dynamic Memory Allocation", eq: "p = (\\text{int*})\\text{calloc}(n, \\text{sizeof}(\\text{int})), \\quad \\text{free}(p); \\; p = \\text{NULL};", tip: "calloc zeroes memory; always free and null pointer" }
-      ];
-    }
-    if (isAIML) {
-      return [
-        { name: "Bayes' Theorem & Posterior Probability", eq: "P(A|B) = \\frac{P(B|A) \\cdot P(A)}{P(B)}", tip: "Posterior = (Likelihood * Prior) / Evidence" },
-        { name: "A* Search Evaluation Function", eq: "f(n) = g(n) + h(n), \\quad h(n) \\le h^*(n) \\text{ (Admissible)}", tip: "Guarantees optimal path when h is admissible" },
-        { name: "Minimax Decision Value", eq: "V(s) = \\max_{a \\in \\text{Actions}(s)} \\min_{s' \\in \\text{Result}(s,a)} V(s')", tip: "Optimal adversarial zero-sum game tree search" },
-        { name: "Classification Precision, Recall & F1", eq: "\\text{Prec} = \\frac{TP}{TP + FP}, \\quad \\text{Rec} = \\frac{TP}{TP + FN}, \\quad F_1 = 2\\frac{\\text{Prec} \\cdot \\text{Rec}}{\\text{Prec} + \\text{Rec}}", tip: "F1 is harmonic mean of precision and recall" }
-      ];
-    }
-    if (isPython) {
-      return [
-        { name: "Sequence Slicing Rule", eq: "\\text{seq}[\\text{start} : \\text{stop} : \\text{step}]", tip: "Negative step reverses sequence: seq[::-1]" },
-        { name: "Dictionary Lookup Complexity", eq: "\\text{Average: } \\mathcal{O}(1), \\quad \\text{Worst Case: } \\mathcal{O}(n)", tip: "Uses hash table bucket lookup" },
-        { name: "List Comprehension Generator", eq: "[f(x) \\text{ for } x \\text{ in } S \\text{ if } P(x)]", tip: "More efficient and readable than map/filter" }
-      ];
-    }
-    // WebTech & General
-    return [
-      { name: "CSS Box Model Total Width", eq: "\\text{Total Width} = \\text{content} + 2(\\text{padding}) + 2(\\text{border}) + 2(\\text{margin})", tip: "box-sizing: border-box includes padding & border" },
-      { name: "Viewport Relative Sizing", eq: "1\\text{vw} = 1\\% \\text{ of viewport width}, \\quad 1\\text{rem} = \\text{root font size}", tip: "Ensures fluid responsive typography" },
-      { name: "HTTP Status Code Taxonomy", eq: "2xx \\text{ Success}, \\; 3xx \\text{ Redirect}, \\; 4xx \\text{ Client Err}, \\; 5xx \\text{ Server Err}", tip: "200 OK, 301 Moved, 400 Bad Req, 404 Not Found, 500 Server Error" }
-    ];
+  const getUnitFormulas = (unitNum) => {
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isAIML, isPython });
+    const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
+    return subjectMap[unitNum] || subjectMap[1] || [];
   };
+
+  const getAllSubjectUnitsFormulas = () => {
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isAIML, isPython });
+    const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
+    return Object.keys(subjectMap)
+      .map(u => ({ unitNum: Number(u), formulas: subjectMap[u] || [] }))
+      .filter(entry => entry.formulas.length > 0);
+  };
+
+  const getSubjectFormulas = () => getUnitFormulas(selectedUnitNum);
 
   const handlePrintFormulaSheetWindow = () => {
     const formulas = getSubjectFormulas();
@@ -2298,7 +2246,10 @@ export default function SensoryLab({
           <button 
             type="button"
             className="btn-outline" 
-            onClick={() => setShowFormulaSheet(true)}
+            onClick={() => {
+              setShowAllUnitsFormulas(false);
+              setShowFormulaSheet(true);
+            }}
             style={{
               borderColor: '#f59e0b',
               color: '#f59e0b',
@@ -3124,7 +3075,7 @@ export default function SensoryLab({
                     borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
                   }}>
                     <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
-                      Q1. Reduce Matrix A to Normal Form [I_r 0; 0 0] and find its Rank. Solve system AX = B using Gauss-Jordan.
+                      Q1. Reduce Matrix A to Normal Form [Iᵣ 0; 0 0] and find its Rank. Solve system AX = B using Gauss-Jordan.
                     </strong>
                     <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Apply elementary row and column operations to determine rank. Test consistency and find unique or infinite solutions using augmented matrix [A|B].
@@ -3441,31 +3392,17 @@ export default function SensoryLab({
                     {activeSubject.code}
                   </span>
                   <span className="badge-neon" style={{ fontSize: '0.72rem' }}>
-                    Unit {selectedUnitNum} Official Cheat-Sheet
+                    {showAllUnitsFormulas
+                      ? `Complete Subject • All ${getAllSubjectUnitsFormulas().length} Units`
+                      : `Unit ${selectedUnitNum} Complete Formula Sheet`}
                   </span>
                 </div>
                 <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#fff', margin: 0 }}>
-                  {activeSubject.name} — High-Yield Formulae &amp; Laws
+                  {activeSubject.name} — {showAllUnitsFormulas ? 'All Units Master Formulae' : `Unit ${selectedUnitNum} All Formulae & Laws`}
                 </h2>
               </div>
 
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                <button
-                  type="button"
-                  onClick={handlePrintFormulaSheetWindow}
-                  className="btn-review-glow"
-                  style={{
-                    fontSize: '0.8rem',
-                    padding: '7px 14px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    borderRadius: '8px'
-                  }}
-                  title="Print Formula Sheet or Save as PDF"
-                >
-                  <Printer size={14} /> Print / Save PDF
-                </button>
                 <button
                   type="button"
                   onClick={() => setShowFormulaSheet(false)}
@@ -3480,81 +3417,158 @@ export default function SensoryLab({
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}
-                  title="Close Cheat-Sheet"
+                  title="Close Formula Sheet"
                 >
                   <X size={16} />
                 </button>
               </div>
             </div>
 
-            {/* Formula Cards Grid */}
+            {/* Formula Cards Body */}
             <div style={{
               flex: 1,
               overflowY: 'auto',
               padding: '22px 26px',
               background: '#070b13',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-              gap: '16px',
-              alignContent: 'start'
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '22px'
             }}>
-              {getSubjectFormulas().map((item, idx) => {
-                let mathHtml = '';
-                try {
-                  mathHtml = katex.renderToString(item.eq, { displayMode: true, throwOnError: false, strict: 'ignore' });
-                } catch (e) {
-                  mathHtml = `<div style="font-family:monospace;font-weight:bold;color:#f59e0b;">${item.eq}</div>`;
-                }
-
-                return (
-                  <div
-                    key={idx}
-                    style={{
-                      background: 'rgba(15, 23, 42, 0.55)',
-                      border: '1px solid rgba(245, 158, 11, 0.25)',
-                      borderRadius: '10px',
-                      padding: '14px 16px',
+              {(showAllUnitsFormulas
+                ? getAllSubjectUnitsFormulas()
+                : [{ unitNum: selectedUnitNum, formulas: getUnitFormulas(selectedUnitNum) }]
+              ).map((group) => (
+                <div key={group.unitNum} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {showAllUnitsFormulas && (
+                    <div style={{
                       display: 'flex',
-                      flexDirection: 'column',
+                      alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: '10px'
-                    }}
-                  >
-                    <div>
-                      <div style={{
-                        fontSize: '0.86rem',
-                        fontWeight: 800,
-                        color: '#f59e0b',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-                        paddingBottom: '6px'
-                      }}>
-                        <span>📌</span>
-                        <span>{item.name}</span>
-                      </div>
-                      <div 
-                        style={{ padding: '8px 0', overflowX: 'auto', color: '#fff' }}
-                        dangerouslySetInnerHTML={{ __html: mathHtml }}
-                      />
+                      padding: '8px 14px',
+                      borderRadius: '10px',
+                      background: 'linear-gradient(90deg, rgba(6, 182, 212, 0.16), rgba(139, 92, 246, 0.12))',
+                      borderLeft: '4px solid #22d3ee'
+                    }}>
+                      <span style={{ fontSize: '0.95rem', fontWeight: 900, color: '#67e8f9', letterSpacing: '0.4px' }}>
+                        UNIT {group.unitNum} FORMULAE &amp; LAWS
+                      </span>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8' }}>
+                        {group.formulas.length} Formulae
+                      </span>
                     </div>
+                  )}
 
-                    {item.tip && (
-                      <div style={{
-                        fontSize: '0.76rem',
-                        color: '#94a3b8',
-                        background: 'rgba(0, 0, 0, 0.3)',
-                        padding: '4px 8px',
-                        borderRadius: '4px',
-                        borderLeft: '2px solid #10b981'
-                      }}>
-                        💡 {item.tip}
-                      </div>
-                    )}
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                    gap: '14px',
+                    alignContent: 'start'
+                  }}>
+                    {group.formulas.map((item, idx) => {
+                      let mathHtml = '';
+                      try {
+                        mathHtml = katex.renderToString(item.eq, { displayMode: true, throwOnError: false, strict: 'ignore' });
+                      } catch (e) {
+                        mathHtml = `<div style="font-family:monospace;font-weight:bold;color:#f59e0b;">${item.eq}</div>`;
+                      }
+
+                      return (
+                        <div
+                          key={`${group.unitNum}-${idx}`}
+                          style={{
+                            background: 'rgba(15, 23, 42, 0.6)',
+                            border: '1px solid rgba(56, 189, 248, 0.25)',
+                            borderRadius: '12px',
+                            padding: '14px 16px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            gap: '10px',
+                            minWidth: 0
+                          }}
+                        >
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{
+                              fontSize: '0.86rem',
+                              fontWeight: 800,
+                              color: '#38bdf8',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                              paddingBottom: '6px'
+                            }}>
+                              <span>📌</span>
+                              <span>{item.name}</span>
+                            </div>
+                            <div
+                              style={{ padding: '8px 0', overflowX: 'auto', color: '#f8fafc', fontSize: '0.92rem' }}
+                              dangerouslySetInnerHTML={{ __html: mathHtml }}
+                            />
+                          </div>
+
+                          {item.tip && (
+                            <div style={{
+                              fontSize: '0.78rem',
+                              color: '#cbd5e1',
+                              background: 'rgba(0, 0, 0, 0.35)',
+                              padding: '6px 10px',
+                              borderRadius: '6px',
+                              borderLeft: '2.5px solid #10b981',
+                              lineHeight: 1.45
+                            }}>
+                              💡 {item.tip}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
+                </div>
+              ))}
+            </div>
+
+            {/* Modern Bottom Footer Action: Toggle All Units vs Current Unit */}
+            <div style={{
+              padding: '14px 24px',
+              background: 'rgba(15, 23, 42, 0.96)',
+              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '12px'
+            }}>
+              <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>
+                {showAllUnitsFormulas
+                  ? `Showing all ${getAllSubjectUnitsFormulas().reduce((s, g) => s + g.formulas.length, 0)} formulae across all units`
+                  : `Showing Unit ${selectedUnitNum} (${getUnitFormulas(selectedUnitNum).length} formulae)`}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setShowAllUnitsFormulas((prev) => !prev)}
+                style={{
+                  background: showAllUnitsFormulas
+                    ? 'linear-gradient(135deg, #334155, #1e293b)'
+                    : 'linear-gradient(135deg, #06b6d4, #6366f1, #ec4899)',
+                  color: '#ffffff',
+                  border: showAllUnitsFormulas ? '1px solid rgba(148, 163, 184, 0.4)' : 'none',
+                  borderRadius: '10px',
+                  padding: '10px 20px',
+                  fontSize: '0.86rem',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  boxShadow: showAllUnitsFormulas ? 'none' : '0 4px 18px rgba(6, 182, 212, 0.35)'
+                }}
+              >
+                {showAllUnitsFormulas
+                  ? `← Back to Unit ${selectedUnitNum} Formula Sheet`
+                  : `✨ View Complete Subject Formula Sheet (All Units • ${getAllSubjectUnitsFormulas().reduce((s, g) => s + g.formulas.length, 0)} Formulae)`}
+              </button>
             </div>
           </div>
         </div>,

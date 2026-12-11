@@ -374,7 +374,7 @@ export const expectedQuestionPapers = [
           question: 'What is the Normal (Canonical) Form of a matrix $A$ of order $m \\times n$ and rank $r$?',
           expectedFrequency: 'High Frequency (1M)',
           modelAnswer: 'By applying a sequence of elementary row and column transformations, any matrix $A$ of rank $r$ can be reduced to the Normal (Canonical) Form:\\n$$N = \\begin{bmatrix} I_r & 0 \\\\ 0 & 0 \\end{bmatrix}$$\\nwhere $I_r$ is the identity matrix of order $r \\times r$ and $0$ represents zero blocks.',
-          keyMarkingPoints: ['1 Mark for writing [I_r 0; 0 0] normal form and defining r = rank(A)']
+          keyMarkingPoints: ['1 Mark for writing [Iᵣ 0; 0 0] normal form and defining r = rank(A)']
         },
         {
           qNum: 'Q1 (c)',
