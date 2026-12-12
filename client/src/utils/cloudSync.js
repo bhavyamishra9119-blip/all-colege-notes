@@ -274,7 +274,7 @@ export async function pullCloudControls() {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000);
-    const res = await fetch(getApiUrl('/api/controls'), { signal: controller.signal });
+    const res = await fetch(getApiUrl('/api/controls'), { signal: controller.signal, cache: 'no-store' });
     clearTimeout(timeout);
     if (res.ok) {
       const json = await res.json();
@@ -300,6 +300,11 @@ export async function pushCloudControls(controls) {
     const err = await res.json().catch(() => ({}));
     throw new Error(err?.message || err?.error || `HTTP ${res.status}`);
   }
+
+  try {
+    window.dispatchEvent(new CustomEvent('campus-controls-updated', { detail: updatedControls }));
+    authBroadcastChannel.postMessage({ type: 'CONTROLS_UPDATED', controls: updatedControls });
+  } catch (e) {}
 
   return updatedControls;
 }

@@ -27,6 +27,7 @@ import { Capacitor } from '@capacitor/core';
 import AuthModal from './components/AuthModal';
 import {
   pullCloudControls,
+  authBroadcastChannel,
   getApiUrl,
   setUserToken,
   loginAdminWithServer,
@@ -164,7 +165,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.5';
+    const CURRENT_APK_VERSION = '2.2.6';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -204,9 +205,27 @@ export default function App() {
       } catch (e) {}
     };
 
+    const handleInstantControls = (e) => {
+      if (e?.detail) {
+        setSystemControls(e.detail);
+      }
+    };
+
+    const handleBroadcastControls = (e) => {
+      if (e?.data?.type === 'CONTROLS_UPDATED' && e.data.controls) {
+        setSystemControls(e.data.controls);
+      }
+    };
+
     fetchControls();
-    const interval = setInterval(fetchControls, 45000);
-    return () => clearInterval(interval);
+    window.addEventListener('campus-controls-updated', handleInstantControls);
+    authBroadcastChannel.addEventListener('message', handleBroadcastControls);
+    const interval = setInterval(fetchControls, 15000);
+    return () => {
+      window.removeEventListener('campus-controls-updated', handleInstantControls);
+      authBroadcastChannel.removeEventListener('message', handleBroadcastControls);
+      clearInterval(interval);
+    };
   }, []);
 
   /* -----------------------------------------------------------------------

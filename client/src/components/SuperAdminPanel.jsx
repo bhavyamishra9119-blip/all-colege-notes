@@ -11,7 +11,7 @@
    6. Search, filter by action, export report, and refresh telemetry
    ========================================================================= */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   ShieldCheck, 
   Users, 
@@ -77,6 +77,7 @@ export default function SuperAdminPanel() {
     maintenanceMode: false
   });
   const [announcementText, setAnnouncementText] = useState('');
+  const announcementInitializedRef = useRef(false);
   const [isUpdatingControls, setIsUpdatingControls] = useState(false);
 
   // Modal State for Changing Password
@@ -113,7 +114,10 @@ export default function SuperAdminPanel() {
 
       if (cloudControls) {
         setControls(cloudControls);
-        setAnnouncementText(prev => prev || cloudControls.announcement || '');
+        if (!announcementInitializedRef.current) {
+          setAnnouncementText(cloudControls.announcement || '');
+          announcementInitializedRef.current = true;
+        }
       }
 
       if (showToast) {
