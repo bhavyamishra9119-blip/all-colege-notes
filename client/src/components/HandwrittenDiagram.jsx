@@ -1210,18 +1210,29 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
             <text x="100" y="70" fill={colors.source} fontSize="11" fontWeight="bold">OSCULATING CIRCLE</text>
 
             {/* Formula Box Bottom-Right */}
-            <g transform="translate(420, 140)">
-              <rect x="0" y="0" width="290" height="90" rx="8" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
-              <text x="145" y="22" fill={colors.highlight} textAnchor="middle" fontSize="11" fontWeight="bold">RADIUS OF CURVATURE FORMULA:</text>
-              <text x="145" y="45" fill={colors.text} textAnchor="middle" fontSize="12" fontWeight="bold">
-                ρ = [ 1 + (y₁)² ]^(3/2) / y₂
+            <g transform="translate(415, 118)">
+              <rect x="0" y="0" width="300" height="126" rx="8" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
+              <text x="150" y="18" fill={colors.highlight} textAnchor="middle" fontSize="10.5" fontWeight="bold">RADIUS &amp; CENTRE OF CURVATURE:</text>
+
+              {/* rho = [1 + (y1)^2]^(3/2) / y2 */}
+              <text x="64" y="45" fill={colors.text} fontSize="12" fontWeight="bold">ρ =</text>
+              <text x="165" y="38" fill={colors.text} textAnchor="middle" fontSize="11" fontWeight="bold">
+                [ 1 + y₁² ]<tspan dy="-4.5" fontSize="8">3/2</tspan>
               </text>
-              <text x="145" y="66" fill={colors.subtext} textAnchor="middle" fontSize="10">
-                α = x − [ y₁(1 + y₁²) / y₂ ]
-              </text>
-              <text x="145" y="80" fill={colors.subtext} textAnchor="middle" fontSize="10">
-                β = y + [ (1 + y₁²) / y₂ ]
-              </text>
+              <line x1="98" y1="43" x2="232" y2="43" stroke={colors.highlight} strokeWidth="1.3" />
+              <text x="165" y="56" fill={colors.text} textAnchor="middle" fontSize="11" fontWeight="bold">y₂</text>
+
+              {/* alpha = x - y1(1 + y1^2) / y2 */}
+              <text x="64" y="81" fill={colors.subtext} fontSize="11" fontWeight="bold">α = x −</text>
+              <text x="172" y="75" fill={colors.subtext} textAnchor="middle" fontSize="10.5">y₁(1 + y₁²)</text>
+              <line x1="122" y1="80" x2="222" y2="80" stroke={colors.subtext} strokeWidth="1" />
+              <text x="172" y="91" fill={colors.subtext} textAnchor="middle" fontSize="10.5">y₂</text>
+
+              {/* beta = y + (1 + y1^2) / y2 */}
+              <text x="64" y="112" fill={colors.subtext} fontSize="11" fontWeight="bold">β = y +</text>
+              <text x="172" y="106" fill={colors.subtext} textAnchor="middle" fontSize="10.5">1 + y₁²</text>
+              <line x1="122" y1="111" x2="222" y2="111" stroke={colors.subtext} strokeWidth="1" />
+              <text x="172" y="122" fill={colors.subtext} textAnchor="middle" fontSize="10.5">y₂</text>
             </g>
           </svg>
         </div>
@@ -1263,7 +1274,9 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
             {/* Exponential Forms: 1^inf, 0^0, inf^0 */}
             <rect x="515" y="100" width="190" height="60" rx="8" fill="rgba(236, 72, 153, 0.12)" stroke={colors.highlight} strokeWidth="2" />
             <text x="610" y="122" fill={colors.highlight} textAnchor="middle" fontSize="12" fontWeight="bold">EXPONENTIAL FORMS</text>
-            <text x="610" y="142" fill={colors.text} textAnchor="middle" fontSize="13" fontWeight="bold">1^∞ ,  0⁰ ,  ∞⁰</text>
+            <text x="610" y="142" fill={colors.text} textAnchor="middle" fontSize="13" fontWeight="bold">
+              1<tspan dy="-5" fontSize="9">∞</tspan><tspan dy="5"> ,  0⁰ ,  ∞⁰</tspan>
+            </text>
 
             <path d="M 610 160 L 610 185" stroke={colors.highlight} strokeWidth="2" markerEnd="url(#arrow)" />
             <rect x="500" y="185" width="220" height="42" rx="6" fill={colors.bg} stroke={colors.highlight} strokeWidth="1.5" />
@@ -1545,21 +1558,32 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
 
             {/* Ratio Test */}
             <rect x="240" y="165" width="165" height="60" rx="6" fill={colors.bg} stroke={colors.resistor} strokeWidth="1.5" />
-            <text x="322" y="185" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">D'Alembert Ratio Test:</text>
-            <text x="322" y="200" fill={colors.text} textAnchor="middle" fontSize="10">lim |uₙ₊₁ / uₙ| = L</text>
-            <text x="322" y="215" fill={colors.source} textAnchor="middle" fontSize="9" fontWeight="bold">L&lt;1 Conv | L&gt;1 Div</text>
+            <text x="322" y="181" fill={colors.resistor} textAnchor="middle" fontSize="10.5" fontWeight="bold">D'Alembert Ratio Test:</text>
+            <text x="275" y="200" fill={colors.text} fontSize="10">lim</text>
+            <text x="315" y="194" fill={colors.text} textAnchor="middle" fontSize="9.5">|uₙ₊₁|</text>
+            <line x1="297" y1="197" x2="333" y2="197" stroke={colors.resistor} strokeWidth="1" />
+            <text x="315" y="207" fill={colors.text} textAnchor="middle" fontSize="9.5">|uₙ|</text>
+            <text x="339" y="200" fill={colors.text} fontSize="10">= L</text>
+            <text x="322" y="219" fill={colors.source} textAnchor="middle" fontSize="9" fontWeight="bold">L&lt;1 Conv | L&gt;1 Div</text>
 
             {/* Root Test */}
             <rect x="420" y="165" width="165" height="60" rx="6" fill={colors.bg} stroke={colors.secondary} strokeWidth="1.5" />
-            <text x="502" y="185" fill={colors.secondary} textAnchor="middle" fontSize="11" fontWeight="bold">Cauchy's Root Test:</text>
-            <text x="502" y="200" fill={colors.text} textAnchor="middle" fontSize="10">lim (uₙ)^(1/n) = L</text>
-            <text x="502" y="215" fill={colors.source} textAnchor="middle" fontSize="9" fontWeight="bold">L&lt;1 Conv | L&gt;1 Div</text>
+            <text x="502" y="181" fill={colors.secondary} textAnchor="middle" fontSize="10.5" fontWeight="bold">Cauchy's Root Test:</text>
+            <text x="502" y="201" fill={colors.text} textAnchor="middle" fontSize="10">
+              lim (uₙ)<tspan dy="-4.5" fontSize="7.5">1/n</tspan><tspan dy="4.5"> = L</tspan>
+            </text>
+            <text x="502" y="219" fill={colors.source} textAnchor="middle" fontSize="9" fontWeight="bold">L&lt;1 Conv | L&gt;1 Div</text>
 
             {/* p-Series Test */}
             <rect x="600" y="165" width="120" height="60" rx="6" fill={colors.bg} stroke={colors.wire} strokeWidth="1.5" />
-            <text x="660" y="185" fill={colors.wire} textAnchor="middle" fontSize="11" fontWeight="bold">p-Series:</text>
-            <text x="660" y="200" fill={colors.text} textAnchor="middle" fontSize="10">Σ 1 / n^p</text>
-            <text x="660" y="215" fill={colors.source} textAnchor="middle" fontSize="9" fontWeight="bold">p&gt;1 Conv | p≤1 Div</text>
+            <text x="660" y="181" fill={colors.wire} textAnchor="middle" fontSize="10.5" fontWeight="bold">p-Series:</text>
+            <text x="642" y="200" fill={colors.text} fontSize="11">Σ</text>
+            <text x="668" y="194" fill={colors.text} textAnchor="middle" fontSize="9.5">1</text>
+            <line x1="656" y1="197" x2="680" y2="197" stroke={colors.wire} strokeWidth="1" />
+            <text x="668" y="207" fill={colors.text} textAnchor="middle" fontSize="9.5">
+              n<tspan dy="-3" fontSize="7">p</tspan>
+            </text>
+            <text x="660" y="219" fill={colors.source} textAnchor="middle" fontSize="9" fontWeight="bold">p&gt;1 Conv | p≤1 Div</text>
           </svg>
         </div>
       );
@@ -1657,13 +1681,31 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <text x="150" y="24" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">EULER'S FORMULAE ON (-π, π)</text>
 
               <rect x="15" y="40" width="270" height="36" rx="6" fill="rgba(0, 240, 255, 0.08)" stroke={colors.wire} strokeWidth="1" />
-              <text x="25" y="63" fill={colors.wire} fontSize="11" fontWeight="bold">a₀ = (1/π) ∫₋π^π f(x) dx</text>
+              <text x="25" y="62" fill={colors.wire} fontSize="11" fontWeight="bold">a₀ =</text>
+              <text x="60" y="54" fill={colors.wire} textAnchor="middle" fontSize="10" fontWeight="bold">1</text>
+              <line x1="52" y1="57" x2="68" y2="57" stroke={colors.wire} strokeWidth="1" />
+              <text x="60" y="68" fill={colors.wire} textAnchor="middle" fontSize="10" fontWeight="bold">π</text>
+              <text x="76" y="62" fill={colors.wire} fontSize="11" fontWeight="bold">
+                ∫<tspan dy="4" fontSize="7.5">−π</tspan><tspan dy="-9" fontSize="7.5">π</tspan><tspan dy="5"> f(x) dx</tspan>
+              </text>
 
               <rect x="15" y="84" width="270" height="36" rx="6" fill="rgba(16, 185, 129, 0.08)" stroke={colors.source} strokeWidth="1" />
-              <text x="25" y="107" fill={colors.source} fontSize="11" fontWeight="bold">aₙ = (1/π) ∫₋π^π f(x) cos(nx) dx</text>
+              <text x="25" y="106" fill={colors.source} fontSize="11" fontWeight="bold">aₙ =</text>
+              <text x="60" y="98" fill={colors.source} textAnchor="middle" fontSize="10" fontWeight="bold">1</text>
+              <line x1="52" y1="101" x2="68" y2="101" stroke={colors.source} strokeWidth="1" />
+              <text x="60" y="112" fill={colors.source} textAnchor="middle" fontSize="10" fontWeight="bold">π</text>
+              <text x="76" y="106" fill={colors.source} fontSize="11" fontWeight="bold">
+                ∫<tspan dy="4" fontSize="7.5">−π</tspan><tspan dy="-9" fontSize="7.5">π</tspan><tspan dy="5"> f(x) cos(nx) dx</tspan>
+              </text>
 
               <rect x="15" y="128" width="270" height="36" rx="6" fill="rgba(236, 72, 153, 0.08)" stroke={colors.highlight} strokeWidth="1" />
-              <text x="25" y="151" fill={colors.highlight} fontSize="11" fontWeight="bold">bₙ = (1/π) ∫₋π^π f(x) sin(nx) dx</text>
+              <text x="25" y="150" fill={colors.highlight} fontSize="11" fontWeight="bold">bₙ =</text>
+              <text x="60" y="142" fill={colors.highlight} textAnchor="middle" fontSize="10" fontWeight="bold">1</text>
+              <line x1="52" y1="145" x2="68" y2="145" stroke={colors.highlight} strokeWidth="1" />
+              <text x="60" y="156" fill={colors.highlight} textAnchor="middle" fontSize="10" fontWeight="bold">π</text>
+              <text x="76" y="150" fill={colors.highlight} fontSize="11" fontWeight="bold">
+                ∫<tspan dy="4" fontSize="7.5">−π</tspan><tspan dy="-9" fontSize="7.5">π</tspan><tspan dy="5"> f(x) sin(nx) dx</tspan>
+              </text>
             </g>
           </svg>
         </div>
@@ -1756,7 +1798,9 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <path d="M 85 145 Q 130 140 195 100 Q 225 60 255 50 Q 195 55 140 100 Q 110 135 85 145" fill="rgba(236, 72, 153, 0.1)" stroke={colors.highlight} strokeWidth="2.5" />
               <text x="135" y="75" fill={colors.source} fontSize="9.5" fontWeight="bold">Br (Retentivity)</text>
               <text x="225" y="116" fill={colors.resistor} fontSize="9.5" fontWeight="bold">Hc (Coercivity)</text>
-              <text x="167" y="172" fill={colors.badgePinkText} textAnchor="middle" fontSize="10" fontWeight="bold">Wh = η · Bmax^1.6 · f · V (Steinmetz)</text>
+              <text x="167" y="172" fill={colors.badgePinkText} textAnchor="middle" fontSize="10" fontWeight="bold">
+                Wₕ = η · Bₘₐₓ<tspan dy="-4" fontSize="7.5">1.6</tspan><tspan dy="4"> · f · V (Steinmetz)</tspan>
+              </text>
             </g>
           </svg>
         </div>
@@ -1931,7 +1975,7 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <div style={{ color: colors.text, fontWeight: 700, fontSize: '0.78rem' }}>Row 11: m12, m13, m15, m14 • Row 10: m8, m9, m11, m10</div>
               <div style={{ background: colors.formulaBg, border: `1px solid ${colors.badgeCyanBorder}`, borderRadius: '6px', padding: '8px' }}>
                 <div style={{ color: colors.badgeCyanText, fontWeight: 800, fontSize: '0.78rem' }}>4 Corners Wrap-Around (m0, m2, m8, m10) = B'·D'</div>
-                <div style={{ color: colors.subtext, fontSize: '0.74rem', marginTop: '3px' }}>Group of 2^k adjacent cells eliminates exactly k variables</div>
+                <div style={{ color: colors.subtext, fontSize: '0.74rem', marginTop: '3px' }}>Group of 2<sup>k</sup> adjacent cells eliminates exactly k variables</div>
               </div>
             </div>
             <div style={{ background: colors.badgeGreenBg, border: `1.5px solid ${colors.badgeGreenBorder}`, borderRadius: '10px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '8px', textAlign: 'center' }}>
@@ -1939,7 +1983,7 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <div style={{ color: colors.text, fontWeight: 700, fontSize: '0.8rem' }}>Half Adder: Sum = A ⊕ B  |  Carry = A · B</div>
               <div style={{ color: colors.badgeGreenText, fontWeight: 800, fontSize: '0.8rem' }}>Full Adder: Sum = A ⊕ B ⊕ Cin</div>
               <div style={{ color: colors.source, fontWeight: 800, fontSize: '0.8rem' }}>Cout = A·B + Cin·(A ⊕ B)</div>
-              <div style={{ color: colors.subtext, fontSize: '0.75rem' }}>Don't Care (X/d): Include only when it enlarges a 2^k group</div>
+              <div style={{ color: colors.subtext, fontSize: '0.75rem' }}>Don't Care (X/d): Include only when it enlarges a 2<sup>k</sup> group</div>
             </div>
           </div>
         </div>
