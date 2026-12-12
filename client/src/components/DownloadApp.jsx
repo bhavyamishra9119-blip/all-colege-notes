@@ -11,7 +11,7 @@ import { BookOpen, Download, Smartphone, Shield, Zap, Star, CheckCircle, Externa
 
 /* ─── APK METADATA — UPDATE THIS WHEN YOU RELEASE A NEW APK ─────────────── */
 const APK_FILE  = '/downloads/campus-notes.apk';
-const APK_VERSION = '2.2.6';
+const APK_VERSION = '2.2.7';
 const APK_DATE    = 'December 2026';
 const APK_SIZE    = '~34.4 MB';
 /* ─────────────────────────────────────────────────────────────────────────── */
