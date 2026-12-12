@@ -122,7 +122,7 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
-    apkVersion: '2.2.8',
+    apkVersion: '2.2.9',
     apkDownloadUrl: 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk',
     storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
     adminAuthConfigured: isAdminConfigured(),
@@ -1380,7 +1380,7 @@ CRITICAL FORMATTING RULES:
 1. MERMAID DIAGRAMS (\`\`\`mermaid):
    - Use \`\`\`mermaid code fences for flowcharts (\`flowchart TD\` or \`flowchart LR\`), \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`classDiagram\`, or \`erDiagram\`.
    - ALWAYS quote node labels containing spaces, parentheses, brackets, or special chars: e.g. \`A["Input Voltage (Vin)"] --> B["Thevenin Rth"]\`.
-   - NEVER use LaTeX underscores or curly braces inside Mermaid diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`Rth\` instead of \`I_{SC}\` or \`R_{eq}\`).
+   - NEVER use LaTeX underscores or curly braces inside Mermaid diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`Rth\` instead of \`I_{SC}\` or \`R_{eq}\`). Keep Mermaid node labels concise & conceptual (do NOT put raw \`*\` or \`/\` equations inside Mermaid nodes—save full formulas for KaTeX \`$$...$$\` blocks).
    - For \`mindmap\`, use pure indentation ONLY (never \`-->\` arrows or \`{}\` braces inside mindmap nodes).
    - NEVER put HTML tags like <br/> inside mindmap nodes or unquoted labels. Keep node IDs simple alphanumeric (A, B, N1, S1).
 2. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
@@ -1389,7 +1389,7 @@ CRITICAL FORMATTING RULES:
    - Triangles & electrical circuits -> \`\`\`schematic JSON using type \`"right_triangle"\`, \`"norton_equivalent"\`, \`"thevenin_equivalent"\`, or \`"series_rlc"\`.
    - NEVER output raw \`<svg>\` HTML or raw \`\`\`illustration prompt descriptions.
 3. KATEX MATH & TABLES:
-   - ${includeMath ? 'Use $...$ for inline math (including units inside $...$, e.g. $R_{23} = \\\\frac{24}{7}\\\\,\\Omega$) and $$...$$ ONLY on its own standalone blank line for display equations. ALWAYS use stacked \\\\frac{num}{den} (NEVER single-line slash fractions like (w0 L)/R or Vth^2/(4 Rth)) and brace every multi-character subscript ($V_{th}$, $R_{th}$, $R_L$, $P_{\\\\max}$, $I_{sc}$, $V_{rms}$, $R_{eq}$); NEVER write bare Vth/Rth/RL or unbraced P_max in prose or formulas.' : 'Keep mathematical notation light and intuitive.'}
+   - ${includeMath ? 'Use $...$ for inline math (including units inside $...$, e.g. $R_{23} = \\frac{24}{7}\\,\\Omega$) and $$...$$ ONLY on its own standalone blank line for display equations. ALWAYS use stacked \\frac{num}{den} (NEVER single-line slash fractions like (w0 L)/R or Vth^2/(4 Rth)) and brace every multi-character subscript ($V_{th}$, $R_{th}$, $R_L$, $P_{\\max}$, $I_{sc}$, $V_{rms}$, $R_{eq}$); NEVER write bare Vth/Rth/RL or unbraced P_max in prose or formulas.' : 'Keep mathematical notation light and intuitive.'}
    - ${includeTables ? 'Inside Markdown tables, limit to 3–4 compact columns and NEVER use raw || inside cells (always write $I_N \\\\parallel R_N$).' : ''}
 4. STRUCTURE:
    - Use clean Markdown headings (##, ###), ${includeTables ? 'Markdown comparison/summary tables,' : ''} bold key terms, and ${includePyq ? 'a final "University Exam & Viva Tips" section.' : 'a crisp summary.'}`;

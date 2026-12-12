@@ -67,8 +67,9 @@ export function renderKaTeXSafe(rawFormula, isDisplay = false) {
   clean = clean.replace(/\\cos\s+heta/g, '\\cos\\theta');
   clean = clean.replace(/d\s*heta/g, 'd\\theta');
 
-  // 2. Normalize double-escaped keywords (\\\\frac -> \\frac)
+  // 2. Normalize double-escaped keywords (\\\\frac -> \\frac) and spacing commands (\\\\, -> \\,)
   clean = clean.replace(/\\\\([a-zA-Z]+)/g, '\\$1');
+  clean = clean.replace(/\\\\([,;:!])/g, '\\$1');
 
   // Fix augmented matrix notation [A | I] -> [A \mid I] or [A | B]
   clean = clean.replace(/\[\s*([A-Za-z0-9])\s*\|\s*([A-Za-z0-9])\s*\]/g, '[$1 \\mid $2]');

@@ -720,6 +720,7 @@ function repairKaTeXInProse(text, stash) {
 
 function cleanKaTeXBody(math) {
   return String(math || '')
+    .replace(/\\\\([,;:!])/g, '\\$1')
     .replace(/\\ce\{([^}]+)\}/g, (_, chem) => `\\text{${chem}}`)
     .replace(/\bV(?:_?th)\b/g, 'V_{th}')
     .replace(/\bR(?:_?th)\b/g, 'R_{th}')
@@ -743,6 +744,7 @@ function formatMermaidMathLabels(str) {
     .replace(/\\Omega\b/g, 'Ω')
     .replace(/\\(?:to|rightarrow)/g, '→')
     .replace(/\\leftrightarrow\b/g, '↔')
+    .replace(/\s\*\s/g, ' × ')
     // Convert numeric subscripts R_{23} / R_1 -> R₂₃ / R₁
     .replace(/\b([A-Za-z]+)_\{?(\d+)\}?/g, (_, sym, digits) => `${sym}${toSubDigits(digits)}`)
     // Convert symbolic LaTeX subscripts I_{SC}, R_{eq}, R_L, V_{th}, I_N -> clean readable Isc, Req, RL, Vth, IN

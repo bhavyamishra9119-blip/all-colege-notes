@@ -292,7 +292,9 @@ export function CircuitSchematicSvg({ type = 'norton_equivalent', spec = {}, pap
       <line x1="255" y1="106" x2="255" y2="122" stroke={c.wire} strokeWidth="2.2" />
       <polyline points="255,122 246,129 264,137 246,145 264,153 246,161 264,169 255,174" fill="none" stroke={c.load} strokeWidth="2.5" />
       <line x1="255" y1="174" x2="255" y2="188" stroke={c.wire} strokeWidth="2.2" />
-      <text x="270" y="152" textAnchor="start" fill={c.load} fontSize="12.5" fontWeight="700">{spec.loadLabel || 'RL'}</text>
+      <text x="270" y="152" textAnchor="start" fill={c.load} fontSize="12.5" fontWeight="700">
+        {spec.loadLabel && spec.loadLabel !== 'RL' ? spec.loadLabel : (<>R<tspan dy="3" fontSize="9">L</tspan></>)}
+      </text>
 
       {/* Center Conversion Arrow */}
       <line x1="305" y1="147" x2="365" y2="147" stroke={c.terminal} strokeWidth="3" />
@@ -311,11 +313,15 @@ export function CircuitSchematicSvg({ type = 'norton_equivalent', spec = {}, pap
           <text x="415" y="143" textAnchor="middle" fill={c.title} fontSize="13" fontWeight="700">+</text>
           <text x="415" y="159" textAnchor="middle" fill={c.title} fontSize="14" fontWeight="700">−</text>
           <line x1="415" y1="169" x2="415" y2="188" stroke={c.wire} strokeWidth="2.4" />
-          <text x="386" y="151" textAnchor="end" fill={c.source} fontSize="13" fontWeight="700">{spec.sourceLabel || 'Vth'}</text>
+          <text x="386" y="151" textAnchor="end" fill={c.source} fontSize="13" fontWeight="700">
+            {spec.sourceLabel && spec.sourceLabel !== 'Vth' ? spec.sourceLabel : (<>V<tspan dy="3" fontSize="9">th</tspan></>)}
+          </text>
           {/* Rth series resistor */}
           <line x1="415" y1="106" x2="455" y2="106" stroke={c.wire} strokeWidth="2.4" />
           <polyline points="455,106 462,97 470,115 478,97 486,115 494,97 502,115 510,106" fill="none" stroke={c.resistor} strokeWidth="2.6" />
-          <text x="482" y="88" textAnchor="middle" fill={c.resistor} fontSize="13" fontWeight="700">{spec.resistorLabel || 'Rth'}</text>
+          <text x="482" y="88" textAnchor="middle" fill={c.resistor} fontSize="13" fontWeight="700">
+            {spec.resistorLabel && spec.resistorLabel !== 'Rth' ? spec.resistorLabel : (<>R<tspan dy="3" fontSize="9">th</tspan></>)}
+          </text>
           <line x1="510" y1="106" x2="615" y2="106" stroke={c.wire} strokeWidth="2.4" />
           <line x1="415" y1="188" x2="615" y2="188" stroke={c.wire} strokeWidth="2.4" />
         </g>
@@ -327,7 +333,9 @@ export function CircuitSchematicSvg({ type = 'norton_equivalent', spec = {}, pap
           <line x1="425" y1="160" x2="425" y2="136" stroke={c.current} strokeWidth="2.5" />
           <polygon points="419,141 425,131 431,141" fill={c.current} />
           <line x1="425" y1="169" x2="425" y2="188" stroke={c.wire} strokeWidth="2.4" />
-          <text x="396" y="151" textAnchor="end" fill={c.current} fontSize="13" fontWeight="700">{spec.sourceLabel || 'IN'}</text>
+          <text x="396" y="151" textAnchor="end" fill={c.current} fontSize="13" fontWeight="700">
+            {spec.sourceLabel && spec.sourceLabel !== 'IN' ? spec.sourceLabel : (<>I<tspan dy="3" fontSize="9">N</tspan></>)}
+          </text>
           {/* Top & bottom rails */}
           <line x1="425" y1="106" x2="615" y2="106" stroke={c.wire} strokeWidth="2.4" />
           <line x1="425" y1="188" x2="615" y2="188" stroke={c.wire} strokeWidth="2.4" />
@@ -335,7 +343,9 @@ export function CircuitSchematicSvg({ type = 'norton_equivalent', spec = {}, pap
           <line x1="515" y1="106" x2="515" y2="122" stroke={c.wire} strokeWidth="2.2" />
           <polyline points="515,122 506,129 524,137 506,145 524,153 506,161 524,169 515,174" fill="none" stroke={c.resistor} strokeWidth="2.6" />
           <line x1="515" y1="174" x2="515" y2="188" stroke={c.wire} strokeWidth="2.2" />
-          <text x="498" y="151" textAnchor="end" fill={c.resistor} fontSize="13" fontWeight="700">{spec.resistorLabel || 'RN'}</text>
+          <text x="498" y="151" textAnchor="end" fill={c.resistor} fontSize="13" fontWeight="700">
+            {spec.resistorLabel && spec.resistorLabel !== 'RN' ? spec.resistorLabel : (<>R<tspan dy="3" fontSize="9">N</tspan></>)}
+          </text>
         </g>
       )}
 
@@ -347,11 +357,39 @@ export function CircuitSchematicSvg({ type = 'norton_equivalent', spec = {}, pap
       <line x1="615" y1="106" x2="615" y2="122" stroke={c.wire} strokeWidth="2.2" />
       <polyline points="615,122 606,129 624,137 606,145 624,153 606,161 624,169 615,174" fill="none" stroke={c.load} strokeWidth="2.5" />
       <line x1="615" y1="174" x2="615" y2="188" stroke={c.wire} strokeWidth="2.2" />
-      <text x="632" y="152" textAnchor="start" fill={c.load} fontSize="12.5" fontWeight="700">{spec.loadLabel || 'RL'}</text>
-
-      <text x="350" y="264" textAnchor="middle" fill={c.sub} fontSize="13" fontWeight="600">
-        {spec.footer || (isThevenin ? 'IL = Vth / (Rth + RL)' : 'IL = IN × RN / (RN + RL)')}
+      <text x="632" y="152" textAnchor="start" fill={c.load} fontSize="12.5" fontWeight="700">
+        {spec.loadLabel && spec.loadLabel !== 'RL' ? spec.loadLabel : (<>R<tspan dy="3" fontSize="9">L</tspan></>)}
       </text>
+
+      {spec.footer && !/[*/]/.test(spec.footer) ? (
+        <text x="350" y="264" textAnchor="middle" fill={c.sub} fontSize="13" fontWeight="600">{spec.footer}</text>
+      ) : isThevenin ? (
+        <g>
+          <text x="305" y="256" textAnchor="end" fill={c.title} fontSize="13.5" fontWeight="700">
+            I<tspan dy="3" fontSize="9.5">L</tspan><tspan dy="-3"> =</tspan>
+          </text>
+          <text x="358" y="246" textAnchor="middle" fill={c.source} fontSize="12.5" fontWeight="700">
+            V<tspan dy="3" fontSize="9">th</tspan>
+          </text>
+          <line x1="316" y1="252" x2="400" y2="252" stroke={c.sub} strokeWidth="1.4" />
+          <text x="358" y="269" textAnchor="middle" fill={c.sub} fontSize="12.5" fontWeight="700">
+            R<tspan dy="3" fontSize="9">th</tspan><tspan dy="-3"> + R</tspan><tspan dy="3" fontSize="9">L</tspan>
+          </text>
+        </g>
+      ) : (
+        <g>
+          <text x="322" y="256" textAnchor="end" fill={c.title} fontSize="13.5" fontWeight="700">
+            I<tspan dy="3" fontSize="9.5">L</tspan><tspan dy="-3"> = I</tspan><tspan dy="3" fontSize="9.5">N</tspan><tspan dy="-3"> ×</tspan>
+          </text>
+          <text x="374" y="246" textAnchor="middle" fill={c.resistor} fontSize="12.5" fontWeight="700">
+            R<tspan dy="3" fontSize="9">N</tspan>
+          </text>
+          <line x1="332" y1="252" x2="416" y2="252" stroke={c.sub} strokeWidth="1.4" />
+          <text x="374" y="269" textAnchor="middle" fill={c.sub} fontSize="12.5" fontWeight="700">
+            R<tspan dy="3" fontSize="9">N</tspan><tspan dy="-3"> + R</tspan><tspan dy="3" fontSize="9">L</tspan>
+          </text>
+        </g>
+      )}
     </svg>
   );
 }
