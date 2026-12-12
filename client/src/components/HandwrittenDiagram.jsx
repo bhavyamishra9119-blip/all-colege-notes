@@ -1142,21 +1142,33 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
 
               {/* Parabola P2(x) */}
               <path d="M 80 152 Q 160 132 245 68" fill="none" stroke={colors.source} strokeWidth="2" />
-              <text x="250" y="70" fill={colors.source} fontSize="9" fontWeight="bold">P₂(x) = P₁ + f''(a)/2!(x−a)²</text>
+              <text x="240" y="68" fill={colors.source} fontSize="9.5" fontWeight="bold">P₂(x) = P₁ +</text>
+              <text x="320" y="59" fill={colors.source} fontSize="9" textAnchor="middle" fontWeight="bold">f''(a)</text>
+              <line x1="305" y1="63" x2="335" y2="63" stroke={colors.source} strokeWidth="1.1" />
+              <text x="320" y="74" fill={colors.source} fontSize="9" textAnchor="middle" fontWeight="bold">2!</text>
+              <text x="340" y="68" fill={colors.source} fontSize="9.5" fontWeight="bold">(x−a)²</text>
             </g>
 
             {/* Right Card: Remainder Formulas */}
-            <g transform="translate(460, 35)">
-              <rect x="0" y="0" width="250" height="170" rx="10" fill={colors.bg} stroke={colors.resistor} strokeWidth="1.5" />
-              <text x="125" y="26" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">EXAM REMAINDER FORMS</text>
-              
-              <rect x="15" y="42" width="220" height="50" rx="6" fill="rgba(245, 158, 11, 0.08)" stroke={colors.border} strokeWidth="1" />
-              <text x="25" y="60" fill={colors.highlight} fontSize="10" fontWeight="bold">Lagrange's Form:</text>
-              <text x="25" y="80" fill={colors.text} fontSize="10">Rₙ = [hⁿ / n!] · fⁿ(a + θh)</text>
+            <g transform="translate(450, 22)">
+              <rect x="0" y="0" width="265" height="196" rx="10" fill={colors.bg} stroke={colors.resistor} strokeWidth="1.5" />
+              <text x="132.5" y="22" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">EXAM REMAINDER FORMS</text>
 
-              <rect x="15" y="102" width="220" height="50" rx="6" fill="rgba(0, 240, 255, 0.08)" stroke={colors.border} strokeWidth="1" />
-              <text x="25" y="120" fill={colors.wire} fontSize="10" fontWeight="bold">Cauchy's Form:</text>
-              <text x="25" y="140" fill={colors.text} fontSize="9">Rₙ = [hⁿ(1−θ)ⁿ⁻¹/(n−1)!]·fⁿ(a+θh)</text>
+              <rect x="12" y="34" width="241" height="70" rx="6" fill="rgba(245, 158, 11, 0.08)" stroke={colors.border} strokeWidth="1" />
+              <text x="22" y="51" fill={colors.highlight} fontSize="10.5" fontWeight="bold">Lagrange's Form (0 &lt; θ &lt; 1):</text>
+              <text x="24" y="81" fill={colors.text} fontSize="12" fontWeight="bold">Rₙ =</text>
+              <text x="78" y="72" fill={colors.text} fontSize="11.5" textAnchor="middle">hⁿ</text>
+              <line x1="63" y1="77" x2="93" y2="77" stroke={colors.highlight} strokeWidth="1.3" />
+              <text x="78" y="91" fill={colors.text} fontSize="11.5" textAnchor="middle">n!</text>
+              <text x="99" y="81" fill={colors.text} fontSize="12">· f⁽ⁿ⁾(a + θh)</text>
+
+              <rect x="12" y="112" width="241" height="72" rx="6" fill="rgba(0, 240, 255, 0.08)" stroke={colors.border} strokeWidth="1" />
+              <text x="22" y="129" fill={colors.wire} fontSize="10.5" fontWeight="bold">Cauchy's Form (0 &lt; θ &lt; 1):</text>
+              <text x="24" y="160" fill={colors.text} fontSize="12" fontWeight="bold">Rₙ =</text>
+              <text x="102" y="151" fill={colors.text} fontSize="11" textAnchor="middle">hⁿ(1 − θ)ⁿ⁻¹</text>
+              <line x1="58" y1="156" x2="146" y2="156" stroke={colors.wire} strokeWidth="1.3" />
+              <text x="102" y="170" fill={colors.text} fontSize="11" textAnchor="middle">(n − 1)!</text>
+              <text x="152" y="160" fill={colors.text} fontSize="11.5">· f⁽ⁿ⁾(a + θh)</text>
             </g>
           </svg>
         </div>
