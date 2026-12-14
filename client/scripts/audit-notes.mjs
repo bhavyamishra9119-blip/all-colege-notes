@@ -1,0 +1,87 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientRoot = path.resolve(__dirname, '..');
+const contentRoot = path.join(clientRoot, 'src', 'content');
+
+const UNSUBSCRIPTED_SVG_RE = /\b(Vs|VL|IL|Rs|Rp|Vth|Rth|RL|RN|Isc|Voc|Vrms|Irms|Vavg|Iavg|Pmax|Req|Ceq|Leq|Zeq|XL|XC)\b|\b(Is|IN)\b(?=\s*(?:[=·+\-*/(),]|$))/;
+
+function walk(dir, ext) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(full, ext));
+    else if (full.endsWith(ext)) out.push(full);
+  }
+  return out;
+}
+
+const errors = [];
+let filesChecked = 0;
+
+// 1. Audit all Markdown unit files for unsubscripted SVG labels, raw ^ in SVG <text>, and \\, spacing bugs
+for (const mdFile of walk(contentRoot, '.md')) {
+  filesChecked++;
+  const rel = path.relative(clientRoot, mdFile);
+  const lines = fs.readFileSync(mdFile, 'utf8').split(/\r?\n/);
+  let inCodeFence = false;
+
+  lines.forEach((line, idx) => {
+    const lineNo = idx + 1;
+    if (/^\s*```/.test(line)) {
+      inCodeFence = !inCodeFence;
+      return;
+    }
+    if (inCodeFence) return;
+
+    if (/<text\b/.test(line)) {
+      const stripped = line
+        .replace(/<\/?text[^>]*>/g, '')
+        .replace(/<tspan[^>]*>([^<]*)<\/tspan>/g, '_$1');
+      const unsub = stripped.match(UNSUBSCRIPTED_SVG_RE);
+      if (unsub) {
+        errors.push(`${rel}:${lineNo} unsubscripted SVG variable "${unsub[1]}"`);
+      }
+      if (/\^/.test(stripped)) {
+        errors.push(`${rel}:${lineNo} raw caret "^" inside SVG <text>`);
+      }
+    }
+
+    if (/\\\\,/.test(line)) {
+      errors.push(`${rel}:${lineNo} double-escaped "\\\\," inside Markdown`);
+    }
+  });
+}
+
+// 2. Audit HandwrittenDiagram.jsx & SmartDiagramRenderer.jsx for raw ^ or unsubscripted engineering vars inside SVG <text>
+for (const jsxRel of ['src/components/HandwrittenDiagram.jsx', 'src/components/SmartDiagramRenderer.jsx']) {
+  const full = path.join(clientRoot, jsxRel);
+  filesChecked++;
+  const lines = fs.readFileSync(full, 'utf8').split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    const lineNo = idx + 1;
+    if (/<text\b/.test(line)) {
+      const textOnly = line
+        .replace(/<tspan[^>]*>([^<]*)<\/tspan>/g, '_$1')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\{[^}]+\}/g, '');
+      if (/\^/.test(textOnly)) {
+        errors.push(`${jsxRel}:${lineNo} raw caret "^" inside SVG <text>`);
+      }
+      const unsub = textOnly.match(UNSUBSCRIPTED_SVG_RE);
+      if (unsub) {
+        errors.push(`${jsxRel}:${lineNo} unsubscripted SVG variable "${unsub[1]}"`);
+      }
+    }
+  });
+}
+
+if (errors.length > 0) {
+  console.error(`Audit failed with ${errors.length} issue(s) across ${filesChecked} files:`);
+  for (const err of errors.slice(0, 30)) console.error(`  - ${err}`);
+  process.exit(1);
+}
+
+console.log(`Audit passed: 0 math/SVG formatting issues across ${filesChecked} files.`);

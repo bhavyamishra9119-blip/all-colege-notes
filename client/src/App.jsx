@@ -165,7 +165,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.10';
+    const CURRENT_APK_VERSION = '2.2.11';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -217,12 +217,22 @@ export default function App() {
       }
     };
 
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        fetchControls();
+      }
+    };
+
     fetchControls();
     window.addEventListener('campus-controls-updated', handleInstantControls);
+    window.addEventListener('focus', fetchControls);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     authBroadcastChannel.addEventListener('message', handleBroadcastControls);
-    const interval = setInterval(fetchControls, 15000);
+    const interval = setInterval(fetchControls, 5000);
     return () => {
       window.removeEventListener('campus-controls-updated', handleInstantControls);
+      window.removeEventListener('focus', fetchControls);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
       authBroadcastChannel.removeEventListener('message', handleBroadcastControls);
       clearInterval(interval);
     };

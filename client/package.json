@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node scripts/audit-notes.mjs",
+    "audit:notes": "node scripts/audit-notes.mjs",
     "cap:sync": "vite build && cap sync && node -e \"try{require('fs').unlinkSync('android/app/src/main/assets/public/downloads/campus-notes.apk')}catch{}\"",
     "cap:open:android": "cap open android"
   },
