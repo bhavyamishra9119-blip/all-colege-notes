@@ -108,10 +108,10 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <circle cx="95" cy="100" r="24" fill="none" stroke={colors.source} strokeWidth="2.5" />
               <text x="95" y="96" fill={colors.source} textAnchor="middle" fontSize="14" fontWeight="bold">+</text>
               <text x="95" y="112" fill={colors.source} textAnchor="middle" fontSize="14" fontWeight="bold">−</text>
-              <text x="95" y="145" fill={colors.text} textAnchor="middle" fontSize="12">Vs (Ideal)</text>
+              <text x="95" y="145" fill={colors.text} textAnchor="middle" fontSize="12">V<tspan dy="3" fontSize="8.5">s</tspan><tspan dy="-3"> (Ideal)</tspan></text>
               <path d="M 119 100 L 145 100" fill="none" stroke={colors.wire} strokeWidth="2.5" />
               <path d="M 145 100 L 152 88 L 164 112 L 176 88 L 188 112 L 200 88 L 212 112 L 219 100" fill="none" stroke={colors.resistor} strokeWidth="2.5" strokeLinejoin="round" />
-              <text x="182" y="78" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">Rse (Series)</text>
+              <text x="182" y="78" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">R<tspan dy="3" fontSize="8.5">se</tspan><tspan dy="-3"> (Series)</tspan></text>
               <path d="M 219 100 L 265 100" fill="none" stroke={colors.wire} strokeWidth="2.5" />
               <circle cx="265" cy="100" r="4" fill={colors.terminal} />
               <text x="275" y="104" fill={colors.terminal} fontSize="12" fontWeight="bold">A (+)</text>
@@ -120,7 +120,7 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <circle cx="265" cy="160" r="4" fill={colors.terminal} />
               <text x="275" y="164" fill={colors.terminal} fontSize="12" fontWeight="bold">B (−)</text>
               <text x="160" y="180" fill={colors.subtext} textAnchor="middle" fontSize="9.5" fontStyle="italic">
-                VL = Vs − (IL · Rse) → Terminal voltage drops with load
+                V<tspan dy="2.5" fontSize="7">L</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" fontSize="7">s</tspan><tspan dy="-2.5"> − (I</tspan><tspan dy="2.5" fontSize="7">L</tspan><tspan dy="-2.5"> · R</tspan><tspan dy="2.5" fontSize="7">se</tspan><tspan dy="-2.5">) → Terminal voltage drops with load</tspan>
               </text>
             </g>
             <g transform="translate(380, 20)">
@@ -128,17 +128,17 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <text x="170" y="28" fill={colors.secondary} textAnchor="middle" fontSize="13" fontWeight="bold">PRACTICAL CURRENT SOURCE</text>
               <circle cx="80" cy="115" r="24" fill="none" stroke={colors.source} strokeWidth="2.5" />
               <path d="M 80 128 L 80 102 M 75 108 L 80 102 L 85 108" fill="none" stroke={colors.source} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              <text x="80" y="155" fill={colors.text} textAnchor="middle" fontSize="12">Is (Ideal)</text>
+              <text x="80" y="155" fill={colors.text} textAnchor="middle" fontSize="12">I<tspan dy="3" fontSize="8.5">s</tspan><tspan dy="-3"> (Ideal)</tspan></text>
               <path d="M 80 91 L 80 65 L 290 65" fill="none" stroke={colors.wire} strokeWidth="2.5" />
               <path d="M 80 139 L 80 165 L 290 165" fill="none" stroke={colors.wire} strokeWidth="2.5" />
               <path d="M 190 65 L 190 85 L 178 92 L 202 104 L 178 116 L 202 128 L 190 135 L 190 165" fill="none" stroke={colors.resistor} strokeWidth="2.5" strokeLinejoin="round" />
-              <text x="228" y="118" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">Rsh</text>
+              <text x="228" y="118" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">R<tspan dy="3" fontSize="8.5">sh</tspan></text>
               <circle cx="290" cy="65" r="4" fill={colors.terminal} />
               <text x="305" y="70" fill={colors.terminal} fontSize="14" fontWeight="bold">A</text>
               <circle cx="290" cy="165" r="4" fill={colors.terminal} />
               <text x="305" y="170" fill={colors.terminal} fontSize="14" fontWeight="bold">B</text>
               <text x="170" y="182" fill={colors.subtext} textAnchor="middle" fontSize="9.5" fontStyle="italic">
-                IL = Is − (VL / Rsh) → Shunt absorbs leakage current
+                I<tspan dy="2.5" fontSize="7">L</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" fontSize="7">s</tspan><tspan dy="-2.5"> − (V</tspan><tspan dy="2.5" fontSize="7">L</tspan><tspan dy="-2.5"> / R</tspan><tspan dy="2.5" fontSize="7">sh</tspan><tspan dy="-2.5">) → Shunt absorbs leakage current</tspan>
               </text>
             </g>
           </svg>
@@ -160,19 +160,19 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <text x="160" y="82" fill={colors.terminal} textAnchor="middle" fontSize="12" fontWeight="bold">Node N</text>
               <path d="M 50 48 L 155 92" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeDasharray="3 3" />
               <polygon points="115,73 123,79 120,69" fill="#22c55e" />
-              <text x="45" y="42" fill="#22c55e" fontSize="11" fontWeight="bold">I1 (Entering)</text>
+              <text x="45" y="42" fill="#22c55e" fontSize="11" fontWeight="bold">I₁ (Entering)</text>
               <path d="M 50 142 L 155 98" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeDasharray="3 3" />
               <polygon points="115,117 123,111 120,121" fill="#22c55e" />
-              <text x="45" y="156" fill="#22c55e" fontSize="11" fontWeight="bold">I2 (Entering)</text>
+              <text x="45" y="156" fill="#22c55e" fontSize="11" fontWeight="bold">I₂ (Entering)</text>
               <path d="M 165 92 L 270 48" fill="none" stroke="#ef4444" strokeWidth="2.5" />
               <polygon points="220,69 229,65 223,75" fill="#ef4444" />
-              <text x="275" y="42" fill="#ef4444" fontSize="11" fontWeight="bold" textAnchor="end">I3 (Leaving)</text>
+              <text x="275" y="42" fill="#ef4444" fontSize="11" fontWeight="bold" textAnchor="end">I₃ (Leaving)</text>
               <path d="M 165 98 L 270 142" fill="none" stroke="#ef4444" strokeWidth="2.5" />
               <polygon points="220,121 229,127 223,116" fill="#ef4444" />
-              <text x="275" y="156" fill="#ef4444" fontSize="11" fontWeight="bold" textAnchor="end">I4 (Leaving)</text>
+              <text x="275" y="156" fill="#ef4444" fontSize="11" fontWeight="bold" textAnchor="end">I₄ (Leaving)</text>
               <rect x="25" y="176" width="270" height="34" rx="6" fill={colors.badgeGreenBg} stroke={colors.badgeGreenBorder} strokeWidth="1" />
               <text x="160" y="198" fill={colors.badgeGreenText} textAnchor="middle" fontSize="12" fontWeight="bold">
-                Σ Iᵢₙ = Σ Iₒᵤₜ ⇒ I1 + I2 = I3 + I4
+                Σ Iᵢₙ = Σ Iₒᵤₜ ⇒ I₁ + I₂ = I₃ + I₄
               </text>
             </g>
             <g transform="translate(390, 15)">
@@ -184,15 +184,15 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <text x="40" y="116" fill={colors.source} textAnchor="middle" fontSize="11" fontWeight="bold">−</text>
               <text x="15" y="110" fill={colors.source} fontSize="12" fontWeight="bold">E</text>
               <rect x="130" y="48" width="60" height="12" fill={colors.bg} stroke={colors.resistor} strokeWidth="2" />
-              <text x="160" y="42" fill={colors.resistor} textAnchor="middle" fontSize="10.5" fontWeight="bold">R1 (−I·R1)</text>
+              <text x="160" y="42" fill={colors.resistor} textAnchor="middle" fontSize="10.5" fontWeight="bold">R₁ (−I·R₁)</text>
               <rect x="274" y="86" width="12" height="40" fill={colors.bg} stroke={colors.resistor} strokeWidth="2" />
-              <text x="292" y="110" fill={colors.resistor} fontSize="11" fontWeight="bold">R2</text>
+              <text x="292" y="110" fill={colors.resistor} fontSize="11" fontWeight="bold">R₂</text>
               <path d="M 140 96 A 20 20 0 1 1 155 124" fill="none" stroke={colors.secondary} strokeWidth="2.5" strokeDasharray="3 3" />
               <polygon points="150,124 160,126 156,118" fill={colors.secondary} />
               <text x="160" y="111" fill={colors.secondary} textAnchor="middle" fontSize="11" fontWeight="bold">Loop I</text>
               <rect x="25" y="176" width="270" height="34" rx="6" fill={colors.badgePinkBg} stroke={colors.badgePinkBorder} strokeWidth="1" />
               <text x="160" y="198" fill={colors.badgePinkText} textAnchor="middle" fontSize="12" fontWeight="bold">
-                Σ V = 0 ⇒ E − I·R1 − I·R2 = 0
+                Σ V = 0 ⇒ E − I·R₁ − I·R₂ = 0
               </text>
             </g>
           </svg>
@@ -213,10 +213,10 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <circle cx="45" cy="110" r="18" fill="none" stroke={colors.source} strokeWidth="2.5" />
               <text x="45" y="106" fill={colors.source} textAnchor="middle" fontSize="12" fontWeight="bold">+</text>
               <text x="45" y="120" fill={colors.source} textAnchor="middle" fontSize="12" fontWeight="bold">−</text>
-              <text x="45" y="145" fill={colors.text} textAnchor="middle" fontSize="11">Vth</text>
+              <text x="45" y="145" fill={colors.text} textAnchor="middle" fontSize="11">V<tspan dy="2.5" fontSize="8">th</tspan></text>
               <path d="M 45 92 L 45 70 L 80 70" fill="none" stroke={colors.wire} strokeWidth="2" />
               <path d="M 80 70 L 87 60 L 97 80 L 107 60 L 117 80 L 127 60 L 137 80 L 144 70" fill="none" stroke={colors.resistor} strokeWidth="2.5" strokeLinejoin="round" />
-              <text x="112" y="52" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">Rth</text>
+              <text x="112" y="52" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">R<tspan dy="2.5" fontSize="8">th</tspan></text>
               <path d="M 144 70 L 185 70" fill="none" stroke={colors.wire} strokeWidth="2" />
               <circle cx="185" cy="70" r="4" fill={colors.terminal} />
               <text x="200" y="74" fill={colors.terminal} fontSize="13" fontWeight="bold">A</text>
@@ -224,8 +224,8 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <circle cx="185" cy="150" r="4" fill={colors.terminal} />
               <text x="200" y="154" fill={colors.terminal} fontSize="13" fontWeight="bold">B</text>
               <rect x="15" y="172" width="190" height="30" rx="6" fill={colors.badgeCyanBg} stroke={colors.badgeCyanBorder} strokeWidth="1" />
-              <text x="110" y="192" fill={colors.badgeCyanText} textAnchor="middle" fontSize="12" fontWeight="bold">
-                IL = Vth / (Rth + RL)
+              <text x="110" y="192" fill={colors.badgeCyanText} textAnchor="middle" fontSize="11.5" fontWeight="bold">
+                I<tspan dy="2.5" fontSize="8">L</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" fontSize="8">th</tspan><tspan dy="-2.5"> / (R</tspan><tspan dy="2.5" fontSize="8">th</tspan><tspan dy="-2.5"> + R</tspan><tspan dy="2.5" fontSize="8">L</tspan><tspan dy="-2.5">)</tspan>
               </text>
             </g>
             <g transform="translate(255, 20)">
@@ -233,31 +233,31 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <text x="110" y="24" fill={colors.secondary} textAnchor="middle" fontSize="12" fontWeight="bold">NORTON EQUIVALENT</text>
               <circle cx="50" cy="110" r="18" fill="none" stroke={colors.source} strokeWidth="2.5" />
               <path d="M 50 120 L 50 100 M 46 105 L 50 100 L 54 105" fill="none" stroke={colors.source} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              <text x="50" y="145" fill={colors.text} textAnchor="middle" fontSize="11">IN = Isc</text>
+              <text x="50" y="145" fill={colors.text} textAnchor="middle" fontSize="11">I<tspan dy="2.5" fontSize="8">N</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" fontSize="8">sc</tspan></text>
               <path d="M 50 92 L 50 70 L 185 70" fill="none" stroke={colors.wire} strokeWidth="2" />
               <path d="M 50 128 L 50 150 L 185 150" fill="none" stroke={colors.wire} strokeWidth="2" />
               <path d="M 120 70 L 120 85 L 112 92 L 128 102 L 112 112 L 128 122 L 120 130 L 120 150" fill="none" stroke={colors.resistor} strokeWidth="2.5" strokeLinejoin="round" />
-              <text x="145" y="112" fill={colors.resistor} fontSize="11" fontWeight="bold">Rn=Rth</text>
+              <text x="145" y="112" fill={colors.resistor} fontSize="11" fontWeight="bold">R<tspan dy="2.5" fontSize="8">N</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" fontSize="8">th</tspan></text>
               <circle cx="185" cy="70" r="4" fill={colors.terminal} />
               <text x="200" y="74" fill={colors.terminal} fontSize="13" fontWeight="bold">A</text>
               <circle cx="185" cy="150" r="4" fill={colors.terminal} />
               <text x="200" y="154" fill={colors.terminal} fontSize="13" fontWeight="bold">B</text>
               <rect x="15" y="172" width="190" height="30" rx="6" fill={colors.badgePurpleBg} stroke={colors.badgePurpleBorder} strokeWidth="1" />
               <text x="110" y="192" fill={colors.badgePurpleText} textAnchor="middle" fontSize="12" fontWeight="bold">
-                Vth = IN · RN
+                V<tspan dy="2.5" fontSize="8">th</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" fontSize="8">N</tspan><tspan dy="-2.5"> · R</tspan><tspan dy="2.5" fontSize="8">N</tspan>
               </text>
             </g>
             <g transform="translate(495, 20)">
               <rect x="0" y="0" width="230" height="215" rx="10" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
-              <text x="115" y="24" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">MPTT CURVE (P vs RL)</text>
+              <text x="115" y="24" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">MPTT CURVE (P vs R<tspan dy="2.5" fontSize="8.5">L</tspan><tspan dy="-2.5">)</tspan></text>
               <path d="M 35 155 L 205 155 M 35 155 L 35 50" fill="none" stroke={colors.ground} strokeWidth="1.5" />
-              <text x="205" y="170" fill={colors.subtext} fontSize="10">RL →</text>
-              <text x="25" y="45" fill={colors.subtext} fontSize="10">PL ↑</text>
+              <text x="205" y="170" fill={colors.subtext} fontSize="10">R<tspan dy="2" fontSize="7.5">L</tspan><tspan dy="-2"> →</tspan></text>
+              <text x="25" y="45" fill={colors.subtext} fontSize="10">P<tspan dy="2" fontSize="7.5">L</tspan><tspan dy="-2"> ↑</tspan></text>
               <path d="M 35 150 Q 80 145 105 85 Q 120 60 125 60 Q 130 60 145 85 Q 170 140 200 150" fill="none" stroke="#f59e0b" strokeWidth="3" />
               <line x1="125" y1="60" x2="125" y2="155" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="3 3" />
               <circle cx="125" cy="60" r="4" fill="#ef4444" />
-              <text x="125" y="48" fill={colors.highlight} textAnchor="middle" fontSize="10" fontWeight="bold">Pmax = Vth²/(4Rth)</text>
-              <text x="125" y="170" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">RL = Rth</text>
+              <text x="125" y="48" fill={colors.highlight} textAnchor="middle" fontSize="10" fontWeight="bold">P<tspan dy="2" fontSize="7.5">max</tspan><tspan dy="-2"> = V</tspan><tspan dy="2" fontSize="7.5">th</tspan><tspan dy="-4" fontSize="7.5">2</tspan><tspan dy="2">/(4R</tspan><tspan dy="2" fontSize="7.5">th</tspan><tspan dy="-2">)</tspan></text>
+              <text x="125" y="170" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">R<tspan dy="2.5" fontSize="8">L</tspan><tspan dy="-2.5"> = R</tspan><tspan dy="2.5" fontSize="8">th</tspan></text>
               <rect x="15" y="178" width="200" height="26" rx="6" fill={colors.badgeAmberBg} stroke={colors.badgeAmberBorder} strokeWidth="1" />
               <text x="115" y="195" fill={colors.badgeAmberText} textAnchor="middle" fontSize="11" fontWeight="bold">
                 Max Transfer Eff = 50%
@@ -285,11 +285,11 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <path d="M 50 115 Q 100 35 150 115 Q 200 195 250 115" fill="none" stroke={colors.waveform} strokeWidth="3" strokeLinecap="round" />
               <line x1="50" y1="58" x2="268" y2="58" stroke={colors.resistor} strokeWidth="1.2" strokeDasharray="3 3" />
               <circle cx="100" cy="75" r="3.5" fill={colors.resistor} />
-              <text x="276" y="61" fill={colors.resistor} fontSize="10.5" fontWeight="bold">Vm (Peak)</text>
+              <text x="276" y="61" fill={colors.resistor} fontSize="10.5" fontWeight="bold">V<tspan dy="2.5" fontSize="7.5">m</tspan><tspan dy="-2.5"> (Peak)</tspan></text>
               <line x1="50" y1="78" x2="268" y2="78" stroke={colors.source} strokeWidth="1.2" strokeDasharray="4 2" />
-              <text x="276" y="83" fill={colors.source} fontSize="10.5" fontWeight="bold">Vrms = 0.707 Vm</text>
+              <text x="276" y="83" fill={colors.source} fontSize="10.5" fontWeight="bold">V<tspan dy="2.5" fontSize="7.5">rms</tspan><tspan dy="-2.5"> = 0.707 V</tspan><tspan dy="2.5" fontSize="7.5">m</tspan></text>
               <line x1="50" y1="95" x2="268" y2="95" stroke={colors.secondary} strokeWidth="1.2" strokeDasharray="2 2" />
-              <text x="276" y="103" fill={colors.secondary} fontSize="10.5" fontWeight="bold">Vavg = 0.637 Vm</text>
+              <text x="276" y="103" fill={colors.secondary} fontSize="10.5" fontWeight="bold">V<tspan dy="2.5" fontSize="7.5">avg</tspan><tspan dy="-2.5"> = 0.637 V</tspan><tspan dy="2.5" fontSize="7.5">m</tspan></text>
               <line x1="50" y1="186" x2="250" y2="186" stroke={colors.timePeriod} strokeWidth="2" />
               <polygon points="50,186 59,182 59,190" fill={colors.timePeriod} />
               <polygon points="250,186 241,182 241,190" fill={colors.timePeriod} />
@@ -329,17 +329,17 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <rect x="0" y="44" width="240" height="110" fill="none" stroke={colors.wire} strokeWidth="2" rx="6" />
               <circle cx="0" cy="99" r="16" fill={colors.bg} stroke={colors.source} strokeWidth="2" />
               <path d="M -8 99 Q -4 94 0 99 Q 4 104 8 99" fill="none" stroke={colors.source} strokeWidth="2" />
-              <text x="-25" y="104" fill={colors.source} fontSize="11" fontWeight="bold">Vs</text>
+              <text x="-25" y="104" fill={colors.source} fontSize="11" fontWeight="bold">V<tspan dy="2.5" fontSize="8">s</tspan></text>
               <path d="M 40 44 L 47 34 L 57 54 L 67 34 L 77 54 L 87 34 L 94 44" fill="none" stroke={colors.resistor} strokeWidth="2" />
               <text x="67" y="30" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">R</text>
               <path d="M 120 44 A 8 8 0 0 1 136 44 A 8 8 0 0 1 152 44 A 8 8 0 0 1 168 44" fill="none" stroke={colors.highlight} strokeWidth="2.5" />
-              <text x="144" y="30" fill={colors.highlight} textAnchor="middle" fontSize="11" fontWeight="bold">L (XL)</text>
+              <text x="144" y="30" fill={colors.highlight} textAnchor="middle" fontSize="11" fontWeight="bold">L (X<tspan dy="2.5" fontSize="8">L</tspan><tspan dy="-2.5">)</tspan></text>
               <line x1="200" y1="36" x2="200" y2="52" stroke={colors.secondary} strokeWidth="3" />
               <line x1="208" y1="36" x2="208" y2="52" stroke={colors.secondary} strokeWidth="3" />
-              <text x="204" y="30" fill={colors.secondary} textAnchor="middle" fontSize="11" fontWeight="bold">C (XC)</text>
+              <text x="204" y="30" fill={colors.secondary} textAnchor="middle" fontSize="11" fontWeight="bold">C (X<tspan dy="2.5" fontSize="8">C</tspan><tspan dy="-2.5">)</tspan></text>
               <rect x="10" y="120" width="220" height="26" rx="6" fill={colors.badgeCyanBg} stroke={colors.badgeCyanBorder} strokeWidth="1" />
               <text x="120" y="137" fill={colors.badgeCyanText} textAnchor="middle" fontSize="11" fontWeight="bold">
-                At Resonance: XL = XC ⇒ Z = R (Min)
+                At Resonance: X<tspan dy="2" fontSize="7.5">L</tspan><tspan dy="-2"> = X</tspan><tspan dy="2" fontSize="7.5">C</tspan><tspan dy="-2"> ⇒ Z = R (Min)</tspan>
               </text>
             </g>
             <g transform="translate(340, 20)">
@@ -351,13 +351,13 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <path d="M 60 140 Q 130 135 160 85 Q 185 40 190 40 Q 195 40 220 85 Q 250 135 320 140" fill="none" stroke="#22c55e" strokeWidth="3" />
               <line x1="190" y1="40" x2="190" y2="145" stroke={colors.resistor} strokeWidth="1.5" strokeDasharray="3 3" />
               <circle cx="190" cy="40" r="4" fill={colors.resistor} />
-              <text x="190" y="30" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">Imax = V / R</text>
+              <text x="190" y="30" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">I<tspan dy="2.5" fontSize="8">max</tspan><tspan dy="-2.5"> = V / R</tspan></text>
               <line x1="155" y1="70" x2="225" y2="70" stroke={colors.highlight} strokeWidth="1.5" strokeDasharray="2 2" />
-              <text x="275" y="73" fill={colors.highlight} fontSize="10" fontWeight="bold">Imax / √2 = 0.707 Imax</text>
-              <text x="155" y="158" fill={colors.subtext} fontSize="10">f1</text>
-              <text x="225" y="158" fill={colors.subtext} fontSize="10">f2</text>
+              <text x="275" y="73" fill={colors.highlight} fontSize="10" fontWeight="bold">I<tspan dy="2" fontSize="7.5">max</tspan><tspan dy="-2">/√2 = 0.707 I</tspan><tspan dy="2" fontSize="7.5">max</tspan></text>
+              <text x="155" y="158" fill={colors.subtext} fontSize="10">f₁</text>
+              <text x="225" y="158" fill={colors.subtext} fontSize="10">f₂</text>
               <rect x="105" y="172" width="170" height="24" rx="5" fill={colors.badgeAmberBg} stroke={colors.badgeAmberBorder} strokeWidth="1" />
-              <text x="190" y="188" fill={colors.badgeAmberText} textAnchor="middle" fontSize="11" fontWeight="bold">f0 = 1 / (2π√LC)</text>
+              <text x="190" y="188" fill={colors.badgeAmberText} textAnchor="middle" fontSize="11" fontWeight="bold">f₀ = 1 / (2π√LC)</text>
             </g>
           </svg>
         </div>
@@ -380,11 +380,11 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <g stroke={colors.resistor} strokeWidth="3.5" fill="none">
                 <path d="M 40 45 L 60 45 Q 50 60 60 70 Q 50 85 60 95 Q 50 110 60 120 L 40 120" />
               </g>
-              <text x="15" y="88" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">V1 (N1)</text>
+              <text x="15" y="88" fill={colors.resistor} textAnchor="middle" fontSize="11" fontWeight="bold">V₁ (N₁)</text>
               <g stroke={colors.wire} strokeWidth="3.5" fill="none">
                 <path d="M 240 50 L 220 50 Q 230 65 220 75 Q 230 90 220 100 Q 230 115 220 125 L 240 125" />
               </g>
-              <text x="275" y="92" fill={colors.wire} textAnchor="middle" fontSize="11" fontWeight="bold">V2 (N2)</text>
+              <text x="275" y="92" fill={colors.wire} textAnchor="middle" fontSize="11" fontWeight="bold">V₂ (N₂)</text>
               <text x="140" y="178" fill={colors.subtext} textAnchor="middle" fontSize="10">
                 Laminated Silicon Steel Core (Reduces Eddy Current Losses)
               </text>
@@ -394,11 +394,11 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <text x="155" y="26" fill={colors.badgeAmberText} textAnchor="middle" fontSize="12.5" fontWeight="bold">EMF EQUATION OF TRANSFORMER</text>
               <rect x="25" y="42" width="260" height="40" rx="6" fill={colors.formulaBg} stroke={colors.badgeAmberBorder} strokeWidth="1" />
               <text x="155" y="67" fill={colors.badgeAmberText} textAnchor="middle" fontSize="14" fontWeight="bold">
-                E = 4.44 · f · N · Φm
+                E = 4.44 · f · N · Φ<tspan dy="3" fontSize="10">m</tspan>
               </text>
-              <text x="18" y="105" fill={colors.subtext} fontSize="9.5">• E1 / E2 = N1 / N2 = I2 / I1 = K (Turns Ratio)</text>
-              <text x="18" y="125" fill={colors.subtext} fontSize="9.5">• Open Circuit (OC) Test ⇒ Core / Iron Loss (Pi)</text>
-              <text x="18" y="145" fill={colors.subtext} fontSize="9.5">• Short Circuit (SC) Test ⇒ Copper Loss (Pcu)</text>
+              <text x="18" y="105" fill={colors.subtext} fontSize="9.5">• E₁ / E₂ = N₁ / N₂ = I₂ / I₁ = K (Turns Ratio)</text>
+              <text x="18" y="125" fill={colors.subtext} fontSize="9.5">• Open Circuit (OC) Test ⇒ Core / Iron Loss (P<tspan dy="2" fontSize="7">i</tspan><tspan dy="-2">)</tspan></text>
+              <text x="18" y="145" fill={colors.subtext} fontSize="9.5">• Short Circuit (SC) Test ⇒ Copper Loss (P<tspan dy="2" fontSize="7">cu</tspan><tspan dy="-2">)</tspan></text>
             </g>
           </svg>
         </div>
@@ -422,7 +422,7 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <rect x="140" y="34" width="60" height="100" fill={colors.badgePinkBg} stroke={colors.badgePinkBorder} strokeWidth="1.5" strokeDasharray="3 3" />
               <text x="170" y="75" fill={colors.badgePinkText} textAnchor="middle" fontSize="9.5" fontWeight="bold">Depletion</text>
               <text x="170" y="90" fill={colors.badgePinkText} textAnchor="middle" fontSize="9.5">Layer</text>
-              <text x="170" y="116" fill={colors.badgeAmberText} textAnchor="middle" fontSize="9.5" fontWeight="bold">V0 = 0.7V</text>
+              <text x="170" y="116" fill={colors.badgeAmberText} textAnchor="middle" fontSize="9.5" fontWeight="bold">V₀ = 0.7V</text>
               <rect x="200" y="34" width="75" height="100" fill={colors.badgeGreenBg} />
               <text x="237" y="84" fill={colors.badgeGreenText} textAnchor="middle" fontSize="14" fontWeight="bold">N-Type</text>
               <text x="237" y="104" fill={colors.subtext} textAnchor="middle" fontSize="9">e⁻ (Majority)</text>
@@ -481,21 +481,21 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               </text>
             </g>
             <g transform="translate(295, 22)">
-              <text x="215" y="14" fill={colors.highlight} textAnchor="middle" fontSize="12" fontWeight="bold">CE OUTPUT CHARACTERISTICS (IC vs VCE)</text>
+              <text x="215" y="14" fill={colors.highlight} textAnchor="middle" fontSize="12" fontWeight="bold">CE OUTPUT CHARACTERISTICS (I<tspan dy="2.5" fontSize="8.5">C</tspan><tspan dy="-2.5"> vs V</tspan><tspan dy="2.5" fontSize="8.5">CE</tspan><tspan dy="-2.5">)</tspan></text>
               <line x1="45" y1="160" x2="380" y2="160" stroke={colors.ground} strokeWidth="1.5" />
               <line x1="45" y1="160" x2="45" y2="36" stroke={colors.ground} strokeWidth="1.5" />
-              <text x="380" y="175" fill={colors.subtext} textAnchor="end" fontSize="10.5">VCE (Volts) →</text>
-              <text x="38" y="34" fill={colors.subtext} textAnchor="end" fontSize="10">IC (mA) ↑</text>
+              <text x="380" y="175" fill={colors.subtext} textAnchor="end" fontSize="10.5">V<tspan dy="2" fontSize="7.5">CE</tspan><tspan dy="-2"> (Volts) →</tspan></text>
+              <text x="38" y="34" fill={colors.subtext} textAnchor="end" fontSize="10">I<tspan dy="2" fontSize="7.5">C</tspan><tspan dy="-2"> (mA) ↑</tspan></text>
               <rect x="45" y="38" width="28" height="122" fill={colors.badgeCyanBg} stroke={colors.badgeCyanBorder} strokeWidth="1" />
               <text x="59" y="32" fill={colors.badgeCyanText} textAnchor="middle" fontSize="8.5" fontWeight="bold">SAT.</text>
               <path d="M 45 160 Q 70 60 345 55" fill="none" stroke="#22c55e" strokeWidth="2.5" />
-              <text x="350" y="59" fill="#22c55e" fontSize="9.5" fontWeight="bold">IB = 40 μA</text>
+              <text x="350" y="59" fill="#22c55e" fontSize="9.5" fontWeight="bold">I<tspan dy="2" fontSize="7">B</tspan><tspan dy="-2"> = 40 μA</tspan></text>
               <path d="M 45 160 Q 70 90 345 85" fill="none" stroke={colors.wire} strokeWidth="2.5" />
-              <text x="350" y="89" fill={colors.wire} fontSize="9.5" fontWeight="bold">IB = 30 μA</text>
+              <text x="350" y="89" fill={colors.wire} fontSize="9.5" fontWeight="bold">I<tspan dy="2" fontSize="7">B</tspan><tspan dy="-2"> = 30 μA</tspan></text>
               <path d="M 45 160 Q 70 120 345 115" fill="none" stroke={colors.resistor} strokeWidth="2.5" />
-              <text x="350" y="119" fill={colors.resistor} fontSize="9.5" fontWeight="bold">IB = 20 μA</text>
+              <text x="350" y="119" fill={colors.resistor} fontSize="9.5" fontWeight="bold">I<tspan dy="2" fontSize="7">B</tspan><tspan dy="-2"> = 20 μA</tspan></text>
               <path d="M 45 160 L 345 158" fill="none" stroke="#ef4444" strokeWidth="2.5" strokeDasharray="3 3" />
-              <text x="245" y="152" fill="#ef4444" fontSize="9.5" fontWeight="bold">CUTOFF REGION (IB = 0)</text>
+              <text x="245" y="152" fill="#ef4444" fontSize="9.5" fontWeight="bold">CUTOFF REGION (I<tspan dy="2" fontSize="7">B</tspan><tspan dy="-2"> = 0)</tspan></text>
               <text x="195" y="75" fill={colors.badgeAmberText} fontSize="11" fontWeight="bold">ACTIVE REGION (Amplifier)</text>
             </g>
           </svg>
@@ -1796,8 +1796,8 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <text x="295" y="94" fill={colors.subtext} textAnchor="end" fontSize="9.5">+H (AT/m)</text>
               <text x="174" y="46" fill={colors.subtext} fontSize="9.5">+B (Tesla)</text>
               <path d="M 85 145 Q 130 140 195 100 Q 225 60 255 50 Q 195 55 140 100 Q 110 135 85 145" fill="rgba(236, 72, 153, 0.1)" stroke={colors.highlight} strokeWidth="2.5" />
-              <text x="135" y="75" fill={colors.source} fontSize="9.5" fontWeight="bold">Br (Retentivity)</text>
-              <text x="225" y="116" fill={colors.resistor} fontSize="9.5" fontWeight="bold">Hc (Coercivity)</text>
+              <text x="135" y="75" fill={colors.source} fontSize="9.5" fontWeight="bold">B<tspan dy="2" fontSize="7">r</tspan><tspan dy="-2"> (Retentivity)</tspan></text>
+              <text x="225" y="116" fill={colors.resistor} fontSize="9.5" fontWeight="bold">H<tspan dy="2" fontSize="7">c</tspan><tspan dy="-2"> (Coercivity)</tspan></text>
               <text x="167" y="172" fill={colors.badgePinkText} textAnchor="middle" fontSize="10" fontWeight="bold">
                 Wₕ = η · Bₘₐₓ<tspan dy="-4" fontSize="7.5">1.6</tspan><tspan dy="4"> · f · V (Steinmetz)</tspan>
               </text>
@@ -1817,27 +1817,27 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
             <rect x="10" y="10" width="720" height="205" rx="12" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
             <g transform="translate(25, 22)">
               <rect x="0" y="0" width="335" height="180" rx="10" fill={colors.badgeCyanBg} stroke={colors.badgeCyanBorder} strokeWidth="1.5" />
-              <text x="167" y="24" fill={colors.terminal} textAnchor="middle" fontSize="12" fontWeight="bold">DC GENERATOR: Eg = V + Ia·Ra</text>
+              <text x="167" y="24" fill={colors.terminal} textAnchor="middle" fontSize="12" fontWeight="bold">DC GENERATOR: E<tspan dy="2.5" fontSize="8.5">g</tspan><tspan dy="-2.5"> = V + I</tspan><tspan dy="2.5" fontSize="8.5">a</tspan><tspan dy="-2.5">·R</tspan><tspan dy="2.5" fontSize="8.5">a</tspan></text>
               <circle cx="105" cy="95" r="28" fill={colors.bg} stroke={colors.source} strokeWidth="2.5" />
-              <text x="105" y="99" fill={colors.source} textAnchor="middle" fontSize="12" fontWeight="bold">Eg</text>
+              <text x="105" y="99" fill={colors.source} textAnchor="middle" fontSize="12" fontWeight="bold">E<tspan dy="2.5" fontSize="8.5">g</tspan></text>
               <rect x="97" y="55" width="16" height="10" fill={colors.ground} />
               <rect x="97" y="125" width="16" height="10" fill={colors.ground} />
-              <text x="180" y="68" fill={colors.source} fontSize="10.5" fontWeight="bold">Ia → (Out to Load)</text>
+              <text x="180" y="68" fill={colors.source} fontSize="10.5" fontWeight="bold">I<tspan dy="2" fontSize="7.5">a</tspan><tspan dy="-2"> → (Out to Load)</tspan></text>
               <rect x="155" y="88" width="165" height="32" rx="6" fill={colors.formulaBg} stroke={colors.badgeCyanBorder} strokeWidth="1" />
-              <text x="237" y="108" fill={colors.badgeCyanText} textAnchor="middle" fontSize="10" fontWeight="bold">Eg = (Φ·Z·N)/60 · (P/A)</text>
+              <text x="237" y="108" fill={colors.badgeCyanText} textAnchor="middle" fontSize="10" fontWeight="bold">E<tspan dy="2" fontSize="7.5">g</tspan><tspan dy="-2"> = (Φ·Z·N)/60 · (P/A)</tspan></text>
               <text x="167" y="160" fill={colors.subtext} textAnchor="middle" fontSize="10">Lap Winding: A = P | Wave Winding: A = 2</text>
             </g>
             <g transform="translate(380, 22)">
               <rect x="0" y="0" width="335" height="180" rx="10" fill={colors.badgeAmberBg} stroke={colors.badgeAmberBorder} strokeWidth="1.5" />
-              <text x="167" y="24" fill={colors.badgeAmberText} textAnchor="middle" fontSize="12" fontWeight="bold">DC MOTOR: V = Eb + Ia·Ra</text>
+              <text x="167" y="24" fill={colors.badgeAmberText} textAnchor="middle" fontSize="12" fontWeight="bold">DC MOTOR: V = E<tspan dy="2.5" fontSize="8.5">b</tspan><tspan dy="-2.5"> + I</tspan><tspan dy="2.5" fontSize="8.5">a</tspan><tspan dy="-2.5">·R</tspan><tspan dy="2.5" fontSize="8.5">a</tspan></text>
               <circle cx="105" cy="95" r="28" fill={colors.bg} stroke={colors.resistor} strokeWidth="2.5" />
-              <text x="105" y="99" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">Eb</text>
+              <text x="105" y="99" fill={colors.resistor} textAnchor="middle" fontSize="12" fontWeight="bold">E<tspan dy="2.5" fontSize="8.5">b</tspan></text>
               <rect x="97" y="55" width="16" height="10" fill={colors.ground} />
               <rect x="97" y="125" width="16" height="10" fill={colors.ground} />
-              <text x="180" y="68" fill={colors.resistor} fontSize="10.5" fontWeight="bold">← Ia (From Supply V)</text>
+              <text x="180" y="68" fill={colors.resistor} fontSize="10.5" fontWeight="bold">← I<tspan dy="2" fontSize="7.5">a</tspan><tspan dy="-2"> (From Supply V)</tspan></text>
               <rect x="155" y="88" width="165" height="32" rx="6" fill={colors.formulaBg} stroke={colors.badgeAmberBorder} strokeWidth="1" />
-              <text x="237" y="108" fill={colors.badgeAmberText} textAnchor="middle" fontSize="9.5" fontWeight="bold">Ta = 0.159·Φ·Z·Ia·(P/A)</text>
-              <text x="167" y="160" fill={colors.subtext} textAnchor="middle" fontSize="10">Speed Control: N ∝ Eb / Φ = (V − Ia·Ra) / Φ</text>
+              <text x="237" y="108" fill={colors.badgeAmberText} textAnchor="middle" fontSize="9.5" fontWeight="bold">T<tspan dy="2" fontSize="7">a</tspan><tspan dy="-2"> = 0.159·Φ·Z·I</tspan><tspan dy="2" fontSize="7">a</tspan><tspan dy="-2">·(P/A)</tspan></text>
+              <text x="167" y="160" fill={colors.subtext} textAnchor="middle" fontSize="10">Speed Control: N ∝ E<tspan dy="2" fontSize="7.5">b</tspan><tspan dy="-2"> / Φ = (V − I</tspan><tspan dy="2" fontSize="7.5">a</tspan><tspan dy="-2">·R</tspan><tspan dy="2" fontSize="7.5">a</tspan><tspan dy="-2">) / Φ</tspan></text>
             </g>
           </svg>
         </div>
@@ -1856,11 +1856,11 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <rect x="0" y="0" width="330" height="180" rx="10" fill={colors.badgeGreenBg} stroke={colors.badgeGreenBorder} strokeWidth="1.5" />
               <text x="165" y="24" fill={colors.badgeGreenText} textAnchor="middle" fontSize="12" fontWeight="bold">ROTATING MAGNETIC FIELD &amp; SLIP</text>
               <rect x="20" y="40" width="290" height="34" rx="6" fill={colors.formulaBg} stroke={colors.badgeGreenBorder} strokeWidth="1" />
-              <text x="165" y="62" fill={colors.badgeGreenText} textAnchor="middle" fontSize="12" fontWeight="bold">Ns = (120 · f) / P  (Synchronous RPM)</text>
+              <text x="165" y="62" fill={colors.badgeGreenText} textAnchor="middle" fontSize="12" fontWeight="bold">N<tspan dy="2.5" fontSize="8.5">s</tspan><tspan dy="-2.5"> = (120 · f) / P  (Synchronous RPM)</tspan></text>
               <rect x="20" y="84" width="290" height="34" rx="6" fill={colors.formulaBg} stroke={colors.badgeCyanBorder} strokeWidth="1" />
-              <text x="165" y="106" fill={colors.badgeCyanText} textAnchor="middle" fontSize="11.5" fontWeight="bold">Slip s = (Ns − Nr) / Ns  |  fr = s · f</text>
-              <text x="165" y="142" fill={colors.text} textAnchor="middle" fontSize="10.5" fontWeight="bold">Power Stages: P2 : Pcu2 : Pm = 1 : s : (1 − s)</text>
-              <text x="165" y="164" fill={colors.subtext} textAnchor="middle" fontSize="10">Max Torque Condition: s_max = R2 / X20</text>
+              <text x="165" y="106" fill={colors.badgeCyanText} textAnchor="middle" fontSize="11.5" fontWeight="bold">Slip s = (N<tspan dy="2.5" fontSize="8">s</tspan><tspan dy="-2.5"> − N</tspan><tspan dy="2.5" fontSize="8">r</tspan><tspan dy="-2.5">) / N</tspan><tspan dy="2.5" fontSize="8">s</tspan><tspan dy="-2.5">  |  f</tspan><tspan dy="2.5" fontSize="8">r</tspan><tspan dy="-2.5"> = s · f</tspan></text>
+              <text x="165" y="142" fill={colors.text} textAnchor="middle" fontSize="10.5" fontWeight="bold">Power Stages: P₂ : P<tspan dy="2" fontSize="7.5">cu2</tspan><tspan dy="-2"> : P</tspan><tspan dy="2" fontSize="7.5">m</tspan><tspan dy="-2"> = 1 : s : (1 − s)</tspan></text>
+              <text x="165" y="164" fill={colors.subtext} textAnchor="middle" fontSize="10">Max Torque Condition: s<tspan dy="2" fontSize="7.5">max</tspan><tspan dy="-2"> = R₂ / X₂₀</tspan></text>
             </g>
             <g transform="translate(380, 22)">
               <rect x="0" y="0" width="335" height="180" rx="10" fill={colors.bg} stroke={colors.border} strokeWidth="1.5" />
@@ -1869,8 +1869,8 @@ export default function HandwrittenDiagram({ sectionId, sectionTitle = '', secti
               <line x1="40" y1="150" x2="40" y2="40" stroke={colors.ground} strokeWidth="1.5" />
               <path d="M 40 150 L 115 52 Q 175 95 290 115" fill="none" stroke={colors.highlight} strokeWidth="3" />
               <line x1="115" y1="52" x2="115" y2="150" stroke={colors.resistor} strokeWidth="1.5" strokeDasharray="3 3" />
-              <text x="115" y="44" fill={colors.resistor} textAnchor="middle" fontSize="10" fontWeight="bold">Tmax (Pull-out)</text>
-              <text x="45" y="166" fill={colors.subtext} fontSize="9.5">s=0 (N=Ns)</text>
+              <text x="115" y="44" fill={colors.resistor} textAnchor="middle" fontSize="10" fontWeight="bold">T<tspan dy="2" fontSize="7.5">max</tspan><tspan dy="-2"> (Pull-out)</tspan></text>
+              <text x="45" y="166" fill={colors.subtext} fontSize="9.5">s=0 (N=N<tspan dy="2" fontSize="7">s</tspan><tspan dy="-2">)</tspan></text>
               <text x="290" y="166" fill={colors.subtext} textAnchor="end" fontSize="9.5">s=1 (Standstill)</text>
             </g>
           </svg>
