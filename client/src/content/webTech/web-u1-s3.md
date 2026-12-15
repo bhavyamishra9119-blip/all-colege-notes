@@ -34,37 +34,61 @@ Paint Pixels to Screen
   <div class="visual-card-header">📊 BROWSER HTTP LIFECYCLE: FROM ENTERING URL TO DOM RENDERING</div>
 </div>
 
-```
-HTTP REQUEST-RESPONSE NAVIGATION LIFECYCLE
-[User Enters URL in Browser: https://example.com/index.html]
-                             │
-                             ▼
-[Step 1: DNS Resolution Hierarchy]
-Browser Cache ➔ OS Hosts Cache ➔ Router Cache ➔ ISP Recursive Resolver ➔ Authoritative DNS
-(Resolves domain name into 32-bit IPv4 or 128-bit IPv6 Address)
-                             │
-                             ▼
-[Step 2: TCP 3-Way Handshake + TLS Encryption]
-Client SYN ➔ Server SYN-ACK ➔ Client ACK (Port 443 for HTTPS TLS handshake)
-                             │
-                             ▼
-[Step 3: Client Issues HTTP Request]
-GET /index.html HTTP/1.1
-Host: example.com
-User-Agent: Mozilla/5.0 ...
-                             │
-                             ▼
-[Step 4: Web Server Processes & Responds]
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=UTF-8
-Content-Length: 4096
-                             │
-                             ▼
-[Step 5: Browser Critical Rendering Path]
-Parse HTML ➔ Build DOM Tree
-Parse CSS ➔ Build CSSOM Tree
-Combine ➔ Render Tree ➔ Layout (Reflow) ➔ Paint (Rasterize) ➔ Composite Pixels to Screen
-```
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🌐 HTTP REQUEST–RESPONSE NAVIGATION LIFECYCLE</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrowHttp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <rect width="760" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Row 1: URL -> DNS -> TCP/TLS -->
+      <rect x="20" y="20" width="218" height="76" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="129" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1e40af">1. USER ENTERS URL</text>
+      <text x="129" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1e293b">Browser parses scheme, host</text>
+      <text x="129" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#2563eb">https://example.com/index.html</text>
+
+      <line x1="238" y1="58" x2="266" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowHttp)"/>
+
+      <rect x="270" y="20" width="218" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+      <text x="379" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#065f46">2. DNS RESOLUTION</text>
+      <text x="379" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b">Browser → OS → Router → ISP → Root</text>
+      <text x="379" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#065f46">Resolves domain to IPv4 / IPv6</text>
+
+      <line x1="488" y1="58" x2="516" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowHttp)"/>
+
+      <rect x="520" y="20" width="220" height="76" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+      <text x="630" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#854d0e">3. TCP + TLS HANDSHAKE</text>
+      <text x="630" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b">SYN → SYN-ACK → ACK</text>
+      <text x="630" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#854d0e">Encrypted Port 443 (HTTPS)</text>
+
+      <path d="M 630 96 L 630 116 L 129 116 L 129 128" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowHttp)"/>
+
+      <!-- Row 2: HTTP Request -> Server Response -> Critical Rendering Path -->
+      <rect x="20" y="132" width="218" height="76" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="129" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#6b21a8">4. HTTP REQUEST</text>
+      <text x="129" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b">GET /index.html HTTP/1.1</text>
+      <text x="129" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#6b21a8">Host &amp; User-Agent headers sent</text>
+
+      <line x1="238" y1="170" x2="266" y2="170" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowHttp)"/>
+
+      <rect x="270" y="132" width="218" height="76" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="379" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#991b1b">5. SERVER RESPONSE</text>
+      <text x="379" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b">HTTP/1.1 200 OK</text>
+      <text x="379" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#991b1b">Returns HTML, CSS &amp; JS payload</text>
+
+      <line x1="488" y1="170" x2="516" y2="170" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowHttp)"/>
+
+      <rect x="520" y="132" width="220" height="76" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="630" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#166534">6. BROWSER RENDERING</text>
+      <text x="630" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b">DOM + CSSOM → Render Tree</text>
+      <text x="630" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#166534">Layout → Paint → Composite</text>
+    </svg>
+  </div>
+</div>
 
 | HTTP Status Code Range | Category Name | Typical Status Codes & Meaning |
 | :--- | :--- | :--- |
