@@ -1,4 +1,5 @@
 import { logUserActivity } from '../utils/activityTracker';
+import { getQuestionFigureHtml, inferSubjectFromSectionId } from '../utils/questionFigureSvg';
 /**
  * ══════════════════════════════════════════════════════════════════════════════
  * 🗺️ SENSORY LAB (NOTES READER) ARCHITECTURE & CODE MAP
@@ -1024,6 +1025,18 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
         <span style="font-size:0.75rem; color:#94a3b8; margin-top:6px;">Try solving on rough paper before looking!</span>
       </div>` : '';
 
+    let enhancedBody = body;
+    if (!/<svg\b/i.test(enhancedBody)) {
+      const figHtml = getQuestionFigureHtml(enhancedBody, inferSubjectFromSectionId(sectionId));
+      if (figHtml) {
+        if (/\*\*Step-by-Step Solution:\*\*/i.test(enhancedBody)) {
+          enhancedBody = enhancedBody.replace(/\*\*Step-by-Step Solution:\*\*/i, `${figHtml}\n\n**Step-by-Step Solution:**`);
+        } else {
+          enhancedBody = `${enhancedBody}\n\n${figHtml}`;
+        }
+      }
+    }
+
     return `<div id="${anchorId}" style="scroll-margin-top: 90px;" class="worked-example-box ${badgeClass} ${activeRecallMode ? 'active-recall-masked' : ''}">
       <div class="example-tag-header">
         <div class="example-header-left">
@@ -1033,7 +1046,7 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
         <span class="example-level-tag">${levelTag}</span>
       </div>
       <div class="worked-example-body">
-        ${body}
+        ${enhancedBody}
       </div>
       ${maskOverlay}
     </div>`;

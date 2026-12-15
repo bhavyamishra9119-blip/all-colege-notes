@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import katex from 'katex';
 import { Eye, EyeOff, CheckCircle2, Circle, Layers, ArrowLeft, Sparkles } from 'lucide-react';
+import QuestionFigure from './QuestionFigure';
 import {
   ASSIGNMENT_SUBJECTS,
   loadSubjectAssignments,
@@ -532,6 +533,7 @@ export default function Assignments({
                     style={{ color: '#f1f5f9', fontSize: '0.96rem', lineHeight: 1.7 }}
                     dangerouslySetInnerHTML={{ __html: renderRichMathText(item.q) }}
                   />
+                  <QuestionFigure question={item.q} subjectId={activeSubject} figure={item.figure} />
 
                   <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
