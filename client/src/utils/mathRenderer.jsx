@@ -239,20 +239,16 @@ export function formatMathText(text) {
   html = html.replace(/\\sin\s*\(?heta\)?/g, '\\sin\\theta');
   html = html.replace(/\\cos\s*\(?heta\)?/g, '\\cos\\theta');
 
-  // Auto-detect and wrap unadorned C/C++ code blocks starting with #include
-  if (!html.includes('```') && html.includes('#include')) {
-    html = html.replace(/(#include\s*<[^\n]+>[\s\S]*?)(?=(?:\n\s*(?:Trace|Output|Explanation|Marking|Complexit|Sample Run)|$))/i, (match) => {
+  // Auto-detect and wrap multi-line unadorned C/C++ code blocks starting with #include
+  if (!html.includes('```') && /#include\s*<[^\n]+>\s*\n/.test(html)) {
+    html = html.replace(/(#include\s*<[^\n]+>\s*\n[\s\S]*?)(?=(?:\n\s*(?:Trace|Output|Explanation|Marking|Complexit|Sample Run)|$))/i, (match) => {
       return `\`\`\`c\n${match.trim()}\n\`\`\``;
     });
   }
 
-  // Protect C/C++ #include <header.h> from being parsed as unclosed HTML elements
-  html = html.replace(/#include\s*<([^>]+)>/g, '#include &lt;$1&gt;');
-  html = html.replace(/<([a-zA-Z0-9_\.]+\.h)>/g, '&lt;$1&gt;');
-
-  // Protect Markdown code blocks ```lang ... ```
+  // Protect Markdown code blocks ```lang ... ``` FIRST before any HTML escaping or math passes
   const codePlaceholders = [];
-  html = html.replace(/```([a-zA-Z0-9_]*)\n?([\s\S]*?)```/g, (match, lang, code) => {
+  html = html.replace(/```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g, (match, lang, code) => {
     const key = `@@@ACN_CODE_${codePlaceholders.length}@@@`;
     const isTerminal = ['terminal', 'output', 'text', 'sh', 'bash', 'console'].includes((lang || '').toLowerCase());
     const escapedCode = code
@@ -306,6 +302,21 @@ export function formatMathText(text) {
     codePlaceholders.push({ key, html: blockHtml });
     return key;
   });
+
+  // Protect inline `code` spans immediately after fenced blocks so $, _, ^, *, and <header.h> inside code are never mangled
+  html = html.replace(/`([^`\n]+)`/g, (_, inlineCode) => {
+    const key = `@@@ACN_CODE_${codePlaceholders.length}@@@`;
+    const escapedInline = inlineCode
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    codePlaceholders.push({ key, html: `<code class="ai-inline-code">${escapedInline}</code>` });
+    return key;
+  });
+
+  // Protect stray C/C++ #include <header.h> in prose (outside code blocks/spans) from being parsed as HTML tags
+  html = html.replace(/#include\s*<([^>\n]+)>/g, '#include &lt;$1&gt;');
+  html = html.replace(/<([a-zA-Z0-9_.]+\.h)>/g, '&lt;$1&gt;');
 
   const mathBlocks = [];
 
@@ -435,8 +446,8 @@ export function formatMathText(text) {
     return addBlock(match, false);
   });
 
-  // 14. Subscripted variables: V_{dc}, V_{rms}, I_L, R_th, I_{ph}, V_L, y_1, y_2, u_n, C_1, C_2
-  html = html.replace(/\b([A-Za-z]+)_(?:\{([^{}]+)\}|([a-zA-Z0-9]+))(?=[^a-zA-Z0-9_]|$)/g, (match) => {
+  // 14. Subscripted variables: explicit braced V_{dc} or short symbol stems (V_th, I_L, y_1, C_2) — avoids mangling snake_case code like byte_size
+  html = html.replace(/\b(?:([A-Za-z0-9]+)_\{([^{}]+)\}|([A-Za-z]{1,2})_([a-zA-Z0-9]{1,4})|([A-Za-z]+)_([0-9]+))(?=[^a-zA-Z0-9_]|$)/g, (match) => {
     return addBlock(match, false);
   });
 

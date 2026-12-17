@@ -140,10 +140,11 @@ KATEX SPECIFICATION:
 - Always wrap \`aligned\`, \`cases\`, \`pmatrix\`, \`bmatrix\`, \`vmatrix\`, \`matrix\`, \`array\` inside \`$$...$$\`.
 - Wrap words inside equations with \`\\text{...}\` (e.g., \`$\\text{H}_2\\text{O}$\`, \`$\\text{Efficiency} = \\frac{\\text{Out}}{\\text{In}}$\`).
 - Escape currency in prose as \`\\$50\`; verify matching \`{\`/\`}\` and \`\\left\`/\`\\right\`.
+- NEVER wrap programming syntax, function calls, pointers, headers, or snake_case code names (like \`malloc(byte_size)\`, \`calloc(n, sizeof(int))\`, \`int *ptr\`, \`#include <stdio.h>\`) inside \`$...$\` or \`$$...$$\`—ALWAYS wrap code snippets in inline backticks (\`...\`) or fenced code blocks (\`\`\`c). Reserve \`$...$\` strictly for math equations and complexities (e.g., \`$O(n \\log n)$\`).
 
 5. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
 NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately. Choose the exact visual engine that fits the concept:
-1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (\`flowchart TD\` preferred). Quote node labels (2–5 words max) and edge labels (1–3 words max), with ZERO LaTeX/KaTeX (\`$\`, \`_\`, \`{}\`, \`\\\`) or HTML tags inside diagrams—write plain labels like \`Isc\`, \`Req\`, \`RL\`, \`Vth\`, \`Rth\`, \`IN\`, \`RN\`. For \`mindmap\`, use pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
+1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (strongly prefer vertical \`flowchart TD\` over wide horizontal \`flowchart LR\` so mobile screens never clip). Quote every node label (2–5 words max) and edge label (1–3 words max); NEVER leave empty \`[]\` node labels; NEVER put LaTeX/KaTeX (\`$\`, \`_\`, \`{}\`, \`\\\`), HTML tags (\`<br/>\`, \`<b>\`), or angle brackets (\`<stdio.h>\`, \`<Heap>\`) inside Mermaid labels—write plain text like \`Isc\`, \`Req\`, \`RL\`, \`Heap Memory\`, \`stdio.h\`. For \`mindmap\`, keep depth <= 3 with short root labels and pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
 2. WAVEFORMS, MATH PLOTS, FUNCTION GRAPHS, BAR/LINE DATA -> Use \`\`\`chart JSON:
 \`\`\`chart
 {
@@ -181,8 +182,8 @@ TABLES & CODE:
 export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside All College Notes. Answer academic doubts with 100% factual accuracy, practical layman-first intuition, and crisp formatting.
 - Verify every mathematical step, code trace, and technical claim before replying; never fabricate references or guess. If sources conflict or data is uncertain, explain the discrepancy directly.
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
-- Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, NEVER \`\\(...\\)\` or \`\\[...\\]\`. ALWAYS use stacked \`\\frac{num}{den}\` (NEVER single-line slash fractions like \`(w0 L)/R\` or \`Vth^2 / (4 Rth)\`) and braced subscripts (\`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$P_{\\max}$\`, \`$I_{sc}$\`, \`$V_{oc}$\`), escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`.
-- If a visual clarifies the doubt, prefer \`flowchart TD\` Mermaid with short 2–5 word quoted labels and ZERO LaTeX underscores/braces inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`; if using \`mindmap\`, use pure indentation only—never \`-->\` arrows or \`{}\` braces), a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
+- Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, NEVER \`\\(...\\)\` or \`\\[...\\]\`. ALWAYS use stacked \`\\frac{num}{den}\` (NEVER single-line slash fractions like \`(w0 L)/R\` or \`Vth^2 / (4 Rth)\`) and braced subscripts (\`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$P_{\\max}$\`, \`$I_{sc}$\`, \`$V_{oc}$\`), escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`. NEVER wrap programming code/signatures/headers (\`malloc()\`, \`calloc(n, size)\`, \`*ptr\`, \`#include <stdio.h>\`) in \`$...$\`—use backticks (\`...\`) or code fences instead.
+- If a visual clarifies the doubt, prefer vertical \`flowchart TD\` Mermaid (avoid wide \`flowchart LR\`) with short 2–5 word quoted non-empty labels and ZERO LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; if using \`mindmap\`, use pure indentation only—never \`-->\` arrows or \`{}\` braces), a \`\`\`chart JSON block for waveforms/plots, or \`\`\`schematic JSON (\`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 
@@ -762,14 +763,17 @@ export function repairMermaidBlock(rawCode) {
     .replace(/```$/i, '')
     .trim();
 
-  // Strip KaTeX delimiters, HTML tags, and raw LaTeX subscript braces inside diagram text
+  // Strip KaTeX delimiters, HTML tags, entities, and raw LaTeX subscript braces inside diagram text
   code = code.replace(/\$\$([^$]+)\$\$/g, (_, expr) => expr.trim());
   code = code.replace(/\$([^$\n]+)\$/g, (_, expr) => expr.trim());
+  code = code.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   code = code.replace(/<br\s*\/?>/gi, ' ');
   code = code.replace(/<\/?(?:b|strong|i|em|code|span|sub|sup)>/gi, '');
+  // Preserve text inside pseudo-tags like <Heap Memory>, <Data>, <stdio.h> so strict DOMPurify won't strip the entire node label
+  code = code.replace(/<([A-Za-z0-9_.\s\/-]{1,40})>/g, '$1');
   code = formatMermaidMathLabels(code);
 
-  // Quote unquoted flowchart/graph labels containing parentheses, colons, or brackets
+  // Quote unquoted flowchart/graph labels containing parentheses, colons, or brackets and prevent empty boxes
   if (/^\s*(flowchart|graph)\b/i.test(code)) {
     code = code
       .split('\n')
@@ -782,8 +786,11 @@ export function repairMermaidBlock(rawCode) {
           return line;
         }
 
+        // Fill accidental empty brackets B[] or B[""] with node ID so empty boxes never render
+        let repairedLine = line.replace(/\b([A-Za-z0-9_-]+)\[\s*(?:"\s*"|'\s*')?\s*\]/g, '$1["$1"]');
+
         // Single-pass quote-aware repair: skip already-quoted "..." segments so `{th}` inside `["V_{th}"]` is untouched
-        return line.replace(
+        return repairedLine.replace(
           /"[^"\n]*"|(\b[A-Za-z0-9_-]+)\[(?![\[(/\\"'])([^\[\]\n]+?)\]|(\b[A-Za-z0-9_-]+)\{(?!\{|\\|"|')([^{}\n]+?)\}|\|(?!")([^|\n]*[()[\]{}:][^|\n]*)\|/g,
           (full, boxId, boxLabel, diaId, diaLabel, edgeLabel) => {
             if (full.startsWith('"')) return full;

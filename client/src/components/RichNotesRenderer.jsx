@@ -29,33 +29,33 @@ async function getMermaid(paperMode = false) {
       securityLevel: 'strict',
       fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       flowchart: {
-        htmlLabels: true,
-        useMaxWidth: false,
+        htmlLabels: false,
+        useMaxWidth: true,
         wrappingWidth: 200,
-        nodeSpacing: 55,
-        rankSpacing: 65,
+        nodeSpacing: 50,
+        rankSpacing: 60,
         padding: 18,
         curve: 'basis'
       },
       sequence: {
-        useMaxWidth: false,
+        useMaxWidth: true,
         diagramMarginX: 30,
         diagramMarginY: 20,
-        actorMargin: 60,
+        actorMargin: 50,
         boxMargin: 14,
-        messageMargin: 40,
+        messageMargin: 36,
         wrap: true,
         wrapPadding: 12
       },
       mindmap: {
-        useMaxWidth: false,
-        padding: 16
+        useMaxWidth: true,
+        padding: 20
       },
       state: {
-        useMaxWidth: false
+        useMaxWidth: true
       },
       er: {
-        useMaxWidth: false
+        useMaxWidth: true
       },
       themeVariables: paperMode
         ? {
@@ -139,13 +139,40 @@ function sanitizeMarkdownHtml(rawHtml = '') {
   return DOMPurify.sanitize(rawHtml, DOMPURIFY_NOTES_CONFIG);
 }
 
+function fitMermaidSvgBounds(containerEl) {
+  if (!containerEl) return;
+  const svg = containerEl.querySelector('svg');
+  if (!svg) return;
+  try {
+    const box = svg.getBBox();
+    if (!box || box.width <= 0 || box.height <= 0) return;
+    const pad = 24;
+    const vbX = Math.floor(box.x - pad);
+    const vbY = Math.floor(box.y - pad);
+    const vbW = Math.ceil(box.width + pad * 2);
+    const vbH = Math.ceil(box.height + pad * 2);
+    svg.setAttribute('viewBox', `${vbX} ${vbY} ${vbW} ${vbH}`);
+    svg.removeAttribute('height');
+    svg.style.display = 'block';
+    svg.style.margin = '0 auto';
+    svg.style.width = '100%';
+    svg.style.maxWidth = `${Math.max(vbW, 340)}px`;
+    svg.style.minWidth = vbW > 560 ? `${Math.min(vbW, 580)}px` : '0';
+    svg.style.height = 'auto';
+    svg.style.overflow = 'visible';
+  } catch {
+    // Ignore detached SVGs
+  }
+}
+
 const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, paperMode }) {
   const [svgHtml, setSvgHtml] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
-  const idRef = useRef(`mmd-${Math.random().toString(36).slice(2, 10)}`);
+  const canvasRef = useRef(null);
+  const modalBodyRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -174,6 +201,18 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
       cancelled = true;
     };
   }, [code, paperMode]);
+
+  useEffect(() => {
+    if (!svgHtml || showSource || errorMsg) return undefined;
+    const rafId = requestAnimationFrame(() => fitMermaidSvgBounds(canvasRef.current));
+    return () => cancelAnimationFrame(rafId);
+  }, [svgHtml, showSource, errorMsg]);
+
+  useEffect(() => {
+    if (!zoomOpen || !svgHtml) return undefined;
+    const rafId = requestAnimationFrame(() => fitMermaidSvgBounds(modalBodyRef.current));
+    return () => cancelAnimationFrame(rafId);
+  }, [zoomOpen, svgHtml]);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(code);
@@ -232,6 +271,7 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
           </div>
         ) : svgHtml ? (
           <div
+            ref={canvasRef}
             className="ai-diagram-canvas is-mermaid"
             dangerouslySetInnerHTML={{ __html: svgHtml }}
           />
@@ -250,7 +290,7 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
                 <button type="button" onClick={() => setZoomOpen(false)}><X size={16} /></button>
               </div>
             </div>
-            <div className="ai-diagram-modal-body" dangerouslySetInnerHTML={{ __html: svgHtml }} />
+            <div ref={modalBodyRef} className="ai-diagram-modal-body" dangerouslySetInnerHTML={{ __html: svgHtml }} />
           </div>
         </div>
       )}
@@ -454,8 +494,6 @@ function renderMarkdownChunkHtml(mdText = '', paperMode = false) {
   }
 
   let formatted = formatMathText(outLines.join('\n'));
-  // Inline `code` backticks outside pre blocks
-  formatted = formatted.replace(/`([^`\n]+)`/g, '<code class="ai-inline-code">$1</code>');
 
   for (const { token, html } of htmlBlocks) {
     formatted = formatted.replace(token, html);

@@ -204,16 +204,16 @@ export function buildStudioSystemPrompt(options = {}) {
 
   const mermaidRules = `
 MERMAID & VISUAL DIAGRAM RULES (CRITICAL — FOLLOW STRICTLY):
-- Wrap Mermaid diagrams in \`\`\`mermaid ... \`\`\` blocks. Supported types: \`flowchart TD\`, \`flowchart LR\`, \`sequenceDiagram\`, \`stateDiagram-v2\`, \`mindmap\`, \`classDiagram\`, \`erDiagram\`.
-- ALWAYS quote every flowchart node label that contains spaces, parentheses, math, slashes, or colons:
-  GOOD: \`A["Input Signal (V_in)"] --> B["Amplifier Stage"]\`
-  BAD:  \`A[Input Signal (V_in)] --> B[Amplifier Stage]\`
-- Use clean alphanumeric node IDs (\`N1\`, \`A\`, \`Step1\`). Do NOT use HTML tags like \`<br/>\` or \`<b>\` inside \`mindmap\` or node labels.
+- Wrap Mermaid diagrams in \`\`\`mermaid ... \`\`\` blocks. Strongly prefer vertical \`flowchart TD\` (or \`sequenceDiagram\`, \`stateDiagram-v2\`, \`classDiagram\`, \`erDiagram\`) so mobile screens do not clip wide horizontal layouts.
+- ALWAYS quote every flowchart node label cleanly and NEVER leave empty \`[]\` node labels:
+  GOOD: \`A["Input Signal (Vin)"] --> B["Amplifier Stage"]\`
+  BAD:  \`A[Input Signal (V_in)] --> B[]\`
+- Use clean alphanumeric node IDs (\`N1\`, \`A\`, \`Step1\`). Do NOT put HTML tags (\`<br/>\`, \`<b>\`), angle brackets (\`<stdio.h>\`, \`<Heap>\`), or LaTeX (\`$\`, \`_\`, \`{}\`) inside Mermaid node labels.
 - For electrical circuits, pinouts, memory layouts, or hardware architecture where Mermaid is less expressive, emit a crisp self-contained SVG block inside \`\`\`svg ... \`\`\` with \`viewBox="0 0 680 260"\`, \`xmlns="http://www.w3.org/2000/svg"\`, dark-friendly high-contrast strokes (\`#00f0ff\`, \`#f59e0b\`, \`#10b981\`, \`#f8fafc\`), dark fill (\`#0b1120\`), and clear text labels.`;
 
   const mathRules = includeMath
-    ? `KATEX MATH RULES: Enclose ALL inline symbols/formulas in $...$ (e.g. $V_{th}$, $O(n \\log n)$) and major equations/derivations in $$...$$ on their own lines. Never leave raw LaTeX unwrapped.`
-    : `MATH RULES: Keep mathematical notation intuitive and concise; use $...$ only for essential variables.`;
+    ? `KATEX MATH RULES: Enclose mathematical symbols/formulas in $...$ (e.g. $V_{th}$, $O(n \\log n)$) and major equations in $$...$$ on their own lines. NEVER wrap programming code, function prototypes, pointers, or headers (e.g. \`malloc(byte_size)\`, \`calloc(n, size)\`, \`*ptr\`, \`#include <stdio.h>\`) in $...$ — always wrap code in inline backticks or fenced code blocks.`
+    : `MATH RULES: Keep mathematical notation intuitive and concise; use $...$ only for essential mathematical variables and keep code in backticks.`;
 
   const styleDirectives = {
     'text-heavy': `

@@ -1937,16 +1937,18 @@ body.theme-light .nav-item.active {
   width: 100%;
   padding: 16px;
   overflow-x: auto;
+  overflow-y: visible;
   -webkit-overflow-scrolling: touch;
-  text-align: center;
+  text-align: left;
   box-sizing: border-box;
 }
 
 .ai-diagram-canvas.is-mermaid svg,
 .note-content .mermaid-scroll-wrap svg {
-  display: inline-block;
-  max-width: none !important;
-  height: auto !important;
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
   overflow: visible;
 }
 
