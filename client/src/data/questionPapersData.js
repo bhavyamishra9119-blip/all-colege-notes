@@ -4404,6 +4404,187 @@ export const expectedQuestionPapers = [
         }
       ]
     }
+  },
+  {
+    id: 'qp-bca-eng',
+    program: 'BCA',
+    subjectId: 'sub-bca-eng',
+    subjectName: 'English',
+    subjectCode: 'BCA-C105',
+    examTitle: 'BCA Sem-1 Model University Question Paper (Solved)',
+    duration: '3 Hours',
+    maxMarks: 100,
+    sections: [
+      {
+        sectionName: 'SECTION A — Short Conceptual Questions (10 x 2 = 20 Marks)',
+        questions: [
+          {
+            qNo: '1(a)',
+            marks: 2,
+            question: 'Define Countable vs Uncountable Nouns and correct: "He gave me many advices and luggages."',
+            solution: [
+              'Countable nouns accept plural -s and numerals (books, cases); Uncountable nouns denote mass/abstract entities without plural -s (advice, luggage).',
+              'Corrected Sentence: "He gave me much advice (or pieces of advice) and luggage."'
+            ]
+          },
+          {
+            qNo: '1(b)',
+            marks: 2,
+            question: 'Identify the part of speech of "fast" in: (i) "He kept a fast", (ii) "Drive fast".',
+            solution: [
+              '(i) Noun — preceded by indefinite article "a", naming religious abstinence from food.',
+              '(ii) Adverb — modifies the verb "drive" indicating manner.'
+            ]
+          },
+          {
+            qNo: '1(c)',
+            marks: 2,
+            question: 'Define the legal terms "Ab initio" and "Prima facie".',
+            solution: [
+              'Ab initio: Invalid or effective from the very beginning (e.g., void ab initio).',
+              'Prima facie: Evidence accepted as sufficient at first sight unless disproved.'
+            ]
+          },
+          {
+            qNo: '1(d)',
+            marks: 2,
+            question: 'Supply one-word substitutes for: (i) Lying under oath in court, (ii) Handing over a fugitive criminal to another country.',
+            solution: [
+              '(i) Perjury',
+              '(ii) Extradition'
+            ]
+          },
+          {
+            qNo: '1(e)',
+            marks: 2,
+            question: 'Distinguish "Judicial" vs "Judicious" in one short sentence.',
+            solution: [
+              'Judicial relates to law courts/judges; Judicious means showing wise, balanced discretion.',
+              'Example: Every judicial bench should render judicious decisions.'
+            ]
+          },
+          {
+            qNo: '1(f)',
+            marks: 2,
+            question: 'Give two unrelated meanings of the homonym "Suit".',
+            solution: [
+              '1. Legal meaning: A civil court action/lawsuit (e.g., file a defamation suit).',
+              '2. Everyday meaning: A matching formal coat and trousers (e.g., wear a navy suit).'
+            ]
+          },
+          {
+            qNo: '1(g)',
+            marks: 2,
+            question: 'Name the 4 Golden Principles of Paragraph Writing.',
+            solution: [
+              '1. Unity (one controlling idea).',
+              '2. Coherence (smooth logical transitions).',
+              '3. Logical Order/Emphasis (Chronological, Spatial, or Climactic).',
+              '4. Sentence Variety.'
+            ]
+          },
+          {
+            qNo: '1(h)',
+            marks: 2,
+            question: 'Differentiate "Yours faithfully" from "Yours sincerely" in Official Letters.',
+            solution: [
+              'Use "Yours faithfully" when the recipient is addressed impersonally (Sir/Madam).',
+              'Use "Yours sincerely" when addressed directly by name (Dear Dr. Gupta). Never add an apostrophe (Your\'s is wrong).'
+            ]
+          },
+          {
+            qNo: '1(i)',
+            marks: 2,
+            question: 'Differentiate Skimming from Scanning in Reading Comprehension.',
+            solution: [
+              'Skimming reads quickly to capture the central theme, thesis, and tone.',
+              'Scanning moves rapidly to pinpoint specific dates, numbers, names, or keywords.'
+            ]
+          },
+          {
+            qNo: '1(j)',
+            marks: 2,
+            question: 'What is the ideal word-count and speech rule for writing a Précis?',
+            solution: [
+              'Length must be strictly one-third (N/3 ± 5 words) of the original passage.',
+              'Write in one single paragraph in your own words using 3rd person and indirect speech.'
+            ]
+          }
+        ]
+      },
+      {
+        sectionName: 'SECTION B — Medium Analytical & Editing Problems (Attempt Any 4: 4 x 10 = 40 Marks)',
+        questions: [
+          {
+            qNo: '2',
+            marks: 10,
+            question: 'Unit-1 Editing: Find and correct one error in each line: (a) Neither the judge nor the lawyers was late. (b) Hardly had I stepped out than it rained. (c) Let us discuss about the fee rule. (d) Walking into hall, the bench looked huge. (e) This report is superior than yours.',
+            solution: [
+              '(a) "was" -> "were" (Neither...nor matches nearest plural noun "lawyers").',
+              '(b) "than" -> "when" (Hardly pairs strictly with when).',
+              '(c) Remove "about" (Transitive verb "discuss" takes direct object without preposition).',
+              '(d) "the bench looked huge" -> "I saw that the bench looked huge" (Fixes dangling participle).',
+              '(e) "than" -> "to" (Latin comparatives ending in -ior always take "to").'
+            ]
+          },
+          {
+            qNo: '3',
+            marks: 10,
+            question: 'Unit-2 Vocabulary: Explain (i) Bona fide, (ii) Sub judice, (iii) Ultra vires, (iv) Caveat emptor, and contrast Cite/Site/Sight in sentences.',
+            solution: [
+              'Bona fide: Acting honestly in good faith without fraud.',
+              'Sub judice: Under active judicial consideration, barred from public prejudice.',
+              'Ultra vires: Acting beyond lawful powers granted by charter or statute.',
+              'Caveat emptor: Let the buyer beware (duty to inspect before purchase).',
+              'Homophone Sentence: On arriving at the construction site, the inspector caught sight of cracked beams and cited Municipal Rule 4.'
+            ]
+          },
+          {
+            qNo: '4',
+            marks: 10,
+            question: 'Unit-3 Official Letter: Draft a Full-Block Application to the Head of Department requesting permission to organize a 1-day Coding & Legal Tech Workshop.',
+            solution: [
+              'Include full-block flush-left blocks: Sender Address -> Date (17 December 2026) -> The Head of Department, BCA -> Subject: Request for Permission to Organize Coding & Legal Tech Workshop.',
+              'Body (3 Paragraphs): Purpose (seeking approval and seminar hall on 22 Jan), Details (expected 80 BCA students, zero timetable disruption, faculty coordinator support), Action (request formal approval and projector booking).',
+              'Close cleanly with "Yours faithfully," Signature, Name, and Roll No.'
+            ]
+          },
+          {
+            qNo: '5',
+            marks: 10,
+            question: 'Unit-4 Précis: Condense the 90-word passage on Open-Source Collaboration into a ~30-word Précis with a suitable Title.',
+            solution: [
+              'Title: Power of Open-Source Engineering.',
+              'Précis: Despite skeptics predicting failure, open-source software succeeds through transparent peer review that identifies security flaws rapidly. Rather than selling closed code, firms thrive via paid support, proving shared collaboration benefits everyone. (31 words)'
+            ]
+          }
+        ]
+      },
+      {
+        sectionName: 'SECTION C — Long Writing & Comprehensive Application Questions (Attempt Any 2: 2 x 20 = 40 Marks)',
+        questions: [
+          {
+            qNo: '6',
+            marks: 20,
+            question: 'Unit-1 & Unit-2 Integrated: Explain all 8 Parts of Speech with examples, then distinguish Confused Words (Affect/Effect, Advise/Advice, Persecute/Prosecute, Council/Counsel) and 4 One-Word Legal Substitutes.',
+            solution: [
+              'Parts of Speech: Noun (names entity), Pronoun (substitutes noun), Verb (action/state), Adjective (modifies noun), Adverb (modifies verb/adj/adv), Preposition (relates noun object), Conjunction (joins words/clauses), Interjection (sudden emotion).',
+              'Confused Pairs: Affect (influence verb) vs Effect (result noun); Advise (recommend verb) vs Advice (guidance noun); Persecute (harass) vs Prosecute (file criminal charges); Council (board) vs Counsel (legal adviser/advice).',
+              'One-Word Substitutes: Plaintiff (initiator of civil suit), Defendant (party sued), Amnesty (general political pardon), Affidavit (sworn written statement).'
+            ]
+          },
+          {
+            qNo: '7',
+            marks: 20,
+            question: 'Unit-3 Composition: Write an Analytical Paragraph (~120 words) on "Cyber Hygiene for Students" AND draft a formal E-Mail to your Placement Cell Coordinator attaching your internship résumé.',
+            solution: [
+              'Paragraph Blueprint: Topic sentence on rising UPI/campus phishing -> Supporting sentences covering strong unique passphrases, 2FA, verifying HTTPS URLs, and never disclosing OTPs -> Concluding sentence linking daily digital habits to campus safety.',
+              'E-Mail Structure: From/To/Cc -> Subject: Submission of Internship Résumé & Willingness Form — [Name] (BCA Sem 1) -> Salutation ("Dear Placement Coordinator,") -> Concise body mentioning skills & attached PDF ("Ananya_Resume.pdf") -> Formal Sign-off with Roll No. and Phone.'
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 

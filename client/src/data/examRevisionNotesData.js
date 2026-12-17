@@ -2189,6 +2189,88 @@ export const examRevisionNotes = [
         examinerTips: 'Always distinguish Preventive Firewall vs Detective IDS vs Blocking IPS!'
       }
     ]
+  },
+  {
+    id: 'rev-bca-eng',
+    program: 'BCA',
+    subjectId: 'sub-bca-eng',
+    subject: 'English (BCA-C105)',
+    semester: 'Semester 1',
+    icon: '✍️',
+    colorTheme: 'from-violet-600/25 via-indigo-600/15 to-cyan-600/15',
+    borderGlow: 'border-violet-500/40',
+    lastMinuteChecklist: [
+      'Parts of Speech & Syntax Traps: Uncountables (advice/luggage/information), 2-3-1 vs 1-2-3 Pronoun order, Hardly...when vs No sooner...than, Senior/Prefer + TO',
+      'Legal Vocabulary: Ab initio, Bona/Mala fide, Prima facie, Sub judice, Ultra vires, Suo motu, Habeas corpus, Caveat emptor, Perjury, Affidavit, Ratio decidendi',
+      'Confused Words: Affect (V)/Effect (N), Advise (V)/Advice (N), Cite/Site/Sight, Council/Counsel, Waive/Wave, Judicial/Judicious, Principal/Principle',
+      'Composition & Reading: Full-Block 9-part Letter (no apostrophe in Yours), Cc vs Bcc, Paragraph Unity/Coherence, Précis strict 1/3rd length in 3rd-person single paragraph'
+    ],
+    units: [
+      {
+        unitNum: 1,
+        unitTitle: 'Grammar and Editing (Parts of Speech & Common Errors)',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          '8 Parts of Speech roles depend on context (e.g., "fast" acts as Noun, Verb, Adjective, or Adverb).',
+          'Uncountable nouns (advice, luggage, furniture, information, evidence) NEVER take plural -s or a/an.',
+          'Subject-Verb Concord: Neither/Each takes singular verb; "as well as" matches 1st subject; "either...or" matches nearest subject.',
+          'Syntax & Editing must fix Dangling Modifiers, Faulty Parallelism, Double Comparatives (more smarter), and Wrong Prepositions (discuss about).'
+        ],
+        keyFormulas: [
+          'Neither A nor B -> Match Nearest B | A along with B -> Match First A',
+          'Hardly/Scarcely + had S + V3 ... when | No sooner + did/had ... than'
+        ],
+        examinerTips: 'In 5-line Editing questions, check Subject-Verb Concord, Preposition after transitive verbs (discuss/enter), and Pronoun consistency (One -> one\'s) first!'
+      },
+      {
+        unitNum: 2,
+        unitTitle: 'Common Vocabulary, Legal Idioms & Confused Pairs',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          'Legal Maxims: Ab initio (from start), Sub judice (under court trial), Ultra vires (beyond lawful power), Pro bono (free public legal service).',
+          'One-Word Substitutions: Plaintiff (sues), Defendant (sued), Perjury (lying under oath), Affidavit (sworn statement), Extradition (surrender fugitive).',
+          'Homophones share SOUND only (Cite/Site/Sight, Bail/Bale, Dissent/Descent, Waive/Wave).',
+          'Homonyms share BOTH SOUND & SPELLING with unrelated senses (Suit, Court, Fine, Sentence, Bar, Bank).'
+        ],
+        keyFormulas: [
+          'Stationary (Motionless) vs Stationery (Paper/Envelopes) | Judicial (Court) vs Judicious (Wise)',
+          'Elicit (Draw out truth) vs Illicit (Unlawful) | Persecute (Harass) vs Prosecute (Sue criminally)'
+        ],
+        examinerTips: 'Memorize 12 Latin legal phrases accurately because legal idioms & 1-word substitutions are guaranteed short/medium exam questions.'
+      },
+      {
+        unitNum: 3,
+        unitTitle: 'Composition Skills: Paragraphs, Official Letters & E-Mails',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          'Paragraph structure needs a clear Topic Sentence, 3–5 cohesive supporting sentences, and a crisp Concluding Line.',
+          '4 Golden Principles: Unity (single topic), Coherence (transitions like However/Consequently), Logical Order, and Sentence Variety.',
+          'Full-Block Letter aligns everything flush-left: Sender -> Date -> Receiver -> Subject -> Salutation -> 3-Para Body -> Yours faithfully/sincerely -> Sign -> Encl.',
+          'Professional E-Mail requires informative Subject lines, proper Cc vs Bcc, scannable bullets (80–150 words), and no SMS slang.'
+        ],
+        keyFormulas: [
+          'Dear Sir/Madam -> Yours faithfully | Dear Dr. Mehta -> Yours sincerely (NEVER Your\'s!)',
+          'E-Mail: To (Direct Action) | Cc (Visible Info) | Bcc (Hidden Privacy)'
+        ],
+        examinerTips: 'Always draw clean left-aligned margins in Full-Block Official Letters and state attachments explicitly inside E-Mail drafts.'
+      },
+      {
+        unitNum: 4,
+        unitTitle: 'Reading Skills: Comprehension & Précis Writing',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          'Preview questions first, then Skim for central thesis/tone and Scan for dates, names, and proof lines.',
+          'Vocabulary questions ("Find a word meaning...") require matching the EXACT Part of Speech from the passage.',
+          'Précis requires strictly 1/3rd length (N/3 ± 5 words), suitable short Title, 1 unified paragraph, 3rd person, and indirect speech.',
+          'Omit illustrations, statistics lists, direct quotes, repetition, and personal comments completely in Précis.'
+        ],
+        keyFormulas: [
+          'Target Précis Words = Original Words / 3 | Example: 120 words -> ~40 words',
+          'Never copy sentences verbatim in Comprehension or Précis — paraphrase in clean indirect prose'
+        ],
+        examinerTips: 'Write a short rough grid or bracket off unnecessary examples before counting words, and always mention "Words: XX" at the end of your Précis!'
+      }
+    ]
   }
 ];
 

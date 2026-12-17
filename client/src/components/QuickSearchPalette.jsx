@@ -21,7 +21,9 @@ const SUBJECT_ID_MAP = {
   'bca-de': 'sub-bca-de',
   'digital electronics': 'sub-bca-de',
   'bca-it': 'sub-bca-it',
-  'information technology': 'sub-bca-it'
+  'information technology': 'sub-bca-it',
+  'bca-eng': 'sub-bca-eng',
+  'english': 'sub-bca-eng'
 };
 
 export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [], activeProgram = 'BTECH' }) {
@@ -120,7 +122,11 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
           { name: "IT Components, Internet/Intranet/Extranet, ISPs & Topologies", sub: "sub-bca-it", unit: 1, kw: "information technology components arpanet intranet extranet isp pan lan man wan bus star ring mesh tree hybrid" },
           { name: "Search Engines, Meta-Search, URL, DNS, IPv4/IPv6, Modems & TCP/IP", sub: "sub-bca-it", unit: 2, kw: "web browser directory search engine meta search crawler inverted index url dns ip modem telnet ftp http tcp udp" },
           { name: "E-Mail Architecture (MUA/MTA/MDA), MIME, Newsgroups & SMTP/POP3/IMAP", sub: "sub-bca-it", unit: 3, kw: "email cc bcc mua mta mda mime base64 newsgroups mailing list chat room pgp smtp pop3 imap" },
-          { name: "CIA Triad, Malware, Symmetric/Asymmetric, HTTPS, Digital Sign & IDS", sub: "sub-bca-it", unit: 4, kw: "privacy confidentiality integrity availability virus worm trojan ransomware phishing aes rsa https digital signature firewall ids ips" }
+          { name: "CIA Triad, Malware, Symmetric/Asymmetric, HTTPS, Digital Sign & IDS", sub: "sub-bca-it", unit: 4, kw: "privacy confidentiality integrity availability virus worm trojan ransomware phishing aes rsa https digital signature firewall ids ips" },
+          { name: "8 Parts of Speech, Syntax Concord, Parallelism & Editing Rules", sub: "sub-bca-eng", unit: 1, kw: "parts of speech noun pronoun verb adjective adverb preposition conjunction interjection syntax concord editing dangling parallelism" },
+          { name: "Legal Idioms (Ab initio, Bona fide, Sub judice), 1-Word & Homophones", sub: "sub-bca-eng", unit: 2, kw: "idioms legal maxims ab initio bona fide mala fide prima facie sub judice ultra vires pro bono caveat emptor perjury affidavit homophones homonyms confused" },
+          { name: "Paragraph Unity/Coherence, Full-Block Official Letters & E-Mail Rules", sub: "sub-bca-eng", unit: 3, kw: "paragraph topic sentence unity coherence official letter application full block yours faithfully sincerely email cc bcc attachment" },
+          { name: "Reading Comprehension (Skim/Scan/Tone) & 1/3rd Précis Writing Rules", sub: "sub-bca-eng", unit: 4, kw: "reading comprehension skimming scanning inference tone title precis summary one third indirect speech" }
         ]
       : [
           { name: "Thevenin Equivalent Theorem (Vth, Rth)", sub: "sub-beee", unit: 1, kw: "thevenin vth rth open circuit terminal voltage" },

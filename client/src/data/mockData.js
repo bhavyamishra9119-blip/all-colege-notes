@@ -244,6 +244,27 @@ export const initialSubjects = [
       { num: 4, title: 'Privacy, Cyber Security, Encryption, Firewalls & IDS', pages: 12, status: 'Verified' }
     ]
   },
+  {
+    id: 'sub-bca-eng',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'English',
+    code: 'BCA-C105',
+    credits: 4,
+    instructor: 'Department of Humanities & Communication (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA English syllabus: Unit-1 Basics of Grammar (8 Parts of Speech) & Advanced Grammar (Syntax & Common Editing Errors); Unit-2 Common Vocabulary (Legal Idioms & Phrases, Words Often Confused, One-Word Substitution, Homophones & Homonyms); Unit-3 Composition Skills (Paragraph Writing, Official Letter/Application & E-Mail Writing); Unit-4 Reading Skills (Reading Comprehension & Précis Writing).',
+    banner: '/images/webtech.jpg',
+    textbook: '1. High School English Grammar & Composition by Wren & Martin | 2. Practical English Usage by Michael Swan',
+    units: [
+      { num: 1, title: 'Grammar and Editing (Parts of Speech & Syntax)', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Common Vocabulary, Legal Idioms & Word Pairs', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Composition Skills: Paragraphs, Official Letters & E-Mails', pages: 11, status: 'Verified' },
+      { num: 4, title: 'Reading Skills: Comprehension & Précis Writing', pages: 11, status: 'Verified' }
+    ]
+  },
 
   // ==================== SEMESTER 2 ====================
   {
@@ -723,6 +744,27 @@ export const initialShortNotes = [
       { num: 2, title: 'World Wide Web, Search Engines, Addressing & Protocols', pages: 12, status: 'Verified' },
       { num: 3, title: 'Electronic Mail Architecture, MIME, Communities & SMTP', pages: 11, status: 'Verified' },
       { num: 4, title: 'Privacy, Cyber Security, Encryption, Firewalls & IDS', pages: 12, status: 'Verified' }
+    ]
+  },
+  {
+    id: 'sub-bca-eng',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'English',
+    code: 'BCA-C105',
+    credits: 4,
+    instructor: 'Department of Humanities & Communication (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA English syllabus: Unit-1 Basics of Grammar (8 Parts of Speech) & Advanced Grammar (Syntax & Common Editing Errors); Unit-2 Common Vocabulary (Legal Idioms & Phrases, Words Often Confused, One-Word Substitution, Homophones & Homonyms); Unit-3 Composition Skills (Paragraph Writing, Official Letter/Application & E-Mail Writing); Unit-4 Reading Skills (Reading Comprehension & Précis Writing).',
+    banner: '/images/webtech.jpg',
+    textbook: '1. High School English Grammar & Composition by Wren & Martin | 2. Practical English Usage by Michael Swan',
+    units: [
+      { num: 1, title: 'Grammar and Editing (Parts of Speech & Syntax)', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Common Vocabulary, Legal Idioms & Word Pairs', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Composition Skills: Paragraphs, Official Letters & E-Mails', pages: 11, status: 'Verified' },
+      { num: 4, title: 'Reading Skills: Comprehension & Précis Writing', pages: 11, status: 'Verified' }
     ]
   },
 

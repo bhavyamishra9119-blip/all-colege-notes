@@ -53,7 +53,8 @@ const ACTIVE_SUBJECT_IDS = new Set([
   'sub-bca-c',
   'sub-bca-cf',
   'sub-bca-de',
-  'sub-bca-it'
+  'sub-bca-it',
+  'sub-bca-eng'
 ]);
 
 export const isSubjectCardActive = (sub) => {
@@ -73,7 +74,7 @@ export const isSubjectCardActive = (sub) => {
   if (code === 'PHYS102' || code === 'BPHY-001') return true;
   if (code === 'BCSE-004' || code === 'PYTHON') return true;
   if (code === 'BCSE-007') return true;
-  if (code === 'BCA-C101' || code === 'BCA-C102' || code === 'BCA-C103' || code === 'BCA-C104') return true;
+  if (code === 'BCA-C101' || code === 'BCA-C102' || code === 'BCA-C103' || code === 'BCA-C104' || code === 'BCA-C105') return true;
 
   return false;
 };
@@ -84,6 +85,9 @@ export const getSubjectPdf = (sub) => {
   const code = (sub.code || '').toUpperCase();
   const name = (sub.name || '').toLowerCase();
 
+  if (id === 'sub-bca-eng' || code === 'BCA-C105') {
+    return { url: null, name: 'BCA_C105_English_Notes.pdf' };
+  }
   if (id === 'sub-bca-it' || code === 'BCA-C104') {
     return { url: null, name: 'BCA_C104_Intro_to_IT_Notes.pdf' };
   }

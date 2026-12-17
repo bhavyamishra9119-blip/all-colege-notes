@@ -369,14 +369,40 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "Symmetric vs Asymmetric & Digital Signature", important: true, eq: "\\text{AES (1 Shared Key)} \\;\\mid\\; \\text{RSA (Pub Encrypt, Priv Decrypt)} \\;\\mid\\; \\text{Sign} = E_{\\text{Priv}}(\\text{Hash})", tip: "HTTPS = TLS Asymmetric handshake + fast AES session key + Digital Certificate" },
       { name: "Firewalls vs IDS/IPS Defense", important: true, eq: "\\text{Firewall (Preventive Port/IP/State)} + \\text{IDS/IPS (Detective Packet Payload Alert/Drop)}", tip: "NIDS inspects LAN traffic; HIDS audits server logs; Anomaly IDS catches 0-day attacks" }
     ]
+  },
+  bcaeng: {
+    1: [
+      { name: "8 Parts of Speech Roles", important: true, eq: "\\text{Noun/Pronoun (Entity)} + \\text{Verb (Action)} + \\text{Adj/Adv (Modifiers)} + \\text{Prep/Conj (Links)}", tip: "Context dictates role: 'fast' can act as Noun, Verb, Adjective, or Adverb" },
+      { name: "Subject-Verb & Proximity Rule", important: true, eq: "\\text{Each/Neither/One + Singular Verb}; \\quad \\text{Either } A \\text{ or } B \\rightarrow \\text{Match Nearest } B", tip: "'as well as / along with' matches the FIRST subject; 'the number of' takes Singular" },
+      { name: "Pronoun Sequence (2-3-1 vs 1-2-3)", important: false, eq: "\\text{Positive Act: } (2, 3, 1)\\;\\text{You, He, and I} \\quad | \\quad \\text{Fault/Blame: } (1, 2, 3)\\;\\text{I, You, and He}", tip: "After prepositions like 'between / except', always use Objective Case (you and me)" },
+      { name: "Correlative & Latin Comparative Rules", important: true, eq: "\\text{Hardly...when} \\quad | \\quad \\text{No sooner...than} \\quad | \\quad \\text{Senior/Inferior/Prefer} + \\text{to}", tip: "Never use 'than' with prefer/superior, and never add 'not' inside an Unless clause" },
+      { name: "Uncountable Nouns & Modifier Fixes", important: false, eq: "\\text{No plural -s: Advice, Information, Luggage, Evidence} \\quad | \\quad \\text{Parallelism & Non-Dangling}", tip: "Subject right after a leading '-ing' participle phrase must be the actual doer" }
+    ],
+    2: [
+      { name: "Core Latin Legal Maxims", important: true, eq: "\\text{Ab initio (From start)} \\;|\\; \\text{Bona fide (Good faith)} \\;|\\; \\text{Prima facie (At first sight)}", tip: "Contrast Mala fide (bad faith) and Ultra vires (beyond legal power)" },
+      { name: "Court Doctrine Phrases", important: true, eq: "\\text{Sub judice (Under trial)} \\;|\\; \\text{Suo motu (On own motion)} \\;|\\; \\text{Locus standi (Right to sue)}", tip: "Caveat emptor = Let the buyer beware; Habeas corpus = Produce the detained person" },
+      { name: "High-Yield Legal Substitutes", important: true, eq: "\\text{Perjury (False oath)} \\;|\\; \\text{Affidavit (Sworn statement)} \\;|\\; \\text{Amnesty / Extradition / Plaintiff}", tip: "Ratio decidendi = binding legal rule of judgment; Obiter dicta = non-binding remark" },
+      { name: "Homophones vs Homonyms", important: true, eq: "\\text{Homophone: Same Sound (Cite/Site/Sight)} \\quad \\text{vs} \\quad \\text{Homonym: Same Form + Sound (Suit/Fine/Bar)}", tip: "Council = committee, Counsel = advocate/advice; Waive = drop claim, Wave = gesture" },
+      { name: "Words Often Confused Pairs", important: false, eq: "\\text{Affect (V) vs Effect (N)} \\;|\\; \\text{Advise (V) vs Advice (N)} \\;|\\; \\text{Judicial vs Judicious}", tip: "Stationary = motionless; Stationery = paper & Envelopes; Persecute vs Prosecute" }
+    ],
+    3: [
+      { name: "4 Principles of Paragraph Writing", important: true, eq: "\\text{Paragraph} = \\text{Topic Sentence} + \\text{Unity} + \\text{Coherence (Transitions)} + \\text{Order \\& Variety}", tip: "Organize logically using Chronological, Spatial, or Climactic order" },
+      { name: "9-Part Full-Block Official Letter", important: true, eq: "\\text{Sender} \\rightarrow \\text{Date} \\rightarrow \\text{Receiver} \\rightarrow \\text{Subject} \\rightarrow \\text{Salutation} \\rightarrow \\text{Body} \\rightarrow \\text{Close} \\rightarrow \\text{Sign} \\rightarrow \\text{Encl}", tip: "Flush-left open punctuation; use 'Yours faithfully' (unnamed) or 'Yours sincerely' (named)" },
+      { name: "Professional E-Mail Protocol", important: true, eq: "\\text{Clear Subject} + \\text{To / Cc (Visible) / Bcc (Hidden)} + \\text{Concise 80-150 Words} + \\text{PDF Mention}", tip: "Avoid ALL CAPS, SMS slang (pls/thx), vague subjects, and apostrophe in 'Yours'" }
+    ],
+    4: [
+      { name: "Active Reading Strategy Matrix", important: true, eq: "\\text{Skimming (Gist/Title)} + \\text{Scanning (Exact Facts)} + \\text{Intensive (Inference \\& Tone)}", tip: "Preview questions first (30s); match exact Part of Speech in Vocabulary questions" },
+      { name: "Précis Word Count & Voice Formula", important: true, eq: "\\text{Précis Length} = \\frac{N}{3} \\;(\\pm 5 \\text{ words}) \\quad | \\quad \\text{Title} + \\text{1 Paragraph} + \\text{3rd Person} + \\text{Past Indirect}", tip: "Cut examples, anecdotes, quotes & personal views; write strictly in your own words" }
+    ]
   }
 };
 
-export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isAIML, isPython }) {
+export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isBCAENG, isAIML, isPython }) {
   if (isBCAC) return 'bcac';
   if (isBCACF) return 'bcacf';
   if (isBCADE) return 'bcade';
   if (isBCAIT) return 'bcait';
+  if (isBCAENG) return 'bcaeng';
   if (isMath1) return 'math1';
   if (isBEEE) return 'beee';
   if (isPhysics) return 'physics';

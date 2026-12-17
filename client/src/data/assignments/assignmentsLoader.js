@@ -11,6 +11,7 @@ import { bcaCUnitsData, bcaCSubjectDetails } from '../bcaCNotesData';
 import { bcaCFUnitsData, bcaCFSubjectDetails } from '../bcaCFNotesData';
 import { bcaDEUnitsData, bcaDESubjectDetails } from '../bcaDENotesData';
 import { bcaITUnitsData, bcaITSubjectDetails } from '../bcaITNotesData';
+import { bcaEngUnitsData, bcaEngSubjectDetails } from '../bcaEngNotesData';
 
 export const ASSIGNMENT_SUBJECTS = [
   {
@@ -120,6 +121,15 @@ export const ASSIGNMENT_SUBJECTS = [
     name: bcaITSubjectDetails.name,
     shortName: 'Introduction to IT (BCA)',
     units: bcaITUnitsData
+  },
+  {
+    key: 'bcaEng',
+    program: 'BCA',
+    id: bcaEngSubjectDetails.id,
+    code: bcaEngSubjectDetails.code,
+    name: bcaEngSubjectDetails.name,
+    shortName: 'English (BCA)',
+    units: bcaEngUnitsData
   }
 ];
 
@@ -134,6 +144,7 @@ export function resolveAssignmentSubjectKey(subjectContext) {
   if (id === 'sub-bca-cf' || code === 'BCA-C102' || name.includes('computer fundamental') || name.includes('ms office')) return 'bcaCF';
   if (id === 'sub-bca-de' || code === 'BCA-C103' || name.includes('digital electronics')) return 'bcaDE';
   if (id === 'sub-bca-it' || code === 'BCA-C104' || name.includes('information technology')) return 'bcaIT';
+  if (id === 'sub-bca-eng' || code === 'BCA-C105' || name === 'english') return 'bcaEng';
   if (id === 'sub-m1' || code === 'BMAT-001' || name.includes('math')) return 'math1';
   if (id === 'sub-ee1' || code === 'BELE-001' || name.includes('beee') || name.includes('electrical')) return 'beee';
   if (id === 'sub-c1' || code === 'BCSE-008' || name.includes('using c')) return 'c';
@@ -161,6 +172,7 @@ export async function loadSubjectAssignments(subjectKey) {
     case 'bcaCF': mod = await import('./bcaCFAssignments.js'); break;
     case 'bcaDE': mod = await import('./bcaDEAssignments.js'); break;
     case 'bcaIT': mod = await import('./bcaITAssignments.js'); break;
+    case 'bcaEng': mod = await import('./bcaEngAssignments.js'); break;
     default: mod = await import('./math1Assignments.js'); break;
   }
   const data = mod?.default || {};

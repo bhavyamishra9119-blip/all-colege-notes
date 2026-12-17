@@ -1956,5 +1956,96 @@ export const comprehensiveLabManuals = [
         "a": "A Firewall is a preventive barrier allowing or blocking connections by IP, port, and TCP state. An IDS is a detective monitor inspecting deep payloads and host logs for signatures or anomalies inside allowed ports (such as SQLi on Port 443) and alerting administrators."
       }
     ]
+  },
+  {
+    "id": "lab-bca-eng",
+    "program": "BCA",
+    "subjectId": "sub-bca-eng",
+    "subjectCode": "BCA-C105",
+    "subjectName": "English (Communication, Editing & Composition Lab)",
+    "semester": "Semester 1",
+    "totalExperiments": 6,
+    "experiments": [
+      {
+        "expNo": 1,
+        "title": "Parts of Speech Tagging & Context-Shift Drill",
+        "aim": "Tag every word in legal/academic sentences accurately and prove how identical words (`fast, round, fine, bank`) shift part of speech based on syntax.",
+        "steps": [
+          "Inspect determiners (`a, the`), verb auxiliaries, and prepositional objects before classifying any word.",
+          "Construct 4 distinct sentences using `round` as Noun, Adjective, Preposition, and Adverb.",
+          "Verify transitive vs linking verbs so sensory verbs take adjectives (`tastes sweet`, not `sweetly`)."
+        ],
+        "expectedOutcome": "100% accuracy identifying word roles and preventing adjective/adverb confusion in editing exercises."
+      },
+      {
+        "expNo": 2,
+        "title": "6-Point Syntax Editing & Proofreading Activity",
+        "aim": "Detect and eliminate Subject-Verb Concord errors, Uncountable plurals, Dangling Participles, Faulty Parallelism, and Wrong Prepositions in multi-line drafts.",
+        "steps": [
+          "Scan every line for Subject-Verb agreement (`Neither...nor`, `as well as`, `the number of`).",
+          "Delete false plural `-s` on `advice, information, luggage, evidence` and remove redundant prepositions (`discuss`, `investigate`).",
+          "Align non-finite modifiers so the grammatical subject after the introductory phrase matches the doer."
+        ],
+        "expectedOutcome": "Students produce error-free multi-sentence prose passing university editing diagnostics."
+      },
+      {
+        "expNo": 3,
+        "title": "Legal Idioms, Latin Maxims & Homophone Verification Lab",
+        "aim": "Apply 10 foundational legal phrases (`ab initio, bona fide, prima facie, sub judice, ultra vires, suo motu, caveat emptor`) and eliminate homophone/paronym confusion.",
+        "steps": [
+          "Replace verbose descriptions with 1-word substitutes (`perjury, affidavit, plaintiff, extradition`).",
+          "Contrast `Affect/Effect`, `Advise/Advice`, `Judicial/Judicious`, `Cite/Site/Sight`, `Council/Counsel`, and `Waive/Wave` in paired sentences.",
+          "Identify split legal vs general senses of homonyms (`suit, court, sentence, fine, bar`)."
+        ],
+        "expectedOutcome": "Clear mastery of legal vocabulary and elimination of sound-alike spelling slips in official drafts."
+      },
+      {
+        "expNo": 4,
+        "title": "Cohesive Paragraph Construction (Expository & Argumentative)",
+        "aim": "Draft a unified 120-word paragraph around a sharp Topic Sentence using transition markers and varied sentence rhythms.",
+        "steps": [
+          "Draft a 1-line Topic Sentence stating topic plus controlling stance.",
+          "Develop 3–4 supporting sentences linked with `furthermore, however, consequently`.",
+          "Prune any off-topic trivia violating Unity and end with a tight synthesis line."
+        ],
+        "expectedOutcome": "Structured paragraphs exhibiting seamless Unity, Coherence, Logical Order, and Sentence Variety."
+      },
+      {
+        "expNo": 5,
+        "title": "Full-Block Official Letter & Professional E-Mail Drafting",
+        "aim": "Produce a clean 9-part Full-Block Official Application and a corporate E-Mail complete with `To/Cc/Bcc`, crisp Subject, bullets, and PDF attachment reference.",
+        "steps": [
+          "Align all 9 letter blocks flush-left with open punctuation and choose `Yours faithfully` vs `Yours sincerely` accurately.",
+          "Compose a scannable e-mail (< 150 words) removing SMS slang and referencing named PDF attachments.",
+          "Verify Bcc is reserved for hidden bulk copies so recipient addresses remain private."
+        ],
+        "expectedOutcome": "Industry-ready applications, civic complaints, and internship e-mails."
+      },
+      {
+        "expNo": 6,
+        "title": "Reading Comprehension & One-Third Précis Compression Lab",
+        "aim": "Extract main ideas, infer tone, solve contextual vocabulary items, and compress a 120-word passage into a ~40-word single-paragraph Précis.",
+        "steps": [
+          "Preview comprehension questions first, then skim for central theme and scan for exact evidence.",
+          "Prune examples, quotes, and statistics from the source text and draft the Précis in 3rd-person past tense.",
+          "Add a concise non-sentence Title and verify exact `N/3 (±5)` word count at the bottom."
+        ],
+        "expectedOutcome": "Accurate paraphrase-based comprehension answers and tight 1/3rd Précis summaries."
+      }
+    ],
+    "vivaQuestions": [
+      {
+        "q": "When should you use 'Yours faithfully' vs 'Yours sincerely'?",
+        "a": "Use 'Yours faithfully' when the salutation does not include the recipient's name (Sir/Madam), and 'Yours sincerely' when addressing them by name (Dear Dr. Sharma). Never put an apostrophe in 'Yours'."
+      },
+      {
+        "q": "What is the exact difference between Homophones and Homonyms?",
+        "a": "Homophones share only pronunciation while differing in spelling and meaning (cite/site/sight, waive/wave). Homonyms share both identical spelling AND identical pronunciation while carrying unrelated meanings (suit, court, fine, bank)."
+      },
+      {
+        "q": "What are the two mandatory structural rules for writing a Précis?",
+        "a": "Keep the length strictly around one-third (N/3) of the original word count with a suitable Title, and write it as ONE cohesive paragraph in your own words using third-person indirect speech without examples or personal opinions."
+      }
+    ]
   }
 ];
