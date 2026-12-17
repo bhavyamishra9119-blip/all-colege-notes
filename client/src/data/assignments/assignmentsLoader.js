@@ -9,6 +9,7 @@ import { pythonUnitsData, pythonSubjectDetails } from '../pythonNotesData';
 import { dsaUnitsData, dsaSubjectDetails } from '../dsaNotesData';
 import { bcaCUnitsData, bcaCSubjectDetails } from '../bcaCNotesData';
 import { bcaCFUnitsData, bcaCFSubjectDetails } from '../bcaCFNotesData';
+import { bcaDEUnitsData, bcaDESubjectDetails } from '../bcaDENotesData';
 
 export const ASSIGNMENT_SUBJECTS = [
   {
@@ -100,6 +101,15 @@ export const ASSIGNMENT_SUBJECTS = [
     name: bcaCFSubjectDetails.name,
     shortName: 'Computer Fundamentals & MS Office (BCA)',
     units: bcaCFUnitsData
+  },
+  {
+    key: 'bcaDE',
+    program: 'BCA',
+    id: bcaDESubjectDetails.id,
+    code: bcaDESubjectDetails.code,
+    name: bcaDESubjectDetails.name,
+    shortName: 'Digital Electronics (BCA)',
+    units: bcaDEUnitsData
   }
 ];
 
@@ -112,6 +122,7 @@ export function resolveAssignmentSubjectKey(subjectContext) {
   const name = (subjectContext.name || '').toLowerCase();
   if (id === 'sub-bca-c' || code === 'BCA-C101' || (subjectContext.program === 'BCA' && name.includes('using c'))) return 'bcaC';
   if (id === 'sub-bca-cf' || code === 'BCA-C102' || name.includes('computer fundamental') || name.includes('ms office')) return 'bcaCF';
+  if (id === 'sub-bca-de' || code === 'BCA-C103' || name.includes('digital electronics')) return 'bcaDE';
   if (id === 'sub-m1' || code === 'BMAT-001' || name.includes('math')) return 'math1';
   if (id === 'sub-ee1' || code === 'BELE-001' || name.includes('beee') || name.includes('electrical')) return 'beee';
   if (id === 'sub-c1' || code === 'BCSE-008' || name.includes('using c')) return 'c';
@@ -137,6 +148,7 @@ export async function loadSubjectAssignments(subjectKey) {
     case 'dsa': mod = await import('./dsaAssignments.js'); break;
     case 'bcaC': mod = await import('./bcaCAssignments.js'); break;
     case 'bcaCF': mod = await import('./bcaCFAssignments.js'); break;
+    case 'bcaDE': mod = await import('./bcaDEAssignments.js'); break;
     default: mod = await import('./math1Assignments.js'); break;
   }
   const data = mod?.default || {};

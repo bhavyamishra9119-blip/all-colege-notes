@@ -3780,6 +3780,318 @@ export const expectedQuestionPapers = [
         }
       ]
     }
+  },
+
+  // =========================================================================
+  // 12. BCA-C103: Digital Electronics (BCA Semester 1)
+  // =========================================================================
+  {
+    id: 'qp-bca-de',
+    program: 'BCA',
+    code: 'BCA-C103',
+    subject: 'Digital Electronics',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    course: 'BCA (Bachelor of Computer Applications)',
+    university: 'University End-Semester BCA Curriculum',
+    timeAllowed: '3 Hours',
+    maxMarks: 60,
+    passingMarks: 24,
+    probability: '97% High-Yield BCA Match',
+    instructions: [
+      'Question No. 1 in Section A is COMPULSORY and carries 20 marks (10 x 2 Marks).',
+      'Attempt FOUR questions from Section B, selecting ONE question from each Unit (10 Marks each).',
+      'Show Gray-code K-Map labeling (00, 01, 11, 10), neat logic gate symbols, and complete Truth / State Tables.',
+      'Mention Active-Low CLR\' reset equations cleanly in MOD-N counter design questions.'
+    ],
+    sectionA: {
+      title: 'SECTION A (COMPULSORY)',
+      marks: 20,
+      note: 'Answer ALL ten short questions. Each question carries 2 marks.',
+      questions: [
+        {
+          qNum: 'Q1 (a)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Encode decimal `47₁₀` in **8421 BCD** and **Excess-3 (X-3)** code.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **8421 BCD:** `4`=`0100`, `7`=`0111` $\\implies$ **`0100 0111`**.\n2. **Excess-3 (`+3` to digits):** `4+3=7` (`0111`), `7+3=10` (`1010`) $\\implies$ **`0111 1010`**.',
+          keyMarkingPoints: ['1 Mark per code representation']
+        },
+        {
+          qNum: 'Q1 (b)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Convert binary `10110₂` to **Gray Code** and state why Gray code prevents encoder glitches.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **Gray Code:** $G_4=1, G_3=1\\oplus0=1, G_2=0\\oplus1=1, G_1=1\\oplus1=0, G_0=1\\oplus0=1 \\implies$ **`11101_G`**.\n2. Consecutive Gray steps flip **only 1 bit** (unit-distance), preventing multi-bit transition errors.',
+          keyMarkingPoints: ['1 Mark exact Gray bits', '1 Mark unit-distance reason']
+        },
+        {
+          qNum: 'Q1 (c)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'State **De Morgan\'s Two Theorems** and write the **Dual** of $A + AB = A$.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **De Morgan:** $\\overline{A+B} = \\overline{A}\\cdot\\overline{B}$ and $\\overline{AB} = \\overline{A}+\\overline{B}$.\n2. **Dual (swap `+ ↔ ·`):** $A(A + B) = A$.',
+          keyMarkingPoints: ['1 Mark both equations', '1 Mark exact dual']
+        },
+        {
+          qNum: 'Q1 (d)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'Why are **NAND** and **NOR** called **Universal Gates**? Write gate equations for **Half Subtractor**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. Any basic/derived logic function (`NOT`, `AND`, `OR`, `XOR`) can be implemented solely using NANDs or solely using NORs.\n2. **Half Subtractor:** Difference $D = A \\oplus B$, Borrow $B_{\\text{out}} = \\overline{A}B$.',
+          keyMarkingPoints: ['1 Mark universality definition', '1 Mark Half Subtractor equations']
+        },
+        {
+          qNum: 'Q1 (e)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'Write **Minterm $m_6$** and **Maxterm $M_6$** for variables $(A, B, C)$.',
+          expectedFrequency: 'High',
+          modelAnswer: '`6 = 110₂`: Minterm $m_6$ (`1` normal, `0` bar) = **$AB\\overline{C}$**; Maxterm $M_6$ (`0` normal, `1` bar) = **$\\overline{A} + \\overline{B} + C$**.',
+          keyMarkingPoints: ['1 Mark each']
+        },
+        {
+          qNum: 'Q1 (f)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Define **Multiplexer** vs **De-Multiplexer** and state pin counts of a **BCD-to-Decimal Decoder**.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **MUX (`2ⁿ:1`):** Selects 1 of $2^n$ inputs onto 1 output; **DEMUX (`1:2ⁿ`):** Distributes 1 input across $2^n$ outputs.\n2. **BCD-to-Decimal (`7442`):** **4 BCD inputs** $\\to$ **10 decimal outputs (`0–9`)**.',
+          keyMarkingPoints: ['1 Mark MUX vs DEMUX', '1 Mark 4->10 pins']
+        },
+        {
+          qNum: 'Q1 (g)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Define **Fan-Out** and **Speed–Power Product (Figure of Merit)** of digital ICs.',
+          expectedFrequency: 'Medium',
+          modelAnswer: '1. **Fan-Out:** Maximum identical gate loads driven cleanly by 1 output (`~10` TTL, `50+` CMOS).\n2. **SPP:** Propagation delay $\\times$ Power dissipation ($t_p \\times P_D$ in **pJ** — smaller is better).',
+          keyMarkingPoints: ['1 Mark per IC parameter']
+        },
+        {
+          qNum: 'Q1 (h)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Compare a **Latch** vs a **Flip-Flop** and write the **JK Characteristic Equation**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **Latch:** Level-triggered (tracks inputs whenever Enable=1); **Flip-Flop:** Edge-triggered (updates strictly on clock `↑`/`↓` edge).\n2. **JK Eq:** $Q_{n+1} = J\\overline{Q_n} + \\overline{K}Q_n$.',
+          keyMarkingPoints: ['Level vs Edge + exact JK equation']
+        },
+        {
+          qNum: 'Q1 (i)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'How many clock pulses load and retrieve an **8-bit byte** in **SISO** vs **PIPO** shift registers?',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **SISO:** $n + (n-1) = 8 + 7 = \\mathbf{15\\text{ clock pulses}}$.\n2. **PIPO:** **1 clock pulse** (fastest parallel transfer).',
+          keyMarkingPoints: ['15 vs 1 clocks']
+        },
+        {
+          qNum: 'Q1 (j)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Compare **Ring Counter** vs **Johnson Counter** modulus for **4 Flip-Flops**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **Ring Counter ($Q_{\\text{last}} \\to D_0$):** **MOD-4** (`4` states, seed `1000`).\n2. **Johnson Counter ($\\overline{Q_{\\text{last}}} \\to D_0$):** **MOD-8** (`8` states, self-starts from `0000`).',
+          keyMarkingPoints: ['MOD-4 vs MOD-8 with feedback difference']
+        }
+      ]
+    },
+    sectionB: {
+      title: 'SECTION B (ATTEMPT ONE QUESTION PER UNIT)',
+      marks: 40,
+      units: [
+        {
+          unitNum: 1,
+          unitTitle: 'UNIT I: Number Systems, Computer Arithmetic & Boolean Algebra',
+          questions: [
+            {
+              qNum: 'Q2',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Convert $(59.625)_{10}$ into **Binary**, **Octal**, and **Hexadecimal**, and divide $110101_2 \\div 101_2$.',
+                  solution: '1. Integer `59` = `111011₂`; Fraction `.625` = `.101₂` $\\implies$ **`111011.101₂`**.\n2. Octal (3-bit groups `111 011 . 101`) = **`73.5₈`**; Hex (4-bit groups `0011 1011 . 1010`) = **`3B.A₁₆`**.\n3. Binary Division `110101 ÷ 101`: Quotient = **`1010₂` (10)**, Remainder = **`11₂` (3)**.',
+                  markingScheme: '3 Marks conversions | 2 Marks division steps'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Subtract using **2\'s Complement**: (i) `11010₂ - 10011₂`, and (ii) `01010₂ - 10101₂`. Also compute `245 - 618` using **9\'s Complement**.',
+                  solution: '1. (i) `11010 + 01101 = 1 00111` (Discard carry) = **`+00111₂` (+7)**.\n2. (ii) `01010 + 01011 = 10101` (Carry=0 $\\to$ Negate) = **`-01011₂` (-11)**.\n3. 9\'s Comp: `245 + 381 = 626` (No carry) $\\to -(999-626) =$ **`-373`**.',
+                  markingScheme: '3 Marks binary 2s comp | 2 Marks decimal 9s comp'
+                }
+              ]
+            },
+            {
+              qNum: 'Q3 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Compare **8421 BCD, Excess-3, Gray, ASCII, and EBCDIC** codes, showing the self-complementing property of Excess-3.',
+                  solution: '1. 8421 BCD (weighted), X-3 (`BCD+3`, unweighted & self-complementing: `2 -> 0101` is 1\'s comp of `7 -> 1010`), Gray (unit-distance), ASCII (7b/8b PC), EBCDIC (8b IBM mainframe).',
+                  markingScheme: '1 Mark per code explanation + X-3 proof'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Prove **Consensus Theorem** $AB + \\overline{A}C + BC = AB + \\overline{A}C$ and simplify $F = AB + A(B+C) + B(B+C)$.',
+                  solution: '1. Consensus: replace $BC$ with $(A+\\overline{A})BC$ and factor $AB(1+C) + \\overline{A}C(1+B) = AB + \\overline{A}C$.\n2. Simplify $F$: $AB + AB + AC + B + BC = AB + AC + B = \\mathbf{B + AC}$.',
+                  markingScheme: '2.5 Marks proof | 2.5 Marks algebraic reduction'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 2,
+          unitTitle: 'UNIT II: Logic Gates, Arithmetic Circuits & K-Maps',
+          questions: [
+            {
+              qNum: 'Q4',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Design a **Full Adder** ($S, C_{\\text{out}}$) using **two Half Adders + one OR gate** with complete 8-row Truth Table.',
+                  solution: '1. Truth Table for $A, B, C_{\\text{in}} \\implies S = \\sum m(1,2,4,7)$, $C_{\\text{out}} = \\sum m(3,5,6,7)$.\n2. Wire HA1($A,B$) $\\to S_1=A\\oplus B, C_1=AB$; HA2($S_1, C_{\\text{in}}$) $\\to S=A\\oplus B\\oplus C_{\\text{in}}, C_2=(A\\oplus B)C_{\\text{in}}$; OR($C_1,C_2$) $\\to C_{\\text{out}}$.',
+                  markingScheme: '2 Marks truth table | 3 Marks algebra & HA1+HA2+OR block diagram'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Minimize $F(A, B, C, D) = \\sum m(1, 3, 5, 7, 9) + \\sum d(6, 12, 13)$ using a **4-Variable K-Map**.',
+                  solution: '1. Plot 1s at `1,3,5,7,9` and Don\'t Cares at `6,12,13` in Gray order (`00, 01, 11, 10`).\n2. Quad `(1,3,5,7)` $\\implies \\overline{A}D$.\n3. Quad `(1,5,13×,9)` $\\implies \\overline{C}D$.\n4. Answer: $F = \\mathbf{\\overline{A}D + \\overline{C}D}$.',
+                  markingScheme: '2 Marks correct K-map grid | 3 Marks optimal loops & SOP'
+                }
+              ]
+            },
+            {
+              qNum: 'Q5 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Realize **NOT, AND, OR, and XOR** using **only NAND gates**, showing Boolean De Morgan steps.',
+                  solution: '1. NOT (1 NAND), AND (2 NANDs), OR (3 NANDs), XOR (4 NANDs: $G_1=\\overline{AB}$, $G_2=\\overline{A\\cdot G_1}$, $G_3=\\overline{B\\cdot G_1}$, $Y=\\overline{G_2 G_3} = A\\oplus B$).',
+                  markingScheme: '1 Mark NOT/AND/OR | 2 Marks 4-NAND XOR derivation'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Obtain minimum **POS expression** for $F(A, B, C, D) = \\prod M(0, 1, 4, 5, 10, 11, 14, 15)$ and build a **Full Subtractor** difference/borrow equation.',
+                  solution: '1. K-Map looping 0s: Quad `(0,1,4,5)` gives $(A+C)$; Quad `(10,11,14,15)` gives $(\\overline{A}+\\overline{C}) \\implies F = (A+C)(\\overline{A}+\\overline{C})$.\n2. Full Subtractor: $D = A \\oplus B \\oplus B_{\\text{in}}$, $B_{\\text{out}} = \\overline{A}B + B_{\\text{in}}\\overline{(A\\oplus B)}$.',
+                  markingScheme: '3 Marks POS K-Map | 2 Marks Full Subtractor equations'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 3,
+          unitTitle: 'UNIT III: Combinational Circuits, IC Specs & Flip-Flops',
+          questions: [
+            {
+              qNum: 'Q6',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Implement $F(A, B, C) = \\sum m(1, 3, 5, 6)$ using a **4:1 Multiplexer** and design a **Decimal-to-BCD (`10-to-4`) Encoder**.',
+                  solution: '1. With $S_1=A, S_0=B$: $I_0 = C$, $I_1 = C$, $I_2 = C$, $I_3 = \\overline{C}$.\n2. Decimal-to-BCD OR equations: $Y_3=D_8+D_9$, $Y_2=D_4+D_5+D_6+D_7$, $Y_1=D_2+D_3+D_6+D_7$, $Y_0=D_1+D_3+D_5+D_7+D_9$.',
+                  markingScheme: '2.5 Marks 4:1 MUX mapping | 2.5 Marks Encoder OR equations'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain **Race-Around Condition** in level-triggered **JK Flip-Flops** and how **JK Master-Slave** fixes it cleanly.',
+                  solution: '1. When $J=K=1$ and clock $T_{\\text{on}} > t_p$, $Q$ toggles repeatedly inside one pulse (**Race-Around**).\n2. Master–Slave uses **Master (`CLK=1`)** and **Slave (`CLK\'=0`)** isolated by an inverter, forcing exactly **one output transition per clock cycle** on falling edge.',
+                  markingScheme: '2 Marks Race-Around physics | 3 Marks Master-Slave two-phase fix'
+                }
+              ]
+            },
+            {
+              qNum: 'Q7 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Explain **Digital IC Characteristics** (Fan-In, Fan-Out, Noise Margin, Propagation Delay, SPP) and compute SPP for $t_p = 8\\text{ ns}, P_D = 2.5\\text{ mW}$.',
+                  solution: '1. Define Fan-In, Fan-Out, $N_{MH}=V_{OH}-V_{IH}$, $t_p=(t_{PHL}+t_{PLH})/2$, CMOS vs TTL.\n2. $\\text{SPP} = 8\\text{ ns} \\times 2.5\\text{ mW} = \\mathbf{20\\text{ pJ}}$.',
+                  markingScheme: '3 Marks definitions | 2 Marks 20 pJ calculation'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Compare **RS Latch, D Flip-Flop, and T Flip-Flop** with truth tables, and find Frequency & Duty Cycle when $T_{\\text{on}}=15\\text{ ns}, T_{\\text{off}}=35\\text{ ns}$.',
+                  solution: '1. RS Latch (`1,1` invalid) vs D ($Q^+=D$) vs T ($Q^+=T\\oplus Q$).\n2. $T = 50\\text{ ns}$, $f = 1/50\\text{ ns} = \\mathbf{20\\text{ MHz}}$, $\\text{Duty} = (15/50)\\times 100 = \\mathbf{30\\%}$.',
+                  markingScheme: '3 Marks FF comparison | 2 Marks Clock math'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 4,
+          unitTitle: 'UNIT IV: Shift Registers & Digital Counters',
+          questions: [
+            {
+              qNum: 'Q8',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Compare **SISO, SIPO, PISO, and PIPO Shift Registers** and trace `1011` loading into a 4-bit **SIPO** register.',
+                  solution: '1. Clocks ($n=4$): SISO `7`, SIPO `4`, PISO `4`, PIPO `1`.\n2. Trace `1011` LSB-first from `0000`: CLK1=`1000` $\\to$ CLK2=`1100` $\\to$ CLK3=`0110` $\\to$ CLK4=`1011`.',
+                  markingScheme: '2.5 Marks 4-type comparison | 2.5 Marks bit-shift trace'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Design a **MOD-10 (Decade / BCD) Ripple Counter** (`0000–1001`) using 4 JK Flip-Flops and Active-Low `CLR\'`.',
+                  solution: '1. Use 4 neg-edge JK FFs ($J=K=1$, $Q_i \\to CLK_{i+1}$).\n2. Invalid reset state $10_{10} = 1010_2$ has $Q_3=1, Q_1=1$.\n3. Connect $Q_3, Q_1$ to a 2-input **NAND gate** driving all 4 `CLR\'` pins.',
+                  markingScheme: '2 Marks 4-FF setup | 3 Marks NAND feedback detection of 1010'
+                }
+              ]
+            },
+            {
+              qNum: 'Q9 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Compare **Ring Counter** vs **Johnson Counter** for 4 Flip-Flops, writing complete state transition sequences of both.',
+                  solution: '1. **Ring ($Q_3 \\to D_0$, MOD-4):** `1000 → 0100 → 0010 → 0001 → 1000` (requires preset).\n2. **Johnson ($\\overline{Q_3} \\to D_0$, MOD-8):** `0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000`.',
+                  markingScheme: '2 Marks feedback difference | 3 Marks complete sequences'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Contrast **Asynchronous (Ripple)** vs **Synchronous Counters**, and write **Up/Down ($M$)** control gate equation.',
+                  solution: '1. Ripple clocks stage-by-stage (cumulative delay $n \\cdot t_p$, glitches); Synchronous drives all clocks simultaneously (1 FF delay, high speed).\n2. Up/Down neg-edge trigger equation: $CLK_1 = M\\cdot Q_0 + \\overline{M}\\cdot\\overline{Q_0}$.',
+                  markingScheme: '3 Marks Async vs Sync | 2 Marks Up/Down gate equation'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 ];
 

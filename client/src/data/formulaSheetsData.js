@@ -319,12 +319,40 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "PowerPoint Shortcuts, Master Slide & Views", important: true, eq: "\\text{Ctrl+M (New Slide)} \\;\\mid\\; \\text{F5 (Start Show)} \\;\\mid\\; \\text{Shift+F5 (Current Slide)}", tip: "Slide Master applies logo/fonts globally; Views: Normal, Slide Sorter, Notes, Reading, Slide Show" },
       { name: "AI Presentation Tools & Print Handouts", eq: "\\text{Copilot (Doc} \\to \\text{Slides)} \\;\\mid\\; \\text{Canva Magic Design} \\;\\mid\\; \\text{Speaker Coach (Pacing/Fillers)}", tip: "3 Slides per Page Handout prints lined note-taking space beside thumbnails" }
     ]
+  },
+
+  bcade: {
+    1: [
+      { name: "Number Codes & Binary ↔ Gray", important: true, eq: "G_n = B_n,\\; G_i = B_{i+1} \\oplus B_i \\quad\\mid\\quad \\text{Excess-3} = \\text{BCD} + 0011", tip: "8421 BCD uses 4 bits/digit (0–9); Gray differs by 1 bit per step; ASCII=7b, EBCDIC=8b IBM" },
+      { name: "Complement Subtraction Rules (A − B)", important: true, eq: "(r-1)\\text{'s: Add end carry } 1 \\;\\mid\\; r\\text{'s: Discard end carry } 1 \\;\\mid\\; \\text{Carry}=0 \\implies -\\text{Comp}(\\text{Sum})", tip: "2's Complement = 1's Comp + 1 (unique zero 0000); 10's = 9's + 1" },
+      { name: "Boolean Laws & Consensus Theorem", important: true, eq: "A + AB = A, \\quad A + \\overline{A}B = A + B, \\quad AB + \\overline{A}C + BC = AB + \\overline{A}C", tip: "Duality Principle swaps + ↔ · and 0 ↔ 1 without complementing literals" },
+      { name: "De Morgan's Two Theorems", important: true, eq: "\\overline{A + B} = \\overline{A} \\cdot \\overline{B}, \\qquad \\overline{A \\cdot B} = \\overline{A} + \\overline{B}", tip: "'Break the bar, flip the operator' — proves NAND & NOR universality" }
+    ],
+    2: [
+      { name: "Universal Gates (NAND & NOR Counts)", important: true, eq: "\\text{NOT (1)},\\; \\text{Same-Type (2)},\\; \\text{Opposite-Type (3)},\\; \\text{XOR (4 NANDs)}", tip: "XOR: A⊕B = A'B + AB' (1 when odd/different); XNOR: AB + A'B' (Equality)" },
+      { name: "Half/Full Adder & Subtractor Equations", important: true, eq: "\\text{HA: } S=A\\oplus B,\\; C=AB \\quad\\mid\\quad \\text{HS: } D=A\\oplus B,\\; B_{\\text{out}}=\\overline{A}B", tip: "Full Adder: S = A⊕B⊕Cin, Cout = AB + Cin(A⊕B); FS: Bout = A'B + Bin(A⊕B)'" },
+      { name: "Canonical SOP / POS & Minterm/Maxterm Bridge", important: true, eq: "\\overline{m_i} = M_i, \\qquad F = \\sum m(\\text{1-rows}) = \\prod M(\\text{0-rows})", tip: "Minterm writes normal for 1, bar for 0; Maxterm writes normal for 0, bar for 1" },
+      { name: "Karnaugh Map Reduction & Don't Cares", important: true, eq: "\\text{Pair (2)} \\to -1\\text{ var},\\; \\text{Quad (4)} \\to -2\\text{ vars},\\; \\text{Octet (8)} \\to -3\\text{ vars}", tip: "Gray order 00, 01, 11, 10; include Don't Cares (d) ONLY to form larger power-of-2 loops" }
+    ],
+    3: [
+      { name: "MUX, DEMUX, Decoder & Encoder Sizing", important: true, eq: "\\text{MUX: } 2^n \\to 1 \\text{ (n sel)} \\;\\mid\\; \\text{DEMUX: } 1 \\to 2^n \\;\\mid\\; \\text{BCD-Dec: } 4 \\to 10", tip: "4:1 MUX generates any 3-variable function cleanly; Priority Encoder resolves ties" },
+      { name: "Digital IC Characteristics & Figure of Merit", important: true, eq: "N_{MH} = V_{OH} - V_{IH}, \\quad N_{ML} = V_{IL} - V_{OL}, \\quad \\text{SPP} = t_p \\times P_D\\; (\\text{pJ})", tip: "CMOS beats TTL in lower static power (<0.01 mW), higher Fan-Out (50+), and Noise Margin" },
+      { name: "Flip-Flop Characteristic Equations", important: true, eq: "\\text{D: } Q^+=D \\;\\mid\\; \\text{T: } Q^+=T\\oplus Q \\;\\mid\\; \\text{JK: } Q^+=J\\overline{Q} + \\overline{K}Q", tip: "JK turns RS (1,1) invalid into Toggle; Master-Slave (CLK / CLK') eliminates Race-Around" },
+      { name: "Clock Waveforms & Timing", eq: "T = T_{\\text{on}} + T_{\\text{off}}, \\quad f = \\frac{1}{T}, \\quad \\text{Duty Cycle} = \\frac{T_{\\text{on}}}{T} \\times 100\\%", tip: "Latches are level-triggered; Flip-Flops are edge-triggered (respect t_su and t_h)" }
+    ],
+    4: [
+      { name: "4 Shift Register Modes & Clocks (n Bits)", important: true, eq: "\\text{SISO: } 2n-1 \\;\\mid\\; \\text{SIPO: } n \\;\\mid\\; \\text{PISO: } n \\;\\mid\\; \\text{PIPO: } 1\\text{ clock}", tip: "SISO acts as delay (n·T); Left shift multiplies by 2; Right shift divides by 2" },
+      { name: "MOD-N Counter & Ripple Max Frequency", important: true, eq: "2^n \\ge N, \\quad f_{\\text{out}} = \\frac{f_{\\text{clk}}}{N}, \\quad f_{\\max,\\text{ripple}} = \\frac{1}{n \\cdot t_p}", tip: "Wire 1-bits of state N into NAND → CLR' to reset Async MOD-N counter cleanly" },
+      { name: "Up/Down Ripple & Sync Clocking", important: true, eq: "\\text{Neg-Edge Up: } Q \\to \\text{CLK}, \\quad \\text{Down: } \\overline{Q} \\to \\text{CLK}, \\quad \\text{Up/Down: } MQ + \\overline{M}\\,\\overline{Q}", tip: "Synchronous counters clock all FFs together, avoiding cumulative ripple lag" },
+      { name: "Ring Counter vs Johnson Counter", important: true, eq: "\\text{Ring: } Q_{\\text{last}} \\to D_0 \\;(\\text{MOD-}n) \\;\\mid\\; \\text{Johnson: } \\overline{Q_{\\text{last}}} \\to D_0 \\;(\\text{MOD-}2n)", tip: "Johnson self-starts cleanly from 0000 and doubles states compared to Ring" }
+    ]
   }
 };
 
-export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isAIML, isPython }) {
+export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isAIML, isPython }) {
   if (isBCAC) return 'bcac';
   if (isBCACF) return 'bcacf';
+  if (isBCADE) return 'bcade';
   if (isMath1) return 'math1';
   if (isBEEE) return 'beee';
   if (isPhysics) return 'physics';

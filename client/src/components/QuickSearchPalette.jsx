@@ -17,7 +17,9 @@ const SUBJECT_ID_MAP = {
   'bca c': 'sub-bca-c',
   'bca-cf': 'sub-bca-cf',
   'computer fundamentals': 'sub-bca-cf',
-  'ms office': 'sub-bca-cf'
+  'ms office': 'sub-bca-cf',
+  'bca-de': 'sub-bca-de',
+  'digital electronics': 'sub-bca-de'
 };
 
 export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [], activeProgram = 'BTECH' }) {
@@ -108,7 +110,11 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
           { name: "Computer Block Diagram, Generations & Quantum/Neuromorphic", sub: "sub-bca-cf", unit: 1, kw: "generations block diagram alu cu sram dram cache hit ratio ssd drive onedrive copilot" },
           { name: "Input, Output & Optical Scanning (OCR, OMR, MICR, AI Projectors)", sub: "sub-bca-cf", unit: 2, kw: "touch screen resistive capacitive laser inkjet dot matrix plotter ocr omr micr rfid camera" },
           { name: "Windows, Office 365 & MS Word (Mail Merge, Macros, Grammarly)", sub: "sub-bca-cf", unit: 3, kw: "windows control panel recycle bin office 365 word mail merge macro grammarly shortcut" },
-          { name: "MS Excel ($A$1, SUM, IF, Validation, Charts) & PowerPoint + AI", sub: "sub-bca-cf", unit: 4, kw: "excel formula absolute reference freeze panes validation chart copilot powerpoint slide master action buttons speaker coach canva" }
+          { name: "MS Excel ($A$1, SUM, IF, Validation, Charts) & PowerPoint + AI", sub: "sub-bca-cf", unit: 4, kw: "excel formula absolute reference freeze panes validation chart copilot powerpoint slide master action buttons speaker coach canva" },
+          { name: "Number Systems, Gray/X-3/BCD, Complements & De Morgan", sub: "sub-bca-de", unit: 1, kw: "binary octal hex base conversion 8421 bcd excess-3 gray ascii ebcdic 1s 2s 9s 10s complement boolean de morgan" },
+          { name: "7 Logic Gates, Half/Full Adders/Subtractors & K-Maps (Don't Cares)", sub: "sub-bca-de", unit: 2, kw: "nand nor xor xnor universal gate half adder full adder half subtractor sop pos minterm maxterm k-map karnaugh don't care" },
+          { name: "MUX/DEMUX, BCD-Dec, IC Specs & Flip-Flops (RS, D, T, JK, M/S)", sub: "sub-bca-de", unit: 3, kw: "mux demux decoder encoder bcd decimal fan-in fan-out noise margin latch flip-flop jk master slave race around clock" },
+          { name: "Shift Registers (SISO/SIPO/PISO/PIPO) & Counters (MOD-N, Ring, Johnson)", sub: "sub-bca-de", unit: 4, kw: "shift register siso sipo piso pipo ripple asynchronous synchronous mod-n ring johnson up down counter" }
         ]
       : [
           { name: "Thevenin Equivalent Theorem (Vth, Rth)", sub: "sub-beee", unit: 1, kw: "thevenin vth rth open circuit terminal voltage" },

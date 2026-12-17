@@ -1899,6 +1899,152 @@ export const examRevisionNotes = [
         examinerTips: 'Mention exact shortcut keys: Ctrl+M (New Slide), F5 (Slide Show from start), Shift+F5 (Current slide).'
       }
     ]
+  },
+  {
+    id: 'rev-bca-de',
+    program: 'BCA',
+    code: 'BCA-C103',
+    subject: 'Digital Electronics (BCA)',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    category: 'BCA Core Electronics',
+    pageEstimate: '20 Pages BCA Fast-Track Master',
+    readTime: '35 Mins Cram',
+    examWeightage: '60 Theory + 40 Sessional',
+    pdfUrl: '#',
+    downloadName: 'BCA_C103_Digital_Electronics_Revision.pdf',
+    fileSize: '3.6 MB',
+    summary: 'Complete BCA 4-Unit Exam Revision: Number Systems, Conversions & Codes (8421, BCD, X-3, Gray, ASCII, EBCDIC), Base/Base-1 Complements & Binary Mult/Div, Boolean Laws & De Morgan; 7 Logic Gates, Half/Full Adder & Subtractor, SOP/POS & K-Maps with Don\'t Cares; MUX/DEMUX/Decoders/Encoders & IC Characteristics, RS/D/T/JK/Master-Slave Flip-Flops & Clocks; SISO/SIPO/PISO/PIPO Shift Registers & Ripple/Sync/MOD-N/Ring/Johnson/Up-Down Counters.',
+    highlights: [
+      'Unit I: Octal (3b) & Hex (4b) Grouping + Binary↔Gray + 1s/2s & 9s/10s Subtraction + De Morgan & Consensus Theorem',
+      'Unit II: NAND/NOR Universality + Half/Full Adder & Subtractor + Canonical SOP/POS + 4-Var K-Map with Don\'t Cares',
+      'Unit III: 4:1 MUX Function Synthesis + BCD-Dec Decoder & Dec-BCD Encoder + IC Fan-Out/SPP + JK Race-Around & Master-Slave Fix',
+      'Unit IV: SISO/SIPO/PISO/PIPO Clock Counts + Ripple vs Sync Delays + NAND Reset for MOD-6/10 + Ring (N) vs Johnson (2N)'
+    ],
+    examinerTips: 'Show every carry/borrow clearly in base arithmetic, keep K-Maps in 00-01-11-10 Gray order, specify Master (CLK=1) vs Slave (CLK=0) phases in JK Master-Slave, and clearly show the NAND -> CLR\' reset logic for MOD-N counters.',
+    units: [
+      {
+        unitNum: 1,
+        title: 'Number Systems, Complements & Boolean Algebra',
+        weightage: '15 Marks',
+        summary: 'Base conversions (2, 8, 10, 16), 8421 BCD / Excess-3 / Gray / ASCII / EBCDIC, r\'s & (r-1)\'s subtraction, Binary Mult/Div, Boolean laws & De Morgan.',
+        keyTheories: [
+          {
+            term: 'Codes & Complement Subtraction Summary',
+            definition: 'Unit-distance Gray codes, self-complementing Excess-3, and complement adder-subtractor arithmetic.',
+            bulletPoints: [
+              'Binary -> Gray: G_n = B_n, G_i = B_{i+1} XOR B_i; Excess-3 = 8421 BCD + 0011.',
+              '2\'s / 10\'s Comp: Carry 1 -> Discard Carry (+ result); Carry 0 -> Re-complement (- result).',
+              '1\'s / 9\'s Comp: Carry 1 -> Add End-Around Carry 1 (+ result); Carry 0 -> Re-complement (-).'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'De Morgan Laws', formula: '(A + B)\' = A\'B\'   |   (AB)\' = A\' + B\'', note: 'Break the line, flip the operator' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Subtract 10110 - 11001 using 5-bit 2\'s Complement and convert (10110)2 to Gray code.',
+            marks: '6 Marks',
+            solution: '1. 2\'s comp of 11001 = 00111.\n2. Sum: 10110 + 00111 = 11101 (Carry = 0 -> Negative!).\n3. Re-complement 11101: 00010 + 1 = -00011 (-3).\n4. Gray of 10110: G4=1, G3=1, G2=1, G1=0, G0=1 -> 11101_G.',
+            keyPoints: ['Verify Carry=0 triggers re-complement', 'Check MSB unchanged in Binary->Gray']
+          }
+        ],
+        examinerTips: 'Remember Duality swaps + <-> . and 0 <-> 1 without inverting variables!'
+      },
+      {
+        unitNum: 2,
+        title: 'Logic Gates, Arithmetic Circuits & K-Maps',
+        weightage: '15 Marks',
+        summary: 'All 7 logic gates, NAND/NOR universal synthesis, Half/Full Adders & Subtractors, SOP/POS canonical forms, and K-Maps with Don\'t Cares.',
+        keyTheories: [
+          {
+            term: 'Adders/Subtractors & K-Map Grouping Rules',
+            definition: 'Combinational arithmetic blocks and Gray-ordered Karnaugh reduction.',
+            bulletPoints: [
+              'Full Adder = 2 Half Adders + 1 OR: S = A XOR B XOR Cin, Cout = AB + Cin(A XOR B).',
+              'Full Subtractor = 2 Half Subtractors + 1 OR: Bout = A\'B + Bin(A XOR B)\'.',
+              'K-Map groups must be 1, 2, 4, 8, or 16; include Don\'t Cares (d) ONLY when forming bigger loops.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Canonical Minterm/Maxterm Bridge', formula: 'Sum m(1-rows)  =  Prod M(0-rows)', note: 'Missing indices switch SOP <-> POS cleanly' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Simplify F(A,B,C,D) = Sum m(1,3,7,11,15) + d(0,2,5) using a 4-var K-Map.',
+            marks: '6 Marks',
+            solution: '1. Loop row 00 quad (m0x, m1, m3, m2x) -> A\'B\'.\n2. Loop col 11 quad (m3, m7, m15, m11) -> CD.\n3. Final minimized SOP: F = A\'B\' + CD (ignore leftover d5).',
+            keyPoints: ['Gray order columns 00, 01, 11, 10', 'Skip unused Don\'t Cares']
+          }
+        ],
+        examinerTips: '4 two-input NAND gates build one XOR gate cleanly!'
+      },
+      {
+        unitNum: 3,
+        title: 'MUX, DEMUX, Decoders/Encoders, IC Specs & Flip-Flops',
+        weightage: '15 Marks',
+        summary: 'MUX, DEMUX, BCD-to-Decimal Decoder, Encoders, Decimal-to-BCD, IC Characteristics, RS Latch, RS/D/T/JK & Master-Slave FF, Clock Waveforms.',
+        keyTheories: [
+          {
+            term: 'Combinational Routers & Sequential Flip-Flops',
+            definition: 'Data selectors, code converters, digital IC limits, and synchronous memory elements.',
+            bulletPoints: [
+              '4:1 MUX uses 2 select lines to pass 1 of 4 inputs; implements any 3-variable function cleanly.',
+              'CMOS has ultra-low static power (<0.01 mW), higher Fan-Out (50+), and Noise Margin (~1.5V) vs TTL.',
+              'JK FF fixes RS (1,1) invalid state via Toggle; Master-Slave eliminates Race-Around on long HIGH clocks.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Clock Duty Cycle & IC SPP', formula: 'Duty = (Ton / T) * 100%,   SPP = tp * PD (pJ)', note: 'Lower Figure of Merit (SPP) = faster & more power-efficient IC' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'How does JK Master-Slave FF solve Race-Around when J=K=1?',
+            marks: '6 Marks',
+            solution: '1. Race-Around occurs when CLK stays HIGH longer than FF delay (T_on > tp), causing Q to toggle uncontrollably.\n2. Master (CLK=1) samples inputs while Slave (CLK\'=0) stays isolated.\n3. On falling edge (1 -> 0), Master locks and Slave transfers Q exactly once.',
+            keyPoints: ['Specify T_on > tp cause', 'Highlight Master-Slave inverted clock isolation']
+          }
+        ],
+        examinerTips: 'Remember Setup Time (before edge) and Hold Time (after edge) prevent metastability.'
+      },
+      {
+        unitNum: 4,
+        title: 'Shift Registers & Digital Counters',
+        weightage: '15 Marks',
+        summary: 'SISO, SIPO, PISO & PIPO Shift Registers; Asynchronous Ripple vs Synchronous, MOD-N design, Ring, Johnson, Up & Down Counters.',
+        keyTheories: [
+          {
+            term: 'Registers & Counters Key Facts',
+            definition: 'Multi-bit D-FF shift storage and sequential MOD-N state machines.',
+            bulletPoints: [
+              'SISO takes 2n-1 clocks; SIPO takes n; PISO takes n (1 load + n-1 shift); PIPO takes 1 clock.',
+              'MOD-N Ripple Counter uses n FFs (2^n >= N) + NAND gate on 1-bits of N tied to Active-Low CLR\'.',
+              'Ring Counter (Q -> D0) gives N states (needs 1000 seed); Johnson (Q\' -> D0) gives 2N states from 0000.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'MOD-N Frequency & Up/Down Gate', formula: 'f_out = f_clk / N   |   CLK_next = M*Q + M\'*Q\'', note: 'M=1 counts UP; M=0 counts DOWN (neg-edge FFs)' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Design the reset logic for a MOD-10 (BCD) Ripple Counter and compare Ring vs Johnson (4 FFs).',
+            marks: '8 Marks',
+            solution: '1. 10 = 1010 -> wire Q3 and Q1 to a NAND gate feeding all 4 CLR\' pins.\n2. Ring Counter (4 FFs): Q3 -> D0, MOD-4 (4 states: 1000->0100->0010->0001).\n3. Johnson Counter (4 FFs): Q3\' -> D0, MOD-8 (8 states self-starting from 0000).',
+            keyPoints: ['NAND only uses Q_i bits equal to 1 in state N', 'Double states in Johnson vs Ring']
+          }
+        ],
+        examinerTips: 'Note cumulative ripple delay n*tp limits Ripple Counter maximum frequency compared to Synchronous!'
+      }
+    ]
   }
 ];
 

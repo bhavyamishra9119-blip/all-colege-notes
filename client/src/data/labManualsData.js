@@ -1615,5 +1615,176 @@ export const comprehensiveLabManuals = [
         "a": "Delete moves local files into Recycle Bin (recoverable via Restore); Shift+Delete permanently bypasses Recycle Bin. Mail Merge combines a Main Document template with an external Data Source (like Excel) to batch-produce personalized documents."
       }
     ]
+  },
+  {
+    "id": "lab-bca-de",
+    "program": "BCA",
+    "code": "BCA-C103P",
+    "subject": "Digital Electronics Lab (BCA)",
+    "title": "BCA Digital Electronics Hardware & Simulation Manual",
+    "semester": "Semester 1",
+    "year": "1st Year",
+    "fileSize": "3.6 MB",
+    "branch": "BCA (Bachelor of Computer Applications)",
+    "university": "BCA Official Practical Curriculum",
+    "syllabusMatch": "100% BCA Units I-IV Syllabus Aligned",
+    "pdfUrl": "",
+    "totalExperiments": 10,
+    "experimentsCount": "10 Core Digital Logic Practicals",
+    "experiments": [
+      {
+        "expNo": 1,
+        "title": "Verification of 7 Logic Gates Truth Tables (AND, OR, NOT, NAND, NOR, XOR, XNOR) (Unit II)",
+        "objective": "Verify output truth tables for 7408 (AND), 7432 (OR), 7404 (NOT), 7400 (NAND), 7402 (NOR), and 7486 (XOR) ICs on a Digital Trainer Kit.",
+        "algorithm": [
+          "Step 1: Mount IC 7400/7408/7432/7486 on breadboard; wire Pin 14 to +5V VCC and Pin 7 to GND.",
+          "Step 2: Apply logic switches (0 = 0V, 1 = +5V) to input pins A, B.",
+          "Step 3: Observe output LED states across all 4 binary combinations (00, 01, 10, 11)."
+        ],
+        "code": "=== 74xx IC PIN REFERENCE (+5V VCC Pin 14, GND Pin 7) ===\n7408 (Quad 2-in AND)  : Y = A . B\n7432 (Quad 2-in OR)   : Y = A + B\n7404 (Hex Inverter)   : Y = A'\n7400 (Quad 2-in NAND) : Y = (A . B)'  [Universal]\n7402 (Quad 2-in NOR)  : Y = (A + B)'  [Universal]\n7486 (Quad 2-in XOR)  : Y = A ^ B",
+        "sampleInput": "(A, B) = (0,0), (0,1), (1,0), (1,1)",
+        "sampleOutput": "All 6 gate truth tables verified matching +5V LED outputs."
+      },
+      {
+        "expNo": 2,
+        "title": "Universal Gates: Implementing NOT, AND, OR & XOR using Only 7400 NAND ICs (Unit II)",
+        "objective": "Demonstrate NAND universality by building NOT (1 NAND), AND (2 NANDs), OR (3 NANDs), and XOR (4 NANDs) on a single 7400 IC.",
+        "algorithm": [
+          "Step 1: Tie pins of Gate 1 together for NOT(A).",
+          "Step 2: Cascade 2 NAND gates for AND(A, B).",
+          "Step 3: Invert inputs A & B first, then feed into 3rd NAND for OR(A, B).",
+          "Step 4: Wire 4 NAND gates (G1=(AB)', G2=(A.G1)', G3=(B.G1)', Y=(G2.G3)') to verify XOR."
+        ],
+        "code": "=== 4-NAND XOR WIRING EQUATIONS ===\nG1 = NAND(A, B)\nG2 = NAND(A, G1)\nG3 = NAND(B, G1)\nY  = NAND(G2, G3)  ==  A XOR B",
+        "sampleInput": "A=1, B=0 -> G1=1, G2=0, G3=1",
+        "sampleOutput": "Y = NAND(0, 1) = 1 (Matches XOR)."
+      },
+      {
+        "expNo": 3,
+        "title": "Design & Verification of Half Adder and Full Adder Circuits (Unit II)",
+        "objective": "Construct a Half Adder (7486 + 7408) and Full Adder (2 Half Adders + 7432 OR gate) and verify Sum and Carry LEDs.",
+        "algorithm": [
+          "Step 1: Wire HA1 outputs S1 = A ^ B (7486) and C1 = A . B (7408).",
+          "Step 2: Feed S1 and Cin into second XOR (7486) for Final Sum S.",
+          "Step 3: Feed C2 = S1 . Cin and C1 into 7432 OR gate for Carry-Out Cout."
+        ],
+        "code": "=== FULL ADDER EQUATIONS ===\nSum (S)     = A ^ B ^ Cin\nCarry (Cout)= (A . B) + (Cin . (A ^ B))",
+        "sampleInput": "(A, B, Cin) = (1, 1, 1)",
+        "sampleOutput": "Sum S = 1, Carry Cout = 1."
+      },
+      {
+        "expNo": 4,
+        "title": "Design & Verification of Half Subtractor and Full Subtractor Circuits (Unit II)",
+        "objective": "Build Half Subtractor and Full Subtractor using 7486 (XOR), 7404 (NOT), 7408 (AND), and 7432 (OR).",
+        "algorithm": [
+          "Step 1: Compute Diff D1 = A ^ B and Borrow B1 = A' . B using 7404 + 7408.",
+          "Step 2: Cascade HS2 with Bin: D = D1 ^ Bin, B2 = D1' . Bin.",
+          "Step 3: OR B1 + B2 via 7432 for final Borrow-Out Bout."
+        ],
+        "code": "=== FULL SUBTRACTOR EQUATIONS ===\nDiff (D)    = A ^ B ^ Bin\nBorrow(Bout)= (A' . B) + (Bin . (A ^ B)')",
+        "sampleInput": "(A, B, Bin) = (0, 1, 1)",
+        "sampleOutput": "Difference D = 0, Borrow Bout = 1."
+      },
+      {
+        "expNo": 5,
+        "title": "Binary-to-Gray & Gray-to-Binary Code Converter using 7486 XOR ICs (Unit I)",
+        "objective": "Verify 4-bit Binary-to-Gray and Gray-to-Binary conversions in hardware using XOR gates.",
+        "algorithm": [
+          "Step 1: Wire MSB G3 = B3 directly.",
+          "Step 2: Compute G2 = B3 ^ B2, G1 = B2 ^ B1, G0 = B1 ^ B0 using IC 7486.",
+          "Step 3: Verify unit-distance transitions from 0000 to 1111."
+        ],
+        "code": "=== 4-BIT BINARY -> GRAY LOGIC ===\nG3 = B3\nG2 = B3 ^ B2\nG1 = B2 ^ B1\nG0 = B1 ^ B0",
+        "sampleInput": "Binary B = 1011",
+        "sampleOutput": "Gray G = 1110 (3 XOR evaluations)."
+      },
+      {
+        "expNo": 6,
+        "title": "4:1 Multiplexer & 1:4 De-Multiplexer Verification (Unit III)",
+        "objective": "Implement 4:1 MUX and verify 3-variable function synthesis using select lines S1, S0.",
+        "algorithm": [
+          "Step 1: Connect inputs I0..I3 and Select switches S1, S0 on 4:1 MUX (IC 74153).",
+          "Step 2: Toggle S1, S0 across 00, 01, 10, 11 and observe matching I_k output on Y LED.",
+          "Step 3: Connect MUX Y output to 1:4 DEMUX Data pin and verify routed channel."
+        ],
+        "code": "=== 4:1 MUX EQUATION ===\nY = S1'S0'I0 + S1'S0 I1 + S1 S0'I2 + S1 S0 I3",
+        "sampleInput": "I = [1, 0, 1, 0], (S1, S0) = (1, 0)",
+        "sampleOutput": "Selected I2 = 1 routes cleanly to Y."
+      },
+      {
+        "expNo": 7,
+        "title": "BCD-to-Decimal Decoder (7442) & Priority Encoder Verification (Unit III)",
+        "objective": "Test a 4-to-10 BCD-to-Decimal Decoder and verify active output decoding for BCD inputs 0000 to 1001.",
+        "algorithm": [
+          "Step 1: Apply 4-bit BCD digits 0..9 onto inputs D, C, B, A of IC 7442.",
+          "Step 2: Confirm exactly one decimal output LED (0..9) activates per BCD digit.",
+          "Step 3: Test invalid BCD states 1010..1111 and confirm all 10 outputs remain OFF."
+        ],
+        "code": "=== BCD TO DECIMAL PIN TEST ===\nBCD 0101 (5) -> Output Pin Y5 Active\nBCD 1001 (9) -> Output Pin Y9 Active\nBCD 1011 (11)-> Invalid BCD (No Decimal Output)",
+        "sampleInput": "BCD 0111 (7)",
+        "sampleOutput": "Output LED 7 activates cleanly."
+      },
+      {
+        "expNo": 8,
+        "title": "RS Latch, D Flip-Flop & JK Master-Slave Flip-Flop Truth Verification (Unit III)",
+        "objective": "Verify Hold/Set/Reset/Toggle states using IC 7474 (D FF) and IC 7476 (JK Master-Slave FF).",
+        "algorithm": [
+          "Step 1: Test cross-coupled NOR RS Latch for Hold (0,0), Set (1,0), Reset (0,1).",
+          "Step 2: On IC 7476 JK Master-Slave FF, apply J=1, K=1 and pulse manual clock.",
+          "Step 3: Confirm clean single toggle per clock pulse with zero Race-Around."
+        ],
+        "code": "=== JK FLIP-FLOP TRUTH CHECK ===\nJ=0, K=0 -> Q_next = Q (Hold)\nJ=0, K=1 -> Q_next = 0 (Reset)\nJ=1, K=0 -> Q_next = 1 (Set)\nJ=1, K=1 -> Q_next = Q' (Single Master-Slave Toggle)",
+        "sampleInput": "J=1, K=1, Clock Pulse 1 -> 0",
+        "sampleOutput": "Output Q toggles cleanly once per falling edge."
+      },
+      {
+        "expNo": 9,
+        "title": "4-Bit SISO & SIPO Shift Register Verification using D Flip-Flops (Unit IV)",
+        "objective": "Shift serial binary bits 1-0-1-1 through 4 cascaded D Flip-Flops (7474 / 74164) and observe Q0..Q3 LEDs.",
+        "algorithm": [
+          "Step 1: Clear all 4 D Flip-Flops via CLR' = 0 -> then return CLR' = 1.",
+          "Step 2: Feed serial bit onto D_A and pulse common CLK 4 times for 1, 0, 1, 1.",
+          "Step 3: Record parallel LED states after every clock edge."
+        ],
+        "code": "=== 4-BIT SHIFT TRACE (In: 1, 0, 1, 1) ===\nInit : 0 0 0 0\nCLK1 : 1 0 0 0\nCLK2 : 0 1 0 0\nCLK3 : 1 0 1 0\nCLK4 : 1 1 0 1",
+        "sampleInput": "Serial stream 1 -> 0 -> 1 -> 1",
+        "sampleOutput": "Parallel LEDs display 1101 after 4th clock."
+      },
+      {
+        "expNo": 10,
+        "title": "Design & Verification of MOD-10 Decade Counter, Ring & Johnson Counters (Unit IV)",
+        "objective": "Build a MOD-10 BCD Ripple Counter (7490/7476 + NAND reset) and wire a 4-FF Johnson Counter (MOD-8).",
+        "algorithm": [
+          "Step 1: Connect Q3 and Q1 into a 7400 NAND gate feeding all CLR' pins to reset on state 1010.",
+          "Step 2: Pulse 10 clocks and confirm count returns cleanly from 1001 (9) -> 0000 (0).",
+          "Step 3: Rewire Q3' -> D0 across 4 D Flip-Flops to observe 8 Johnson states from 0000."
+        ],
+        "code": "=== COUNTER VERIFICATION SUMMARY ===\nMOD-10 Reset Gate : CLR' = NAND(Q3, Q1)  [Resets at 1010]\nJohnson Feedback  : D0 = Q3'            [8 Glitch-Free States]",
+        "sampleInput": "10 Clock Pulses on MOD-10 & 8 Pulses on Johnson",
+        "sampleOutput": "MOD-10 rolls 9->0; Johnson cycles through 8 distinct states."
+      }
+    ],
+    "vivaQuestions": [
+      {
+        "q": "Why are NAND and NOR gates called Universal Gates?",
+        "a": "Because every other basic or derived Boolean gate (NOT, AND, OR, XOR, XNOR) and any combinational logic circuit can be constructed entirely from NAND gates alone or NOR gates alone."
+      },
+      {
+        "q": "What is the Race-Around Condition in JK Flip-Flops and how does Master-Slave solve it?",
+        "a": "In a level-triggered JK FF with J=1, K=1 and clock pulse width > propagation delay, output Q toggles unpredictably multiple times in one clock pulse. Master-Slave cascades Master (CLK=1) and Slave (CLK'=0), updating Q exactly once per clock edge."
+      },
+      {
+        "q": "What is the difference between a Ring Counter and a Johnson Counter?",
+        "a": "A Ring Counter feeds normal Q_last -> D0 giving MOD-N states (requires preset seed 1000). A Johnson (Twisted Ring) Counter feeds inverted Q'_last -> D0 giving MOD-2N states and self-starts cleanly from 0000."
+      },
+      {
+        "q": "Compare Asynchronous (Ripple) Counter vs Synchronous Counter.",
+        "a": "In a Ripple Counter, only the LSB FF receives the external clock while each next FF is triggered by the prior FF output, causing cumulative delay (n*tp). Synchronous Counters clock all FFs simultaneously for much higher speed and glitch-free decoding."
+      },
+      {
+        "q": "Why do K-Maps use Gray code (00, 01, 11, 10) instead of binary order?",
+        "a": "Gray ordering ensures adjacent cells (including wrap-around edges) differ in only 1 variable, so pairing cells cleanly eliminates that single changing variable via X + X' = 1."
+      }
+    ]
   }
 ];

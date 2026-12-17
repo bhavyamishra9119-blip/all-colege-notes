@@ -202,6 +202,27 @@ export const initialSubjects = [
       { num: 4, title: 'MS Excel Analytics & MS PowerPoint with AI Tools', pages: 14, status: 'Verified' }
     ]
   },
+  {
+    id: 'sub-bca-de',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Digital Electronics',
+    code: 'BCA-C103',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: Decimal/Binary/Octal/Hex Conversions & Arithmetic, Codes (8421, BCD, Excess-3, Gray, ASCII, EBCDIC), Complement Subtraction & Binary Mult/Div, Boolean Algebra & De Morgan Theorems; Logic Gates, Half/Full Adders & Subtractors, SOP/POS & K-Maps with Don\'t Cares; MUX/DEMUX/Decoders/Encoders & IC Specs, RS/D/T/JK & Master-Slave Flip-Flops; Shift Registers (SISO/SIPO/PISO/PIPO) and Counters (MOD-N, Ring, Johnson, Up/Down).',
+    banner: '/images/beee.jpg',
+    textbook: '1. Digital Design by M. Morris Mano | 2. Modern Digital Electronics by R. P. Jain',
+    units: [
+      { num: 1, title: 'Number Systems, Binary Arithmetic & Boolean Algebra', pages: 13, status: 'Verified' },
+      { num: 2, title: 'Logic Gates, Adders/Subtractors & K-Map Simplification', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Combinational Circuits, IC Specs & Sequential Flip-Flops', pages: 13, status: 'Verified' },
+      { num: 4, title: 'Shift Registers & Digital Counters', pages: 12, status: 'Verified' }
+    ]
+  },
 
   // ==================== SEMESTER 2 ====================
   {
@@ -639,6 +660,27 @@ export const initialShortNotes = [
       { num: 2, title: 'Input, Output & Optical Scanning Hardware', pages: 12, status: 'Verified' },
       { num: 3, title: 'MS Windows, MS Office 365 & MS Word Mastery', pages: 13, status: 'Verified' },
       { num: 4, title: 'MS Excel Analytics & MS PowerPoint with AI Tools', pages: 14, status: 'Verified' }
+    ]
+  },
+  {
+    id: 'sub-bca-de',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Digital Electronics',
+    code: 'BCA-C103',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: Decimal/Binary/Octal/Hex Conversions & Arithmetic, Codes (8421, BCD, Excess-3, Gray, ASCII, EBCDIC), Complement Subtraction & Binary Mult/Div, Boolean Algebra & De Morgan Theorems; Logic Gates, Half/Full Adders & Subtractors, SOP/POS & K-Maps with Don\'t Cares; MUX/DEMUX/Decoders/Encoders & IC Specs, RS/D/T/JK & Master-Slave Flip-Flops; Shift Registers (SISO/SIPO/PISO/PIPO) and Counters (MOD-N, Ring, Johnson, Up/Down).',
+    banner: '/images/beee.jpg',
+    textbook: '1. Digital Design by M. Morris Mano | 2. Modern Digital Electronics by R. P. Jain',
+    units: [
+      { num: 1, title: 'Number Systems, Binary Arithmetic & Boolean Algebra', pages: 13, status: 'Verified' },
+      { num: 2, title: 'Logic Gates, Adders/Subtractors & K-Map Simplification', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Combinational Circuits, IC Specs & Sequential Flip-Flops', pages: 13, status: 'Verified' },
+      { num: 4, title: 'Shift Registers & Digital Counters', pages: 12, status: 'Verified' }
     ]
   },
 
