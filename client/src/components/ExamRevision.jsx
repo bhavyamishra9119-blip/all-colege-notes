@@ -10,8 +10,9 @@
    4. Filter by Year (1st-4th) & Semester (1-8), plus instant keyword search.
    ========================================================================= */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import ProgramSwitcher from './ProgramSwitcher';
 import { 
   Download, 
   Search, 
@@ -58,7 +59,7 @@ const YEAR_CONFIG = {
   }
 };
 
-export default function ExamRevision({ currentUser, initialSubject }) {
+export default function ExamRevision({ currentUser, initialSubject, activeProgram = 'BTECH', onChangeProgram }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - searchQuery: Filter notes by typed query
@@ -104,8 +105,14 @@ export default function ExamRevision({ currentUser, initialSubject }) {
     }
   }, [initialSubject]);
 
+  useEffect(() => {
+    setSelectedSemester('All');
+    setSelectedRevisionNote(null);
+  }, [activeProgram]);
+
   // ─── Filter Balanced Exam Revision Notes ─────────────────────────────────
   const filteredRevisionNotes = revisionNotes.filter(item => {
+    if ((item.program || 'BTECH') !== activeProgram) return false;
     // Hide empty placeholder cards that have no units and no valid PDF
     if ((!item.units || item.units.length === 0) && (!item.pdfUrl || item.pdfUrl === '#')) return false;
 
@@ -160,11 +167,16 @@ export default function ExamRevision({ currentUser, initialSubject }) {
          PART A: EXAM REVISION & SHORT NOTES HEADER (CLEAN & COMPACT)
          ------------------------------------------------------------------- */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <div>
-          <h1 style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.85rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
-            ⚡ Exam Revision &amp; Short Notes
-          </h1>
-          <p className="desktop-meta-line" style={{ color: 'var(--text-muted)', fontSize: '0.86rem', margin: '4px 0 0', lineHeight: '1.4' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <h1 style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.85rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
+              ⚡ Exam Revision &amp; Short Notes
+            </h1>
+            {onChangeProgram && (
+              <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
+            )}
+          </div>
+          <p className="desktop-meta-line" style={{ color: 'var(--text-muted)', fontSize: '0.86rem', margin: 0, lineHeight: '1.4' }}>
             Complete Units 1–4 cram guides, formulas, derivations &amp; model answers.
           </p>
         </div>
@@ -240,7 +252,10 @@ export default function ExamRevision({ currentUser, initialSubject }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
               {YEAR_CONFIG['1st Year'].semesters.map(sem => {
                 const isSelected = selectedSemester === sem.id;
-                const relevantCount = revisionNotes.filter(n => n.semester === sem.id).length;
+                const relevantCount = revisionNotes.filter(
+                  n => (n.program || 'BTECH') === activeProgram && n.semester === sem.id
+                ).length;
+                if (activeProgram === 'BCA' && relevantCount === 0) return null;
 
                 return (
                   <div

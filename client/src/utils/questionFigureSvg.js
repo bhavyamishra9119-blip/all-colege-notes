@@ -7,6 +7,7 @@ export function inferSubjectFromSectionId(sectionId = '') {
   if (id.startsWith('phys-')) return 'physics';
   if (id.startsWith('aiml-')) return 'aiml';
   if (id.startsWith('web-')) return 'webtech';
+  if (id.startsWith('bca-c-')) return 'c';
   if (id.startsWith('c-')) return 'c';
   if (id.startsWith('py-')) return 'python';
   if (id.startsWith('dsa-')) return 'dsa';

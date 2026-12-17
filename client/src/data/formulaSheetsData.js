@@ -264,10 +264,40 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "Positioning & Stacking Context", eq: "\\text{static} \\to \\text{relative} \\to \\text{absolute (nearest positioned ancestor)} \\to \\text{fixed/sticky}", tip: "z-index only applies to positioned elements or flex/grid children" },
       { name: "Flexbox & Grid Alignment Axes", eq: "\\text{justify-content (main axis)}, \\quad \\text{align-items (cross axis)}", tip: "display: flex; flex-wrap: wrap; prevents overflow on narrow mobile screens" }
     ]
+  },
+
+  bcac: {
+    1: [
+      { name: "Flowchart ANSI/ISO Symbols", important: true, eq: "\\text{Oval (Start/Stop)} \\to \\text{Parallelogram (I/O)} \\to \\text{Rect (Process)} \\to \\text{Diamond (Branch)}", tip: "Diamond always has 1 entry and 2 labeled exits (Yes/No or True/False)" },
+      { name: "5-Segment C Memory Layout", important: true, eq: "\\text{Low Addr: Text} < \\text{Init Data} < \\text{BSS (0)} < \\text{Heap} \\uparrow \\dots \\downarrow \\text{Stack :High Addr}", tip: "Globals/statics stay in Data/BSS; malloc() uses Heap; locals/frames use Stack" },
+      { name: "Storage Classes Matrix", important: true, eq: "\\text{auto (Stack, garbage)} \\mid \\text{register (CPU, no \\&)} \\mid \\text{static (Data, 0)} \\mid \\text{extern (Global, 0)}", tip: "static keeps its value between calls; register cannot take address &x" },
+      { name: "Operator Precedence & Associativity", eq: "\\text{() [] (L-R)} > \\text{! ++ (R-L)} > \\text{* / \\% (L-R)} > \\text{+ - (L-R)} > \\text{< <= > >=} > \\text{== !=} > \\text{\\&\\&} > \\text{||} > \\text{?: = (R-L)}", tip: "Assignment (=, +=) and unary (!, sizeof) associate Right-to-Left" },
+      { name: "Implicit vs Explicit Type Conversion", eq: "\\text{char} \\to \\text{int} \\to \\text{long} \\to \\text{float} \\to \\text{double}, \\qquad \\text{Cast: } (\\text{float})a / b", tip: "Cast BEFORE division ((float)5/2 = 2.5), not after ((float)(5/2) = 2.0)" }
+    ],
+    2: [
+      { name: "Decision Control Syntax (if-else / switch)", important: true, eq: "\\text{if (cond) \\{...\\} else \\{...\\}} \\;\\mid\\; \\text{switch(int/char) \\{ case k: ... break; default: ... \\}}", tip: "Omission of break causes case fall-through; floats are illegal in switch" },
+      { name: "Entry vs Exit-Controlled Loops", important: true, eq: "\\text{for / while: } \\ge 0 \\text{ runs (pre-check)} \\;\\mid\\; \\text{do-while: } \\ge 1 \\text{ run (post-check;)}", tip: "Always put trailing semicolon after while(cond); in do-while loops" },
+      { name: "Jump Statements (break / continue / goto)", eq: "\\text{break (exit loop)} \\;\\mid\\; \\text{continue (next iter)} \\;\\mid\\; \\text{goto label (exit nested loops)}", tip: "In while loops, update loop counter BEFORE continue to avoid infinite loops" },
+      { name: "Call by Value vs Call by Reference", important: true, eq: "\\text{Value: } f(x) \\to \\text{copy (safe)} \\;\\mid\\; \\text{Ref: } f(\\&x) \\to \\text{void } f(\\text{int } *p) \\{\\text{mutates } *p\\}", tip: "Use pointers (&x / *p) when a function must modify caller variables" },
+      { name: "Recursion Contract", eq: "\\text{Base Case (halt)} + \\text{Recursive Step (smaller subproblem)} \\implies \\text{Stack Frames}", tip: "Missing base case triggers infinite recursion and Stack Overflow" }
+    ],
+    3: [
+      { name: "1D & 2D Array Row-Major Addressing", important: true, eq: "\\text{Addr}(A[i]) = B + i \\cdot w, \\qquad \\text{Addr}(M[i][j]) = B + (i \\cdot C + j) \\cdot w", tip: "C arrays are 0-indexed and stored strictly row-by-row (C = total columns)" },
+      { name: "Searching & Sorting Complexities", important: true, eq: "\\text{Linear: } O(n) \\;\\mid\\; \\text{Binary (sorted): } O(\\log_2 n) \\;\\mid\\; \\text{Bubble/Selection: } O(n^2)", tip: "Binary search midpoint mid = low + (high - low) / 2 avoids overflow" },
+      { name: "C String Null Terminator & <string.h>", important: true, eq: "\\text{Size} \\ge \\text{strlen}(s) + 1 \\text{ (includes } \\backslash 0\\text{)}, \\quad \\text{strlen, strcpy, strcat, strcmp}", tip: "strcmp(s1, s2) returns 0 if equal, <0 if s1 < s2, >0 if s1 > s2" },
+      { name: "Preprocessor Inclusion & Parameterized Macros", important: true, eq: "\\#\\text{include } <\\text{sys.h}> \\mid \"\\text{local.h}\", \\qquad \\#\\text{define SQ}(x)\\; ((x)*(x))", tip: "Wrap every parameter and entire macro body in parentheses; zero space before (" }
+    ],
+    4: [
+      { name: "Pointer Arithmetic & Scaled Offset", important: true, eq: "p + k \\equiv \\text{Addr}(p) + k \\times \\text{sizeof}(*p), \\qquad a[i] \\equiv *(a + i)", tip: "Void pointers (void *) must be cast like *(int *)vp before dereferencing" },
+      { name: "8 Special Pointer Categories", important: true, eq: "\\text{NULL, Void, Wild (uninit), Dangling (freed), Function (*fp)(), Near(2B), Far(4B), Huge(4B)}", tip: "Avoid wild/dangling pointers: initialize to NULL and set ptr = NULL; after free()" },
+      { name: "Structures vs Unions Memory Rule", important: true, eq: "\\text{sizeof(struct)} \\ge \\sum \\text{fields (padded)}, \\qquad \\text{sizeof(union)} = \\max(\\text{field sizes})", tip: "Use dot (s.id) for struct variable, arrow (p->id) for pointer to struct" },
+      { name: "Heap Dynamic Memory Allocation (<stdlib.h>)", important: true, eq: "\\text{malloc}(n \\cdot s) \\text{ [garbage]} \\;\\mid\\; \\text{calloc}(n, s) \\text{ [zeroed]} \\;\\mid\\; \\text{realloc}(p, n') \\;\\mid\\; \\text{free}(p)", tip: "Always check if (p == NULL), use tmp = realloc(p, ...), and set p = NULL after free(p)" }
+    ]
   }
 };
 
-export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isAIML, isPython }) {
+export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isAIML, isPython }) {
+  if (isBCAC) return 'bcac';
   if (isMath1) return 'math1';
   if (isBEEE) return 'beee';
   if (isPhysics) return 'physics';

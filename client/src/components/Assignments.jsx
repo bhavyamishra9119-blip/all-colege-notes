@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import katex from 'katex';
 import { Eye, EyeOff, CheckCircle2, Circle, Layers, ArrowLeft, Sparkles } from 'lucide-react';
 import QuestionFigure from './QuestionFigure';
+import ProgramSwitcher from './ProgramSwitcher';
 import {
   ASSIGNMENT_SUBJECTS,
   loadSubjectAssignments,
@@ -139,14 +140,22 @@ function renderRichMathText(raw, isAnswer = false) {
 }
 
 export default function Assignments({
+  activeProgram = 'BTECH',
+  onChangeProgram,
   initialTarget = null,
   defaultSubject = null,
   onBackToNotes
 }) {
-  const initialKey = useMemo(
-    () => resolveAssignmentSubjectKey(initialTarget?.subject || defaultSubject),
-    [initialTarget, defaultSubject]
+  const programSubjects = useMemo(
+    () => ASSIGNMENT_SUBJECTS.filter((s) => (s.program || 'BTECH') === activeProgram),
+    [activeProgram]
   );
+
+  const initialKey = useMemo(() => {
+    const resolved = resolveAssignmentSubjectKey(initialTarget?.subject || defaultSubject);
+    if (programSubjects.some((s) => s.key === resolved)) return resolved;
+    return programSubjects[0]?.key || 'math1';
+  }, [initialTarget, defaultSubject, programSubjects]);
 
   const [subjectKey, setSubjectKey] = useState(initialKey);
   const [unitNum, setUnitNum] = useState(initialTarget?.unitNum || 1);
@@ -176,9 +185,17 @@ export default function Assignments({
     setRevealedMap({});
   }, [targetSubKey, targetUnit, targetSec]);
 
+  useEffect(() => {
+    if (!programSubjects.some((s) => s.key === subjectKey) && programSubjects[0]) {
+      setSubjectKey(programSubjects[0].key);
+      setUnitNum(1);
+      setRevealedMap({});
+    }
+  }, [activeProgram, programSubjects, subjectKey]);
+
   const activeSubjectMeta = useMemo(
-    () => ASSIGNMENT_SUBJECTS.find((s) => s.key === subjectKey) || ASSIGNMENT_SUBJECTS[0],
-    [subjectKey]
+    () => programSubjects.find((s) => s.key === subjectKey) || programSubjects[0] || ASSIGNMENT_SUBJECTS[0],
+    [programSubjects, subjectKey]
   );
 
   const activeUnit = useMemo(
@@ -280,6 +297,10 @@ export default function Assignments({
             </h2>
           </div>
 
+          {onChangeProgram && (
+            <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
+          )}
+
           {onBackToNotes && (
             <button
               type="button"
@@ -333,7 +354,7 @@ export default function Assignments({
                 boxShadow: '0 0 12px rgba(56, 189, 248, 0.18)'
               }}
             >
-              {ASSIGNMENT_SUBJECTS.map((sub) => (
+              {programSubjects.map((sub) => (
                 <option key={sub.key} value={sub.key} style={{ background: '#0f172a', color: '#f8fafc' }}>
                   {sub.shortName} ({sub.code})
                 </option>

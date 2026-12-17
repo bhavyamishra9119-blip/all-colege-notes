@@ -1592,6 +1592,171 @@ export const examRevisionNotes = [
     ],
     units: [],
     examinerTips: "Use the classic horizontal pipeline flow diagram when explaining CI/CD stages in university exams."
+  },
+  {
+    id: 'rev-bca-c',
+    program: 'BCA',
+    code: 'BCA-C101',
+    subject: 'Problem Solving using C (BCA)',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    category: 'BCA Core Programming',
+    pageEstimate: '18 Pages BCA Fast-Track Master',
+    readTime: '35 Mins Cram',
+    examWeightage: '60 Theory + 40 Sessional',
+    pdfUrl: '#',
+    downloadName: 'BCA_C101_Problem_Solving_C_Revision.pdf',
+    fileSize: '3.4 MB',
+    summary: 'Complete BCA 4-Unit Exam Revision: Algorithms/Flowcharts/Pseudocode & Debugging, Bell Labs C Origin & 5-Segment RAM Layout, Storage Classes, Precedence & Casting, Decision/Loop Controls, Call by Reference & Recursion, 1D/2D Arrays & Searching/Sorting, Strings & Preprocessor Macros, 8 Pointer Types, Structures/Unions, and Dynamic Memory Allocation (malloc, calloc, realloc, free).',
+    highlights: [
+      'Unit I: Flowchart ANSI Symbols + 5-Segment Memory (Text < Data < BSS < Heap <> Stack) + 4 Storage Classes (auto, register, static, extern)',
+      'Unit II: Switch Fall-Through & Dangling else + while vs do-while + Call by Reference swaps + Recursive Base & Recursive Case',
+      'Unit III: Row-Major Address B + (i*C + j)*w + Linear O(n) vs Binary O(log n) + Null Terminator \\0 + Parameterized Macro Parentheses ((x)*(x))',
+      'Unit IV: 8 Pointer Types (NULL, Void, Wild, Dangling, Function, Near, Far, Huge) + struct sum vs union max + malloc/calloc/realloc/free + ptr = NULL'
+    ],
+    examinerTips: 'Always draw clean flowchart shapes in Unit I, trace stack frames for recursion in Unit II, show array index shifts in Unit III, and include NULL check + free(p); p = NULL; in Unit IV DMA answers.',
+    units: [
+      {
+        unitNum: 1,
+        title: 'Problem Solving, C Architecture & Core Concepts',
+        weightage: '15 Marks',
+        summary: 'Algorithms, flowcharts, pseudocode, testing/debugging; origin of C (BCPL -> B -> C), structure, memory layout, formatted/unformatted I/O; storage classes, precedence, and explicit casting.',
+        keyTheories: [
+          {
+            term: '5-Segment C Memory Layout in RAM',
+            definition: 'Every compiled C process occupies 5 logical memory segments from low to high virtual addresses.',
+            bulletPoints: [
+              'Text (Code) Segment: Read-only machine instructions of main() and all functions.',
+              'Initialized Data Segment: Explicitly initialized non-zero global and static variables.',
+              'BSS Segment: Uninitialized or zero-initialized globals and statics (auto-zeroed by OS).',
+              'Heap Segment: Grows upward for runtime malloc()/calloc()/realloc() allocations.',
+              'Stack Segment: Grows downward storing function call frames, parameters, and local auto variables.'
+            ]
+          },
+          {
+            term: 'Four Storage Classes in C',
+            definition: 'Determine scope (visibility), lifetime, storage location, and default value of identifiers.',
+            bulletPoints: [
+              'auto: Stack, garbage default, local block scope (destroyed on exit).',
+              'register: CPU register hint, garbage default, local scope, cannot use & operator.',
+              'static: Data/BSS RAM, 0 default, retains value across multiple function calls.',
+              'extern: Data/BSS global linkage across multiple .c source files, default 0.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Explicit Cast Rule', formula: '(float)a / b  !=  (float)(a / b)', note: 'Cast at least one operand before integer division occurs.' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Write an algorithm and C snippet to check whether an integer N is a palindrome.',
+            marks: '6 Marks',
+            solution: '1. Save orig = n, rev = 0.\n2. Loop while (n > 0): rem = n % 10; rev = rev * 10 + rem; n /= 10;\n3. Compare if (orig == rev) -> Palindrome else Not Palindrome.',
+            keyPoints: ['Preserve orig before destroying n in loop', 'Trace with 121 -> rev = 121']
+          }
+        ],
+        examinerTips: 'Show Left-to-Right vs Right-to-Left associativity whenever evaluating precedence expressions.'
+      },
+      {
+        unitNum: 2,
+        title: 'Decision Control, Loops & Functions',
+        weightage: '15 Marks',
+        summary: 'if, if-else, if-else-if, switch-case; for, while, do-while, break, continue, goto; prototypes, call by value vs reference, recursion & macros.',
+        keyTheories: [
+          {
+            term: 'Entry vs Exit-Controlled Loops',
+            definition: 'Condition evaluation timing determines minimum execution count.',
+            bulletPoints: [
+              'for & while (Entry-Controlled): Condition tested BEFORE entry; runs 0 or more times.',
+              'do-while (Exit-Controlled): Body executes at least 1 time before testing while(cond); (requires semicolon).',
+              'break exits innermost loop; continue jumps to next iteration; goto exits deeply nested loops cleanly.'
+            ]
+          },
+          {
+            term: 'Call by Value vs Call by Reference',
+            definition: 'Controls whether a callee can mutate the caller variables.',
+            bulletPoints: [
+              'Call by Value passes independent copies; changes stay isolated to callee Stack frame.',
+              'Call by Reference passes addresses (&x) into pointers (*p), mutating caller RAM directly.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: 'Why does #define SQ(x) x*x fail for SQ(3+2) and how do functions differ from macros?',
+            marks: '6 Marks',
+            solution: '1. SQ(3+2) expands textually to 3+2*3+2 = 11 instead of 25.\n2. Fix macro with full parentheses: #define SQ(x) ((x)*(x)).\n3. Real functions check types, execute via Stack frames, allow recursion, and evaluate side-effects like x++ only once.',
+            keyPoints: ['Show raw macro textual expansion', 'State parentheses rule + type safety difference']
+          }
+        ],
+        examinerTips: 'Draw the unwinding call-stack boxes when explaining recursive factorial or Fibonacci!'
+      },
+      {
+        unitNum: 3,
+        title: 'Arrays, Strings & C Preprocessor',
+        weightage: '15 Marks',
+        summary: '1D & 2D arrays, Linear/Binary search, Bubble/Selection sort; null-terminated strings & <string.h>; file inclusion and macros with arguments.',
+        keyTheories: [
+          {
+            term: '1D/2D Array Addressing & Strings',
+            definition: 'Contiguous homogeneous memory layout and null-terminated char arrays.',
+            bulletPoints: [
+              '1D Address: Base + i * w; 2D Row-Major Address: Base + (i * C + j) * w.',
+              'Linear Search checks sequentially O(n); Binary Search halves sorted intervals O(log2 n).',
+              'C Strings end with null terminator \\0 (ASCII 0); strlen(s) counts bytes excluding \\0.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: '2D Row-Major Formula', formula: 'Addr(M[i][j]) = Base + (i * Cols + j) * sizeof(type)', note: 'Cols = second dimension in int M[Rows][Cols]' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Trace Binary Search for key = 34 on sorted array {5, 12, 19, 27, 34, 48, 60}.',
+            marks: '6 Marks',
+            solution: 'Pass 1: low=0, high=6 -> mid=3 (27 < 34) -> low=4.\nPass 2: low=4, high=6 -> mid=5 (48 > 34) -> high=4.\nPass 3: low=4, high=4 -> mid=4 (34 == 34) -> Found at index 4.',
+            keyPoints: ['Mention prerequisite: array MUST be sorted', 'Show low, high, mid at every pass']
+          }
+        ],
+        examinerTips: 'Compare char s[] = "BCA" (mutable array) vs char *p = "BCA" (read-only literal) when asked string storage questions.'
+      },
+      {
+        unitNum: 4,
+        title: 'Pointers, Structures, Unions & DMA',
+        weightage: '15 Marks',
+        summary: 'Pointer arithmetic, all 8 pointer types, double pointers, pointers & storage classes; structs, nested structs, unions; Heap malloc, calloc, realloc, free.',
+        keyTheories: [
+          {
+            term: '8 Essential Pointer Types & DMA Functions',
+            definition: 'Classification of pointer safety states and runtime Heap allocators in <stdlib.h>.',
+            bulletPoints: [
+              'NULL (0/safe sentinel), Void (void * generic, requires cast), Wild (uninitialized garbage), Dangling (points to freed/popped RAM).',
+              'Function Pointer (int (*fp)(int,int)), plus 16-bit Near (2B), Far (4B unnormalized), Huge (4B normalized).',
+              'struct allocates >= sum of members (with padding); union overlays all members in max(member size) bytes.',
+              'malloc(bytes) = uninitialized Heap block; calloc(n, size) = zeroed Heap block; realloc(p, n2) = resize safely via tmp.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Safe DMA Idiom', formula: 'int *p = calloc(n, sizeof *p); if (!p) exit(1); ... free(p); p = NULL;', note: 'Eliminates wild/dangling pointers and double-free hazards.' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Differentiate Structure vs Union with sizeof example and write safe realloc() code.',
+            marks: '8 Marks',
+            solution: '1. struct { char c; int i; } uses separate RAM (~8B with alignment padding); union { char c; int i; } shares 4B (max member size).\n2. Safe realloc: int *tmp = realloc(arr, newN * sizeof(int)); if (tmp != NULL) arr = tmp; free(arr); arr = NULL;',
+            keyPoints: ['Never overwrite original ptr directly with realloc before NULL check', 'Always set ptr = NULL after free']
+          }
+        ],
+        examinerTips: 'Highlight why free(p); p = NULL; prevents dangling pointers and double free.'
+      }
+    ]
   }
 ];
 

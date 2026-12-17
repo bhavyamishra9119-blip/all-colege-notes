@@ -7,10 +7,12 @@ import { webTechUnitsData, webTechSubjectDetails } from '../webTechNotesData';
 import { physicsUnitsData, physicsSubjectDetails } from '../physicsNotesData';
 import { pythonUnitsData, pythonSubjectDetails } from '../pythonNotesData';
 import { dsaUnitsData, dsaSubjectDetails } from '../dsaNotesData';
+import { bcaCUnitsData, bcaCSubjectDetails } from '../bcaCNotesData';
 
 export const ASSIGNMENT_SUBJECTS = [
   {
     key: 'math1',
+    program: 'BTECH',
     id: math1SubjectDetails.id,
     code: math1SubjectDetails.code,
     name: math1SubjectDetails.name,
@@ -19,6 +21,7 @@ export const ASSIGNMENT_SUBJECTS = [
   },
   {
     key: 'beee',
+    program: 'BTECH',
     id: beeeSubjectDetails.id,
     code: beeeSubjectDetails.code,
     name: beeeSubjectDetails.name,
@@ -27,6 +30,7 @@ export const ASSIGNMENT_SUBJECTS = [
   },
   {
     key: 'c',
+    program: 'BTECH',
     id: cSubjectDetails.id,
     code: cSubjectDetails.code,
     name: cSubjectDetails.name,
@@ -35,6 +39,7 @@ export const ASSIGNMENT_SUBJECTS = [
   },
   {
     key: 'aiml',
+    program: 'BTECH',
     id: aimlSubjectDetails.id,
     code: aimlSubjectDetails.code,
     name: aimlSubjectDetails.name,
@@ -43,6 +48,7 @@ export const ASSIGNMENT_SUBJECTS = [
   },
   {
     key: 'webTech',
+    program: 'BTECH',
     id: webTechSubjectDetails.id,
     code: webTechSubjectDetails.code,
     name: webTechSubjectDetails.name,
@@ -51,6 +57,7 @@ export const ASSIGNMENT_SUBJECTS = [
   },
   {
     key: 'physics',
+    program: 'BTECH',
     id: physicsSubjectDetails.id,
     code: physicsSubjectDetails.code,
     name: physicsSubjectDetails.name,
@@ -59,6 +66,7 @@ export const ASSIGNMENT_SUBJECTS = [
   },
   {
     key: 'python',
+    program: 'BTECH',
     id: pythonSubjectDetails.id,
     code: pythonSubjectDetails.code,
     name: pythonSubjectDetails.name,
@@ -67,11 +75,21 @@ export const ASSIGNMENT_SUBJECTS = [
   },
   {
     key: 'dsa',
+    program: 'BTECH',
     id: dsaSubjectDetails.id,
     code: dsaSubjectDetails.code,
     name: dsaSubjectDetails.name,
     shortName: 'DSA',
     units: dsaUnitsData
+  },
+  {
+    key: 'bcaC',
+    program: 'BCA',
+    id: bcaCSubjectDetails.id,
+    code: bcaCSubjectDetails.code,
+    name: bcaCSubjectDetails.name,
+    shortName: 'Problem Solving in C (BCA)',
+    units: bcaCUnitsData
   }
 ];
 
@@ -82,6 +100,7 @@ export function resolveAssignmentSubjectKey(subjectContext) {
   const id = (subjectContext.id || '').toLowerCase();
   const code = (subjectContext.code || '').toUpperCase();
   const name = (subjectContext.name || '').toLowerCase();
+  if (id === 'sub-bca-c' || code === 'BCA-C101' || (subjectContext.program === 'BCA' && name.includes('using c'))) return 'bcaC';
   if (id === 'sub-m1' || code === 'BMAT-001' || name.includes('math')) return 'math1';
   if (id === 'sub-ee1' || code === 'BELE-001' || name.includes('beee') || name.includes('electrical')) return 'beee';
   if (id === 'sub-c1' || code === 'BCSE-008' || name.includes('using c')) return 'c';
@@ -105,6 +124,7 @@ export async function loadSubjectAssignments(subjectKey) {
     case 'physics': mod = await import('./physicsAssignments.js'); break;
     case 'python': mod = await import('./pythonAssignments.js'); break;
     case 'dsa': mod = await import('./dsaAssignments.js'); break;
+    case 'bcaC': mod = await import('./bcaCAssignments.js'); break;
     default: mod = await import('./math1Assignments.js'); break;
   }
   const data = mod?.default || {};

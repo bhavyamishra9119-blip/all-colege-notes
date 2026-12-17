@@ -8,8 +8,10 @@ import { logUserActivity } from '../utils/activityTracker';
    3. Update download confirmation card and confetti trigger
    ========================================================================= */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import ProgramSwitcher from './ProgramSwitcher';
+import { triggerUniversalPrint } from '../utils/printHelper';
 import { 
   DownloadCloud, 
   FileText, 
@@ -36,7 +38,7 @@ import { initialSubjects, initialLabManuals } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
 import { MathText } from '../utils/mathRenderer';
 
-export default function LabManuals({ currentUser, preselectedSubject }) {
+export default function LabManuals({ currentUser, preselectedSubject, activeProgram = 'BTECH', onChangeProgram }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - selectedSubjectId: Chosen subject for bundle compilation
@@ -167,10 +169,16 @@ export default function LabManuals({ currentUser, preselectedSubject }) {
       );
     } catch (err) {}
     const safeFilename = `${(lab.code || 'Lab').replace(/[^a-zA-Z0-9_-]/g, '_')}_Manual.pdf`;
+    if (!lab.pdfUrl || lab.pdfUrl === '#') {
+      triggerUniversalPrint(safeFilename.replace(/\.pdf$/i, ''));
+      return;
+    }
     handleDownloadPdf(lab.pdfUrl, safeFilename);
   };
 
-  const filteredLabs = labManuals.filter(lab => {
+  const programLabs = labManuals.filter((lab) => (lab.program || 'BTECH') === activeProgram);
+
+  const filteredLabs = programLabs.filter(lab => {
     const query = labSearchQuery.trim().toLowerCase();
     const matchSearch = !query || 
       lab.title?.toLowerCase().includes(query) ||
@@ -203,6 +211,9 @@ export default function LabManuals({ currentUser, preselectedSubject }) {
                 <h1 style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.65rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
                   🧪 Practical Lab Manuals &amp; Code Hub
                 </h1>
+                {onChangeProgram && (
+                  <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
+                )}
                 <span className="badge-neon" style={{ background: 'rgba(0, 240, 255, 0.15)', color: 'var(--neon-cyan)', border: '1px solid var(--neon-cyan)', fontSize: '0.72rem' }}>
                   {filteredLabs.length} Labs
                 </span>
@@ -216,8 +227,8 @@ export default function LabManuals({ currentUser, preselectedSubject }) {
                 {['All', '1', '2', '3'].map(sem => {
                   const isSelected = labSemFilter === sem;
                   const count = sem === 'All'
-                    ? labManuals.length
-                    : labManuals.filter(l => 
+                    ? programLabs.length
+                    : programLabs.filter(l => 
                         l.semester?.toLowerCase().includes(`semester ${sem}`.toLowerCase()) ||
                         l.semester?.toLowerCase().includes(`sem ${sem}`.toLowerCase()) ||
                         (sem === '1' && (l.semester?.includes('1') || l.semester?.includes('Semester 1'))) ||

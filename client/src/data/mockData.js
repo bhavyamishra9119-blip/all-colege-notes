@@ -159,6 +159,29 @@ export const initialSubjects = [
     ]
   },
 
+  // ==================== BCA — SEMESTER 1 ====================
+  {
+    id: 'sub-bca-c',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Problem Solving using C',
+    code: 'BCA-C101',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: Algorithms, Flowcharts & Pseudocode, Debugging, C Origin (Bell Labs, B/BCPL), Memory Layout, Storage Classes, Precedence & Type Conversion, Decision/Loop Controls, Functions & Recursion, 1D/2D Arrays, Searching/Sorting, Strings & Preprocessor, 8 Pointer Types, Structures/Unions, and Dynamic Memory Allocation (malloc/calloc/realloc/free).',
+    banner: '/images/c_prog.jpg',
+    textbook: '1. Let Us C by Yashavant Kanetkar | 2. Programming in ANSI C by E. Balagurusamy',
+    units: [
+      { num: 1, title: 'Problem Solving, C Fundamentals & Core Concepts', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Decision Control, Loops & Functions in C', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Arrays, Strings & C Preprocessor', pages: 12, status: 'Verified' },
+      { num: 4, title: 'Pointers, Structures, Unions & DMA', pages: 14, status: 'Verified' }
+    ]
+  },
+
   // ==================== SEMESTER 2 ====================
   {
     id: 'sub-p1',
@@ -551,6 +574,29 @@ export const initialShortNotes = [
       'A* Evaluation Function f(n)=g(n)+h(n) & Heuristic Proofs',
       'Propositional Logic, CNF Conversion & Resolution Refutation',
       'Entropy H(S), Information Gain & Apriori Association Rules'
+    ]
+  },
+
+  // ==================== BCA — SEMESTER 1 ====================
+  {
+    id: 'sub-bca-c',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Problem Solving using C',
+    code: 'BCA-C101',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: Algorithms, Flowcharts & Pseudocode, Debugging, C Origin (Bell Labs, B/BCPL), Memory Layout, Storage Classes, Precedence & Type Conversion, Decision/Loop Controls, Functions & Recursion, 1D/2D Arrays, Searching/Sorting, Strings & Preprocessor, 8 Pointer Types, Structures/Unions, and Dynamic Memory Allocation (malloc/calloc/realloc/free).',
+    banner: '/images/c_prog.jpg',
+    textbook: '1. Let Us C by Yashavant Kanetkar | 2. Programming in ANSI C by E. Balagurusamy',
+    units: [
+      { num: 1, title: 'Problem Solving, C Fundamentals & Core Concepts', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Decision Control, Loops & Functions in C', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Arrays, Strings & C Preprocessor', pages: 12, status: 'Verified' },
+      { num: 4, title: 'Pointers, Structures, Unions & DMA', pages: 14, status: 'Verified' }
     ]
   },
 

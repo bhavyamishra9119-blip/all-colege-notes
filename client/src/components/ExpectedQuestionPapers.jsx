@@ -575,7 +575,9 @@ export function SolutionCardViewer({
   );
 }
 
-export default function ExpectedQuestionPapers({ currentUser, initialSubject }) {
+import ProgramSwitcher from './ProgramSwitcher';
+
+export default function ExpectedQuestionPapers({ currentUser, initialSubject, activeProgram = 'BTECH', onChangeProgram }) {
   const [selectedSemester, setSelectedSemester] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activePaper, setActivePaper] = useState(null);
@@ -696,8 +698,12 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject }) 
     }));
   };
 
-  // Filter Papers according to Semester and Search, and map with selected exam type
-  const filteredPapers = expectedQuestionPapers
+  const programPapers = expectedQuestionPapers.filter(
+    (p) => (p.program || 'BTECH') === activeProgram
+  );
+
+  // Filter Papers according to Program, Semester and Search, and map with selected exam type
+  const filteredPapers = programPapers
     .filter(paper => {
       const matchesSemester = selectedSemester === 'All' || paper.semester === selectedSemester;
       const query = searchQuery.toLowerCase().trim();
@@ -739,6 +745,9 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject }) 
               }}>
                 {activeExamConfig.dateBadge}
               </span>
+              {onChangeProgram && (
+                <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
+              )}
               <span style={{ 
                 fontSize: '0.74rem', 
                 background: 'rgba(16, 185, 129, 0.15)', 
@@ -906,10 +915,12 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject }) 
           {/* Active Semester Filter Pills */}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
             {[
-              { id: 'All', label: `All Papers (${expectedQuestionPapers.length})` },
-              { id: 'Semester 1', label: `Semester 1 (${expectedQuestionPapers.filter(p => p.semester === 'Semester 1').length} Papers)` },
-              { id: 'Semester 2', label: `Semester 2 (${expectedQuestionPapers.filter(p => p.semester === 'Semester 2').length} Papers)` }
-            ].map(tab => {
+              { id: 'All', label: `All Papers (${programPapers.length})` },
+              { id: 'Semester 1', label: `Semester 1 (${programPapers.filter(p => p.semester === 'Semester 1').length} Papers)` },
+              { id: 'Semester 2', label: `Semester 2 (${programPapers.filter(p => p.semester === 'Semester 2').length} Papers)` }
+            ]
+              .filter((tab) => tab.id === 'All' || programPapers.some((p) => p.semester === tab.id))
+              .map(tab => {
               const isSelected = selectedSemester === tab.id;
               return (
                 <button

@@ -1267,5 +1267,171 @@ export const comprehensiveLabManuals = [
         "a": "In deep networks with sigmoid or tanh activations, repeated multiplication of small derivative fractions causes gradients in early layers to shrink exponentially toward zero, halting training. It is resolved by using ReLU (Rectified Linear Unit) activation, Batch Normalization, and Residual skip connections."
       }
     ]
+  },
+  {
+    "id": "lab-bca-c",
+    "program": "BCA",
+    "code": "BCA-C101P",
+    "subject": "Problem Solving using C Lab (BCA)",
+    "title": "BCA Problem Solving using C Practical Manual",
+    "semester": "Semester 1",
+    "year": "1st Year",
+    "fileSize": "3.8 MB",
+    "branch": "BCA (Bachelor of Computer Applications)",
+    "university": "BCA Official Practical Curriculum",
+    "syllabusMatch": "100% BCA Units I-IV Syllabus Aligned",
+    "pdfUrl": "",
+    "totalExperiments": 10,
+    "experimentsCount": "10 Core BCA Practicals",
+    "experiments": [
+      {
+        "expNo": 1,
+        "title": "Algorithm, Flowchart Verification & Formatted I/O (Unit I)",
+        "objective": "Write a C program to compute Simple & Compound Interest using formatted scanf/printf and explicit type casting.",
+        "algorithm": [
+          "Step 1: Include <stdio.h> and <math.h>.",
+          "Step 2: Read Principal P, Rate R, and Time T.",
+          "Step 3: Compute SI = (P * R * T) / 100.0 and CI = P * pow(1 + R / 100.0, T) - P.",
+          "Step 4: Display formatted output to 2 decimal places."
+        ],
+        "code": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double p, r, t, si, ci;\n    printf(\"Enter P, R, T: \");\n    if (scanf(\"%lf %lf %lf\", &p, &r, &t) != 3) return 1;\n    si = (p * r * t) / 100.0;\n    ci = p * pow(1.0 + r / 100.0, t) - p;\n    printf(\"Simple Interest = %.2f\\nCompound Interest = %.2f\\n\", si, ci);\n    return 0;\n}",
+        "sampleInput": "10000 8 2",
+        "sampleOutput": "Simple Interest = 1600.00\nCompound Interest = 1664.00"
+      },
+      {
+        "expNo": 2,
+        "title": "Decision Control: Menu Calculator using switch & nested if (Unit II)",
+        "objective": "Implement a menu-driven arithmetic calculator guarding against division by zero.",
+        "algorithm": [
+          "Step 1: Read operand a, operator op, and operand b.",
+          "Step 2: Switch on op for +, -, *, /.",
+          "Step 3: Inside case '/', verify b != 0 using nested if-else before dividing."
+        ],
+        "code": "#include <stdio.h>\n\nint main(void) {\n    double a, b;\n    char op;\n    printf(\"Enter expression (a op b): \");\n    scanf(\"%lf %c %lf\", &a, &op, &b);\n    switch (op) {\n        case '+': printf(\"Result = %.2f\\n\", a + b); break;\n        case '-': printf(\"Result = %.2f\\n\", a - b); break;\n        case '*': printf(\"Result = %.2f\\n\", a * b); break;\n        case '/':\n            if (b != 0) printf(\"Result = %.2f\\n\", a / b);\n            else printf(\"Error: Division by zero!\\n\");\n            break;\n        default: printf(\"Invalid operator!\\n\");\n    }\n    return 0;\n}",
+        "sampleInput": "25 / 5",
+        "sampleOutput": "Result = 5.00"
+      },
+      {
+        "expNo": 3,
+        "title": "Loop Control: Prime Check & Pattern Generation (Unit II)",
+        "objective": "Use for/while loops with break to test primality and print a number triangle.",
+        "algorithm": [
+          "Step 1: Read N and initialize flag isPrime = (N > 1).",
+          "Step 2: Test divisors i = 2 up to i * i <= N; break on first divisor.",
+          "Step 3: Use nested for loops to print 4-row Floyd pattern."
+        ],
+        "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 29, isPrime = (n > 1);\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) { isPrime = 0; break; }\n    }\n    printf(\"%d is %s\\n\", n, isPrime ? \"Prime\" : \"Not Prime\");\n    return 0;\n}",
+        "sampleInput": "n = 29",
+        "sampleOutput": "29 is Prime"
+      },
+      {
+        "expNo": 4,
+        "title": "Functions: Call by Reference Swap & Recursive Fibonacci (Unit II)",
+        "objective": "Demonstrate pointer-based call by reference and recursion.",
+        "algorithm": [
+          "Step 1: Implement void swap(int *a, int *b) using dereferencing.",
+          "Step 2: Implement recursive int fib(int n) with base case n <= 1.",
+          "Step 3: Call both from main()."
+        ],
+        "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}\nint fib(int n) {\n    return (n <= 1) ? n : fib(n - 1) + fib(n - 2);\n}\nint main(void) {\n    int x = 10, y = 25;\n    swap(&x, &y);\n    printf(\"Swapped: x=%d, y=%d | fib(6)=%d\\n\", x, y, fib(6));\n    return 0;\n}",
+        "sampleInput": "x=10, y=25, n=6",
+        "sampleOutput": "Swapped: x=25, y=10 | fib(6)=8"
+      },
+      {
+        "expNo": 5,
+        "title": "1D Array: Binary Search & Bubble Sort (Unit III)",
+        "objective": "Sort an array ascending via Bubble Sort and locate a key with Binary Search.",
+        "algorithm": [
+          "Step 1: Sort array with nested Bubble Sort passes.",
+          "Step 2: Set low = 0, high = n - 1 and narrow mid until arr[mid] == key."
+        ],
+        "code": "#include <stdio.h>\n\nint main(void) {\n    int a[5] = {40, 10, 50, 20, 30}, n = 5, key = 30;\n    for (int i = 0; i < n - 1; i++)\n        for (int j = 0; j < n - 1 - i; j++)\n            if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    int low = 0, high = n - 1, pos = -1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (a[mid] == key) { pos = mid; break; }\n        if (a[mid] < key) low = mid + 1; else high = mid - 1;\n    }\n    printf(\"Key %d found at sorted index %d\\n\", key, pos);\n    return 0;\n}",
+        "sampleInput": "{40, 10, 50, 20, 30}, key = 30",
+        "sampleOutput": "Key 30 found at sorted index 2"
+      },
+      {
+        "expNo": 6,
+        "title": "2D Array: Matrix Multiplication (Unit III)",
+        "objective": "Multiply two compatible 2D matrices using triple nested loops.",
+        "algorithm": [
+          "Step 1: Verify cols(A) == rows(B).",
+          "Step 2: For each (i, j), accumulate C[i][j] += A[i][k] * B[k][j]."
+        ],
+        "code": "#include <stdio.h>\n\nint main(void) {\n    int A[2][2] = {{1, 2}, {3, 4}}, B[2][2] = {{5, 6}, {7, 8}}, C[2][2] = {0};\n    for (int i = 0; i < 2; i++)\n        for (int j = 0; j < 2; j++)\n            for (int k = 0; k < 2; k++)\n                C[i][j] += A[i][k] * B[k][j];\n    printf(\"C[0][0]=%d C[0][1]=%d\\n\", C[0][0], C[0][1]);\n    return 0;\n}",
+        "sampleInput": "2x2 matrices A and B",
+        "sampleOutput": "C[0][0]=19 C[0][1]=22"
+      },
+      {
+        "expNo": 7,
+        "title": "Strings & Preprocessor Macros with Arguments (Unit III)",
+        "objective": "Reverse a string manually without <string.h> and evaluate a safe parameterized macro.",
+        "algorithm": [
+          "Step 1: Define safe macro #define MAX(a,b) (((a)>(b))?(a):(b)).",
+          "Step 2: Measure string length up to '\\0' and swap endpoints."
+        ],
+        "code": "#include <stdio.h>\n#define MAX(a, b) (((a) > (b)) ? (a) : (b))\n\nint main(void) {\n    char s[] = \"BCA-C\";\n    int len = 0;\n    while (s[len] != '\\0') len++;\n    for (int i = 0, j = len - 1; i < j; i++, j--) {\n        char t = s[i]; s[i] = s[j]; s[j] = t;\n    }\n    printf(\"Reversed=%s | MAX(12,25)=%d\\n\", s, MAX(12, 25));\n    return 0;\n}",
+        "sampleInput": "s = \"BCA-C\"",
+        "sampleOutput": "Reversed=C-ACB | MAX(12,25)=25"
+      },
+      {
+        "expNo": 8,
+        "title": "Pointers: Array Traversal, Double Pointer & Function Pointer (Unit IV)",
+        "objective": "Traverse an array via pointer arithmetic and invoke arithmetic operations via function pointer.",
+        "algorithm": [
+          "Step 1: Loop int *p = arr to arr + n.",
+          "Step 2: Bind int (*op)(int, int) = add and invoke op(10, 20)."
+        ],
+        "code": "#include <stdio.h>\nint add(int a, int b) { return a + b; }\n\nint main(void) {\n    int arr[] = {10, 20, 30}, *p = arr, **pp = &p;\n    int (*fp)(int, int) = add;\n    printf(\"First=%d Second=%d Sum=%d\\n\", **pp, *(p + 1), fp(10, 20));\n    return 0;\n}",
+        "sampleInput": "arr = {10, 20, 30}",
+        "sampleOutput": "First=10 Second=20 Sum=30"
+      },
+      {
+        "expNo": 9,
+        "title": "Structures & Unions with Pointer Operator (->) (Unit IV)",
+        "objective": "Store student records in an array of structures and compare sizeof(struct) vs sizeof(union).",
+        "algorithm": [
+          "Step 1: Define struct Student with roll, name, cgpa.",
+          "Step 2: Traverse with struct Student *p using p->cgpa."
+        ],
+        "code": "#include <stdio.h>\nstruct Student { int roll; char name[20]; float cgpa; };\nunion Tag { int i; double d; };\n\nint main(void) {\n    struct Student s[2] = {{1, \"Asha\", 9.1f}, {2, \"Rohan\", 8.7f}};\n    for (struct Student *p = s; p < s + 2; p++)\n        printf(\"%d %s %.1f\\n\", p->roll, p->name, p->cgpa);\n    printf(\"sizeof(struct)=%zu sizeof(union)=%zu\\n\", sizeof(struct Student), sizeof(union Tag));\n    return 0;\n}",
+        "sampleInput": "2 student records",
+        "sampleOutput": "1 Asha 9.1\n2 Rohan 8.7"
+      },
+      {
+        "expNo": 10,
+        "title": "Dynamic Memory Allocation: malloc, calloc, realloc, free (Unit IV)",
+        "objective": "Dynamically allocate, expand safely via tmp = realloc(...), and cleanly free Heap RAM.",
+        "algorithm": [
+          "Step 1: Allocate 3 ints with calloc() and verify != NULL.",
+          "Step 2: Expand to 5 ints via temporary pointer tmp = realloc(arr, ...).",
+          "Step 3: Free Heap block and set arr = NULL."
+        ],
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *arr = calloc(3, sizeof(int));\n    if (!arr) return 1;\n    arr[0] = 10; arr[1] = 20; arr[2] = 30;\n    int *tmp = realloc(arr, 5 * sizeof(int));\n    if (!tmp) { free(arr); return 1; }\n    arr = tmp;\n    arr[3] = 40; arr[4] = 50;\n    printf(\"Resized tail: %d %d\\n\", arr[3], arr[4]);\n    free(arr); arr = NULL;\n    return 0;\n}",
+        "sampleInput": "Expand 3 -> 5 ints",
+        "sampleOutput": "Resized tail: 40 50"
+      }
+    ],
+    "vivaQuestions": [
+      {
+        "q": "What are the 4 storage classes in C and their default values?",
+        "a": "auto (Stack, garbage), register (CPU register, garbage), static (Data/BSS, 0, persists across calls), and extern (global cross-file linkage, 0)."
+      },
+      {
+        "q": "Why should you always write free(p); p = NULL;?",
+        "a": "free(p) releases Heap RAM back to the allocator, and setting p = NULL prevents dangling-pointer reads and makes any accidental second free(NULL) a safe no-op."
+      },
+      {
+        "q": "What is the difference between a Wild Pointer and a NULL Pointer?",
+        "a": "A Wild Pointer is uninitialized and holds random garbage address; a NULL Pointer is explicitly set to NULL (0) and can be checked safely before dereferencing."
+      },
+      {
+        "q": "Compare malloc() and calloc().",
+        "a": "malloc(bytes) takes 1 argument and leaves bytes uninitialized (garbage); calloc(count, size) takes 2 arguments and zero-initializes every allocated byte."
+      },
+      {
+        "q": "Why do parameterized macros need parentheses around every argument?",
+        "a": "Because macros do textual substitution before operator precedence rules apply; #define SQ(x) x*x expands SQ(2+3) to 2+3*2+3 = 11, whereas ((x)*(x)) yields 25."
+      }
+    ]
   }
 ];

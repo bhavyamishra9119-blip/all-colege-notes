@@ -12,10 +12,12 @@ const SUBJECT_ID_MAP = {
   'web': 'sub-webtech',
   'aiml': 'sub-aiml',
   'dsa': 'sub-dsa-bcse007',
-  'data structures': 'sub-dsa-bcse007'
+  'data structures': 'sub-dsa-bcse007',
+  'bca-c': 'sub-bca-c',
+  'bca c': 'sub-bca-c'
 };
 
-export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [] }) {
+export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [], activeProgram = 'BTECH' }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [filterCategory, setFilterCategory] = useState('all'); // 'all' | 'theorems' | 'units' | 'formulas'
@@ -93,19 +95,27 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
     });
 
     // 3. Essential Engineering Formulas
-    const CORE_FORMULAS = [
-      { name: "Thevenin Equivalent Theorem (Vth, Rth)", sub: "sub-beee", unit: 1, kw: "thevenin vth rth open circuit terminal voltage" },
-      { name: "Norton's Equivalent Current (In, Rn)", sub: "sub-beee", unit: 1, kw: "norton short circuit isc rn" },
-      { name: "Maximum Power Transfer Theorem (Pmax = Vth^2 / 4Rth)", sub: "sub-beee", unit: 1, kw: "maximum power transfer theorem rl rth efficiency 50" },
-      { name: "AC Series RLC Resonance (fr = 1/2pi*sqrt(LC))", sub: "sub-beee", unit: 2, kw: "resonance rlc series quality factor bandwidth" },
-      { name: "Stokes' Phase Reversal & Newton's Rings", sub: "sub-p1", unit: 1, kw: "newton rings stokes lambda 2 diameter dark fringe" },
-      { name: "Maxwell's Equations & Displacement Current", sub: "sub-p1", unit: 2, kw: "maxwell equations displacement current amp skin depth" },
-      { name: "Schrödinger 1D Infinite Well Wavefunction", sub: "sub-p1", unit: 3, kw: "schrodinger wave equation quantum box energy levels" },
-      { name: "Euler's Homogeneous Function Theorem", sub: "sub-m1", unit: 1, kw: "euler homogeneous degree partial differentiation" },
-      { name: "Taylor & Maclaurin Power Series", sub: "sub-m1", unit: 2, kw: "taylor maclaurin expansion polynomial series" },
-      { name: "Asymptotic Big-O / Omega / Theta Notations", sub: "sub-dsa-bcse007", unit: 1, kw: "big o omega theta asymptotic time complexity" },
-      { name: "QuickSort Partition & Recurrence T(n) = 2T(n/2) + O(n)", sub: "sub-dsa-bcse007", unit: 2, kw: "quicksort partition pivot merge sort best worst" }
-    ];
+    const CORE_FORMULAS = activeProgram === 'BCA'
+      ? [
+          { name: "5-Segment C RAM Memory Layout (Text, Data, BSS, Heap, Stack)", sub: "sub-bca-c", unit: 1, kw: "memory layout text data bss heap stack" },
+          { name: "C Storage Classes (auto, register, static, extern)", sub: "sub-bca-c", unit: 1, kw: "storage class auto register static extern" },
+          { name: "Call by Value vs Call by Reference & Recursion", sub: "sub-bca-c", unit: 2, kw: "call by reference recursion switch loop" },
+          { name: "2D Array Row-Major Addressing & Binary Search", sub: "sub-bca-c", unit: 3, kw: "row major binary search bubble sort string macro" },
+          { name: "8 Pointer Types & Dynamic Memory (malloc, calloc, realloc, free)", sub: "sub-bca-c", unit: 4, kw: "pointer wild dangling void malloc calloc realloc free struct union" }
+        ]
+      : [
+          { name: "Thevenin Equivalent Theorem (Vth, Rth)", sub: "sub-beee", unit: 1, kw: "thevenin vth rth open circuit terminal voltage" },
+          { name: "Norton's Equivalent Current (In, Rn)", sub: "sub-beee", unit: 1, kw: "norton short circuit isc rn" },
+          { name: "Maximum Power Transfer Theorem (Pmax = Vth^2 / 4Rth)", sub: "sub-beee", unit: 1, kw: "maximum power transfer theorem rl rth efficiency 50" },
+          { name: "AC Series RLC Resonance (fr = 1/2pi*sqrt(LC))", sub: "sub-beee", unit: 2, kw: "resonance rlc series quality factor bandwidth" },
+          { name: "Stokes' Phase Reversal & Newton's Rings", sub: "sub-p1", unit: 1, kw: "newton rings stokes lambda 2 diameter dark fringe" },
+          { name: "Maxwell's Equations & Displacement Current", sub: "sub-p1", unit: 2, kw: "maxwell equations displacement current amp skin depth" },
+          { name: "Schrödinger 1D Infinite Well Wavefunction", sub: "sub-p1", unit: 3, kw: "schrodinger wave equation quantum box energy levels" },
+          { name: "Euler's Homogeneous Function Theorem", sub: "sub-m1", unit: 1, kw: "euler homogeneous degree partial differentiation" },
+          { name: "Taylor & Maclaurin Power Series", sub: "sub-m1", unit: 2, kw: "taylor maclaurin expansion polynomial series" },
+          { name: "Asymptotic Big-O / Omega / Theta Notations", sub: "sub-dsa-bcse007", unit: 1, kw: "big o omega theta asymptotic time complexity" },
+          { name: "QuickSort Partition & Recurrence T(n) = 2T(n/2) + O(n)", sub: "sub-dsa-bcse007", unit: 2, kw: "quicksort partition pivot merge sort best worst" }
+        ];
 
     CORE_FORMULAS.forEach((f, idx) => {
       items.push({
@@ -122,7 +132,7 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
     });
 
     return items;
-  }, [subjects]);
+  }, [subjects, activeProgram]);
 
   // Filtered results
   const filteredResults = useMemo(() => {

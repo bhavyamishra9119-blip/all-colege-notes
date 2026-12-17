@@ -3156,6 +3156,318 @@ export const expectedQuestionPapers = [
         }
       ]
     }
+  },
+
+  // =========================================================================
+  // 10. BCA-C101: Problem Solving using C (BCA Semester 1)
+  // =========================================================================
+  {
+    id: 'qp-bca-c',
+    program: 'BCA',
+    code: 'BCA-C101',
+    subject: 'Problem Solving using C',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    course: 'BCA (Bachelor of Computer Applications)',
+    university: 'University End-Semester BCA Curriculum',
+    timeAllowed: '3 Hours',
+    maxMarks: 60,
+    passingMarks: 24,
+    probability: '97% High-Yield BCA Match',
+    instructions: [
+      'Question No. 1 in Section A is COMPULSORY and carries 20 marks (10 x 2 Marks).',
+      'Attempt FOUR questions from Section B, selecting ONE question from each Unit (10 Marks each).',
+      'Draw neat ANSI flowchart symbols, memory layout stacks, and trace tables wherever applicable.',
+      'Include proper C syntax, NULL checks for dynamic allocation, and dry-run outputs.'
+    ],
+    sectionA: {
+      title: 'SECTION A (COMPULSORY)',
+      marks: 20,
+      note: 'Answer ALL ten short questions. Each question carries 2 marks.',
+      questions: [
+        {
+          qNum: 'Q1 (a)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Differentiate between Algorithm and Pseudocode, and name the flowchart symbol for Decision.',
+          expectedFrequency: 'High (BCA Sem 1 Frequent)',
+          modelAnswer: '1. **Algorithm:** Numbered natural-language sequence of unambiguous steps.\n2. **Pseudocode:** Indented code-like structured notation easily convertible to C.\n3. **Decision Symbol:** **Diamond** (with 1 input and True/False exits).',
+          keyMarkingPoints: ['1 Mark for difference', '1 Mark for Diamond symbol']
+        },
+        {
+          qNum: 'Q1 (b)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Who developed C at Bell Labs, and what are its two predecessor languages?',
+          expectedFrequency: 'High',
+          modelAnswer: '1. Developed by **Dennis Ritchie** in **1972** at **AT&T Bell Laboratories**.\n2. Predecessor languages: **BCPL** (Martin Richards) and **B** (Ken Thompson).',
+          keyMarkingPoints: ['1 Mark for Dennis Ritchie & Bell Labs', '1 Mark for BCPL & B']
+        },
+        {
+          qNum: 'Q1 (c)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Evaluate `(float)5 / 2` vs `(float)(5 / 2)` and name the conversion type.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. `(float)5 / 2` converts `5` explicitly to `5.0f` before division $\\implies$ **`2.5`** (Explicit Type Casting + Implicit promotion of `2`).\n2. `(float)(5 / 2)` performs integer division `5 / 2 = 2` first, then casts $\\implies$ **`2.0`**.',
+          keyMarkingPoints: ['1 Mark per evaluated value with reason']
+        },
+        {
+          qNum: 'Q1 (d)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'Compare `while` and `do-while` loops with minimum iteration counts.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **`while` (Entry-Controlled):** Tests condition before body; executes minimum **0 times**.\n2. **`do-while` (Exit-Controlled):** Runs body first, then tests `while(cond);`; executes minimum **1 time**.',
+          keyMarkingPoints: ['Entry vs Exit terminology + 0 vs 1 minimum run']
+        },
+        {
+          qNum: 'Q1 (e)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'What happens if `break;` is omitted inside a `switch-case` block?',
+          expectedFrequency: 'High',
+          modelAnswer: 'Execution **falls through** sequentially into the statements of subsequent `case` blocks (even if their labels do not match) until a `break;` or closing `}` is reached.',
+          keyMarkingPoints: ['Mention fall-through behavior explicitly']
+        },
+        {
+          qNum: 'Q1 (f)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Compare `sizeof(s)` vs `strlen(s)` for `char s[20] = "BCA";`.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. `strlen(s)` returns **3** (counts characters before `\\0`).\n2. `sizeof(s)` returns **20** (total reserved byte size of array in RAM).',
+          keyMarkingPoints: ['3 vs 20 with null-terminator distinction']
+        },
+        {
+          qNum: 'Q1 (g)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Distinguish `#include <stdio.h>` vs `#include "mydefs.h"`.',
+          expectedFrequency: 'Medium',
+          modelAnswer: '1. `<stdio.h>` searches **standard system compiler header folders** first.\n2. `"mydefs.h"` searches the **current project directory** first before falling back to system folders.',
+          keyMarkingPoints: ['System path vs Local project directory order']
+        },
+        {
+          qNum: 'Q1 (h)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Distinguish between a **Wild Pointer** and a **Dangling Pointer**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **Wild Pointer:** An **uninitialized** pointer holding random garbage (`int *p;`).\n2. **Dangling Pointer:** A pointer holding an address whose target RAM has already been **freed (`free(p)`)** or popped off the Stack.',
+          keyMarkingPoints: ['1 Mark each with clear definition']
+        },
+        {
+          qNum: 'Q1 (i)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Find `sizeof(struct S)` (ignoring padding) vs `sizeof(union U)` for members `{ char c; int i; double d; }` (`1B, 4B, 8B`).',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **Struct:** Sums member sizes $\\ge 1 + 4 + 8 = \\mathbf{13}$ bytes (16 bytes with alignment padding).\n2. **Union:** Equals largest member size $\\max(1, 4, 8) = \\mathbf{8}$ bytes.',
+          keyMarkingPoints: ['Sum (struct) vs Max (union) calculation']
+        },
+        {
+          qNum: 'Q1 (j)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Name the two major runtime differences between `malloc()` and `calloc()`.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. `malloc(bytes)` takes **1 argument** and leaves RAM **uninitialized (garbage)**.\n2. `calloc(n, size)` takes **2 arguments** and **zero-initializes** every allocated byte to `0`.',
+          keyMarkingPoints: ['Argument count + garbage vs zero-init']
+        }
+      ]
+    },
+    sectionB: {
+      title: 'SECTION B (ATTEMPT ONE QUESTION PER UNIT)',
+      marks: 40,
+      units: [
+        {
+          unitNum: 1,
+          unitTitle: 'UNIT I: Problem Solving, C Fundamentals & Core Concepts',
+          questions: [
+            {
+              qNum: 'Q2',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Draw the 5-Segment Memory Layout of a C program in RAM and explain what is stored in Text, Initialized Data, BSS, Heap, and Stack.',
+                  solution: '1. **Text Segment (Lowest Address):** Read-only executable machine code of functions.\\n2. **Initialized Data:** Globals and `static` variables explicitly set to non-zero values.\\n3. **BSS:** Uninitialized or `0`-initialized globals and `static` variables (zeroed before `main`).\\n4. **Heap:** Grows upward; serves runtime `malloc`/`calloc`/`realloc`.\\n5. **Stack (Highest Address):** Grows downward; stores active function call frames, parameters, and `auto` locals.',
+                  markingScheme: '2 Marks for labeled diagram | 3 Marks for segment roles'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain all 4 Storage Classes in C (`auto`, `register`, `static`, `extern`) with storage, default value, scope, and lifetime.',
+                  solution: '1. `auto`: Stack RAM, garbage default, local block scope, dies on block exit.\\n2. `register`: CPU register request, garbage default, local scope, `&` illegal.\\n3. `static`: Data/BSS RAM, `0` default, block/file scope, persists across function calls until program termination.\\n4. `extern`: Data/BSS RAM, `0` default, global multi-file linkage, lives for entire program.',
+                  markingScheme: '1.25 Marks per storage class with all 4 properties'
+                }
+              ]
+            },
+            {
+              qNum: 'Q3 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Write an Algorithm, Pseudocode, and trace steps to check whether a given integer $N$ is an Armstrong Number (e.g., 153 = $1^3 + 5^3 + 3^3$).',
+                  solution: '1. Read `N`, save `temp = N`, `sum = 0`.\\n2. Loop while `N > 0`: extract `d = N % 10`, add `sum += d*d*d`, set `N = N / 10`.\\n3. Compare `sum == temp`.\\n4. **Trace (153):** `d=3 -> sum=27`; `d=5 -> sum=27+125=152`; `d=1 -> sum=153 == 153` (Armstrong!).',
+                  markingScheme: '2 Marks Algorithm | 2 Marks Pseudocode | 2 Marks Dry-Run Trace'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Explain Operator Precedence vs Associativity and evaluate `int y = 5 + 12 / 4 * 2 - 3 % 2;`.',
+                  solution: '1. `*`, `/`, `%` have higher precedence than `+`, `-` and associate Left-to-Right.\\n2. `12 / 4 = 3` $\\to$ `3 * 2 = 6` $\\to$ `3 % 2 = 1`.\\n3. `5 + 6 - 1 = 10` $\\implies$ `y = 10`.',
+                  markingScheme: '2 Marks definitions | 2 Marks step-by-step evaluation'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 2,
+          unitTitle: 'UNIT II: Decision Control, Loops & Functions',
+          questions: [
+            {
+              qNum: 'Q4',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Write a menu-driven C program using `switch-case` and nested `if` to perform `+`, `-`, `*`, `/` on two floats with zero-division protection.',
+                  solution: '1. Declare `float a, b; char op;` and read inputs.\\n2. Use `switch(op)` with `case `+``, `case `-``, `case `*``, and `case `/` containing `if (b != 0) printf("%.2f", a / b); else printf("Error");`.\\n3. Include `break;` after every case and a `default:` error handler.',
+                  markingScheme: '2 Marks structure | 2 Marks zero-division guard | 1 Mark breaks/default'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Differentiate Call by Value vs Call by Reference with complete C code swapping two integers.',
+                  solution: '1. **Call by Value:** `void swapVal(int a, int b)` swaps only Stack copies; caller variables remain unchanged.\\n2. **Call by Reference:** `void swapRef(int *a, int *b) { int t = *a; *a = *b; *b = t; }` called via `swapRef(&x, &y)` permanently swaps caller `x` and `y`.',
+                  markingScheme: '2 Marks contrast | 3 Marks working pointer swap code'
+                }
+              ]
+            },
+            {
+              qNum: 'Q5 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Write a recursive C function to generate Fibonacci term $F(n)$ and trace the recursion tree for `fib(4)`.',
+                  solution: '1. Base case: `if (n <= 1) return n;`\\n2. Recursive step: `return fib(n - 1) + fib(n - 2);`\\n3. Trace `fib(4) -> fib(3)+fib(2) -> (fib(2)+1)+(1+0) -> 3` across 9 total calls.',
+                  markingScheme: '2 Marks C function | 3 Marks full call tree trace'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Compare Functions vs Parameterized Macros (`#define`) and explain `break`, `continue`, and `goto` jumps.',
+                  solution: '1. **Functions vs Macros:** Compiler runtime call vs preprocessor text substitution; typed vs untyped; supports recursion vs cannot recurse.\\n2. **Jumps:** `break` exits loop; `continue` skips to next cycle; `goto` jumps cleanly out of nested loops to `label:`.',
+                  markingScheme: '2.5 Marks Functions vs Macros | 2.5 Marks Jump statements'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 3,
+          unitTitle: 'UNIT III: Arrays, Strings & C Preprocessor',
+          questions: [
+            {
+              qNum: 'Q6',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Write Bubble Sort in C and trace every pass on `{40, 15, 30, 5, 20}` (ascending).',
+                  solution: '1. Outer loop `i = 0..n-2`, inner `j = 0..n-2-i`, swap if `a[j] > a[j+1]`.\\n2. Pass 1 moves `40` to end: `{15, 30, 5, 20, 40}`.\\n3. Pass 2 moves `30` into place: `{15, 5, 20, 30, 40}`.\\n4. Pass 3 produces `{5, 15, 20, 30, 40}` (Pass 4 swapped=0 early exit).',
+                  markingScheme: '3 Marks C code | 3 Marks step-by-step pass trace'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Calculate the Row-Major byte address of `M[3][2]` in `int M[5][4]` starting at Base = `4000` (`sizeof(int) = 4`).',
+                  solution: '1. Formula: `Base + (i * Cols + j) * w`.\\n2. `4000 + (3 * 4 + 2) * 4 = 4000 + 14 * 4 = 4056`.',
+                  markingScheme: '2 Marks formula | 2 Marks exact calculation 4056'
+                }
+              ]
+            },
+            {
+              qNum: 'Q7 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Implement manual `myStrlen()`, `myStrcpy()`, and palindrome check on strings without using `<string.h>`.',
+                  solution: '1. `myStrlen`: increment `len` while `s[len] != \'\\0\'`.\\n2. `myStrcpy`: copy `dest[i] = src[i]` until `\\0`, then set `dest[i] = \'\\0\'`.\\n3. Palindrome: compare `s[i] != s[len - 1 - i]` for `i < len / 2`.',
+                  markingScheme: '2 Marks per manual string operation'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Explain Preprocessor File Inclusion, Header Guards (`#ifndef`), and Macros with arguments showing parentheses pitfalls.',
+                  solution: '1. File inclusion copies headers via `<...>` or `"..."`; Header guards prevent duplicate definitions.\\n2. Macro pitfalls: `#define SQ(x) x*x` turns `SQ(2+3)` into `2+3*2+3 = 11`; fix with `#define SQ(x) ((x)*(x))`.',
+                  markingScheme: '2 Marks header guards | 2 Marks macro parentheses demo'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 4,
+          unitTitle: 'UNIT IV: Pointers, Structures, Unions & Dynamic Memory Allocation',
+          questions: [
+            {
+              qNum: 'Q8',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Explain any 5 pointer types among NULL, Void, Wild, Dangling, Function, Near, Far, and Huge pointers with C syntax.',
+                  solution: '1. **NULL:** `int *p = NULL;` (safe unassigned state).\\n2. **Void:** `void *vp = &x;` (generic pointer, cast `*(int *)vp`).\\n3. **Wild:** `int *p;` (uninitialized garbage).\\n4. **Dangling:** points to `free()`d Heap or popped Stack frame.\\n5. **Function Pointer:** `int (*fp)(int, int) = add;` invoked via `fp(2, 3)`.',
+                  markingScheme: '1 Mark per pointer type with syntax/purpose'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain Dynamic Memory Allocation (`malloc`, `calloc`, `realloc`, `free`) and write a C program resizing an integer array from `n1` to `n2`.',
+                  solution: '1. Allocate initial array `int *a = calloc(n1, sizeof(int));` + `NULL` check.\\n2. Resize safely via `int *tmp = realloc(a, n2 * sizeof(int)); if (!tmp) { free(a); return 1; } a = tmp;`.\\n3. Finish with `free(a); a = NULL;` preventing leaks and dangling pointers.',
+                  markingScheme: '2 Marks function roles | 3 Marks safe realloc + free/NULL C code'
+                }
+              ]
+            },
+            {
+              qNum: 'Q9 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Define an Array of Structures for `Book(id, title, price)` and use pointer-based structure handling (`->`) to print books priced above ₹500.',
+                  solution: '1. Define `struct Book { int id; char title[40]; float price; };`.\\n2. Loop `struct Book *p = books; p < books + n; p++`.\\n3. Check `if (p->price > 500.0f) printf("%d %s %.2f\\n", p->id, p->title, p->price);`.',
+                  markingScheme: '2 Marks struct definition | 2 Marks array of structs | 2 Marks pointer arrow traversal'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Compare Nested Structures vs Unions with memory layout explanation.',
+                  solution: '1. **Nested Struct:** Embeds `struct Date` inside `struct Student`; every field has its own RAM slot (`e.doj.y`).\\n2. **Union:** Overlays all fields at offset `0` in one shared block sized to the largest field; only one member holds a valid value at once.',
+                  markingScheme: '2 Marks nested struct syntax | 2 Marks union shared memory contrast'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 ];
 

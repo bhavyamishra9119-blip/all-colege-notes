@@ -9,7 +9,7 @@
    5. Modify the Search bar behavior
    ========================================================================= */
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   BookOpen, 
   FileText, 
@@ -27,6 +27,7 @@ import {
 import { initialSubjects, academicYears } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
 import HeroWebGLSlides from './HeroWebGLSlides';
+import ProgramSwitcher from './ProgramSwitcher';
 
 /* -------------------------------------------------------------------------
    ACTIVE 5 CORE SUBJECTS (All other subject cards are inactive / dead)
@@ -48,7 +49,8 @@ const ACTIVE_SUBJECT_IDS = new Set([
   'sub-py',
   'sub-python',
   'sub-dsa-bcse007',
-  'sub-bcse007'
+  'sub-bcse007',
+  'sub-bca-c'
 ]);
 
 export const isSubjectCardActive = (sub) => {
@@ -68,6 +70,7 @@ export const isSubjectCardActive = (sub) => {
   if (code === 'PHYS102' || code === 'BPHY-001') return true;
   if (code === 'BCSE-004' || code === 'PYTHON') return true;
   if (code === 'BCSE-007') return true;
+  if (code === 'BCA-C101') return true;
 
   return false;
 };
@@ -77,6 +80,10 @@ export const getSubjectPdf = (sub) => {
   const id = (sub.id || '').toLowerCase();
   const code = (sub.code || '').toUpperCase();
   const name = (sub.name || '').toLowerCase();
+
+  if (id === 'sub-bca-c' || code === 'BCA-C101' || sub.program === 'BCA') {
+    return { url: null, name: 'BCA_C101_Problem_Solving_C_Notes.pdf' };
+  }
 
   if (id.includes('beee') || code.includes('BELE') || name.includes('electrical')) {
     return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: 'BELE001_BEEE_Notes.pdf' };
@@ -105,7 +112,7 @@ export const getSubjectPdf = (sub) => {
   return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: `${sub.code || 'College'}_Notes.pdf` };
 };
 
-export default function NowShowing({ onReadNotes, onOpenPapers, onNavigateTab }) {
+export default function NowShowing({ activeProgram = 'BTECH', onChangeProgram, onReadNotes, onOpenPapers, onNavigateTab }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
      - selectedSem: Active Semester filter ('All', '1', '2')
@@ -115,8 +122,14 @@ export default function NowShowing({ onReadNotes, onOpenPapers, onNavigateTab })
   const [searchQuery, setSearchQuery] = useState('');
   const catalogRef = React.useRef(null);
   
-  // Only present verified, active subjects with full notes ready
-  const activeSubjects = initialSubjects.filter(isSubjectCardActive);
+  // Only present verified, active subjects with full notes ready, isolated strictly by degree program
+  const activeSubjects = initialSubjects.filter(
+    (sub) => isSubjectCardActive(sub) && (sub.program || 'BTECH') === activeProgram
+  );
+
+  useEffect(() => {
+    setSelectedSem('All');
+  }, [activeProgram]);
 
   /* -----------------------------------------------------------------------
      FILTER LOGIC
@@ -151,9 +164,18 @@ export default function NowShowing({ onReadNotes, onOpenPapers, onNavigateTab })
          ------------------------------------------------------------------- */}
       <div ref={catalogRef} className="glass-panel" style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: 0 }}>Subject Catalog</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: '4px 0 0 0' }}>All 8 Core B.Tech Subjects with Complete Lecture Notes</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: 0 }}>Subject Catalog</h2>
+              {onChangeProgram && (
+                <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
+              )}
+            </div>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: 0 }}>
+              {activeProgram === 'BCA'
+                ? 'BCA Program — Syllabus-Strict Lecture Notes, Solved Examples & Practice'
+                : 'All 8 Core B.Tech Subjects with Complete Lecture Notes'}
+            </p>
           </div>
 
           {/* Quick Search Input */}
@@ -185,7 +207,9 @@ export default function NowShowing({ onReadNotes, onOpenPapers, onNavigateTab })
             { id: 'All', label: `All Subjects (${activeSubjects.length})` },
             { id: '1', label: `Semester 1 (${activeSubjects.filter(s => s.semester === 1).length} Subjects)` },
             { id: '2', label: `Semester 2 (${activeSubjects.filter(s => s.semester === 2).length} Subjects)` }
-          ].map(tab => {
+          ]
+            .filter((tab) => tab.id === 'All' || activeSubjects.some((s) => s.semester === Number(tab.id)))
+            .map(tab => {
             const isSelected = selectedSem === tab.id;
             return (
               <button
@@ -348,6 +372,29 @@ export default function NowShowing({ onReadNotes, onOpenPapers, onNavigateTab })
                     )}
                     {(() => {
                       const pdf = getSubjectPdf(sub);
+                      if (!pdf.url) {
+                        return (
+                          <button
+                            type="button"
+                            className="btn-outline"
+                            style={{
+                              padding: '8px 12px',
+                              fontSize: '0.82rem',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer'
+                            }}
+                            title="Open Notes Reader to Print / Save PDF"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onReadNotes && onReadNotes(sub);
+                            }}
+                          >
+                            <Download size={14} color="var(--neon-cyan)" />
+                          </button>
+                        );
+                      }
                       return (
                         <button 
                           type="button"

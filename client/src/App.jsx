@@ -11,6 +11,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Sidebar from './components/Sidebar';
 import NowShowing from './components/NowShowing';
+import ProgramSwitcher from './components/ProgramSwitcher';
 const SensoryLab = React.lazy(() => import('./components/SensoryLab'));
 const ExamRevision = React.lazy(() => import('./components/ExamRevision'));
 const ExpectedQuestionPapers = React.lazy(() => import('./components/ExpectedQuestionPapers'));
@@ -165,7 +166,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.13';
+    const CURRENT_APK_VERSION = '2.2.14';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -249,6 +250,13 @@ export default function App() {
      - 'doubt-forum'    : Student Q&A Community Forum (Section 6)
      ----------------------------------------------------------------------- */
   const [activeTab, setActiveTab] = useState('subjects-notes');
+  const [activeProgram, setActiveProgram] = useState(() => {
+    try {
+      return localStorage.getItem('acn_active_program') === 'BCA' ? 'BCA' : 'BTECH';
+    } catch {
+      return 'BTECH';
+    }
+  });
   const [assignmentTarget, setAssignmentTarget] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -370,24 +378,44 @@ export default function App() {
      2. CROSS-SECTION ACTION HANDLERS
      Passes selected subject data from catalog to reader or download hub
      ----------------------------------------------------------------------- */
-  const ALLOWED_CORE_IDS = ['sub-beee', 'sub-aiml', 'sub-m1', 'sub-c1', 'sub-webtech', 'sub-p1', 'sub-physics', 'sub-py', 'sub-python', 'sub-dsa-bcse007', 'sub-bcse007'];
+  const ALLOWED_CORE_IDS = ['sub-beee', 'sub-aiml', 'sub-m1', 'sub-c1', 'sub-webtech', 'sub-p1', 'sub-physics', 'sub-py', 'sub-python', 'sub-dsa-bcse007', 'sub-bcse007', 'sub-bca-c'];
   const isSubjectValid = (subject) => {
     if (!subject) return false;
     // CS301 (Data Structures and Algorithms) is dead as per user instructions
     if (subject.id === 'sub-dsa' || subject.code === 'CS301') return false;
     if (ALLOWED_CORE_IDS.includes(subject.id)) return true;
     const code = (subject.code || '').toUpperCase().trim();
-    return ['BELE-001', 'EE101', 'BCSE-011', 'BMAT-001', 'BCSE-008', 'CS102', 'BCSE-012', 'PHYS102', 'BPHY-001', 'BCSE-004', 'PYTHON', 'BCSE-007'].includes(code);
+    return ['BELE-001', 'EE101', 'BCSE-011', 'BMAT-001', 'BCSE-008', 'CS102', 'BCSE-012', 'PHYS102', 'BPHY-001', 'BCSE-004', 'PYTHON', 'BCSE-007', 'BCA-C101'].includes(code);
+  };
+
+  const handleChangeProgram = (prog) => {
+    const next = prog === 'BCA' ? 'BCA' : 'BTECH';
+    setActiveProgram(next);
+    try {
+      localStorage.setItem('acn_active_program', next);
+    } catch {}
+    setSelectedSubject(null);
+    setAssignmentTarget(null);
   };
 
   const handleOpenNotesReader = (subject) => {
     if (!isSubjectValid(subject)) return;
+    if (subject.program) {
+      const next = subject.program === 'BCA' ? 'BCA' : 'BTECH';
+      setActiveProgram(next);
+      try { localStorage.setItem('acn_active_program', next); } catch {}
+    }
     setSelectedSubject(subject);
     setActiveTab('notes-reader');
   };
 
   const handleSelectSearchResult = ({ subjectId, unitNum, topicTitle }) => {
     const matched = initialSubjects.find(s => s.id === subjectId || s.code?.toLowerCase() === subjectId?.toLowerCase()) || initialSubjects[0];
+    if (matched?.program) {
+      const next = matched.program === 'BCA' ? 'BCA' : 'BTECH';
+      setActiveProgram(next);
+      try { localStorage.setItem('acn_active_program', next); } catch {}
+    }
     setSelectedSubject({ ...matched, targetUnitNum: unitNum, targetTopic: topicTitle });
     setActiveTab('notes-reader');
   };
@@ -401,6 +429,8 @@ export default function App() {
       case 'subjects-notes':
         return (
           <NowShowing 
+            activeProgram={activeProgram}
+            onChangeProgram={handleChangeProgram}
             onReadNotes={handleOpenNotesReader}
             onOpenAiStudio={openAiStudio}
             onOpenPapers={(sub) => {
@@ -428,6 +458,7 @@ export default function App() {
         return (
           <SensoryLab 
             currentUser={currentUser}
+            activeProgram={activeProgram}
             subjectContext={selectedSubject} 
             isUnitsCollapsed={isUnitsCollapsed}
             setIsUnitsCollapsed={setIsUnitsCollapsed}
@@ -445,14 +476,16 @@ export default function App() {
           />
         );
       case 'short-notes':
-        return <ExamRevision currentUser={currentUser} initialSubject={selectedSubject} />;
+        return <ExamRevision currentUser={currentUser} initialSubject={selectedSubject} activeProgram={activeProgram} onChangeProgram={handleChangeProgram} />;
       case 'question-papers':
-        return <ExpectedQuestionPapers currentUser={currentUser} initialSubject={selectedSubject} />;
+        return <ExpectedQuestionPapers currentUser={currentUser} initialSubject={selectedSubject} activeProgram={activeProgram} onChangeProgram={handleChangeProgram} />;
       case 'downloads-lab':
-        return <LabManuals currentUser={currentUser} preselectedSubject={selectedSubject} />;
+        return <LabManuals currentUser={currentUser} preselectedSubject={selectedSubject} activeProgram={activeProgram} onChangeProgram={handleChangeProgram} />;
       case 'assignments':
         return (
           <Assignments
+            activeProgram={activeProgram}
+            onChangeProgram={handleChangeProgram}
             initialTarget={assignmentTarget}
             defaultSubject={selectedSubject}
             onBackToNotes={(sub) => {
@@ -474,6 +507,8 @@ export default function App() {
       default:
         return (
           <NowShowing 
+            activeProgram={activeProgram}
+            onChangeProgram={handleChangeProgram}
             onReadNotes={handleOpenNotesReader}
             onNavigateTab={(tab) => {
               setActiveTab(tab);
@@ -557,8 +592,9 @@ export default function App() {
             >
               <Menu size={20} />
             </button>
-            <div className="nav-title-group">
+            <div className="nav-title-group" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <h2>{getSectionTitle()}</h2>
+              <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={handleChangeProgram} compact />
             </div>
           </div>
 
@@ -712,7 +748,8 @@ export default function App() {
             onClose={() => setQuickSearchOpen(false)}
             onSelectResult={handleSelectSearchResult}
             onOpenAiStudio={openAiStudio}
-            subjects={initialSubjects}
+            activeProgram={activeProgram}
+            subjects={initialSubjects.filter((s) => (s.program || 'BTECH') === activeProgram)}
           />
         )}
       </React.Suspense>
