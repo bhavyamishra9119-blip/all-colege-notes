@@ -14,7 +14,10 @@ const SUBJECT_ID_MAP = {
   'dsa': 'sub-dsa-bcse007',
   'data structures': 'sub-dsa-bcse007',
   'bca-c': 'sub-bca-c',
-  'bca c': 'sub-bca-c'
+  'bca c': 'sub-bca-c',
+  'bca-cf': 'sub-bca-cf',
+  'computer fundamentals': 'sub-bca-cf',
+  'ms office': 'sub-bca-cf'
 };
 
 export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [], activeProgram = 'BTECH' }) {
@@ -101,7 +104,11 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
           { name: "C Storage Classes (auto, register, static, extern)", sub: "sub-bca-c", unit: 1, kw: "storage class auto register static extern" },
           { name: "Call by Value vs Call by Reference & Recursion", sub: "sub-bca-c", unit: 2, kw: "call by reference recursion switch loop" },
           { name: "2D Array Row-Major Addressing & Binary Search", sub: "sub-bca-c", unit: 3, kw: "row major binary search bubble sort string macro" },
-          { name: "8 Pointer Types & Dynamic Memory (malloc, calloc, realloc, free)", sub: "sub-bca-c", unit: 4, kw: "pointer wild dangling void malloc calloc realloc free struct union" }
+          { name: "8 Pointer Types & Dynamic Memory (malloc, calloc, realloc, free)", sub: "sub-bca-c", unit: 4, kw: "pointer wild dangling void malloc calloc realloc free struct union" },
+          { name: "Computer Block Diagram, Generations & Quantum/Neuromorphic", sub: "sub-bca-cf", unit: 1, kw: "generations block diagram alu cu sram dram cache hit ratio ssd drive onedrive copilot" },
+          { name: "Input, Output & Optical Scanning (OCR, OMR, MICR, AI Projectors)", sub: "sub-bca-cf", unit: 2, kw: "touch screen resistive capacitive laser inkjet dot matrix plotter ocr omr micr rfid camera" },
+          { name: "Windows, Office 365 & MS Word (Mail Merge, Macros, Grammarly)", sub: "sub-bca-cf", unit: 3, kw: "windows control panel recycle bin office 365 word mail merge macro grammarly shortcut" },
+          { name: "MS Excel ($A$1, SUM, IF, Validation, Charts) & PowerPoint + AI", sub: "sub-bca-cf", unit: 4, kw: "excel formula absolute reference freeze panes validation chart copilot powerpoint slide master action buttons speaker coach canva" }
         ]
       : [
           { name: "Thevenin Equivalent Theorem (Vth, Rth)", sub: "sub-beee", unit: 1, kw: "thevenin vth rth open circuit terminal voltage" },

@@ -73,6 +73,7 @@ import { physicsUnitsData, physicsSubjectDetails } from '../data/physicsNotesDat
 import { pythonUnitsData, pythonSubjectDetails } from '../data/pythonNotesData';
 import { dsaUnitsData, dsaSubjectDetails } from '../data/dsaNotesData';
 import { bcaCUnitsData, bcaCSubjectDetails } from '../data/bcaCNotesData';
+import { bcaCFUnitsData, bcaCFSubjectDetails } from '../data/bcaCFNotesData';
 import { FORMULA_SHEETS_BY_SUBJECT, getSubjectKeyFromFlags } from '../data/formulaSheetsData';
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
@@ -1304,7 +1305,9 @@ const ALLOWED_SUBJECT_IDS = [
   'sub-bcse007',
   'BCSE-007',
   'sub-bca-c',
-  'BCA-C101'
+  'BCA-C101',
+  'sub-bca-cf',
+  'BCA-C102'
 ];
 export const isSensorySubjectAllowed = (id) => {
   if (!id) return false;
@@ -1338,7 +1341,8 @@ export default function SensoryLab({
     physicsSubjectDetails,
     pythonSubjectDetails,
     dsaSubjectDetails,
-    bcaCSubjectDetails
+    bcaCSubjectDetails,
+    bcaCFSubjectDetails
   ];
   const allSubjects = rawSubjects.filter((s) => (s.program || 'BTECH') === activeProgram);
   
@@ -1572,6 +1576,7 @@ export default function SensoryLab({
   }, []);
 
   // Active Subject & Active Unit Data
+  const isBCACF = currentSubjectId === 'sub-bca-cf' || currentSubjectId === 'BCA-C102';
   const isBCAC = currentSubjectId === 'sub-bca-c' || currentSubjectId === 'BCA-C101';
   const isDSA = currentSubjectId === 'sub-dsa-bcse007' || currentSubjectId === 'BCSE-007' || currentSubjectId === 'sub-bcse007';
   const isPython = currentSubjectId === 'sub-py' || currentSubjectId === 'BCSE-004' || currentSubjectId === 'sub-python';
@@ -1582,7 +1587,7 @@ export default function SensoryLab({
   const isMath1 = currentSubjectId === 'sub-m1' || currentSubjectId === 'sub-math1' || currentSubjectId === 'BMAT-001' || currentSubjectId === 'MATH101';
   const isWebTech = currentSubjectId === 'sub-webtech' || currentSubjectId === 'BCSE-012' || currentSubjectId === 'sub-web';
 
-  const activePdfUrl = isBCAC
+  const activePdfUrl = isBCACF || isBCAC
     ? null
     : isDSA
     ? "/Data_Structures_Master_Notes.pdf"
@@ -1602,7 +1607,9 @@ export default function SensoryLab({
                   ? "/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf"
                   : null;
 
-  const activePdfDownloadName = isBCAC
+  const activePdfDownloadName = isBCACF
+    ? "BCA_C102_Computer_Fundamentals_MS_Office_Notes.pdf"
+    : isBCAC
     ? "BCA_C101_Problem_Solving_using_C_Notes.pdf"
     : isDSA
     ? "Data Structures Master Notes.pdf"
@@ -1622,7 +1629,9 @@ export default function SensoryLab({
                   ? "BEEE notes.pdf"
                   : "Long_Notes.pdf";
 
-  const activePdfPageBadge = isBCAC
+  const activePdfPageBadge = isBCACF
+    ? "BCA-C102 • 4 Units Complete Notes"
+    : isBCAC
     ? "BCA-C101 • 4 Units Complete Notes"
     : isDSA
     ? "BCSE-007 • 12 Pages Long Notes"
@@ -1642,7 +1651,9 @@ export default function SensoryLab({
                   ? "BELE-001 • 78 Pages Long Notes"
                   : "University Long Notes";
 
-  const activePdfDescription = isBCAC
+  const activePdfDescription = isBCACF
+    ? "Official BCA syllabus long notes: Computer Generations, Block Diagram, AI/Quantum/Neuromorphic Systems, RAM/ROM/Cache, HDD/SSD/Optical & Cloud AI Backup; Input/Output & Scanning Hardware (OCR/OMR/MICR/AI Projectors); Windows OS, Office 365, MS Word (Mail Merge/Macros/Grammarly); MS Excel (Formulas/Validation/Charts/Copilot) & MS PowerPoint (Master Slide/Views/Animations/AI Tools)."
+    : isBCAC
     ? "Official BCA syllabus long notes: Problem Solving (Algorithms, Flowcharts, Pseudocode & Debugging), C Origin & 5-Segment RAM Layout, Storage Classes, Precedence & Casting, Decision & Loop Controls, Functions & Recursion, 1D/2D Arrays, Searching & Sorting, Strings & Preprocessor, 8 Pointer Types, Structures/Unions, and Dynamic Memory Allocation (malloc, calloc, realloc, free)."
     : isDSA
     ? "Official MMDU syllabus master notes: Asymptotic notation (O, Ω, Θ), 1D/2D/3D array memory addressing, sparse matrix triplet COO representation, complete sorting suite (Bubble/Selection/Insertion/Merge/Quick/Heap/Radix), Linear/Binary searching, Stacks (LIFO), Infix-Postfix-Prefix conversion & evaluation, recursion & Tower of Hanoi, Linear/Circular/Deque/Priority Queues, Singly/Doubly/Circular Linked Lists, Binary Trees, BST traversals & deletion cases, Graph representations (Adjacency Matrix/List), and BFS/DFS graph traversals."
@@ -1660,7 +1671,9 @@ export default function SensoryLab({
                 ? 'Official MMDU syllabus long notes: Matrices, Gauss-Jordan, Curvature, Indeterminate forms, Beta-Gamma, and Fourier series with solved exam questions.'
                 : 'Official MMDU syllabus long notes: DC/AC circuits, KCL/KVL, Thevenin equivalent, Transformers, DC machines, BJT, and Boolean logic with solved exam questions.';
 
-  const activeExamAlignedBadge = isBCAC
+  const activeExamAlignedBadge = isBCACF
+    ? "Covers 5 Generations, Von Neumann Block Diagram, AI/Quantum/Neuromorphic PCs, SRAM vs DRAM & Cache Hit Ratio, Optical/Cloud Copilot Sync, Resistive vs Capacitive Touch, Impact/Non-Impact Printers & Plotters, OCR/OMR/MICR, Windows & M365, Word Mail Merge/Macros/Grammarly, Excel Formulas ($A$1, SUM, IF, Validation, Charts, Copilot), and PowerPoint Slide Master/Action Buttons/Speaker Coach."
+    : isBCAC
     ? "Covers ANSI Flowcharts, 5-Segment C Memory Layout, Storage Classes, Type Conversion, Switch & Loop Jumps, Call by Reference, Recursion, Row-Major Addressing, Binary Search & Bubble/Selection Sort, Null-Terminated Strings, Parameterized Macros, 8 Pointer Types, Struct vs Union, and Heap DMA."
     : isDSA
     ? "Covers Big-O/Omega/Theta proofs, 1D/2D/3D address calculations, Lomuto/Hoare Quick Sort partitioning, Tower of Hanoi recurrence T(n)=2T(n-1)+1, circular queue modulo arithmetic, SLL/DLL pointer rewiring, BST 3-case deletion with inorder successor, and BFS/DFS graph traversals."
@@ -1737,6 +1750,26 @@ export default function SensoryLab({
       }
       return (
         <>In semester exams, examiners check for: <strong>(1) Step-by-step physical derivations</strong>, <strong>(2) Accurate ray/energy schematics</strong>, <strong>(3) Boxed final mathematical expressions</strong>. Always write definitions before deriving equations!</>
+      );
+    }
+    if (isBCACF) {
+      if (selectedUnitNum === 1) {
+        return (
+          <>In BCA semester exams, examiners check for: <strong>(1) Block Diagram (CU + ALU + Registers + Memory)</strong>, <strong>(2) SRAM vs DRAM vs Sequential Tape &amp; Cache Hit Ratio math</strong>, <strong>(3) Optical (CD/DVD), Flash &amp; Cloud Copilot auto-backup workflows</strong>.</>
+        );
+      }
+      if (selectedUnitNum === 2) {
+        return (
+          <>In BCA semester exams, examiners check for: <strong>(1) Resistive vs Capacitive touch &amp; Voice/Gesture pipelines</strong>, <strong>(2) Dot Matrix vs Inkjet vs Laser printers &amp; Drum/Flatbed Plotters</strong>, <strong>(3) Exact contrasts between OCR, OMR, MICR, Barcode &amp; Electronic Card Readers</strong>.</>
+        );
+      }
+      if (selectedUnitNum === 3) {
+        return (
+          <>In BCA semester exams, examiners check for: <strong>(1) Windows Recycle Bin vs Shift+Delete &amp; Control Panel roles</strong>, <strong>(2) Microsoft 365 cloud advantages over Perpetual Office</strong>, <strong>(3) MS Word Mail Merge 5-step flow, Macros (.docm) &amp; Grammarly vs F7</strong>.</>
+        );
+      }
+      return (
+        <>In BCA semester exams, examiners check for: <strong>(1) Excel leading &apos;=&apos;, Relative vs Absolute ($A$1) AutoFill, Data Validation &amp; Wide Print Setup</strong>, <strong>(2) PowerPoint Slide Master vs Normal/Slide Sorter Views &amp; 3-Slide Handouts</strong>, <strong>(3) Copilot, Canva Magic Design &amp; Speaker Coach</strong>.</>
       );
     }
     if (isBCAC) {
@@ -1819,7 +1852,9 @@ export default function SensoryLab({
     );
   };
 
-  const activeSubject = isBCAC
+  const activeSubject = isBCACF
+    ? bcaCFSubjectDetails
+    : isBCAC
     ? bcaCSubjectDetails
     : isDSA
     ? dsaSubjectDetails
@@ -1839,7 +1874,9 @@ export default function SensoryLab({
                   ? math1SubjectDetails
                   : (allSubjects.find(s => s.id === currentSubjectId) || beeeSubjectDetails);
 
-  const unitsList = isBCAC
+  const unitsList = isBCACF
+    ? bcaCFUnitsData
+    : isBCAC
     ? bcaCUnitsData
     : isDSA
     ? dsaUnitsData
@@ -1858,7 +1895,9 @@ export default function SensoryLab({
                 : isMath1 
                   ? math1UnitsData 
                   : (activeSubject.units || []);
-  const beeeUnit = isBCAC
+  const beeeUnit = isBCACF
+    ? (bcaCFUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaCFUnitsData[0])
+    : isBCAC
     ? (bcaCUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaCUnitsData[0])
     : isDSA
     ? (dsaUnitsData.find(u => u.unitNum === selectedUnitNum) || dsaUnitsData[0])
@@ -1886,6 +1925,7 @@ export default function SensoryLab({
   //          PDF from C:\Notes\B.Tech Notes 2026-27 for 1-click print/save
   // ══════════════════════════════════════════════════════════════════
   const getSubjectMasterPdf = () => {
+    if (isBCACF) return { url: null, name: 'BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf' };
     if (isBCAC) return { url: null, name: 'BCA_C101_Problem_Solving_C_All_Units_Notes.pdf' };
     if (isBEEE) return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: 'BELE001_BEEE_All_Units_Notes.pdf' };
     if (isAIML) return { url: '/AIML_notes_handwritten.pdf', name: 'BCSE011_AIML_All_Units_Notes.pdf' };
@@ -1899,6 +1939,7 @@ export default function SensoryLab({
   };
 
   const getUnitPdf = (uNum = selectedUnitNum) => {
+    if (isBCACF) return { url: null, name: `BCA_C102_Computer_Fundamentals_Unit_${uNum}_Notes.pdf` };
     if (isBCAC) return { url: null, name: `BCA_C101_Problem_Solving_C_Unit_${uNum}_Notes.pdf` };
     if (isBEEE) return { url: `/pdfs/units/BELE-001_Unit_${uNum}.pdf`, name: `BELE001_BEEE_Unit_${uNum}_Notes.pdf` };
     if (isAIML) return { url: `/pdfs/units/BCSE-011_Unit_${uNum}.pdf`, name: `BCSE011_AIML_Unit_${uNum}_Notes.pdf` };
@@ -1986,13 +2027,13 @@ export default function SensoryLab({
   };
 
   const getUnitFormulas = (unitNum) => {
-    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isAIML, isPython });
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isAIML, isPython });
     const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
     return subjectMap[unitNum] || subjectMap[1] || [];
   };
 
   const getAllSubjectUnitsFormulas = () => {
-    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isAIML, isPython });
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isAIML, isPython });
     const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
     return Object.keys(subjectMap)
       .map(u => ({ unitNum: Number(u), formulas: subjectMap[u] || [] }))
@@ -2549,7 +2590,7 @@ export default function SensoryLab({
             {/* Unit Switcher */}
             <div>
               <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '10px', display: 'block', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                Select Unit ({(isBEEE || isAIML || isMath1 || isWebTech || isC || isBCAC || isPython || isDSA) ? '4 Units Syllabus' : `${activeSubject.units?.length || 0} Units`}):
+                Select Unit ({(isBEEE || isAIML || isMath1 || isWebTech || isC || isBCAC || isBCACF || isPython || isDSA) ? '4 Units Syllabus' : `${activeSubject.units?.length || 0} Units`}):
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {unitsList.map(u => {

@@ -1433,5 +1433,187 @@ export const comprehensiveLabManuals = [
         "a": "Because macros do textual substitution before operator precedence rules apply; #define SQ(x) x*x expands SQ(2+3) to 2+3*2+3 = 11, whereas ((x)*(x)) yields 25."
       }
     ]
+  },
+  {
+    "id": "lab-bca-cf",
+    "program": "BCA",
+    "code": "BCA-C102P",
+    "subject": "Computer Fundamentals & MS Office Lab (BCA)",
+    "title": "BCA Computer Fundamentals & MS Office Practical Manual",
+    "semester": "Semester 1",
+    "year": "1st Year",
+    "fileSize": "3.5 MB",
+    "branch": "BCA (Bachelor of Computer Applications)",
+    "university": "BCA Official Practical Curriculum",
+    "syllabusMatch": "100% BCA Units I-IV Syllabus Aligned",
+    "pdfUrl": "",
+    "totalExperiments": 10,
+    "experimentsCount": "10 Core MS Office & Windows Practicals",
+    "experiments": [
+      {
+        "expNo": 1,
+        "title": "Windows Shell, Accessories, Control Panel & Recycle Bin Recovery (Unit III)",
+        "objective": "Create a structured semester folder tree in Drive D via File Explorer (Win+E), capture system specs with Snipping Tool (Win+Shift+S), and verify Recycle Bin Restore vs Shift+Delete.",
+        "algorithm": [
+          "Step 1: Press Win + E to open This PC (My Computer) and inspect Local Disk C:/D: capacity.",
+          "Step 2: Create D:\\BCA_Sem1\\Practical_Records and create Notes.txt in Notepad.",
+          "Step 3: Press Delete -> verify file appears inside Recycle Bin -> click Restore.",
+          "Step 4: Open Control Panel -> Programs & Features and System Properties; capture via Snipping Tool."
+        ],
+        "code": "=== WINDOWS LAB CHECKLIST (Unit III) ===\nWin + E         -> Open This PC / File Explorer\nCtrl + Shift+N  -> Create New Folder\nDel             -> Move file to Recycle Bin (Recoverable)\nShift + Del     -> Permanent deletion (bypasses Recycle Bin)\nWin + Shift + S -> Snipping Tool capture\nAlt + Tab       -> Switch running Windows applications",
+        "sampleInput": "Local test file Notes.txt inside D:\\BCA_Sem1",
+        "sampleOutput": "Notes.txt restored cleanly to original path from Recycle Bin."
+      },
+      {
+        "expNo": 2,
+        "title": "MS Word Formatting, Tables, Two-Column Layout & File Protection (Unit III)",
+        "objective": "Design a formatted college newsletter page with 2 newspaper Columns, custom styled Table, Superscript/Subscript formulas, and AES Password Encryption.",
+        "algorithm": [
+          "Step 1: Format Title (Center Ctrl+E, Bold Ctrl+B) and apply 1.5 line spacing + Justify (Ctrl+J).",
+          "Step 2: Use Ctrl+= for Subscript (H2O) and Ctrl+Shift++ for Superscript (x^2).",
+          "Step 3: Insert a 4x4 Attendance Table via Insert -> Table and apply header shading.",
+          "Step 4: Split body prose into 2 columns via Layout -> Columns -> Two.",
+          "Step 5: Protect file via File -> Info -> Protect Document -> Encrypt with Password."
+        ],
+        "code": "=== MS WORD FORMATTING & SHORTCUT GUIDE ===\nCtrl + N        -> New Document       | Ctrl + O -> Open\nCtrl + S        -> Save               | F12      -> Save As (.docx / .pdf)\nCtrl + H        -> Find & Replace     | F7       -> Spell & Grammar Check\nShift + F7      -> Thesaurus Synonyms | Ctrl + = -> Subscript\nCtrl + Shift++  -> Superscript        | Ctrl + J -> Justify Alignment",
+        "sampleInput": "Raw unformatted campus event notice text",
+        "sampleOutput": "Password-protected 2-column newsletter .docx with shaded 4x4 schedule table."
+      },
+      {
+        "expNo": 3,
+        "title": "MS Word Mail Merge: Generating Personalized Admit Cards (Unit III)",
+        "objective": "Automate generating 50 personalized BCA Semester Admit Cards combining a Word Main Document template with an Excel Data Source.",
+        "algorithm": [
+          "Step 1: Create AdmitList.xlsx with columns RollNo, Name, Course, Center.",
+          "Step 2: Design Admit Card layout in MS Word; open Mailings -> Start Mail Merge -> Letters.",
+          "Step 3: Click Select Recipients -> Use an Existing List and select AdmitList.xlsx.",
+          "Step 4: Click Insert Merge Field for <<Name>>, <<RollNo>>, <<Course>>, <<Center>>.",
+          "Step 5: Click Preview Results and Finish & Merge -> Edit Individual Documents."
+        ],
+        "code": "=== MAIL MERGE TEMPLATE PLACEHOLDERS ===\nUNIVERSITY EXAMINATION ADMIT CARD\nStudent Name : <<Name>>\nRoll Number  : <<RollNo>>\nProgram      : <<Course>>\nExam Center  : <<Center>>\n[Mailings -> Finish & Merge -> Print / Export Merged PDF]",
+        "sampleInput": "AdmitList.xlsx containing 50 student rows",
+        "sampleOutput": "50 individualized admit cards generated cleanly across 50 pages."
+      },
+      {
+        "expNo": 4,
+        "title": "MS Word Macros Automation & Grammarly Polish (Unit III)",
+        "objective": "Record a formatting Macro to standardize project headings in 1 click, save as .docm, and polish paragraph tone with Grammarly.",
+        "algorithm": [
+          "Step 1: Go to View -> Macros -> Record Macro, name it StyleHeading, assign shortcut Ctrl+Alt+H.",
+          "Step 2: Apply Bold, Font Size 14pt, Navy Color, Bottom Border, then click Stop Recording.",
+          "Step 3: Run Grammarly add-in inside Word to resolve passive voice and grammar alerts.",
+          "Step 4: Save workbook/doc as Macro-Enabled (.docm)."
+        ],
+        "code": "=== RECORDED VBA MACRO GENERATED BY WORD ===\nSub StyleHeading()\n    Selection.Font.Bold = wdToggle\n    Selection.Font.Size = 14\n    Selection.ParagraphFormat.SpaceAfter = 6\nEnd Sub",
+        "sampleInput": "10 unstyled section headings across a project draft",
+        "sampleOutput": "All 10 headings formatted uniformly via Ctrl+Alt+H + saved as Report_Macro.docm."
+      },
+      {
+        "expNo": 5,
+        "title": "MS Excel Formulas, AutoFill & Absolute Reference ($A$1) (Unit IV)",
+        "objective": "Build a Shopping Invoice sheet calculating Line Total, Discount using locked rate cell $F$1, and Net Payable via SUM, AVERAGE, MAX, MIN, and IF.",
+        "algorithm": [
+          "Step 1: Enter Item prices in B2:B6, Qty in C2:C6, and fixed 18% GST Rate in F1.",
+          "Step 2: In D2 enter =B2*C2 (Subtotal) and drag AutoFill down to D6.",
+          "Step 3: In E2 enter =D2*$F$1 (Absolute lock on F1) and drag down to E6.",
+          "Step 4: Compute Grand Total =SUM(D2:D6)+SUM(E2:E6) and Status =IF(D2>1000,\"BULK\",\"STD\")."
+        ],
+        "code": "=== EXCEL FORMULA SHEET (ROW 2 EXAMPLE) ===\nSubtotal (D2)    : =B2*C2\nGST 18% (E2)     : =D2*$F$1\nLine Total (G2)  : =D2+E2\nGrand Total (G8) : =SUM(G2:G6)\nHighest Item     : =MAX(G2:G6)\nOrder Tier (H2)  : =IF(G2>=5000, \"VIP Discount\", \"Standard\")",
+        "sampleInput": "5 invoice line items + GST = 0.18 in F1",
+        "sampleOutput": "Dynamic invoice auto-recalculating totals & bulk discount tiers cleanly."
+      },
+      {
+        "expNo": 6,
+        "title": "MS Excel Freeze Panes, Sort, Filter, Data Validation & Subtotal (Unit IV)",
+        "objective": "Manage a 100-row Student Marks dataset using Freeze Panes, 0-100 Data Validation, Multi-level Sort, Filter (Ctrl+Shift+L), and Department Subtotals.",
+        "algorithm": [
+          "Step 1: Select cell B2 -> View -> Freeze Panes to lock Row 1 and Col A.",
+          "Step 2: Highlight C2:E101 -> Data -> Data Validation -> Whole Number between 0 and 100.",
+          "Step 3: Sort by Course (A-Z) then Percentage (Largest to Smallest).",
+          "Step 4: Apply Data -> Subtotal -> At each change in Course -> Sum Fees / Average Marks."
+        ],
+        "code": "=== EXCEL DATA TOOLS SUMMARY ===\nFreeze Headers   : View -> Freeze Panes (Top Row / Cell B2)\nInput Rule 0-100 : Data -> Data Validation -> Whole Number [0..100]\nToggle Filter    : Ctrl + Shift + L\nGroup Totals     : Sort Category First -> Data -> Subtotal\nLock Formulas    : Format Cells (Unlock Inputs) -> Review -> Protect Sheet",
+        "sampleInput": "Raw unsorted student database with invalid entry test 150",
+        "sampleOutput": "Error alert blocks '150'; grouped Subtotals generated per Course."
+      },
+      {
+        "expNo": 7,
+        "title": "MS Excel Borders, Charts & Wide Page Print Setup + Copilot AI (Unit IV)",
+        "objective": "Visualize branch attendance with Column & Line Charts, configure Landscape Narrow Margins + Print Titles, and query Copilot for outliers.",
+        "algorithm": [
+          "Step 1: Format header row with dark fill shading, bold white text & All Borders.",
+          "Step 2: Select table -> Insert -> Column Chart (branch comparison) + Line Chart (monthly trend).",
+          "Step 3: Page Layout -> Orientation Landscape, Margins Narrow, Width: 1 Page, Print Titles $1:$1.",
+          "Step 4: Prompt Copilot: 'Flag students below 75% attendance and summarize lowest month.'"
+        ],
+        "code": "=== PRINT SETUP CHECKLIST (WIDE WORKBOOK) ===\n1. Orientation   : Page Layout -> Landscape\n2. Margins       : Narrow (maximizes horizontal space)\n3. Scale to Fit  : Width = 1 Page (zero horizontal page breaks)\n4. Print Titles  : Rows to repeat at top = $1:$1",
+        "sampleInput": "14-column monthly attendance matrix",
+        "sampleOutput": "Clean single-width PDF printout with repeating headers + Column Chart."
+      },
+      {
+        "expNo": 8,
+        "title": "MS PowerPoint Slide Master, Layouts, Views & Multimedia (Unit IV)",
+        "objective": "Design a cohesive 8-slide Seminar Deck using Slide Master for uniform college branding, Slide Sorter reordering, and embedded video.",
+        "algorithm": [
+          "Step 1: View -> Slide Master -> Insert College Logo & Page Footer # on parent master.",
+          "Step 2: Close Master View; press Ctrl+M to add slides obeying 6x6 bullet rule.",
+          "Step 3: Insert -> Video / Audio clip on Slide 4 and set Playback -> Automatically.",
+          "Step 4: Switch to Slide Sorter View to reorder slides and apply Morph/Fade Transitions."
+        ],
+        "code": "=== POWERPOINT MASTER & SHORTCUT COMMANDS ===\nCtrl + M   -> Insert New Slide\nF5         -> Start Slide Show from Slide 1\nShift + F5 -> Start Slide Show from Current Slide\nB / W      -> Blank screen to Black / White during live talk\nEsc        -> Exit Slide Show",
+        "sampleInput": "8 unstyled project seminar slides",
+        "sampleOutput": "Uniform branded presentation with embedded video demo and smooth transitions."
+      },
+      {
+        "expNo": 9,
+        "title": "PowerPoint Animations, Action Buttons & 3-Slide Handout Printing (Unit IV)",
+        "objective": "Sequence Entrance/Emphasis animations cleanly, wire interactive Home/Next Action Buttons, and export 3-Slides-Per-Page audience handouts.",
+        "algorithm": [
+          "Step 1: Apply Entrance (Fly In) animation to bullets sequenced On Click via Animation Pane.",
+          "Step 2: Insert -> Shapes -> Action Buttons (Home, Previous, Next) and map hyperlinks.",
+          "Step 3: Add detailed talking points in Notes Page View.",
+          "Step 4: File -> Print -> Print Layout: Handouts -> 3 Slides (includes audience note lines)."
+        ],
+        "code": "=== INTERACTIVE ACTION BUTTON MAPPING ===\nHome Button     -> Action Settings: Hyperlink to First Slide\nNext Button     -> Action Settings: Hyperlink to Next Slide\nQuiz Option B   -> Hyperlink to Slide 6 (Correct Answer Feedback)\nPrint Handout   -> File -> Print -> 3 Slides Per Page (Lined Notes)",
+        "sampleInput": "Interactive Quiz & Seminar Deck (.pptx)",
+        "sampleOutput": "Working clickable Action Button navigation + 3-slide lined Handout PDF."
+      },
+      {
+        "expNo": 10,
+        "title": "AI Presentation Pipeline: Copilot, Canva Magic Design & Speaker Coach (Unit IV)",
+        "objective": "Generate a draft deck from Project.docx using Microsoft Copilot, style a title deck via Canva Magic Design, and rehearse with Speaker Coach.",
+        "algorithm": [
+          "Step 1: Inside PowerPoint Copilot, run: 'Create an 8-slide deck from Project.docx.'",
+          "Step 2: Generate alternate infographic slides in Canva Magic Design and Export -> Microsoft PowerPoint (.pptx).",
+          "Step 3: Open Slide Show -> Rehearse with Coach and speak through Slides 1-4.",
+          "Step 4: Inspect Speaker Coach Rehearsal Report (WPM Pace, Filler Words, Originality)."
+        ],
+        "code": "=== SPEAKER COACH REHEARSAL CHECKLIST ===\n1. Ideal Pace         : 110 - 150 Words Per Minute\n2. Filler Words Target: 0 ('um', 'uh', 'like', 'basically')\n3. Slide Reading      : Paraphrase key ideas instead of reading bullets verbatim",
+        "sampleInput": "12-page Project.docx + 2-minute live voice rehearsal",
+        "sampleOutput": "Polished 8-slide deck + Speaker Coach feedback report confirming steady pace."
+      }
+    ],
+    "vivaQuestions": [
+      {
+        "q": "Compare SRAM and DRAM.",
+        "a": "SRAM uses flip-flop circuits, requires no refresh, is ultra-fast & expensive (used in CPU Cache). DRAM uses capacitors requiring periodic refresh, offers higher density & lower cost (used as Main RAM)."
+      },
+      {
+        "q": "What is the difference between OCR, OMR, and MICR?",
+        "a": "OCR converts scanned text images into editable text; OMR detects shaded MCQ exam bubbles cleanly; MICR magnetically reads E-13B iron-oxide ink digits printed on bank cheques even through stamps."
+      },
+      {
+        "q": "Why should you lock fixed tax/GST cells with $A$1 in MS Excel?",
+        "a": "Without $ (Absolute Reference), dragging a formula down shifts relative row numbers (E1 becomes E2, E3...) and multiplies against empty cells. Pressing F4 converts E1 to $E$1 so it stays locked."
+      },
+      {
+        "q": "What is the purpose of Slide Master in MS PowerPoint?",
+        "a": "Slide Master defines global logo placement, fonts, footer page numbers, and color themes from one parent slide so every slide in a 30-slide deck updates simultaneously."
+      },
+      {
+        "q": "Compare Normal Delete vs Shift+Delete and Mail Merge ingredients.",
+        "a": "Delete moves local files into Recycle Bin (recoverable via Restore); Shift+Delete permanently bypasses Recycle Bin. Mail Merge combines a Main Document template with an external Data Source (like Excel) to batch-produce personalized documents."
+      }
+    ]
   }
 ];

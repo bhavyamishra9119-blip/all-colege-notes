@@ -181,6 +181,27 @@ export const initialSubjects = [
       { num: 4, title: 'Pointers, Structures, Unions & DMA', pages: 14, status: 'Verified' }
     ]
   },
+  {
+    id: 'sub-bca-cf',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Computer Fundamentals & MS Office',
+    code: 'BCA-C102',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: Generations, Block Diagram & AI/Quantum/Neuromorphic Systems, Random/Sequential/Cache Memory, HDD/SSD, Optical & Cloud AI Backup; Input/Output/Scanning Devices (OCR/OMR/MICR/AI Projectors); MS Windows, Office 365, MS Word (Mail Merge/Macros/Grammarly); MS Excel (Formulas/Validation/Charts/Copilot) & MS PowerPoint (Master Slide/Animations/AI Tools).',
+    banner: '/images/c_prog.jpg',
+    textbook: '1. Computer Fundamentals by P. K. Sinha | 2. Microsoft Office 365 Complete Reference',
+    units: [
+      { num: 1, title: 'Computers, Memory Hierarchy & Secondary/Cloud Storage', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Input, Output & Optical Scanning Hardware', pages: 12, status: 'Verified' },
+      { num: 3, title: 'MS Windows, MS Office 365 & MS Word Mastery', pages: 13, status: 'Verified' },
+      { num: 4, title: 'MS Excel Analytics & MS PowerPoint with AI Tools', pages: 14, status: 'Verified' }
+    ]
+  },
 
   // ==================== SEMESTER 2 ====================
   {
@@ -597,6 +618,27 @@ export const initialShortNotes = [
       { num: 2, title: 'Decision Control, Loops & Functions in C', pages: 12, status: 'Verified' },
       { num: 3, title: 'Arrays, Strings & C Preprocessor', pages: 12, status: 'Verified' },
       { num: 4, title: 'Pointers, Structures, Unions & DMA', pages: 14, status: 'Verified' }
+    ]
+  },
+  {
+    id: 'sub-bca-cf',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Computer Fundamentals & MS Office',
+    code: 'BCA-C102',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: Generations, Block Diagram & AI/Quantum/Neuromorphic Systems, Random/Sequential/Cache Memory, HDD/SSD, Optical & Cloud AI Backup; Input/Output/Scanning Devices (OCR/OMR/MICR/AI Projectors); MS Windows, Office 365, MS Word (Mail Merge/Macros/Grammarly); MS Excel (Formulas/Validation/Charts/Copilot) & MS PowerPoint (Master Slide/Animations/AI Tools).',
+    banner: '/images/c_prog.jpg',
+    textbook: '1. Computer Fundamentals by P. K. Sinha | 2. Microsoft Office 365 Complete Reference',
+    units: [
+      { num: 1, title: 'Computers, Memory Hierarchy & Secondary/Cloud Storage', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Input, Output & Optical Scanning Hardware', pages: 12, status: 'Verified' },
+      { num: 3, title: 'MS Windows, MS Office 365 & MS Word Mastery', pages: 13, status: 'Verified' },
+      { num: 4, title: 'MS Excel Analytics & MS PowerPoint with AI Tools', pages: 14, status: 'Verified' }
     ]
   },
 

@@ -1757,6 +1757,148 @@ export const examRevisionNotes = [
         examinerTips: 'Highlight why free(p); p = NULL; prevents dangling pointers and double free.'
       }
     ]
+  },
+  {
+    id: 'rev-bca-cf',
+    program: 'BCA',
+    code: 'BCA-C102',
+    subject: 'Computer Fundamentals & MS Office (BCA)',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    category: 'BCA Core Computing',
+    pageEstimate: '18 Pages BCA Fast-Track Master',
+    readTime: '35 Mins Cram',
+    examWeightage: '60 Theory + 40 Sessional',
+    pdfUrl: '#',
+    downloadName: 'BCA_C102_Computer_Fundamentals_MS_Office_Revision.pdf',
+    fileSize: '3.2 MB',
+    summary: 'Complete BCA 4-Unit Exam Revision: 5 Generations & Block Diagram, AI/Quantum/Neuromorphic Systems, RAM/ROM/Cache Hit Ratio, Optical/Flash & Cloud Copilot Backup, Input/Output & Scanning Devices (OCR/OMR/MICR/AI Projectors), Windows/Office 365/MS Word (Mail Merge/Macros/Grammarly), MS Excel (Formulas/Validation/Charts/Copilot), and MS PowerPoint (Master Slide/Views/Animations/AI Tools).',
+    highlights: [
+      'Unit I: Block Diagram (CU + ALU + Reg) + 5 Generations + SRAM vs DRAM vs Sequential Tape + Cache Hit Ratio + 3-2-1 Cloud AI Backup',
+      'Unit II: Resistive vs Capacitive Touch + Voice/Gesture + Dot Matrix/Inkjet/Laser + Drum/Flatbed Plotters + OCR/OMR/MICR & AI Projectors',
+      'Unit III: Control Panel/Accessories/Recycle Bin + M365 vs Perpetual + Word Hotkeys + Mail Merge (Main + Data Source) + Macros & Grammarly',
+      'Unit IV: Excel Relative vs Absolute ($A$1) + SUM/AVERAGE/IF/VLOOKUP + Data Validation & Freeze Panes + PowerPoint Slide Master, Action Buttons & Copilot/Canva/Speaker Coach'
+    ],
+    examinerTips: 'Draw clean Block Diagram boxes in Unit I, contrast OCR/OMR/MICR tables in Unit II, trace the 5 Mail Merge steps in Unit III, and show exact $A$1 Excel formulas & Slide Master benefits in Unit IV.',
+    units: [
+      {
+        unitNum: 1,
+        title: 'Computers, Memory Hierarchy & Secondary/Cloud Storage',
+        weightage: '15 Marks',
+        summary: 'Generations 1-5, Block Diagram, Micro to Supercomputers + AI/Quantum/Neuromorphic, Random vs Sequential vs Cache Memory, and HDD/SSD/Optical/Flash/Cloud AI backup.',
+        keyTheories: [
+          {
+            term: 'Computer Generations & Emerging Architectures',
+            definition: 'Hardware evolution from Vacuum Tubes to Microprocessors, AI NPUs, Qubits & Spiking Neurons.',
+            bulletPoints: [
+              '1st Vacuum Tubes -> 2nd Transistors -> 3rd ICs -> 4th Microprocessors (VLSI) -> 5th ULSI + AI/Quantum.',
+              'AI-Powered PCs pair CPU/GPU with NPU; Quantum uses Qubits (superposition); Neuromorphic mimics spiking synapses.',
+              'Cache Hit Ratio h = Hits / Total; Locality of Reference speeds up RAM access via L1/L2/L3 SRAM.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Average Memory Access Time', formula: 'T_avg = h * T_cache + (1 - h) * (T_cache + T_ram)', note: 'Bridges nanosecond CPU speed and slower DRAM' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Compare Random Access (SRAM/DRAM) vs Sequential Access (Tape) and compute Hit Ratio for 450 hits / 50 misses.',
+            marks: '6 Marks',
+            solution: '1. RAM/ROM allow constant O(1) direct addressing; Magnetic Tape scans linearly.\n2. SRAM (Cache) uses flip-flops without refresh; DRAM (Main RAM) uses refreshed capacitors.\n3. Hit Ratio = 450 / (450 + 50) = 0.90 (90%).',
+            keyPoints: ['Contrast O(1) vs linear seek', 'Show Hit Ratio fraction clearly']
+          }
+        ],
+        examinerTips: 'Remember CD = 700 MB vs DVD = 4.7 GB (Single Layer) and OneDrive Copilot AI summaries.'
+      },
+      {
+        unitNum: 2,
+        title: 'Input, Output & Scanning Devices',
+        weightage: '15 Marks',
+        summary: 'Pointing/Touch/Voice/Gesture inputs; CRT/LCD monitors, Impact/Non-Impact printers, Plotters & AI Projectors; OCR/OMR/MICR/Barcode/Digitizer/Card Readers/Digital Cameras.',
+        keyTheories: [
+          {
+            term: 'OCR vs OMR vs MICR vs Barcode',
+            definition: 'Automated optical & magnetic capture technologies across retail, banking & exams.',
+            bulletPoints: [
+              'OCR converts scanned page images into editable text; OMR detects shaded MCQ bubbles cleanly.',
+              'MICR reads iron-oxide E-13B cheque digits through stamps/folds; Barcode reads UPC/QR SKUs.',
+              'Dot Matrix (Impact) supports multi-part carbon copies; Laser (Non-Impact) fuses dry toner with heated rollers.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: 'Differentiate Drum vs Flatbed Plotters and explain AI-Enhanced Projectors.',
+            marks: '6 Marks',
+            solution: '1. Drum Plotter rotates cylindrical paper along X while pen moves along Y (extra-long charts); Flatbed holds rigid sheets flat under dual-axis X-Y gantry.\n2. AI Projectors perform instant auto-focus, auto-keystone squaring, wall-tint calibration, and obstacle avoidance.',
+            keyPoints: ['Contrast rotating drum vs stationary table', 'Highlight AI auto-keystone & obstacle avoidance']
+          }
+        ],
+        examinerTips: 'Contrast Resistive (gloves/stylus) vs Capacitive (multi-touch ITO glass) touch screens.'
+      },
+      {
+        unitNum: 3,
+        title: 'MS Windows, Office 365 & MS Word',
+        weightage: '15 Marks',
+        summary: 'Windows GUI, Control Panel, Accessories, Taskbar, This PC & Recycle Bin; Office Elements & 365; MS Word formatting, Find/Replace, Tables, Protection, Mail Merge, Macros & Grammarly.',
+        keyTheories: [
+          {
+            term: 'MS Word Automation & Windows Storage Protection',
+            definition: 'Recycle Bin recovery semantics and Mail Merge + Macro workflows.',
+            bulletPoints: [
+              'Del moves local drive files to Recycle Bin (recoverable); Shift+Del or USB Delete unlinks permanently.',
+              'Microsoft 365 bundles 1 TB OneDrive, AutoSave, real-time co-authoring & Copilot AI across 5 devices.',
+              'Mail Merge = Main Document (placeholders) + Data Source (Excel/CSV) -> Personalized Batch.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: 'Explain Mail Merge steps and differentiate Spell Check (F7), Thesaurus (Shift+F7), and Grammarly.',
+            marks: '6 Marks',
+            solution: '1. Mail Merge: Prepare Excel list -> Letters -> Select Recipients -> Insert Merge Field -> Finish & Merge.\n2. F7 checks typos/basic grammar, Shift+F7 opens Synonyms, while Grammarly adds AI tone, passive-voice rewrites, and clarity checks.',
+            keyPoints: ['Name both ingredients: Main Document + Data Source', 'Give exact shortcuts F7, Shift+F7, Ctrl+H']
+          }
+        ],
+        examinerTips: 'State .docm when saving Word documents containing VBA Macros!'
+      },
+      {
+        unitNum: 4,
+        title: 'MS Excel & MS PowerPoint with AI Tools',
+        weightage: '15 Marks',
+        summary: 'Excel worksheets, Relative/Absolute ($A$1) formulas, Sort/Filter/Validation/Subtotal, Freeze Panes, Charts & Copilot; PowerPoint Slide Master, 5 Views, Animations, Action Buttons, Print Handouts & AI tools.',
+        keyTheories: [
+          {
+            term: 'Excel Referencing & PowerPoint Master Hierarchy',
+            definition: 'Core spreadsheet formula locking, data validation, and slide master templating.',
+            bulletPoints: [
+              'Absolute Reference ($E$1 via F4) keeps fixed GST/Tax rate constant while AutoFill drags formulas down.',
+              'Data Tools: Sort (order rows), Filter (Ctrl+Shift+L), Data Validation (0-100 rule), Subtotal (group sums).',
+              'PowerPoint Slide Master edits global fonts/logo once; 3-Slides Handout prints writing lines.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Invoice GST AutoFill Formula', formula: '=B2 * $E$1', note: 'B2 shifts relatively (B3, B4...); $E$1 stays locked' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Write Excel formulas for Sum, Average, Pass/Fail (IF) and explain Copilot in Excel & PowerPoint.',
+            marks: '8 Marks',
+            solution: '1. =SUM(B2:D2), =AVERAGE(B2:D2), =IF(AVERAGE(B2:D2)>=40, "PASS", "FAIL").\n2. Copilot in Excel writes formulas, flags outliers & builds charts via plain English; Copilot in PowerPoint turns Word files into decks, paired with Canva Magic Design & Speaker Coach rehearsal feedback.',
+            keyPoints: ['Start every Excel formula with =', 'Distinguish Transitions vs Object Animations']
+          }
+        ],
+        examinerTips: 'Mention exact shortcut keys: Ctrl+M (New Slide), F5 (Slide Show from start), Shift+F5 (Current slide).'
+      }
+    ]
   }
 ];
 

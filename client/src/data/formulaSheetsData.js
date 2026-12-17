@@ -293,11 +293,38 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "Structures vs Unions Memory Rule", important: true, eq: "\\text{sizeof(struct)} \\ge \\sum \\text{fields (padded)}, \\qquad \\text{sizeof(union)} = \\max(\\text{field sizes})", tip: "Use dot (s.id) for struct variable, arrow (p->id) for pointer to struct" },
       { name: "Heap Dynamic Memory Allocation (<stdlib.h>)", important: true, eq: "\\text{malloc}(n \\cdot s) \\text{ [garbage]} \\;\\mid\\; \\text{calloc}(n, s) \\text{ [zeroed]} \\;\\mid\\; \\text{realloc}(p, n') \\;\\mid\\; \\text{free}(p)", tip: "Always check if (p == NULL), use tmp = realloc(p, ...), and set p = NULL after free(p)" }
     ]
+  },
+
+  bcacf: {
+    1: [
+      { name: "Block Diagram of Computer Architecture", important: true, eq: "\\text{Input} \\to [\\text{CPU (CU + ALU + Reg)} \\leftrightarrow \\text{Primary Memory}] \\to \\text{Output}", tip: "CU fetches/decodes/coordinates; ALU runs arithmetic (+,-,*,/) & logic (<,>,==)" },
+      { name: "5 Computer Generations Hardware Progression", important: true, eq: "\\text{Vacuum Tubes (1)} \\to \\text{Transistors (2)} \\to \\text{ICs (3)} \\to \\text{Microprocessors (4)} \\to \\text{AI/Quantum (5)}", tip: "Memory speed rises Registers > Cache (SRAM) > Main RAM (DRAM) > SSD > HDD > Tape" },
+      { name: "Cache Hit Ratio & Average Access Time", important: true, eq: "h = \\frac{\\text{Hits}}{\\text{Hits} + \\text{Misses}}, \\qquad T_{\\text{avg}} = h\\,T_{\\text{cache}} + (1 - h)(T_{\\text{cache}} + T_{\\text{ram}})", tip: "Temporal locality = reuse soon; Spatial locality = adjacent memory addresses" },
+      { name: "Optical & Storage Capacities + 3-2-1 Cloud Rule", eq: "\\text{CD: } 700\\text{ MB} \\;\\mid\\; \\text{DVD: } 4.7\\text{ GB (SL)} / 8.5\\text{ GB (DL)}, \\quad \\text{3 Copies, 2 Media, 1 Cloud}", tip: "OneDrive with Copilot & Google Drive enable Known Folder Sync + AI summaries" }
+    ],
+    2: [
+      { name: "Resistive vs Capacitive Touch Screens", important: true, eq: "\\text{Resistive: Pressure sheets (Gloves/Stylus)} \\;\\mid\\; \\text{Capacitive: Electrostatic ITO (Multi-Touch)}", tip: "Other pointing/modern inputs: Mouse, Trackball, Joystick, Stylus, Alexa/Siri Voice, IR Gestures" },
+      { name: "Impact vs Non-Impact Printers & Plotters", important: true, eq: "\\text{Dot Matrix (Pins/Carbon)} \\;\\mid\\; \\text{Inkjet (Droplets)} \\;\\mid\\; \\text{Laser (Drum + Toner + Fuser)}", tip: "Plotters (Drum/Flatbed) draw continuous vector CAD sheets; AI Projectors auto-focus/keystone" },
+      { name: "OCR vs OMR vs MICR vs Barcode", important: true, eq: "\\text{OCR (Editable Text)} \\;\\mid\\; \\text{OMR (Exam Bubbles)} \\;\\mid\\; \\text{MICR (Cheque Iron Ink)} \\;\\mid\\; \\text{Barcode (POS SKU)}", tip: "MICR works even through stamps/folds; RFID/EMV Chip cards resist magstripe cloning" }
+    ],
+    3: [
+      { name: "Windows File Deletion & Shortcuts", important: true, eq: "\\text{Del} \\to \\text{Recycle Bin (Recoverable)} \\;\\mid\\; \\text{Shift+Del / USB} \\to \\text{Permanent Unlink}", tip: "Win+E opens This PC; Win+Shift+S opens Snipping Tool; Control Panel configures system" },
+      { name: "MS Office File Extensions & M365 SaaS", important: true, eq: "\\text{Word (.docx)} \\;\\mid\\; \\text{Excel (.xlsx)} \\;\\mid\\; \\text{PowerPoint (.pptx)} \\;\\mid\\; \\text{Access (.accdb)}", tip: "Microsoft 365 includes 1 TB OneDrive, AutoSave, real-time co-authoring & Copilot" },
+      { name: "MS Word Essential Hot Keys", important: true, eq: "\\text{Ctrl+S (Save), F12 (Save As), Ctrl+H (Replace), F7 (Spell), Shift+F7 (Thesaurus)}", tip: "Ctrl+J Justifies; Ctrl+= Subscript; Ctrl+Shift++ Superscript" },
+      { name: "Mail Merge & Macros Workflow", important: true, eq: "\\text{Main Document (<<Fields>>)} + \\text{Data Source (Excel)} \\implies \\text{Merged Output}", tip: "Macros automate repetitive tasks (.docm); Grammarly polishes grammar, tone & clarity" }
+    ],
+    4: [
+      { name: "Excel Cell Referencing Modes (F4 Toggle)", important: true, eq: "\\text{Relative: } A1 \\;\\mid\\; \\text{Absolute: } \\$A\\$1 \\;\\mid\\; \\text{Mixed: } \\$A1 \\text{ or } A\\$1", tip: "Every Excel formula starts with '='; lock tax/GST cells with $A$1 before AutoFill" },
+      { name: "High-Yield Excel Functions", important: true, eq: "=\\text{SUM}(r),\\; =\\text{AVERAGE}(r),\\; =\\text{MAX/MIN}(r),\\; =\\text{IF}(c, t, f),\\; =\\text{VLOOKUP}(k, tbl, col, 0)", tip: "Use Freeze Panes for scrolling headers, Data Validation for input bounds, Copilot for AI analysis" },
+      { name: "PowerPoint Shortcuts, Master Slide & Views", important: true, eq: "\\text{Ctrl+M (New Slide)} \\;\\mid\\; \\text{F5 (Start Show)} \\;\\mid\\; \\text{Shift+F5 (Current Slide)}", tip: "Slide Master applies logo/fonts globally; Views: Normal, Slide Sorter, Notes, Reading, Slide Show" },
+      { name: "AI Presentation Tools & Print Handouts", eq: "\\text{Copilot (Doc} \\to \\text{Slides)} \\;\\mid\\; \\text{Canva Magic Design} \\;\\mid\\; \\text{Speaker Coach (Pacing/Fillers)}", tip: "3 Slides per Page Handout prints lined note-taking space beside thumbnails" }
+    ]
   }
 };
 
-export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isAIML, isPython }) {
+export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isAIML, isPython }) {
   if (isBCAC) return 'bcac';
+  if (isBCACF) return 'bcacf';
   if (isMath1) return 'math1';
   if (isBEEE) return 'beee';
   if (isPhysics) return 'physics';

@@ -50,7 +50,8 @@ const ACTIVE_SUBJECT_IDS = new Set([
   'sub-python',
   'sub-dsa-bcse007',
   'sub-bcse007',
-  'sub-bca-c'
+  'sub-bca-c',
+  'sub-bca-cf'
 ]);
 
 export const isSubjectCardActive = (sub) => {
@@ -70,7 +71,7 @@ export const isSubjectCardActive = (sub) => {
   if (code === 'PHYS102' || code === 'BPHY-001') return true;
   if (code === 'BCSE-004' || code === 'PYTHON') return true;
   if (code === 'BCSE-007') return true;
-  if (code === 'BCA-C101') return true;
+  if (code === 'BCA-C101' || code === 'BCA-C102') return true;
 
   return false;
 };
@@ -81,6 +82,9 @@ export const getSubjectPdf = (sub) => {
   const code = (sub.code || '').toUpperCase();
   const name = (sub.name || '').toLowerCase();
 
+  if (id === 'sub-bca-cf' || code === 'BCA-C102') {
+    return { url: null, name: 'BCA_C102_Computer_Fundamentals_MS_Office_Notes.pdf' };
+  }
   if (id === 'sub-bca-c' || code === 'BCA-C101' || sub.program === 'BCA') {
     return { url: null, name: 'BCA_C101_Problem_Solving_C_Notes.pdf' };
   }

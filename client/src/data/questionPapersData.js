@@ -3468,6 +3468,318 @@ export const expectedQuestionPapers = [
         }
       ]
     }
+  },
+
+  // =========================================================================
+  // 11. BCA-C102: Computer Fundamentals & MS Office (BCA Semester 1)
+  // =========================================================================
+  {
+    id: 'qp-bca-cf',
+    program: 'BCA',
+    code: 'BCA-C102',
+    subject: 'Computer Fundamentals & MS Office',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    course: 'BCA (Bachelor of Computer Applications)',
+    university: 'University End-Semester BCA Curriculum',
+    timeAllowed: '3 Hours',
+    maxMarks: 60,
+    passingMarks: 24,
+    probability: '96% High-Yield BCA Match',
+    instructions: [
+      'Question No. 1 in Section A is COMPULSORY and carries 20 marks (10 x 2 Marks).',
+      'Attempt FOUR questions from Section B, selecting ONE question from each Unit (10 Marks each).',
+      'Include neat labeled Block Diagrams, printer/scanner comparison tables, and exact Excel formula syntax (=...).',
+      'Show clear Mail Merge workflow steps and MS Office shortcut keys wherever asked.'
+    ],
+    sectionA: {
+      title: 'SECTION A (COMPULSORY)',
+      marks: 20,
+      note: 'Answer ALL ten short questions. Each question carries 2 marks.',
+      questions: [
+        {
+          qNum: 'Q1 (a)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Expand **GIGO** and name the core switching hardware of the 1st, 2nd, 3rd, and 4th computer generations.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **GIGO:** Garbage In, Garbage Out (wrong inputs yield wrong outputs).\n2. **Generations:** 1st Vacuum Tubes $\\to$ 2nd Transistors $\\to$ 3rd Integrated Circuits (ICs) $\\to$ 4th Microprocessors (VLSI).',
+          keyMarkingPoints: ['1 Mark for GIGO', '1 Mark for all 4 hardware terms']
+        },
+        {
+          qNum: 'Q1 (b)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Differentiate **SRAM** vs **DRAM** on refresh requirement and typical placement.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **SRAM:** Flip-flop latches needing **no periodic refresh**, ultra-fast $\\implies$ used in **CPU Cache**.\n2. **DRAM:** Capacitor cells requiring refresh every few milliseconds, high density $\\implies$ used as **Main System RAM**.',
+          keyMarkingPoints: ['Refresh vs No Refresh + Cache vs Main RAM']
+        },
+        {
+          qNum: 'Q1 (c)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Compare **CD-R** vs **CD-RW** and state the capacity of a single-layer DVD.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **CD-R:** Write Once, Read Many (**WORM**) — cannot be erased.\n2. **CD-RW:** Phase-change disc erasable and rewritable ~1,000 times.\n3. **Single-Layer DVD Capacity:** **$4.7\\text{ GB}$**.',
+          keyMarkingPoints: ['WORM vs ReWritable + 4.7 GB']
+        },
+        {
+          qNum: 'Q1 (d)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'Compare **Resistive** vs **Capacitive** Touch Screens with one real-world use of each.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **Resistive:** Mechanical pressure sheets; works with **gloves/stylus** (ATMs, kiosks).\n2. **Capacitive:** Electrostatic glass; supports crisp clarity & **Multi-Touch gestures** (smartphones, tablets).',
+          keyMarkingPoints: ['Pressure/Gloves vs Electrostatic/Multi-Touch']
+        },
+        {
+          qNum: 'Q1 (e)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'Distinguish **OCR** vs **OMR** vs **MICR** in one sentence each.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **OCR:** Converts scanned text images into editable digital text.\n2. **OMR:** Reads darkened pencil/pen bubbles on MCQ exam sheets.\n3. **MICR:** Reads magnetic iron-oxide digits printed on bank cheques.',
+          keyMarkingPoints: ['Accurate role for all three capture technologies']
+        },
+        {
+          qNum: 'Q1 (f)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Compare pressing `Delete` vs `Shift + Delete` on a file stored on Drive `C:` in Windows.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **`Delete`:** Moves the file to **Recycle Bin** so it can be **Restored** later.\n2. **`Shift + Delete`:** Bypasses Recycle Bin and deletes the file entry permanently.',
+          keyMarkingPoints: ['Recycle Bin recovery vs permanent bypass']
+        },
+        {
+          qNum: 'Q1 (g)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Write MS Word shortcut keys for: **Find & Replace**, **Spell Check**, **Thesaurus**, and **Save As**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. Find & Replace: **`Ctrl + H`** | Spell Check: **`F7`**.\n2. Thesaurus: **`Shift + F7`** | Save As: **`F12`**.',
+          keyMarkingPoints: ['0.5 Marks per accurate shortcut key']
+        },
+        {
+          qNum: 'Q1 (h)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Why does `=B2*$E$1` work correctly when dragged down via AutoFill whereas `=B2*E1` fails?',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '`E1` is a **Relative Reference** that shifts to `E2, E3...` when dragged downward, whereas **`$E$1` is an Absolute Reference** that stays locked onto the fixed GST/Tax rate cell `E1`.',
+          keyMarkingPoints: ['Name Relative vs Absolute reference lock']
+        },
+        {
+          qNum: 'Q1 (i)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Differentiate **Slide Transition** vs **Object Animation** in MS PowerPoint.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **Transition:** Visual effect between **switching slides** (Slide $N \\to N+1$).\n2. **Animation:** Motion effect on **individual objects inside one slide** (bullets, images, shapes).',
+          keyMarkingPoints: ['Slide-to-slide vs within-slide object effect']
+        },
+        {
+          qNum: 'Q1 (j)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'State the role of **PowerPoint Speaker Coach** and **Canva Magic Design**.',
+          expectedFrequency: 'Medium',
+          modelAnswer: '1. **Speaker Coach:** Evaluates rehearsal audio for WPM speed, filler words (*"um"*), and slide reading.\n2. **Canva Magic Design:** AI generates complete styled `.pptx`-exportable slide decks from a short topic prompt.',
+          keyMarkingPoints: ['1 Mark per AI presentation tool']
+        }
+      ]
+    },
+    sectionB: {
+      title: 'SECTION B (ATTEMPT ONE QUESTION PER UNIT)',
+      marks: 40,
+      units: [
+        {
+          unitNum: 1,
+          unitTitle: 'UNIT I: Computers, Memory Hierarchy & Secondary/Cloud Storage',
+          questions: [
+            {
+              qNum: 'Q2',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Draw the Block Diagram of a Computer and explain the functions of Input Unit, Control Unit (CU), ALU, Memory Unit, and Output Unit.',
+                  solution: '1. **Input Unit:** Converts raw user entries into binary signals.\\n2. **Control Unit (CU):** Fetches instructions, decodes opcodes, and coordinates timing signals.\\n3. **ALU:** Computes arithmetic (+,-,*,/) and relational/logical comparisons.\\n4. **Memory Unit:** Holds active code/data in Primary RAM/Cache and saves files permanently on Secondary SSD/HDD.\\n5. **Output Unit:** Translates binary results back into screen display, audio, or hard copy.',
+                  markingScheme: '2 Marks labeled diagram | 4 Marks clear unit roles'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Compare **AI-Powered Computers**, **Quantum Computers**, and **Neuromorphic Systems**.',
+                  solution: '1. **AI-Powered PCs:** Pair CPU/GPU with NPU accelerators (`FP16`/`INT8`) for Copilot & vision.\\n2. **Quantum Computers:** Use **Qubits** in superposition/entanglement for molecular chemistry & optimization.\\n3. **Neuromorphic Systems:** Asynchronous spiking hardware mimicking biological neurons & synapses for ultra-low-power robotics.',
+                  markingScheme: '1.3 Marks per modern architecture'
+                }
+              ]
+            },
+            {
+              qNum: 'Q3 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Explain **Random Access vs Sequential Access** and compute Cache Hit Ratio & Average Access Time if Hits = 450, Misses = 50, $T_{cache} = 2\\text{ ns}$, $T_{ram} = 48\\text{ ns}$.',
+                  solution: '1. RAM accesses any cell in $O(1)$; Magnetic Tape scans linearly.\\n2. Hit Ratio $h = 450 / (450 + 50) = 0.90$ ($90\\%$).\\n3. $T_{avg} = 0.90(2) + 0.10(2 + 48) = 1.8 + 5.0 = 6.8\\text{ ns}$.',
+                  markingScheme: '2 Marks contrast | 3 Marks Hit Ratio 0.90 and T_avg 6.8 ns'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Compare **HDD vs SSD** and explain how **Google Drive & OneDrive with Copilot** improve backup and productivity.',
+                  solution: '1. HDD uses spinning magnetic platters (~120 MB/s); NVMe SSD uses solid-state NAND Flash (up to 7,000 MB/s, shock-proof).\\n2. Cloud tools sync Known Folders (`Documents`/`Desktop`) automatically, retain Version History against ransomware, and allow **Copilot** to summarize & compare cloud files instantly.',
+                  markingScheme: '2.5 Marks HDD vs SSD | 2.5 Marks Cloud AI auto-backup'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 2,
+          unitTitle: 'UNIT II: Input, Output & Scanning Hardware',
+          questions: [
+            {
+              qNum: 'Q4',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Compare **Dot Matrix**, **Inkjet**, and **Laser Printers** across printing mechanism, speed, DPI quality, cost, and carbon-copy support.',
+                  solution: '1. **Dot Matrix (Impact):** Pins strike ribbon; noisy/slow CPS; low DPI; **supports multi-part carbon bills**; ultra-cheap.\\n2. **Inkjet (Non-Impact):** Sprays liquid CMYK droplets; quiet; top photo DPI; moderate speed.\\n3. **Laser (Non-Impact):** Laser + OPC drum + toner + heated fuser; fastest PPM; sharpest monochrome office text; economical high volume.',
+                  markingScheme: '2 Marks per printer type covering all 5 criteria'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Distinguish **Drum Plotter** vs **Flatbed Plotter**, and compare **Smart Boards** vs **AI-Enhanced Projectors**.',
+                  solution: '1. **Drum Plotter:** Cylindrical paper roll rotates along X while pen slides along Y; **Flatbed Plotter:** Fixed flat table with dual X-Y gantry for rigid boards.\\n2. **Smart Boards** enable multi-touch annotation/PDF export; **AI Projectors** provide automatic keystone squaring, focus, wall-color tint matching, and live captions.',
+                  markingScheme: '2 Marks Plotters | 2 Marks Smart Boards & AI Projectors'
+                }
+              ]
+            },
+            {
+              qNum: 'Q5 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Explain **Voice-Based Input (Alexa/Siri)** and **Gesture-Based Input** with internal working steps.',
+                  solution: '1. **Voice Input:** Mic noise filtering $\\to$ ADC digitization $\\to$ Neural **ASR** + **NLP** intent extraction $\\to$ command execution + TTS response.\\n2. **Gesture Input:** IR depth cameras / IMU wearables capture 3D skeletal keypoints for touchless sterile surgery, AR/VR, and smart TVs.',
+                  markingScheme: '3 Marks Voice pipeline | 2 Marks Gesture input applications'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Compare **Electronic Card Readers** (Magstripe, EMV Chip, RFID/NFC) and trace how a **Digital Camera** captures an image.',
+                  solution: '1. Magstripe (unencrypted swipe) vs EMV Smart Chip (cryptographic processor) vs RFID/NFC (wireless 13.56 MHz tap).\\n2. Digital Camera: Lens optics $\\to$ Bayer RGB filter + CMOS/CCD sensor $\\to$ ADC & ISP processing $\\to$ JPEG/RAW on SD Flash card.',
+                  markingScheme: '2.5 Marks Card Readers | 2.5 Marks Digital Camera pipeline'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 3,
+          unitTitle: 'UNIT III: MS Windows, Office 365 & MS Word',
+          questions: [
+            {
+              qNum: 'Q6',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Write all 5 steps of **Mail Merge** in MS Word and explain **Macros** & **File Protection**.',
+                  solution: '1. **Mail Merge:** (i) Build Data Source (Excel table); (ii) Open Main Letter -> `Mailings -> Start Mail Merge`; (iii) `Select Recipients -> Use Existing List`; (iv) `Insert Merge Field`; (v) `Preview Results -> Finish & Merge`.\\n2. **Macros:** Record repetitive tasks as VBA routines (save `.docm`).\\n3. **File Protection:** `File -> Info -> Protect Document` supports AES Password Encryption and Read-Only/Restrict Editing.',
+                  markingScheme: '3 Marks Mail Merge steps | 1.5 Marks Macros | 1.5 Marks File Protection'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Explain the roles of **Control Panel**, **Windows Accessories**, **Taskbar**, and **My Computer (This PC)**.',
+                  solution: '1. **Control Panel:** Hardware drivers, Programs & Features, User Accounts, Network settings.\\n2. **Accessories:** Notepad, WordPad, MS Paint, Calculator, Snipping Tool (`Win+Shift+S`).\\n3. **Taskbar:** Start button, Search, Running app switcher, System Tray.\\n4. **My Computer:** `Win+E` File Explorer displaying drives (`C:`, `D:`), USBs & GB usage.',
+                  markingScheme: '1 Mark per Windows utility'
+                }
+              ]
+            },
+            {
+              qNum: 'Q7 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Compare **Perpetual MS Office** vs **Microsoft Office 365** and describe **OLE**.',
+                  solution: '1. **Office 365 vs Perpetual:** Subscription across 5 devices + continuous feature updates + **$1\\text{ TB}$ OneDrive** + live **Co-Authoring** + **Copilot AI**, vs single-PC offline perpetual license.\\n2. **OLE:** Links live Excel objects inside Word/PPT so source updates propagate automatically.',
+                  markingScheme: '3.5 Marks M365 comparison | 1.5 Marks OLE'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain **Tables vs Columns**, **Find & Replace**, **Spell Check (`F7`)**, **Thesaurus (`Shift+F7`)**, and **Grammarly** in MS Word.',
+                  solution: '1. **Tables** hold cell grids; **Columns** wrap continuous prose side-by-side.\\n2. **Find & Replace (`Ctrl+H`)** swaps terms globally.\\n3. **`F7`** flags typos (red) & basic grammar (blue); **`Shift+F7`** finds synonyms; **Grammarly** adds AI clarity, formal academic tone & plagiarism screening.',
+                  markingScheme: '1 Mark per tool'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 4,
+          unitTitle: 'UNIT IV: MS Excel Analytics & MS PowerPoint with AI',
+          questions: [
+            {
+              qNum: 'Q8',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Explain **Sort**, **Filter**, **Data Validation**, **Subtotal**, **Freeze Panes**, and **Borders & Shading** in MS Excel.',
+                  solution: '1. **Sort:** Orders rows ascending/descending.\\n2. **Filter (`Ctrl+Shift+L`):** Temporarily displays matching rows via dropdowns.\\n3. **Data Validation:** Restricts valid inputs (e.g. marks `0–100`).\\n4. **Subtotal:** Inserts grouped totals per sorted category.\\n5. **Freeze Panes:** Locks headers while scrolling; **Borders & Shading** style cell headers & grids cleanly.',
+                  markingScheme: '1 Mark per Excel feature with crisp explanation'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Write formulas for `B2:D2` marks (**SUM, AVERAGE, IF >= 40**) and describe 3 **AI tasks Copilot in Excel** performs.',
+                  solution: '1. `=SUM(B2:D2)`, `=AVERAGE(B2:D2)`, `=IF(AVERAGE(B2:D2)>=40, "PASS", "FAIL")`.\\n2. **Copilot in Excel:** Generates formulas from English prompts, identifies outliers/trends, and builds charts + Conditional Formatting automatically.',
+                  markingScheme: '2 Marks valid Excel formulas | 2 Marks Copilot capabilities'
+                }
+              ]
+            },
+            {
+              qNum: 'Q9 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Explain **Slide Master**, **Action Buttons**, **Transitions vs Animations**, and all **5 PowerPoint Views**.',
+                  solution: '1. **Slide Master (`View -> Slide Master`):** Updates global logo, fonts, and footers across all slides once.\\n2. **Action Buttons:** Interactive clickable icons linking slides/URLs during `F5` Slide Show.\\n3. **Transitions** animate between slides; **Animations** move individual slide objects.\\n4. **5 Views:** Normal, Slide Sorter, Notes Page, Reading, Slide Show.',
+                  markingScheme: '1.5 Marks Master | 1.5 Marks Action Buttons | 1.5 Marks Transitions/Animations | 1.5 Marks 5 Views'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Describe the 4 **PowerPoint Print Options** (Slides, Notes, Outline, Handouts) and summarize **Copilot, Canva Magic Design & Speaker Coach**.',
+                  solution: '1. **Print Options:** Full Page Slides, Notes Pages (with script), Outline View (text only), Handouts (2/3/4/6/9 slides; **3 Slides** adds note lines).\\n2. **AI Tools:** Copilot converts Word docs to slides; Canva Magic Design builds `.pptx` layouts from prompts; Speaker Coach analyzes rehearsal pace & filler words.',
+                  markingScheme: '2 Marks Print Options | 2 Marks AI Presentation Tools'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 ];
 
