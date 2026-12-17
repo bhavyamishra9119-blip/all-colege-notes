@@ -346,13 +346,37 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "Up/Down Ripple & Sync Clocking", important: true, eq: "\\text{Neg-Edge Up: } Q \\to \\text{CLK}, \\quad \\text{Down: } \\overline{Q} \\to \\text{CLK}, \\quad \\text{Up/Down: } MQ + \\overline{M}\\,\\overline{Q}", tip: "Synchronous counters clock all FFs together, avoiding cumulative ripple lag" },
       { name: "Ring Counter vs Johnson Counter", important: true, eq: "\\text{Ring: } Q_{\\text{last}} \\to D_0 \\;(\\text{MOD-}n) \\;\\mid\\; \\text{Johnson: } \\overline{Q_{\\text{last}}} \\to D_0 \\;(\\text{MOD-}2n)", tip: "Johnson self-starts cleanly from 0000 and doubles states compared to Ring" }
     ]
+  },
+
+  bcait: {
+    1: [
+      { name: "5 Core Components of IT System", important: true, eq: "\\text{IT} = \\text{Hardware} + \\text{Software} + \\text{Data} + \\text{Networks} + \\text{People \\& SOPs}", tip: "Data (raw facts) becomes Information once processed with meaningful context" },
+      { name: "Internet vs Intranet vs Extranet", important: true, eq: "\\text{Internet (Public)} \\;\\mid\\; \\text{Intranet (Internal VPN)} \\;\\mid\\; \\text{Extranet (Partner Portal)}", tip: "Tier 1 global fiber -> Tier 2 regional -> Tier 3 consumer ISP" },
+      { name: "Networks & Mesh Cabling Formula", important: true, eq: "\\text{PAN} < \\text{LAN} < \\text{MAN} < \\text{WAN}, \\qquad \\text{Full Mesh Links} = \\frac{n(n - 1)}{2}", tip: "Topologies: Bus, Star (modern LAN), Ring, Mesh, Tree, Hybrid" }
+    ],
+    2: [
+      { name: "Search Engine 3-Stage Pipeline & Operators", important: true, eq: "\\text{Crawl (Spiders)} \\to \\text{Inverted Index} \\to \\text{Rank (PageRank + HTTPS)}", tip: "Operators: \"exact phrase\", -exclude, OR, site:edu, filetype:pdf" },
+      { name: "URL Anatomy & DNS Hierarchy", important: true, eq: "\\text{scheme://host:port/path?query\\#fragment}, \\qquad \\text{DNS: Root} \\to \\text{TLD} \\to \\text{Auth IP}", tip: "IPv4 = 32-bit decimal (0..255); IPv6 = 128-bit hex" },
+      { name: "Modems & Core TCP/IP Protocol Ports", important: true, eq: "\\text{Telnet (23)} \\;\\mid\\; \\text{FTP (20/21)} \\;\\mid\\; \\text{HTTP (80)} \\;\\mid\\; \\text{HTTPS (443)} \\;\\mid\\; \\text{DNS (53)}", tip: "4 TCP/IP Layers: Link -> Internet (IP) -> Transport (TCP/UDP) -> Application" }
+    ],
+    3: [
+      { name: "E-Mail Delivery Chain & Header Privacy", important: true, eq: "\\text{Sender MUA} \\xrightarrow{\\text{SMTP}} \\text{MTA} \\xrightarrow{\\text{MX}} \\text{MDA} \\xrightarrow{\\text{IMAP/POP3}} \\text{Receiver MUA}", tip: "Always put bulk students in Bcc (hidden) rather than Cc (publicly visible)" },
+      { name: "MIME Base64 & Mail Protocols", important: true, eq: "\\text{SMTP (25/587 Push)} \\;\\mid\\; \\text{POP3 (110/995 Local)} \\;\\mid\\; \\text{IMAP (143/993 Sync)}", tip: "MIME encodes PDFs/images (+33% Base64 size); Secure Mail = STARTTLS + PGP + SPF/DKIM" },
+      { name: "Online Groups Taxonomy", eq: "\\text{Newsgroups (NNTP Pull)} \\;\\mid\\; \\text{Mailing Lists (Inbox Push)} \\;\\mid\\; \\text{Chat (Live Sync)}", tip: "Newsgroups keep personal Inbox clean; Chat Rooms run synchronously" }
+    ],
+    4: [
+      { name: "CIA Triad + Auth & Attacks", important: true, eq: "\\text{CIA} = \\text{Confidentiality} + \\text{Integrity} + \\text{Availability} \\; (+ \\text{Auth, Non-Repudiation})", tip: "Passive = Eavesdropping; Active = MITM/DoS/Replay; Worm spreads without human click" },
+      { name: "Symmetric vs Asymmetric & Digital Signature", important: true, eq: "\\text{AES (1 Shared Key)} \\;\\mid\\; \\text{RSA (Pub Encrypt, Priv Decrypt)} \\;\\mid\\; \\text{Sign} = E_{\\text{Priv}}(\\text{Hash})", tip: "HTTPS = TLS Asymmetric handshake + fast AES session key + Digital Certificate" },
+      { name: "Firewalls vs IDS/IPS Defense", important: true, eq: "\\text{Firewall (Preventive Port/IP/State)} + \\text{IDS/IPS (Detective Packet Payload Alert/Drop)}", tip: "NIDS inspects LAN traffic; HIDS audits server logs; Anomaly IDS catches 0-day attacks" }
+    ]
   }
 };
 
-export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isAIML, isPython }) {
+export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isAIML, isPython }) {
   if (isBCAC) return 'bcac';
   if (isBCACF) return 'bcacf';
   if (isBCADE) return 'bcade';
+  if (isBCAIT) return 'bcait';
   if (isMath1) return 'math1';
   if (isBEEE) return 'beee';
   if (isPhysics) return 'physics';

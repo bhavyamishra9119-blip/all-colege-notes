@@ -223,6 +223,27 @@ export const initialSubjects = [
       { num: 4, title: 'Shift Registers & Digital Counters', pages: 12, status: 'Verified' }
     ]
   },
+  {
+    id: 'sub-bca-it',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Introduction to Information Technology',
+    code: 'BCA-C104',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: IT Components & Role; Internet Evolution, Internet/Intranet/Extranet, ISPs, PAN/LAN/MAN/WAN & Topologies; Web Browsers, Search & Meta-Search Engines, URL/DNS/IP/Modems, Telnet/FTP/HTTP/TCP-IP; E-Mail Working (MUA/MTA/MDA), MIME, Newsgroups/Mailing Lists/Chat, Secure Mail & SMTP/POP3/IMAP; CIA Security Principles, Passive/Active Attacks & Threats, Symmetric vs Asymmetric Encryption, HTTPS, Digital Signatures, Firewalls & IDS.',
+    banner: '/images/webtech.jpg',
+    textbook: '1. Introduction to Information Technology by ITL ESL (Pearson) | 2. Computer Networks by Tanenbaum',
+    units: [
+      { num: 1, title: 'IT Foundations, The Internet, Networks & Topologies', pages: 12, status: 'Verified' },
+      { num: 2, title: 'World Wide Web, Search Engines, Addressing & Protocols', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Electronic Mail Architecture, MIME, Communities & SMTP', pages: 11, status: 'Verified' },
+      { num: 4, title: 'Privacy, Cyber Security, Encryption, Firewalls & IDS', pages: 12, status: 'Verified' }
+    ]
+  },
 
   // ==================== SEMESTER 2 ====================
   {
@@ -681,6 +702,27 @@ export const initialShortNotes = [
       { num: 2, title: 'Logic Gates, Adders/Subtractors & K-Map Simplification', pages: 12, status: 'Verified' },
       { num: 3, title: 'Combinational Circuits, IC Specs & Sequential Flip-Flops', pages: 13, status: 'Verified' },
       { num: 4, title: 'Shift Registers & Digital Counters', pages: 12, status: 'Verified' }
+    ]
+  },
+  {
+    id: 'sub-bca-it',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Introduction to Information Technology',
+    code: 'BCA-C104',
+    credits: 4,
+    instructor: 'Department of Computer Applications (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA syllabus: IT Components & Role; Internet Evolution, Internet/Intranet/Extranet, ISPs, PAN/LAN/MAN/WAN & Topologies; Web Browsers, Search & Meta-Search Engines, URL/DNS/IP/Modems, Telnet/FTP/HTTP/TCP-IP; E-Mail Working (MUA/MTA/MDA), MIME, Newsgroups/Mailing Lists/Chat, Secure Mail & SMTP/POP3/IMAP; CIA Security Principles, Passive/Active Attacks & Threats, Symmetric vs Asymmetric Encryption, HTTPS, Digital Signatures, Firewalls & IDS.',
+    banner: '/images/webtech.jpg',
+    textbook: '1. Introduction to Information Technology by ITL ESL (Pearson) | 2. Computer Networks by Tanenbaum',
+    units: [
+      { num: 1, title: 'IT Foundations, The Internet, Networks & Topologies', pages: 12, status: 'Verified' },
+      { num: 2, title: 'World Wide Web, Search Engines, Addressing & Protocols', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Electronic Mail Architecture, MIME, Communities & SMTP', pages: 11, status: 'Verified' },
+      { num: 4, title: 'Privacy, Cyber Security, Encryption, Firewalls & IDS', pages: 12, status: 'Verified' }
     ]
   },
 

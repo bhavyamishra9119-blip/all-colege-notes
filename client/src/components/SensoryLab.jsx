@@ -75,6 +75,7 @@ import { dsaUnitsData, dsaSubjectDetails } from '../data/dsaNotesData';
 import { bcaCUnitsData, bcaCSubjectDetails } from '../data/bcaCNotesData';
 import { bcaCFUnitsData, bcaCFSubjectDetails } from '../data/bcaCFNotesData';
 import { bcaDEUnitsData, bcaDESubjectDetails } from '../data/bcaDENotesData';
+import { bcaITUnitsData, bcaITSubjectDetails } from '../data/bcaITNotesData';
 import { FORMULA_SHEETS_BY_SUBJECT, getSubjectKeyFromFlags } from '../data/formulaSheetsData';
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
@@ -1310,7 +1311,9 @@ const ALLOWED_SUBJECT_IDS = [
   'sub-bca-cf',
   'BCA-C102',
   'sub-bca-de',
-  'BCA-C103'
+  'BCA-C103',
+  'sub-bca-it',
+  'BCA-C104'
 ];
 export const isSensorySubjectAllowed = (id) => {
   if (!id) return false;
@@ -1346,7 +1349,8 @@ export default function SensoryLab({
     dsaSubjectDetails,
     bcaCSubjectDetails,
     bcaCFSubjectDetails,
-    bcaDESubjectDetails
+    bcaDESubjectDetails,
+    bcaITSubjectDetails
   ];
   const allSubjects = rawSubjects.filter((s) => (s.program || 'BTECH') === activeProgram);
   
@@ -1580,6 +1584,7 @@ export default function SensoryLab({
   }, []);
 
   // Active Subject & Active Unit Data
+  const isBCAIT = currentSubjectId === 'sub-bca-it' || currentSubjectId === 'BCA-C104';
   const isBCADE = currentSubjectId === 'sub-bca-de' || currentSubjectId === 'BCA-C103';
   const isBCACF = currentSubjectId === 'sub-bca-cf' || currentSubjectId === 'BCA-C102';
   const isBCAC = currentSubjectId === 'sub-bca-c' || currentSubjectId === 'BCA-C101';
@@ -1592,7 +1597,7 @@ export default function SensoryLab({
   const isMath1 = currentSubjectId === 'sub-m1' || currentSubjectId === 'sub-math1' || currentSubjectId === 'BMAT-001' || currentSubjectId === 'MATH101';
   const isWebTech = currentSubjectId === 'sub-webtech' || currentSubjectId === 'BCSE-012' || currentSubjectId === 'sub-web';
 
-  const activePdfUrl = isBCADE || isBCACF || isBCAC
+  const activePdfUrl = isBCAIT || isBCADE || isBCACF || isBCAC
     ? null
     : isDSA
     ? "/Data_Structures_Master_Notes.pdf"
@@ -1612,7 +1617,9 @@ export default function SensoryLab({
                   ? "/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf"
                   : null;
 
-  const activePdfDownloadName = isBCADE
+  const activePdfDownloadName = isBCAIT
+    ? "BCA_C104_Intro_to_IT_Notes.pdf"
+    : isBCADE
     ? "BCA_C103_Digital_Electronics_Notes.pdf"
     : isBCACF
     ? "BCA_C102_Computer_Fundamentals_MS_Office_Notes.pdf"
@@ -1636,7 +1643,9 @@ export default function SensoryLab({
                   ? "BEEE notes.pdf"
                   : "Long_Notes.pdf";
 
-  const activePdfPageBadge = isBCADE
+  const activePdfPageBadge = isBCAIT
+    ? "BCA-C104 • 4 Units Complete Notes"
+    : isBCADE
     ? "BCA-C103 • 4 Units Complete Notes"
     : isBCACF
     ? "BCA-C102 • 4 Units Complete Notes"
@@ -1660,7 +1669,9 @@ export default function SensoryLab({
                   ? "BELE-001 • 78 Pages Long Notes"
                   : "University Long Notes";
 
-  const activePdfDescription = isBCADE
+  const activePdfDescription = isBCAIT
+    ? "Official BCA syllabus long notes: IT Components & Role; Internet Evolution, Internet/Intranet/Extranet, ISPs, PAN/LAN/MAN/WAN & Topologies; Web Browsers, Search vs Meta-Search, URL/DNS/IPv4/IPv6, Modems & Telnet/FTP/HTTP/TCP-IP; E-Mail Working (MUA/MTA/MDA), MIME, Newsgroups/Mailing Lists/Chat, Secure Mails & SMTP/POP3/IMAP; CIA Security Triad, Passive/Active Attacks & Malware, Symmetric vs Asymmetric Encryption, HTTPS, Digital Signatures, Firewalls & IDS."
+    : isBCADE
     ? "Official BCA syllabus long notes: Decimal/Binary/Octal/Hex Conversions & Arithmetic, Codes (8421, BCD, Excess-3, Gray, ASCII, EBCDIC), Complement Subtraction & Binary Mult/Div, Boolean Laws & De Morgan; 7 Logic Gates, Half/Full Adders & Subtractors, SOP/POS & K-Maps with Don't Cares; MUX/DEMUX/Decoders/Encoders, IC Characteristics & RS/D/T/JK/Master-Slave Flip-Flops; SISO/SIPO/PISO/PIPO Shift Registers & Ripple/Sync/MOD-N/Ring/Johnson/Up-Down Counters."
     : isBCACF
     ? "Official BCA syllabus long notes: Computer Generations, Block Diagram, AI/Quantum/Neuromorphic Systems, RAM/ROM/Cache, HDD/SSD/Optical & Cloud AI Backup; Input/Output & Scanning Hardware (OCR/OMR/MICR/AI Projectors); Windows OS, Office 365, MS Word (Mail Merge/Macros/Grammarly); MS Excel (Formulas/Validation/Charts/Copilot) & MS PowerPoint (Master Slide/Views/Animations/AI Tools)."
@@ -1682,7 +1693,9 @@ export default function SensoryLab({
                 ? 'Official MMDU syllabus long notes: Matrices, Gauss-Jordan, Curvature, Indeterminate forms, Beta-Gamma, and Fourier series with solved exam questions.'
                 : 'Official MMDU syllabus long notes: DC/AC circuits, KCL/KVL, Thevenin equivalent, Transformers, DC machines, BJT, and Boolean logic with solved exam questions.';
 
-  const activeExamAlignedBadge = isBCADE
+  const activeExamAlignedBadge = isBCAIT
+    ? "Covers 5 IT Components, Internet/Intranet/Extranet, Tier 1-3 ISPs, PAN/LAN/MAN/WAN & 6 Topologies, Search & Meta-Search Engines, URL/DNS Hierarchy, Modems, Telnet/FTP/HTTP/TCP-IP, MUA->MTA->MDA & Bcc/MIME/SMTP/IMAP, CIA Triad, Virus vs Worm vs Trojan, AES vs RSA, HTTPS TLS, Digital Signatures, Firewalls & NIDS/HIDS."
+    : isBCADE
     ? "Covers Base Conversions, Gray/Excess-3/BCD, 1s/2s & 9s/10s Subtraction, De Morgan Proofs, NAND/NOR Universality, Half/Full Adders & Subtractors, Canonical SOP/POS & 4-Var K-Maps with Don't Cares, MUX Function Design, BCD-Decimal/Dec-BCD, IC Fan-Out/SPP, JK Race-Around & Master-Slave, Shift Registers, and MOD-N/Ring/Johnson Counters."
     : isBCACF
     ? "Covers 5 Generations, Von Neumann Block Diagram, AI/Quantum/Neuromorphic PCs, SRAM vs DRAM & Cache Hit Ratio, Optical/Cloud Copilot Sync, Resistive vs Capacitive Touch, Impact/Non-Impact Printers & Plotters, OCR/OMR/MICR, Windows & M365, Word Mail Merge/Macros/Grammarly, Excel Formulas ($A$1, SUM, IF, Validation, Charts, Copilot), and PowerPoint Slide Master/Action Buttons/Speaker Coach."
@@ -1763,6 +1776,26 @@ export default function SensoryLab({
       }
       return (
         <>In semester exams, examiners check for: <strong>(1) Step-by-step physical derivations</strong>, <strong>(2) Accurate ray/energy schematics</strong>, <strong>(3) Boxed final mathematical expressions</strong>. Always write definitions before deriving equations!</>
+      );
+    }
+    if (isBCAIT) {
+      if (selectedUnitNum === 1) {
+        return (
+          <>In BCA Introduction to IT exams, examiners check for: <strong>(1) Data vs. Information &amp; 5 IT Components</strong>, <strong>(2) Internet vs. Intranet vs. Extranet &amp; PAN/LAN/MAN/WAN</strong>, <strong>(3) Star vs. Bus vs. Full Mesh n(n&minus;1)/2 tradeoffs</strong>.</>
+        );
+      }
+      if (selectedUnitNum === 2) {
+        return (
+          <>In BCA Introduction to IT exams, examiners check for: <strong>(1) Crawling &rarr; Inverted Index &rarr; Ranking &amp; Search operators</strong>, <strong>(2) URL parts &amp; Root &rarr; TLD &rarr; Authoritative DNS flow</strong>, <strong>(3) Exact ports for Telnet (23), FTP (20/21), HTTP (80) &amp; 4 TCP/IP layers</strong>.</>
+        );
+      }
+      if (selectedUnitNum === 3) {
+        return (
+          <>In BCA Introduction to IT exams, examiners check for: <strong>(1) Cc vs. Bcc privacy &amp; MUA &rarr; MTA &rarr; MDA store-and-forward</strong>, <strong>(2) MIME Base64 (+33%) &amp; Newsgroups vs. Mailing Lists vs. Chat</strong>, <strong>(3) SMTP Push vs. IMAP Multi-Device vs. POP3 Local</strong>.</>
+        );
+      }
+      return (
+        <>In BCA Introduction to IT exams, examiners check for: <strong>(1) CIA Triad + Virus vs. Worm vs. Trojan &amp; Passive vs. Active</strong>, <strong>(2) Private Key (AES) vs. Public Key (RSA) &amp; HTTPS TLS handshake</strong>, <strong>(3) Digital Signature (Hash + Private Sign) &amp; Firewall vs. IDS/IPS</strong>.</>
       );
     }
     if (isBCADE) {
@@ -1885,7 +1918,9 @@ export default function SensoryLab({
     );
   };
 
-  const activeSubject = isBCADE
+  const activeSubject = isBCAIT
+    ? bcaITSubjectDetails
+    : isBCADE
     ? bcaDESubjectDetails
     : isBCACF
     ? bcaCFSubjectDetails
@@ -1909,7 +1944,9 @@ export default function SensoryLab({
                   ? math1SubjectDetails
                   : (allSubjects.find(s => s.id === currentSubjectId) || beeeSubjectDetails);
 
-  const unitsList = isBCADE
+  const unitsList = isBCAIT
+    ? bcaITUnitsData
+    : isBCADE
     ? bcaDEUnitsData
     : isBCACF
     ? bcaCFUnitsData
@@ -1932,7 +1969,9 @@ export default function SensoryLab({
                 : isMath1 
                   ? math1UnitsData 
                   : (activeSubject.units || []);
-  const beeeUnit = isBCADE
+  const beeeUnit = isBCAIT
+    ? (bcaITUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaITUnitsData[0])
+    : isBCADE
     ? (bcaDEUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaDEUnitsData[0])
     : isBCACF
     ? (bcaCFUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaCFUnitsData[0])
@@ -1964,6 +2003,7 @@ export default function SensoryLab({
   //          PDF from C:\Notes\B.Tech Notes 2026-27 for 1-click print/save
   // ══════════════════════════════════════════════════════════════════
   const getSubjectMasterPdf = () => {
+    if (isBCAIT) return { url: null, name: 'BCA_C104_Intro_to_IT_All_Units.pdf' };
     if (isBCADE) return { url: null, name: 'BCA_C103_Digital_Electronics_All_Units.pdf' };
     if (isBCACF) return { url: null, name: 'BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf' };
     if (isBCAC) return { url: null, name: 'BCA_C101_Problem_Solving_C_All_Units_Notes.pdf' };
@@ -1979,6 +2019,7 @@ export default function SensoryLab({
   };
 
   const getUnitPdf = (uNum = selectedUnitNum) => {
+    if (isBCAIT) return { url: null, name: `BCA_C104_Intro_to_IT_Unit_${uNum}_Notes.pdf` };
     if (isBCADE) return { url: null, name: `BCA_C103_Digital_Electronics_Unit_${uNum}_Notes.pdf` };
     if (isBCACF) return { url: null, name: `BCA_C102_Computer_Fundamentals_Unit_${uNum}_Notes.pdf` };
     if (isBCAC) return { url: null, name: `BCA_C101_Problem_Solving_C_Unit_${uNum}_Notes.pdf` };
@@ -2068,13 +2109,13 @@ export default function SensoryLab({
   };
 
   const getUnitFormulas = (unitNum) => {
-    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isAIML, isPython });
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isAIML, isPython });
     const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
     return subjectMap[unitNum] || subjectMap[1] || [];
   };
 
   const getAllSubjectUnitsFormulas = () => {
-    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isAIML, isPython });
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isAIML, isPython });
     const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
     return Object.keys(subjectMap)
       .map(u => ({ unitNum: Number(u), formulas: subjectMap[u] || [] }))
@@ -2631,7 +2672,7 @@ export default function SensoryLab({
             {/* Unit Switcher */}
             <div>
               <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '10px', display: 'block', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                Select Unit ({(isBEEE || isAIML || isMath1 || isWebTech || isC || isBCAC || isBCACF || isBCADE || isPython || isDSA) ? '4 Units Syllabus' : `${activeSubject.units?.length || 0} Units`}):
+                Select Unit ({(isBEEE || isAIML || isMath1 || isWebTech || isC || isBCAC || isBCACF || isBCADE || isBCAIT || isPython || isDSA) ? '4 Units Syllabus' : `${activeSubject.units?.length || 0} Units`}):
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {unitsList.map(u => {

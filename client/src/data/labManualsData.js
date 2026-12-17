@@ -1786,5 +1786,175 @@ export const comprehensiveLabManuals = [
         "a": "Gray ordering ensures adjacent cells (including wrap-around edges) differ in only 1 variable, so pairing cells cleanly eliminates that single changing variable via X + X' = 1."
       }
     ]
+  },
+  {
+    "id": "lab-bca-it",
+    "program": "BCA",
+    "code": "BCA-C104P",
+    "subject": "Information Technology & Internet Lab (BCA)",
+    "title": "BCA Information Technology, Networking & Security Lab Manual",
+    "semester": "Semester 1",
+    "year": "1st Year",
+    "fileSize": "3.4 MB",
+    "branch": "BCA (Bachelor of Computer Applications)",
+    "university": "BCA Official Practical Curriculum",
+    "syllabusMatch": "100% BCA Units I-IV Syllabus Aligned",
+    "pdfUrl": "",
+    "totalExperiments": 10,
+    "experimentsCount": "10 Core IT, Web & Cyber Security Practicals",
+    "experiments": [
+      {
+        "expNo": 1,
+        "title": "Inspecting IPv4/IPv6, MAC Address & DNS Resolution via CLI (`ipconfig` & `nslookup`) (Unit I-II)",
+        "objective": "Use Windows/Linux command utilities to inspect local LAN IP, Gateway, Subnet Mask, MAC address, and trace DNS lookup.",
+        "algorithm": [
+          "Step 1: Open Command Prompt / PowerShell and execute ipconfig /all.",
+          "Step 2: Record local IPv4, IPv6, Default Gateway (Modem/Router IP), and DNS Server.",
+          "Step 3: Run nslookup all-colege-notes.vercel.app and ping 8.8.8.8 to measure latency (ms)."
+        ],
+        "code": "ipconfig /all\nnslookup mmumullana.org\nping -n 4 8.8.8.8\ntracert all-colege-notes.vercel.app",
+        "sampleInput": "nslookup mmumullana.org",
+        "sampleOutput": "Returns Authoritative DNS IPv4/IPv6 address and round-trip latency in ms."
+      },
+      {
+        "expNo": 2,
+        "title": "Precision WWW Search Strategies (`site:`, `filetype:`, Boolean `-` & Quotes) (Unit II)",
+        "objective": "Compare broad un-filtered Google queries against precision operator queries using Quotes, Minus, site:, and filetype:.",
+        "algorithm": [
+          "Step 1: Search digital electronics notes without operators and note hit noise.",
+          "Step 2: Apply exact quotes, filetype:pdf, site:ac.in, and exclusion -chegg.",
+          "Step 3: Run the same query in Meta Search Engine (Dogpile) and compare top 5 hits."
+        ],
+        "code": "Query 1 (Broad)     : digital electronics notes\nQuery 2 (Precision) : \"karnaugh map\" \"digital electronics\" site:ac.in filetype:pdf -chegg\nQuery 3 (Boolean)   : (\"symmetric\" OR \"asymmetric\") \"digital signature\" filetype:pdf",
+        "sampleInput": "\"karnaugh map\" site:ac.in filetype:pdf",
+        "sampleOutput": "Top 10 results are 100% downloadable university PDF notes."
+      },
+      {
+        "expNo": 3,
+        "title": "URL Parsing & Inspecting Live HTTP vs HTTPS Headers (Browser DevTools) (Unit II / IV)",
+        "objective": "Analyze URL components (scheme, domain, port, path, query, fragment) and verify TLS SSL Certificates inside Chrome DevTools.",
+        "algorithm": [
+          "Step 1: Open https://all-colege-notes.vercel.app in Browser and press F12 -> Network & Security tabs.",
+          "Step 2: Click the URL padlock icon -> Certificate is valid -> inspect Issuer & TLS 1.3 cipher.",
+          "Step 3: Inspect HTTP Status Code (200 OK) and Response Content-Type MIME headers."
+        ],
+        "code": "URL: https://all-colege-notes.vercel.app:443/api/status?check=live#top\n- Scheme   : https\n- Host     : all-colege-notes.vercel.app\n- Port     : 443 (TLS 1.3 Encrypted)\n- Path     : /api/status\n- Query    : ?check=live\n- Fragment : #top",
+        "sampleInput": "Inspect /api/status response in DevTools Network tab",
+        "sampleOutput": "Status 200 OK, Content-Type: application/json, TLS 1.3 Verified."
+      },
+      {
+        "expNo": 4,
+        "title": "File Transfer Protocol (`FTP`) & Remote Terminal (`Telnet` vs `SSH`) Comparison Lab (Unit II)",
+        "objective": "Observe why Telnet (Port 23) transmits unencrypted text and configure standard FTP (Ports 20/21) vs secure SSH/SFTP (Port 22).",
+        "algorithm": [
+          "Step 1: Review FTP commands (OPEN, USER, LS, GET, PUT, BYE) across Control Port 21.",
+          "Step 2: Compare plaintext Telnet packet capture vs encrypted SSH packet payload.",
+          "Step 3: Verify why SFTP/SSH (Port 22) replaces legacy Telnet in modern cloud servers."
+        ],
+        "code": "=== FTP vs SFTP COMMAND REFERENCE ===\nftp ftp.example.org    # Connects on Port 21 (Control) + 20 (Data)\n> ls                   # Lists remote directory\n> get syllabus.pdf     # Downloads file\nssh user@server.edu    # Encrypted Port 22 (replaces plaintext Telnet 23!)",
+        "sampleInput": "Connect via ssh vs legacy telnet",
+        "sampleOutput": "SSH encrypts credentials completely; Telnet exposes raw ASCII."
+      },
+      {
+        "expNo": 5,
+        "title": "Professional E-Mail Composition, Bcc Privacy & Automated Inbox Filters (Unit III)",
+        "objective": "Compose a bulk notice safely using To/Cc/Bcc privacy rules, professional Signature, and automated Inbox filter labels.",
+        "algorithm": [
+          "Step 1: Put Primary recipient in To:, Faculty coordinator in Cc:, and batch list in Bcc:.",
+          "Step 2: Add descriptive Subject, 3-paragraph body, and Settings -> Signature.",
+          "Step 3: Create Filter Rule: From:*@university.edu -> Apply Label 'College Notices'."
+        ],
+        "code": "From    : cr.bca@college.edu\nTo      : hod.cs@college.edu\nCc      : coordinator@college.edu\nBcc     : [50 Student Emails Hidden for Privacy]\nSubject : BCA Sem-1 Practical Schedule Update\n--\nSignature: Bhavya Mishra | BCA Sem 1 | Roll No: 101",
+        "sampleInput": "50 student email list + notice attachment",
+        "sampleOutput": "Students receive email with zero exposure of classmates' addresses."
+      },
+      {
+        "expNo": 6,
+        "title": "Inspecting Raw E-Mail Headers (`SMTP`, `MX`, `SPF/DKIM`) & `MIME` Types (Unit III)",
+        "objective": "Open 'Show Original' on a received email to inspect SMTP hops, SPF/DKIM authentication passes, and MIME multipart Base64 blocks.",
+        "algorithm": [
+          "Step 1: Open any email in Gmail/Outlook -> More Menu -> View Source / Show Original.",
+          "Step 2: Verify SPF: PASS, DKIM: PASS, DMARC: PASS (anti-spoofing protection).",
+          "Step 3: Locate Content-Type: multipart/mixed and inspect attachment Content-Type & Base64 block."
+        ],
+        "code": "=== RAW EMAIL HEADER SNIPPET ===\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"----=_Part_101\"\nAuthentication-Results: spf=pass; dkim=pass; dmarc=pass\n--Part_101\nContent-Type: application/pdf; name=\"Notes.pdf\"\nContent-Transfer-Encoding: base64",
+        "sampleInput": "Gmail 'Show Original' source of an email with PDF attachment",
+        "sampleOutput": "SPF/DKIM pass verified; MIME PDF Base64 encoding identified."
+      },
+      {
+        "expNo": 7,
+        "title": "Symmetric (`AES`) vs Asymmetric (`RSA`) Encryption & Key Pair Demo (Unit IV)",
+        "objective": "Generate an RSA Public/Private key pair using OpenSSL CLI and verify asymmetric key distribution + symmetric AES file encryption.",
+        "algorithm": [
+          "Step 1: Generate 2048-bit RSA Private Key: openssl genrsa -out private.pem 2048.",
+          "Step 2: Extract shareable Public Key: openssl rsa -in private.pem -pubout -out public.pem.",
+          "Step 3: Encrypt sample text file using fast AES-256-CBC symmetric cipher and decrypt it cleanly."
+        ],
+        "code": "openssl genrsa -out private.pem 2048\nopenssl rsa -in private.pem -pubout -out public.pem\nopenssl enc -aes-256-cbc -salt -in secret.txt -out secret.enc\nopenssl enc -d -aes-256-cbc -in secret.enc -out restored.txt",
+        "sampleInput": "secret.txt = 'BCA Security Lab Data'",
+        "sampleOutput": "secret.enc unreadable gibberish; restored.txt matches original."
+      },
+      {
+        "expNo": 8,
+        "title": "Creating & Verifying a Cryptographic Digital Signature (`SHA-256` + Private Key) (Unit IV)",
+        "objective": "Sign a document hash using Sender's Private Key and detect 1-character tampering using Sender's Public Key verification.",
+        "algorithm": [
+          "Step 1: Compute SHA-256 hash & sign with Private Key via openssl dgst -sha256 -sign.",
+          "Step 2: Verify untouched document with Public Key -> outputs 'Verified OK'.",
+          "Step 3: Modify 1 character inside contract.txt and re-verify -> outputs 'Verification Failure'."
+        ],
+        "code": "openssl dgst -sha256 -sign private.pem -out doc.sig contract.txt\nopenssl dgst -sha256 -verify public.pem -signature doc.sig contract.txt\n# Result before edit : Verified OK\n# Result after 1-bit tamper : Verification Failure",
+        "sampleInput": "contract.txt before vs after changing ₹1000 to ₹9000",
+        "sampleOutput": "Instant tamper detection proves Integrity & Non-Repudiation."
+      },
+      {
+        "expNo": 9,
+        "title": "Configuring Windows Defender Stateful Firewall Rules (`Inbound/Outbound Ports`) (Unit IV)",
+        "objective": "Inspect active firewall profiles (Domain/Private/Public) and create a safe Port block/allow rule in Windows Firewall.",
+        "algorithm": [
+          "Step 1: Open Windows Defender Firewall -> Advanced Settings (`wf.msc`).",
+          "Step 2: Inspect Inbound Rules allowing HTTPS (Port 443) vs blocking unsafe Telnet (Port 23).",
+          "Step 3: Test rule activation and verify connection filtering cleanly."
+        ],
+        "code": "=== FIREWALL RULE CHECKLIST (wf.msc) ===\nProfile Status : Domain / Private / Public = ON\nAllow Inbound  : TCP Port 443 (HTTPS Web Services)\nBlock Inbound  : TCP Port 23  (Insecure Plaintext Telnet)\nStateful Check : Drops unsolicited packets lacking valid SYN session",
+        "sampleInput": "Inbound Rule blocking TCP 23",
+        "sampleOutput": "All unauthorized Port 23 probes dropped safely at perimeter."
+      },
+      {
+        "expNo": 10,
+        "title": "Phishing Inspection, Malware Classification & NIDS/HIDS Alert Analysis (Unit IV)",
+        "objective": "Audit suspicious URLs & email headers for phishing red flags and classify IDS alert logs across Signature vs Anomaly detections.",
+        "algorithm": [
+          "Step 1: Compare genuine https://sbi.co.in vs fake http://sbi-kyc-update.xyz/login.",
+          "Step 2: Inspect SSL Padlock absence, urgent OTP pressure, and mismatched sender domains.",
+          "Step 3: Differentiate IDS alert (log + notify SOC) vs IPS action (inline packet drop)."
+        ],
+        "code": "=== PHISHING & IDS AUDIT CHECKLIST ===\nRed Flag 1 : Domain lookalike (paypa1.com vs paypal.com)\nRed Flag 2 : Plain HTTP (no padlock) asking for card/OTP\nIDS Alert  : [NIDS Signature] Detected SQLi \"' OR 1=1\" on Port 443\nIPS Action : Dropped attacker session + alerted SOC admin",
+        "sampleInput": "Suspicious HTTP KYC email + simulated SQLi log",
+        "sampleOutput": "Phishing domain caught + NIDS/IPS containment documented."
+      }
+    ],
+    "vivaQuestions": [
+      {
+        "q": "What is the difference between Internet, Intranet, and Extranet?",
+        "a": "Internet is the public worldwide network; Intranet is a private internal organization network protected by VPN/Firewalls; Extranet extends controlled Intranet access to trusted external vendors and partners."
+      },
+      {
+        "q": "Compare SMTP, POP3, and IMAP.",
+        "a": "SMTP (Ports 25/587) pushes outgoing mail from client to server and server to server. POP3 (110/995) downloads mail onto 1 local PC, whereas IMAP (143/993) keeps folders and Read/Unread states synchronized across multiple devices."
+      },
+      {
+        "q": "Why does HTTPS combine Asymmetric Encryption and Symmetric Encryption?",
+        "a": "Asymmetric cryptography (RSA/ECDHE + CA Certificate) solves the key-distribution problem safely during the TLS handshake to exchange a session key, and then fast Symmetric AES-256 encrypts bulk web traffic at high speed."
+      },
+      {
+        "q": "How is a Digital Signature created and verified?",
+        "a": "The sender hashes the document (SHA-256) and encrypts that hash using the Sender's Private Key. Any receiver decrypts the signature using the Sender's Public Key and compares it against a freshly computed hash—proving Integrity, Authentication, and Non-Repudiation."
+      },
+      {
+        "q": "What is the difference between a Firewall and an Intrusion Detection System (IDS)?",
+        "a": "A Firewall is a preventive barrier allowing or blocking connections by IP, port, and TCP state. An IDS is a detective monitor inspecting deep payloads and host logs for signatures or anomalies inside allowed ports (such as SQLi on Port 443) and alerting administrators."
+      }
+    ]
   }
 ];

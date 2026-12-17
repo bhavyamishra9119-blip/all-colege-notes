@@ -2045,6 +2045,150 @@ export const examRevisionNotes = [
         examinerTips: 'Note cumulative ripple delay n*tp limits Ripple Counter maximum frequency compared to Synchronous!'
       }
     ]
+  },
+  {
+    id: 'rev-bca-it',
+    program: 'BCA',
+    code: 'BCA-C104',
+    subject: 'Introduction to Information Technology (BCA)',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    category: 'BCA Core IT & Cyber',
+    pageEstimate: '18 Pages BCA Fast-Track Master',
+    readTime: '35 Mins Cram',
+    examWeightage: '60 Theory + 40 Sessional',
+    pdfUrl: '#',
+    downloadName: 'BCA_C104_Intro_to_IT_Revision.pdf',
+    fileSize: '3.3 MB',
+    summary: 'Complete BCA 4-Unit Exam Revision: IT 5 Components & Role, Internet/Intranet/Extranet, ISPs, PAN/LAN/MAN/WAN & Topologies; Web Browsers, Search vs Meta-Search, URL/DNS/IPv4/IPv6, Modems & Telnet/FTP/HTTP/TCP-IP; E-Mail Working (MUA/MTA/MDA), Bcc/Cc, MIME Base64, Newsgroups/Lists/Chat, Secure Mails & SMTP/POP3/IMAP; CIA Security Triad, Passive/Active Attacks, Malware, Symmetric vs Asymmetric Encryption, HTTPS, Digital Signatures, Firewalls & IDS.',
+    highlights: [
+      'Unit I: 5 IT Pillars + Internet/Intranet/Extranet + Tier 1/2/3 ISPs + PAN/LAN/MAN/WAN + Full Mesh n(n-1)/2 Links',
+      'Unit II: Directories vs Search vs Meta-Search + URL Parts + Root->TLD->Auth DNS + Modems + Telnet(23)/FTP(20,21)/HTTP(80)',
+      'Unit III: MUA->MTA->MDA + Bcc Privacy + MIME (+33% Base64) + SMTP(25/587) vs POP3(110) vs IMAP(143/993) + PGP/SPF/DKIM',
+      'Unit IV: CIA Triad + Virus vs Worm vs Trojan + AES (1 Key) vs RSA (2 Keys) + Digital Signature Hash + Stateful Firewall vs NIDS/IPS'
+    ],
+    examinerTips: 'Contrast To/Cc/Bcc clearly in Unit III, draw the Digital Signature Private-Key Sign / Public-Key Verify flow cleanly in Unit IV, and write exact port numbers!',
+    units: [
+      {
+        unitNum: 1,
+        title: 'IT Foundations, Internet, Networks & Topologies',
+        weightage: '15 Marks',
+        summary: '5 Components & Role of IT, ARPANET->WWW evolution, Internet/Intranet/Extranet, ISPs, PAN/LAN/MAN/WAN & 6 Topologies.',
+        keyTheories: [
+          {
+            term: 'IT System Pillars & Network Topologies',
+            definition: 'Hardware, Software, Data, Networks, People/Procedures plus Bus/Star/Ring/Mesh/Tree/Hybrid layouts.',
+            bulletPoints: [
+              'Data (raw facts) -> Information (processed decision-ready output).',
+              'Star Topology isolates single cable breaks cleanly via central switch (modern LAN standard).',
+              'Full Mesh requires n(n-1)/2 bidirectional cables (highest fault tolerance).'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Full Mesh Link Count', formula: 'Links = n(n - 1) / 2', note: 'For n=8 routers -> 28 dedicated links' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Differentiate Internet, Intranet & Extranet and recommend topology for a 40-PC lab.',
+            marks: '6 Marks',
+            solution: '1. Internet = public global; Intranet = internal company VPN; Extranet = trusted partner portal.\n2. Recommend Star Topology using a 48-port Gigabit Switch for single-cable fault isolation.',
+            keyPoints: ['Distinguish public vs private vs partner access', 'Justify Star switch isolation']
+          }
+        ],
+        examinerTips: 'Remember PAN (Bluetooth) < LAN (Lab) < MAN (City) < WAN (Internet).'
+      },
+      {
+        unitNum: 2,
+        title: 'Web Browsers, Search Engines, DNS & Protocols',
+        weightage: '15 Marks',
+        summary: 'Web Browsers, Directories vs Search vs Meta-Search, URL/DNS/IPv4/IPv6, Modems & Telnet/FTP/HTTP/TCP-IP.',
+        keyTheories: [
+          {
+            term: 'Search Engine Pipeline & DNS Resolution',
+            definition: 'Offline Crawling + Inverted Indexing and Hierarchical Root -> TLD -> Authoritative IP lookup.',
+            bulletPoints: [
+              'Meta-Search (Dogpile) merges top rankings from external engines without storing its own giant crawl.',
+              'Search operators: "phrase", -exclude, OR, site:edu, filetype:pdf.',
+              'FTP uses Control (21) + Data (20); Telnet (23) is unencrypted plaintext vs encrypted SSH (22).'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'TCP/IP 4 Layers', formula: 'Network Access -> Internet (IP) -> Transport (TCP/UDP) -> Application', note: 'TCP guarantees ordered ACK delivery; UDP favors low-latency speed' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Trace how Google answers queries in <0.2s and explain Root -> TLD -> Authoritative DNS lookup.',
+            marks: '6 Marks',
+            solution: '1. Google searches pre-built RAM Inverted Indexes (Word -> Doc IDs) rather than crawling live.\n2. DNS asks Local Resolver -> Root (.) -> TLD (.org) -> Authoritative NS returning exact IPv4/IPv6.',
+            keyPoints: ['Highlight Inverted Index vs live web scan', 'Name all 3 DNS tiers']
+          }
+        ],
+        examinerTips: 'State valid IPv4 octets strictly lie between 0 and 255 (32-bit vs IPv6 128-bit).'
+      },
+      {
+        unitNum: 3,
+        title: 'E-Mail Architecture, MIME, Communities & SMTP',
+        weightage: '15 Marks',
+        summary: 'To/Cc/Bcc, MUA->MTA->MDA delivery, Mailer features, MIME Base64 types, Newsgroups/Mailing Lists/Chat, Secure mail & SMTP/POP3/IMAP.',
+        keyTheories: [
+          {
+            term: 'E-Mail Protocols & MIME Encoding',
+            definition: 'SMTP Push, IMAP/POP3 Pull, and MIME Base64 attachment transport.',
+            bulletPoints: [
+              'MUA sends via SMTP (25/587) -> MTA queries DNS MX record -> Receiver MDA stores for IMAP/POP3 pull.',
+              'IMAP (993) keeps laptop & mobile folders synced live; POP3 (995) pulls to 1 local device.',
+              'MIME encodes non-ASCII binary attachments (.pdf/.png) into ASCII (+33% Base64 expansion).'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: 'Why use Bcc for 100 students and compare STARTTLS vs PGP end-to-end secure mail?',
+            marks: '6 Marks',
+            solution: '1. Bcc hides recipients from each other preventing privacy leaks & Reply-All floods.\n2. STARTTLS encrypts wire hops (mail servers can read); PGP encrypts with recipient Public Key so ONLY recipient Private Key decrypts.',
+            keyPoints: ['Contrast Cc visible vs Bcc hidden', 'Highlight PGP true End-to-End secrecy']
+          }
+        ],
+        examinerTips: 'Contrast Newsgroups (NNTP pull), Mailing Lists (Inbox push), and Chat Rooms (real-time sync).'
+      },
+      {
+        unitNum: 4,
+        title: 'Privacy, Security, Encryption, HTTPS, Firewalls & IDS',
+        weightage: '15 Marks',
+        summary: 'CIA Triad, Passive vs Active attacks, Virus/Worm/Trojan/Ransomware, Symmetric vs Asymmetric keys, HTTPS, Digital Signatures, Firewalls & IDS.',
+        keyTheories: [
+          {
+            term: 'Cryptography & Defense-in-Depth',
+            definition: 'Combining Symmetric speed (AES), Asymmetric key exchange/signatures (RSA), Firewalls, and IDS/IPS.',
+            bulletPoints: [
+              'CIA Triad: Confidentiality (Encryption), Integrity (Hashing/DigSign), Availability (Backups/DDoS protection).',
+              'Digital Signature: Sender hashes doc (SHA-256) & signs with SENDER PRIVATE Key; anyone verifies with SENDER PUBLIC Key.',
+              'Firewall filters IPs/Ports/TCP state preventively; NIDS/HIDS inspects deep packet payloads & logs adaptively.'
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: 'Digital Signature Verification', formula: 'Decrypt_Pub(Sig)  ==  SHA256(Received_Doc)', note: 'Guarantees Authentication + Integrity + Non-Repudiation' }
+        ],
+        solvedQuestions: [
+          {
+            question: 'Compare Virus vs Worm vs Trojan Horse and explain how HTTPS uses BOTH RSA and AES.',
+            marks: '8 Marks',
+            solution: '1. Virus needs host file + human click; Worm self-spreads across networks automatically; Trojan disguises as legit app without self-replicating.\n2. HTTPS uses Asymmetric TLS handshake + CA Cert to securely exchange a temporary Session Key, then encrypts bulk web data at high speed with AES.',
+            keyPoints: ['Clear Virus/Worm/Trojan differences', 'Show Hybrid TLS handshake + AES speed']
+          }
+        ],
+        examinerTips: 'Always distinguish Preventive Firewall vs Detective IDS vs Blocking IPS!'
+      }
+    ]
   }
 ];
 

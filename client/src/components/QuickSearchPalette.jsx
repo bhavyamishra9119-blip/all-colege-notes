@@ -19,7 +19,9 @@ const SUBJECT_ID_MAP = {
   'computer fundamentals': 'sub-bca-cf',
   'ms office': 'sub-bca-cf',
   'bca-de': 'sub-bca-de',
-  'digital electronics': 'sub-bca-de'
+  'digital electronics': 'sub-bca-de',
+  'bca-it': 'sub-bca-it',
+  'information technology': 'sub-bca-it'
 };
 
 export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [], activeProgram = 'BTECH' }) {
@@ -114,7 +116,11 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
           { name: "Number Systems, Gray/X-3/BCD, Complements & De Morgan", sub: "sub-bca-de", unit: 1, kw: "binary octal hex base conversion 8421 bcd excess-3 gray ascii ebcdic 1s 2s 9s 10s complement boolean de morgan" },
           { name: "7 Logic Gates, Half/Full Adders/Subtractors & K-Maps (Don't Cares)", sub: "sub-bca-de", unit: 2, kw: "nand nor xor xnor universal gate half adder full adder half subtractor sop pos minterm maxterm k-map karnaugh don't care" },
           { name: "MUX/DEMUX, BCD-Dec, IC Specs & Flip-Flops (RS, D, T, JK, M/S)", sub: "sub-bca-de", unit: 3, kw: "mux demux decoder encoder bcd decimal fan-in fan-out noise margin latch flip-flop jk master slave race around clock" },
-          { name: "Shift Registers (SISO/SIPO/PISO/PIPO) & Counters (MOD-N, Ring, Johnson)", sub: "sub-bca-de", unit: 4, kw: "shift register siso sipo piso pipo ripple asynchronous synchronous mod-n ring johnson up down counter" }
+          { name: "Shift Registers (SISO/SIPO/PISO/PIPO) & Counters (MOD-N, Ring, Johnson)", sub: "sub-bca-de", unit: 4, kw: "shift register siso sipo piso pipo ripple asynchronous synchronous mod-n ring johnson up down counter" },
+          { name: "IT Components, Internet/Intranet/Extranet, ISPs & Topologies", sub: "sub-bca-it", unit: 1, kw: "information technology components arpanet intranet extranet isp pan lan man wan bus star ring mesh tree hybrid" },
+          { name: "Search Engines, Meta-Search, URL, DNS, IPv4/IPv6, Modems & TCP/IP", sub: "sub-bca-it", unit: 2, kw: "web browser directory search engine meta search crawler inverted index url dns ip modem telnet ftp http tcp udp" },
+          { name: "E-Mail Architecture (MUA/MTA/MDA), MIME, Newsgroups & SMTP/POP3/IMAP", sub: "sub-bca-it", unit: 3, kw: "email cc bcc mua mta mda mime base64 newsgroups mailing list chat room pgp smtp pop3 imap" },
+          { name: "CIA Triad, Malware, Symmetric/Asymmetric, HTTPS, Digital Sign & IDS", sub: "sub-bca-it", unit: 4, kw: "privacy confidentiality integrity availability virus worm trojan ransomware phishing aes rsa https digital signature firewall ids ips" }
         ]
       : [
           { name: "Thevenin Equivalent Theorem (Vth, Rth)", sub: "sub-beee", unit: 1, kw: "thevenin vth rth open circuit terminal voltage" },

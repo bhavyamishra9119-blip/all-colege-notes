@@ -4092,6 +4092,318 @@ export const expectedQuestionPapers = [
         }
       ]
     }
+  },
+
+  // =========================================================================
+  // 13. BCA-C104: Introduction to Information Technology (BCA Semester 1)
+  // =========================================================================
+  {
+    id: 'qp-bca-it',
+    program: 'BCA',
+    code: 'BCA-C104',
+    subject: 'Introduction to Information Technology',
+    semester: 'Semester 1',
+    semNumber: 1,
+    year: '1st Year',
+    course: 'BCA (Bachelor of Computer Applications)',
+    university: 'University End-Semester BCA Curriculum',
+    timeAllowed: '3 Hours',
+    maxMarks: 60,
+    passingMarks: 24,
+    probability: '97% High-Yield BCA Match',
+    instructions: [
+      'Question No. 1 in Section A is COMPULSORY and carries 20 marks (10 x 2 Marks).',
+      'Attempt FOUR questions from Section B, selecting ONE question from each Unit (10 Marks each).',
+      'Include neat TCP/IP layers, MUA->MTA->MDA email flow, and Digital Signature diagrams where appropriate.',
+      'State exact protocol port numbers and distinguish Preventive Firewalls from Detective IDS clearly.'
+    ],
+    sectionA: {
+      title: 'SECTION A (COMPULSORY)',
+      marks: 20,
+      note: 'Answer ALL ten short questions. Each question carries 2 marks.',
+      questions: [
+        {
+          qNum: 'Q1 (a)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'List the **5 Components of Information Technology** and distinguish **Data** vs **Information**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **5 Components:** Hardware, Software, Data, Networks/Telecom, and People & Procedures.\n2. Raw unorganized facts are **Data**; meaningful processed context is **Information**.',
+          keyMarkingPoints: ['1 Mark 5 components', '1 Mark Data vs Info']
+        },
+        {
+          qNum: 'Q1 (b)',
+          unit: 'Unit 1',
+          marks: 2,
+          question: 'Distinguish **Intranet** vs **Extranet** and compute cables for a **5-Node Full Mesh**.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **Intranet:** Private internal organizational network; **Extranet:** Controlled portal shared with external business partners.\n2. **5-Node Full Mesh:** $5(5-1)/2 = \\mathbf{10\\text{ cables}}$.',
+          keyMarkingPoints: ['1 Mark Intranet/Extranet', '1 Mark 10 cables']
+        },
+        {
+          qNum: 'Q1 (c)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'Compare **Search Engine (`Google`)** vs **Meta Search Engine (`Dogpile`)**.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **Search Engine:** Crawls web links and queries its own massive **Inverted Index**.\n2. **Meta Search Engine:** Maintains no large crawl index; queries multiple search engines simultaneously and merges top deduplicated results.',
+          keyMarkingPoints: ['Own index vs multi-engine aggregation']
+        },
+        {
+          qNum: 'Q1 (d)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'State the full form of **DNS** and compare bit lengths of **IPv4** vs **IPv6**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **DNS:** Domain Name System (maps domain names to IPs).\n2. **IPv4:** **32-bit** (`192.168.1.1`) vs **IPv6:** **128-bit** hexadecimal.',
+          keyMarkingPoints: ['1 Mark DNS', '1 Mark 32-bit vs 128-bit']
+        },
+        {
+          qNum: 'Q1 (e)',
+          unit: 'Unit 2',
+          marks: 2,
+          question: 'Write default port numbers and functions for **Telnet**, **FTP**, and **HTTP**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '**Telnet (`23`):** Plaintext remote CLI | **FTP (`20/21`):** File transfer | **HTTP (`80`):** Web page transfer (`HTTPS 443`).',
+          keyMarkingPoints: ['Accurate port + role']
+        },
+        {
+          qNum: 'Q1 (f)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Contrast **`Cc:`** vs **`Bcc:`** header fields in e-mail.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **`Cc` (Carbon Copy):** All recipients can see every `To`/`Cc` email address.\n2. **`Bcc` (Blind Carbon Copy):** Recipients are hidden from each other—protecting privacy in bulk mails.',
+          keyMarkingPoints: ['Visible vs Hidden privacy contrast']
+        },
+        {
+          qNum: 'Q1 (g)',
+          unit: 'Unit 3',
+          marks: 2,
+          question: 'Expand **MIME** and contrast **POP3** vs **IMAP** for checking email across phone and laptop.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **MIME:** Multipurpose Internet Mail Extensions (allows PDFs/images/HTML over SMTP).\n2. **POP3** downloads to 1 PC locally, whereas **IMAP** keeps inbox & Read status synced across all devices.',
+          keyMarkingPoints: ['1 Mark MIME', '1 Mark POP3 vs IMAP']
+        },
+        {
+          qNum: 'Q1 (h)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'State the **3 CIA Security Principles** and match **DDoS** to the principle it breaks.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **CIA Triad:** **Confidentiality, Integrity, Availability**.\n2. **DDoS** floods server bandwidth until offline, breaking **Availability**.',
+          keyMarkingPoints: ['1 Mark CIA', '1 Mark Availability']
+        },
+        {
+          qNum: 'Q1 (i)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Distinguish a **Computer Virus** from a **Worm**.',
+          expectedFrequency: 'Every Year',
+          modelAnswer: '1. **Virus:** Attaches to a host file and requires **human execution** to spread.\n2. **Worm:** Standalone malware self-replicating automatically over networks with **zero user action**.',
+          keyMarkingPoints: ['Host+user action vs standalone auto-spread']
+        },
+        {
+          qNum: 'Q1 (j)',
+          unit: 'Unit 4',
+          marks: 2,
+          question: 'Compare **Firewall** vs **IDS** in network defense.',
+          expectedFrequency: 'High',
+          modelAnswer: '1. **Firewall:** **Preventive** barrier allowing/blocking packets by IP, port & session state.\n2. **IDS:** **Detective** monitor inspecting traffic payloads for attack patterns/anomalies and alerting admins.',
+          keyMarkingPoints: ['Preventive gatekeeper vs Detective alarm']
+        }
+      ]
+    },
+    sectionB: {
+      title: 'SECTION B (ATTEMPT ONE QUESTION PER UNIT)',
+      marks: 40,
+      units: [
+        {
+          unitNum: 1,
+          unitTitle: 'UNIT I: IT Foundations, Internet, Networks & Topologies',
+          questions: [
+            {
+              qNum: 'Q2',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Explain the **5 Components of Information Technology** and discuss **4 Roles of IT** across Banking, Education, Healthcare, and Governance.',
+                  solution: '1. Hardware, Software, Data, Networks, People/Procedures.\\n2. Banking (UPI/ATMs), Education (LMS/digital notes), Healthcare (EHR/telemedicine), Governance (DigiLocker/online tax portals).',
+                  markingScheme: '2.5 Marks 5 components | 2.5 Marks sectoral roles'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Compare **Bus, Star, Ring, Mesh, Tree, and Hybrid Network Topologies** on reliability, cable cost, and best use case.',
+                  solution: '1. Bus (single cable, fragile), Star (central switch, lab standard), Ring (token pass), Mesh (n(n-1)/2 ultra-reliable), Tree (campus hierarchy), Hybrid (enterprise combo).',
+                  markingScheme: '5 Marks concise topology breakdown'
+                }
+              ]
+            },
+            {
+              qNum: 'Q3 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Trace **Internet Evolution (`ARPANET` to `WWW`)** and explain **Tier 1, Tier 2, and Tier 3 ISPs** + **5 Connection Modes**.',
+                  solution: '1. 1969 ARPANET -> 1983 TCP/IP -> 1986 NSFNET -> 1991 CERN WWW.\\n2. Tier 1 global subsea fiber, Tier 2 regional IXPs, Tier 3 home ISPs.\\n3. Modes: Dial-up, DSL, Fiber FTTH, 4G/5G Mobile, Satellite.',
+                  markingScheme: '2 Marks history | 1.5 Marks ISPs | 1.5 Marks connection modes'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Compare **PAN, LAN, MAN, WAN** and distinguish **Advantages vs Disadvantages of IT** (including Digital Divide & E-Waste).',
+                  solution: '1. PAN (1-10m Bluetooth), LAN (<=1km Campus), MAN (City fiber), WAN (Global Internet).\\n2. IT Pros: automation, 24/7 services, paperless green ops; Cons: cybercrime, Digital Divide, e-waste.',
+                  markingScheme: '2.5 Marks networks | 2.5 Marks pros & cons'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 2,
+          unitTitle: 'UNIT II: World Wide Web, Search Engines & TCP/IP Protocols',
+          questions: [
+            {
+              qNum: 'Q4',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Explain the **3-Stage Working of a Search Engine** (Crawling, Inverted Indexing, Ranking) and write 4 **Search Strategy Operators**.',
+                  solution: '1. Spiders crawl links respecting `robots.txt` -> build `Word -> Doc IDs` Inverted Index -> rank by PageRank, relevance, speed & HTTPS.\\n2. Operators: `"exact phrase"`, `-exclude`, `site:ac.in`, `filetype:pdf`.',
+                  markingScheme: '3 Marks 3 stages | 2 Marks 4 operators'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain **URL Anatomy**, **Root → TLD → Authoritative DNS Resolution**, and **Modem Modulation/Demodulation Types**.',
+                  solution: '1. URL = `scheme://host:port/path?query#fragment`.\\n2. Resolver queries Root (`.`) -> TLD (`.edu`) -> Authoritative NS returning IP.\\n3. Modems (Dial-Up, DSL, Cable, Fiber ONT) convert digital bits <-> analog/optical carrier.',
+                  markingScheme: '1.5 Marks URL | 2 Marks DNS hierarchy | 1.5 Marks Modems'
+                }
+              ]
+            },
+            {
+              qNum: 'Q5 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Explain the **4 Layers of TCP/IP** and contrast **TCP** vs **UDP** Transport protocols.',
+                  solution: '1. Link (Ethernet/MAC) -> Internet (IPv4/IPv6) -> Transport (TCP/UDP) -> Application (HTTP/FTP/Telnet/DNS).\\n2. TCP guarantees ordered reliable delivery (`SYN/SYN-ACK/ACK`); UDP prioritizes raw low-latency streaming.',
+                  markingScheme: '3 Marks 4 layers | 2 Marks TCP vs UDP'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain **Web Browsers** (Rendering + JS Engine + Cache + Cookies) and compare **Telnet (`23`)**, **FTP (`20/21`)**, and **HTTP (`80`)**.',
+                  solution: '1. Rendering engine draws HTML/CSS, V8 executes JS, Cache speeds assets, Cookies preserve logins.\\n2. Telnet (plaintext remote shell vs SSH 22), FTP (dual Control/Data file ports), HTTP (stateless web docs).',
+                  markingScheme: '2.5 Marks Browser internals | 2.5 Marks Protocols'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 3,
+          unitTitle: 'UNIT III: Electronic Mail, MIME, Communities & SMTP',
+          questions: [
+            {
+              qNum: 'Q6',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 6,
+                  question: 'Draw & explain the **Store-and-Forward E-Mail Pipeline (`MUA → MTA → MDA`)** with **SMTP**, **POP3**, and **IMAP** roles.',
+                  solution: '1. Sender MUA pushes via **SMTP (`25/587`)** to Sender MTA -> DNS `MX` lookup -> Receiver MTA -> MDA filters spam & saves to Inbox.\\n2. Receiver MUA pulls via **IMAP (`993`)** (multi-device synced) or **POP3 (`995`)** (local single PC).',
+                  markingScheme: '3 Marks MUA/MTA/MDA flow | 3 Marks SMTP/POP3/IMAP roles'
+                },
+                {
+                  part: '(b)',
+                  marks: 4,
+                  question: 'Explain **MIME Types & Base64 (+33% overhead)** and **4 Secure-Mail Mechanisms (`STARTTLS, PGP, SPF, DKIM`)**.',
+                  solution: '1. MIME adds `Content-Type` (`application/pdf`, `image/png`) & Base64-encodes 3 binary bytes into 4 ASCII chars.\\n2. `STARTTLS` encrypts wire; `PGP/S-MIME` encrypts end-to-end; `SPF/DKIM` authenticate sender domain in DNS.',
+                  markingScheme: '2 Marks MIME | 2 Marks Secure Mails'
+                }
+              ]
+            },
+            {
+              qNum: 'Q7 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Compare **Usenet Newsgroups (`NNTP`)**, **Mailing Lists (`LISTSERV`)**, and **Chat Rooms (`IRC/Discord`)**.',
+                  solution: '1. Newsgroups = async public bulletin topics (no Inbox flood).\\n2. Mailing Lists = server pushes copies straight into subscribers\' Inboxes.\\n3. Chat Rooms = synchronous real-time multi-user live text channels.',
+                  markingScheme: '1.7 Marks per community platform'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain **E-Mail Message Components (`From/To/Cc/Bcc/Subject/Body/Signature`)**, **Mailer Features**, and **Inbox Management Rules**.',
+                  solution: '1. Use `Bcc` for bulk privacy, clear Subjects, Reply vs Reply All discipline.\\n2. Features: Filters/Labels, Address Book, Vacation Auto-Responder, Scheduled Send, Archive.',
+                  markingScheme: '2.5 Marks Headers & Reply All | 2.5 Marks Mailer Features & Management'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          unitNum: 4,
+          unitTitle: 'UNIT IV: Cyber Security, Cryptography, HTTPS, Firewalls & IDS',
+          questions: [
+            {
+              qNum: 'Q8',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Compare **Private Key (`AES`)** vs **Public Key (`RSA`) Encryption** and trace how **HTTPS (`Port 443`)** secures web documents.',
+                  solution: '1. Symmetric (1 shared key, fast, key-sharing dilemma) vs Asymmetric (Public/Private pair, solves key distribution).\\n2. HTTPS uses TLS Asymmetric handshake + CA Cert to swap a temporary Symmetric key, then runs fast AES encryption.',
+                  markingScheme: '2.5 Marks Symmetric vs Asymmetric | 2.5 Marks Hybrid HTTPS flow'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain **Digital Signature** creation & verification steps and list **Passive vs Active Computer Attacks**.',
+                  solution: '1. Sign: Hash document (`SHA-256`) $\\to$ encrypt hash with **Sender Private Key**. Verify: decrypt with **Sender Public Key** == recomputed hash.\\n2. Passive (Sniffing/Traffic Analysis) vs Active (Masquerade, Replay, MITM, DDoS).',
+                  markingScheme: '3 Marks Digital Signature steps | 2 Marks Passive vs Active attacks'
+                }
+              ]
+            },
+            {
+              qNum: 'Q9 (OR)',
+              marks: 10,
+              subParts: [
+                {
+                  part: '(a)',
+                  marks: 5,
+                  question: 'Compare **Packet-Filtering**, **Stateful**, and **Application/NGFW Firewalls** with **NIDS vs HIDS** & **Signature vs Anomaly IDS**.',
+                  solution: '1. Packet filter (IP/Port), Stateful (TCP session tracking), NGFW (deep Layer-7 inspection).\\n2. NIDS (network tap) vs HIDS (host agent logs); Signature (known attacks) vs Anomaly (zero-day baseline spikes); IPS blocks inline.',
+                  markingScheme: '2.5 Marks Firewall types | 2.5 Marks IDS/IPS taxonomy'
+                },
+                {
+                  part: '(b)',
+                  marks: 5,
+                  question: 'Explain **CIA Triad Principles** and contrast **Virus, Worm, Trojan Horse, Ransomware, Spyware, and Phishing**.',
+                  solution: '1. Confidentiality, Integrity, Availability + Auth/Non-Repudiation.\\n2. Virus (host file), Worm (auto network spread), Trojan (fake app backdoor), Ransomware (encrypts drives for ransom), Spyware (keylogger), Phishing (credential deception).',
+                  markingScheme: '2 Marks CIA | 3 Marks Malware threat taxonomy'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 ];
 
