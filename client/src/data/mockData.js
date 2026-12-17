@@ -265,6 +265,27 @@ export const initialSubjects = [
       { num: 4, title: 'Reading Skills: Comprehension & Précis Writing', pages: 11, status: 'Verified' }
     ]
   },
+  {
+    id: 'sub-bca-uhv',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Universal Human Values',
+    code: 'BCA-C106',
+    credits: 4,
+    instructor: 'Department of Value Education & Human Ethics (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA Universal Human Values syllabus: Unit-I Value Education Guidelines, Self-Exploration, Natural Acceptance vs Preconditioning, Continuous Happiness & Prosperity, Priority Triad & 4-Level Harmony; Unit-II Human Being as Co-existence of Self (I) & Body, Sanyam & Health, Prosperity vs Accumulation; Unit-III Justice (9 Universal Values), Trust (Intention vs Competence), Respect vs Differentiation, 4 Human Goals & World Family; Unit-IV 4 Orders of Nature (Recyclability/Self-Regulation), Existence as Co-existence in Space, Ecological Crisis & Competence in Professional Ethics.',
+    banner: '/images/aiml.jpg',
+    textbook: '1. Human Values and Professional Ethics by R.R. Gaur, R. Sangal & G.P. Bagaria | 2. Jeevan Vidya: Ek Parichaya by A. Nagaraj',
+    units: [
+      { num: 1, title: 'Value Education, Self-Exploration & Human Aspirations', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Harmony in the Human Being — Self ("I") & Material Body', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Harmony in the Family & Society (Human-Human Relationships)', pages: 12, status: 'Verified' },
+      { num: 4, title: 'Harmony in Nature, Existence & Professional Ethics', pages: 12, status: 'Verified' }
+    ]
+  },
 
   // ==================== SEMESTER 2 ====================
   {
@@ -765,6 +786,27 @@ export const initialShortNotes = [
       { num: 2, title: 'Common Vocabulary, Legal Idioms & Word Pairs', pages: 12, status: 'Verified' },
       { num: 3, title: 'Composition Skills: Paragraphs, Official Letters & E-Mails', pages: 11, status: 'Verified' },
       { num: 4, title: 'Reading Skills: Comprehension & Précis Writing', pages: 11, status: 'Verified' }
+    ]
+  },
+  {
+    id: 'sub-bca-uhv',
+    program: 'BCA',
+    semester: 1,
+    year: '1st Year',
+    name: 'Universal Human Values',
+    code: 'BCA-C106',
+    credits: 4,
+    instructor: 'Department of Value Education & Human Ethics (BCA)',
+    notesCount: '4 Units Complete BCA Syllabus Notes & Examples',
+    rating: 5.0,
+    description: 'Complete BCA Universal Human Values syllabus: Unit-I Value Education Guidelines, Self-Exploration, Natural Acceptance vs Preconditioning, Continuous Happiness & Prosperity, Priority Triad & 4-Level Harmony; Unit-II Human Being as Co-existence of Self (I) & Body, Sanyam & Health, Prosperity vs Accumulation; Unit-III Justice (9 Universal Values), Trust (Intention vs Competence), Respect vs Differentiation, 4 Human Goals & World Family; Unit-IV 4 Orders of Nature (Recyclability/Self-Regulation), Existence as Co-existence in Space, Ecological Crisis & Competence in Professional Ethics.',
+    banner: '/images/aiml.jpg',
+    textbook: '1. Human Values and Professional Ethics by R.R. Gaur, R. Sangal & G.P. Bagaria | 2. Jeevan Vidya: Ek Parichaya by A. Nagaraj',
+    units: [
+      { num: 1, title: 'Value Education, Self-Exploration & Human Aspirations', pages: 12, status: 'Verified' },
+      { num: 2, title: 'Harmony in the Human Being — Self ("I") & Material Body', pages: 12, status: 'Verified' },
+      { num: 3, title: 'Harmony in the Family & Society (Human-Human Relationships)', pages: 12, status: 'Verified' },
+      { num: 4, title: 'Harmony in Nature, Existence & Professional Ethics', pages: 12, status: 'Verified' }
     ]
   },
 

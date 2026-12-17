@@ -77,6 +77,7 @@ import { bcaCFUnitsData, bcaCFSubjectDetails } from '../data/bcaCFNotesData';
 import { bcaDEUnitsData, bcaDESubjectDetails } from '../data/bcaDENotesData';
 import { bcaITUnitsData, bcaITSubjectDetails } from '../data/bcaITNotesData';
 import { bcaEngUnitsData, bcaEngSubjectDetails } from '../data/bcaEngNotesData';
+import { bcaUHVUnitsData, bcaUHVSubjectDetails } from '../data/bcaUHVNotesData';
 import { FORMULA_SHEETS_BY_SUBJECT, getSubjectKeyFromFlags } from '../data/formulaSheetsData';
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
@@ -1316,7 +1317,9 @@ const ALLOWED_SUBJECT_IDS = [
   'sub-bca-it',
   'BCA-C104',
   'sub-bca-eng',
-  'BCA-C105'
+  'BCA-C105',
+  'sub-bca-uhv',
+  'BCA-C106'
 ];
 export const isSensorySubjectAllowed = (id) => {
   if (!id) return false;
@@ -1354,7 +1357,8 @@ export default function SensoryLab({
     bcaCFSubjectDetails,
     bcaDESubjectDetails,
     bcaITSubjectDetails,
-    bcaEngSubjectDetails
+    bcaEngSubjectDetails,
+    bcaUHVSubjectDetails
   ];
   const allSubjects = rawSubjects.filter((s) => (s.program || 'BTECH') === activeProgram);
   
@@ -1588,6 +1592,7 @@ export default function SensoryLab({
   }, []);
 
   // Active Subject & Active Unit Data
+  const isBCAUHV = currentSubjectId === 'sub-bca-uhv' || currentSubjectId === 'BCA-C106';
   const isBCAENG = currentSubjectId === 'sub-bca-eng' || currentSubjectId === 'BCA-C105';
   const isBCAIT = currentSubjectId === 'sub-bca-it' || currentSubjectId === 'BCA-C104';
   const isBCADE = currentSubjectId === 'sub-bca-de' || currentSubjectId === 'BCA-C103';
@@ -1602,7 +1607,7 @@ export default function SensoryLab({
   const isMath1 = currentSubjectId === 'sub-m1' || currentSubjectId === 'sub-math1' || currentSubjectId === 'BMAT-001' || currentSubjectId === 'MATH101';
   const isWebTech = currentSubjectId === 'sub-webtech' || currentSubjectId === 'BCSE-012' || currentSubjectId === 'sub-web';
 
-  const activePdfUrl = isBCAENG || isBCAIT || isBCADE || isBCACF || isBCAC
+  const activePdfUrl = isBCAUHV || isBCAENG || isBCAIT || isBCADE || isBCACF || isBCAC
     ? null
     : isDSA
     ? "/Data_Structures_Master_Notes.pdf"
@@ -1622,7 +1627,9 @@ export default function SensoryLab({
                   ? "/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf"
                   : null;
 
-  const activePdfDownloadName = isBCAENG
+  const activePdfDownloadName = isBCAUHV
+    ? "BCA_C106_Universal_Human_Values_Notes.pdf"
+    : isBCAENG
     ? "BCA_C105_English_Notes.pdf"
     : isBCAIT
     ? "BCA_C104_Intro_to_IT_Notes.pdf"
@@ -1650,7 +1657,9 @@ export default function SensoryLab({
                   ? "BEEE notes.pdf"
                   : "Long_Notes.pdf";
 
-  const activePdfPageBadge = isBCAENG
+  const activePdfPageBadge = isBCAUHV
+    ? "BCA-C106 • 4 Units Complete Notes"
+    : isBCAENG
     ? "BCA-C105 • 4 Units Complete Notes"
     : isBCAIT
     ? "BCA-C104 • 4 Units Complete Notes"
@@ -1678,7 +1687,9 @@ export default function SensoryLab({
                   ? "BELE-001 • 78 Pages Long Notes"
                   : "University Long Notes";
 
-  const activePdfDescription = isBCAENG
+  const activePdfDescription = isBCAUHV
+    ? "Official BCA syllabus long notes: Value Education Guidelines, Self-Exploration (Natural Acceptance & Experiential Validation), Continuous Happiness & Prosperity, Priority Triad & 4-Level Harmony; Co-existence of Self ('I') & Body, Needs/Activities of 'I', Sanyam & Health, Prosperity vs Accumulation; Justice (9 Values), Trust (Intention vs Competence), Respect vs Differentiation, 4 Society Goals & World Family; 4 Orders of Nature, Existence as Co-existence in Space, Film 'Home' Imbalance & Competence in Professional Ethics."
+    : isBCAENG
     ? "Official BCA syllabus long notes: Basics of Grammar (8 Parts of Speech), Advanced Grammar (Syntax & Common Editing Errors); Legal Idioms & Phrases, Words Often Confused, One-Word Substitution, Homophones & Homonyms; Paragraph Writing, Official Letter/Application & E-Mail Writing; Reading Comprehension & Précis Writing."
     : isBCAIT
     ? "Official BCA syllabus long notes: IT Components & Role; Internet Evolution, Internet/Intranet/Extranet, ISPs, PAN/LAN/MAN/WAN & Topologies; Web Browsers, Search vs Meta-Search, URL/DNS/IPv4/IPv6, Modems & Telnet/FTP/HTTP/TCP-IP; E-Mail Working (MUA/MTA/MDA), MIME, Newsgroups/Mailing Lists/Chat, Secure Mails & SMTP/POP3/IMAP; CIA Security Triad, Passive/Active Attacks & Malware, Symmetric vs Asymmetric Encryption, HTTPS, Digital Signatures, Firewalls & IDS."
@@ -1704,7 +1715,9 @@ export default function SensoryLab({
                 ? 'Official MMDU syllabus long notes: Matrices, Gauss-Jordan, Curvature, Indeterminate forms, Beta-Gamma, and Fourier series with solved exam questions.'
                 : 'Official MMDU syllabus long notes: DC/AC circuits, KCL/KVL, Thevenin equivalent, Transformers, DC machines, BJT, and Boolean logic with solved exam questions.';
 
-  const activeExamAlignedBadge = isBCAENG
+  const activeExamAlignedBadge = isBCAUHV
+    ? "Covers 5 Value Guidelines, Proposal -> Natural Acceptance + Experiential Validation, Right Understanding -> Relationship -> Physical Facility Priority, Self ('I') vs Body & Sanyam/Swasthya, Prosperity vs Accumulation, Justice (9 Values), Trust (Intention vs Competence), Respect vs Differentiation, 4 Society Goals & 5 Dimensions, 4 Nature Orders (Recyclability/Self-Regulation), Existence in Space & Professional Ethics (a, b, c)."
+    : isBCAENG
     ? "Covers 8 Parts of Speech, Syntax Concord, Pronoun Case, Parallelism & Line Editing, Latin Legal Maxims (Ab initio/Bona fide/Sub judice/Ultra vires), One-Word Substitutes, Homophones vs Homonyms, Confused Pairs, Cohesive Paragraphs, Full-Block Official Letters & E-Mails, Reading Comprehension & 1/3rd Précis."
     : isBCAIT
     ? "Covers 5 IT Components, Internet/Intranet/Extranet, Tier 1-3 ISPs, PAN/LAN/MAN/WAN & 6 Topologies, Search & Meta-Search Engines, URL/DNS Hierarchy, Modems, Telnet/FTP/HTTP/TCP-IP, MUA->MTA->MDA & Bcc/MIME/SMTP/IMAP, CIA Triad, Virus vs Worm vs Trojan, AES vs RSA, HTTPS TLS, Digital Signatures, Firewalls & NIDS/HIDS."
@@ -1789,6 +1802,26 @@ export default function SensoryLab({
       }
       return (
         <>In semester exams, examiners check for: <strong>(1) Step-by-step physical derivations</strong>, <strong>(2) Accurate ray/energy schematics</strong>, <strong>(3) Boxed final mathematical expressions</strong>. Always write definitions before deriving equations!</>
+      );
+    }
+    if (isBCAUHV) {
+      if (selectedUnitNum === 1) {
+        return (
+          <>In BCA Universal Human Values exams, examiners check for: <strong>(1) 5 Value Guidelines &amp; Proposal &rarr; Natural Acceptance + Experiential Validation</strong>, <strong>(2) Priority Triad (1. Right Understanding &rarr; 2. Relationship &rarr; 3. Physical Facility)</strong>, <strong>(3) Responsibility vs. Liking-Disliking arbitrariness</strong>.</>
+        );
+      }
+      if (selectedUnitNum === 2) {
+        return (
+          <>In BCA Universal Human Values exams, examiners check for: <strong>(1) Needs &amp; Activities of Self (&apos;I&apos;) vs. Body (Instrument)</strong>, <strong>(2) Sanyam &rarr; Swasthya (Nurturing, Protection, Right Utilization)</strong>, <strong>(3) Prosperity vs. Accumulation &amp; Health vs. Dealing with Disease</strong>.</>
+        );
+      }
+      if (selectedUnitNum === 3) {
+        return (
+          <>In BCA Universal Human Values exams, examiners check for: <strong>(1) Justice &amp; 9 Relationship Values (Trust &amp; Respect foundational)</strong>, <strong>(2) Intention vs. Competence (4 Trust Questions) &amp; Differentiation traps</strong>, <strong>(3) 4 Comprehensive Human Goals &amp; Undivided World Family</strong>.</>
+        );
+      }
+      return (
+        <>In BCA Universal Human Values exams, examiners check for: <strong>(1) 4 Orders of Nature (Recyclability &amp; Self-Regulation)</strong>, <strong>(2) Existence as Units submerged in all-pervasive Space</strong>, <strong>(3) Ecological imbalance (Film &apos;Home&apos;) &amp; 3 Competences in Professional Ethics (a, b, c)</strong>.</>
       );
     }
     if (isBCAENG) {
@@ -1951,7 +1984,9 @@ export default function SensoryLab({
     );
   };
 
-  const activeSubject = isBCAENG
+  const activeSubject = isBCAUHV
+    ? bcaUHVSubjectDetails
+    : isBCAENG
     ? bcaEngSubjectDetails
     : isBCAIT
     ? bcaITSubjectDetails
@@ -1979,7 +2014,9 @@ export default function SensoryLab({
                   ? math1SubjectDetails
                   : (allSubjects.find(s => s.id === currentSubjectId) || beeeSubjectDetails);
 
-  const unitsList = isBCAENG
+  const unitsList = isBCAUHV
+    ? bcaUHVUnitsData
+    : isBCAENG
     ? bcaEngUnitsData
     : isBCAIT
     ? bcaITUnitsData
@@ -2006,7 +2043,9 @@ export default function SensoryLab({
                 : isMath1 
                   ? math1UnitsData 
                   : (activeSubject.units || []);
-  const beeeUnit = isBCAENG
+  const beeeUnit = isBCAUHV
+    ? (bcaUHVUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaUHVUnitsData[0])
+    : isBCAENG
     ? (bcaEngUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaEngUnitsData[0])
     : isBCAIT
     ? (bcaITUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaITUnitsData[0])
@@ -2042,6 +2081,7 @@ export default function SensoryLab({
   //          PDF from C:\Notes\B.Tech Notes 2026-27 for 1-click print/save
   // ══════════════════════════════════════════════════════════════════
   const getSubjectMasterPdf = () => {
+    if (isBCAUHV) return { url: null, name: 'BCA_C106_Universal_Human_Values_All_Units.pdf' };
     if (isBCAENG) return { url: null, name: 'BCA_C105_English_All_Units.pdf' };
     if (isBCAIT) return { url: null, name: 'BCA_C104_Intro_to_IT_All_Units.pdf' };
     if (isBCADE) return { url: null, name: 'BCA_C103_Digital_Electronics_All_Units.pdf' };
@@ -2059,6 +2099,7 @@ export default function SensoryLab({
   };
 
   const getUnitPdf = (uNum = selectedUnitNum) => {
+    if (isBCAUHV) return { url: null, name: `BCA_C106_Universal_Human_Values_Unit_${uNum}_Notes.pdf` };
     if (isBCAENG) return { url: null, name: `BCA_C105_English_Unit_${uNum}_Notes.pdf` };
     if (isBCAIT) return { url: null, name: `BCA_C104_Intro_to_IT_Unit_${uNum}_Notes.pdf` };
     if (isBCADE) return { url: null, name: `BCA_C103_Digital_Electronics_Unit_${uNum}_Notes.pdf` };
@@ -2150,13 +2191,13 @@ export default function SensoryLab({
   };
 
   const getUnitFormulas = (unitNum) => {
-    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isBCAENG, isAIML, isPython });
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isBCAENG, isBCAUHV, isAIML, isPython });
     const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
     return subjectMap[unitNum] || subjectMap[1] || [];
   };
 
   const getAllSubjectUnitsFormulas = () => {
-    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isBCAENG, isAIML, isPython });
+    const key = getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isBCAENG, isBCAUHV, isAIML, isPython });
     const subjectMap = FORMULA_SHEETS_BY_SUBJECT[key] || {};
     return Object.keys(subjectMap)
       .map(u => ({ unitNum: Number(u), formulas: subjectMap[u] || [] }))
@@ -2713,7 +2754,7 @@ export default function SensoryLab({
             {/* Unit Switcher */}
             <div>
               <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '10px', display: 'block', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                Select Unit ({(isBEEE || isAIML || isMath1 || isWebTech || isC || isBCAC || isBCACF || isBCADE || isBCAIT || isBCAENG || isPython || isDSA) ? '4 Units Syllabus' : `${activeSubject.units?.length || 0} Units`}):
+                Select Unit ({(isBEEE || isAIML || isMath1 || isWebTech || isC || isBCAC || isBCACF || isBCADE || isBCAIT || isBCAENG || isBCAUHV || isPython || isDSA) ? '4 Units Syllabus' : `${activeSubject.units?.length || 0} Units`}):
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {unitsList.map(u => {

@@ -4585,6 +4585,177 @@ export const expectedQuestionPapers = [
         ]
       }
     ]
+  },
+  {
+    id: 'qp-bca-uhv',
+    program: 'BCA',
+    subjectId: 'sub-bca-uhv',
+    subjectName: 'Universal Human Values',
+    subjectCode: 'BCA-C106',
+    examTitle: 'BCA Sem-1 Model University Question Paper (Solved)',
+    duration: '3 Hours',
+    maxMarks: 100,
+    sections: [
+      {
+        sectionName: 'SECTION A — Short Conceptual Questions (10 x 2 = 20 Marks)',
+        questions: [
+          {
+            qNo: '1(a)',
+            marks: 2,
+            question: 'List the 5 Basic Guidelines for Value Education.',
+            solution: [
+              '1. Universal | 2. Rational | 3. Natural & Verifiable | 4. All-Encompassing | 5. Leading to Harmony.'
+            ]
+          },
+          {
+            qNo: '1(b)',
+            marks: 2,
+            question: 'What are the two mechanisms of Self-Exploration?',
+            solution: [
+              '1. Natural Acceptance (internal check against invariant human conscience).',
+              '2. Experiential Validation (testing in lived behavior to confirm Mutual Happiness & Mutual Prosperity).'
+            ]
+          },
+          {
+            qNo: '1(c)',
+            marks: 2,
+            question: 'State the exact priority order of the 3 basic human requirements.',
+            solution: [
+              '1. Right Understanding (in Self "I") -> 2. Relationship (with humans) -> 3. Physical Facility (with nature).'
+            ]
+          },
+          {
+            qNo: '1(d)',
+            marks: 2,
+            question: 'Differentiate the needs of Self ("I") and Body in Time and Quantity.',
+            solution: [
+              'Self ("I") needs qualitative Happiness (respect, trust) CONTINUOUSLY.',
+              'Body needs quantitative, limited Physical Facilities (food, shelter) TEMPORARILY.'
+            ]
+          },
+          {
+            qNo: '1(e)',
+            marks: 2,
+            question: 'Define Sanyam and Swasthya cleanly.',
+            solution: [
+              'Sanyam: Feeling of responsibility in "I" for nurturing, protecting, and rightly utilizing the Body.',
+              'Swasthya: Body obeys "I" AND internal organs stay in mutual harmony.'
+            ]
+          },
+          {
+            qNo: '1(f)',
+            marks: 2,
+            question: 'Distinguish between Prosperity and Wealth Accumulation.',
+            solution: [
+              'Prosperity: Feeling of having more than rightly assessed finite needs (creates satisfaction & sharing).',
+              'Accumulation: Endless hoarding without assessing needs (creates greed & anxiety).'
+            ]
+          },
+          {
+            qNo: '1(g)',
+            marks: 2,
+            question: 'Name the two Foundational Values and the Complete Value among the 9 relationship values.',
+            solution: [
+              'Foundational Values: Trust (Vishwas) and Respect (Samman).',
+              'Complete Value: Love (Prem).'
+            ]
+          },
+          {
+            qNo: '1(h)',
+            marks: 2,
+            question: 'Write the 4 Comprehensive Human Goals in society.',
+            solution: [
+              '1. Resolution (Samadhan) -> 2. Prosperity (Samriddhi) -> 3. Fearlessness/Trust (Abhay) -> 4. Co-existence (Sah-astitva).'
+            ]
+          },
+          {
+            qNo: '1(i)',
+            marks: 2,
+            question: 'Name the 4 Orders of Nature along with their method of Conformation.',
+            solution: [
+              'Material (Constitution-based), Plant/Bio (Seed-based), Animal (Breed-based), Human (Right Values/Sanskar-based).'
+            ]
+          },
+          {
+            qNo: '1(j)',
+            marks: 2,
+            question: 'State the 2 components constituting Existence as Co-existence.',
+            solution: [
+              '1. Active, limited physical/sentient Units (Prakriti) | 2. Unlimited, all-pervasive Space (Shunya) in which all units are submerged.'
+            ]
+          }
+        ]
+      },
+      {
+        sectionName: 'SECTION B — Medium Analytical Questions (Attempt Any 4: 4 x 10 = 40 Marks)',
+        questions: [
+          {
+            qNo: '2',
+            marks: 10,
+            question: 'Unit-I: Explain Self-Exploration in detail and show why living by Natural Acceptance leads to responsibility rather than arbitrariness based on liking–disliking.',
+            solution: [
+              'Self-Exploration is a self-verified dialogue between "What I am" and "What I naturally want to be" covering basic aspirations and program for fulfilment.',
+              'Every statement is treated as a Proposal—never accepted blindly or rejected hastily—and tested via (a) Natural Acceptance (constant across time/place/person) and (b) Experiential Validation.',
+              'Liking-disliking (Preconditioning/Sensation) fluctuates daily creating arbitrary, stress-filled choices; Natural Acceptance yields steady self-organized responsibility.'
+            ]
+          },
+          {
+            qNo: '3',
+            marks: 10,
+            question: 'Unit-II: Explain human being as co-existence of Self ("I") and Body, describe the 3 activities of "I", and contrast Ensuring Health vs Dealing with Disease.',
+            solution: [
+              '"I" is the conscious Seer, Doer, and Enjoyer; Body is a physico-chemical instrument communicating only via information.',
+              'Inside "I", Desiring, Thinking, and Selecting run continuously: grounded in Right Understanding they give harmony; driven by preconditioning/sensation they cause inner conflict.',
+              'Ensuring Health (Preventive Sanyam) relies on Aahar, Vihar, Vyayam, Shram, and Asan/Pranayam daily, whereas Dealing with Disease (Curative) uses medicine/surgery only after harmony breaks.'
+            ]
+          },
+          {
+            qNo: '4',
+            marks: 10,
+            question: 'Unit-III: Distinguish Intention from Competence in Trust (Vishwas), and contrast Respect (Right Evaluation) against Differentiation and Wrong Evaluations.',
+            solution: [
+              'Trust (Vishwas) rests on separating Intention ("Does everyone naturally want mutual happiness?" -> YES) from Competence ("Is everyone always skilled enough?" -> NO). Doubting intention sparks anger; addressing competence brings constructive help.',
+              'Respect means Right Evaluation ("The other is like me at Self level").',
+              'Differentiation judges unfairly on Body (race/gender/age), Wealth/Post, or Beliefs, causing Over-evaluation (flattery), Under-evaluation (humiliation), or Otherwise-evaluation.'
+            ]
+          },
+          {
+            qNo: '5',
+            marks: 10,
+            question: 'Unit-IV: Explain Recyclability and Self-Regulation among the 4 Orders of Nature, and describe how human activities (pollution & depletion) cause ecological imbalance.',
+            solution: [
+              'Material, Plant/Bio, and Animal orders interact cyclically: soil/water feed trees, leaves compost back to humus, animals consume plants & replenish CO2/soil with zero waste (Recyclability) and natural population equilibrium (Self-Regulation).',
+              'Unlike them, Human Order depends on Sanskar/Right Values; operating from greed drives groundwater depletion, deforestation, industrial toxins, greenhouse emissions, and non-recyclable e-waste (highlighted in documentary "Home").'
+            ]
+          }
+        ]
+      },
+      {
+        sectionName: 'SECTION C — Long Case & Holistic Application Questions (Attempt Any 2: 2 x 20 = 40 Marks)',
+        questions: [
+          {
+            qNo: '6',
+            marks: 20,
+            question: 'Unit-I & Unit-III Integrated: Critically appraise why the current scenario mistakes sensory excitement for continuous happiness, then trace the 5 Dimensions of Human Order leading to Undivided Society & World Family.',
+            solution: [
+              'Current crisis confuses temporary excitement with Continuous Happiness and endless accumulation with Prosperity, creating depression alongside wealth and harming relationships.',
+              'Correct Priority (1. Right Understanding -> 2. Relationship -> 3. Physical Facility) establishes Mutual Happiness and Mutual Prosperity.',
+              'Scaling Society as an Extended Family via 5 Dimensions—(1) Education-Samskar, (2) Health-Sanyam, (3) Eco-Production, (4) Justice-Preservation, (5) Mutual Exchange-Storage—achieves Resolution, Prosperity, Fearlessness, and Co-existence across World Family (Vasudhaiva Kutumbakam).'
+            ]
+          },
+          {
+            qNo: '7',
+            marks: 20,
+            question: 'Unit-IV Professional Ethics: State the 3 abilities of Competence in Professional Ethics (a, b, c) and evaluate holistic technologies & ethical conduct for an IT/Software Engineer facing dark-pattern tracking pressure.',
+            solution: [
+              'Professional Ethics requires (a) applying technical competence to augment Universal Human Order, (b) identifying people-friendly & eco-friendly production traits, and (c) developing appropriate tech & holistic management.',
+              'Holistic tech uses renewable energy, cyclic low-waste durability (Right to Repair / lightweight software), and worker dignity.',
+              'Conduct of an Engineer/Scientist: Refuse covert surveillance, manipulative addiction traps, and falsified logs; instead design privacy-preserving, inclusive, truthful software earning genuine user Trust.'
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 

@@ -54,7 +54,8 @@ const ACTIVE_SUBJECT_IDS = new Set([
   'sub-bca-cf',
   'sub-bca-de',
   'sub-bca-it',
-  'sub-bca-eng'
+  'sub-bca-eng',
+  'sub-bca-uhv'
 ]);
 
 export const isSubjectCardActive = (sub) => {
@@ -74,7 +75,7 @@ export const isSubjectCardActive = (sub) => {
   if (code === 'PHYS102' || code === 'BPHY-001') return true;
   if (code === 'BCSE-004' || code === 'PYTHON') return true;
   if (code === 'BCSE-007') return true;
-  if (code === 'BCA-C101' || code === 'BCA-C102' || code === 'BCA-C103' || code === 'BCA-C104' || code === 'BCA-C105') return true;
+  if (code === 'BCA-C101' || code === 'BCA-C102' || code === 'BCA-C103' || code === 'BCA-C104' || code === 'BCA-C105' || code === 'BCA-C106') return true;
 
   return false;
 };
@@ -85,6 +86,9 @@ export const getSubjectPdf = (sub) => {
   const code = (sub.code || '').toUpperCase();
   const name = (sub.name || '').toLowerCase();
 
+  if (id === 'sub-bca-uhv' || code === 'BCA-C106') {
+    return { url: null, name: 'BCA_C106_Universal_Human_Values_Notes.pdf' };
+  }
   if (id === 'sub-bca-eng' || code === 'BCA-C105') {
     return { url: null, name: 'BCA_C105_English_Notes.pdf' };
   }

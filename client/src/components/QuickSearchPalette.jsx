@@ -23,7 +23,9 @@ const SUBJECT_ID_MAP = {
   'bca-it': 'sub-bca-it',
   'information technology': 'sub-bca-it',
   'bca-eng': 'sub-bca-eng',
-  'english': 'sub-bca-eng'
+  'english': 'sub-bca-eng',
+  'bca-uhv': 'sub-bca-uhv',
+  'universal human values': 'sub-bca-uhv'
 };
 
 export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, onOpenAiStudio, subjects = [], activeProgram = 'BTECH' }) {
@@ -126,7 +128,11 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
           { name: "8 Parts of Speech, Syntax Concord, Parallelism & Editing Rules", sub: "sub-bca-eng", unit: 1, kw: "parts of speech noun pronoun verb adjective adverb preposition conjunction interjection syntax concord editing dangling parallelism" },
           { name: "Legal Idioms (Ab initio, Bona fide, Sub judice), 1-Word & Homophones", sub: "sub-bca-eng", unit: 2, kw: "idioms legal maxims ab initio bona fide mala fide prima facie sub judice ultra vires pro bono caveat emptor perjury affidavit homophones homonyms confused" },
           { name: "Paragraph Unity/Coherence, Full-Block Official Letters & E-Mail Rules", sub: "sub-bca-eng", unit: 3, kw: "paragraph topic sentence unity coherence official letter application full block yours faithfully sincerely email cc bcc attachment" },
-          { name: "Reading Comprehension (Skim/Scan/Tone) & 1/3rd Précis Writing Rules", sub: "sub-bca-eng", unit: 4, kw: "reading comprehension skimming scanning inference tone title precis summary one third indirect speech" }
+          { name: "Reading Comprehension (Skim/Scan/Tone) & 1/3rd Précis Writing Rules", sub: "sub-bca-eng", unit: 4, kw: "reading comprehension skimming scanning inference tone title precis summary one third indirect speech" },
+          { name: "Value Education Guidelines, Self-Exploration, Natural Acceptance & Priority Triad", sub: "sub-bca-uhv", unit: 1, kw: "uhv value education self exploration natural acceptance experiential validation happiness prosperity priority triad responsibility" },
+          { name: "Co-Existence of Self ('I') & Body, Sanyam/Swasthya & Prosperity vs Accumulation", sub: "sub-bca-uhv", unit: 2, kw: "self body instrument desires sanyam health swasthya prosperity accumulation gratitude interdependence" },
+          { name: "Justice (9 Values), Trust (Intention/Competence), Respect & 4 Human Goals", sub: "sub-bca-uhv", unit: 3, kw: "justice nine values trust intention competence respect differentiation resolution fearlessness undivided society world family" },
+          { name: "4 Orders of Nature, Existence as Co-Existence & Professional Ethics (a, b, c)", sub: "sub-bca-uhv", unit: 4, kw: "four orders material bio animal human recyclability self-regulation co-existence space professional ethics holistic technology home film" }
         ]
       : [
           { name: "Thevenin Equivalent Theorem (Vth, Rth)", sub: "sub-beee", unit: 1, kw: "thevenin vth rth open circuit terminal voltage" },

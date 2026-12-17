@@ -2271,6 +2271,88 @@ export const examRevisionNotes = [
         examinerTips: 'Write a short rough grid or bracket off unnecessary examples before counting words, and always mention "Words: XX" at the end of your Précis!'
       }
     ]
+  },
+  {
+    id: 'rev-bca-uhv',
+    program: 'BCA',
+    subjectId: 'sub-bca-uhv',
+    subject: 'Universal Human Values (BCA-C106)',
+    semester: 'Semester 1',
+    icon: '🌿',
+    colorTheme: 'from-emerald-600/25 via-teal-600/15 to-sky-600/15',
+    borderGlow: 'border-emerald-500/40',
+    lastMinuteChecklist: [
+      'Unit-I: 5 Value Education Guidelines + Self-Exploration (Proposal -> Natural Acceptance + Experiential Validation) + Priority Triad (1. Right Understanding -> 2. Relationship -> 3. Physical Facility)',
+      'Unit-II: Sentient Self ("I") vs Material Body + Needs/Activities (Desiring/Thinking/Selecting) + Sanyam -> Swasthya + Prosperity vs Accumulation',
+      'Unit-III: Justice (9 Values) + Trust (Intention vs Competence) + Respect (Right Evaluation vs Differentiation) + 4 Society Goals (Resolution, Prosperity, Fearlessness, Co-existence)',
+      'Unit-IV: 4 Orders of Nature (Material/Bio/Animal/Human) + Recyclability & Self-Regulation + Existence = Units in Space + Professional Ethics (a, b, c) & Film "Home"'
+    ],
+    units: [
+      {
+        unitNum: 1,
+        unitTitle: 'Value Education, Self-Exploration & Human Aspirations',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          '5 Guidelines: Universal, Rational, Natural & Verifiable, All-Encompassing, Leading to Harmony.',
+          'Self-Exploration verifies every proposal via (1) Natural Acceptance (innate, invariant) + (2) Experiential Validation (mutual happiness & mutual prosperity).',
+          'Exact Priority Triad: 1. Right Understanding -> 2. Relationship -> 3. Physical Facility; ignoring 1 & 2 leaves humans in Animal Consciousness.',
+          'Living by Natural Acceptance builds Responsibility vs shifting Liking-Disliking creates Arbitrariness.'
+        ],
+        keyFormulas: [
+          'Values (What to do) + Skills (How to do) = Holistic Competence',
+          '4 Harmony Levels: Self -> Family -> Society -> Nature & Existence'
+        ],
+        examinerTips: 'Always draw the 1 -> 2 -> 3 Priority Triad diagram and contrast Mutual Happiness vs Temporary Excitement clearly!'
+      },
+      {
+        unitNum: 2,
+        unitTitle: 'Harmony in the Human Being: Self ("I") & Body',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          'Self ("I") needs qualitative, continuous Happiness (trust/respect); Body needs quantitative, temporary Physical Facilities (food/shelter).',
+          '"I" is Seer, Doer, and Enjoyer; Body is merely the Instrument communicating only via Information.',
+          'Activities of "I" (Desiring, Thinking, Selecting) cause inner harmony when guided by Right Understanding, or inner conflict when driven by Preconditioning/Sensation.',
+          'Sanyam (Responsibility for Body via Nurturing, Protection & Right Utilization) is the cause; Swasthya (Health) is the effect.'
+        ],
+        keyFormulas: [
+          'Prosperity = Availability > Correctly Assessed Need | Accumulation = Unlimited Greed',
+          'Ensure Health (Aahar, Vihar, Vyayam, Shram) vs Deal With Disease (Aushadhi/Chikitsa)'
+        ],
+        examinerTips: 'Examiners frequently ask the 6-row table comparing Needs & Activities of "I" vs Body plus Prosperity vs Accumulation!'
+      },
+      {
+        unitNum: 3,
+        unitTitle: 'Harmony in Family & Society (Human-Human Relationship)',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          'Justice = Recognition, Fulfilment & Evaluation of relationships ensuring Mutual Happiness.',
+          '9 Values: Trust*, Respect*, Affection, Care, Guidance, Reverence, Glory, Gratitude, Love* (*Foundational / Complete).',
+          'Trust = Intention (Natural Acceptance, ALWAYS pure) vs Competence (Skill, often limited). Doubt Intention = anger; see Competence gap = help.',
+          'Respect = Right Evaluation ("Other is like me in Self") vs Differentiation on Body/Wealth/Beliefs or Over/Under/Otherwise-evaluation.'
+        ],
+        keyFormulas: [
+          '4 Comprehensive Human Goals: Resolution -> Prosperity -> Fearlessness -> Co-existence',
+          'Undivided Society (Akhand Samaj) -> Universal Order (Family to World Family)'
+        ],
+        examinerTips: 'Include the 4 Trust self-questions (Q1–Q4) separating Intention vs Competence—this guarantees top marks on Unit-III!'
+      },
+      {
+        unitNum: 4,
+        unitTitle: 'Harmony in Nature, Existence & Professional Ethics',
+        weightage: '25 Marks',
+        highYieldPoints: [
+          '4 Orders of Nature: Material (Constitution), Plant/Bio (Seed), Animal (Breed), Human (Right Values/Sanskar).',
+          'Nature proves Recyclability (zero waste cycles) and Self-Regulation (balanced populations); humans create imbalance via pollution & depletion (Film "Home").',
+          'Existence = Active Limited Units (Prakriti) submerged in Unlimited Space (Shunya) -> Co-existence (Sah-astitva).',
+          'Competence in Professional Ethics: (a) Augment Universal Human Order, (b) People & Eco-Friendly Systems, (c) Holistic Management & Appropriate Tech.'
+        ],
+        keyFormulas: [
+          'Holistic Production: Cyclic/Renewable + Non-Toxic + People-Friendly + Repairable',
+          'Ethical Engineer Conduct: Reject Spyware/Pollution, Build Fair & Sustainable Systems'
+        ],
+        examinerTips: 'Quote concrete IT/engineering examples (modular repairable phones, privacy-first apps, solar microgrids) on Case Study questions!'
+      }
+    ]
   }
 ];
 

@@ -394,15 +394,41 @@ export const FORMULA_SHEETS_BY_SUBJECT = {
       { name: "Active Reading Strategy Matrix", important: true, eq: "\\text{Skimming (Gist/Title)} + \\text{Scanning (Exact Facts)} + \\text{Intensive (Inference \\& Tone)}", tip: "Preview questions first (30s); match exact Part of Speech in Vocabulary questions" },
       { name: "Précis Word Count & Voice Formula", important: true, eq: "\\text{Précis Length} = \\frac{N}{3} \\;(\\pm 5 \\text{ words}) \\quad | \\quad \\text{Title} + \\text{1 Paragraph} + \\text{3rd Person} + \\text{Past Indirect}", tip: "Cut examples, anecdotes, quotes & personal views; write strictly in your own words" }
     ]
+  },
+  bcauhv: {
+    1: [
+      { name: "Value + Skill Holistic Competence", important: true, eq: "\\text{Values (What is worth doing)} + \\text{Skills (How to do)} = \\text{Humane Conduct}", tip: "Skills without right understanding create stress and ecological harm" },
+      { name: "Dual Self-Exploration Verification", important: true, eq: "\\text{Proposal} \\xrightarrow{\\text{Natural Acceptance}} \\text{Inner Check} \\xrightarrow{\\text{Experiential Validation}} \\text{Mutual Happiness/Prosperity}", tip: "Never assume blindly or reject hastily; verify inside + live in behavior" },
+      { name: "Human Priority Triad vs Animal Consciousness", important: true, eq: "\\text{1. Right Understanding} \\rightarrow \\text{2. Relationship} \\rightarrow \\text{3. Physical Facility (Correct Priority)}", tip: "Neglecting 1 & 2 turns humans toward Animal Consciousness (endless greed)" },
+      { name: "Four Levels of Living in Harmony", important: false, eq: "\\text{Level 1 (Self)} \\rightarrow \\text{Level 2 (Family)} \\rightarrow \\text{Level 3 (Society)} \\rightarrow \\text{Level 4 (Nature \\& Existence)}", tip: "Continuous Happiness = sustained harmony across all four interconnected levels" }
+    ],
+    2: [
+      { name: "Human Being Dual Co-Existence", important: true, eq: "\\text{Human Being} = \\text{Sentient Self ('I')} + \\text{Material Body (Instrument)}", tip: "'I' needs continuous qualitative Happiness; Body needs temporary quantitative Facilities" },
+      { name: "Activities Inside 'I' (Imagination)", important: true, eq: "\\text{Harmony in 'I'} \\iff \\text{Desiring, Thinking, Selecting} \\leftarrow \\text{Right Understanding}", tip: "Guided by Preconditioning/Sensation alone produces inner conflict & anxiety" },
+      { name: "Sanyam Cause -> Swasthya Effect", important: true, eq: "\\text{Sanyam (Responsibility for Body)} \\implies \\text{Swasthya (Organ Harmony + Obeys 'I')}", tip: "3 Programs: Nurturing (Aahar/Vihar), Protection (Asan/Pranayam), Right Utilization" },
+      { name: "Prosperity vs Wealth Accumulation", important: true, eq: "\\text{Prosperity} = \\text{Availability} > \\text{Rightly Assessed Physical Need}", tip: "Without finite need assessment, chasing money leads to Accumulation anxiety" }
+    ],
+    3: [
+      { name: "Justice (Nyaya) & 9 Universal Values", important: true, eq: "\\text{Justice} = \\text{Recognition + Fulfilment + Evaluation} \\implies \\text{Mutual Happiness}", tip: "Foundational: Trust & Respect | Complete Value: Love | Also Care, Guidance, Gratitude..." },
+      { name: "Trust Equation: Intention vs Competence", important: true, eq: "\\text{Intention (Natural Acceptance = Always Pure)} \\quad \\neq \\quad \\text{Competence (Skill = Developing)}", tip: "Doubting intention breeds conflict; diagnosing competence gaps inspires patient help" },
+      { name: "Respect = Right Evaluation (No Differentiation)", important: true, eq: "\\text{Respect} = \\text{Right Evaluation ('Other is like me in Self')} \\;\\neq\\; \\text{Body/Wealth/Belief Bias}", tip: "Avoid Over-evaluation (flattery), Under-evaluation (insult), and Otherwise-evaluation" },
+      { name: "4 Comprehensive Human Goals (Society)", important: true, eq: "\\text{Resolution (Samadhan)} + \\text{Prosperity} + \\text{Fearlessness (Trust)} + \\text{Co-Existence}", tip: "Achieved via 5 Dimensions: Education, Health, Production, Justice, Exchange -> World Family" }
+    ],
+    4: [
+      { name: "Four Orders of Nature & Conformation", important: true, eq: "\\text{1. Material (Constitution)} \\leftrightarrow \\text{2. Bio (Seed)} \\leftrightarrow \\text{3. Animal (Breed)} \\leftrightarrow \\text{4. Human (Sanskar)}", tip: "Only Human Order depends on Education/Values rather than fixed constitution alone" },
+      { name: "Existence as Co-Existence (Sah-astitva)", important: true, eq: "\\text{Existence} = \\text{Active Limited Units (Prakriti)} \\;\\text{Submerged in Unlimited Space (Shunya)}", tip: "Nature operates via Recyclability (zero waste) and Self-Regulation (ecological balance)" },
+      { name: "3 Professional Ethics Competences (a, b, c)", important: true, eq: "\\text{(a) Universal Order} + \\text{(b) Eco/People-Friendly Systems} + \\text{(c) Holistic Management}", tip: "Engineer/Scientist conduct rejects malware, planned obsolescence, pollution & fraud" }
+    ]
   }
 };
 
-export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isBCAENG, isAIML, isPython }) {
+export function getSubjectKeyFromFlags({ isBEEE, isPhysics, isMath1, isDSA, isC, isBCAC, isBCACF, isBCADE, isBCAIT, isBCAENG, isBCAUHV, isAIML, isPython }) {
   if (isBCAC) return 'bcac';
   if (isBCACF) return 'bcacf';
   if (isBCADE) return 'bcade';
   if (isBCAIT) return 'bcait';
   if (isBCAENG) return 'bcaeng';
+  if (isBCAUHV) return 'bcauhv';
   if (isMath1) return 'math1';
   if (isBEEE) return 'beee';
   if (isPhysics) return 'physics';

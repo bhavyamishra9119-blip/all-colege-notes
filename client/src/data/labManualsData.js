@@ -2047,5 +2047,96 @@ export const comprehensiveLabManuals = [
         "a": "Keep the length strictly around one-third (N/3) of the original word count with a suitable Title, and write it as ONE cohesive paragraph in your own words using third-person indirect speech without examples or personal opinions."
       }
     ]
+  },
+  {
+    "id": "lab-bca-uhv",
+    "program": "BCA",
+    "subjectId": "sub-bca-uhv",
+    "subjectCode": "BCA-C106",
+    "subjectName": "Universal Human Values (Self-Exploration & Practice Sessions)",
+    "semester": "Semester 1",
+    "totalExperiments": 6,
+    "experiments": [
+      {
+        "expNo": 1,
+        "title": "Self-Exploration Practice: Natural Acceptance vs. Arbitrariness",
+        "aim": "Verify life proposals through internal Natural Acceptance rather than acting arbitrarily from shifting likes, dislikes, or peer preconditioning.",
+        "steps": [
+          "List 5 daily choices made out of liking–disliking vs 5 guided by Natural Acceptance (sleep, honesty, empathy, punctuation).",
+          "Test the proposal 'I want relationship over opposition' across different moods and situations.",
+          "Contrast living with inner Responsibility vs dependency on external social validation."
+        ],
+        "expectedOutcome": "Clarity distinguishing invariant Natural Acceptance from temporary sensory impulses."
+      },
+      {
+        "expNo": 2,
+        "title": "Mapping Priority Triad & Current Scenario Appraisal",
+        "aim": "Diagnose common conflicts in daily campus life by checking whether Priority Order (1. Right Understanding -> 2. Relationship -> 3. Physical Facility) was preserved or inverted.",
+        "steps": [
+          "Collect 3 real scenarios (friendship quarrel over borrowed gadget, exam stress, luxury EMI debt).",
+          "Identify where Physical Facility was placed above Relationship or Right Understanding.",
+          "Rewrite each resolution starting from Priority #1 (Right Understanding) toward Mutual Happiness."
+        ],
+        "expectedOutcome": "Ability to separate Human Consciousness goals from Animal Consciousness traps."
+      },
+      {
+        "expNo": 3,
+        "title": "Needs & Interdependence Audit (Gratitude for Material Goods)",
+        "aim": "Assess finite monthly bodily needs accurately (Prosperity vs Accumulation) and trace all unseen people behind everyday objects.",
+        "steps": [
+          "Quantify genuine monthly food, clothing, study, and shelter needs vs impulse wants.",
+          "Map at least 6 distinct workers/professions behind your textbook, breakfast, and smartphone.",
+          "Design a personal preventive Sanyam routine (Aahar, Vihar, Vyayam, Asan/Pranayam) replacing reactive medicine dependency."
+        ],
+        "expectedOutcome": "Grounded sense of Prosperity, zero food/resource waste, and heartfelt Gratitude."
+      },
+      {
+        "expNo": 4,
+        "title": "Trust & Respect Conflict Lab (Intention vs. Competence)",
+        "aim": "Resolve hostel, peer-team, and teacher-student misunderstandings by separating Intention from Competence and removing Differentiation.",
+        "steps": [
+          "Analyze a real missed deadline or forgotten promise using Trust Q1–Q4 (Intention vs Competence).",
+          "Spot hidden Body/Wealth/Seniority Differentiation or Over/Under-evaluation inside campus interactions.",
+          "Practise constructive Guidance and Gratitude across hostel and classroom relationships."
+        ],
+        "expectedOutcome": "Restoration of mutual respect, peer teamwork, and extended-family campus culture."
+      },
+      {
+        "expNo": 5,
+        "title": "Nature Balance & 'Home' Documentary Ecological Reflection",
+        "aim": "Trace Recyclability & Self-Regulation across the 4 Orders of Nature and audit human resource depletion, pollution, and e-waste.",
+        "steps": [
+          "Diagram nutrient/oxygen/water loops connecting Material, Plant/Bio, and Animal orders.",
+          "Identify 4 human disruptions (groundwater mining, plastics, fossil CO2, toxic e-waste) discussed via the film 'Home'.",
+          "Propose practical eco-friendly IT & lifestyle shifts preserving recyclability on campus."
+        ],
+        "expectedOutcome": "Holistic perception of human stewardship inside Co-existence (Sah-astitva)."
+      },
+      {
+        "expNo": 6,
+        "title": "Professional Ethics & Conduct Case Study for Engineers / IT Graduates",
+        "aim": "Evaluate software/hardware product designs on all 3 UHV Professional Ethics competences (a: Universal Order, b: People/Eco-Friendly, c: Holistic Management).",
+        "steps": [
+          "Compare a planned-obsolescence / dark-pattern ad app against a repairable, privacy-respecting open-education platform.",
+          "Formulate an ethical step-by-step response to a manager demanding hidden tracking or falsified test logs.",
+          "Draft a 5-point personal Conduct Charter as a future BCA software professional."
+        ],
+        "expectedOutcome": "Commitment to humane, sustainable, privacy-respecting engineering conduct."
+      }
+    ],
+    "vivaQuestions": [
+      {
+        "q": "What is the exact difference between Intention and Competence in Trust?",
+        "a": "Intention is one's natural aspiration to be happy and make others happy—which is always pure in every human being. Competence is one's current skill/ability to fulfil that intention, which may be limited and needs patient improvement."
+      },
+      {
+        "q": "Why does UHV define Prosperity separately from Wealth Accumulation?",
+        "a": "Prosperity is the inner feeling of having more than rightly assessed finite physical needs—resulting in satisfaction and sharing. Accumulation means hoarding endlessly without knowing how much is enough, leaving even rich individuals anxious and dissatisfied."
+      },
+      {
+        "q": "What are the 3 abilities comprising Competence in Professional Ethics?",
+        "a": "(a) Utilizing technical competence to augment universal human order, (b) Identifying people-friendly and eco-friendly production systems, and (c) Developing appropriate technologies and holistic management models."
+      }
+    ]
   }
 ];
