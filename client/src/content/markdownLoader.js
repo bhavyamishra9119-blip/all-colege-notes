@@ -1,19 +1,40 @@
-// Pure Markdown (.md) content loader for all 8 subjects.
-// In Vite (Web & Android APK): import.meta.glob('./**/*.md', { query: '?raw', import: 'default', eager: true })
-// is statically replaced at compile time with the object mapping './<subject>/<sectionId>.md' -> raw string.
-// In Node CLI scripts (build_unit_pdfs.mjs): falls back to process.getBuiltinModule('fs').
+// Lazy Markdown (.md) content loader for all 14 subjects.
+// Vite bundles each subject's .md files into its own small async chunk instead of one giant upfront bundle.
+// In Node CLI scripts (build_bca_pdfs.mjs, generate-search-index.mjs): falls back to fs synchronously.
 
-let viteMdModules = null;
+let lazyMdLoaders = null;
 try {
-  viteMdModules = import.meta.glob('./**/*.md', { query: '?raw', import: 'default', eager: true });
+  lazyMdLoaders = import.meta.glob('./**/*.md', { query: '?raw', import: 'default' });
 } catch {
-  viteMdModules = null;
+  lazyMdLoaders = null;
+}
+
+const mdMemoryCache = Object.create(null);
+
+export async function preloadSubjectMarkdown(subjectSlug) {
+  if (!lazyMdLoaders || !subjectSlug) return {};
+  const prefix = `./${subjectSlug}/`;
+  const matchingKeys = Object.keys(lazyMdLoaders).filter((k) => k.startsWith(prefix));
+  const out = {};
+
+  await Promise.all(
+    matchingKeys.map(async (relKey) => {
+      if (mdMemoryCache[relKey] === undefined) {
+        const mod = await lazyMdLoaders[relKey]();
+        mdMemoryCache[relKey] = typeof mod === 'string' ? mod : (mod?.default || '');
+      }
+      const sectionId = relKey.slice(prefix.length).replace(/\.md$/, '');
+      out[sectionId] = mdMemoryCache[relKey];
+    })
+  );
+
+  return out;
 }
 
 export function getSectionMarkdown(subjectSlug, sectionId) {
   const relKey = `./${subjectSlug}/${sectionId}.md`;
-  if (viteMdModules && viteMdModules[relKey] !== undefined) {
-    return viteMdModules[relKey];
+  if (mdMemoryCache[relKey] !== undefined) {
+    return mdMemoryCache[relKey];
   }
   if (typeof globalThis.__READ_MD_SYNC__ === 'function') {
     return globalThis.__READ_MD_SYNC__(subjectSlug, sectionId);

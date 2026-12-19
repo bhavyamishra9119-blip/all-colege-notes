@@ -256,15 +256,19 @@ export function formatMathText(text) {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
 
+    const encodedRawCode = encodeURIComponent(code);
     let blockHtml = '';
     if (isTerminal) {
-      blockHtml = `<div class="terminal-editor-box" style="margin: 14px 0; border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; overflow: hidden; background: #030712; box-shadow: 0 4px 16px rgba(0,0,0,0.6);">
+      blockHtml = `<div class="terminal-editor-box code-editor-box" data-code="${encodedRawCode}" style="margin: 14px 0; border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; overflow: hidden; background: #030712; box-shadow: 0 4px 16px rgba(0,0,0,0.6);">
         <div style="display:flex; justify-content:space-between; align-items:center; padding: 6px 12px; background: rgba(6, 78, 59, 0.4); border-bottom: 1px solid rgba(16, 185, 129, 0.2);">
           <div style="display:flex; gap:6px; align-items:center;">
             <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
             <span style="font-size:0.75rem; color:#6ee7b7; font-family:monospace; font-weight:700;">💻 Terminal Execution &amp; Output</span>
           </div>
-          <span style="font-size:0.68rem; color:#34d399; font-weight:700; text-transform:uppercase;">CLI TRACE</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="font-size:0.68rem; color:#34d399; font-weight:700; text-transform:uppercase;">CLI TRACE</span>
+            <button type="button" class="code-copy-btn" style="background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.4);color:#a7f3d0;border-radius:6px;padding:2px 8px;font-size:0.7rem;font-weight:700;cursor:pointer;"><span class="copy-text">Copy</span></button>
+          </div>
         </div>
         <div style="padding: 12px 14px; font-family: 'Fira Code', Consolas, Monaco, monospace; font-size: 0.82rem; line-height: 1.55; overflow-x: auto; background: #030712; color: #a7f3d0;">
           <pre style="margin:0; white-space:pre; font-family:inherit;"><code>${escapedCode}</code></pre>
@@ -278,7 +282,7 @@ export function formatMathText(text) {
       const fileBadge = lang ? (lang === 'c' ? 'solution.c' : (lang === 'cpp' ? 'solution.cpp' : (lang === 'py' || lang === 'python' ? 'solution.py' : (lang === 'java' ? 'Solution.java' : `solution.${lang}`)))) : 'solution.c';
       const langBadge = lang ? (lang === 'c' ? 'C11 STANDARD' : (lang === 'cpp' ? 'C++17' : lang.toUpperCase())) : 'C SOURCE';
 
-      blockHtml = `<div class="code-editor-box" style="margin: 14px 0; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 8px; overflow: hidden; background: #070c14; box-shadow: 0 6px 24px rgba(0,0,0,0.6);">
+      blockHtml = `<div class="code-editor-box" data-code="${encodedRawCode}" style="margin: 14px 0; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 8px; overflow: hidden; background: #070c14; box-shadow: 0 6px 24px rgba(0,0,0,0.6);">
         <div style="display:flex; justify-content:space-between; align-items:center; padding: 7px 14px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
           <div style="display:flex; gap:6px; align-items:center;">
             <span style="width:10px; height:10px; border-radius:50%; background:#ff5f56; display:inline-block;"></span>
@@ -286,7 +290,10 @@ export function formatMathText(text) {
             <span style="width:10px; height:10px; border-radius:50%; background:#27c93f; display:inline-block;"></span>
             <span style="font-size:0.75rem; color:#94a3b8; font-family:monospace; margin-left:8px; font-weight:600;">📁 ${fileBadge}</span>
           </div>
-          <span style="font-size:0.7rem; color:#00f0ff; font-weight:800; letter-spacing:0.05em; text-transform:uppercase;">${langBadge}</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="font-size:0.7rem; color:#00f0ff; font-weight:800; letter-spacing:0.05em; text-transform:uppercase;">${langBadge}</span>
+            <button type="button" class="code-copy-btn" style="background:rgba(0,240,255,0.12);border:1px solid rgba(0,240,255,0.35);color:#67e8f9;border-radius:6px;padding:3px 9px;font-size:0.7rem;font-weight:700;cursor:pointer;"><span class="copy-text">Copy</span></button>
+          </div>
         </div>
         <div style="display:flex; padding: 12px 14px; font-family: 'Fira Code', Consolas, Monaco, monospace; font-size: 0.83rem; line-height: 1.6; overflow-x: auto; background: #070c14;">
           <div style="min-width: 28px; border-right: 1px solid rgba(255, 255, 255, 0.1); margin-right: 14px;">

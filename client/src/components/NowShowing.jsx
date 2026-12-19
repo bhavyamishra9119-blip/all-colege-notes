@@ -22,10 +22,13 @@ import {
   ChevronRight,
   Sparkles,
   ClipboardCheck,
-  Bot
+  Bot,
+  HardDriveDownload,
+  History
 } from 'lucide-react';
 import { initialSubjects, academicYears } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
+import { loadSubjectNotes } from '../data/notesDataLoader';
 import HeroWebGLSlides from './HeroWebGLSlides';
 import ProgramSwitcher from './ProgramSwitcher';
 
@@ -87,22 +90,22 @@ export const getSubjectPdf = (sub) => {
   const name = (sub.name || '').toLowerCase();
 
   if (id === 'sub-bca-uhv' || code === 'BCA-C106') {
-    return { url: null, name: 'BCA_C106_Universal_Human_Values_Notes.pdf' };
+    return { url: '/BCA_C106_Universal_Human_Values_All_Units.pdf', name: 'BCA_C106_Universal_Human_Values_All_Units.pdf' };
   }
   if (id === 'sub-bca-eng' || code === 'BCA-C105') {
-    return { url: null, name: 'BCA_C105_English_Notes.pdf' };
+    return { url: '/BCA_C105_English_All_Units.pdf', name: 'BCA_C105_English_All_Units.pdf' };
   }
   if (id === 'sub-bca-it' || code === 'BCA-C104') {
-    return { url: null, name: 'BCA_C104_Intro_to_IT_Notes.pdf' };
+    return { url: '/BCA_C104_Intro_to_IT_All_Units.pdf', name: 'BCA_C104_Intro_to_IT_All_Units.pdf' };
   }
   if (id === 'sub-bca-de' || code === 'BCA-C103') {
-    return { url: null, name: 'BCA_C103_Digital_Electronics_Notes.pdf' };
+    return { url: '/BCA_C103_Digital_Electronics_All_Units.pdf', name: 'BCA_C103_Digital_Electronics_All_Units.pdf' };
   }
   if (id === 'sub-bca-cf' || code === 'BCA-C102') {
-    return { url: null, name: 'BCA_C102_Computer_Fundamentals_MS_Office_Notes.pdf' };
+    return { url: '/BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf', name: 'BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf' };
   }
   if (id === 'sub-bca-c' || code === 'BCA-C101' || sub.program === 'BCA') {
-    return { url: null, name: 'BCA_C101_Problem_Solving_C_Notes.pdf' };
+    return { url: '/BCA_C101_Problem_Solving_C_All_Units_Notes.pdf', name: 'BCA_C101_Problem_Solving_C_All_Units_Notes.pdf' };
   }
 
   if (id.includes('beee') || code.includes('BELE') || name.includes('electrical')) {
@@ -132,6 +135,26 @@ export const getSubjectPdf = (sub) => {
   return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: `${sub.code || 'College'}_Notes.pdf` };
 };
 
+function getSubjectUnitPdfPrefix(sub) {
+  const id = (sub?.id || '').toLowerCase();
+  const code = (sub?.code || '').toUpperCase();
+  if (id === 'sub-bca-c' || code === 'BCA-C101') return 'BCA-C101';
+  if (id === 'sub-bca-cf' || code === 'BCA-C102') return 'BCA-C102';
+  if (id === 'sub-bca-de' || code === 'BCA-C103') return 'BCA-C103';
+  if (id === 'sub-bca-it' || code === 'BCA-C104') return 'BCA-C104';
+  if (id === 'sub-bca-eng' || code === 'BCA-C105') return 'BCA-C105';
+  if (id === 'sub-bca-uhv' || code === 'BCA-C106') return 'BCA-C106';
+  if (id.includes('beee') || code.includes('BELE')) return 'BELE-001';
+  if (id.includes('aiml') || code === 'BCSE-011') return 'BCSE-011';
+  if (id.includes('m1') || code.includes('BMAT')) return 'BMAT-001';
+  if (id.includes('c1') || code === 'BCSE-008') return 'BCSE-008';
+  if (id.includes('webtech') || code === 'BCSE-012') return 'BCSE-012';
+  if (id.includes('p1') || code.includes('PHYS') || code.includes('BPHY')) return 'BPHY-001';
+  if (id.includes('py') || code === 'BCSE-004') return 'BCSE-004';
+  if (id.includes('dsa') || code === 'BCSE-007') return 'BCSE-007';
+  return null;
+}
+
 export default function NowShowing({ activeProgram = 'BTECH', onChangeProgram, onReadNotes, onOpenPapers, onNavigateTab }) {
   /* -----------------------------------------------------------------------
      STATE MANAGEMENT
@@ -141,6 +164,71 @@ export default function NowShowing({ activeProgram = 'BTECH', onChangeProgram, o
   const [selectedSem, setSelectedSem] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const catalogRef = React.useRef(null);
+  const [lastRead, setLastRead] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(`acn_last_read_${activeProgram}`) || localStorage.getItem('acn_last_read') || 'null');
+    } catch {
+      return null;
+    }
+  });
+  const [offlineSavedMap, setOfflineSavedMap] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('acn_offline_saved') || '{}');
+    } catch {
+      return {};
+    }
+  });
+  const [savingSubjectId, setSavingSubjectId] = useState(null);
+
+  useEffect(() => {
+    const syncLastRead = () => {
+      try {
+        const raw = localStorage.getItem(`acn_last_read_${activeProgram}`) || localStorage.getItem('acn_last_read');
+        setLastRead(raw ? JSON.parse(raw) : null);
+      } catch {
+        setLastRead(null);
+      }
+    };
+    syncLastRead();
+    window.addEventListener('acn-last-read-updated', syncLastRead);
+    return () => window.removeEventListener('acn-last-read-updated', syncLastRead);
+  }, [activeProgram]);
+
+  const handleSaveSubjectOffline = async (e, sub) => {
+    e.stopPropagation();
+    if (!sub?.id || savingSubjectId === sub.id) return;
+    setSavingSubjectId(sub.id);
+    try {
+      // 1. Preload & browser-cache the lazy JS/Markdown chunk for this subject
+      await loadSubjectNotes(sub.id);
+      // 2. Cache Master + Unit 1..4 PDFs via Service Worker (where registered)
+      const masterPdf = getSubjectPdf(sub);
+      const prefix = getSubjectUnitPdfPrefix(sub);
+      const urls = [
+        masterPdf?.url,
+        ...(prefix ? [1, 2, 3, 4].map((n) => `/pdfs/units/${prefix}_Unit_${n}.pdf`) : [])
+      ].filter(Boolean);
+
+      if (navigator?.serviceWorker?.controller && urls.length) {
+        await new Promise((resolve) => {
+          const channel = new MessageChannel();
+          const timer = setTimeout(resolve, 4000);
+          channel.port1.onmessage = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+          navigator.serviceWorker.controller.postMessage({ type: 'CACHE_SUBJECT_PDFS', urls }, [channel.port2]);
+        });
+      }
+      const next = { ...offlineSavedMap, [sub.id]: Date.now() };
+      setOfflineSavedMap(next);
+      try { localStorage.setItem('acn_offline_saved', JSON.stringify(next)); } catch {}
+    } catch {
+      // Soft fail cleanly
+    } finally {
+      setSavingSubjectId(null);
+    }
+  };
   
   // Only present verified, active subjects with full notes ready, isolated strictly by degree program
   const activeSubjects = initialSubjects.filter(
@@ -178,6 +266,67 @@ export default function NowShowing({ activeProgram = 'BTECH', onChangeProgram, o
           catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
       />
+
+      {/* Continue Where You Left Off Card (if matches active program) */}
+      {lastRead && lastRead.id && (lastRead.program || 'BTECH') === activeProgram && (() => {
+        const matched = activeSubjects.find((s) => s.id === lastRead.id);
+        if (!matched) return null;
+        return (
+          <div
+            className="glass-panel"
+            onClick={() => onReadNotes && onReadNotes({ ...matched, targetUnitNum: lastRead.unitNum || 1 })}
+            style={{
+              padding: '14px 18px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              flexWrap: 'wrap',
+              cursor: 'pointer',
+              borderColor: 'rgba(16, 185, 129, 0.45)',
+              background: 'linear-gradient(135deg, rgba(6, 78, 59, 0.35), rgba(15, 23, 42, 0.9))'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+              <div style={{
+                width: 38,
+                height: 38,
+                borderRadius: '10px',
+                background: 'rgba(16, 185, 129, 0.18)',
+                border: '1px solid rgba(52, 211, 153, 0.45)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <History size={18} color="#34d399" />
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#6ee7b7', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
+                  Continue Where You Left Off
+                </div>
+                <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#f8fafc', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {matched.code}: {matched.name} — Unit {lastRead.unitNum || 1}
+                </div>
+              </div>
+            </div>
+            <span style={{
+              background: 'linear-gradient(135deg, #10b981, #06b6d4)',
+              color: '#04121d',
+              padding: '7px 14px',
+              borderRadius: '8px',
+              fontSize: '0.8rem',
+              fontWeight: 800,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              flexShrink: 0
+            }}>
+              Resume Unit {lastRead.unitNum || 1} <ChevronRight size={14} />
+            </span>
+          </div>
+        );
+      })()}
 
       {/* -------------------------------------------------------------------
          PART B: SEMESTER FILTER TABS + SEARCH BAR (Clean, fast, no dead buttons)
@@ -348,7 +497,7 @@ export default function NowShowing({ activeProgram = 'BTECH', onChangeProgram, o
                   </div>
 
                   {/* Card Action Buttons */}
-                  <div style={{ borderTop: '1px solid var(--border-dim)', paddingTop: '12px', marginTop: 'auto', display: 'flex', gap: '8px' }}>
+                  <div style={{ borderTop: '1px solid var(--border-dim)', paddingTop: '12px', marginTop: 'auto', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     <button 
                       className="btn-primary" 
                       style={{ 
@@ -364,6 +513,33 @@ export default function NowShowing({ activeProgram = 'BTECH', onChangeProgram, o
                       title="Read Notes"
                     >
                       <BookOpen size={14} /> Read Notes
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-outline"
+                      onClick={(e) => handleSaveSubjectOffline(e, sub)}
+                      style={{
+                        padding: '8px 10px',
+                        fontSize: '0.78rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '4px',
+                        cursor: 'pointer',
+                        borderColor: offlineSavedMap[sub.id] ? '#38bdf8' : 'rgba(148,163,184,0.35)',
+                        color: offlineSavedMap[sub.id] ? '#7dd3fc' : '#cbd5e1',
+                        background: offlineSavedMap[sub.id] ? 'rgba(56, 189, 248, 0.14)' : 'transparent',
+                        fontWeight: 700
+                      }}
+                      title={offlineSavedMap[sub.id] ? 'Saved for offline reading' : 'Save notes & PDFs for offline exam access'}
+                    >
+                      {savingSubjectId === sub.id ? (
+                        <span>Saving...</span>
+                      ) : offlineSavedMap[sub.id] ? (
+                        <><CheckCircle size={13} /> Offline</>
+                      ) : (
+                        <><HardDriveDownload size={13} /> Save</>
+                      )}
                     </button>
                     {onOpenPapers && (
                       <button 

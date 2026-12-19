@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Search, X, BookOpen, Zap, Compass, ArrowRight, CornerDownLeft, Sparkles, Hash, Bot } from 'lucide-react';
+import { Search, X, BookOpen, Zap, Compass, ArrowRight, CornerDownLeft, Sparkles, Hash, Bot, FileText } from 'lucide-react';
 import { ACADEMIC_THEOREM_KB } from '../data/academicKnowledgeBase';
+import SECTION_SEARCH_INDEX from '../data/sectionSearchIndex.json';
 
 const SUBJECT_ID_MAP = {
   'math': 'sub-m1',
@@ -78,6 +79,12 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
           });
         });
       }
+    });
+
+    // 1.5 Auto-Indexed Markdown Sections & Headings (All 14 Subjects)
+    SECTION_SEARCH_INDEX.forEach((sec) => {
+      if ((sec.program || 'BTECH') !== activeProgram) return;
+      items.push(sec);
     });
 
     // 2. Index Academic Knowledge Base Theorems & Concepts
@@ -219,7 +226,11 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
             ref={inputRef}
             type="text"
             className="quick-search-input"
-            placeholder="Search theorems, formulas, units across all 8 subjects... (e.g. Thevenin, Fourier, Newton's rings)"
+            placeholder={
+              activeProgram === 'BCA'
+                ? 'Search BCA topics, C pointers, legal idioms, K-Maps, UHV... (e.g. malloc, Caveat Emptor, Sanyam)'
+                : 'Search theorems, formulas, sections across B.Tech... (e.g. Thevenin, Fourier, Dijkstra)'
+            }
             value={query}
             onChange={e => {
               setQuery(e.target.value);
@@ -239,6 +250,7 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
         <div className="quick-search-categories">
           {[
             { id: 'all', label: 'All Results', count: indexedItems.length },
+            { id: 'sections', label: 'Topics & Sections', icon: FileText },
             { id: 'theorems', label: 'Theorems & Concepts', icon: BookOpen },
             { id: 'formulas', label: 'Formulas & Laws', icon: Zap },
             { id: 'units', label: 'Units & Syllabus', icon: Compass }
@@ -304,7 +316,7 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
                     onMouseEnter={() => setSelectedIndex(idx)}
                   >
                     <div className="search-item-icon">
-                      {item.type === 'formulas' ? <Zap size={16} /> : item.type === 'theorems' ? <BookOpen size={16} /> : <Compass size={16} />}
+                      {item.type === 'formulas' ? <Zap size={16} /> : item.type === 'sections' ? <FileText size={16} /> : item.type === 'theorems' ? <BookOpen size={16} /> : <Compass size={16} />}
                     </div>
 
                     <div className="search-item-info">

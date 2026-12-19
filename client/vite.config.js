@@ -25,23 +25,30 @@ export default defineConfig({
             if (id.includes('katex')) {
               return 'vendor-katex';
             }
+            if (id.includes('node_modules/three') || id.includes('node_modules\\three')) {
+              return 'vendor-three';
+            }
             if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) {
               return 'vendor-react';
             }
             // Let dynamic imports (like mermaid and its graph engines) split into async chunks automatically
             return undefined;
           }
-          if (id.includes('src/data/questionPapersData')) {
+          const mdMatch = id.match(/src[\\/]content[\\/]([^\\/]+)[\\/]/);
+          if (mdMatch) {
+            return `md-${mdMatch[1]}`;
+          }
+          if (id.includes('src/data/questionPapersData') || id.includes('src\\data\\questionPapersData')) {
             return 'data-question-papers';
           }
-          if (id.includes('src/data/labManualsData')) {
+          if (id.includes('src/data/labManualsData') || id.includes('src\\data\\labManualsData')) {
             return 'data-lab-manuals';
           }
-          if (id.includes('src/data/examRevisionNotesData')) {
+          if (id.includes('src/data/examRevisionNotesData') || id.includes('src\\data\\examRevisionNotesData')) {
             return 'data-exam-revision';
           }
-          if (id.includes('src/data/')) {
-            return 'curriculum-notes-data';
+          if (id.includes('src/data/mockData') || id.includes('src\\data\\mockData')) {
+            return 'data-catalog';
           }
         }
       }

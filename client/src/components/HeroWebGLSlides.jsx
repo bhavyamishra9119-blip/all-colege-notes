@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import * as THREE from 'three';
 import { Capacitor } from '@capacitor/core';
 
 const SLIDE_DURATION = 3000; // 3 seconds industry standard
@@ -78,7 +77,8 @@ export default function HeroWebGLSlides({ onNavigate, onScrollToCatalog }) {
   const isVisibleRef = useRef(true);
   const slideStartRef = useRef(performance.now());
   const activeSlideRef = useRef(0);
-  const targetColorRef = useRef(new THREE.Color(slides[0].colorHex));
+  const targetColorHexRef = useRef(slides[0].colorHex);
+  const targetColorRef = useRef(null);
   const targetShapeRef = useRef(slides[0].shape);
   const mouseNDCRef = useRef({ x: 0, y: 0 });
   const coreMeshRef = useRef(null);
@@ -93,7 +93,10 @@ export default function HeroWebGLSlides({ onNavigate, onScrollToCatalog }) {
     setTimeout(() => {
       setActiveSlide(normalized);
       const s = slides[normalized];
-      targetColorRef.current.setHex(s.colorHex);
+      targetColorHexRef.current = s.colorHex;
+      if (targetColorRef.current) {
+        targetColorRef.current.setHex(s.colorHex);
+      }
       targetShapeRef.current = s.shape;
       if (coreMeshRef.current && shapesRef.current?.[s.shape]) {
         coreMeshRef.current.geometry = shapesRef.current[s.shape];
@@ -111,218 +114,251 @@ export default function HeroWebGLSlides({ onNavigate, onScrollToCatalog }) {
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-      renderer.setClearColor(0x040711, 1);
-    } catch {
-      // Fallback: CSS background renders cleanly if WebGL context unavailable
-      return;
-    }
+    let disposed = false;
+    let cleanupScene = () => {};
 
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x040711, 0.048);
-
-    const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
-    camera.position.set(0, 1.1, 11.5);
-
-    const waveUniforms = {
-      uTime: { value: 0 },
-      uColor: { value: new THREE.Color(slides[0].colorHex) }
+    // Slide progress fallback ticker runs smoothly immediately before Three.js async chunk completes
+    let tickerId = 0;
+    let webglActive = false;
+    const tickSlidesOnly = () => {
+      if (webglActive || disposed) return;
+      tickerId = requestAnimationFrame(tickSlidesOnly);
+      if (document.hidden || !isVisibleRef.current || isHoveredRef.current) return;
+      const elapsed = performance.now() - slideStartRef.current;
+      const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+      const curFill = fillRefs.current[activeSlideRef.current];
+      if (curFill) curFill.style.width = `${pct}%`;
+      if (elapsed >= SLIDE_DURATION) {
+        goToSlide(activeSlideRef.current + 1);
+      }
     };
+    tickerId = requestAnimationFrame(tickSlidesOnly);
 
-    const waveGeo = new THREE.PlaneGeometry(36, 18, 52, 26);
-    const waveMat = new THREE.ShaderMaterial({
-      uniforms: waveUniforms,
-      wireframe: true,
-      transparent: true,
-      vertexShader: `
-        uniform float uTime;
-        varying float vH;
-        void main() {
-          vec3 p = position;
-          float h = sin(p.x * 0.48 + uTime * 1.9) * cos(p.y * 0.45 + uTime * 1.4) * 0.65
-                  + sin(p.x * 0.9 - uTime * 2.4) * 0.22;
-          p.z += h;
-          vH = h;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uColor;
-        varying float vH;
-        void main() {
-          float k = clamp((vH + 0.8) / 1.6, 0.0, 1.0);
-          vec3 base = vec3(0.08, 0.10, 0.25);
-          gl_FragColor = vec4(mix(base, uColor, k), 0.18 + k * 0.55);
-        }
-      `
-    });
-    const waveMesh = new THREE.Mesh(waveGeo, waveMat);
-    waveMesh.rotation.x = -Math.PI * 0.44;
-    waveMesh.position.set(0, -2.0, -2);
-    scene.add(waveMesh);
+    import('three').then((THREE) => {
+      if (disposed) return;
 
-    const stageGroup = new THREE.Group();
-    scene.add(stageGroup);
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setClearColor(0x040711, 1);
+      } catch {
+        return;
+      }
 
-    const shapes = {
-      icosa: new THREE.IcosahedronGeometry(1.55, 1),
-      torusKnot: new THREE.TorusKnotGeometry(1.05, 0.34, 72, 12),
-      octa: new THREE.OctahedronGeometry(1.65, 1),
-      dodeca: new THREE.DodecahedronGeometry(1.5, 0),
-      torus: new THREE.TorusGeometry(1.3, 0.42, 14, 48)
-    };
-    shapesRef.current = shapes;
+      webglActive = true;
+      cancelAnimationFrame(tickerId);
+      targetColorRef.current = new THREE.Color(targetColorHexRef.current);
 
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: slides[0].colorHex,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.72
-    });
-    const coreMesh = new THREE.Mesh(shapes.icosa, coreMat);
-    coreMeshRef.current = coreMesh;
-    stageGroup.add(coreMesh);
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x040711, 0.048);
 
-    const innerGlowMat = new THREE.MeshBasicMaterial({
-      color: slides[0].colorHex,
-      transparent: true,
-      opacity: 0.14
-    });
-    const sphereGeo = new THREE.SphereGeometry(0.95, 24, 24);
-    stageGroup.add(new THREE.Mesh(sphereGeo, innerGlowMat));
+      const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
+      camera.position.set(0, 1.1, 11.5);
 
-    const ring1Geo = new THREE.TorusGeometry(2.35, 0.025, 12, 80);
-    const ring1Mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI * 0.35;
-    stageGroup.add(ring1);
+      const waveUniforms = {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Color(targetColorHexRef.current) }
+      };
 
-    const ring2Geo = new THREE.TorusGeometry(2.75, 0.02, 12, 80);
-    const ring2Mat = new THREE.MeshBasicMaterial({ color: slides[0].colorHex, transparent: true, opacity: 0.65 });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.x = -Math.PI * 0.38;
-    stageGroup.add(ring2);
+      const waveGeo = new THREE.PlaneGeometry(36, 18, 52, 26);
+      const waveMat = new THREE.ShaderMaterial({
+        uniforms: waveUniforms,
+        wireframe: true,
+        transparent: true,
+        vertexShader: `
+          uniform float uTime;
+          varying float vH;
+          void main() {
+            vec3 p = position;
+            float h = sin(p.x * 0.48 + uTime * 1.9) * cos(p.y * 0.45 + uTime * 1.4) * 0.65
+                    + sin(p.x * 0.9 - uTime * 2.4) * 0.22;
+            p.z += h;
+            vH = h;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          varying float vH;
+          void main() {
+            float k = clamp((vH + 0.8) / 1.6, 0.0, 1.0);
+            vec3 base = vec3(0.08, 0.10, 0.25);
+            gl_FragColor = vec4(mix(base, uColor, k), 0.18 + k * 0.55);
+          }
+        `
+      });
+      const waveMesh = new THREE.Mesh(waveGeo, waveMat);
+      waveMesh.rotation.x = -Math.PI * 0.44;
+      waveMesh.position.set(0, -2.0, -2);
+      scene.add(waveMesh);
 
-    const P_COUNT = 650;
-    const pPos = new Float32Array(P_COUNT * 3);
-    for (let i = 0; i < P_COUNT; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 30;
-      pPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
-      pPos[i * 3 + 2] = (Math.random() - 0.5) * 26 - 4;
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const pMat = new THREE.PointsMaterial({
-      color: slides[0].colorHex,
-      size: 0.09,
-      transparent: true,
-      opacity: 0.78,
-      blending: THREE.AdditiveBlending
-    });
-    scene.add(new THREE.Points(pGeo, pMat));
+      const stageGroup = new THREE.Group();
+      scene.add(stageGroup);
 
-    const handleResize = () => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      if (!w || !h) return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    handleResize();
+      const shapes = {
+        icosa: new THREE.IcosahedronGeometry(1.55, 1),
+        torusKnot: new THREE.TorusKnotGeometry(1.05, 0.34, 72, 12),
+        octa: new THREE.OctahedronGeometry(1.65, 1),
+        dodeca: new THREE.DodecahedronGeometry(1.5, 0),
+        torus: new THREE.TorusGeometry(1.3, 0.42, 14, 48)
+      };
+      shapesRef.current = shapes;
 
-    const ro = new ResizeObserver(handleResize);
-    ro.observe(container);
+      const coreMat = new THREE.MeshBasicMaterial({
+        color: targetColorHexRef.current,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.72
+      });
+      const coreMesh = new THREE.Mesh(shapes[targetShapeRef.current] || shapes.icosa, coreMat);
+      coreMeshRef.current = coreMesh;
+      stageGroup.add(coreMesh);
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        isVisibleRef.current = entry ? entry.isIntersecting : true;
-        if (isVisibleRef.current) slideStartRef.current = performance.now();
-      },
-      { threshold: 0.05 }
-    );
-    io.observe(container);
+      const innerGlowMat = new THREE.MeshBasicMaterial({
+        color: targetColorHexRef.current,
+        transparent: true,
+        opacity: 0.14
+      });
+      const sphereGeo = new THREE.SphereGeometry(0.95, 24, 24);
+      stageGroup.add(new THREE.Mesh(sphereGeo, innerGlowMat));
 
-    const clock = new THREE.Clock();
-    let rafId = 0;
-    let morphScale = 1;
+      const ring1Geo = new THREE.TorusGeometry(2.35, 0.025, 12, 80);
+      const ring1Mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 });
+      const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+      ring1.rotation.x = Math.PI * 0.35;
+      stageGroup.add(ring1);
 
-    const animate = () => {
-      rafId = requestAnimationFrame(animate);
-      if (document.hidden || !isVisibleRef.current) return;
+      const ring2Geo = new THREE.TorusGeometry(2.75, 0.02, 12, 80);
+      const ring2Mat = new THREE.MeshBasicMaterial({ color: targetColorHexRef.current, transparent: true, opacity: 0.65 });
+      const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+      ring2.rotation.x = -Math.PI * 0.38;
+      stageGroup.add(ring2);
 
-      const t = clock.getElapsedTime();
-      waveUniforms.uTime.value = t;
-
-      const targetCol = targetColorRef.current;
-      waveUniforms.uColor.value.lerp(targetCol, 0.06);
-      coreMat.color.lerp(targetCol, 0.06);
-      innerGlowMat.color.lerp(targetCol, 0.06);
-      ring2Mat.color.lerp(targetCol, 0.06);
-      pMat.color.lerp(targetCol, 0.06);
-
-      const isMob = container.clientWidth < 500;
-      const targetX = isMob ? 2.0 : 3.9;
-      const targetY = isMob ? 0.85 : 0.25;
-      const targetScale = isMob ? 0.65 : 1.05;
-
-      stageGroup.position.x += (targetX - stageGroup.position.x) * 0.08;
-      stageGroup.position.y += (targetY + Math.sin(t * 1.4) * 0.16 - stageGroup.position.y) * 0.08;
-      morphScale += (targetScale - morphScale) * 0.08;
-      stageGroup.scale.setScalar(morphScale);
-
-      coreMesh.rotation.y = t * 0.55;
-      coreMesh.rotation.x = t * 0.32;
-      ring1.rotation.z = t * 0.9;
-      ring2.rotation.z = -t * 0.7;
-
-      const m = mouseNDCRef.current;
-      camera.position.x += (m.x * 1.2 + Math.sin(t * 0.4) * 0.35 - camera.position.x) * 0.06;
-      camera.position.y += (m.y * 0.65 + 1.05 - camera.position.y) * 0.06;
-      camera.lookAt(0, 0, 0);
-
-      const pos = pGeo.attributes.position.array;
+      const P_COUNT = 650;
+      const pPos = new Float32Array(P_COUNT * 3);
       for (let i = 0; i < P_COUNT; i++) {
-        pos[i * 3 + 2] += 0.045;
-        if (pos[i * 3 + 2] > 10) pos[i * 3 + 2] = -16;
+        pPos[i * 3] = (Math.random() - 0.5) * 30;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 26 - 4;
       }
-      pGeo.attributes.position.needsUpdate = true;
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: targetColorHexRef.current,
+        size: 0.09,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending
+      });
+      scene.add(new THREE.Points(pGeo, pMat));
 
-      if (!isHoveredRef.current) {
-        const elapsed = performance.now() - slideStartRef.current;
-        const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
-        const curFill = fillRefs.current[activeSlideRef.current];
-        if (curFill) curFill.style.width = `${pct}%`;
-        if (elapsed >= SLIDE_DURATION) {
-          goToSlide(activeSlideRef.current + 1);
+      const handleResize = () => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (!w || !h) return;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      handleResize();
+
+      const ro = new ResizeObserver(handleResize);
+      ro.observe(container);
+
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          isVisibleRef.current = entry ? entry.isIntersecting : true;
+          if (isVisibleRef.current) slideStartRef.current = performance.now();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(container);
+
+      const clock = new THREE.Clock();
+      let rafId = 0;
+      let morphScale = 1;
+
+      const animate = () => {
+        rafId = requestAnimationFrame(animate);
+        if (document.hidden || !isVisibleRef.current) return;
+
+        const t = clock.getElapsedTime();
+        waveUniforms.uTime.value = t;
+
+        const targetCol = targetColorRef.current;
+        waveUniforms.uColor.value.lerp(targetCol, 0.06);
+        coreMat.color.lerp(targetCol, 0.06);
+        innerGlowMat.color.lerp(targetCol, 0.06);
+        ring2Mat.color.lerp(targetCol, 0.06);
+        pMat.color.lerp(targetCol, 0.06);
+
+        const isMob = container.clientWidth < 500;
+        const targetX = isMob ? 2.0 : 3.9;
+        const targetY = isMob ? 0.85 : 0.25;
+        const targetScale = isMob ? 0.65 : 1.05;
+
+        stageGroup.position.x += (targetX - stageGroup.position.x) * 0.08;
+        stageGroup.position.y += (targetY + Math.sin(t * 1.4) * 0.16 - stageGroup.position.y) * 0.08;
+        morphScale += (targetScale - morphScale) * 0.08;
+        stageGroup.scale.setScalar(morphScale);
+
+        coreMesh.rotation.y = t * 0.55;
+        coreMesh.rotation.x = t * 0.32;
+        ring1.rotation.z = t * 0.9;
+        ring2.rotation.z = -t * 0.7;
+
+        const m = mouseNDCRef.current;
+        camera.position.x += (m.x * 1.2 + Math.sin(t * 0.4) * 0.35 - camera.position.x) * 0.06;
+        camera.position.y += (m.y * 0.65 + 1.05 - camera.position.y) * 0.06;
+        camera.lookAt(0, 0, 0);
+
+        const pos = pGeo.attributes.position.array;
+        for (let i = 0; i < P_COUNT; i++) {
+          pos[i * 3 + 2] += 0.045;
+          if (pos[i * 3 + 2] > 10) pos[i * 3 + 2] = -16;
         }
-      }
+        pGeo.attributes.position.needsUpdate = true;
 
-      renderer.render(scene, camera);
-    };
+        if (!isHoveredRef.current) {
+          const elapsed = performance.now() - slideStartRef.current;
+          const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+          const curFill = fillRefs.current[activeSlideRef.current];
+          if (curFill) curFill.style.width = `${pct}%`;
+          if (elapsed >= SLIDE_DURATION) {
+            goToSlide(activeSlideRef.current + 1);
+          }
+        }
 
-    rafId = requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      };
+
+      rafId = requestAnimationFrame(animate);
+
+      cleanupScene = () => {
+        cancelAnimationFrame(rafId);
+        ro.disconnect();
+        io.disconnect();
+        Object.values(shapes).forEach((g) => g.dispose());
+        waveGeo.dispose();
+        waveMat.dispose();
+        sphereGeo.dispose();
+        innerGlowMat.dispose();
+        ring1Geo.dispose();
+        ring1Mat.dispose();
+        ring2Geo.dispose();
+        ring2Mat.dispose();
+        pGeo.dispose();
+        pMat.dispose();
+        coreMat.dispose();
+        renderer.dispose();
+      };
+    }).catch(() => {});
 
     return () => {
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
-      io.disconnect();
-      Object.values(shapes).forEach((g) => g.dispose());
-      waveGeo.dispose();
-      waveMat.dispose();
-      sphereGeo.dispose();
-      innerGlowMat.dispose();
-      ring1Geo.dispose();
-      ring1Mat.dispose();
-      ring2Geo.dispose();
-      ring2Mat.dispose();
-      pGeo.dispose();
-      pMat.dispose();
-      coreMat.dispose();
-      renderer.dispose();
+      disposed = true;
+      cancelAnimationFrame(tickerId);
+      cleanupScene();
     };
   }, [slides, goToSlide]);
 

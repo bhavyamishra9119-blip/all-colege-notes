@@ -1,9 +1,9 @@
-// Campus Notes - Offline-First PWA Service Worker (v2.0.0)
-// Keeps app shell, fonts, KaTeX, JS chunks, and ALL 58 subject/unit/lab/revision PDFs available offline.
+// Campus Notes - Offline-First PWA Service Worker (v2.2.21)
+// Keeps app shell, fonts, KaTeX, JS chunks, and B.Tech + BCA subject/unit/lab/revision PDFs available offline.
 
-const APP_CACHE = 'campus-notes-app-v2.0.0';
-const PDF_CACHE = 'campus-notes-pdfs-v2.0.0';
-const RUNTIME_CACHE = 'campus-notes-runtime-v2.0.0';
+const APP_CACHE = 'campus-notes-app-v2.2.21';
+const PDF_CACHE = 'campus-notes-pdfs-v2.2.21';
+const RUNTIME_CACHE = 'campus-notes-runtime-v2.2.21';
 
 const SHELL_ASSETS = [
   '/',
@@ -25,22 +25,47 @@ const ALL_OFFLINE_PDFS = [
   '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf',
   '/BMAT001_Mathematics_I_MMU_Handwritten_Notes.pdf',
   '/C Programming Exam Revision Sheet.pdf',
-  '/CS301_Data_Structures_and_Algorithms_Short_Notes.pdf',
-  '/CS302_Digital_Logic_and_Design_Short_Notes.pdf',
-  '/CS401_Operating_Systems_Short_Notes.pdf',
-  '/CS402_Database_Management_Systems_Short_Notes.pdf',
-  '/CS501_Computer_Networks_Short_Notes.pdf',
   '/Data_Structures_Exam_Revision_Sheet.pdf',
   '/Data_Structures_Master_Notes.pdf',
   '/Mathematics_1_Short_Notes_Exam_Ready.pdf',
   '/Python_Programming_Exam_Revision_Sheet.pdf',
   '/Python_Programming_Master_Notes.pdf',
   '/Web Technologies Exam Revision Sheet.pdf',
+  '/BCA_C101_Problem_Solving_C_All_Units_Notes.pdf',
+  '/BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf',
+  '/BCA_C103_Digital_Electronics_All_Units.pdf',
+  '/BCA_C104_Intro_to_IT_All_Units.pdf',
+  '/BCA_C105_English_All_Units.pdf',
+  '/BCA_C106_Universal_Human_Values_All_Units.pdf',
   '/pdfs/BCSE001_C_Programming_Lab_Manual.pdf',
   '/pdfs/BCSE007_DSA_Lab_Manual.pdf',
   '/pdfs/BCSE011_AIML_Lab_Manual.pdf',
   '/pdfs/BCSE013_Web_Tech_Lab_Manual.pdf',
   '/pdfs/BELE001_BEEE_Lab_Manual.pdf',
+  '/pdfs/units/BCA-C101_Unit_1.pdf',
+  '/pdfs/units/BCA-C101_Unit_2.pdf',
+  '/pdfs/units/BCA-C101_Unit_3.pdf',
+  '/pdfs/units/BCA-C101_Unit_4.pdf',
+  '/pdfs/units/BCA-C102_Unit_1.pdf',
+  '/pdfs/units/BCA-C102_Unit_2.pdf',
+  '/pdfs/units/BCA-C102_Unit_3.pdf',
+  '/pdfs/units/BCA-C102_Unit_4.pdf',
+  '/pdfs/units/BCA-C103_Unit_1.pdf',
+  '/pdfs/units/BCA-C103_Unit_2.pdf',
+  '/pdfs/units/BCA-C103_Unit_3.pdf',
+  '/pdfs/units/BCA-C103_Unit_4.pdf',
+  '/pdfs/units/BCA-C104_Unit_1.pdf',
+  '/pdfs/units/BCA-C104_Unit_2.pdf',
+  '/pdfs/units/BCA-C104_Unit_3.pdf',
+  '/pdfs/units/BCA-C104_Unit_4.pdf',
+  '/pdfs/units/BCA-C105_Unit_1.pdf',
+  '/pdfs/units/BCA-C105_Unit_2.pdf',
+  '/pdfs/units/BCA-C105_Unit_3.pdf',
+  '/pdfs/units/BCA-C105_Unit_4.pdf',
+  '/pdfs/units/BCA-C106_Unit_1.pdf',
+  '/pdfs/units/BCA-C106_Unit_2.pdf',
+  '/pdfs/units/BCA-C106_Unit_3.pdf',
+  '/pdfs/units/BCA-C106_Unit_4.pdf',
   '/pdfs/units/BCSE-004_Unit_1.pdf',
   '/pdfs/units/BCSE-004_Unit_2.pdf',
   '/pdfs/units/BCSE-004_Unit_3.pdf',
@@ -75,14 +100,15 @@ const ALL_OFFLINE_PDFS = [
   '/pdfs/units/BPHY-001_Unit_4.pdf'
 ];
 
-async function preCacheAllPdfsInBatches(concurrency = 3) {
+async function preCacheUrlList(urlList = [], concurrency = 3) {
   const cache = await caches.open(PDF_CACHE);
   let cachedCount = 0;
 
-  for (let i = 0; i < ALL_OFFLINE_PDFS.length; i += concurrency) {
-    const batch = ALL_OFFLINE_PDFS.slice(i, i + concurrency);
+  for (let i = 0; i < urlList.length; i += concurrency) {
+    const batch = urlList.slice(i, i + concurrency);
     await Promise.all(
       batch.map(async (pdfPath) => {
+        if (!pdfPath) return;
         const encodedUrl = encodeURI(pdfPath);
         try {
           const existing = await cache.match(encodedUrl, { ignoreSearch: true });
@@ -102,7 +128,11 @@ async function preCacheAllPdfsInBatches(concurrency = 3) {
     );
   }
 
-  return { total: ALL_OFFLINE_PDFS.length, cached: cachedCount };
+  return { total: urlList.length, cached: cachedCount };
+}
+
+function preCacheAllPdfsInBatches(concurrency = 3) {
+  return preCacheUrlList(ALL_OFFLINE_PDFS, concurrency);
 }
 
 self.addEventListener('install', (event) => {
@@ -129,6 +159,10 @@ self.addEventListener('message', (event) => {
   if (event.data?.type === 'CACHE_ALL_PDFS') {
     preCacheAllPdfsInBatches(4).then((stats) => {
       event.ports?.[0]?.postMessage(stats);
+    });
+  } else if (event.data?.type === 'CACHE_SUBJECT_PDFS' && Array.isArray(event.data.urls)) {
+    preCacheUrlList(event.data.urls, 3).then((stats) => {
+      event.ports?.[0]?.postMessage({ ok: true, ...stats });
     });
   }
 });

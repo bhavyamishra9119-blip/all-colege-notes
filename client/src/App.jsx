@@ -61,10 +61,83 @@ export default function App() {
   const [enabledOAuthProviders, setEnabledOAuthProviders] = useState([]);
   const [apkUpdateInfo, setApkUpdateInfo] = useState(null);
   const [authModalState, setAuthModalState] = useState({ open: false, tab: 'login', reason: '' });
+  const [adminUnlockModal, setAdminUnlockModal] = useState({ open: false, password: '', error: '', loading: false });
+  const adminTapRef = useRef({ count: 0, timer: null });
 
   const openAuthModal = (reason = '', tab = 'login') => {
     setAuthModalState({ open: true, tab, reason: typeof reason === 'string' ? reason : '' });
   };
+
+  const triggerAdminToggle = () => {
+    if (currentUser?.isSuperAdmin) {
+      const resetUser = { username: 'Student', role: 'student', isSuperAdmin: false };
+      setCurrentUser(resetUser);
+      localStorage.removeItem('college_notes_admin_session');
+      clearAdminToken();
+      alert('Switched back to Normal Student Mode');
+    } else {
+      setAdminUnlockModal({ open: true, password: '', error: '', loading: false });
+    }
+  };
+
+  const handleFooterSecretTap = () => {
+    adminTapRef.current.count += 1;
+    clearTimeout(adminTapRef.current.timer);
+    if (adminTapRef.current.count >= 5) {
+      adminTapRef.current.count = 0;
+      triggerAdminToggle();
+      return;
+    }
+    adminTapRef.current.timer = setTimeout(() => {
+      adminTapRef.current.count = 0;
+    }, 1500);
+  };
+
+  const handleAdminUnlockSubmit = async (e) => {
+    e.preventDefault();
+    if (!adminUnlockModal.password.trim() || adminUnlockModal.loading) return;
+    setAdminUnlockModal((p) => ({ ...p, loading: true, error: '' }));
+    try {
+      const verifiedUser = await loginAdminWithServer(adminUnlockModal.password.trim());
+      const adminUser = verifiedUser || { username: 'Bhavya Mishra', role: 'superadmin', isSuperAdmin: true };
+      setCurrentUser(adminUser);
+      localStorage.setItem('college_notes_admin_session', JSON.stringify(adminUser));
+      setAdminUnlockModal({ open: false, password: '', error: '', loading: false });
+    } catch (err) {
+      setAdminUnlockModal((p) => ({ ...p, loading: false, error: err?.message || 'Incorrect admin code.' }));
+    }
+  };
+
+  // Universal Global Copy-Code Delegation (Works across AI Studio, Notes Reader, Assignments & Revision)
+  useEffect(() => {
+    const onGlobalCopyClick = (e) => {
+      const btn = e.target.closest('.code-copy-btn');
+      if (!btn) return;
+      const box = btn.closest('.code-editor-box');
+      if (!box) return;
+      let rawCode = '';
+      try {
+        rawCode = decodeURIComponent(box.getAttribute('data-code') || '');
+      } catch {
+        rawCode = box.querySelector('pre, code')?.textContent || '';
+      }
+      if (!rawCode) rawCode = box.querySelector('pre, code')?.textContent || '';
+      if (!rawCode) return;
+
+      navigator.clipboard?.writeText(rawCode).then(() => {
+        btn.classList.add('copied');
+        const span = btn.querySelector('.copy-text') || btn;
+        const prev = span.textContent;
+        span.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          span.textContent = prev || 'Copy';
+        }, 1800);
+      }).catch(() => {});
+    };
+    document.addEventListener('click', onGlobalCopyClick);
+    return () => document.removeEventListener('click', onGlobalCopyClick);
+  }, []);
 
   // Universal Floating Scroll-to-Top State (triggers when scrolled > 350px)
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -93,30 +166,12 @@ export default function App() {
     recordVisit('home').catch(() => {});
   }, []);
 
-  // Secret Hotkey: Ctrl+Shift+A (Server-verified Super Admin login for Bhavya Mishra)
+  // Secret Hotkey: Ctrl+Shift+A (Opens clean Admin Modal instead of browser prompt)
   useEffect(() => {
-    const handleAdminKey = async (e) => {
+    const handleAdminKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
-        if (currentUser?.isSuperAdmin) {
-          const resetUser = { username: 'Student', role: 'student', isSuperAdmin: false };
-          setCurrentUser(resetUser);
-          localStorage.removeItem('college_notes_admin_session');
-          clearAdminToken();
-          alert('Switched back to Normal Student Mode');
-        } else {
-          const pass = prompt('Enter Admin Access Code:');
-          if (pass === null || !pass.trim()) return;
-          try {
-            const verifiedUser = await loginAdminWithServer(pass);
-            const adminUser = verifiedUser || { username: 'Bhavya Mishra', role: 'superadmin', isSuperAdmin: true };
-            setCurrentUser(adminUser);
-            localStorage.setItem('college_notes_admin_session', JSON.stringify(adminUser));
-            alert('👑 Super Admin Mode Activated! Super Admin Panel is now unlocked in your menu.');
-          } catch (err) {
-            alert(err?.message || 'Incorrect admin code.');
-          }
-        }
+        triggerAdminToggle();
       }
     };
     window.addEventListener('keydown', handleAdminKey);
@@ -166,7 +221,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.20';
+    const CURRENT_APK_VERSION = '2.2.21';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -680,7 +735,9 @@ export default function App() {
             flexWrap: 'wrap'
           }}
         >
-          <span>Campus Notes &amp; AI Ecosystem</span>
+          <span onClick={handleFooterSecretTap} style={{ cursor: 'default', userSelect: 'none' }} title="Campus Notes & AI Ecosystem">
+            Campus Notes &amp; AI Ecosystem
+          </span>
           <a href="/privacy.html" style={{ color: '#94a3b8', textDecoration: 'none' }}>Privacy Policy</a>
           <a href="/terms.html" style={{ color: '#94a3b8', textDecoration: 'none' }}>Terms of Service</a>
         </footer>
@@ -764,6 +821,80 @@ export default function App() {
         >
           <ArrowUp size={20} />
         </button>
+      )}
+
+      {/* Mobile & Desktop Super Admin Unlock Modal (Triggered by 5-tap on footer or Ctrl+Shift+A) */}
+      {adminUnlockModal.open && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(2, 6, 23, 0.8)',
+            backdropFilter: 'blur(6px)',
+            zIndex: 10050,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px'
+          }}
+          onClick={() => setAdminUnlockModal({ open: false, password: '', error: '', loading: false })}
+        >
+          <form
+            onSubmit={handleAdminUnlockSubmit}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '360px',
+              background: '#0f172a',
+              border: '1px solid rgba(245, 158, 11, 0.45)',
+              borderRadius: '14px',
+              padding: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7)'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#fbbf24', fontWeight: 800, fontSize: '0.96rem' }}>
+              <Crown size={18} /> Super Admin Access
+            </div>
+            <input
+              type="password"
+              autoFocus
+              placeholder="Enter Admin Access Code"
+              value={adminUnlockModal.password}
+              onChange={(e) => setAdminUnlockModal((p) => ({ ...p, password: e.target.value, error: '' }))}
+              style={{
+                background: '#020617',
+                color: '#f8fafc',
+                border: '1px solid rgba(148, 163, 184, 0.3)',
+                borderRadius: '8px',
+                padding: '10px 12px',
+                fontSize: '0.9rem',
+                outline: 'none'
+              }}
+            />
+            {adminUnlockModal.error && (
+              <div style={{ color: '#fca5a5', fontSize: '0.8rem', fontWeight: 600 }}>{adminUnlockModal.error}</div>
+            )}
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                onClick={() => setAdminUnlockModal({ open: false, password: '', error: '', loading: false })}
+                style={{ background: 'rgba(255,255,255,0.06)', color: '#cbd5e1', border: '1px solid rgba(148,163,184,0.25)', borderRadius: '8px', padding: '7px 14px', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 700 }}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={adminUnlockModal.loading}
+                style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)', color: '#030712', border: 'none', borderRadius: '8px', padding: '7px 16px', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 800 }}
+              >
+                {adminUnlockModal.loading ? 'Verifying...' : 'Unlock'}
+              </button>
+            </div>
+          </form>
+        </div>
       )}
 
       {/* Native Android APK Update Toast */}

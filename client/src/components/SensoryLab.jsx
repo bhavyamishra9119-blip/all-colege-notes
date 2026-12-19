@@ -62,22 +62,9 @@ import {
   X 
 } from 'lucide-react';
 import { initialSubjects } from '../data/mockData';
+import { loadSubjectNotes, resolveNotesSubjectEntry } from '../data/notesDataLoader';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
 import { triggerUniversalPrint } from '../utils/printHelper';
-import { beeeUnitsData, beeeSubjectDetails } from '../data/beeeNotesData';
-import { aimlUnitsData, aimlSubjectDetails } from '../data/aimlNotesData';
-import { math1UnitsData, math1SubjectDetails } from '../data/math1NotesData';
-import { webTechUnitsData, webTechSubjectDetails } from '../data/webTechNotesData';
-import { cUnitsData, cSubjectDetails } from '../data/cNotesData';
-import { physicsUnitsData, physicsSubjectDetails } from '../data/physicsNotesData';
-import { pythonUnitsData, pythonSubjectDetails } from '../data/pythonNotesData';
-import { dsaUnitsData, dsaSubjectDetails } from '../data/dsaNotesData';
-import { bcaCUnitsData, bcaCSubjectDetails } from '../data/bcaCNotesData';
-import { bcaCFUnitsData, bcaCFSubjectDetails } from '../data/bcaCFNotesData';
-import { bcaDEUnitsData, bcaDESubjectDetails } from '../data/bcaDENotesData';
-import { bcaITUnitsData, bcaITSubjectDetails } from '../data/bcaITNotesData';
-import { bcaEngUnitsData, bcaEngSubjectDetails } from '../data/bcaEngNotesData';
-import { bcaUHVUnitsData, bcaUHVSubjectDetails } from '../data/bcaUHVNotesData';
 import { FORMULA_SHEETS_BY_SUBJECT, getSubjectKeyFromFlags } from '../data/formulaSheetsData';
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
@@ -1343,24 +1330,10 @@ export default function SensoryLab({
   onNavigateTab,
   onOpenAiStudio
 }) {
-  // Verified active curriculum subjects with full notes ready, filtered strictly by degree program
-  const rawSubjects = [
-    beeeSubjectDetails,
-    aimlSubjectDetails,
-    math1SubjectDetails,
-    cSubjectDetails,
-    webTechSubjectDetails,
-    physicsSubjectDetails,
-    pythonSubjectDetails,
-    dsaSubjectDetails,
-    bcaCSubjectDetails,
-    bcaCFSubjectDetails,
-    bcaDESubjectDetails,
-    bcaITSubjectDetails,
-    bcaEngSubjectDetails,
-    bcaUHVSubjectDetails
-  ];
-  const allSubjects = rawSubjects.filter((s) => (s.program || 'BTECH') === activeProgram);
+  // Verified active curriculum subjects filtered strictly by degree program (metadata only — notes load lazily)
+  const allSubjects = initialSubjects.filter(
+    (s) => isSensorySubjectAllowed(s.id) && (s.program || 'BTECH') === activeProgram
+  );
   
   const [currentSubjectId, setCurrentSubjectId] = useState(() => {
     if (subjectContext?.id && isSensorySubjectAllowed(subjectContext.id)) {
@@ -1368,8 +1341,9 @@ export default function SensoryLab({
     }
     return allSubjects[0]?.id || 'sub-beee';
   });
+  const [loadedNotes, setLoadedNotes] = useState({ subjectDetails: null, unitsData: [], canonicalId: '', loading: true });
   const unitNotesRef = useRef(null);
-  const [selectedUnitNum, setSelectedUnitNum] = useState(1);
+  const [selectedUnitNum, setSelectedUnitNum] = useState(() => subjectContext?.targetUnitNum || 1);
   const [themeMode, setThemeMode] = useState(() => {
     try {
       return localStorage.getItem('college_notes_theme_mode') || 'paper';
@@ -1379,11 +1353,45 @@ export default function SensoryLab({
   });
 
   useEffect(() => {
+    let cancelled = false;
+    setLoadedNotes((prev) => ({ ...prev, loading: true }));
+    loadSubjectNotes(currentSubjectId)
+      .then((res) => {
+        if (!cancelled) {
+          setLoadedNotes({ ...res, loading: false });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadedNotes({ subjectDetails: null, unitsData: [], canonicalId: '', loading: false });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentSubjectId]);
+
+  useEffect(() => {
+    if (loadedNotes.loading) return undefined;
     const rafId = requestAnimationFrame(() => {
       fixAllBrokenSvgs(unitNotesRef.current);
+      // Auto-scroll to matched heading when jumped from Ctrl+K Section Search
+      if (subjectContext?.targetTopic && unitNotesRef.current) {
+        const needle = String(subjectContext.targetTopic).toLowerCase().trim();
+        if (needle) {
+          const headings = unitNotesRef.current.querySelectorAll('h1, h2, h3, h4');
+          for (const h of headings) {
+            const txt = (h.textContent || '').toLowerCase();
+            if (txt.includes(needle)) {
+              h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              break;
+            }
+          }
+        }
+      }
     });
     return () => cancelAnimationFrame(rafId);
-  }, [currentSubjectId, selectedUnitNum, themeMode]);
+  }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic]);
 
   const handleSetThemeMode = (mode) => {
     setThemeMode(mode);
@@ -1524,62 +1532,7 @@ export default function SensoryLab({
         return;
       }
 
-      // 3. Copy Code Button
-      const btn = e.target.closest('.code-copy-btn');
-      if (btn) {
-        const box = btn.closest('.code-editor-box');
-        if (box) {
-          const rawCode = decodeURIComponent(box.getAttribute('data-code') || '');
-          if (rawCode) {
-            // Repair any unclosed string literals or broken char literals
-            let cleanCode = rawCode.replace(/'\r?\n'/g, "'\\n'");
-            const lines = cleanCode.split(/\r?\n/);
-            const result = [];
-            let inString = false, currentString = '';
-            for (let i = 0; i < lines.length; i++) {
-              const line = lines[i];
-              let quoteCount = 0;
-              for (let c = 0; c < line.length; c++) {
-                if (line[c] === '"' && (c === 0 || line[c - 1] !== '\\')) quoteCount++;
-              }
-              if (inString) {
-                if (quoteCount % 2 === 1) {
-                  currentString += '\\n' + line;
-                  result.push(currentString);
-                  currentString = '';
-                  inString = false;
-                } else {
-                  currentString += '\\n' + line;
-                }
-              } else {
-                if (quoteCount % 2 === 1) {
-                  inString = true;
-                  currentString = line;
-                } else {
-                  result.push(line);
-                }
-              }
-            }
-            if (inString) result.push(currentString);
-            cleanCode = result.join('\n');
-
-            navigator.clipboard.writeText(cleanCode).then(() => {
-              btn.classList.add('copied');
-              const textSpan = btn.querySelector('.copy-text');
-              if (textSpan) textSpan.textContent = 'Copied!';
-              setTimeout(() => {
-                btn.classList.remove('copied');
-                if (textSpan) textSpan.textContent = 'Copy';
-              }, 2000);
-            }).catch(err => {
-              console.error('Clipboard copy failed:', err);
-            });
-          }
-        }
-        return;
-      }
-
-    // 4. Active Recall Mask Curtain Reveal
+    // 3. Active Recall Mask Curtain Reveal (Copy button handled globally in App.jsx)
     const maskCurtain = e.target.closest('.active-recall-mask-curtain');
     if (maskCurtain) {
       maskCurtain.style.display = 'none';
@@ -1984,94 +1937,35 @@ export default function SensoryLab({
     );
   };
 
-  const activeSubject = isBCAUHV
-    ? bcaUHVSubjectDetails
-    : isBCAENG
-    ? bcaEngSubjectDetails
-    : isBCAIT
-    ? bcaITSubjectDetails
-    : isBCADE
-    ? bcaDESubjectDetails
-    : isBCACF
-    ? bcaCFSubjectDetails
-    : isBCAC
-    ? bcaCSubjectDetails
-    : isDSA
-    ? dsaSubjectDetails
-    : isPython
-      ? pythonSubjectDetails
-      : isPhysics
-        ? physicsSubjectDetails
-        : isC
-          ? cSubjectDetails
-          : isWebTech
-            ? webTechSubjectDetails
-            : isAIML 
-              ? aimlSubjectDetails 
-              : isBEEE 
-                ? beeeSubjectDetails 
-                : isMath1
-                  ? math1SubjectDetails
-                  : (allSubjects.find(s => s.id === currentSubjectId) || beeeSubjectDetails);
+  const canonicalEntry = resolveNotesSubjectEntry(currentSubjectId);
+  const activeSubject = (loadedNotes.canonicalId === canonicalEntry.canonicalId && loadedNotes.subjectDetails)
+    ? loadedNotes.subjectDetails
+    : (allSubjects.find((s) => s.id === currentSubjectId || s.id === canonicalEntry.canonicalId) || allSubjects[0] || {});
 
-  const unitsList = isBCAUHV
-    ? bcaUHVUnitsData
-    : isBCAENG
-    ? bcaEngUnitsData
-    : isBCAIT
-    ? bcaITUnitsData
-    : isBCADE
-    ? bcaDEUnitsData
-    : isBCACF
-    ? bcaCFUnitsData
-    : isBCAC
-    ? bcaCUnitsData
-    : isDSA
-    ? dsaUnitsData
-    : isPython
-      ? pythonUnitsData
-      : isPhysics
-        ? physicsUnitsData
-        : isC
-          ? cUnitsData
-          : isWebTech
-            ? webTechUnitsData
-            : isAIML 
-              ? aimlUnitsData 
-              : isBEEE 
-                ? beeeUnitsData 
-                : isMath1 
-                  ? math1UnitsData 
-                  : (activeSubject.units || []);
-  const beeeUnit = isBCAUHV
-    ? (bcaUHVUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaUHVUnitsData[0])
-    : isBCAENG
-    ? (bcaEngUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaEngUnitsData[0])
-    : isBCAIT
-    ? (bcaITUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaITUnitsData[0])
-    : isBCADE
-    ? (bcaDEUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaDEUnitsData[0])
-    : isBCACF
-    ? (bcaCFUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaCFUnitsData[0])
-    : isBCAC
-    ? (bcaCUnitsData.find(u => u.unitNum === selectedUnitNum) || bcaCUnitsData[0])
-    : isDSA
-    ? (dsaUnitsData.find(u => u.unitNum === selectedUnitNum) || dsaUnitsData[0])
-    : isPython
-      ? (pythonUnitsData.find(u => u.unitNum === selectedUnitNum) || pythonUnitsData[0])
-      : isPhysics
-        ? (physicsUnitsData.find(u => u.unitNum === selectedUnitNum) || physicsUnitsData[0])
-        : isC
-          ? (cUnitsData.find(u => u.unitNum === selectedUnitNum) || cUnitsData[0])
-          : isWebTech
-            ? (webTechUnitsData.find(u => u.unitNum === selectedUnitNum) || webTechUnitsData[0])
-            : isAIML 
-              ? (aimlUnitsData.find(u => u.unitNum === selectedUnitNum) || aimlUnitsData[0])
-              : isBEEE 
-                ? (beeeUnitsData.find(u => u.unitNum === selectedUnitNum) || beeeUnitsData[0])
-                : isMath1
-                  ? (math1UnitsData.find(u => u.unitNum === selectedUnitNum) || math1UnitsData[0])
-                  : (activeSubject.units?.find(u => (u.unitNum || u.num) === selectedUnitNum) || activeSubject.units?.[0] || {});
+  const unitsList = (loadedNotes.canonicalId === canonicalEntry.canonicalId && Array.isArray(loadedNotes.unitsData) && loadedNotes.unitsData.length > 0)
+    ? loadedNotes.unitsData
+    : (activeSubject.units || []);
+
+  const beeeUnit = unitsList.find((u) => (u.unitNum || u.num) === selectedUnitNum) || unitsList[0] || {};
+
+  // Persist "Continue Where You Left Off" reading bookmark for NowShowing
+  useEffect(() => {
+    if (!activeSubject?.id || !selectedUnitNum) return;
+    try {
+      const payload = {
+        id: activeSubject.id,
+        code: activeSubject.code || '',
+        name: activeSubject.name || '',
+        program: activeSubject.program || activeProgram,
+        unitNum: selectedUnitNum,
+        unitTitle: beeeUnit?.title || `Unit ${selectedUnitNum}`,
+        updatedAt: Date.now()
+      };
+      localStorage.setItem('acn_last_read', JSON.stringify(payload));
+      localStorage.setItem(`acn_last_read_${payload.program}`, JSON.stringify(payload));
+      window.dispatchEvent(new Event('acn-last-read-updated'));
+    } catch {}
+  }, [activeSubject?.id, activeSubject?.code, activeSubject?.name, activeSubject?.program, activeProgram, selectedUnitNum, beeeUnit?.title]);
 
   const notesPanelRef = useRef(null);
 
@@ -2081,12 +1975,12 @@ export default function SensoryLab({
   //          PDF from C:\Notes\B.Tech Notes 2026-27 for 1-click print/save
   // ══════════════════════════════════════════════════════════════════
   const getSubjectMasterPdf = () => {
-    if (isBCAUHV) return { url: null, name: 'BCA_C106_Universal_Human_Values_All_Units.pdf' };
-    if (isBCAENG) return { url: null, name: 'BCA_C105_English_All_Units.pdf' };
-    if (isBCAIT) return { url: null, name: 'BCA_C104_Intro_to_IT_All_Units.pdf' };
-    if (isBCADE) return { url: null, name: 'BCA_C103_Digital_Electronics_All_Units.pdf' };
-    if (isBCACF) return { url: null, name: 'BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf' };
-    if (isBCAC) return { url: null, name: 'BCA_C101_Problem_Solving_C_All_Units_Notes.pdf' };
+    if (isBCAUHV) return { url: '/BCA_C106_Universal_Human_Values_All_Units.pdf', name: 'BCA_C106_Universal_Human_Values_All_Units.pdf' };
+    if (isBCAENG) return { url: '/BCA_C105_English_All_Units.pdf', name: 'BCA_C105_English_All_Units.pdf' };
+    if (isBCAIT) return { url: '/BCA_C104_Intro_to_IT_All_Units.pdf', name: 'BCA_C104_Intro_to_IT_All_Units.pdf' };
+    if (isBCADE) return { url: '/BCA_C103_Digital_Electronics_All_Units.pdf', name: 'BCA_C103_Digital_Electronics_All_Units.pdf' };
+    if (isBCACF) return { url: '/BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf', name: 'BCA_C102_Computer_Fundamentals_MS_Office_All_Units.pdf' };
+    if (isBCAC) return { url: '/BCA_C101_Problem_Solving_C_All_Units_Notes.pdf', name: 'BCA_C101_Problem_Solving_C_All_Units_Notes.pdf' };
     if (isBEEE) return { url: '/BELE001_Basic_Electrical_and_Electronics_Engineering_notes.pdf', name: 'BELE001_BEEE_All_Units_Notes.pdf' };
     if (isAIML) return { url: '/AIML_notes_handwritten.pdf', name: 'BCSE011_AIML_All_Units_Notes.pdf' };
     if (isMath1) return { url: '/BMAT001_Mathematics_I_MMU_Handwritten_Notes.pdf', name: 'BMAT001_Maths_I_All_Units_Notes.pdf' };
@@ -2099,12 +1993,12 @@ export default function SensoryLab({
   };
 
   const getUnitPdf = (uNum = selectedUnitNum) => {
-    if (isBCAUHV) return { url: null, name: `BCA_C106_Universal_Human_Values_Unit_${uNum}_Notes.pdf` };
-    if (isBCAENG) return { url: null, name: `BCA_C105_English_Unit_${uNum}_Notes.pdf` };
-    if (isBCAIT) return { url: null, name: `BCA_C104_Intro_to_IT_Unit_${uNum}_Notes.pdf` };
-    if (isBCADE) return { url: null, name: `BCA_C103_Digital_Electronics_Unit_${uNum}_Notes.pdf` };
-    if (isBCACF) return { url: null, name: `BCA_C102_Computer_Fundamentals_Unit_${uNum}_Notes.pdf` };
-    if (isBCAC) return { url: null, name: `BCA_C101_Problem_Solving_C_Unit_${uNum}_Notes.pdf` };
+    if (isBCAUHV) return { url: `/pdfs/units/BCA-C106_Unit_${uNum}.pdf`, name: `BCA_C106_Universal_Human_Values_Unit_${uNum}_Notes.pdf` };
+    if (isBCAENG) return { url: `/pdfs/units/BCA-C105_Unit_${uNum}.pdf`, name: `BCA_C105_English_Unit_${uNum}_Notes.pdf` };
+    if (isBCAIT) return { url: `/pdfs/units/BCA-C104_Unit_${uNum}.pdf`, name: `BCA_C104_Intro_to_IT_Unit_${uNum}_Notes.pdf` };
+    if (isBCADE) return { url: `/pdfs/units/BCA-C103_Unit_${uNum}.pdf`, name: `BCA_C103_Digital_Electronics_Unit_${uNum}_Notes.pdf` };
+    if (isBCACF) return { url: `/pdfs/units/BCA-C102_Unit_${uNum}.pdf`, name: `BCA_C102_Computer_Fundamentals_Unit_${uNum}_Notes.pdf` };
+    if (isBCAC) return { url: `/pdfs/units/BCA-C101_Unit_${uNum}.pdf`, name: `BCA_C101_Problem_Solving_C_Unit_${uNum}_Notes.pdf` };
     if (isBEEE) return { url: `/pdfs/units/BELE-001_Unit_${uNum}.pdf`, name: `BELE001_BEEE_Unit_${uNum}_Notes.pdf` };
     if (isAIML) return { url: `/pdfs/units/BCSE-011_Unit_${uNum}.pdf`, name: `BCSE011_AIML_Unit_${uNum}_Notes.pdf` };
     if (isMath1) return { url: `/pdfs/units/BMAT-001_Unit_${uNum}.pdf`, name: `BMAT001_Maths_I_Unit_${uNum}_Notes.pdf` };
@@ -3244,7 +3138,11 @@ export default function SensoryLab({
 
           {/* Sections Loop */}
           <div ref={unitNotesRef} style={{ display: 'contents' }}>
-          {beeeUnit.sections ? (
+          {loadedNotes.loading ? (
+            <div style={{ padding: '42px 20px', textAlign: 'center', color: 'var(--neon-cyan)', fontWeight: 700, fontSize: '0.95rem' }}>
+              Loading {activeSubject?.name || 'Subject'} Unit {selectedUnitNum} notes &amp; diagrams...
+            </div>
+          ) : beeeUnit.sections ? (
             beeeUnit.sections.map(section => (
               <div key={section.sectionId} style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
                 <h3 id={`section-${section.sectionId}`} className={themeMode === 'paper' ? 'handwritten-heading' : ''} style={{ 

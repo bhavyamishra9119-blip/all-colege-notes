@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/generate-search-index.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node scripts/audit-notes.mjs",
