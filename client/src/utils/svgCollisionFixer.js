@@ -97,13 +97,36 @@ export function fixAllBrokenSvgs(containerEl) {
     // Helper: convert DOM screen rect -> root SVG user coordinates
     const getRootRect = (el) => getElementRootRect(el, invRootCTM);
 
-    // Helper: shift any <text> cleanly via SVG transform
-    const nudgeText = (el, dx, dy) => {
-      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+    // Helper: shift any <text> cleanly via SVG transform (with optional host-box containment clamp)
+    const nudgeText = (el, dx, dy, hostBox = null) => {
+      let safeDx = dx;
+      let safeDy = dy;
+      if (hostBox) {
+        const curRect = getRootRect(el);
+        if (curRect) {
+          const padX = 5;
+          const padY = 4;
+          const minX = hostBox.x + padX;
+          const maxX = hostBox.x + hostBox.width - padX - curRect.width;
+          const minY = hostBox.y + padY;
+          const maxY = hostBox.y + hostBox.height - padY - curRect.height;
+          if (maxX >= minX) {
+            safeDx = Math.max(minX - curRect.x, Math.min(maxX - curRect.x, safeDx));
+          } else {
+            safeDx = 0;
+          }
+          if (maxY >= minY) {
+            safeDy = Math.max(minY - curRect.y, Math.min(maxY - curRect.y, safeDy));
+          } else {
+            safeDy = 0;
+          }
+        }
+      }
+      if (Math.abs(safeDx) < 0.5 && Math.abs(safeDy) < 0.5) return;
       const prevDx = parseFloat(el.dataset.nudgeX || '0');
       const prevDy = parseFloat(el.dataset.nudgeY || '0');
-      const nextDx = prevDx + dx;
-      const nextDy = prevDy + dy;
+      const nextDx = prevDx + safeDx;
+      const nextDy = prevDy + safeDy;
       el.dataset.nudgeX = String(nextDx);
       el.dataset.nudgeY = String(nextDy);
 
@@ -115,7 +138,30 @@ export function fixAllBrokenSvgs(containerEl) {
       );
     };
 
-    // PASS A: Sample points + tangents along all drawn lines, paths, polygons, polylines
+    const textNodes = Array.from(svg.querySelectorAll('text'));
+    const preTextBoxes = textNodes
+      .map((el) => getRootRect(el))
+      .filter(Boolean);
+
+    const cardRects = bgRects.filter(
+      (r) => !(r.box.width > svgBox.width * 0.82 && r.box.height > svgBox.height * 0.82)
+    );
+    const findHostRect = (tb) => {
+      if (!tb) return null;
+      const cx = tb.x + tb.width / 2;
+      const cy = tb.y + tb.height / 2;
+      return cardRects
+        .filter(
+          (r) =>
+            cx >= r.box.x &&
+            cx <= r.box.x + r.box.width &&
+            cy >= r.box.y &&
+            cy <= r.box.y + r.box.height
+        )
+        .sort((a, b) => a.area - b.area)[0] || null;
+    };
+
+    // PASS A: Sample points + tangents along drawn wires/shapes (exempting short horizontal fraction bars)
     const strokeSamples = [];
     svg.querySelectorAll('path, line, polyline, polygon').forEach((geom) => {
       if (typeof geom.getTotalLength !== 'function') return;
@@ -133,6 +179,24 @@ export function fixAllBrokenSvgs(containerEl) {
       const geomCTM = geom.getScreenCTM();
       if (!geomCTM) return;
       const toRoot = invRootCTM.multiply(geomCTM);
+
+      if (geom.tagName.toLowerCase() === 'line' && totalLen <= 150) {
+        const p0 = geom.getPointAtLength(0);
+        const p1 = geom.getPointAtLength(totalLen);
+        const rp0 = new DOMPoint(p0.x, p0.y).matrixTransform(toRoot);
+        const rp1 = new DOMPoint(p1.x, p1.y).matrixTransform(toRoot);
+        if (Math.abs(rp1.y - rp0.y) <= 2.5) {
+          const minLx = Math.min(rp0.x, rp1.x);
+          const maxLx = Math.max(rp0.x, rp1.x);
+          const lineY = (rp0.y + rp1.y) / 2;
+          const hasNumOrDen = preTextBoxes.some((tb) => {
+            const tcx = tb.x + tb.width / 2;
+            const tcy = tb.y + tb.height / 2;
+            return tcx >= minLx - 14 && tcx <= maxLx + 14 && Math.abs(tcy - lineY) <= 24;
+          });
+          if (hasNumOrDen) return; // Mathematical fraction bar — never push numerator/denominator out of card
+        }
+      }
 
       const steps = Math.min(32, Math.max(10, Math.ceil(totalLen / 16)));
       for (let i = 0; i <= steps; i++) {
@@ -158,8 +222,7 @@ export function fixAllBrokenSvgs(containerEl) {
       }
     });
 
-    // PASS B: Apply readability halo + nudge labels off intersecting strokes
-    const textNodes = Array.from(svg.querySelectorAll('text'));
+    // PASS B: Apply readability halo + nudge labels off intersecting strokes (clamped strictly inside host box)
     textNodes.forEach((textEl) => {
       const tb = getRootRect(textEl);
       if (!tb) return;
@@ -175,6 +238,7 @@ export function fixAllBrokenSvgs(containerEl) {
             cy <= r.box.y + r.box.height
         )
         .sort((a, b) => a.area - b.area)[0];
+      const hostCard = findHostRect(tb);
 
       const localHalo = enclosingRect ? enclosingRect.fill : containerBg;
       // Lift low-contrast dark ink fills automatically whenever sitting on a dark canvas
@@ -233,10 +297,10 @@ export function fixAllBrokenSvgs(containerEl) {
         Math.abs(nx) * (tb.width * 0.45) + Math.abs(ny) * (tb.height * 0.75) + 7;
       const clampedShift = Math.min(34, Math.max(10, clearance));
 
-      nudgeText(textEl, nx * clampedShift, ny * clampedShift);
+      nudgeText(textEl, nx * clampedShift, ny * clampedShift, hostCard ? hostCard.box : null);
     });
 
-    // PASS C: Resolve Text-vs-Text overlaps (2 iterations)
+    // PASS C: Resolve Text-vs-Text overlaps (2 iterations, strictly contained within host card boxes)
     for (let iter = 0; iter < 2; iter++) {
       const boxes = textNodes.map((el) => ({ el, r: getRootRect(el) })).filter((b) => b.r);
 
@@ -250,13 +314,15 @@ export function fixAllBrokenSvgs(containerEl) {
             Math.min(a.r.y + a.r.height, b.r.y + b.r.height) - Math.max(a.r.y, b.r.y);
 
           if (overlapX > 2 && overlapY > 1) {
+            const hostA = findHostRect(a.r);
+            const hostB = findHostRect(b.r);
             const push = overlapY / 2 + 4;
             if (a.r.y <= b.r.y) {
-              nudgeText(a.el, 0, -push);
-              nudgeText(b.el, 0, push);
+              nudgeText(a.el, 0, -push, hostA ? hostA.box : null);
+              nudgeText(b.el, 0, push, hostB ? hostB.box : null);
             } else {
-              nudgeText(a.el, 0, push);
-              nudgeText(b.el, 0, -push);
+              nudgeText(a.el, 0, push, hostA ? hostA.box : null);
+              nudgeText(b.el, 0, -push, hostB ? hostB.box : null);
             }
           }
         }
@@ -282,7 +348,7 @@ export function fixAllBrokenSvgs(containerEl) {
               cy <= box.y + box.height
           )
           .sort((a, b) => a.area - b.area)[0];
-        if (!host || host.area > svgBox.width * svgBox.height * 0.45) return;
+        if (!host || host.area > svgBox.width * svgBox.height * 0.65) return;
         const maxAllowedWidth = host.box.width - 14;
         if (maxAllowedWidth > 20 && tb.width > maxAllowedWidth) {
           const currentFont =
@@ -290,8 +356,21 @@ export function fixAllBrokenSvgs(containerEl) {
             parseFloat(textEl.getAttribute('font-size')) ||
             12;
           const ratio = maxAllowedWidth / tb.width;
-          const newSize = Math.max(9, Math.floor(currentFont * ratio * 10) / 10);
+          const newSize = Math.max(8.5, Math.floor(currentFont * ratio * 10) / 10);
           textEl.setAttribute('font-size', String(newSize));
+        }
+        const postTb = getRootRect(textEl);
+        if (postTb) {
+          nudgeText(textEl, 0, 0, host.box);
+          let fixDx = 0;
+          let fixDy = 0;
+          if (postTb.x < host.box.x + 5) fixDx = (host.box.x + 5) - postTb.x;
+          else if (postTb.x + postTb.width > host.box.x + host.box.width - 5) fixDx = (host.box.x + host.box.width - 5) - (postTb.x + postTb.width);
+          if (postTb.y < host.box.y + 4) fixDy = (host.box.y + 4) - postTb.y;
+          else if (postTb.y + postTb.height > host.box.y + host.box.height - 4) fixDy = (host.box.y + host.box.height - 4) - (postTb.y + postTb.height);
+          if (Math.abs(fixDx) > 0.5 || Math.abs(fixDy) > 0.5) {
+            nudgeText(textEl, fixDx, fixDy, host.box);
+          }
         }
       });
 

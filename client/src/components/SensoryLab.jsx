@@ -686,7 +686,7 @@ function activateStepDeckSlide(deck, idx) {
   if (counter) counter.textContent = `STEP ${clamped + 1} / ${panes.length}`;
   if (summaryEl && panes[clamped]) {
     const msg = panes[clamped].getAttribute('data-summary') || '';
-    summaryEl.textContent = msg;
+    summaryEl.innerHTML = msg;
     summaryEl.style.display = msg ? 'block' : 'none';
   }
 }
@@ -699,23 +699,35 @@ function escapeAttrValue(str = '') {
     .replace(/>/g, '&gt;');
 }
 
-function formatStepMetaText(str = '') {
+function formatStepMetaHtml(str = '') {
   if (!str) return '';
-  return String(str)
+  let s = String(str)
     .replace(/\$([^$\n]+)\$/g, '$1')
     .replace(/\\(?:Omega|omega)\b/g, 'Ω')
     .replace(/\\[,;! ]/g, ' ')
-    .replace(/\b([A-Za-z])_\{([^{}]+)\}/g, (_, base, sub) => {
-      const converted = sub.split('').map(ch => SUBSCRIPTS_MAP[ch] || ch).join('');
-      return `${base}${converted}`;
-    })
-    .replace(/\b([A-Za-z])_([0-9a-zA-Z]{1,2})\b/g, (_, base, sub) => {
-      const converted = sub.split('').map(ch => SUBSCRIPTS_MAP[ch] || ch).join('');
-      return `${base}${converted}`;
-    })
     .replace(/[{}]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+
+  // Escape any raw HTML chars first so only safe <sub>/<sup> tags are introduced below
+  s = escapeAttrValue(s);
+
+  // Stacked power + subscript (e.g. I²L, I^2L, I_L^2, V²th) -> I<sub>L</sub><sup>2</sup>
+  s = s
+    .replace(/\b([IVPR])(?:²|\^2)_?([a-zA-Z0-9]{1,3})\b/g, '$1<sub>$2</sub><sup>2</sup>')
+    .replace(/\b([IVPR])_([a-zA-Z0-9]{1,3})\^([a-zA-Z0-9]+)\b/g, '$1<sub>$2</sub><sup>$3</sup>')
+    // Explicit prime + subscript (e.g. I'L, I''L, I'_L, I''_L)
+    .replace(/\b([IVPR])('{1,2}|″|′)_?([a-zA-Z0-9]{1,3})\b/g, '$1$2<sub>$3</sub>')
+    // General underscore subscript / caret superscript
+    .replace(/\b([A-Za-z])_([0-9a-zA-Z]{1,3})\b/g, '$1<sub>$2</sub>')
+    .replace(/\b([A-Za-z0-9])\^([0-9a-zA-Z\-+]+)\b/g, '$1<sup>$2</sup>')
+    // Plain un-underscored common engineering symbols (Vth, Rth, RL, PL, IL, etc.)
+    .replace(/\b(V)(th|oc|rms|dc|max|min|in|out|cc|be|ce|gs|ds|s|L)\b/g, '$1<sub>$2</sub>')
+    .replace(/\b(R)(th|eq|max|in|out|se|sh|p|s|L|N|0|1|2|3|4)\b/g, '$1<sub>$2</sub>')
+    .replace(/\b(I)(sc|rms|dc|max|min|in|out|b|c|e|p|s|L|N|0|1|2|3|4)\b/g, '$1<sub>$2</sub>')
+    .replace(/\b(P)(max|avg|rms|in|out|cu|core|L|1|2)\b/g, '$1<sub>$2</sub>');
+
+  return s;
 }
 
 function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
@@ -732,8 +744,8 @@ function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
     const labelMatch = sAttrs.match(/label="([^"]*)"/i);
     const summaryMatch = sAttrs.match(/summary="([^"]*)"/i);
     steps.push({
-      label: formatStepMetaText(labelMatch ? labelMatch[1] : `Step ${steps.length + 1}`),
-      summary: formatStepMetaText(summaryMatch ? summaryMatch[1] : ''),
+      label: formatStepMetaHtml(labelMatch ? labelMatch[1] : `Step ${steps.length + 1}`),
+      summary: formatStepMetaHtml(summaryMatch ? summaryMatch[1] : ''),
       body: (m[2] || '').trim()
     });
   }
@@ -742,7 +754,7 @@ function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
   const pillsHtml = steps
     .map(
       (s, i) =>
-        `<button type="button" class="step-pill ${i === 0 ? 'is-active' : ''}" data-step-idx="${i}">${escapeAttrValue(s.label)}</button>`
+        `<button type="button" class="step-pill ${i === 0 ? 'is-active' : ''}" data-step-idx="${i}">${s.label}</button>`
     )
     .join('');
 
@@ -760,6 +772,7 @@ function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
       <span class="step-deck-title">📐 ${escapeAttrValue(deckTitle)}</span>
       <div class="step-deck-meta-actions">
         <span class="step-deck-counter">${escapeAttrValue(deckBadge)} • 1 / ${steps.length}</span>
+        <button type="button" class="step-deck-zoom-btn" title="Expand diagram larger">⤢ Zoom</button>
         <button type="button" class="step-deck-pin-btn" aria-pressed="true" title="Toggle floating sticky diagram on scroll">📌 Pinned</button>
       </div>
     </div>
@@ -768,7 +781,7 @@ function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
       <div class="step-pills-row">${pillsHtml}</div>
       <button type="button" class="step-deck-nav-btn step-deck-next" aria-label="Next step">›</button>
     </div>
-    <div class="step-deck-summary" style="${firstSummary ? '' : 'display:none;'}">${escapeAttrValue(firstSummary)}</div>
+    <div class="step-deck-summary" style="${firstSummary ? '' : 'display:none;'}">${firstSummary}</div>
   </div>
   <div class="step-slides-stage">${panesHtml}</div>
 </div>`;
@@ -1562,6 +1575,64 @@ export default function SensoryLab({
     const rootEl = unitNotesRef.current;
     const rafId = requestAnimationFrame(() => {
       fixAllBrokenSvgs(rootEl);
+
+      // Tighten padded SVG viewBoxes inside step-diagram decks so circuits & text appear larger
+      if (rootEl) {
+        rootEl.querySelectorAll('.step-diagram-deck svg').forEach((svg) => {
+          if (svg.dataset.tightTrimmed === '1') return;
+          try {
+            const vbAttr = svg.getAttribute('viewBox');
+            if (!vbAttr) return;
+            const vbParts = vbAttr.trim().split(/[\s,]+/).map(Number);
+            if (vbParts.length !== 4 || vbParts.some(Number.isNaN)) return;
+            const [vx, vy, vw, vh] = vbParts;
+            let minX = Infinity;
+            let minY = Infinity;
+            let maxX = -Infinity;
+            let maxY = -Infinity;
+            let bgRect = null;
+            Array.from(svg.children).forEach((child) => {
+              const tag = child.tagName?.toLowerCase();
+              if (!tag || tag === 'defs' || tag === 'style' || tag === 'title') return;
+              if (tag === 'rect') {
+                const rw = parseFloat(child.getAttribute('width') || '0');
+                const rh = parseFloat(child.getAttribute('height') || '0');
+                if (rw >= vw * 0.9 && rh >= vh * 0.9) {
+                  bgRect = child;
+                  return;
+                }
+              }
+              if (typeof child.getBBox === 'function') {
+                const b = child.getBBox();
+                if (b && (b.width > 0 || b.height > 0)) {
+                  minX = Math.min(minX, b.x);
+                  minY = Math.min(minY, b.y);
+                  maxX = Math.max(maxX, b.x + b.width);
+                  maxY = Math.max(maxY, b.y + b.height);
+                }
+              }
+            });
+            if (Number.isFinite(minX) && maxX > minX && maxY > minY) {
+              const pad = 12;
+              const nx = Math.max(vx, Math.floor(minX - pad));
+              const ny = Math.max(vy, Math.floor(minY - pad));
+              const nw = Math.min(vw, Math.ceil(maxX - nx + pad));
+              const nh = Math.min(vh, Math.ceil(maxY - ny + pad));
+              if (nw > 120 && nh > 60 && (nw < vw * 0.94 || nh < vh * 0.94)) {
+                svg.setAttribute('viewBox', `${nx} ${ny} ${nw} ${nh}`);
+                if (bgRect) {
+                  bgRect.setAttribute('x', String(nx));
+                  bgRect.setAttribute('y', String(ny));
+                  bgRect.setAttribute('width', String(nw));
+                  bgRect.setAttribute('height', String(nh));
+                }
+              }
+            }
+            svg.dataset.tightTrimmed = '1';
+          } catch {}
+        });
+      }
+
       // Auto-scroll to matched heading when jumped from Ctrl+K Section Search
       if (subjectContext?.targetTopic && rootEl) {
         const needle = String(subjectContext.targetTopic).toLowerCase().trim();
@@ -1578,60 +1649,75 @@ export default function SensoryLab({
       }
     });
 
-    // Scroll-sync Observer for Floating Step-Diagram Slides inside <example> / <derivation>
-    if (!rootEl || typeof IntersectionObserver === 'undefined') {
+    // Continuous Zone-Based Scroll-sync Listener for Floating Step-Diagram Slides (never skips intermediate steps)
+    if (!rootEl) {
       return () => cancelAnimationFrame(rafId);
     }
 
-    const observers = [];
-    const splits = rootEl.querySelectorAll('.step-sync-split');
-    splits.forEach((split) => {
+    const splitInfos = Array.from(rootEl.querySelectorAll('.step-sync-split')).map((split) => {
       const prose = split.querySelector('.step-sync-prose');
       const deck = split.querySelector('.step-diagram-deck');
-      if (!prose || !deck) return;
+      if (!prose || !deck) return null;
       const slideCount = deck.querySelectorAll('.step-slide-pane').length;
-      if (slideCount <= 1) return;
-
+      if (slideCount <= 1) return null;
       const stepTargets = Array.from(
         prose.querySelectorAll(':scope > .handwritten-list-item:not(.sub-list-item), :scope > .note-step-header')
       );
-      if (stepTargets.length === 0) return;
-
-      // Determine offset: slide 0 is usually Original Circuit/Given unless slideCount === stepTargets.length
+      if (stepTargets.length === 0) return null;
       const hasIntroSlide = slideCount > stepTargets.length;
-      const introAnchor = prose.querySelector(':scope > p, :scope > .handwritten-list-item, :scope > .katex-display-box');
+      return { split, deck, stepTargets, slideCount, hasIntroSlide };
+    }).filter(Boolean);
 
-      const obs = new IntersectionObserver(
-        (entries) => {
-          if (deck.dataset.manualLock === '1') return;
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            if (hasIntroSlide && entry.target === introAnchor) {
-              activateStepDeckSlide(deck, 0);
-              continue;
-            }
-            const idx = stepTargets.indexOf(entry.target);
-            if (idx !== -1) {
-              const slideIdx = hasIntroSlide
-                ? Math.min(idx + 1, slideCount - 1)
-                : Math.min(idx, slideCount - 1);
-              activateStepDeckSlide(deck, slideIdx);
-            }
+    let scrollRaf = 0;
+    const syncSlidesToScroll = () => {
+      scrollRaf = 0;
+      const focusY = window.innerHeight * 0.36;
+      for (const info of splitInfos) {
+        if (info.deck.dataset.manualLock === '1') continue;
+        const rect = info.split.getBoundingClientRect();
+        if (rect.bottom < 70 || rect.top > window.innerHeight * 0.85) continue;
+
+        let passedIdx = -1;
+        for (let i = 0; i < info.stepTargets.length; i++) {
+          const tRect = info.stepTargets[i].getBoundingClientRect();
+          if (tRect.top <= focusY + 14) {
+            passedIdx = i;
+          } else {
+            break;
           }
-        },
-        { rootMargin: '-28% 0px -52% 0px', threshold: 0.1 }
-      );
+        }
 
-      if (hasIntroSlide && introAnchor && !stepTargets.includes(introAnchor)) {
-        obs.observe(introAnchor);
+        let targetSlide = 0;
+        if (passedIdx === -1) {
+          targetSlide = 0;
+        } else {
+          targetSlide = info.hasIntroSlide
+            ? Math.min(passedIdx + 1, info.slideCount - 1)
+            : Math.min(passedIdx, info.slideCount - 1);
+        }
+
+        const currentSlide = parseInt(info.deck.getAttribute('data-active-step') || '0', 10);
+        if (currentSlide !== targetSlide) {
+          activateStepDeckSlide(info.deck, targetSlide);
+        }
       }
-      stepTargets.forEach((el) => obs.observe(el));
-      observers.push(obs);
-    });
+    };
+
+    const onWindowScroll = () => {
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(syncSlidesToScroll);
+      }
+    };
+
+    if (splitInfos.length > 0) {
+      window.addEventListener('scroll', onWindowScroll, { passive: true });
+      requestAnimationFrame(syncSlidesToScroll);
+    }
 
     return () => {
       cancelAnimationFrame(rafId);
-      observers.forEach((o) => o.disconnect());
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      window.removeEventListener('scroll', onWindowScroll);
     };
   }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic]);
 
@@ -1649,6 +1735,7 @@ export default function SensoryLab({
   const setIsUnitsCollapsed = controlledSetIsUnitsCollapsed || setInternalUnitsCollapsed;
   
   const [showFormulaSheet, setShowFormulaSheet] = useState(false);
+  const [zoomSlide, setZoomSlide] = useState(null);
   const [showAllUnitsFormulas, setShowAllUnitsFormulas] = useState(false);
 
   const [masteryData, setMasteryData] = useState(() => {
@@ -1812,6 +1899,23 @@ export default function SensoryLab({
         col.classList.toggle('is-pinned', nextPinned);
         pinBtn.textContent = nextPinned ? '📌 Pinned' : '📍 Float';
         pinBtn.setAttribute('aria-pressed', String(nextPinned));
+      }
+      return;
+    }
+
+    const zoomBtn = e.target.closest('.step-deck-zoom-btn, .step-slides-stage svg');
+    if (zoomBtn) {
+      const deck = zoomBtn.closest('.step-diagram-deck');
+      const activePane = deck?.querySelector('.step-slide-pane.is-active');
+      const titleText = deck?.querySelector('.step-deck-title')?.textContent || 'Circuit Diagram';
+      const summaryHtml = deck?.querySelector('.step-deck-summary')?.innerHTML || '';
+      const svgEl = activePane?.querySelector('svg');
+      if (svgEl) {
+        setZoomSlide({
+          title: titleText,
+          summaryHtml,
+          svgHtml: svgEl.outerHTML
+        });
       }
       return;
     }
@@ -4136,6 +4240,32 @@ export default function SensoryLab({
                   ? `← Back to Unit ${selectedUnitNum} Formula Sheet`
                   : `✨ View Complete Subject Formula Sheet (All Units • ${getAllSubjectUnitsFormulas().reduce((s, g) => s + g.formulas.length, 0)} Formulae)`}
               </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {zoomSlide && createPortal(
+        <div className="step-deck-zoom-modal-backdrop" onClick={() => setZoomSlide(null)}>
+          <div className="step-deck-zoom-modal" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', gap: '10px' }}>
+              <div>
+                <div style={{ color: '#7dd3fc', fontWeight: 800, fontSize: '0.95rem' }}>{zoomSlide.title}</div>
+                {zoomSlide.summaryHtml && (
+                  <div className="step-deck-summary" style={{ marginTop: '4px', fontSize: '0.84rem' }} dangerouslySetInnerHTML={{ __html: zoomSlide.summaryHtml }} />
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomSlide(null)}
+                style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#e2e8f0', padding: '5px 10px', cursor: 'pointer', fontWeight: 700 }}
+              >
+                ✕ Close
+              </button>
+            </div>
+            <div className={themeMode === 'cyber' ? 'theme-cyber' : 'theme-clean'} style={{ borderRadius: '12px', padding: '10px', border: '1px solid rgba(56,189,248,0.25)' }}>
+              <div className="step-slides-stage" dangerouslySetInnerHTML={{ __html: zoomSlide.svgHtml }} />
             </div>
           </div>
         </div>,
