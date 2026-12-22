@@ -66,7 +66,7 @@ Offset (20-bit address = 1 MB max).
 + i) + j).
 - **Pointer Size Constants:** 16-bit = 2 B; 32-bit = 4 B; 64-bit = 8 B (Near = 2 B, Far/Huge = 4 B).
 - **Structure vs. Union Size:** sizeof(struct) ≥ ∑ sizeof(members) (with padding);
-sizeof(union) = max(sizeof(members)).
+sizeof(union) = max(sizeof(members)) (largest member size).
 - **Library Constants & Headers:** NULL ≡ (void*)0; EOF ≡ -1; File I/O → <stdio.h>; DMA →
 <stdlib.h>.
 
@@ -77,7 +77,7 @@ sizeof(union) = max(sizeof(members)).
 
 Concept Exact C Syntax Critical Behavior / Exam Note
 Void Pointer
-Deref
+Deref (Dereference)
 *(float *)vptr Direct *vptr is a compile error;
 typecast required
 Function

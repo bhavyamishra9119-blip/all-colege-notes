@@ -14,8 +14,8 @@
       <div class="pdf-roadmap-col-header">2. AGENT CORE (PERCEPT ➔ ACTION)</div>
       <div class="pdf-roadmap-items">
         <div class="roadmap-item">• Sensors (Cameras, Microphones, Network sockets, Keyboards)</div>
-        <div class="roadmap-item">• Agent Function <em>f</em>: <em>P</em>* → <em>A</em> mapping percept sequences to actions</div>
-        <div class="roadmap-item">• Actuators (Motors, Robotic arms, Display screens, API calls)</div>
+        <div class="roadmap-item">• Agent Function <em>f</em>: <em>P</em>* → <em>A</em> mapping percept sequences to actions (where <em>f</em> = agent function, <em>P</em>* = set of all possible percept sequences, and <em>A</em> = set of possible actions)</div>
+        <div class="roadmap-item">• Actuators (Motors, Robotic arms, Display screens, API — Application Programming Interface — calls)</div>
       </div>
     </div>
     <div class="pdf-roadmap-col col-emerald">
@@ -171,7 +171,7 @@ Human Expert
 | **P – Performance Measure** | Safety, passenger arrival speed, legal compliance, comfort | Correct diagnosis, minimal false negatives, patient recovery | Click-through rate, sales revenue, user retention |
 | **E – Environment** | City roadways, pedestrians, weather, traffic lights | Patient history, symptoms, lab tests, medical staff | Website browsing history, user cart, item catalog |
 | **A – Actuators** | Steering wheel, accelerator, brakes, headlights, turn signals | Screen display, prescription generation, test referral | Personalized carousel, email notifications, discounts |
-| **S – Sensors** | Cameras, Sonar, LiDAR, Radar, GPS, speedometer | Keyboard keyboard input, digital pathology images, vitals | User click stream, search query logs, purchase history |
+| **S – Sensors** | Cameras, Sonar, LiDAR, Radar, GPS (Global Positioning System), speedometer | Keyboard keyboard input, digital pathology images, vitals | User click stream, search query logs, purchase history |
 
 
 and (C) Expert Systems.
@@ -217,7 +217,7 @@ to a classifier (e.g., Decision Tree or SVM) trained on thousands of labeled pho
 - **3. Deep Learning:** Feed raw pixels directly into a Deep CNN; early layers automatically discover
 
 edges, middle layers discover ears/eyes, and deep layers recognize "Cat" with >98% accuracy.
-(A) Nested Subset Hierarchy (AI ⊃  ML ⊃  DL)
+(A) Nested Subset Hierarchy (AI ⊃  ML ⊃  DL, where ⊃ means "is a superset of")
 Artificial Intelligence (AI)
 Rules, Logic, Search, Expert Systems
 Machine Learning (ML)
@@ -266,8 +266,7 @@ Requires massive
 labeled/unlabeled datasets
 Hardware
 Dependency
-Standard CPU sufficient Standard CPU usually
-sufficient
+Standard CPU (Central Processing Unit) sufficient Standard CPU usually sufficient
 High-performance GPUs /
 TPUs required
 Training Time Minimal (coding rules
@@ -288,12 +287,12 @@ Unstructured data (Images,
 Audio, Video, Text)
 Typical
 Algorithms
-A* Search, Minimax,
+A* (A-star) Search, Minimax,
 Expert Rules
 Linear Regression, SVM,
 Random Forest, K-Means
-CNN, RNN/LSTM,
-Transformers (GPT)
+CNN, RNN/LSTM (Recurrent Neural Network / Long Short-Term Memory),
+Transformers (GPT — Generative Pre-trained Transformer)
 
 ### 5. Characteristics of Intelligent Systems
 
@@ -437,7 +436,7 @@ Formulate the complete **PEAS** (Performance measure, Environment, Actuators, Se
 **Step-by-Step Solution:**
 1. **P — Performance Measure:** Maximize weed/pest coverage accuracy, minimize chemical/pesticide waste, avoid crop damage, maximize battery efficiency, and ensure zero collisions.
 2. **E — Environment:** Open agricultural fields, crops, weeds, wind gusts, trees/power lines, variable sunlight, and changing terrain elevation.
-3. **A — Actuators:** Four brushless rotor motors (flight control), precision spray nozzles/pumps, gimbal stabilizer, and status LED/telemetry transmitter.
+3. **A — Actuators:** Four brushless rotor motors (flight control), precision spray nozzles/pumps, gimbal stabilizer, and status LED (Light-Emitting Diode)/telemetry transmitter.
 4. **S — Sensors:** Multispectral/RGB cameras, LiDAR/ultrasonic altitude sensors, GPS module, Inertial Measurement Unit (IMU), and wind-speed/tank-level sensors.
 
 <div class="example-answer-box">
@@ -475,8 +474,8 @@ Trace **Forward Chaining** to find the recommended action, and explain how **Bac
 <example level="hard" title="Hard: Selecting Between Rule-Based AI, Traditional ML, and Deep Learning">
 **Question:**
 A hospital wants to deploy three different software modules:
-- **Module A:** Automated drug-interaction checker based on $150$ strict FDA clinical rules that must provide exact legal audit explanations.
-- **Module B:** Patient readmission risk predictor using a tabular spreadsheet of $4{,}000$ patients and $18$ structured clinical features (age, blood pressure, BMI, etc.).
+- **Module A:** Automated drug-interaction checker based on $150$ strict FDA (Food and Drug Administration) clinical rules that must provide exact legal audit explanations.
+- **Module B:** Patient readmission risk predictor using a tabular spreadsheet of $4{,}000$ patients and $18$ structured clinical features (age, blood pressure, BMI — Body Mass Index, etc.).
 - **Module C:** Automated tumor segmentation from $500{,}000$ raw 3D MRI brain scans.
 
 Recommend the optimal paradigm (**Rule-Based AI**, **Traditional ML**, or **Deep Learning**) for each module and justify your choice using feature extraction, data volume, hardware, and interpretability criteria.

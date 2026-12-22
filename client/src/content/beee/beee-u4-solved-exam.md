@@ -84,7 +84,7 @@ Controllers (PLCs) replace bulky electromechanical relay racks.
 
 ### 1. Machine Safety Interlock Systems (AND + NOT Logic):
 
-- **Example:** A heavy hydraulic press or CNC cutter is allowed to start (M = 1) ONLY IF the
+- **Example:** A heavy hydraulic press or Computer Numerical Control (CNC) cutter is allowed to start (M = 1) ONLY IF the
 protective safety guard is closed (G = 1), the operator presses both two-hand start buttons
 (S = 1), AND the emergency-stop button is NOT pressed (E = 0 → E = 1).
 - **Boolean Logic:** M = G · S · E — instantly halts the machine if any single safety condition fails.
@@ -122,7 +122,7 @@ missed hazards.
 
 Guard Closed (G)
 Start Button (S)
-E-Stop Pressed (E)
+Emergency-Stop (E-Stop) Pressed (E)
 Over-Temp Fault (T)
 AND
 M = G·S·E'

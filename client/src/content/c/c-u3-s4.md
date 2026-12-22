@@ -90,7 +90,7 @@ recursion and a Stack Overflow crash!
 (e.g., return n * fact(n - 1);).
 How Memory Handles Recursion (The Call Stack): Every recursive call pushes a fresh Stack
 Frame (storing its own local variables and return address) onto the Stack during the Winding
-Phase, then pops frames in LIFO order to compute results during the Unwinding Phase.
+Phase, then pops frames in LIFO (Last-In, First-Out) order to compute results during the Unwinding Phase.
 - **Types of Recursion:** 
 - **Direct Recursion:** Function A() calls A() directly.
 - **Indirect Recursion:** Function A() calls B(), and B() calls A().
@@ -165,7 +165,7 @@ Memory Usage High — pushes new Stack Frame per call Low — O(1) fixed local v
 Execution Speed Slower (function-call overhead) Faster (no call-stack overhead)
 Failure Mode Stack Overflow crash if base case missing Infinite loop (program hangs, no
 crash)
-Best Used For Trees, Tower of Hanoi, DFS, Divide &
+Best Used For Trees, Tower of Hanoi, DFS (Depth-First Search), Divide &
 Conquer
 Simple linear counting, array loops
 
@@ -295,7 +295,7 @@ Min = 7, Max = 18
 <example level="medium" title="Medium: Recursive Power Function x^n & Sum of Digits">
 **Question:**
 Write two recursive C functions:
-1. `long power(int x, int n)` computing $x^n$ for `x = 2, n = 5`
+1. `long power(int x, int n)` computing $x^n$ (base $x$ raised to exponent $n$) for `x = 2, n = 5`
 2. `int sumDigits(int n)` computing the sum of digits for `n = 482`
 
 **Step-by-Step Solution:**
@@ -338,9 +338,9 @@ Sum of digits of 482 = 14
 Write a recursive C program to solve the **Tower of Hanoi** for `N = 3` disks (moving from peg `'A'` to `'C'` using auxiliary `'B'`), printing each move and verifying the total number of moves equals $2^N - 1 = 7$.
 
 **Step-by-Step Solution:**
-1. Base case: if `n == 1`, move disk 1 directly from `src` to `dst`.
+1. Base case: if `n == 1`, move disk 1 directly from `src` (source peg) to `dst` (destination peg).
 2. Recursive case:
-   - Move `n - 1` disks from `src` to `aux` (using `dst`).
+   - Move `n - 1` disks from `src` to `aux` (auxiliary/helper peg, using `dst`).
    - Move disk `n` from `src` to `dst`.
    - Move `n - 1` disks from `aux` to `dst` (using `src`).
 3. For $N = 3$, total moves = $2^3 - 1 = 7$.

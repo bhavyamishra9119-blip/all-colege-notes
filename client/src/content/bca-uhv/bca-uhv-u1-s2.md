@@ -58,7 +58,7 @@ To live in **continuous happiness and prosperity**, we must understand and culti
 
 | Level of Living | Scope & Focus | Key Goal Achieved |
 | :--- | :--- | :--- |
-| **1. Harmony in Individual (Human Being)** | Alignment within Self (`I`) + healthy Sanyam with Body | Inner peace, clarity, health & freedom from stress |
+| **1. Harmony in Individual (Human Being)** | Alignment within Self (`I`) + healthy `Sanyam` (self-regulation — the Self's responsibility to nurture, protect, and rightly utilize the Body) with Body | Inner peace, clarity, health & freedom from stress |
 | **2. Harmony in Family** | Relationships built on Justice, Trust (`Vishwas`), Respect (`Samman`) & Gratitude | Mutual Happiness (`Ubhay-Sukha`) & emotional security |
 | **3. Harmony in Society** | Extended family & institutions ensuring Education, Health, Justice, Production & Exchange | Fearlessness (`Abhay`), Prosperity & Undivided Society |
 | **4. Harmony in Nature & Existence** | Four orders of nature in recyclability & co-existence (`Sah-astitva`) in space | Sustainable Eco-balance & Mutual Fulfilment |

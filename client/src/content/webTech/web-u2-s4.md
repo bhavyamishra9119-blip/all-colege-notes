@@ -19,12 +19,12 @@ red, teal, navy, white, black
 ### 2. Hexadecimal
 
 (Hex)
-#RRGGBB (each pair
-00 to FF)
+#RRGGBB (Red-Green-Blue pairs, each
+00 to FF in base-16)
 #FF0000 (Red), #00FF00 (Green), #0000FF (Blue),
 #FFFFFF (White), #000000 (Black)
 
-### 3. RGB Decimal rgb(R, G, B) (each
+### 3. RGB Decimal rgb(R, G, B) (Red, Green, Blue, each
 
 0 to 255)
 rgb(255, 0, 0) (Red), rgb(0, 128, 128) (Teal)
@@ -103,7 +103,7 @@ by screen readers for visually impaired users, and indexed by Google Image Searc
 height="250" title="Main Block">
 Attribute of <img> Function / Description
 src File path or URL of the image (mandatory)
-alt Fallback description for broken links, accessibility & SEO (mandatory)
+alt Fallback description for broken links, accessibility & SEO (Search Engine Optimization) (mandatory)
 width & height Sets rendered dimensions in pixels (prevents page layout jump while loading)
 title Displays a popup hover tooltip when mouse rests over the image
 usemap Links the image to a client-side <map> for clickable hotspots (usemap="#map1")
@@ -115,10 +115,10 @@ vspace
 Classic HTML4 border thickness, left/right text wrapping &
 horizontal/vertical spacing
 Web Image Format Compression & Transparency Best Used For
-JPEG (.jpg) Lossy; No transparency; small size Real-world photographs & complex scenes
-PNG (.png) Lossless; Full alpha transparency Logos, UI screenshots, crisp diagrams
-GIF (.gif) Lossless (256 colors); Supports animation Simple looping animations & small icons
-SVG (.svg) Vector XML; Infinitely scalable Sharp icons, charts & responsive logos
+JPEG (.jpg — Joint Photographic Experts Group) Lossy; No transparency; small size Real-world photographs & complex scenes
+PNG (.png — Portable Network Graphics) Lossless; Full alpha transparency Logos, UI screenshots, crisp diagrams
+GIF (.gif — Graphics Interchange Format) Lossless (256 colors); Supports animation Simple looping animations & small icons
+SVG (.svg — Scalable Vector Graphics) Vector XML (eXtensible Markup Language); Infinitely scalable Sharp icons, charts & responsive logos
 
 ### 11. Image Mapping
 
@@ -132,8 +132,8 @@ clicking states on a map of India, or clicking organs on a human anatomy diagram
 Client-Side Image Map (Standard — Uses <map> + <area>): Processed instantly inside
 the user’s browser using usemap="#mapname"; works offline, shows link preview on hover, and
 requires zero server load.
-Server-Side Image Map (Legacy — Uses ismap): Sends raw (x, y) click coordinates
-over the network to a server script (map.cgi?120,45); slow and rarely used today.
+Server-Side Image Map (Legacy — Uses ismap): Sends raw (x, y) click coordinates (horizontal distance $x$ from left, vertical distance $y$ from top)
+over the network to a server script (map.cgi (Common Gateway Interface)?120,45); slow and rarely used today.
 
 ### 11.2 How to Build a Client-Side Image Map (3-Step Formula)
 
@@ -148,16 +148,16 @@ name="deskmap"> ... </map>.
 
 ### 3. Step 3 — Add Clickable <area> Hotspots: Each empty <area> tag defines one hotspot using
 
-shape, coords (pixel coordinates measured from top-left 0,0), href, and alt!
+shape, coords (pixel coordinates measured from top-left 0,0 along rightward +X and downward +Y axes), href, and alt!
 (0,0) +X
 +Y
-(x1, y1)
-(x2, y2)
+(x1, y1) top-left corner
+(x2, y2) bottom-right corner
 shape="rect"
 coords="x1,y1,x2,y2"
-r
+r (radius)
 shape="circle"
-coords="cx,cy,r"
+coords="cx,cy,r" (center cx,cy and radius r)
 shape="poly"
 (x1,y1, x2,y2, ...)
 Any irregular polygon
@@ -219,7 +219,7 @@ Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 1. Express pure **Red** and **White** in both **Hexadecimal (`#RRGGBB`)** and **RGB (`rgb(R, G, B)`)** formats.
 2. Choose the best image format (**JPEG**, **PNG**, or **SVG**) for:
    - (a) A campus photograph
-   - (b) A transparent university logo that must scale crisply on 4K displays
+   - (b) A transparent university logo that must scale crisply on 4K (Ultra-High-Definition, ~4000-pixel wide) displays
 
 **Step-by-Step Solution:**
 1. **Color Representations:**
@@ -239,7 +239,7 @@ Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 Write valid semantic HTML for a 3-row, 3-column semester schedule table where:
 - Row 1 header has columns `Day`, `9:00 AM`, `10:00 AM`.
 - Row 2 (`Monday`) has `Web Tech` spanning **2 columns** (`colspan="2"`).
-- Row 3 (`Tuesday`) has `DBMS` at `9:00 AM` and `Lab` at `10:00 AM`.
+- Row 3 (`Tuesday`) has `DBMS` (Database Management System) at `9:00 AM` and `Lab` at `10:00 AM`.
 
 **Step-by-Step Solution:**
 ```html
@@ -273,7 +273,7 @@ Write valid semantic HTML for a 3-row, 3-column semester schedule table where:
 
 <example level="hard" title="Hard: Designing a Client-Side Image Map & Modern Semantic Page Layout">
 **Question:**
-1. Write a client-side image map for `campus.jpg` ($600 \times 400$ px) with two clickable hotspots:
+1. Write a client-side image map for `campus.jpg` ($600 \times 400$ px (pixels)) with two clickable hotspots:
    - A **rectangular** library region from $(20, 30)$ to $(220, 180)$ linking to `library.html`.
    - A **circular** auditorium centered at $(450, 200)$ with radius $60$ px linking to `audi.html`.
 2. Rewrite a legacy `<table>`-based 2-column layout into modern semantic HTML5 (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`) with CSS Flexbox.

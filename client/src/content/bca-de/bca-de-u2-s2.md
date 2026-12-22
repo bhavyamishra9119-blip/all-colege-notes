@@ -4,10 +4,10 @@
 ---
 
 ## 1. Minterms, Maxterms, SOP & POS Canonical Forms
-- **Minterm ($m_i$):** A product (**AND**) term containing **every variable** (normal for `1`, complemented for `0`). Outputs `1` on **exactly one row** (`∑m(...)` = **Canonical SOP**).
-- **Maxterm ($M_i$):** A sum (**OR**) term containing **every variable** (normal for `0`, complemented for `1`). Outputs `0` on **exactly one row** (`∏M(...)` = **Canonical POS**).
+- **Minterm ($m_i$) & Canonical SOP (Sum of Products):** A product (**AND**) term at truth-table row index $i$ containing **every variable** (normal for `1`, complemented for `0`). Outputs `1` on **exactly one row** ($\sum m(\dots)$ = OR/sum of listed minterm indices where output is `1`).
+- **Maxterm ($M_i$) & Canonical POS (Product of Sums):** A sum (**OR**) term at row index $i$ containing **every variable** (normal for `0`, complemented for `1`). Outputs `0` on **exactly one row** ($\prod M(\dots)$ = AND/product of listed maxterm indices where output is `0`).
 - **Complement Bridge:** $\overline{m_i} = M_i$. Switching between Canonical SOP and POS uses the **missing indices**!
-  - Example (3 vars): If $F(A, B, C) = \sum m(1, 3, 5, 7)$, then POS is $F = \prod M(0, 2, 4, 6)$.
+  - Example (3 vars, where $F(A, B, C)$ = Boolean output function): If $F(A, B, C) = \sum m(1, 3, 5, 7)$, then POS is $F = \prod M(0, 2, 4, 6)$.
 
 | Row $i$ | $A$ | $B$ | $C$ | Minterm ($m_i$ — look for `1`) | Maxterm ($M_i$ — look for `0`) |
 | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -61,7 +61,7 @@
   </div>
 </div>
 
-- **SOP K-Map Steps:** Plot `1`s for minterms and `d` (`×`) for Don't Cares $\to$ loop largest power-of-2 groups covering every `1` (never build a loop containing *only* Don't Cares!) $\to$ write variables that remain constant across each loop (`1 = A`, `0 = A'`).
+- **SOP K-Map Steps:** Plot `1`s for minterms and `d` (`×`) for **Don't Cares** (input combinations that never occur or whose output does not matter, treatable as `0` or `1` to form larger loops) $\to$ loop largest power-of-2 groups covering every `1` (never build a loop containing *only* Don't Cares!) $\to$ write variables that remain constant across each loop (`1 = A`, `0 = A'`). Note: K-Map axes use **Gray Code** (`00, 01, 11, 10`), where adjacent cells differ by only 1 bit.
 - **POS K-Map Steps:** Plot **`0`s** for maxterms (`∏M`) and `d` for Don't Cares $\to$ loop largest groups of `0`s $\to$ write sum terms inverted (`0 = A`, `1 = A'`).
 
 ---
@@ -84,7 +84,7 @@ Convert $F(A, B, C) = A + \overline{B}C$ into **(a) Canonical SOP ($\sum m$)** a
 
 <example level="medium" title="Medium: 4-Variable K-Map Simplification (Wrap-Around Quad + Pair)">
 **Question:**
-Minimize $F(A, B, C, D) = \sum m(0, 2, 5, 7, 8, 10, 13, 15)$ using a 4-variable K-Map.
+Minimize 4-input function $F(A, B, C, D) = \sum m(0, 2, 5, 7, 8, 10, 13, 15)$ (adding 4th variable $D$) using a 4-variable K-Map.
 
 **Step-by-Step Solution:**
 1. **Four Corner / Edge Wrap Quad (`m0, m2, m8, m10`):**
@@ -98,7 +98,7 @@ Minimize $F(A, B, C, D) = \sum m(0, 2, 5, 7, 8, 10, 13, 15)$ using a 4-variable 
 
 <example level="hard" title="Hard: 4-Variable K-Map with Don't Care Conditions">
 **Question:**
-Simplify $F(A, B, C, D) = \sum m(1, 3, 7, 11, 15) + \sum d(0, 2, 5)$ into minimum SOP expression.
+Simplify $F(A, B, C, D) = \sum m(1, 3, 7, 11, 15) + \sum d(0, 2, 5)$ (where $\sum d(\dots)$ lists Don't Care indices) into minimum SOP expression.
 
 **Step-by-Step Solution:**
 1. **Place `1`s at `1, 3, 7, 11, 15` and `×` (Don't Cares) at `0, 2, 5`.**

@@ -63,7 +63,7 @@ Fundamentals of
 world problems (e.g., Chess has ~10120 states!).
 - **Heuristic Function h(n):** A domain-specific educated guess (rule of thumb) estimating the
 minimum remaining cost from current node n to the Goal (with h(Goal) = 0).
-- **Example 1 (GPS Map):** Straight-line (Euclidean) air distance from City n to Destination.
+- **Example 1 (GPS — Global Positioning System — Map):** Straight-line (Euclidean) air distance from City n to Destination.
 - **Example 2 (8-Puzzle):** Number of misplaced tiles, or sum of Manhattan distances of tiles from
 goal slots.
 Admissible Heuristic (Golden Optimality Rule): A heuristic h(n) is admissible if it NEVER
@@ -74,7 +74,7 @@ overestimates the true remaining cost h*(n): 0 ≤ h(n) ≤ h*(n) (always optimi
 
 ### 1. Greedy Best-First Search
 
-- **Evaluation Function:** f(n) = h(n) — always expands whichever frontier node appears closest to
+- **Evaluation Function $f(n)$ (node priority score):** f(n) = h(n) — always expands whichever frontier node appears closest to
 the goal right now, completely ignoring how far it already traveled!
 - **Pros & Cons:** Very fast in practice, but NOT optimal and can get stuck in loops (incomplete in
 tree search).
@@ -92,7 +92,7 @@ h(n) is admissible (and consistent for graph search)!
 ### 3. Hill Climbing Search (Local Heuristic Search)
 
 - **Core Idea:** Continuously moves from the current state to whichever immediate neighbor improves
-the heuristic score most — uses tiny O(1) memory (never keeps a search tree!).
+the heuristic score most — uses tiny O(1) (constant) memory (never keeps a search tree!).
 Three Classic Drawbacks (Must Know for Exams!):
 
 - **1. Local Maxima:** Gets stuck on a small peak lower than the true Global Maximum.

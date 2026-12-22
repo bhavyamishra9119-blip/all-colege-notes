@@ -3,6 +3,7 @@
 A **Stack** is a linear, restricted list in which additions (push) and deletions (pop) take place exclusively at a single designated end called the **Top**. It strictly enforces **LIFO (Last-In, First-Out)** order.
 
 ### 2. Primitive Operations on Array-Based Stack
+Here `MAX` is the fixed array capacity, `top` is the index of the current topmost element (`-1` when empty), and `val` is the value to push.
 ```c
 #define MAX 100
 int stack[MAX], top = -1;
@@ -27,7 +28,7 @@ int pop() {
 
 int peek() {
     if (top == -1) return -1;
-    return stack[top]; // O(1) query without removal
+    return stack[top]; // O(1) (constant-time, where O denotes Big-O asymptotic upper bound) query without removal
 }
 ```
 

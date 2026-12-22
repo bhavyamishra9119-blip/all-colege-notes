@@ -10,7 +10,7 @@ Vector (Math-based) — stays razor-sharp
 at any zoom
 How It Is Drawn Drawn imperatively via JavaScript API Declared with XML tags (<rect>,
 <circle>, <path>)
-DOM & Events Single pixel bitmap (no individual
+DOM (Document Object Model) & Events Single pixel bitmap (no individual
 shape events)
 Every shape is a DOM node supporting
 click/hover events
@@ -133,9 +133,9 @@ type="date" / time /
 month
 Native calendar / clock
 picker
-Prevents ambiguous date formats (DD/MM vs.
-MM/DD)
-type="color" Interactive OS color
+Prevents ambiguous date formats (DD/MM (Day/Month) vs.
+MM/DD (Month/Day))
+type="color" Interactive OS (Operating System) color
 picker
 Returns standard hex color string (e.g.,
 #c2410c)
@@ -226,7 +226,7 @@ autofocus>
 (fillRect, lineTo, arc, fillText) to compute pixel coordinates mathematically and draw
 Bar, Line, or Pie charts from scratch — ideal for exams and live sensor plots.
 
-### 2. Native HTML5 SVG Charts (Scalable Vector Drawing): Uses declarative XML tags (<rect>
+### 2. Native HTML5 SVG Charts (Scalable Vector Drawing): Uses declarative XML (eXtensible Markup Language) tags (<rect>
 
 for bars, <polyline> for trend lines, <path> for pie wedges); stays razor-sharp at any zoom
 level and supports mouse hover events on individual bars.
@@ -276,7 +276,7 @@ function loadData() {
 **Question:**
 1. Should you use **HTML5 Canvas** or **SVG** for:
    - (a) A company logo that must stay razor-sharp on 4K screens and support hover CSS effects
-   - (b) A 2D particle game rendering $10,000$ moving dots at 60 FPS
+   - (b) A 2D particle game rendering $10,000$ moving dots at 60 FPS (Frames Per Second)
 2. Why does `localStorage.setItem('user', { name: 'Riya' })` fail to store the object's properties?
 
 **Step-by-Step Solution:**

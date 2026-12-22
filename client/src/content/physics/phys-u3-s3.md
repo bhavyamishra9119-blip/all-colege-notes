@@ -12,7 +12,7 @@ $$i\hbar \frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\p
 
 ### 2. 1D Time-Independent Schrödinger Equation (TISE)
 
-Using separation of variables $\psi(x,t) = \phi(x) e^{-iEt/\hbar}$:
+Using separation of variables $\psi(x,t) = \phi(x) e^{-iEt/\hbar}$ (where $\phi(x)$ is the purely spatial, time-independent wave function):
 $$i\hbar \left(-\frac{iE}{\hbar}\right) \phi e^{-iEt/\hbar} = \left[ -\frac{\hbar^2}{2m}\frac{d^2\phi}{dx^2} + V(x)\phi \right] e^{-iEt/\hbar}$$
 $$\frac{d^2\phi}{dx^2} + \frac{2m}{\hbar^2}[E - V(x)]\phi = 0$$
 
@@ -40,9 +40,9 @@ A particle of mass $m$ and total energy $E$ moves in a 1D region of constant pot
 **Step-by-Step Solution:**
 1. Substitute $V(x) = V_0$ into the 1D TISE:
    $$\frac{d^2\phi}{dx^2} + \frac{2m}{\hbar^2}(E - V_0)\phi = 0$$
-2. Define the real positive constant $k = \frac{\sqrt{2m(E - V_0)}}{\hbar}$ so the ODE becomes:
+2. Define the real positive constant $k = \frac{\sqrt{2m(E - V_0)}}{\hbar}$ so the ordinary differential equation (ODE) becomes:
    $$\frac{d^2\phi}{dx^2} + k^2\phi = 0$$
-3. The general solution is a linear combination of complex exponentials (representing counter-propagating waves):
+3. The general solution is a linear combination of complex exponentials (representing counter-propagating waves, with arbitrary constants $A, B$ or $C, D$):
    $$\phi(x) = A e^{ikx} + B e^{-ikx}$$
    (or equivalently $C\sin(kx) + D\cos(kx)$).
 

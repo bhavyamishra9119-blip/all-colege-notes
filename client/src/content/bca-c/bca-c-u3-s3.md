@@ -26,7 +26,7 @@
 
 ## 2. File Inclusion (`#include`) & Macro Definitions (`#define`)
 1. **File Inclusion:**
-   - **`#include <filename.h>`** (Angle Brackets): Searches **system standard include directories** first (used for `<stdio.h>`, `<stdlib.h>`, `<math.h>`).
+   - **`#include <filename.h>`** (Angle Brackets): Searches **system standard include directories** first (used for `<stdio.h>` Standard Input/Output, `<stdlib.h>` Standard Library, `<math.h>` Standard Mathematics).
    - **`#include "filename.h"`** (Double Quotes): Searches the **current project directory** first, then falls back to system directories (used for custom project headers `"mymath.h"`).
 2. **Simple (Object-Like) Macro Definition:**
    - Syntax: `#define MACRO_NAME replacement_text`

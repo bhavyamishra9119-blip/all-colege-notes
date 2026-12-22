@@ -66,7 +66,7 @@ with a function containing itself!).
 
 Core Rule (Resolution Inference Rule): Given two disjunction clauses containing
 complementary literals (P and ¬P), cancel them out and merge the rest:
-(A ∨  P) and (¬P ∨  B)  ⊢   (A ∨  B).
+(A ∨  P) and (¬P ∨  B)  ⊢ (derives)  (A ∨  B).
 If two unit clauses cancel completely (P and ¬P), they yield the Empty Clause (□ =
 Contradiction / FALSE)!
 5-Step Resolution Refutation Algorithm (Proof by Contradiction):
@@ -90,7 +90,7 @@ produce a new clause.
 PROVED TRUE!
 Resolution Refutation Steps
 
-### 1. Convert KB Rules to CNF
+### 1. Convert KB (Knowledge Base) Rules to CNF
 
 
 ### 2. Add Negated Goal (¬Goal)
@@ -102,9 +102,9 @@ Resolution Refutation Steps
 ### 4. Empty Clause (□) ⇒  PROVED
 
 - **Worked Proof:** Prove Mortal(Socrates)
-- **C1:** ¬Human(x) ∨  Mortal(x) ¬Goal: ¬Mortal(Socrates)
+- **Clause C1:** ¬Human(x) ∨  Mortal(x) ¬Goal: ¬Mortal(Socrates)
 {x/Socrates}
-- **C3:** ¬Human(Socrates)C2: Human(S)
+- **Clause C3:** ¬Human(Socrates) Clause C2: Human(S)
 □ Contradiction ⇒  Proved!
 Fundamentals of
 
@@ -131,12 +131,12 @@ The 4 Essential Components of Every Production System:
 1. 1. Global Database (Working Memory): Holds the current state of the problem and active
 facts (updated dynamically whenever a rule fires).
 2. 2. Set of Production Rules (Rule Base): Collection of condition–action pairs (IF Condition
-(LHS) THEN Action (RHS)).
+(LHS — Left-Hand Side) THEN Action (RHS — Right-Hand Side)).
 3. 3. Control Strategy (Inference Engine): Decides which matching rule to apply next when
 multiple rules trigger simultaneously (Conflict Resolution — e.g., specificity, recency, priority)
 and stops when the goal is achieved.
 - **4. 4. Rule Applier:** Executes the winning rule’s action to modify Working Memory.
-Classic Example (Water Jug Problem): State = (x, y) for 4-L & 3-L jugs; Rule 1: IF (x < 4)
+Classic Example (Water Jug Problem): State = (x, y) for 4-L (4-liter) & 3-L jugs (where x and y are the water volumes in the 4-L and 3-L jugs); Rule 1: IF (x < 4)
 - **THEN (4, y) (fill 4-L jug); Rule 2:** IF (x + y ≥ 4 AND y > 0) THEN (4, y − (4 − x)) (pour
 from 3-L into 4-L until full).
 
@@ -289,7 +289,7 @@ Prove **Happy(Aman)** using **Resolution Refutation** (convert to CNF, negate th
 
 **Step-by-Step Solution:**
 1. **Convert KB to Conjunctive Normal Form (CNF):**
-   - Clause C1 (from 1, using $A \land B \rightarrow C \equiv \neg A \lor \neg B \lor C$):
+   - Clause C1 (from 1, using $A \land B \rightarrow C \equiv \neg A \lor \neg B \lor C$, where $\equiv$ denotes logical equivalence):
      $$\neg \text{Student}(x) \lor \neg \text{StudiesHard}(x) \lor \text{Passes}(x)$$
    - Clause C2 (from 2):
      $$\neg \text{Passes}(y) \lor \text{Happy}(y)$$

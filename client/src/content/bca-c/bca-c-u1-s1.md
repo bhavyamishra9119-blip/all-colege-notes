@@ -5,7 +5,7 @@
 
 ## 1. Understanding the Problem & Structured Solution Planning
 - Before writing a single line of C code, every computational problem follows a disciplined **5-Stage Structured Planning Cycle**:
-  1. **Problem Definition (Input–Process–Output Analysis):** Identify exact **Inputs** (given values), **Constraints** (valid ranges, edge cases), **Processing Steps**, and expected **Outputs**.
+  1. **Problem Definition (Input–Process–Output / IPO Analysis):** Identify exact **Inputs** (given values), **Constraints** (valid ranges, edge cases), **Processing Steps**, and expected **Outputs**.
   2. **Algorithm Design:** Step-by-step finite English procedure to solve the problem.
   3. **Flowchart / Pseudocode Representation:** Visual or structured logic map to verify control paths before coding.
   4. **Coding & Desk-Checking (Dry Run):** Translating logic into C and tracing variable values by hand on sample inputs.
@@ -26,7 +26,7 @@
 | Representation | Style | Best Used For | Key Advantage |
 | :--- | :--- | :--- | :--- |
 | **Algorithm** | Numbered English steps | Formal exam specification | Clear, ordered step-by-step logic |
-| **Flowchart** | Standard ANSI/ISO geometric boxes | Teaching, branching & loop visualization | Instant visual trace of control flow |
+| **Flowchart** | Standard ANSI (American National Standards Institute) / ISO (International Organization for Standardization) geometric boxes | Teaching, branching & loop visualization | Instant visual trace of control flow |
 | **Pseudocode** | Structured programming-like text | Medium/large algorithms before coding | Directly translates 1-to-1 into C code |
 
 ---
@@ -73,7 +73,7 @@
   1. **Syntax Errors:** Violation of C grammar rules (missing `;`, undeclared variable) — caught at **compile time**.
   2. **Logical Errors:** Program compiles and runs cleanly, but gives the wrong output (e.g., using `+` instead of `*`, or `i <= n` off-by-one bug) — caught via **dry-run trace tables** and debugging.
   3. **Runtime Errors:** Crashes during execution (division by zero, array out-of-bounds, invalid pointer dereference).
-- **Key Debugging Techniques:** Dry-run desk trace tables, strategic `printf()` watchpoints, binary-search commenting (isolating failing blocks), and boundary-value testing ($n=0$, negative numbers, max size).
+- **Key Debugging Techniques:** Dry-run desk trace tables, strategic `printf()` watchpoints, binary-search commenting (isolating failing blocks), and boundary-value testing (e.g., input size $n=0$, negative numbers, max size).
 
 ---
 
@@ -113,13 +113,13 @@ END
 
 <example level="medium" title="Medium: Dry-Run Trace Table for Factorial Debugging">
 **Question:**
-A student writes pseudocode to compute $N!$ for $N = 4$:
+A student writes pseudocode to compute the factorial $N!$ ($N \times (N-1) \times \dots \times 1$) for positive integer $N = 4$:
 `fact = 0; FOR i = 1 TO N DO fact = fact * i`. Identify the bug using a dry-run trace table and fix it.
 
 **Step-by-Step Solution:**
 1. **Buggy Trace:** Since `fact` starts at `0`, every multiplication `0 * 1`, `0 * 2`, `0 * 3`, `0 * 4` yields **`0`**.
 2. **Fix:** Initialize multiplicative accumulator `fact = 1` before the loop.
-3. **Corrected Trace for $N = 4$:**
+3. **Corrected Trace for $N = 4$ (using loop counter $i$):**
    - $i=1$: `fact = 1 * 1 = 1`
    - $i=2$: `fact = 1 * 2 = 2`
    - $i=3$: `fact = 2 * 3 = 6`
@@ -132,7 +132,7 @@ A student writes pseudocode to compute $N!$ for $N = 4$:
 
 <example level="hard" title="Hard: Structured Solution Plan &amp; C Implementation for Prime Check">
 **Question:**
-Design a complete structured plan (IPO analysis, pseudocode, boundary tests) and C code to check whether an integer $N$ is prime in $O(\sqrt{N})$ steps.
+Design a complete structured plan (IPO analysis, pseudocode, boundary tests) and C code to check whether an integer $N$ is prime in $O(\sqrt{N})$ steps (Big-O time complexity, meaning at most proportional to $\sqrt{N}$ operations).
 
 **Step-by-Step Solution:**
 1. **IPO Analysis:** Input integer $N$; Handle boundary $N \le 1$ (Not Prime); Test divisors $i = 2$ up to $\sqrt{N}$ ($i \times i \le N$).

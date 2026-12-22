@@ -14,18 +14,18 @@
       <div class="pdf-roadmap-col-header">2. MACHINE LEARNING (1980s)</div>
       <div class="pdf-roadmap-items">
         <div class="roadmap-item">• Subset of AI: Algorithms that learn predictive rules directly from data</div>
-        <div class="roadmap-item">• Supervised, Unsupervised &amp; Reinforcement Learning (Decision Trees, SVM, Regression)</div>
+        <div class="roadmap-item">• Supervised, Unsupervised &amp; Reinforcement Learning (Decision Trees, SVM — Support Vector Machine, Regression)</div>
       </div>
     </div>
     <div class="pdf-roadmap-col col-maroon">
       <div class="pdf-roadmap-col-header">3. DEEP LEARNING (2010s)</div>
       <div class="pdf-roadmap-items">
         <div class="roadmap-item">• Subset of ML: Multi-layered Artificial Neural Networks with backpropagation</div>
-        <div class="roadmap-item">• Automatic hierarchical feature learning from raw data (CNNs, Transformers, LLMs)</div>
+        <div class="roadmap-item">• Automatic hierarchical feature learning from raw data (CNNs — Convolutional Neural Networks, Transformers, LLMs — Large Language Models)</div>
       </div>
     </div>
   </div>
-  <div class="pdf-figure-caption">Figure 1.1: Nested Taxonomy: Deep Learning ⊂ Machine Learning ⊂ Artificial Intelligence</div>
+  <div class="pdf-figure-caption">Figure 1.1: Nested Taxonomy: Deep Learning $\subset$ Machine Learning $\subset$ Artificial Intelligence (where $\subset$ denotes "is a subset of")</div>
 </div>
 
 B.TECH • FUNDAMENTALS OF ARTIFICIAL INTELLIGENCE & MACHINE LEARNING (AIML) •
@@ -40,17 +40,17 @@ Cities) • Use Cases (Virtual Assistants, Autonomous Systems, Chatbots)
 
 • Definition & Turing Test
 • Evolution (1950–Present)
-- **• Capability:** ANI / AGI / ASI
+- **• Capability:** ANI (Artificial Narrow Intelligence) / AGI (Artificial General Intelligence) / ASI (Artificial Super Intelligence)
 - **• Functionality:** 4 Types
 • AI vs. ML vs. Deep Learning
 
 ### 2. Key Domains & Agents
 
-• Natural Language Processing
+• Natural Language Processing (NLP)
 • Computer Vision (CV)
-• Expert Systems (KB + IE)
+• Expert Systems (KB — Knowledge Base + IE — Inference Engine)
 • Intelligent Characteristics
-• Agent Model & PEAS
+• Agent Model & PEAS (Performance measure, Environment, Actuators, Sensors)
 
 ### 3. Applications & Use Cases
 
@@ -108,8 +108,8 @@ Cities) • Use Cases (Virtual Assistants, Autonomous Systems, Chatbots)
 
 | Comparison Parameter | Human Intelligence | Artificial Intelligence |
 | :--- | :--- | :--- |
-| **Information Processing Substrate** | Biological neurons ($10^{11}$ neurons, $10^{14}$ synapses)| Digital silicon microprocessors (Transistors, GPUs, TPUs) |
-| **Processing Speed** | Slow electrochemical nerve conduction ($\approx 100\text{ m/s}$)| High-frequency optical/silicon speed ($3 \times 10^8\text{ m/s}$, GHz clocks) |
+| **Information Processing Substrate** | Biological neurons ($10^{11}$ neurons, $10^{14}$ synapses)| Digital silicon microprocessors (Transistors, GPUs — Graphics Processing Units, TPUs — Tensor Processing Units) |
+| **Processing Speed** | Slow electrochemical nerve conduction ($\approx 100\text{ m/s}$, where $\approx$ means approximately and $\text{m/s}$ is meters per second)| High-frequency optical/silicon speed ($3 \times 10^8\text{ m/s}$, GHz — gigahertz — clocks) |
 | **Generalization & Commonsense** | High commonsense, intuitive leaps, emotional context | Brittle; struggles with general out-of-distribution reasoning |
 | **Fatigue & Degradation** | Prone to fatigue, stress, emotional bias, forgetfulness | Operates $24/7/365$ with zero fatigue and perfect repeatability |
 | **Scalability & Replication** | Cannot clone biological minds across machines | Near-instant model weights replication and distributed scaling |
@@ -191,7 +191,7 @@ Learning", 1959), and Joseph Weizenbaum's ELIZA (1966, first chatbot).
 - **1974–1980 — First AI Winter:** Severe funding cuts occurred because early computers lacked
 memory/speed and rule-based systems failed on real-world combinatorial explosion.
 - **1980–1987 — Boom of Expert Systems:** Commercial success of rule-based Expert Systems
-such as MYCIN (blood infection diagnosis) and XCON (DEC computer configuration), followed by
+such as MYCIN (blood infection diagnosis) and XCON (DEC — Digital Equipment Corporation — computer configuration), followed by
 the Second AI Winter (1987–1993) as hand-coded rule bases proved brittle and costly to
 maintain.
 1997–2011 — Statistical ML & Landmark Victories: Shift from hand-coded rules to data-driven
@@ -202,7 +202,7 @@ Watson (2011) won Jeopardy! using NLP.
 2012–Present — Deep Learning & Generative AI Era: Driven by GPUs and Big Data, AlexNet
 (2012) revolutionized Computer Vision; DeepMind AlphaGo (2016) defeated Go champion Lee
 Sedol; the Transformer architecture (2017) enabled modern Large Language Models (LLMs)
-and multimodal Generative AI.
+and multimodal Generative AI (GenAI).
 Evolution of Artificial Intelligence: Symbolic Rules → Statistical ML → Deep & Generative AI
 1950
 Turing Test
@@ -356,7 +356,7 @@ Five Standard Stages of the NLP Pipeline:
 lowercases text, removes punctuation/stop words (the, is), and reduces words to root form via
 Stemming or Lemmatization (e.g., "running" → "run").
 
-### 2. Syntactic Analysis (Parsing & POS Tagging): Assigns Parts of Speech (Noun, Verb,
+### 2. Syntactic Analysis (Parsing & POS — Parts of Speech — Tagging): Assigns Parts of Speech (Noun, Verb,
 
 Adjective) and checks grammatical structure via a parse tree (rejects invalid grammar like
 "School goes to boy").
@@ -388,13 +388,13 @@ effectively giving computers "eyes" and visual understanding.
 - **matrix of pixels:** 
 - **Grayscale Image:** 2D matrix of intensity values ranging from 0 (pure black) to 255 (pure
 white).
-- **Color (RGB) Image:** 3D matrix consisting of three stacked 2D channels—Red (R), Green (G),
+- **Color (RGB — Red, Green, Blue) Image:** 3D matrix consisting of three stacked 2D channels—Red (R), Green (G),
 and Blue (B)—each pixel represented as a triplet (R, G, B).
 Five-Stage Computer Vision Pipeline:
 
-- **1. Image Acquisition:** Capturing raw frames using cameras, medical scanners (MRI/X-ray),
+- **1. Image Acquisition:** Capturing raw frames using cameras, medical scanners (MRI — Magnetic Resonance Imaging / X-ray),
 
-drones, or LiDAR sensors.
+drones, or LiDAR (Light Detection and Ranging) sensors.
 
 - **2. Pre-processing:** Noise filtering, resizing, brightness/contrast normalization, and grayscale
 
@@ -457,7 +457,7 @@ Trace the **five stages of the NLP pipeline** (Lexical, Syntactic, Semantic, Dis
    - Split into tokens: `["Riya", "ordered", "a", "laptop", "online", "Can", "you", "track", "it", "for", "her"]`.
    - Remove stop words (`a`, `for`) and lemmatize verbs: `"ordered"` $\rightarrow$ `"order"`.
 2. **Syntactic Analysis (POS Tagging & Parsing):**
-   - Assign Parts of Speech: `Riya (NNP)`, `ordered (VBD)`, `laptop (NN)`, `track (VB)`, `it (PRP)`.
+   - Assign Parts of Speech: `Riya (NNP — proper noun)`, `ordered (VBD — past-tense verb)`, `laptop (NN — singular noun)`, `track (VB — base verb)`, `it (PRP — personal pronoun)`.
    - Build parse trees confirming both sentences follow valid English Subject–Verb–Object / Auxiliary–Subject–Verb grammar.
 3. **Semantic Analysis:**
    - Extract literal meaning: `order(agent=Riya, object=laptop, channel=online)` and `track(agent=you, object=it, beneficiary=her)`. Verify logical compatibility (a laptop can be ordered and tracked).
@@ -479,7 +479,7 @@ Trace the **five stages of the NLP pipeline** (Lexical, Syntactic, Semantic, Dis
 **Step-by-Step Solution:**
 1. **Part (a) — RGB 3D Matrix Size:**
    - Total spatial pixels $= 1920 \times 1080 = 2{,}073{,}600\text{ pixels}$.
-   - An RGB image has $3$ channels (Red, Green, Blue), so total numerical entries in the 3D matrix:
+   - An RGB image has $3$ channels (Red, Green, Blue), so total numerical entries $N_{\text{values}}$ in the 3D matrix:
      $$N_{\text{values}} = 2{,}073{,}600 \times 3 = 6{,}220{,}800\text{ values}$$
    - Since each 8-bit value occupies $1\text{ byte}$, uncompressed size $= 6{,}220{,}800\text{ bytes}$.
    - Convert to Megabytes:

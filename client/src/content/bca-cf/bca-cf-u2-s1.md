@@ -4,15 +4,15 @@
 ---
 
 ## 1. Role of Input Devices & Keyboards
-- **Input Devices** translate physical user actions (key presses, hand motion, touch pressure, voice waves, or 3D gestures) into **binary digital signals** the CPU can process.
+- **Input Devices** translate physical user actions (key presses, hand motion, touch pressure, voice waves, or 3D gestures) into **binary digital signals** the **CPU (Central Processing Unit)** can process.
 
 ### Keyboard Architecture
-- Standard **QWERTY** layout typically includes **104–108 keys** grouped into five functional zones:
+- Standard **QWERTY** (named after the top-left six letter keys) layout typically includes **104–108 keys** grouped into five functional zones:
   1. **Alphanumeric Keys:** Letters (`A–Z`), digits (`0–9`), punctuation.
-  2. **Modifier Keys:** `Ctrl`, `Alt`, `Shift`, `Windows/Cmd` (used in shortcuts like `Ctrl+S`).
-  3. **Function Keys:** `F1` (Help) to `F12` (Save As in MS Office).
+  2. **Modifier Keys:** `Ctrl` (Control), `Alt` (Alternate), `Shift`, `Windows/Cmd` (Command) — used in shortcuts like `Ctrl+S`.
+  3. **Function Keys:** `F1` (Help) to `F12` (Save As in **MS [Microsoft] Office**).
   4. **Navigation Keys:** Arrow keys, `Home`, `End`, `Page Up`, `Page Down`, `Insert`, `Delete`.
-  5. **Numeric Keypad:** Calculator-style layout + status LEDs (`Num Lock`, `Caps Lock`, `Scroll Lock`).
+  5. **Numeric Keypad:** Calculator-style layout + status **LEDs (Light-Emitting Diodes)** (`Num Lock`, `Caps Lock`, `Scroll Lock`).
 - **Switch Technologies:** **Membrane keyboards** (quiet, budget-friendly) vs. **Mechanical keyboards** (individual spring switches, tactile feedback, long lifespan).
 
 <div class="visual-enrichment-card">
@@ -58,25 +58,25 @@
 
 | Input Device | Operating Principle | Key Advantages & Common Applications |
 | :--- | :--- | :--- |
-| **Mouse** | Mechanical ball (legacy) or **Optical LED / Laser CMOS sensor** tracks $(\Delta x, \Delta y)$ movement | Left/Right click + scroll wheel; ergonomic standard for desktop GUIs |
-| **Trackball** | **Inverted stationary mouse** — user rotates an exposed ball directly with thumb/fingers | Saves desk space; zero wrist travel; used in CAD stations, air-traffic consoles |
-| **Joystick** | Pivoted vertical lever sending continuous $X$-$Y$ tilt voltages/angles + fire buttons | Smooth multi-directional flight simulators, gaming, industrial crane/wheelchair control |
-| **Touch Screen** | Transparent touch grid mounted directly over display glass | Eliminates separate mouse; **ATMs, Kiosks, Smartphones, POS Billing** |
-| **Electronic Pen / Stylus** | Light-sensitive **Light Pen** (CRT legacy) or pressure-sensitive **Capacitive/EMR Stylus** | Supports tilt & $4,096+$ pressure levels for handwriting notes, digital illustration, e-signatures |
+| **Mouse** | Mechanical ball (legacy) or **Optical LED / Laser CMOS (Complementary Metal-Oxide-Semiconductor) sensor** tracks horizontal/vertical displacement $(\Delta x, \Delta y)$ movement | Left/Right click + scroll wheel; ergonomic standard for desktop **GUIs (Graphical User Interfaces)** |
+| **Trackball** | **Inverted stationary mouse** — user rotates an exposed ball directly with thumb/fingers | Saves desk space; zero wrist travel; used in **CAD (Computer-Aided Design)** stations, air-traffic consoles |
+| **Joystick** | Pivoted vertical lever sending continuous horizontal ($X$) and vertical ($Y$) tilt voltages/angles + fire buttons | Smooth multi-directional flight simulators, gaming, industrial crane/wheelchair control |
+| **Touch Screen** | Transparent touch grid mounted directly over display glass | Eliminates separate mouse; **ATMs (Automated Teller Machines), Kiosks, Smartphones, POS (Point of Sale) Billing** |
+| **Electronic Pen / Stylus** | Light-sensitive **Light Pen** (**CRT** — Cathode Ray Tube legacy) or pressure-sensitive **Capacitive/EMR (Electro-Magnetic Resonance) Stylus** | Supports tilt & $4,096+$ pressure levels for handwriting notes, digital illustration, e-signatures |
 
 ### Touch Screen Technologies Compared
 1. **Resistive Touch Screen:** Two thin flexible conductive sheets separated by a micro-gap; press forces electrical contact. Works with **gloves, stylus, or fingernail** (cheap, used in ATMs/industrial panels) — limited to single touch.
-2. **Capacitive Touch Screen:** Glass coated with transparent conductor (`ITO`); human finger alters the electrostatic field. Supports crisp glass clarity and **Multi-Touch gestures** (pinch-to-zoom) — standard in **smartphones & tablets**.
+2. **Capacitive Touch Screen:** Glass coated with transparent conductor (`ITO` — Indium Tin Oxide); human finger alters the electrostatic field. Supports crisp glass clarity and **Multi-Touch gestures** (pinch-to-zoom) — standard in **smartphones & tablets**.
 
 ---
 
 ## 3. Voice-Based & Gesture-Based Input Systems
 - **Voice-Based Input (Speech Recognition — Alexa, Siri, Google Assistant):**
-  1. **Acoustic Capture:** Microphone array records analog sound waves and converts via **ADC** into digital audio samples.
-  2. **Wake-Word & Cloud/On-Device ASR:** Detects trigger (`"Hey Siri"`, `"Alexa"`) and runs **Automatic Speech Recognition (ASR)** + **NLP** to convert speech to text/commands.
+  1. **Acoustic Capture:** Microphone array records analog sound waves and converts via **ADC (Analog-to-Digital Converter)** into digital audio samples.
+  2. **Wake-Word & Cloud/On-Device ASR:** Detects trigger (`"Hey Siri"`, `"Alexa"`) and runs **Automatic Speech Recognition (ASR)** + **NLP (Natural Language Processing)** to convert speech to text/commands.
   3. **Uses:** Hands-free dictation, smart-home control, accessibility for visually/motor-impaired users, instant search.
 - **Gesture-Based Input Devices:**
-  1. Track finger, hand, head, or full-body movement in 3D space without physical contact using **IR depth cameras**, **ultrasonic sensors**, or **IMU smart gloves/VR controllers**.
+  1. Track finger, hand, head, or full-body movement in 3D space without physical contact using **IR (Infrared) depth cameras**, **ultrasonic sensors**, or **IMU (Inertial Measurement Unit) smart gloves / VR (Virtual Reality) controllers**.
   2. **Examples:** Smartwatch raise-to-wake, touchless surgical/car infotainment hand waves, Apple Vision Pro eye-plus-pinch tracking, Microsoft Kinect body tracking.
 
 ---
@@ -113,5 +113,5 @@ Trace the 4 technical stages inside a **Voice Assistant (Alexa/Siri)** when a us
    - **Stage 2 (ADC & Spectrogram):** Sound is digitized and converted into acoustic frequency features.
    - **Stage 3 (ASR + NLP Intent):** Neural speech model converts audio to `"Open MS Excel"` and maps intent `LAUNCH_APP(Excel)`.
    - **Stage 4 (OS Execution):** Operating system opens Excel and returns spoken confirmation via Text-to-Speech.
-2. **Comparison with Gesture Input:** Gesture systems capture infrared skeletal keypoints (`hand_pinch`, `swipe_left`) at $30–90\text{ fps}$ via depth cameras/IMUs—ideal in noisy environments or sterile operating rooms where voice commands fail or lack precision.
+2. **Comparison with Gesture Input:** Gesture systems capture infrared skeletal keypoints (`hand_pinch`, `swipe_left`) at $30–90\text{ fps}$ (frames per second) via depth cameras/IMUs—ideal in noisy environments or sterile operating rooms where voice commands fail or lack precision.
 </example>

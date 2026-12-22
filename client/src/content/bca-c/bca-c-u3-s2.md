@@ -4,7 +4,7 @@
 ---
 
 ## 1. String Storage, Declaration & Initialization
-- **Definition:** In C, a **string** is a 1D `char` array terminated by a special **null character (`'\0'`, ASCII `0`)**.
+- **Definition:** In C, a **string** is a 1D `char` array terminated by a special **null character (`'\0'`, ASCII — American Standard Code for Information Interchange — value `0`)**.
 - **Rule of Thumb:** A string of length $L$ always requires at least **$L + 1$ bytes** (to fit the trailing `'\0'`).
 - **Declaration & Initialization Forms:**
   - `char s1[10] = "BCA";` $\to$ stores `'B', 'C', 'A', '\0'` (compiler auto-appends `'\0'`).
@@ -29,15 +29,15 @@
 
 ---
 
-## 2. Standard String Functions (`<string.h>`)
+## 2. Standard String Functions (`<string.h>` — String-Handling Header)
 
 | Function | Purpose | Return Value / Behavior |
 | :--- | :--- | :--- |
-| **`strlen(s)`** | Computes string length (excluding `'\0'`). | Returns integer length (`size_t`). |
+| **`strlen(s)`** | Computes string length (excluding `'\0'`). | Returns unsigned integer length (`size_t` — unsigned size type). |
 | **`strcpy(dest, src)`** | Copies `src` into `dest` including `'\0'`. | Returns `dest`; `dest` must have enough space. |
 | **`strcat(dest, src)`** | Appends `src` onto the end of `dest`. | Overwrites `dest`'s `'\0'` with `src`. |
 | **`strcmp(s1, s2)`** | Lexicographical ASCII comparison. | `0` if equal, `< 0` if `s1 < s2`, `> 0` if `s1 > s2`. |
-| **`strrev` / Manual Loop** | Reverses string in place (non-standard in GCC; write loop). | Swap `s[i]` with `s[len - 1 - i]`. |
+| **`strrev` / Manual Loop** | Reverses string in place (non-standard in GCC — GNU Compiler Collection; write loop). | Swap `s[i]` with `s[len - 1 - i]`. |
 
 ---
 
@@ -45,7 +45,7 @@
 
 <example level="easy" title="Easy: Manual String Length &amp; Uppercase Conversion Without &lt;string.h&gt;">
 **Question:**
-Write a C program to compute the length of `"hello"` and convert lowercase characters to uppercase without using `<string.h>` or `<ctype.h>`.
+Write a C program to compute the length of `"hello"` and convert lowercase characters to uppercase without using `<string.h>` or `<ctype.h>` (the character-type handling header).
 
 **Step-by-Step Solution:**
 1. Loop until `s[len] != '\0'` to find length.

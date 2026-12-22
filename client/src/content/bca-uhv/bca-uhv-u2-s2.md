@@ -82,13 +82,13 @@ Define **Sanyam** and **Swasthya**, and list the 3 programs for maintaining bodi
 2. **Swasthya (Health):** State where the Body responds smoothly to `'I'` and all organs work harmoniously together.
 3. **Three Programs:**
    - **Nurturing (`Poshan`):** Wholesome food, fresh water, timely rest.
-   - **Protection (`Sanrakshan`):** Suitable clothing, clean environment, regular Asana/Pranayam.
+   - **Protection (`Sanrakshan`):** Suitable clothing, clean environment, regular Asana (yogic postures) and Pranayam (conscious breathing exercises).
    - **Right Utilization (`Sadupayog`):** Using bodily energy for productive study, work, and ethical service.
 </example>
 
 <example level="medium" title="Medium: Differentiating Prosperity from Accumulation Using Monthly Scenarios">
 **Question:**
-Compare **Person A** (earns ₹45,000/month, consciously budgets ₹28,000 for family health/education, feels abundant and helps neighbors) vs. **Person B** (earns ₹3,00,000/month, chases luxury EMIs of ₹3,20,000, stays anxious). Who is **Prosperous**?
+Compare **Person A** (earns ₹45,000/month, consciously budgets ₹28,000 for family health/education, feels abundant and helps neighbors) vs. **Person B** (earns ₹3,00,000/month, chases luxury EMIs (Equated Monthly Installments) of ₹3,20,000, stays anxious). Who is **Prosperous**?
 
 **Step-by-Step Solution:**
 1. **Analyze Person A:** Correctly identified physical need (`₹28k`) < availability (`₹45k`) → experiences the feeling of **having more than required (`Prosperity`)** and shares joyfully.

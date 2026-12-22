@@ -4,7 +4,7 @@
 ### 3.3 Smart Devices (IoT, Wearables & Edge Machine Learning)
 
 How ML Powers Everyday Smart Devices: Embeds lightweight trained models directly onto
-device microchips (Edge ML / TinyML) or syncs sensor streams with cloud ML models for instant
+device microchips (Edge ML / TinyML — Tiny Machine Learning for microcontrollers) or syncs sensor streams with cloud ML models for instant
 intelligent response.
 - **Major Smart-Device Applications:** 
 Voice Assistants & Smart Speakers (Alexa, Siri, Google Assistant): Wake-word detection
@@ -15,7 +15,7 @@ Smart Wearables (Smartwatches & Fitness Bands): Classify walking/running/sleepin
 activities, detect irregular heartbeats (atrial fibrillation), and trigger automatic fall-detection SOS
 alerts.
 Smart Homes & Thermostats (e.g., Nest): Learn household occupancy schedules
-automatically to adjust HVAC heating/cooling and cut electricity consumption without manual
+automatically to adjust HVAC (Heating, Ventilation, and Air Conditioning) heating/cooling and cut electricity consumption without manual
 programming.
 
 ### 1. Recommendation Systems
@@ -30,7 +30,7 @@ Netflix, Amazon, Spotify
 ### 2. Automation
 
 - **Inputs:** 
-Cameras, LiDAR, Sensors
+Cameras, LiDAR (Light Detection and Ranging), Sensors
 - **ML Tasks:** 
 Defect Vision, Fault Pred.
 - **Examples:** 
@@ -43,7 +43,7 @@ Voice, Heart Rate, Temp
 - **Deployment:** 
 On-Device Edge ML + Cloud
 - **Examples:** 
-Alexa, Watch, Smart AC
+Alexa, Watch, Smart AC (Air Conditioner)
 
 > 🖼️ **Figure 4: Summary Map of Core Machine Learning Application Areas**
 
@@ -81,20 +81,20 @@ Classification vs. Regression).
 Select the exact success metric before modeling (e.g., 95% Recall for medical screening or low
 RMSE for price forecasting).
 Stage 2 — Data Collection & Integration
-Gather relevant, representative raw data from databases, CSV logs, APIs, web scrapers, or IoT
+Gather relevant, representative raw data from databases, CSV (Comma-Separated Values) logs, APIs (Application Programming Interfaces), web scrapers, or IoT
 sensors.
 - **Golden Rule:** "Garbage In, Garbage Out (GIGO)" — model quality never exceeds the quality of
 its underlying data.
-Stage 3 — Data Exploration (EDA) & Data Preprocessing (60–70% of Project Time)
+Stage 3 — Data Exploration (EDA — Exploratory Data Analysis) & Data Preprocessing (60–70% of Project Time)
 - **Handle Missing Values:** Impute gaps using mean, median, or mode, or remove severely
 corrupted rows.
 - **Remove Duplicates & Outliers:** Prevent noisy extreme values from skewing learned parameters.
 - **Encode Categorical Text:** Convert text labels (e.g., Red/Blue/Green) into numeric form via Label
 Encoding or One-Hot Encoding.
-- **Feature Scaling:** Normalize ([0, 1]) or Standardize (μ = 0, σ = 1) numerical columns so large-scale
+- **Feature Scaling:** Normalize ([0, 1]) or Standardize (mean μ = 0, standard deviation σ = 1) numerical columns so large-scale
 values (e.g., Salary) do not overpower small-scale ones (e.g., Age).
 Stage 4 — Feature Engineering & Feature Selection
-Create informative domain variables (e.g., deriving BMI from Height & Weight) to expose clearer
+Create informative domain variables (e.g., deriving BMI — Body Mass Index — from Height & Weight) to expose clearer
 patterns to the model.
 Drop irrelevant or redundant columns to reduce complexity, avoid noise, and speed up training.
 Stage 5 — Dataset Splitting (Preventing Data Leakage)
@@ -107,12 +107,12 @@ Start with a simple, interpretable baseline model (e.g., Linear or Logistic Regr
 more expressive candidates (Decision Trees, Random Forest, SVM) on the training split.
 
 Stage 7 — Model Evaluation & Hyperparameter Tuning
-Evaluate on unseen validation/test data using task-specific metrics (Accuracy/F1 for Classification;
-RMSE/R2 for Regression).
+Evaluate on unseen validation/test data using task-specific metrics (Accuracy/F1 — F1-Score — for Classification;
+RMSE/R2 — Coefficient of Determination — for Regression).
 Tune external settings (Hyperparameters such as tree depth or k in k-NN) via Cross-Validation &
 Grid Search to prevent Underfitting and Overfitting.
 Stage 8 — Deployment, Monitoring & Retraining (Maintenance Loop)
-Deploy the validated model into production (REST API, cloud service, or embedded edge chip).
+Deploy the validated model into production (REST — Representational State Transfer — API, cloud service, or embedded edge chip).
 Continuously monitor for Data Drift (live real-world data gradually diverging from training data)
 and retrain periodically to preserve accuracy.
 
@@ -160,9 +160,9 @@ Drift Retraining
 | Attribute | Classification | Regression |
 | :--- | :--- | :--- |
 | **Target Variable Type** | **Discrete / Categorical Classes** (Finite labels) | **Continuous / Numerical Quantity** (Infinite real values) |
-| **Mathematical Nature** | Maps input vector to class probabilities $P(Y=k \mid X)$ | Maps input vector to real-valued scalar $\hat{y} \in \mathbb{R}$ |
+| **Mathematical Nature** | Maps input vector to class probabilities $P(Y=k \mid X)$ for class $k$ | Maps input vector to real-valued scalar $\hat{y} \in \mathbb{R}$ (where $\in$ means "belongs to" and $\mathbb{R}$ is the set of real numbers) |
 | **Visual Output Model** | **Decision Boundary** partitioning feature space | **Best-Fit Regression Line / Curve / Hyperplane** |
-| **Evaluation Metrics** | Accuracy, Precision, Recall, F1-Score, ROC-AUC | Mean Squared Error (MSE), RMSE, Mean Absolute Error (MAE), $R^2$ |
+| **Evaluation Metrics** | Accuracy, Precision, Recall, F1-Score, ROC-AUC (Receiver Operating Characteristic – Area Under Curve) | Mean Squared Error (MSE), RMSE, Mean Absolute Error (MAE), $R^2$ |
 | **Example Problems** | Cancer detection (Malignant/Benign), Sentiment analysis | Predicting stock price, estimating house value, temperature |
 | **Representative Algorithms**| Logistic Regression, Support Vector Machines, Random Forest | Linear Regression, Polynomial Regression, Ridge, Lasso |
 
@@ -227,7 +227,7 @@ Memorizes noise (High Var.)
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Underfitting** | **High Bias** | Low Variance | High | High | Increase model complexity, engineer polynomial features, reduce regularization |
 | **Optimal Fit** | **Low Bias** | **Low Variance** | Low | Low | Model generalizes cleanly to unseen real-world data |
-| **Overfitting** | Low Bias | **High Variance** | Near Zero ($0\%$) | **Very High** | Add Regularization ($L_1/L_2$), collect more data, apply Dropout, prune decision trees |
+| **Overfitting** | Low Bias | **High Variance** | Near Zero ($0\%$) | **Very High** | Add Regularization ($L_1$ Lasso / $L_2$ Ridge), collect more data, apply Dropout, prune decision trees |
 
 
 
@@ -258,9 +258,7 @@ tagged as both Action AND Sci-Fi).
 ### 1. Logistic Regression (Probabilistic Linear Classifier)
 
 - **Core Idea:** Despite having "Regression" in its name, it is strictly a Classification algorithm. It
-passes a linear weighted sum through the S-shaped Sigmoid Function: P(y = 1) = 1
-1 + e−(w·x + b)
-, outputting a probability between 0 and 1.
+passes a linear weighted sum through the S-shaped Sigmoid Function: P(y = 1) = 1 / (1 + e−(w·x + b)) (where e ≈ 2.718 is Euler's number, w is the weight vector, x is the input vector, and b is the bias), outputting a probability between 0 and 1.
 - **Decision Rule:** If P ≥ 0.5 → Class 1; else → Class 0. Fast, interpretable baseline for binary tasks.
 
 ### 2. Decision Tree Classifier (Rule-Splitting Tree)
@@ -345,7 +343,7 @@ Identify which model is **Underfitting**, **Overfitting**, and **Optimal Fit**, 
 <example level="hard" title="Hard: Computing k-NN Classification & Decision Tree Entropy / Information Gain">
 **Question:**
 **(a) k-NN:** A 2D dataset has 4 labeled points: $P_1(1,1)\text{: Red}$, $P_2(2,2)\text{: Red}$, $P_3(4,4)\text{: Blue}$, $P_4(5,3)\text{: Blue}$. Classify query point $Q(2,3)$ using **$k = 3$ Nearest Neighbors** (Euclidean distance).
-**(b) Decision Tree:** A parent node has $10$ samples: $6$ `Pass` and $4$ `Fail`. Compute the **Entropy** $H(S) = -p_+\log_2 p_+ - p_-\log_2 p_-$. (Use $\log_2(0.6) \approx -0.737$, $\log_2(0.4) \approx -1.322$).
+**(b) Decision Tree:** A parent node has $10$ samples: $6$ `Pass` and $4$ `Fail`. Compute the **Entropy** $H(S) = -p_+\log_2 p_+ - p_-\log_2 p_-$ (where $p_+$ and $p_-$ are the proportions of `Pass` and `Fail` samples in node $S$). (Use $\log_2(0.6) \approx -0.737$, $\log_2(0.4) \approx -1.322$).
 
 **Step-by-Step Solution:**
 1. **Part (a) — k-NN ($k = 3$) for $Q(2,3)$:**

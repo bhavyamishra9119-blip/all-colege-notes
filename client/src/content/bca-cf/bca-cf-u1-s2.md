@@ -5,7 +5,7 @@
 
 ## 1. What is Computer Memory & the Memory Hierarchy?
 - **Computer Memory** is the electronic workspace inside a computer that holds instructions, active program variables, and stored files either temporarily (volatile) or permanently (non-volatile).
-- **Fundamental Trade-off:** Fast memory (Registers / Cache) is expensive per gigabyte and small in capacity, whereas slower storage (HDD / Tape) is cheap and holds terabytes. Systems organize memory into a **tiered pyramid** balancing speed and cost.
+- **Fundamental Trade-off:** Fast memory (Registers / Cache) is expensive per gigabyte and small in capacity, whereas slower storage (**HDD (Hard Disk Drive)** / Tape) is cheap and holds terabytes. Systems organize memory into a **tiered pyramid** balancing speed and cost.
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 MEMORY HIERARCHY &amp; ACCESS LATENCY PYRAMID</div>
@@ -52,34 +52,34 @@
 | :--- | :--- | :--- |
 | **How Data is Reached** | Jumps **directly** to any address in constant time $O(1)$ using row/column decoders | Must pass through **every preceding record** one-by-one from the start |
 | **Access Time** | Uniform & ultra-fast (nanoseconds for RAM) regardless of address location | Variable & slow (seconds to minutes) depending on position along the tape |
-| **Primary Hardware** | **RAM** (SRAM, DRAM), **ROM** (PROM, EPROM, EEPROM), **Cache**, **SSDs** | **Magnetic Tapes** (LTO Cartridges), Cassette Reels |
-| **Best Use Case** | Active OS execution, applications, databases, real-time processing | Long-term cold archival backups (banks, government, film studios) |
+| **Primary Hardware** | **RAM** (**SRAM** — Static RAM, **DRAM** — Dynamic RAM), **ROM (Read-Only Memory)** (**PROM** — Programmable ROM, **EPROM** — Erasable PROM, **EEPROM** — Electrically Erasable PROM), **Cache**, **SSDs** | **Magnetic Tapes** (**LTO — Linear Tape-Open** Cartridges), Cassette Reels |
+| **Best Use Case** | Active **OS (Operating System)** execution, applications, databases, real-time processing | Long-term cold archival backups (banks, government, film studios) |
 
 ### Sub-Types of Random Access Semiconductor Memory
-1. **RAM (Random Access Memory — Volatile):** Loses stored contents when power switches off.
-   - **SRAM (Static RAM):** Uses 6-transistor flip-flop latches; needs **no refresh**, ultra-fast, expensive — used inside **CPU Cache**.
-   - **DRAM (Dynamic RAM):** Uses 1 transistor + 1 leaky capacitor per bit; must be **refreshed every few milliseconds**, dense & cheaper — used as **Main System RAM** (`DDR4` / `DDR5`).
-2. **ROM (Read-Only Memory — Non-Volatile):** Keeps permanent firmware (`BIOS` / `UEFI` bootloader) intact without power.
+1. **RAM (Volatile):** Loses stored contents when power switches off.
+   - **SRAM:** Uses 6-transistor flip-flop latches; needs **no refresh**, ultra-fast, expensive — used inside **CPU Cache**.
+   - **DRAM:** Uses 1 transistor + 1 leaky capacitor per bit; must be **refreshed every few milliseconds**, dense & cheaper — used as **Main System RAM** (`DDR4` / `DDR5` — Double Data Rate generation 4/5).
+2. **ROM (Non-Volatile):** Keeps permanent firmware (`BIOS` — Basic Input/Output System / `UEFI` — Unified Extensible Firmware Interface bootloader) intact without power.
    - **Masked ROM:** Burned permanently during chip factory manufacturing.
    - **PROM:** One-time programmable by user via fuse burning (`PROM Burner`).
-   - **EPROM:** Erased cleanly with intense **UV Light** via a quartz window and reprogrammed.
+   - **EPROM:** Erased cleanly with intense **UV (Ultraviolet) Light** via a quartz window and reprogrammed.
    - **EEPROM / Flash:** Electrically erased byte-by-byte or block-by-block without removing the chip.
 
 ---
 
 ## 3. Cache Memory & Hit Ratio Analysis
-- **Cache Memory:** A small, ultra-fast **SRAM** buffer placed directly between the **CPU** and **Main DRAM** to bridge the massive speed gap (CPU runs in $< 0.5\text{ ns}$ while DRAM takes $\sim 60\text{ ns}$).
+- **Cache Memory:** A small, ultra-fast **SRAM** buffer placed directly between the **CPU** and **Main DRAM** to bridge the massive speed gap (CPU runs in $< 0.5\text{ ns}$ (nanoseconds) while DRAM takes $\sim 60\text{ ns}$).
 - **Principle of Locality of Reference:**
   1. **Temporal Locality:** Recently accessed instructions/variables (like loop counters) are likely to be needed again *soon*.
   2. **Spatial Locality:** Addresses physically adjacent to the current address (like elements of an array) are likely to be accessed next.
 - **Three Cache Levels:**
-  - **L1 Cache:** Smallest ($32\text{ KB}–128\text{ KB}$ per core), fastest (~$1\text{ ns}$), inside each CPU core (split into L1-Instruction & L1-Data).
-  - **L2 Cache:** Medium ($256\text{ KB}–2\text{ MB}$ per core), ~3–5 ns latency.
-  - **L3 Cache:** Shared across all CPU cores ($8\text{ MB}–64\text{ MB}+$), ~10–15 ns latency.
+  - **L1 (Level 1) Cache:** Smallest ($32\text{ KB}–128\text{ KB}$ per core, where $\text{KB}$ = Kilobytes), fastest (~$1\text{ ns}$), inside each CPU core (split into L1-Instruction & L1-Data).
+  - **L2 (Level 2) Cache:** Medium ($256\text{ KB}–2\text{ MB}$ per core, where $\text{MB}$ = Megabytes), ~3–5 ns latency.
+  - **L3 (Level 3) Cache:** Shared across all CPU cores ($8\text{ MB}–64\text{ MB}+$), ~10–15 ns latency.
 
 - **Key Performance Metrics:**
-  - **Cache Hit:** Requested data is found inside Cache $\implies$ fast retrieval ($T_{\text{cache}}$).
-  - **Cache Miss:** Data absent from Cache $\implies$ CPU stalls to fetch the entire **cache line** from slower Main RAM ($T_{\text{ram}}$).
+  - **Cache Hit:** Requested data is found inside Cache $\implies$ fast retrieval with cache access time $T_{\text{cache}}$.
+  - **Cache Miss:** Data absent from Cache $\implies$ CPU stalls to fetch the entire **cache line** from slower Main RAM with access time $T_{\text{ram}}$.
   - **Hit Ratio Formula:**
     $$\text{Hit Ratio }(h) = \frac{\text{Number of Cache Hits}}{\text{Total Memory Accesses (Hits + Misses)}}$$
   - **Average Memory Access Time ($T_{\text{avg}}$):**
@@ -94,8 +94,8 @@
 Classify **SRAM**, **DRAM**, and **Magnetic Tape** by access method, volatility, and primary use inside a computer system.
 
 **Step-by-Step Solution:**
-1. **SRAM (Static RAM):** Random Access, **Volatile**, uses flip-flops without refresh; fastest & costliest $\implies$ used for **L1/L2/L3 CPU Cache**.
-2. **DRAM (Dynamic RAM):** Random Access, **Volatile**, uses capacitors requiring periodic refresh; high density $\implies$ used for **Main System Memory (8–32 GB)**.
+1. **SRAM:** Random Access, **Volatile**, uses flip-flops without refresh; fastest & costliest $\implies$ used for **L1/L2/L3 CPU Cache**.
+2. **DRAM:** Random Access, **Volatile**, uses capacitors requiring periodic refresh; high density $\implies$ used for **Main System Memory (8–32 GB)**.
 3. **Magnetic Tape:** **Sequential Access**, **Non-Volatile**, requires linear winding to reach records $\implies$ used for **offline enterprise archival backups**.
 </example>
 
@@ -107,7 +107,7 @@ During execution of a sorting program, the CPU issues $500$ memory read requests
 1. **Identify Counts:** $\text{Hits} = 460$, $\text{Misses} = 40$, $\text{Total Accesses} = 460 + 40 = 500$.
 2. **Compute Hit Ratio:**
    $$h = \frac{460}{500} = 0.92 \quad (92\%)$$
-3. **Compute Miss Ratio:**
+3. **Compute Miss Ratio ($m$):**
    $$m = 1 - h = 1 - 0.92 = 0.08 \quad (8\%)$$
 </example>
 

@@ -3,7 +3,7 @@
 
 ### 5. Naive Bayes Classifier (Probabilistic Bayes Theorem)
 
-- **Core Idea:** Applies Bayes’ Theorem (P(C|X) ∝  P(X|C)·P(C)) assuming features are conditionally
+- **Core Idea:** Applies Bayes’ Theorem (P(C|X) ∝ P(X|C)·P(C), where C = class, X = features, and ∝ means "is proportional to") assuming features are conditionally
 independent (the "naive" assumption).
 - **Strength:** Ultra-fast even on huge vocabularies — the classic choice for Spam Filtering & Text
 Classification.
@@ -97,7 +97,7 @@ independent input feature(s) X and a continuous numerical output variable Y.
 
 ### 1. Simple Linear Regression (1 Input Feature)
 
-- **Fits the best straight line:** ŷ = m·x + c (or ŷ = β0 + β1x), where m is the slope (rate of change) and c
+- **Fits the best straight line:** ŷ = m·x + c (or ŷ = β0 + β1x), where m (or β1) is the slope (rate of change) and c (or β0)
 is the y-intercept.
 Training Objective (Ordinary Least Squares / Gradient Descent): Find m and c that minimize
 the sum of squared residuals.
@@ -110,7 +110,7 @@ Extends straight-line modeling to multiple features: ŷ = β0 + β1x1 + β2x2 + 
 
 ### 3. Polynomial Regression (Curved Non-Linear Trends)
 
-- **Includes higher powers of x:** ŷ = β0 + β1x + β2x2 + … + βdxd to capture curved relationships (e.g.,
+- **Includes higher powers of x:** ŷ = β0 + β1x + β2x2 + … + βdxd (where d is the polynomial degree) to capture curved relationships (e.g.,
 bacterial growth or crop yield vs. rainfall).
 
 

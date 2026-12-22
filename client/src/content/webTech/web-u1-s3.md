@@ -136,14 +136,14 @@ on a single physical server using the HTTP Host header.
 
 ### 5. Logging & Bandwidth Management: Records access logs (IP, timestamp, URL, status code),
 
-applies Gzip/Brotli compression, and performs reverse proxying / load balancing.
+applies Gzip (GNU zip)/Brotli compression, and performs reverse proxying / load balancing.
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 Static vs. Dynamic Web Server Behavior:
 - **Static Web Server:** Consists solely of HTTP server software + file system. Sends stored files
 (HTML, CSS, PNG, PDF) as-is to every user identically (fast, low CPU cost).
 - **Dynamic Web Server:** Combines the HTTP server with an Application Server (PHP, Node.js,
-Python/Django, Java Servlet/JSP) and a Database (MySQL, PostgreSQL). Generates
+Python/Django, Java Servlet/JSP (Jakarta Server Pages)) and a Database (MySQL, PostgreSQL). Generates
 customized HTML/JSON responses on the fly (e.g., showing a logged-in student's personal
 exam results).
 Web Client
@@ -153,7 +153,7 @@ HTTP Request
 HTTP Response
 Server-Side Infrastructure (Port 80 / 443)
 Web Server
-(Apache / Nginx / IIS)
+(Apache / Nginx / IIS (Internet Information Services))
 TLS • Routing • Logs
 Static Static File Storage
 .html, .css, .jpg, .pdf (As-Is)
@@ -207,8 +207,8 @@ NoSQL
 | :--- | :--- | :--- |
 | **Default Port** | **Port 80** | **Port 443** |
 | **Security Layer** | Unencrypted Plaintext (Vulnerable to packet sniffing) | **TLS / SSL Cryptographic Handshake** |
-| **Data Encryption** | None; credentials and data transmitted in the clear | **Asymmetric Public Key (RSA/ECC) + Symmetric AES** |
-| **Digital Certificate**| No certificate required | **X.509 SSL Certificate** issued by Certificate Authority (CA) |
+| **Data Encryption** | None; credentials and data transmitted in the clear | **Asymmetric Public Key (RSA (Rivest–Shamir–Adleman)/ECC (Elliptic Curve Cryptography)) + Symmetric AES (Advanced Encryption Standard)** |
+| **Digital Certificate**| No certificate required | **X.509 (public-key certificate standard) SSL Certificate** issued by Certificate Authority (CA) |
 
 
 application-server + database processing.
@@ -222,11 +222,11 @@ Apache Software
 Foundation (Open
 Source)
 Highly modular (.htaccess, mod_rewrite); cross-platform;
-cornerstone of the LAMP stack.
+cornerstone of the LAMP (Linux, Apache, MySQL, PHP/Python/Perl) stack.
 Nginx F5 / Open Source Asynchronous, event-driven architecture; handles tens of
 thousands of concurrent connections; excels as reverse proxy &
 load balancer.
-Microsoft IIS Microsoft (Proprietary) Deeply integrated with Windows Server, ASP.NET, and enterprise
+Microsoft IIS Microsoft (Proprietary) Deeply integrated with Windows Server, ASP.NET (Active Server Pages .NET), and enterprise
 Active Directory authentication.
 Apache
 Tomcat
@@ -261,9 +261,9 @@ Four Core Properties of HTTP (Frequently Tested in Exams):
 retains no memory of previous requests from the same user by default. (State such as logins
 and shopping carts is simulated using Cookies, Sessions, or Tokens.)
 
-- **3. Media-Independent:** Can transmit any type of payload (HTML, JSON, JPEG, MP4, PDF) as
+- **3. Media-Independent:** Can transmit any type of payload (HTML, JSON, JPEG (Joint Photographic Experts Group), MP4 (MPEG-4 Part 14), PDF (Portable Document Format)) as
 
-long as both sides identify its format via the Content-Type MIME header (e.g., text/html,
+long as both sides identify its format via the Content-Type MIME (Multipurpose Internet Mail Extensions) header (e.g., text/html,
 application/json).
 
 ### 4. Connectionless / Persistent TCP Operation: HTTP runs over reliable TCP (default port 80).
@@ -276,14 +276,14 @@ multiple assets.
 
 HTTP Request Message Anatomy (4 Parts):
 
-- **1. Request Line:** Method <SP> Request-URI <SP> HTTP-Version (e.g., GET
+- **1. Request Line:** Method `<SP>` (Space character) Request-URI (Uniform Resource Identifier) `<SP>` HTTP-Version (e.g., GET
 
 /notes/unit1.html HTTP/1.1).
 
 - **2. Request Headers:** Key–value metadata lines (Host, User-Agent, Accept, Cookie).
 
 
-- **3. Blank Line (CRLF):** Mandatory empty line separating headers from the message body.
+- **3. Blank Line (CRLF — Carriage Return + Line Feed):** Mandatory empty line separating headers from the message body.
 
 
 - **4. Message Body (Optional):** Carries form data or JSON payload (used in POST / PUT; empty
@@ -291,7 +291,7 @@ HTTP Request Message Anatomy (4 Parts):
 in GET).
 HTTP Response Message Anatomy (4 Parts):
 
-- **1. Status Line:** HTTP-Version <SP> Status-Code <SP> Reason-Phrase (e.g., HTTP/1.1 200
+- **1. Status Line:** HTTP-Version `<SP>` Status-Code `<SP>` Reason-Phrase (e.g., HTTP/1.1 200
 
 OK).
 
@@ -315,7 +315,7 @@ GET /unit1/index.html HTTP/1.1
 <-- Mandatory Blank Line
 /* --- SERVER HTTP RESPONSE --- */
 HTTP/1.1 200 OK
-- **Date:** Fri, 20 Nov 2026 10:15:00 GMT
+- **Date:** Fri, 20 Nov 2026 10:15:00 GMT (Greenwich Mean Time)
 - **Server:** Nginx/1.26
 - **Content-Type:** text/html; charset=UTF-8
 - **Content-Length:** 45
@@ -329,7 +329,7 @@ Web Browser DNS Server Web Server
 - **2. IP Address:** 93.184.216.34
 
 
-### 3. TCP 3-Way Handshake (SYN / SYN-ACK / ACK)
+### 3. TCP 3-Way Handshake (SYN (Synchronize) / SYN-ACK (Synchronize-Acknowledge) / ACK (Acknowledgment))
 
 
 - **4. HTTP Request:** GET /index.html HTTP/1.1
@@ -461,7 +461,7 @@ server {
 
 <example level="hard" title="Hard: Tracing an HTTP/1.1 Keep-Alive Request–Response & Critical Rendering Path">
 **Question:**
-A browser requests `/notes/unit1.html` from `www.college-portal.edu` over HTTP/1.1. The HTML file links one external stylesheet `style.css` ($12\text{ KB}$) and one script `app.js` ($8\text{ KB}$).
+A browser requests `/notes/unit1.html` from `www.college-portal.edu` over HTTP/1.1. The HTML file links one external stylesheet `style.css` ($12\text{ KB}$ (Kilobytes)) and one script `app.js` ($8\text{ KB}$).
 1. Explain how **HTTP/1.1 Persistent Connections (Keep-Alive)** reduce latency compared to HTTP/1.0 when fetching these 3 files.
 2. Trace the **Critical Rendering Path** from receiving `unit1.html` to painting pixels on screen.
 
@@ -473,7 +473,7 @@ A browser requests `/notes/unit1.html` from `www.college-portal.edu` over HTTP/1
    - **Step 1:** Parse HTML bytes → tokens → **DOM Tree**.
    - **Step 2:** Parse `style.css` bytes → **CSSOM Tree** (render-blocking).
    - **Step 3:** Combine DOM + CSSOM → **Render Tree** (excludes `display: none` nodes).
-   - **Step 4:** **Layout (Reflow)** computes exact $(x, y, \text{width}, \text{height})$ box coordinates.
+   - **Step 4:** **Layout (Reflow)** computes exact $(x, y, \text{width}, \text{height})$ box coordinates (horizontal position $x$ and vertical position $y$).
    - **Step 5:** **Paint** rasterizes layers and **Composites** pixels to the display.
 
 <div class="example-answer-box">

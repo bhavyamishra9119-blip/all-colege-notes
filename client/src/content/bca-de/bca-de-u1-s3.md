@@ -4,7 +4,7 @@
 ---
 
 ## 1. Boolean Algebra Fundamentals & Duality Principle
-- Developed by **George Boole (1854)** and adapted to switching circuits by **Claude Shannon (1938)**, **Boolean Algebra** operates over two discrete truth values $B = \{0, 1\}$ with three operators: **OR (`+`)**, **AND (`·`)**, and **NOT (`'` or $\overline{A}$)**.
+- Developed by **George Boole (1854)** and adapted to switching circuits by **Claude Shannon (1938)**, **Boolean Algebra** operates over the two-element truth-value set $B = \{0, 1\}$ (`0` = FALSE, `1` = TRUE) on Boolean variables ($A, B, C, \dots$) with three operators: **OR (`+`)**, **AND (`·`)**, and **NOT (`'` or overbar $\overline{A}$, logical negation/complement of $A$)**.
 - **Principle of Duality:** Every valid Boolean identity stays true if you simultaneously swap **`+` $\leftrightarrow$ `·`** and **`0` $\leftrightarrow$ `1`** (leaving variables and complements untouched).
   - Example: Dual of $A + 0 = A$ is $A \cdot 1 = A$; dual of $A + B \cdot C = (A + B)(A + C)$ is $A(B + C) = AB + AC$.
 
@@ -17,11 +17,11 @@
 | **Identity Law** | $A + 0 = A$ | $A \cdot 1 = A$ | Zero for OR, One for AND |
 | **Null / Dominance Law** | $A + 1 = 1$ | $A \cdot 0 = 0$ | Anything OR 1 = 1 |
 | **Idempotent Law** | $A + A = A$ | $A \cdot A = A$ | No coefficients ($2A$) or squares ($A^2$) |
-| **Complement Law** | $A + \overline{A} = 1$ | $A \cdot \overline{A} = 0$ | Key for K-Map & SOP collapsing |
+| **Complement Law** | $A + \overline{A} = 1$ | $A \cdot \overline{A} = 0$ | Key for K-Map & **SOP** (Sum of Products) collapsing |
 | **Involution (Double Negation)** | $\overline{(\overline{A})} = A$ | — | Double bar cancels out |
 | **Commutative Law** | $A + B = B + A$ | $A \cdot B = B \cdot A$ | Order doesn't matter |
 | **Associative Law** | $(A + B) + C = A + (B + C)$ | $(AB)C = A(BC)$ | Regrouping allowed |
-| **Distributive Law** | $A(B + C) = AB + AC$ | **$A + BC = (A + B)(A + C)$** | Second distributive form is crucial in POS! |
+| **Distributive Law** | $A(B + C) = AB + AC$ | **$A + BC = (A + B)(A + C)$** | Second distributive form is crucial in **POS** (Product of Sums)! |
 | **Absorption Law** | **$A + AB = A$** | **$A(A + B) = A$** | Eliminates redundant longer terms |
 | **Redundancy / Simplification** | $A + \overline{A}B = A + B$ | $A(\overline{A} + B) = AB$ | Instant two-term simplifier |
 | **Consensus Theorem** | $AB + \overline{A}C + BC = AB + \overline{A}C$ | $(A+B)(\overline{A}+C)(B+C) = (A+B)(\overline{A}+C)$ | Removes consensus term $BC$ |
@@ -29,9 +29,9 @@
 ---
 
 ## 3. De Morgan's Two Theorems
-- **Theorem 1 (Complement of Sum = Product of Complements):**
+- **Theorem 1 (Complement of Sum = Product of Complements; where $\equiv$ means "is logically equivalent to" and NOR = NOT-OR):**
   $$\overline{A + B} = \overline{A} \cdot \overline{B} \qquad (\text{NOR} \equiv \text{Bubbled AND})$$
-- **Theorem 2 (Complement of Product = Sum of Complements):**
+- **Theorem 2 (Complement of Product = Sum of Complements; where NAND = NOT-AND):**
   $$\overline{A \cdot B} = \overline{A} + \overline{B} \qquad (\text{NAND} \equiv \text{Bubbled OR})$$
 
 <div class="visual-enrichment-card">
@@ -77,14 +77,14 @@ Prove algebraically: **(a)** $A + AB = A$, and **(b)** $A + \overline{A}B = A + 
    - Factor $A$ using Identity $A = A \cdot 1$: $A \cdot 1 + A \cdot B = A(1 + B)$.
    - By Null Law ($1 + B = 1$): $A \cdot 1 = \mathbf{A}$. (Proved!)
 2. **Part (b) — $A + \overline{A}B = A + B$:**
-   - Apply Second Distributive Law $X + YZ = (X + Y)(X + Z)$:
+   - Apply Second Distributive Law (using dummy variables $X, Y, Z$) $X + YZ = (X + Y)(X + Z)$:
      $A + \overline{A}B = (A + \overline{A})(A + B)$.
    - By Complement Law ($A + \overline{A} = 1$): $1 \cdot (A + B) = \mathbf{A + B}$. (Proved!)
 </example>
 
 <example level="medium" title="Medium: Simplifying Multi-Variable Expression Using Boolean Laws">
 **Question:**
-Simplify $F = AB + A(B + C) + B(B + C)$ to its minimum literal form.
+Simplify Boolean output function $F = AB + A(B + C) + B(B + C)$ to its minimum literal form.
 
 **Step-by-Step Solution:**
 1. **Expand Brackets (Distributive Law):**
@@ -102,8 +102,8 @@ Simplify $F = AB + A(B + C) + B(B + C)$ to its minimum literal form.
 Apply De Morgan's Theorem to simplify $Y = \overline{\overline{(A + \overline{B}C)} \cdot (\overline{AB + \overline{C}})}$ into SOP form, and prove the **Consensus Theorem**: $AB + \overline{A}C + BC = AB + \overline{A}C$.
 
 **Step-by-Step Solution:**
-1. **Simplify $Y$ via De Morgan:**
-   - Break the outer bar ($\overline{P \cdot Q} = \overline{P} + \overline{Q}$):
+1. **Simplify output $Y$ via De Morgan:**
+   - Break the outer bar using arbitrary sub-expressions $P, Q$ ($\overline{P \cdot Q} = \overline{P} + \overline{Q}$):
      $Y = (A + \overline{B}C) + (AB + \overline{C})$ (double bars cancel on left term).
    - Wait—check right term: original right factor was $\overline{AB + \overline{C}}$, so outer bar cancels its bar too:
      $Y = A + \overline{B}C + AB + \overline{C}$.

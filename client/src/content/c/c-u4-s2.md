@@ -3,7 +3,7 @@
 - **WORKED EXAMPLE 1.2 (NUMERICAL):** 8086 FAR VS. HUGE POINTER PHYSICAL ADDRESS
 NORMALIZATION
 
-> 💡 **Formula: 20-bit Physical Address = (Segment × 16dec) + Offset = (Segment × 0x10) +**
+> 💡 **Formula: 20-bit Physical Address = (Segment × $16_{\text{dec}}$ [decimal 16]) + Offset = (Segment × 0x10 [hex 16]) +**
 
 Offset
 
@@ -22,7 +22,7 @@ evaluates to True.
 ### 1.3 Pointer and Array Relationship
 
 - **Array Decay Principle:** In C expressions, an array name automatically decays to a constant
-pointer pointing to its first element (arr ≡ &arr[0]).
+pointer pointing to its first element (`arr ≡ &arr[0]`, where `≡` means "is equivalent to").
 - **Equivalent Indexing Identities:** Given int a[5] and int *p = a;, element i can be accessed
 - **identically via:** a[i] ≡ *(a + i) ≡ *(p + i) ≡ p[i] ≡ i[a].
 - **Key Differences:** An array name is a non-modifiable constant (a++ is a compile error), whereas
@@ -33,12 +33,12 @@ B), while sizeof(p) returns pointer size (4/8 B).
 
 - **Operator Precedence Rule:** Subscript [] has higher precedence than dereference *;
 parentheses decide the declaration's meaning.
-- **Pointer to an Array — int (*p)[3];:** p is a single pointer pointing to an entire 1D array of 3
-integers. p + 1 jumps by the entire array size (3 × 4 = 12 bytes). Ideal for 2D matrix traversal
+- **Pointer to an Array — int (*p)[3];:** p is a single pointer pointing to an entire 1D (one-dimensional) array of 3
+integers. p + 1 jumps by the entire array size (3 × 4 = 12 bytes). Ideal for 2D (two-dimensional) matrix traversal
 via *(*(p + i) + j).
 - **Array of Pointers — int *p[3];:** p is an array holding 3 independent integer pointers (p[0],
 p[1], p[2]). Ideal for storing variable-length strings (char *names[3] = {"CSE", "ECE",
-"AI"};).
+"AI"};, e.g., Computer Science & Engineering, Electronics & Communication Engineering, Artificial Intelligence).
 
 - **1. Pointer to Array:** int (*p)[3]
 
@@ -62,7 +62,7 @@ Computational & Problem Solving in C • Unit-IV Study Notes
 
 > 📊 **Table 1.2: Exam Comparison — Pointer to Array vs. Array of Pointers**
 
-Feature Pointer to Array (int (*p)[N]) Array of Pointers (int *p[N])
+Feature Pointer to Array (int (*p)[N], for array size N) Array of Pointers (int *p[N])
 Core Entity A single pointer pointing to an entire array of N
 elements
 An array containing N separate pointer
@@ -124,13 +124,12 @@ name (unlike homogeneous arrays).
 - **Memory Allocation Rule:** Defining a struct template creates a blueprint and allocates zero
 bytes. Memory is reserved only when a structure variable is declared.
 - **Syntax & Structure Padding:** Each member receives a distinct slot in declaration order;
-compilers may insert unused padding bytes for CPU word alignment, so sizeof(struct) ≥ ∑
-sizeof(members).
+compilers may insert unused padding bytes for CPU (Central Processing Unit) word alignment, so $\text{sizeof}(\text{struct}) \ge \sum \text{sizeof}(\text{members})$ (where $\sum$ denotes summation over all members).
 struct Student {              /* Blueprint (tag = Student); trailing semicolon
 mandatory! */
 int roll;                 /* Structure member 1 (4 bytes) */
 char grade;               /* Structure member 2 (1 byte)  */
-float cgpa;               /* Structure member 3 (4 bytes) */
+float cgpa;               /* Structure member 3 (4 bytes, Cumulative Grade Point Average) */
 };
 struct Student s1 = {101, 'A', 8.95};   /* Variable declaration + initialization
 */

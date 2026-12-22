@@ -1,5 +1,5 @@
 # Reading Skills: Reading Comprehension
-> 🟢 **BCA UNIT–4 • SECTION 1** | **Syllabus:** Reading Skills — Reading Comprehension.
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–4 • SECTION 1** | **Syllabus:** Reading Skills — Reading Comprehension.
 
 ---
 

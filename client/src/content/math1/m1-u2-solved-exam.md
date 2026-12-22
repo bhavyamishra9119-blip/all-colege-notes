@@ -20,7 +20,7 @@ If a continuous, differentiable curve $y = f(x)$ has equal values at the endpoin
 
 <example level="medium" title="Question 14 (2 Marks): Radius of Curvature of Catenary Curve">
 **Question:**  
-Find the radius of curvature $\rho$ for the catenary $y = c \cosh(x / c)$.
+Find the radius of curvature $\rho$ for the catenary $y = c \cosh(x / c)$ (where $c$ is a non-zero curve parameter, and $\cosh$ and $\sinh$ denote the hyperbolic cosine and hyperbolic sine functions).
 
 **Step-by-Step Solution:**
 Given $y = c \cosh(x/c)$, we have $y_1 = \sinh(x/c)$ and $y_2 = \frac{1}{c}\cosh(x/c)$.

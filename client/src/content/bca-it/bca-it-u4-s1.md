@@ -3,16 +3,16 @@
 
 ---
 
-## 1. Introduction & Principles of Security (CIA Triad + AAA)
+## 1. Introduction & Principles of Security (CIA [Confidentiality, Integrity, Availability] Triad + AAA [Authentication, Authorization, Accounting])
 - **Computer & Information Security:** Protecting hardware, software, networks, and sensitive user data against unauthorized disclosure, tampering, theft, or service disruption.
 - **Privacy vs. Security:** **Security** safeguards data from unauthorized access; **Privacy** governs an individual's legal and personal control over *how* their authorized personal data is collected, shared, and stored.
 
 | Principle of Security | Definition & Goal | Real-World Safeguard Mechanism |
 | :--- | :--- | :--- |
-| **Confidentiality** | Data remains **secret** — accessible ONLY to authorized users (`No snooping`) | Encryption (`AES`, `TLS`), strong Passwords, `Bcc` |
-| **Integrity** | Data remains **accurate & unaltered** during transit or storage (`No tampering`) | Cryptographic Hashing (`SHA-256`), Digital Signatures |
-| **Availability** | Systems & data stay **accessible reliably** whenever authorized users need them | Cloud Backups, Redundant Servers, DDoS Mitigation |
-| **Authentication** | Proves **who you really are** before granting access | Passwords + **2FA/MFA**, Biometrics, Digital Certificates |
+| **Confidentiality** | Data remains **secret** — accessible ONLY to authorized users (`No snooping`) | Encryption (`AES` [Advanced Encryption Standard], `TLS` [Transport Layer Security]), strong Passwords, `Bcc` (Blind Carbon Copy) |
+| **Integrity** | Data remains **accurate & unaltered** during transit or storage (`No tampering`) | Cryptographic Hashing (`SHA-256` — Secure Hash Algorithm 256-bit), Digital Signatures |
+| **Availability** | Systems & data stay **accessible reliably** whenever authorized users need them | Cloud Backups, Redundant Servers, DDoS (Distributed Denial of Service) Mitigation |
+| **Authentication** | Proves **who you really are** before granting access | Passwords + **2FA** (Two-Factor Authentication) / **MFA** (Multi-Factor Authentication), Biometrics, Digital Certificates |
 | **Non-Repudiation** | Sender **cannot falsely deny** having sent/signed a transaction later | Digital Signatures + Immutable Audit Logs |
 
 <div class="visual-enrichment-card">
@@ -49,13 +49,13 @@
 
 ## 2. Types of Computer Attacks (`Passive` vs. `Active`)
 1. **Passive Attacks (Hard to detect, target Confidentiality):** Attacker silently monitors network packets **without changing data**.
-   - **Eavesdropping / Packet Sniffing:** Reading unencrypted HTTP/Telnet passwords on open Wi-Fi.
+   - **Eavesdropping / Packet Sniffing:** Reading unencrypted HTTP (Hypertext Transfer Protocol)/Telnet passwords on open Wi-Fi.
    - **Traffic Analysis:** Observing message frequency, timing, and endpoints even if packets are encrypted.
 2. **Active Attacks (Target Integrity, Availability & Authentication):** Attacker alters, injects, or blocks live traffic.
    - **Masquerade (Spoofing):** Impersonating a trusted identity/bank email (**Phishing**).
    - **Replay Attack:** Re-sending an intercepted legitimate login token or bank command later.
    - **Man-in-the-Middle (MITM):** Sitting secretly between Alice and Bob to read & modify messages both ways.
-   - **Denial of Service (`DoS` / `DDoS`):** Flooding a server with millions of bogus botnet requests so real users cannot access it (destroys **Availability**).
+   - **Denial of Service (`DoS`) / `DDoS`:** Flooding a server with millions of bogus botnet requests so real users cannot access it (destroys **Availability**).
 
 ---
 
@@ -63,12 +63,12 @@
 
 | Threat / Malware Type | Propagation / Disguise Mechanism | Primary Impact |
 | :--- | :--- | :--- |
-| **Computer Virus** | Attaches onto clean host `.exe`/macro files; activates when **user opens file** | Corrupts files, slows OS, modifies boot sectors |
+| **Computer Virus** | Attaches onto clean host `.exe`/macro files; activates when **user opens file** | Corrupts files, slows OS (Operating System), modifies boot sectors |
 | **Worm** | **Standalone program** self-replicating automatically across networks without human click! | Exhausts network bandwidth & memory (`WannaCry`) |
 | **Trojan Horse** | Disguises as useful free software (e.g. "Free Crack / Game") without self-replicating | Opens hidden **Backdoors** for remote hackers |
-| **Ransomware** | Encrypts all local files & demands cryptocurrency ransom for decryption key | Total operational paralysis (`3-2-1` offsite backups defeat it!) |
-| **Spyware / Keylogger** | Secretly logs keystrokes, screenshots, and browsing history | Steals passwords, banking PINs & private data |
-| **Phishing & Social Eng.** | Fake emails/SMS tricking users into handing over OTPs or passwords | Account takeover & identity theft |
+| **Ransomware** | Encrypts all local files & demands cryptocurrency ransom for decryption key | Total operational paralysis (`3-2-1` offsite backups [3 copies, 2 media types, 1 offsite] defeat it!) |
+| **Spyware / Keylogger** | Secretly logs keystrokes, screenshots, and browsing history | Steals passwords, banking PINs (Personal Identification Numbers) & private data |
+| **Phishing & Social Eng.** | Fake emails/SMS (Short Message Service) tricking users into handing over OTPs (One-Time Passwords) or passwords | Account takeover & identity theft |
 
 ---
 
@@ -93,7 +93,7 @@ Compare **Computer Virus**, **Worm**, and **Trojan Horse** on self-replication, 
 
 **Step-by-Step Solution:**
 1. **Virus:** Needs a **host file** (`.exe`/`.docm`) and **human action** (opening the infected file) to spread & infect other local files.
-2. **Worm:** **Standalone** executable needing **no host file** and **no human click**—automatically exploits OS/network ports to spread exponentially across LANs/Internet.
+2. **Worm:** **Standalone** executable needing **no host file** and **no human click**—automatically exploits OS/network ports to spread exponentially across LANs (Local Area Networks)/Internet.
 3. **Trojan Horse:** Does **not self-replicate**; relies on tricking the user into installing it disguised as useful software (`crack.exe`), silently opening a hacker backdoor.
 </example>
 
@@ -103,7 +103,7 @@ Compare **Computer Virus**, **Worm**, and **Trojan Horse** on self-replication, 
 (b) Outline a 4-step defense strategy that stops **Ransomware** from forcing a company to pay ransom.
 
 **Step-by-Step Solution:**
-1. **Passive vs. Active:** Passive attacks (*Sniffing/Traffic Analysis*) leave zero altered bytes or crashes (`Confidentiality` loss, best stopped beforehand via **Encryption**). Active attacks (*MITM/Modification/DDoS*) leave tampered packets or downed servers (`Integrity`/`Availability` loss, detected by **IDS & Checksums**).
+1. **Passive vs. Active:** Passive attacks (*Sniffing/Traffic Analysis*) leave zero altered bytes or crashes (`Confidentiality` loss, best stopped beforehand via **Encryption**). Active attacks (*MITM/Modification/DDoS*) leave tampered packets or downed servers (`Integrity`/`Availability` loss, detected by **IDS [Intrusion Detection System] & Checksums**).
 2. **4-Step Anti-Ransomware Strategy:**
    - **Immutable Offsite 3-2-1 Backups:** Restore cleanly without paying a single rupee!
    - **Email & Endpoint Filtering:** Block fake `.docm`/`.exe` phishing payloads and patch OS ports against Worms.

@@ -5,8 +5,8 @@
 
 ## 1. Multiplexer (MUX) vs. De-Multiplexer (DEMUX)
 - **Multiplexer (`2ⁿ : 1` Data Selector):** Accepts **$2^n$ data inputs** ($I_0 \dots I_{2^n-1}$), **$n$ Select lines** ($S_{n-1}\dots S_0$), and routes **1 selected input** onto a single output line $Y$.
-  - **4:1 MUX Equation:** $Y = \overline{S_1}\overline{S_0}I_0 + \overline{S_1}S_0I_1 + S_1\overline{S_0}I_2 + S_1S_0I_3$.
-  - **Bonus Use:** Can implement any $(n+1)$-variable Boolean function directly as a **Universal Function Generator** without K-Map gate networks!
+  - **4:1 MUX Equation** (where overbar $\overline{S}$ = logical NOT/complement, adjacent terms = logical AND, and $+$ = logical OR): $Y = \overline{S_1}\overline{S_0}I_0 + \overline{S_1}S_0I_1 + S_1\overline{S_0}I_2 + S_1S_0I_3$.
+  - **Bonus Use:** Can implement any $(n+1)$-variable Boolean function directly as a **Universal Function Generator** without **Karnaugh Map (`K-Map`)** gate networks!
 - **De-Multiplexer (`1 : 2ⁿ` Data Distributor):** Reverse of MUX — receives **1 Data Input $D$** + **$n$ Select lines** and routes $D$ to exactly **1 of $2^n$ outputs** ($Y_0 \dots Y_{2^n-1}$).
 
 <div class="visual-enrichment-card">
@@ -50,8 +50,8 @@
 
 ## 2. Decoders, BCD-to-Decimal, Encoders & Decimal-to-BCD Converters
 
-1. **Binary Decoder ($n \to 2^n$):** Converts $n$-bit binary inputs into $2^n$ mutually exclusive output lines (e.g. `2-to-4`, `3-to-8`), generating all minterms $m_0 \dots m_{2^n-1}$!
-2. **BCD-to-Decimal Decoder (`4-to-10`, IC `7442`):** Accepts 4-bit BCD (`A, B, C, D`) for `0000`–`1001` and activates exactly **1 out of 10 decimal output pins** (`Y₀` to `Y₉`). Inputs `1010`–`1111` leave all 10 outputs inactive.
+1. **Binary Decoder ($n \to 2^n$):** Converts $n$-bit binary inputs into $2^n$ mutually exclusive output lines (e.g. `2-to-4`, `3-to-8`), generating all **minterms** (all $2^n$ unique AND-combinations of the $n$ inputs, $m_0 \dots m_{2^n-1}$)!
+2. **BCD-to-Decimal Decoder (`4-to-10`, Integrated Circuit `IC 7442`):** Accepts 4-bit **BCD** (Binary-Coded Decimal: `A, B, C, D`) for `0000`–`1001` and activates exactly **1 out of 10 decimal output pins** (`Y₀` to `Y₉`). Inputs `1010`–`1111` leave all 10 outputs inactive.
 3. **Binary Encoder ($2^n \to n$):** Inverse of Decoder — compresses $2^n$ active-one input pins into an $n$-bit binary code.
    - **Decimal-to-BCD Encoder (`10-to-4`, IC `74147`):** Encodes 10 decimal keypad switches (`D₀`–`D₉`) into a 4-bit BCD output (`Y₃ Y₂ Y₁ Y₀`, where `Y₃ = D₈ + D₉`, `Y₂ = D₄+D₅+D₆+D₇`, `Y₁ = D₂+D₃+D₆+D₇`, `Y₀ = D₁+D₃+D₅+D₇+D₉`).
    - **Priority Encoder:** When multiple keys/interrupts press simultaneously, outputs the binary code of the **highest-priority input**.
@@ -60,13 +60,13 @@
 
 ## 3. Characteristics of Digital Integrated Circuits (ICs)
 
-| Digital IC Parameter | Definition & Ideal Goal | Typical Value (`TTL 74LS` vs `CMOS 74HC`) |
+| Digital IC Parameter | Definition & Ideal Goal | Typical Value (**TTL** = Transistor-Transistor Logic `74LS` vs **CMOS** = Complementary Metal-Oxide-Semiconductor `74HC`) |
 | :--- | :--- | :--- |
 | **Fan-In** | Maximum number of inputs a single gate accepts cleanly | Typically `2` to `8` inputs |
 | **Fan-Out** | Maximum number of identical standard loads driven safely by 1 gate output | TTL: `10` gates; CMOS: `50+` (static) |
-| **Propagation Delay ($t_p$)** | Average switching time (`(t_PHL + t_PLH)/2`) from input change to output change (**minimize!**) | `3–10 ns` |
-| **Power Dissipation ($P_D$)** | DC supply power drawn per gate (**minimize!**) | TTL: `2–10 mW`; CMOS: **`< 0.01 mW` static** |
-| **Noise Margin ($N_M$)** | Maximum unwanted voltage noise tolerated without corrupting `0`/`1` logic (**maximize!**) | $N_{MH} = V_{OH} - V_{IH}$, $N_{ML} = V_{IL} - V_{OL}$ (~0.4V TTL, ~1.5V CMOS) |
+| **Propagation Delay ($t_p$)** | Average switching time (`(t_PHL + t_PLH)/2`, where $t_{PHL}$ = HIGH-to-LOW delay and $t_{PLH}$ = LOW-to-HIGH delay) from input change to output change (**minimize!**) | `3–10 ns` (nanoseconds, $10^{-9}\text{ s}$) |
+| **Power Dissipation ($P_D$)** | **DC** (Direct Current) supply power drawn per gate (**minimize!**) | TTL: `2–10 mW` (milliwatts); CMOS: **`< 0.01 mW` static** |
+| **Noise Margin ($N_M$)** | Maximum unwanted voltage noise tolerated without corrupting `0`/`1` logic (**maximize!**) — High Noise Margin $N_{MH} = V_{OH} - V_{IH}$ (minimum HIGH output $V_{OH}$ minus minimum HIGH input $V_{IH}$) and Low Noise Margin $N_{ML} = V_{IL} - V_{OL}$ (maximum LOW input $V_{IL}$ minus maximum LOW output $V_{OL}$) | ~0.4 V (Volts) TTL, ~1.5 V CMOS |
 | **Figure of Merit (SPP)** | **Speed–Power Product** $= t_p \times P_D$ measured in picojoules (`pJ`) — lower = superior IC! | `TTL 74LS: ~20 pJ`; `CMOS` ultra-low static |
 
 ---
@@ -87,7 +87,7 @@ For a **4:1 Multiplexer** with $I_0 = 1, I_1 = 0, I_2 = 1, I_3 = 0$, determine o
 
 <example level="medium" title="Medium: Implementing a 3-Variable Function with a 4:1 MUX">
 **Question:**
-Implement $F(A, B, C) = \sum m(1, 3, 5, 6)$ using a single **4:1 Multiplexer** with select lines $S_1 = A, S_0 = B$ and data inputs in terms of $C$.
+Implement Boolean function $F(A, B, C) = \sum m(1, 3, 5, 6)$ (where $\sum m(\dots)$ denotes the OR/sum of listed minterms) using a single **4:1 Multiplexer** with select lines $S_1 = A, S_0 = B$ and data inputs in terms of $C$.
 
 **Step-by-Step Solution:**
 1. **Group Minterms by $(A, B)$:**

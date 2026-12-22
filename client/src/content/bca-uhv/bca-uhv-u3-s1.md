@@ -1,10 +1,10 @@
 # Harmony in Family: Justice, 9 Values, Trust & Respect
-> 🟢 **BCA UNIT–3 • SECTION 1** | **Syllabus:** Values in human-human relationship; Meaning of Justice (9 universal values) & mutual happiness; Trust (Intention vs Competence); Respect (Right Evaluation) vs Differentiation; Salient values in relationship.
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–3 • SECTION 1** | **Syllabus:** Values in human-human relationship; Meaning of Justice (9 universal values) & mutual happiness; Trust (Intention vs Competence); Respect (Right Evaluation) vs Differentiation; Salient values in relationship.
 
 ---
 
 ## 1. Justice (`Nyaya`) & The 9 Universal Values in Relationships
-Relationships exist naturally between one Self (`I`) and another Self (`I`)—not merely between physical bodies.
+Relationships exist naturally between one Self (`I` — the conscious inner human being, distinct from the physical Body) and another Self (`I`)—not merely between physical bodies.
 - **Justice (`Nyaya`):** The **recognition, fulfilment, and evaluation** of human-human relationships leading to **Mutual Happiness (`Ubhay-Sukha`)**.
 - True justice rests upon **9 Established & Expressed Values**, anchored by two foundational pillars (**Trust** and **Respect**):
 
@@ -54,13 +54,13 @@ Relationships exist naturally between one Self (`I`) and another Self (`I`)—no
 
 ---
 
-## 3. Respect (`Samman`): Right Evaluation vs. Differentiation (`Asamman`)
+## 3. Respect (`Samman`): Right Evaluation vs. Differentiation (`Asamman` — lack of true respect)
 - **Respect (`Samman`):** **Right Evaluation** (*Sam + Maan* = evaluating neither too high nor too low, recognizing that at the level of Self `'I'`, *"The other is just like me"*—same goal, potential, and activity).
 - **Three Errors of Wrong Evaluation (Disrespect / `Apaman`):**
   1. **Over-evaluation (`Adhimulyan`):** Flattering excessively (*"You are divine"*) → inflates ego.
   2. **Under-evaluation (`Avamulyan`):** Looking down (*"You are useless"*) → hurts dignity.
   3. **Otherwise-evaluation (`Anyathamulyan`):** Evaluating falsely (*calling a scholar ignorant or judging a child's worth solely by wealth*).
-- **Disrespect via Differentiation (`Bhedbhav`):** Judging people unfairly on **Body** (*age, gender, race, skin color*), **Physical Facility** (*wealth, car, post*), or **Beliefs** (*caste, sect, political party/ism*). None of these belong to the Self (`I`)!
+- **Disrespect via Differentiation (`Bhedbhav` — unfair discrimination):** Judging people unfairly on **Body** (*age, gender, race, skin color*), **Physical Facility** (*wealth, car, post*), or **Beliefs** (*caste, sect, political party/ism*). None of these belong to the Self (`I`)!
 
 ---
 
@@ -68,7 +68,7 @@ Relationships exist naturally between one Self (`I`) and another Self (`I`)—no
 
 <example level="easy" title="Easy: Defining Justice and Listing Foundational vs. Complete Relationship Values">
 **Question:**
-Define **Justice (`Nyaya`)** in UHV, name the two **Foundational Values**, and identify the **Complete Value** among the 9 universal relationship values.
+Define **Justice (`Nyaya`)** in UHV (Universal Human Values), name the two **Foundational Values**, and identify the **Complete Value** among the 9 universal relationship values.
 
 **Step-by-Step Solution:**
 1. **Justice (`Nyaya`):** Recognizing human-human relationships, fulfilling them with right feelings, and evaluating that fulfilment together to ensure **Mutual Happiness (`Ubhay-Sukha`)**.

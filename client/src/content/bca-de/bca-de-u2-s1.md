@@ -4,16 +4,17 @@
 ---
 
 ## 1. The 7 Logic Gates (Basic, Universal & Derived)
+- Notation: $A, B$ = binary input bits (`0` or `1`), $Y$ = gate output bit, $\cdot$ = logical AND, $+$ = logical OR, $\overline{A}$ = logical NOT (complement of $A$), $\oplus$ = Exclusive-OR (**XOR**), and **IC** = Integrated Circuit.
 
 | Gate | Symbol / Boolean Eq | Truth Condition | IC Number (74xx) | Key Classification |
 | :--- | :--- | :--- | :--- | :--- |
 | **AND** | $Y = A \cdot B$ | `1` ONLY when ALL inputs are `1` | `7408` | Basic Gate |
 | **OR** | $Y = A + B$ | `1` when AT LEAST ONE input is `1` | `7432` | Basic Gate |
 | **NOT** | $Y = \overline{A}$ | Inverts input (`0 → 1`, `1 → 0`) | `7404` | Basic Gate (Inverter) |
-| **NAND** | $Y = \overline{A \cdot B}$ | `0` ONLY when ALL inputs are `1` | `7400` | **Universal Gate** |
-| **NOR** | $Y = \overline{A + B}$ | `1` ONLY when ALL inputs are `0` | `7402` | **Universal Gate** |
-| **XOR** | $Y = A \oplus B = \overline{A}B + A\overline{B}$ | `1` when inputs **DIFFER** (`0,1` or `1,0`) | `7486` | Arithmetic / Parity Gate |
-| **XNOR** | $Y = \overline{A \oplus B} = AB + \overline{A}\,\overline{B}$ | `1` when inputs are **EQUAL** (`0,0` or `1,1`) | `74266` | Equality / Comparator Gate |
+| **NAND (NOT-AND)** | $Y = \overline{A \cdot B}$ | `0` ONLY when ALL inputs are `1` | `7400` | **Universal Gate** |
+| **NOR (NOT-OR)** | $Y = \overline{A + B}$ | `1` ONLY when ALL inputs are `0` | `7402` | **Universal Gate** |
+| **XOR (Exclusive-OR)** | $Y = A \oplus B = \overline{A}B + A\overline{B}$ | `1` when inputs **DIFFER** (`0,1` or `1,0`) | `7486` | Arithmetic / Parity Gate |
+| **XNOR (Exclusive-NOR)** | $Y = \overline{A \oplus B} = AB + \overline{A}\,\overline{B}$ | `1` when inputs are **EQUAL** (`0,0` or `1,1`) | `74266` | Equality / Comparator Gate |
 
 - **Why NAND and NOR are Universal Gates:** Any Boolean circuit (`NOT`, `AND`, `OR`, `XOR`) can be constructed **purely using only NAND gates** (or purely using only NOR gates), simplifying mass IC fabrication!
   - `NOT` with NAND: tie both inputs $\to \overline{A \cdot A} = \overline{A}$.
@@ -60,9 +61,9 @@
 ---
 
 ## 2. Half Adder vs. Full Adder Truth Tables & Equations
-- **Half Adder:** Adds 2 single bits $A, B$; cannot accept a carry-in from a lower column!
+- **Half Adder:** Adds 2 single bits $A, B$ to produce Sum ($S$) and Carry ($C$); cannot accept a carry-in from a lower column!
   - $S = A \oplus B$, $C = A \cdot B$.
-- **Full Adder:** Adds 3 bits ($A, B, C_{\text{in}}$), built from **2 Half Adders + 1 OR gate**:
+- **Full Adder:** Adds 3 bits ($A, B$, and Carry-In $C_{\text{in}}$ from a lower stage) to produce Sum ($S$) and Carry-Out ($C_{\text{out}}$ to the next stage), built from **2 Half Adders + 1 OR gate**:
   - $S = A \oplus B \oplus C_{\text{in}}$
   - $C_{\text{out}} = AB + C_{\text{in}}(A \oplus B) = AB + BC_{\text{in}} + AC_{\text{in}}$
 
@@ -82,7 +83,7 @@
 ## 3. Half Subtractor vs. Full Subtractor Equations
 - **Half Subtractor ($A - B$):**
   - Difference $D = A \oplus B$, Borrow $B_{\text{out}} = \overline{A} \cdot B$ (`1` only when $A=0, B=1$).
-- **Full Subtractor ($A - B - B_{\text{in}}$):**
+- **Full Subtractor ($A - B - B_{\text{in}}$, where $B_{\text{in}}$ = Borrow-In bit from a lower stage):**
   - Difference $D = A \oplus B \oplus B_{\text{in}}$
   - Borrow-Out $B_{\text{out}} = \overline{A}B + B_{\text{in}}\overline{(A \oplus B)} = \overline{A}B + \overline{A}B_{\text{in}} + B B_{\text{in}}$.
 
@@ -105,8 +106,8 @@ Show how to build **(a) NOT**, **(b) AND**, and **(c) OR** gates using only 2-in
 Construct a 2-input **XOR Gate** ($Y = A \oplus B = \overline{A}B + A\overline{B}$) using exactly **4 NAND gates** and verify all 4 input combinations.
 
 **Step-by-Step Solution:**
-1. **Gate 1:** $G_1 = \overline{A \cdot B}$.
-2. **Gate 2 & Gate 3:** $G_2 = \overline{A \cdot G_1} = \overline{A} + AB$? Carefully: $G_2 = \overline{A \cdot \overline{AB}} = \overline{A} + AB = \overline{A} + B$? No: by De Morgan $\overline{A \cdot (\overline{A} + \overline{B})} = \overline{A} + AB$! Better written: $A \cdot \overline{AB} = A(\overline{A} + \overline{B}) = A\overline{B}$, so **Gate 2 outputs $\overline{A\overline{B}}$**, and **Gate 3 outputs $\overline{\overline{A}B}$**.
+1. **Gate 1 output:** $G_1 = \overline{A \cdot B}$.
+2. **Gate 2 ($G_2$) & Gate 3 ($G_3$):** $G_2 = \overline{A \cdot G_1} = \overline{A} + AB$? Carefully: $G_2 = \overline{A \cdot \overline{AB}} = \overline{A} + AB = \overline{A} + B$? No: by De Morgan $\overline{A \cdot (\overline{A} + \overline{B})} = \overline{A} + AB$! Better written: $A \cdot \overline{AB} = A(\overline{A} + \overline{B}) = A\overline{B}$, so **Gate 2 outputs $G_2 = \overline{A\overline{B}}$**, and **Gate 3 outputs $G_3 = \overline{\overline{A}B}$**.
 3. **Gate 4:** NAND(`G2, G3`) $= \overline{\overline{A\overline{B}} \cdot \overline{\overline{A}B}} = A\overline{B} + \overline{A}B = \mathbf{A \oplus B}$.
 4. **Gate Count:** Exactly **4 two-input NAND gates**!
 </example>
@@ -116,9 +117,9 @@ Construct a 2-input **XOR Gate** ($Y = A \oplus B = \overline{A}B + A\overline{B
 Derive algebraically how connecting **two Half Adders** (`HA1` and `HA2`) plus one **OR gate** implements a complete **Full Adder ($S, C_{\text{out}}$)**.
 
 **Step-by-Step Solution:**
-1. **First Half Adder (`HA1` on inputs $A, B$):**
+1. **First Half Adder (`HA1` on inputs $A, B$, giving Sum $S_1$ and Carry $C_1$):**
    $$S_1 = A \oplus B, \qquad C_1 = A \cdot B$$
-2. **Second Half Adder (`HA2` on inputs $S_1, C_{\text{in}}$):**
+2. **Second Half Adder (`HA2` on inputs $S_1, C_{\text{in}}$, giving Carry $C_2$):**
    $$S = S_1 \oplus C_{\text{in}} = \mathbf{A \oplus B \oplus C_{\text{in}}}$$
    $$C_2 = S_1 \cdot C_{\text{in}} = (A \oplus B)C_{\text{in}}$$
 3. **Final OR Gate ($C_{\text{out}} = C_1 + C_2$):**

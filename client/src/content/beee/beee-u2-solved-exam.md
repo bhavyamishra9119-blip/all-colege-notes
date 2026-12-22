@@ -60,7 +60,7 @@ centrifugal switch disconnects the auxiliary starting winding (in Split-Phase an
 motors) so the motor runs efficiently on the main winding alone.
 
 - **Four Standard Commercial Types:** 
-- **Split-Phase (Resistance-Start):** Uses thin high-resistance auxiliary coil (α ≈ 30°); low cost,
+- **Split-Phase (Resistance-Start):** Uses thin high-resistance auxiliary coil (phase-split angle $\alpha \approx 30^\circ$ between main and auxiliary currents); low cost,
 modest starting torque (small pumps, grinders).
 - **Capacitor-Start IM:** Adds electrolytic capacitor in series with auxiliary coil (α ≈ 80°–90°); very
 high starting torque (refrigerators, air compressors).
@@ -69,18 +69,18 @@ centrifugal switch → silent, reliable → ceiling fans & air blowers!).
 - **Shaded-Pole Motor:** Copper shading ring on salient poles; ultra-cheap, tiny starting torque
 (hair dryers, small desk fans, electric clocks).
 (a) Double-Field Revolving Torque
-At N=0: Tnet=0
+At $N=0$: net starting torque $T_{\text{net}}=0$
 Tf
 Tnet
 Tb
 +Ns−Ns
-(b) Capacitor-Start 1-Φ IM
+(b) Capacitor-Start Single-Phase (1-Φ) IM
 1-Φ
 AC
 Main
 C
 Aux
-SW
+Centrifugal Switch (SW)
 Rotor V
 Ia
 Im
@@ -116,7 +116,7 @@ Long-distance HV grid transmission (400 kV), local
 substations (11 kV → 415/230 V), phone/laptop
 adapters
 Special Transformers
-(CT, PT, Isolation)
+(Current Transformer [CT], Potential Transformer [PT], Isolation)
 Current/voltage scaling &
 galvanic safety
 Substation metering & protective relays (CT/PT),
@@ -148,13 +148,13 @@ large compressors
 Induction Motor
 Rugged, brushless, self-
 starting workhorse
-Factory pumps, blowers, conveyors, CNC plants, crushers,
+Factory pumps, blowers, conveyors, Computer Numerical Control (CNC) plants, crushers,
 hoists (slip-ring type for heavy starts)
 1-Phase
 Induction Motor
 Runs directly on home
 230 V single-phase
-Ceiling & exhaust fans (PSC), refrigerators & ACs (Cap-Start),
+Ceiling & exhaust fans (PSC), refrigerators & Air Conditioners (ACs) (Cap-Start),
 washing machines, domestic water pumps, hair dryers
 (Shaded-Pole)
 

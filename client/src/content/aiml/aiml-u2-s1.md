@@ -1,11 +1,11 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-FUNDAMENTALS OF AIML • UNIT–2 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE
+FUNDAMENTALS OF AIML (Artificial Intelligence & Machine Learning) • UNIT–2 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE
 STUDY NOTES
 Searching Algorithms & Knowledge Representation
 - **Strictly Syllabus-Aligned Notes:** Built point-by-point from basic AI concepts to exam mastery — covering
-Searching for Solutions, Uninformed Search (BFS & DFS), Data-Driven & Goal-Driven Search, Search with
-Partial Information (Heuristic Search), Logical KR (Propositional & Predicate Calculus, Unification, Resolution),
+Searching for Solutions, Uninformed Search (BFS — Breadth-First Search & DFS — Depth-First Search), Data-Driven & Goal-Driven Search, Search with
+Partial Information (Heuristic Search), Logical KR (Knowledge Representation: Propositional & Predicate Calculus, Unification, Resolution),
 Procedural KR (Production Systems & Types), Network KR (Semantic Networks & Conceptual Graphs), and
 Structured KR (Scripts, Frames & Objects).
 
@@ -23,7 +23,7 @@ Structured KR (Scripts, Frames & Objects).
 
 - **4. Search with Partial Info:** Heuristic Search
 
-(Best-First, A* Search, Hill Climbing)
+(Best-First, A* — A-Star — Search, Hill Climbing)
 
 ## PART II: KNOWLEDGE REPRESENTATION
 
@@ -35,7 +35,7 @@ Calculus, Unification & Resolution
 - **6. Procedural KR:** Production Systems
 
 
-- **7. Network KR:** Semantic Nets & CGs
+- **7. Network KR:** Semantic Nets & CGs (Conceptual Graphs)
 
 
 - **8. Structured KR:** Scripts, Frames & Objects
@@ -106,12 +106,12 @@ Calculus, Unification & Resolution
 
 | Evaluation Criterion | Breadth-First Search (BFS) | Depth-First Search (DFS) |
 | :--- | :--- | :--- |
-| **Frontier Data Structure** | **FIFO Queue** | **LIFO Stack (or Recursion stack)** |
+| **Frontier Data Structure** | **FIFO (First-In, First-Out) Queue** | **LIFO (Last-In, First-Out) Stack (or Recursion stack)** |
 | **Node Expansion Strategy** | Explores all nodes at depth $d$ before moving to $d+1$ | Follows a single branch down to its maximum depth $m$ |
-| **Completeness** | **Yes** (Always finds goal if $b$ is finite) | **No** (Can get trapped in infinite depth loops) |
+| **Completeness** | **Yes** (Always finds goal if branching factor $b$ is finite) | **No** (Can get trapped in infinite depth loops) |
 | **Optimality** | **Yes** (Guaranteed shortest path if step cost = 1) | **No** (May return deeper non-optimal path first) |
-| **Time Complexity** | $O(b^d)$ (Exponential in depth of solution) | $O(b^m)$ (Exponential in maximum depth) |
-| **Space Complexity** | **$O(b^d)$ (Enormous! Consumes all RAM)** | **$O(b \cdot m)$ (Linear & highly memory-efficient)** |
+| **Time Complexity** | $O(b^d)$ (where $O(\cdot)$ is Big-O worst-case complexity; exponential in depth of solution) | $O(b^m)$ (Exponential in maximum depth) |
+| **Space Complexity** | **$O(b^d)$ (Enormous! Consumes all RAM — Random Access Memory)** | **$O(b \cdot m)$ (Linear & highly memory-efficient)** |
 
 
 
@@ -248,7 +248,7 @@ Complete? No (can get trapped forever in infinite branches or cycles without vis
 depth limit).
 Optimal? No (may find a long winding path down the left branch even if a 1-step goal sat on
 the right!).
-- **Time Complexity:** O(bm) (can be terrible if max depth m >> d).
+- **Time Complexity:** O(bm) (can be terrible if max depth m >> d, i.e., much greater than d).
 - **Space Complexity:** O(b × m) (Linear memory!) — Huge Advantage: Uses tiny RAM because it
 stores only the single active path plus unexpanded siblings!
 Fundamentals of
@@ -376,7 +376,7 @@ A state-space search tree has a uniform branching factor $b = 4$, shallowest goa
 1. **BFS Space Complexity ($O(b^d)$):**
    - Nodes at depth $d = 6$: $4^6 = 4{,}096$ nodes (and total tree up to depth 6 is $\frac{4^7 - 1}{3} = 5{,}461$ nodes; using standard $b^d = 4{,}096$ frontier nodes):
    - $\text{RAM}_{\text{BFS}} = 4{,}096 \times 512\text{ bytes} = 2{,}097{,}152\text{ bytes}$.
-   - In MB: $\frac{2{,}097{,}152}{1{,}048{,}576} = 2.0\text{ MB}$ (and if $d = 12$, $4^{12} \times 512\text{ B} = 8\text{ GB}$!).
+   - In MB: $\frac{2{,}097{,}152}{1{,}048{,}576} = 2.0\text{ MB}$ (and if $d = 12$, $4^{12} \times 512\text{ B} = 8\text{ GB}$, where B = bytes and GB = Gigabytes!).
 2. **DFS Space Complexity ($O(b \cdot m)$):**
    - Max nodes in memory $= b \cdot m = 4 \times 15 = 60\text{ nodes}$.
    - $\text{RAM}_{\text{DFS}} = 60 \times 512\text{ bytes} = 30{,}720\text{ bytes}$.

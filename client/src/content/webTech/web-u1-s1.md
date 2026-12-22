@@ -12,8 +12,8 @@ Transfer Protocol (HTTP) • Searching & Web-Casting Techniques
 • Internet vs. WWW
 • History & Web 1.0–3.0
 • Application Areas
-• HW, SW, ISP & Protocols
-• IP, DNS & URL Anatomy
+• HW (Hardware), SW (Software), ISP (Internet Service Provider) & Protocols
+• IP (Internet Protocol), DNS (Domain Name System) & URL (Uniform Resource Locator) Anatomy
 
 ### 2. Core Web Architecture
 
@@ -29,7 +29,7 @@ Transfer Protocol (HTTP) • Searching & Web-Casting Techniques
 • Crawling, Indexing, Rank
 • Boolean Search Operators
 • Web-Casting (Push/Pull)
-• Streaming, RSS & Unicast
+• Streaming, RSS (Really Simple Syndication) & Unicast
 
 
 
@@ -92,9 +92,9 @@ Transfer Protocol (HTTP) • Searching & Web-Casting Techniques
 | Attribute | The Internet | The World Wide Web (WWW) |
 | :--- | :--- | :--- |
 | **Fundamental Nature** | Global physical network of interconnected computers, cables, routers & satellites | High-level distributed information service operating **on top** of the Internet |
-| **Creation Origin** | ARPANET (1969), DoD / Vint Cerf & Bob Kahn | Invented by Sir Tim Berners-Lee at CERN (1989) |
-| **Primary Protocols** | TCP, IP, UDP, BGP, ICMP | HTTP, HTTPS, WebSocket |
-| **Addressing System** | IP Addresses (e.g. `192.168.1.1` or IPv6) | Uniform Resource Locators (URLs e.g. `https://...`) |
+| **Creation Origin** | ARPANET (Advanced Research Projects Agency Network, 1969), DoD (U.S. Department of Defense) / Vint Cerf & Bob Kahn | Invented by Sir Tim Berners-Lee at CERN (European Organization for Nuclear Research, 1989) |
+| **Primary Protocols** | TCP (Transmission Control Protocol), IP, UDP (User Datagram Protocol), BGP (Border Gateway Protocol), ICMP (Internet Control Message Protocol) | HTTP, HTTPS (HTTP Secure), WebSocket |
+| **Addressing System** | IP Addresses (e.g. `192.168.1.1` or IPv6 (Internet Protocol version 6)) | Uniform Resource Locators (URLs e.g. `https://...`) |
 | **Metaphor** | The physical highway and asphalt roads system | The delivery trucks, courier packages & cars driving on the highway |
 
 
@@ -105,7 +105,7 @@ Transfer Protocol (HTTP) • Searching & Web-Casting Techniques
 ### 1.1 What Is the Internet?
 
 - **Definition:** The Internet (short for Interconnected Network) is a massive, global "network of
-networks" linking billions of heterogeneous computers, servers, routers, smartphones, and IoT
+networks" linking billions of heterogeneous computers, servers, routers, smartphones, and IoT (Internet of Things)
 devices across the world using standardized communication protocols—primarily the TCP/IP
 protocol suite.
 - **Decentralized Infrastructure:** No single company, country, or central computer owns or controls
@@ -114,8 +114,8 @@ lines, Wi-Fi, cellular towers, satellites) broken into small chunks called packe
 Switching).
 Key Services Running Over the Internet: The Internet is the underlying physical and networking
 highway supporting numerous independent services—including the World Wide Web
-(HTTP/HTTPS), Email (SMTP/IMAP/POP3), File Transfer (FTP/SFTP), Remote Login (SSH),
-and Voice/Video Calling (VoIP).
+(HTTP/HTTPS), Email (SMTP (Simple Mail Transfer Protocol)/IMAP (Internet Message Access Protocol)/POP3 (Post Office Protocol version 3)), File Transfer (FTP (File Transfer Protocol)/SFTP (SSH File Transfer Protocol)), Remote Login (SSH (Secure Shell)),
+and Voice/Video Calling (VoIP (Voice over Internet Protocol)).
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 
@@ -167,10 +167,10 @@ Strictly requires the Internet (or an IP
 network) to operate
 Governing
 Bodies
-IETF (protocols), ICANN (domains & IPs),
-ISOC
+IETF (Internet Engineering Task Force — protocols), ICANN (Internet Corporation for Assigned Names and Numbers — domains & IPs),
+ISOC (Internet Society)
 W3C (World Wide Web Consortium —
-HTML, CSS, Web standards)
+HTML, CSS (Cascading Style Sheets), Web standards)
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 
@@ -180,8 +180,8 @@ HTML, CSS, Web standards)
 ### 2.1 Historical Milestones (From ARPANET to Modern Web)
 
 1969 — ARPANET (Precursor of the Internet): The U.S. Department of Defense's Advanced
-Research Projects Agency launched ARPANET, connecting four university computers (UCLA,
-Stanford, UCSB, Utah) using packet switching.
+Research Projects Agency launched ARPANET, connecting four university computers (UCLA (University of California, Los Angeles),
+Stanford, UCSB (University of California, Santa Barbara), Utah) using packet switching.
 1974–1983 — Birth of TCP/IP & DNS: Vint Cerf and Bob Kahn designed TCP/IP; on January 1,
 1983, ARPANET officially adopted TCP/IP as its standard protocol—widely regarded as the
 birthday of the modern Internet. Paul Mockapetris introduced the Domain Name System (DNS) in
@@ -190,18 +190,18 @@ birthday of the modern Internet. Paul Mockapetris introduced the Domain Name Sys
 - **wrote "Information Management:** A Proposal" at CERN (Geneva, Switzerland) to help scientists
 share linked documents seamlessly across incompatible computers.
 1990–1991 — First Web Browser, Server & Website: Berners-Lee built the first web
-browser/editor (WorldWideWeb, later renamed Nexus), the first web server (CERN httpd), and
+browser/editor (WorldWideWeb, later renamed Nexus), the first web server (CERN httpd (HTTP daemon)), and
 published the world's first webpage (info.cern.ch) in August 1991.
 1993 — Public Release & Mosaic Browser: CERN placed WWW software into the public
-domain (royalty-free) in April 1993. Marc Andreessen and Eric Bina released NCSA Mosaic—the
+domain (royalty-free) in April 1993. Marc Andreessen and Eric Bina released NCSA (National Center for Supercomputing Applications) Mosaic—the
 first popular graphical web browser capable of displaying inline images alongside text—sparking
 explosive public adoption.
 1994 — Founding of W3C & Netscape Navigator: Tim Berners-Lee founded the World Wide
-Web Consortium (W3C) at MIT to maintain open Web standards; Netscape Navigator
-popularized SSL encryption and JavaScript (1995).
-2000s–Present — Interactive, Mobile & Semantic Web: Rise of AJAX and social platforms
-(Web 2.0), HTML5 & responsive mobile web, universal HTTPS encryption, cloud APIs, HTTP/2 &
-HTTP/3, and AI/decentralized Semantic Web initiatives (Web 3.0).
+Web Consortium (W3C) at MIT (Massachusetts Institute of Technology) to maintain open Web standards; Netscape Navigator
+popularized SSL (Secure Sockets Layer) encryption and JavaScript (1995).
+2000s–Present — Interactive, Mobile & Semantic Web: Rise of AJAX (Asynchronous JavaScript and XML) and social platforms
+(Web 2.0), HTML5 (HTML version 5) & responsive mobile web, universal HTTPS encryption, cloud APIs (Application Programming Interfaces), HTTP/2 &
+HTTP/3, and AI (Artificial Intelligence)/decentralized Semantic Web initiatives (Web 3.0).
 - **Evolution Timeline:** From Packet-Switched ARPANET to Web 3.0
 1969
 ARPANET Launch
@@ -231,11 +231,11 @@ Web 1.0 (The Static / Read-Only Web, ~1991–2004): Consisted primarily of stati
 published by organizations; users were passive consumers who could only read information with
 minimal interactivity (e.g., early Yahoo directories, static brochure sites).
 Web 2.0 (The Social / Read-Write Web, ~2004–Present): Transformed the Web into a
-participatory platform powered by dynamic server backends, AJAX, CSS3, and APIs. Users both
+participatory platform powered by dynamic server backends, AJAX, CSS3 (Cascading Style Sheets version 3), and APIs. Users both
 read and create content—blogs, wikis, video sharing, social networks, and collaborative web apps
 (e.g., Wikipedia, YouTube, GitHub, Google Docs).
 Web 3.0 (The Semantic / Intelligent / Read-Write-Execute Web): Emphasizes machine-
-understandable metadata (RDF, OWL, Linked Data), AI-driven personalization, ubiquitous IoT
+understandable metadata (RDF (Resource Description Framework), OWL (Web Ontology Language), Linked Data), AI-driven personalization, ubiquitous IoT
 connectivity, and decentralized user-owned identity/data architectures.
 
 > 📊 **Table 2: Generation Comparison Matrix — Web 1.0 vs. Web 2.0 vs. Web 3.0**
@@ -254,16 +254,16 @@ autonomous)
 Content Creator Website owners /
 companies only
 Users & communities
-(UGC)
+(UGC (User-Generated Content))
 Users, AI agents & linked
 knowledge graphs
 Core
 Technologies
 Static HTML, HTTP/1.0,
-CGI
+CGI (Common Gateway Interface)
 AJAX, JavaScript,
-XML/JSON, REST APIs
-Semantic Web (RDF/OWL), AI/ML,
+XML (eXtensible Markup Language)/JSON (JavaScript Object Notation), REST (Representational State Transfer) APIs
+Semantic Web (RDF/OWL), AI/ML (Machine Learning),
 Decentralized APIs
 Typical
 Examples
@@ -296,8 +296,8 @@ collaboration (Gmail, Zoom, Slack, Teams).
 ### 2. E-Commerce &
 
 Digital Marketing
-Online marketplaces (B2C, B2B,
-C2C), digital catalogs, payment
+Online marketplaces (B2C (Business-to-Consumer), B2B (Business-to-Business),
+C2C (Consumer-to-Consumer)), digital catalogs, payment
 gateways
 24×7 borderless buying/selling, order tracking,
 personalized recommendations (Amazon,
@@ -345,7 +345,7 @@ Flipkart).
 **Question:**
 A student claims: *"The Internet and the World Wide Web are the same thing, and `<!DOCTYPE html>` is optional in modern browsers."*
 1. Identify the two conceptual errors in the claim.
-2. Write a minimal valid HTML5 page skeleton with `UTF-8` encoding and responsive viewport support.
+2. Write a minimal valid HTML5 page skeleton with `UTF-8` (8-bit Unicode Transformation Format) encoding and responsive viewport support.
 
 **Step-by-Step Solution:**
 1. **Conceptual Corrections:**
@@ -386,7 +386,7 @@ Classify the following three web applications into **Web 1.0**, **Web 2.0**, or 
    - *Interaction Mode:* One-way passive consumption; visitors only read static HTML pages without contributing content.
    - *Core Tech:* Static HTML files served over HTTP without client-side interactivity or user-generated databases.
 2. **App B → Web 2.0 (Social / Read-Write Web):**
-   - *Interaction Mode:* Two-way participatory platform supporting User-Generated Content (UGC).
+   - *Interaction Mode:* Two-way participatory platform supporting User-Generated Content (UGC (User-Generated Content)).
    - *Core Tech:* JavaScript, AJAX/Fetch, JSON REST APIs, and dynamic backend databases.
 3. **App C → Web 3.0 (Semantic / Intelligent Web):**
    - *Interaction Mode:* Read-Write-Execute with machine-understandable metadata.
@@ -401,14 +401,14 @@ Classify the following three web applications into **Web 1.0**, **Web 2.0**, or 
 **Question:**
 A B.Tech college portal serves `/api/notices` from a Node.js + MySQL backend behind Nginx.
 1. Trace the exact 4-step request–response path when a browser loads the page and fetches notices.
-2. Write clean semantic HTML5 + JavaScript (`fetch`) code that renders the fetched JSON array `[{ "id": 1, "title": "Exam Schedule" }]` safely into a `<ul>` without XSS risk.
+2. Write clean semantic HTML5 + JavaScript (`fetch`) code that renders the fetched JSON array `[{ "id": 1, "title": "Exam Schedule" }]` safely into a `<ul>` without XSS (Cross-Site Scripting) risk.
 
 **Step-by-Step Solution:**
 1. **Client–Server Trace:**
-   - **Step 1:** Browser resolves the domain via **DNS** to the server IP and opens a **TCP/TLS** connection (Port 443).
+   - **Step 1:** Browser resolves the domain via **DNS** to the server IP and opens a **TCP/TLS** (Transport Layer Security) connection (Port 443).
    - **Step 2:** Browser sends an `HTTP GET /` request; **Nginx** serves the static HTML5 shell (`200 OK`).
    - **Step 3:** Browser executes JS, sending an asynchronous `HTTP GET /api/notices` request; Nginx reverse-proxies it to **Node.js**, which queries **MySQL**.
-   - **Step 4:** Node.js returns `200 OK` with `Content-Type: application/json`, and JS updates the DOM.
+   - **Step 4:** Node.js returns `200 OK` with `Content-Type: application/json`, and JS updates the DOM (Document Object Model).
 2. **Safe Semantic HTML5 + JS Implementation:**
 ```html
 <!DOCTYPE html>

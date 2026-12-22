@@ -42,19 +42,19 @@ English contains thousands of pairs that look alike, sound alike, or share spell
 
 | Confused Pair | Word 1 Meaning & Usage | Word 2 Meaning & Usage |
 | :--- | :--- | :--- |
-| **Accept / Except** | **Accept** (Verb): receive willingly (*Accept an offer*) | **Except** (Prep.): excluding (*All came except Ravi*) |
+| **Accept / Except** | **Accept** (Verb): receive willingly (*Accept an offer*) | **Except** (Prep. = Preposition): excluding (*All came except Ravi*) |
 | **Advice / Advise** | **Advice** (Noun): guidance (*Good legal advice*) | **Advise** (Verb): to recommend (*Lawyers advise clients*) |
 | **Affect / Effect** | **Affect** (Verb): influence (*Rain affected traffic*) | **Effect** (Noun): result (*Side effect of a policy*) |
 | **Adopt / Adapt / Adept** | **Adopt**: take as own (*Adopt a child/rule*) | **Adapt**: adjust (*Adapt to code*); **Adept**: skilled expert |
 | **Allusion / Illusion** | **Allusion**: indirect literary/legal reference | **Illusion**: false perception or mirage |
-| **Elicit / Illicit** | **Elicit** (Verb): draw out a reply (*Elicit truth*) | **Illicit** (Adj.): unlawful/forbidden (*Illicit trade*) |
+| **Elicit / Illicit** | **Elicit** (Verb): draw out a reply (*Elicit truth*) | **Illicit** (Adj. = Adjective): unlawful/forbidden (*Illicit trade*) |
 | **Eminent / Imminent** | **Eminent**: famous & respected (*Eminent jurist*) | **Imminent**: about to happen soon (*Imminent verdict*) |
 | **Judicial / Judicious** | **Judicial**: relating to courts/judges | **Judicious**: wise, sensible, well-balanced decision |
 | **Persecute / Prosecute** | **Persecute**: harass unfairly for beliefs | **Prosecute**: bring formal criminal charges in court |
 | **Precede / Proceed** | **Precede**: come before in time/order | **Proceed**: move forward or continue action |
 | **Principal / Principle** | **Principal**: college head / main sum of money | **Principle**: fundamental moral or scientific rule |
 | **Stationary / Stationery** | **Stationary**: unmoving (*Stationary car*) | **Stationery**: paper, pens, envelopes (*E = Envelope*) |
-| **Compliment / Complement** | **Compliment**: praise (*Nice compliment*) | **Complement**: completes a whole (*UI complements UX*) |
+| **Compliment / Complement** | **Compliment**: praise (*Nice compliment*) | **Complement**: completes a whole (*UI [User Interface] complements UX [User Experience]*) |
 
 ---
 

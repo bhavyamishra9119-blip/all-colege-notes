@@ -37,7 +37,7 @@ Hence the series is **Convergent**.
 
 <example level="hard" title="Question 24 (6 Marks): Full Fourier Expansion of Discontinuous Square Wave">
 **Question:**  
-Obtain the Fourier series expansion for $f(x) = -k$ on $(-\pi, 0)$ and $f(x) = +k$ on $(0, \pi)$. Hence deduce $1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \dots = \frac{\pi}{4}$.
+Obtain the Fourier series expansion for the square wave $f(x) = -k$ on $(-\pi, 0)$ and $f(x) = +k$ on $(0, \pi)$ (where $k$ is a constant amplitude). Hence deduce $1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \dots = \frac{\pi}{4}$.
 
 **Step-by-Step Solution:**
 Since $f(x)$ is odd, $a_0 = 0, a_n = 0$, and $b_n = \frac{2}{\pi}\int_0^\pi k\sin(nx)dx = \frac{2k}{n\pi}[1 - (-1)^n] = \frac{4k}{n\pi}$ for odd $n$.

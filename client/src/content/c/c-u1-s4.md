@@ -12,13 +12,13 @@ binary machine code.
 
 - **2. Compiler:** Translates the entire high-level source program at once into an independent
 
-machine-code executable file (e.g., GCC for C, G++ for C++). Displays all syntax errors together
+machine-code executable file (e.g., GCC for C, G++ [GNU C++ Compiler] for C++). Displays all syntax errors together
 after scanning; once compiled, execution is extremely fast without needing the compiler again.
 
 - **3. Interpreter:** Translates and executes a high-level program line by line (statement by
 
 statement) without producing a standalone machine-code file (e.g., standard Python, early
-BASIC). Stops immediately upon encountering the first syntax error; easier to debug interactively,
+BASIC [Beginner's All-purpose Symbolic Instruction Code]). Stops immediately upon encountering the first syntax error; easier to debug interactively,
 but slower at runtime because translation repeats every execution.
 
 ### 1. Compiler Workflow (e.g., C via GCC) — Translates Entire File First:
@@ -27,7 +27,7 @@ Source (prog.c) Compiler Object (.obj) Linker Executable (.exe)
 
 ### 2. Interpreter Workflow (e.g., Python) — Translates & Executes Line-by-Line:
 
-HLL Source (1 line/step) Interpreter (No .exe saved) Immediate Program Output
+HLL (High-Level Language) Source (1 line/step) Interpreter (No .exe saved) Immediate Program Output
 
 ### 3. Assembler Workflow — Translates Low-Level Assembly Mnemonics to Binary:
 
@@ -42,7 +42,7 @@ Parameter Compiler Interpreter Assembler
 Input Source High-Level Language (C,
 C++)
 High-Level Language
-(Python, JS)
+(Python, JS [JavaScript])
 Assembly Language
 (Mnemonics)
 Translation Unit Entire program at once One statement/line at a
@@ -71,7 +71,7 @@ instructions)
 
 ### 2.3 Features and Applications of C
 
-- **Origin:** Developed by Dennis Ritchie at AT&T Bell Laboratories in 1972 (evolving from BCPL and
+- **Origin:** Developed by Dennis Ritchie at AT&T Bell Laboratories in 1972 (evolving from BCPL [Basic Combined Programming Language] and
 B) primarily to build the UNIX Operating System; later standardized by ANSI (C89/C90) and ISO
 (C99, C11, C17, C23).
 - **Key Features of C:** 
@@ -106,9 +106,9 @@ free).
 - **Major Real-World Applications of C:** 
 - **Operating System Kernels:** Core parts of Linux, Windows, macOS, and UNIX are written in
 C.
-- **Embedded Systems & IoT Firmware:** Microcontrollers in automobiles, medical devices,
+- **Embedded Systems & IoT (Internet of Things) Firmware:** Microcontrollers in automobiles, medical devices,
 routers, and smart appliances.
-- **Compilers, Interpreters & Runtimes:** The reference Python interpreter (CPython), Git, and
+- **Compilers, Interpreters & Runtimes:** The reference Python interpreter (CPython, Python's standard C implementation), Git, and
 major compiler backends.
 - **Database Management Systems:** High-performance storage engines like MySQL,
 PostgreSQL, Oracle, and SQLite.
@@ -244,7 +244,7 @@ Illustrates preprocessing, global scope, main execution entry, and subprogram li
 
 <example level="easy" title="Easy: Complete 6-Section C Program for Temperature Conversion">
 **Question:**
-Write a well-structured C program following the 6-section standard layout (Documentation, Link, Definition, Global Declaration/Prototype, `main()`, Subprogram) to convert `37.0` °C to Fahrenheit using $F = C \times \frac{9}{5} + 32$.
+Write a well-structured C program following the 6-section standard layout (Documentation, Link, Definition, Global Declaration/Prototype, `main()`, Subprogram) to convert `37.0` °C (degrees Celsius) to Fahrenheit using $F = C \times \frac{9}{5} + 32$ (where $F$ is temperature in Fahrenheit and $C$ is temperature in Celsius).
 
 **Step-by-Step Solution:**
 1. Use `#define SCALE (9.0f / 5.0f)` and `#define OFFSET 32.0f` in the Definition section (no trailing semicolons).
@@ -321,7 +321,7 @@ Classify each of the following 3 C defects by its exact compilation/execution st
 
 **Step-by-Step Solution:**
 1. `#include <stdio.h>;` → **Compiler Syntax Error** (the trailing `;` remains after preprocessing as an extra empty statement outside a function or invalid token).
-2. `int Main(void)` → **Linker Error** (`ld` cannot find the mandatory entry point `main`).
+2. `int Main(void)` → **Linker Error** (`ld`, the Unix/GNU linker program, cannot find the mandatory entry point `main`).
 3. `(10 + 20) / 0` → **Semantic / Runtime Error** (valid C grammar, but division by zero is undefined behavior). Guarding with `if (divisor != 0)` prevents the crash.
 
 ```c

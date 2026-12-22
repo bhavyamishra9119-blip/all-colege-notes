@@ -87,7 +87,7 @@ ELSE ... ENDIF, WHILE ... ENDWHILE).
 ### 3. Focus on algorithmic intent rather than language-specific syntax (no #include, %d, or ;).
 
 
-> 📝 **Worked Example: Pseudocode for Checking Whether a Number Is Prime**
+> 📝 **Worked Example: Pseudocode for Checking Whether a Number Is Prime** (here `sqrt(N)` is the square root of $N$, and `MOD` gives the remainder after integer division)
 
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
@@ -178,7 +178,7 @@ Compute average and display result.
 - **Level 2 (Concrete Refinement):** 
 - **Refine (1):** Read N; set sum = 0; set i = 1.
 - **Refine (2):** While i <= N, read mark, add sum = sum + mark, increment i = i + 1.
-- **Refine (3):** If N > 0, compute avg = (float)sum / N and print avg; else print
+- **Refine (3):** If N > 0, compute `avg` (average) = `(float)sum / N` (explicitly type-casting `sum` to a floating-point `float` decimal) and print `avg`; else print
 "Invalid N".
 (A) Top-Down Stepwise Refinement (Class Average)
 - **L0:** Compute Class Average
@@ -187,7 +187,7 @@ Read N
 sum = 0
 i = 1
 while i<=N:
-Read m
+Read m (each student's mark)
 sum+=m; i++
 if N > 0:
 avg = sum/N
@@ -199,8 +199,8 @@ Step 3
 
 ### 1. Sequence
 
-C?
-T F
+C? (Condition check)
+T (True) F (False)
 
 ### 2. Selection
 
@@ -280,7 +280,7 @@ Translate the flowchart logic for computing the sum of the first $N$ natural num
 **Step-by-Step Solution:**
 1. Initialize accumulator `sum = 0` and counter `i = 1`.
 2. Repeat while `i <= N`: add `i` to `sum`, then increment `i`.
-3. For $N = 10$: $\sum_{i=1}^{10} i = \frac{10 \times 11}{2} = 55$.
+3. For $N = 10$: using summation notation $\sum$ (adding terms from $i = 1$ to $10$), $\sum_{i=1}^{10} i = \frac{10 \times 11}{2} = 55$.
 
 ```c
 #include <stdio.h>

@@ -8,23 +8,23 @@
 
 | Dimension | Key Characteristics & Advantages | Limitations of Conventional Computers |
 | :--- | :--- | :--- |
-| **Speed** | Executes millions/billions of instructions per second (MIPS / GFLOPS) | **Zero IQ:** Cannot think or make decisions without programmed rules |
+| **Speed** | Executes millions/billions of instructions per second (**MIPS** — Million Instructions Per Second / **GFLOPS** — Billion Floating-Point Operations Per Second) | **Zero IQ (Intelligence Quotient):** Cannot think or make decisions without programmed rules |
 | **Accuracy** | Performs calculations with 100% consistency (**GIGO:** Garbage In, Garbage Out) | **No Common Sense / Intuition:** Fails on ambiguous or unmodeled real-world edge cases |
 | **Diligence** | Works continuously for hours without fatigue, boredom, or loss of concentration | **Strict Dependency:** Requires electricity, cooling, software instructions, and maintenance |
-| **Versatility** | Switches seamlessly from word processing and spreadsheets to graphics or AI | **No Feelings / Ethics:** Cannot judge moral impact or show emotional empathy independently |
+| **Versatility** | Switches seamlessly from word processing and spreadsheets to graphics or **AI (Artificial Intelligence)** | **No Feelings / Ethics:** Cannot judge moral impact or show emotional empathy independently |
 | **Storage & Recall** | Retains terabytes of structured data with instant millisecond retrieval | **Security Exposure:** Vulnerable to malware, hardware failure, and unauthorized access |
 
 ---
 
 ## 2. Five Generations of Computers
 
-| Generation | Period | Core Switching Technology | Memory & I/O | Key Features & Examples |
+| Generation | Period | Core Switching Technology | Memory & I/O (Input/Output) | Key Features & Examples |
 | :--- | :--- | :--- | :--- | :--- |
-| **1st Gen** | 1940s–1956 | **Vacuum Tubes** | Magnetic Drums; Punch Cards | Huge heat, slow, machine language (`ENIAC`, `UNIVAC I`) |
-| **2nd Gen** | 1956–1963 | **Transistors** | Magnetic Core; Magnetic Tape | Smaller, cooler, Assembly / FORTRAN / COBOL (`IBM 1401`, `IBM 7094`) |
-| **3rd Gen** | 1964–1971 | **Integrated Circuits (IC — SSI/MSI)** | Semiconductor RAM; Keyboard/Monitor | Faster, operating systems, multiprogramming (`IBM System/360`, `PDP-8`) |
-| **4th Gen** | 1971–Present | **Microprocessors (VLSI / ULSI)** | High-speed RAM/SSD; GUI Mouse | Personal computers, networks, C/C++, laptops (`Intel 4004`, `IBM PC`, Apple Mac) |
-| **5th Gen** | Present & Beyond | **ULSI + AI Accelerators / Quantum** | Cloud + NVMe + HBM; Voice/Vision | Parallel processing, Deep Learning, NPUs, natural language (`IBM Summit`, Google TPU, Quantum) |
+| **1st Gen** | 1940s–1956 | **Vacuum Tubes** | Magnetic Drums; Punch Cards | Huge heat, slow, machine language (`ENIAC` — Electronic Numerical Integrator and Computer, `UNIVAC I` — Universal Automatic Computer I) |
+| **2nd Gen** | 1956–1963 | **Transistors** | Magnetic Core; Magnetic Tape | Smaller, cooler, Assembly / FORTRAN (Formula Translation) / COBOL (Common Business-Oriented Language) (`IBM 1401`, `IBM 7094`) |
+| **3rd Gen** | 1964–1971 | **Integrated Circuits (IC — SSI/MSI: Small/Medium-Scale Integration)** | Semiconductor **RAM (Random Access Memory)**; Keyboard/Monitor | Faster, operating systems, multiprogramming (`IBM System/360`, `PDP-8`) |
+| **4th Gen** | 1971–Present | **Microprocessors (VLSI / ULSI: Very/Ultra-Large-Scale Integration)** | High-speed RAM/**SSD (Solid-State Drive)**; **GUI (Graphical User Interface)** Mouse | Personal computers (**PC**), networks, C/C++, laptops (`Intel 4004`, `IBM PC`, Apple Mac) |
+| **5th Gen** | Present & Beyond | **ULSI + AI Accelerators / Quantum** | Cloud + **NVMe (Non-Volatile Memory Express)** + **HBM (High Bandwidth Memory)**; Voice/Vision | Parallel processing, Deep Learning, **NPUs (Neural Processing Units)**, natural language (`IBM Summit`, Google **TPU (Tensor Processing Unit)**, Quantum) |
 
 ---
 
@@ -82,7 +82,7 @@
 1. **Input Unit:** Converts human-readable text, clicks, images, or voice into binary signals ($0$s and $1$s).
 2. **Control Unit (CU):** Acts as the coordinator — fetches instructions from memory, decodes them, and issues control timing signals across all units.
 3. **Arithmetic Logic Unit (ALU):** Performs integer/floating-point arithmetic (`+`, `-`, `*`, `/`) and logical/relational comparisons (`<`, `>`, `==`, `AND`, `OR`).
-4. **Registers & Memory Unit:** Registers hold immediate operands inside the CPU; Primary RAM holds active programs; Secondary storage keeps permanent data.
+4. **Registers & Memory Unit:** Registers hold immediate operands inside the **CPU (Central Processing Unit)**; Primary RAM holds active programs; Secondary storage keeps permanent data.
 5. **Output Unit:** Converts binary results back into visual screens, printed paper, or audio.
 
 ---
@@ -91,11 +91,11 @@
 
 | Computer Category | Computing Scale & Architecture | Typical Users & Real-World Applications |
 | :--- | :--- | :--- |
-| **Microcomputer** | Single-chip microprocessor CPU, compact RAM (8–64 GB) | Personal Desktops, Laptops, Tablets, Smartphones for students, office, browsing |
-| **Minicomputer (Mid-Range)** | Multi-user multiprocessing server supporting 10–200 terminals | College ERP servers, departmental lab servers, mid-size manufacturing plants |
+| **Microcomputer** | Single-chip microprocessor CPU, compact RAM (8–64 **GB** — Gigabytes) | Personal Desktops, Laptops, Tablets, Smartphones for students, office, browsing |
+| **Minicomputer (Mid-Range)** | Multi-user multiprocessing server supporting 10–200 terminals | College **ERP (Enterprise Resource Planning)** servers, departmental lab servers, mid-size manufacturing plants |
 | **Mainframe Computer** | Ultra-high I/O reliability, massive storage, thousands of concurrent users | Banking core ledgers, airline reservations, railway ticketing, insurance (`IBM Z`) |
-| **Supercomputer** | Thousands of CPU/GPU nodes working in parallel (**FLOPS** / Exascale) | Climate modeling, nuclear simulation, astrophysics, drug discovery (`PARAM`, `Frontier`) |
-| **AI-Powered Computers** | Integrates **NPU (Neural Processing Unit)** / Tensor Cores with CPU & GPU | On-device LLMs, real-time Copilot assistance, speech transcription, computer vision |
+| **Supercomputer** | Thousands of CPU/**GPU (Graphics Processing Unit)** nodes working in parallel (**FLOPS** — Floating-Point Operations Per Second / Exascale) | Climate modeling, nuclear simulation, astrophysics, drug discovery (`PARAM`, `Frontier`) |
+| **AI-Powered Computers** | Integrates **NPU** / Tensor Cores with CPU & GPU | On-device **LLMs (Large Language Models)**, real-time Copilot assistance, speech transcription, computer vision |
 | **Quantum Computers** | Uses **Qubits** (superposition + entanglement instead of strict 0/1 bits) | Cryptography cracking/design, molecular chemistry optimization (`IBM Q`, Google Sycamore) |
 | **Neuromorphic Systems** | Event-driven spiking neural hardware mimicking biological neurons & synapses | Ultra-low-power robotics, autonomous edge sensors (`Intel Loihi`, `IBM TrueNorth`) |
 
@@ -131,7 +131,7 @@ Explain step-by-step how the **Block Diagram of a Computer** processes the instr
 Distinguish between **AI-Powered Computers**, **Quantum Computers**, and **Neuromorphic Systems** on processing unit, data representation, and ideal problem domain.
 
 **Step-by-Step Solution:**
-1. **AI-Powered Computers:** Combine CPU + GPU + dedicated **NPU (Neural Processing Unit)** using binary/floating-point vectors (`FP16`/`INT8`) to accelerate matrix multiplications for generative AI and on-device Copilots.
+1. **AI-Powered Computers:** Combine CPU + GPU + dedicated **NPU** using binary/floating-point vectors (`FP16`: 16-bit floating-point / `INT8`: 8-bit integer) to accelerate matrix multiplications for generative AI and on-device Copilots.
 2. **Quantum Computers:** Replace classical binary bits ($0$ or $1$) with **Qubits** that leverage **superposition** (being a blend of $0$ and $1$ simultaneously) and **entanglement** to solve combinatorial optimization, prime factorization, and quantum chemistry exponentially faster.
 3. **Neuromorphic Systems:** Replace the clock-driven Von Neumann separation of CPU and RAM with asynchronous **spiking silicon neurons and synapses**, firing only on sensor events to achieve brain-like pattern recognition at milliwatt power levels for robotics and edge AI.
 </example>

@@ -1,6 +1,6 @@
 ### 1. Inconsistency of Ampere's Law & Continuity Equation
 
-The **Equation of Continuity** expresses conservation of electric charge:
+The **Equation of Continuity** expresses conservation of electric charge over time $t$:
 $$\nabla \cdot \vec{J} + \frac{\partial\rho}{\partial t} = 0$$
 Taking the divergence of static Ampere's Law ($\nabla \times \vec{B} = \mu_0 \vec{J}$):
 $$\nabla \cdot (\nabla \times \vec{B}) = \mu_0 (\nabla \cdot \vec{J})$$
@@ -12,7 +12,7 @@ Since divergence of any curl is identically zero ($\nabla \cdot (\nabla \times \
 
 Maxwell eliminated this contradiction by replacing $\rho$ using Gauss's Law ($\rho = \varepsilon_0 \nabla \cdot \vec{E}$):
 $$\nabla \cdot \vec{J} + \frac{\partial}{\partial t}(\varepsilon_0 \nabla \cdot \vec{E}) = 0 \implies \nabla \cdot \left[ \vec{J} + \varepsilon_0 \frac{\partial\vec{E}}{\partial t} \right] = 0$$
-Thus, total current density consists of conduction current $\vec{J}$ plus **Displacement Current Density $\vec{J}_d$**:
+Thus, total current density consists of conduction current $\vec{J}$ plus **Displacement Current Density $\vec{J}_d$** (where $\vec{D} = \varepsilon_0 \vec{E}$ in vacuum is the electric displacement vector):
 $$\vec{J}_d = \frac{\partial \vec{D}}{\partial t} = \varepsilon_0 \frac{\partial \vec{E}}{\partial t}$$
 
 ---
@@ -24,7 +24,7 @@ $$\vec{J}_d = \frac{\partial \vec{D}}{\partial t} = \varepsilon_0 \frac{\partial
 | **Gauss (E)** | $\nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0}$ | $\oint \vec{E} \cdot d\vec{A} = \frac{Q_{\text{enc}}}{\varepsilon_0}$ | Charges produce electric divergence. |
 | **Gauss (B)** | $\nabla \cdot \vec{B} = 0$ | $\oint \vec{B} \cdot d\vec{A} = 0$ | Non-existence of isolated magnetic monopoles. |
 | **Faraday** | $\nabla \times \vec{E} = -\frac{\partial\vec{B}}{\partial t}$ | $\oint \vec{E} \cdot d\vec{l} = -\frac{d}{dt} \int \vec{B} \cdot d\vec{A}$ | Changing magnetic field induces circular electric field. |
-| **Ampere-Maxwell** | $\nabla \times \vec{B} = \mu_0 \vec{J} + \mu_0\varepsilon_0 \frac{\partial\vec{E}}{\partial t}$ | $\oint \vec{B} \cdot d\vec{l} = \mu_0 I_c + \mu_0\varepsilon_0 \frac{d}{dt} \int \vec{E} \cdot d\vec{A}$ | Conduction + displacement currents generate magnetic fields. |
+| **Ampere-Maxwell** | $\nabla \times \vec{B} = \mu_0 \vec{J} + \mu_0\varepsilon_0 \frac{\partial\vec{E}}{\partial t}$ | $\oint \vec{B} \cdot d\vec{l} = \mu_0 I_c + \mu_0\varepsilon_0 \frac{d}{dt} \int \vec{E} \cdot d\vec{A}$ | Conduction current ($I_c$) + displacement current generate magnetic fields. |
 
 ---
 
@@ -61,7 +61,7 @@ A circular parallel-plate capacitor of plate radius $R = 0.1\text{ m}$ carries a
 
 <example level="hard" title="Hard: Conduction vs. Displacement Current in a Lossy Dielectric">
 **Question:**
-A lossy dielectric medium has relative permittivity $\varepsilon_r = 4$ ($\varepsilon = 4\varepsilon_0$) and conductivity $\sigma = 0.02\text{ S/m}$. An alternating electric field $E(t) = 100 \sin(\omega t)\text{ V/m}$ is applied at frequency $f = 1.0\text{ MHz}$. Calculate the amplitudes of the conduction current density $J_{c,\max}$, displacement current density $J_{d,\max}$, and their ratio $J_{c,\max} / J_{d,\max}$.
+A lossy dielectric medium has relative permittivity $\varepsilon_r = 4$ ($\varepsilon = 4\varepsilon_0$) and conductivity $\sigma = 0.02\text{ S/m}$. An alternating electric field $E(t) = 100 \sin(\omega t)\text{ V/m}$ (with amplitude $E_0 = 100\text{ V/m}$ and angular frequency $\omega = 2\pi f$) is applied at frequency $f = 1.0\text{ MHz}$. Calculate the amplitudes of the conduction current density $J_{c,\max}$, displacement current density $J_{d,\max}$, and their ratio $J_{c,\max} / J_{d,\max}$.
 
 **Step-by-Step Solution:**
 1. **Conduction current density amplitude:**

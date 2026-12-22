@@ -55,7 +55,7 @@ wraps text), nowrap (prevents wrapping), pre (preserves exact spaces & newlines 
 pre-wrap (preserves spaces and wraps).
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
-- **direction & vertical-align:** direction: ltr | rtl sets reading direction; vertical-align
+- **direction & vertical-align:** direction: ltr (left-to-right) | rtl (right-to-left) sets reading direction; vertical-align
 aligns inline elements or table cells vertically (baseline, sub, super, top, middle, bottom).
 - **text-shadow:** Adds drop shadow to text: text-shadow: h-offset v-offset blur-radius
 color; (e.g., 2px 2px 4px #64748b).
@@ -78,7 +78,7 @@ screens.
 - **font-weight:** Controls stroke thickness via keywords (normal = 400, bold = 700, bolder,
 lighter) or numeric scale from 100 (thin) to 900 (black) in steps of 100.
 - **font-size:** Sets character height using keywords (xx-small to xx-large), absolute units (px,
-pt), or relative units (em, rem, %).
+pt (typographic point)), or relative units (em (parent-relative font unit), rem (root-relative font unit), %).
 - **font Shorthand Property:** Combines all font properties in one line. Exam Rule: font-size and
 font-family are mandatory and must appear last in exact order:
 - **font:** [font-style] [font-variant] [font-weight] font-size[/line-height] font-
@@ -175,12 +175,12 @@ compounding).
 
 ### 4.1 CSS Color Models & Key Constants
 
-- **Named Colors:** 140+ predefined W3C keywords (e.g., navy, teal, crimson, transparent).
-Hexadecimal (#RRGGBB / #RGB): Base-16 notation for Red, Green, Blue channels ranging from
+- **Named Colors:** 140+ predefined W3C (World Wide Web Consortium) keywords (e.g., navy, teal, crimson, transparent).
+Hexadecimal (#RRGGBB (6-digit Red-Green-Blue hex) / #RGB (3-digit shorthand)): Base-16 notation for Red, Green, Blue channels ranging from
 00 (0) to FF (255). Shorthand #RGB expands each digit twice (e.g., #09F ≡ #0099FF).
 - **RGB & RGBA:** rgb(R, G, B) takes decimal integers 0–255 or percentages 0%–100%. rgba(R,
 G, B, A) adds an Alpha opacity channel from 0.0 (fully transparent) to 1.0 (fully opaque).
-- **HSL & HSLA:** hsl(H, S%, L%) defines Hue as a color-wheel angle (0° = Red, 120° = Green,
+- **HSL & HSLA (Hue, Saturation, Lightness, Alpha):** hsl(H, S%, L%) defines Hue as a color-wheel angle (0° = Red, 120° = Green,
 240° = Blue), Saturation (0% gray to 100% pure), and Lightness (0% black, 50% pure, 100%
 white).
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
@@ -216,7 +216,7 @@ image (or background), never to background-color.
 
 - **Syntax:** background-image: linear-gradient(direction | angle, color-stop1, color-
 stop2, ...);
-- **Directions:** to bottom (default = 180deg), to top (0deg), to right (90deg), to left
+- **Directions:** to bottom (default = 180deg (degrees)), to top (0deg), to right (90deg), to left
 (270deg), or diagonal corners (to bottom right).
 - **Color Stop Positions:** Explicit lengths or percentages control transition points (e.g., linear-
 gradient(90deg, navy 0%, teal 40%, gold 100%)).

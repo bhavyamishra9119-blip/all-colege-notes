@@ -1,5 +1,5 @@
 # Basics of Grammar: The 8 Parts of Speech
-> 🟢 **BCA UNIT–1 • SECTION 1** | **Syllabus:** Basics of Grammar (Parts of Speech — Noun, Pronoun, Adjective, Adverb, Conjunction, Preposition, Interjection, Verb).
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–1 • SECTION 1** | **Syllabus:** Basics of Grammar (Parts of Speech — Noun, Pronoun, Adjective, Adverb, Conjunction, Preposition, Interjection, Verb).
 
 ---
 
@@ -69,7 +69,7 @@ A **Noun** names a person, place, physical object, quality, or abstract concept.
 | **Collective Noun** | Single word representing a group acting as a unit or members | *jury, committee, team, fleet, faculty* |
 | **Abstract Noun** | Intangible idea, quality, state, or emotion | *honesty, equity, wisdom, liberty, speed* |
 | **Material Noun** | Substance from which items are made | *gold, silicon, paper, cotton, iron* |
-| **Countable vs. Uncountable** | Can take plural `-s` vs. measured without plural `-s` | *books (C)* vs. *information, advice, luggage (U)* |
+| **Countable vs. Uncountable** | Can take plural `-s` vs. measured without plural `-s` | *books (C = countable)* vs. *information, advice, luggage (U = uncountable)* |
 
 ### 2. Pronoun (Noun Substitute)
 A **Pronoun** replaces a noun (called its **antecedent**) to eliminate awkward repetition.

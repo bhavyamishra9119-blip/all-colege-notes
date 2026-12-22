@@ -3,7 +3,7 @@
 In algorithmic analysis, **asymptotic notation** describes the limiting behavior of an algorithm's execution time or memory footprint as input size n approaches infinity:
 
 - **Big-O (O) — Asymptotic Upper Bound:**
-  f(n) = O(g(n)) if and only if there exist positive constants c > 0 and n₀ ≥ 1 such that 0 ≤ f(n) ≤ c · g(n) for all n ≥ n₀.
+  For an algorithm's resource function f(n) and a reference growth function g(n), f(n) = O(g(n)) if and only if there exist a positive constant scaling factor c > 0 and a threshold input size n₀ ≥ 1 such that 0 ≤ f(n) ≤ c · g(n) for all n ≥ n₀.
   Represents the mathematical **worst-case** performance guarantee.
 
 - **Big-Omega (Ω) — Asymptotic Lower Bound:**
@@ -11,19 +11,20 @@ In algorithmic analysis, **asymptotic notation** describes the limiting behavior
   Represents the mathematical **best-case** performance bound.
 
 - **Big-Theta (Θ) — Asymptotically Tight Bound:**
-  f(n) = Θ(g(n)) if and only if there exist positive constants c₁, c₂ > 0 and n₀ ≥ 1 such that c₁ · g(n) ≤ f(n) ≤ c₂ · g(n) for all n ≥ n₀.
+  f(n) = Θ(g(n)) if and only if there exist lower and upper positive constant scaling factors c₁, c₂ > 0 and n₀ ≥ 1 such that c₁ · g(n) ≤ f(n) ≤ c₂ · g(n) for all n ≥ n₀.
   Holds when an algorithm is bounded both from above and below by the same growth rate.
 
 ### 2. Standard Hierarchy of Algorithmic Growth Rates
+From constant time O(1) to factorial growth O(n!):
 O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!)
 
 ### 3. Master Theorem for Divide-and-Conquer Recurrences
-For recurrences of the standard form T(n) = a·T(n/b) + f(n) where a ≥ 1, b > 1, and f(n) = Θ(n^k · log^p n):
-1. **Case 1:** If log_b(a) > k ⟹ T(n) = Θ(n^(log_b a)).
+For recurrences of the standard form T(n) = a·T(n/b) + f(n) — where T(n) is the total running time for input size n, a ≥ 1 is the number of recursive subproblems, b > 1 is the input-size division factor per subproblem, and the non-recursive divide/combine work is f(n) = Θ(n^k · log^p n) (with polynomial exponent k and logarithmic exponent p):
+1. **Case 1:** If base-b logarithm log_b(a) > k ⟹ T(n) = Θ(n^(log_b a)).
 2. **Case 2:** If log_b(a) = k:
    - If p > -1 ⟹ T(n) = Θ(n^k · log^(p+1) n).
    - If p = -1 ⟹ T(n) = Θ(n^k · log log n).
-3. **Case 3:** If log_b(a) < k and regularity condition a·f(n/b) ≤ c·f(n) holds ⟹ T(n) = Θ(f(n)).
+3. **Case 3:** If log_b(a) < k and regularity condition a·f(n/b) ≤ c·f(n) holds for some constant c < 1 ⟹ T(n) = Θ(f(n)).
 
 ---
 

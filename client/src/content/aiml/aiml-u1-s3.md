@@ -6,13 +6,13 @@
 
 ### 6.1 AI in Healthcare
 
-Medical Imaging & Early Diagnostics: Computer Vision (CNNs) analyzes X-rays, CT scans,
+Medical Imaging & Early Diagnostics: Computer Vision (CNNs) analyzes X-rays, CT (Computed Tomography) scans,
 MRIs, and retinal scans to detect tumors, fractures, tuberculosis, and diabetic retinopathy earlier
 and with greater consistency.
 - **Drug Discovery & Genomics:** Deep Learning models (such as protein-folding predictors) screen
-millions of molecular compounds in weeks instead of years, slashing R&D costs.
+millions of molecular compounds in weeks instead of years, slashing R&D (Research and Development) costs.
 Predictive Analytics & Patient Monitoring: ML models analyze Electronic Health Records
-(EHR) and ICU vitals to predict sepsis, cardiac arrest, or hospital readmission hours in advance.
+(EHR) and ICU (Intensive Care Unit) vitals to predict sepsis, cardiac arrest, or hospital readmission hours in advance.
 Robotic-Assisted Surgery & Virtual Triage: Precision surgical assistants stabilize micro-
 incisions, while NLP symptom-checkers route patients to appropriate specialists 24×7.
 
@@ -21,7 +21,7 @@ incisions, while NLP symptom-checkers route patients to appropriate specialists 
 - **Crop Disease & Pest Detection:** Drones and smartphone cameras running Computer Vision
 inspect leaf imagery to identify blights, fungal infections, and locust infestations early, enabling
 targeted treatment.
-Precision Irrigation & Soil Health Monitoring: IoT moisture/NPK sensors paired with ML predict
+Precision Irrigation & Soil Health Monitoring: IoT (Internet of Things) moisture/NPK (Nitrogen, Phosphorus, Potassium) sensors paired with ML predict
 exact crop water and fertilizer needs—reducing water waste by up to 30–40%.
 Automated Weeding & Autonomous Tractors: Vision-guided sprayers apply herbicide strictly
 on weeds rather than healthy crops, cutting chemical runoff and labor shortages.
@@ -30,14 +30,14 @@ harvest volume and advise farmers on optimal sowing dates and market pricing.
 
 ### 6.3 AI in Finance & Banking
 
-- **Real-Time Fraud Detection:** Anomaly-detection ML models evaluate every credit card or UPI
+- **Real-Time Fraud Detection:** Anomaly-detection ML models evaluate every credit card or UPI (Unified Payments Interface)
 transaction in milliseconds (checking location, amount, merchant pattern) to block fraudulent
 charges instantly.
 - **Algorithmic & Quantitative Trading:** Automated trading engines analyze historical price time-
 series and live financial news sentiment (NLP) to execute trades at microsecond latency.
 - **Credit Scoring & Loan Underwriting:** Evaluates borrower repayment probability using multi-
 dimensional financial signals, making loan approvals faster and more accurate.
-Regulatory Compliance (RegTech) & Robo-Advisors: Monitors Anti-Money Laundering (AML)
+Regulatory Compliance (RegTech — Regulatory Technology) & Robo-Advisors: Monitors Anti-Money Laundering (AML)
 patterns automatically and offers personalized low-cost investment portfolio management.
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
 
@@ -51,7 +51,7 @@ Smart Energy Grids & Street Lighting: Predictive ML balances renewable solar/win
 against city electricity demand and dims/brightens LED streetlights automatically based on
 pedestrian movement.
 - **Public Safety & Disaster Response:** Automated anomaly detection alerts emergency
-responders to road accidents, fires, or crowd surges, while forecasting urban floods and air-quality
+responders to road accidents, fires, or crowd surges, while forecasting urban floods and Air Quality Index
 (AQI) spikes.
 - **Smart Waste & Water Management:** Fill-level sensors inside municipal bins optimize garbage-
 truck collection routes; acoustic/pressure AI detects underground municipal pipe leaks rapidly.
@@ -148,7 +148,7 @@ and velocity profile in real time.
 - **4. Act (Control Execution):** Sends smooth continuous electrical signals to physical actuators
 
 (steering motor, throttle, hydraulic brakes).
-SAE Six Levels of Driving Autonomy (Exam Bonus Fact): Level 0 (No Automation) → Level 1
+SAE (Society of Automotive Engineers) Six Levels of Driving Autonomy (Exam Bonus Fact): Level 0 (No Automation) → Level 1
 - **(Driver Assistance:** Cruise Control) → Level 2 (Partial: Steering + Acceleration, human monitors)
 - **→ Level 3 (Conditional:** car drives in defined zones, human takes over on alert) → Level 4 (High:
 full self-driving inside geofenced areas) → Level 5 (Full Autonomy: everywhere, no steering wheel
@@ -163,7 +163,7 @@ Three Generations / Types of Chatbots:
 
 ### 1. Rule-Based (Menu / Decision-Tree) Chatbots: Rely on fixed keyword matching and
 
-predefined button flows. Fast and predictable for FAQs, but break immediately if the user
+predefined button flows. Fast and predictable for FAQs (Frequently Asked Questions), but break immediately if the user
 phrases a question unexpectedly.
 
 ### 2. AI / NLP-Powered (Retrieval & Intent) Chatbots: Use Machine Learning and NLP to classify
@@ -251,7 +251,7 @@ API orchestration
 NLP (Intent/Entity), Dialog
 Mgmt, LLMs
 Computer Vision, Sensor Fusion,
-RL, Planning
+RL (Reinforcement Learning), Planning
 Safety
 Criticality
 Low (convenience /
@@ -262,7 +262,7 @@ Extremely High (human life &
 physical safety)
 Examples Siri, Amazon Alexa,
 Google Assistant
-Bank support bots, IRCTC
+Bank support bots, IRCTC (Indian Railway Catering and Tourism Corporation)
 AskDISHA, ChatGPT
 Waymo Robo-taxi, Autonomous
 Drones, Warehouse Robots
@@ -305,7 +305,7 @@ Match each real-world system to its primary **AI Domain(s)** and, where applicab
 A university campus chatbot receives the following student query:
 > *"Book a shuttle bus from Main Gate to Hostel Block C at 8:30 PM today."*
 
-Identify the **Chatbot Generation** required if the user also says *"Make it 9 PM instead"* in the next turn, and construct the **JSON NLU output** (`intent`, `entities`, `action`) for the first message.
+Identify the **Chatbot Generation** required if the user also says *"Make it 9 PM instead"* in the next turn, and construct the **JSON (JavaScript Object Notation) NLU output** (`intent`, `entities`, `action`) for the first message.
 
 **Step-by-Step Solution:**
 1. **Chatbot Generation:** Because the bot must handle multi-turn context (`"Make it 9 PM instead"` refers back to the previous shuttle booking), a **Rule-Based Menu Bot** is insufficient; an **AI/NLP-Powered (Intent + Dialog Management)** or **Generative AI** chatbot is required.

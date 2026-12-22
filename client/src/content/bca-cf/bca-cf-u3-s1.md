@@ -4,15 +4,15 @@
 ---
 
 ## 1. Introduction to MS Windows, Benefits, Features & Uses
-- **Microsoft Windows** is a graphical (**GUI — Graphical User Interface**), multitasking, single-user/multi-account Operating System developed by Microsoft (`Windows 95` $\to$ `XP` $\to$ `7` $\to$ `10` $\to$ `11`).
-- Instead of typing memorized text commands like `MS-DOS` (`COPY`, `DEL`), users click icons, windows, menus, and buttons (**WIMP Interface:** Windows, Icons, Menus, Pointer).
+- **MS (Microsoft) Windows** is a graphical (**GUI — Graphical User Interface**), multitasking, single-user/multi-account Operating System developed by Microsoft (`Windows 95` $\to$ `XP` $\to$ `7` $\to$ `10` $\to$ `11`).
+- Instead of typing memorized text commands like `MS-DOS` (Microsoft Disk Operating System; e.g., `COPY`, `DEL`), users click icons, windows, menus, and buttons (**WIMP Interface:** Windows, Icons, Menus, Pointer).
 
 | Core Feature | Description & Practical Benefit |
 | :--- | :--- |
 | **Multitasking & Multithreading** | Run MS Word, Excel, Chrome, and Spotify concurrently in separate resizable windows |
-| **Plug & Play (PnP)** | Automatically detects USB flash drives, printers, and webcams and loads drivers effortlessly |
-| **Hierarchical File System (`NTFS`)** | Organizes drives (`C:`, `D:`), nested folders, permissions, and file compression securely |
-| **Clipboard & OLE** | Copy/Paste (`Ctrl+C / Ctrl+V`) text, charts, and tables across different Windows programs |
+| **Plug & Play (PnP)** | Automatically detects **USB (Universal Serial Bus)** flash drives, printers, and webcams and loads drivers effortlessly |
+| **Hierarchical File System (`NTFS` — New Technology File System)** | Organizes drives (`C:`, `D:`), nested folders, permissions, and file compression securely |
+| **Clipboard & OLE (Object Linking & Embedding)** | Copy/Paste (`Ctrl+C / Ctrl+V`) text, charts, and tables across different Windows programs |
 | **Hardware & Security Center** | Built-in **Windows Defender**, BitLocker encryption, and Windows Update automation |
 
 <div class="visual-enrichment-card">
@@ -71,18 +71,18 @@
    - **Hardware & Sound / Network:** Configure printers, mouse sensitivity, Wi-Fi/Ethernet adapters, and regional time/date.
 2. **Windows Accessories:**
    - Pre-installed productivity utilities included free inside Windows:
-   - **Notepad:** Ultra-lightweight plain-text `.txt` / code editor (zero rich formatting).
-   - **WordPad:** Basic rich-text editor (`.rtf`) supporting bold, fonts, and embedded images.
-   - **MS Paint:** Simple raster drawing, cropping, and image format saving (`.png`, `.jpg`).
-   - **Calculator:** Standard, Scientific, Programmer (Bin/Oct/Hex), and Date calculations.
+   - **Notepad:** Ultra-lightweight plain-text `.txt` (plain-text format) / code editor (zero rich formatting).
+   - **WordPad:** Basic rich-text editor (`.rtf` — Rich Text Format) supporting bold, fonts, and embedded images.
+   - **MS Paint:** Simple raster drawing, cropping, and image format saving (`.png` — Portable Network Graphics, `.jpg` — Joint Photographic Experts Group).
+   - **Calculator:** Standard, Scientific, Programmer (**Bin/Oct/Hex** — Binary, Octal, Hexadecimal), and Date calculations.
    - **Snipping Tool (`Win + Shift + S`):** Captures rectangular, window, or full-screen screenshots.
 3. **Taskbar:**
    - The horizontal bar anchored along the bottom of the screen containing:
      1. **Start Button & Search:** Launch apps, files, and shut down/restart (`Win` key).
      2. **Pinned & Running App Buttons:** Shows minimized/open windows for instant `Alt+Tab` or click switching.
-     3. **Notification Area (System Tray):** Clock, battery, Wi-Fi, volume, language indicator, and background tray apps.
+     3. **Notification Area (System Tray):** Clock, battery, **Wi-Fi (Wireless Fidelity)**, volume, language indicator, and background tray apps.
 4. **My Computer ("This PC" — `Win + E`):**
-   - File Explorer gateway displaying **Quick Access Folders** (`Desktop`, `Documents`, `Downloads`, `Pictures`), **Fixed Local Drives** (`Local Disk C:` OS partition, `D:`), optical drives, connected **USB flash drives**, and free vs. used storage bars.
+   - File Explorer gateway displaying **Quick Access Folders** (`Desktop`, `Documents`, `Downloads`, `Pictures`), **Fixed Local Drives** (`Local Disk C:` **OS [Operating System]** partition, `D:`), optical drives, connected **USB flash drives**, and free vs. used storage bars.
 5. **Recycle Bin:**
    - Protective temporary holding folder for deleted local files.
    - **Standard Delete (`Del`):** Moves file into Recycle Bin (still occupies disk space until emptied) — supports **Restore** to original path!
@@ -105,7 +105,7 @@ Differentiate between: (a) **Notepad vs. WordPad**, and (b) pressing **`Delete`*
 <example level="medium" title="Medium: Navigating Control Panel, Taskbar & My Computer">
 **Question:**
 Which Windows component (`Control Panel`, `Taskbar`, `This PC / My Computer`, or `Snipping Tool`) should a user open for each task:
-1. Checking remaining free GB on Drive `C:` and ejecting a USB pen drive.
+1. Checking remaining free **GB (Gigabytes)** on Drive `C:` and ejecting a USB pen drive.
 2. Uninstalling an outdated program and adjusting mouse double-click speed.
 3. Capturing a screenshot of an error dialog and viewing system Wi-Fi/battery status?
 
@@ -121,6 +121,6 @@ A student deletes `Project.docx` from Desktop (`C:`), then deletes `Backup.docx`
 
 **Step-by-Step Solution:**
 1. **Why Desktop File Appears:** Local `NTFS` fixed drives (`C:`, `D:`) allocate a hidden `$Recycle.Bin` partition index, moving `Project.docx` there on `Delete`.
-2. **Why USB File Does Not Appear:** Removable USB flash drives (`FAT32`/`exFAT`) do not trigger Windows Recycle Bin staging by default—deleting from a pen drive executes an immediate permanent directory unlink.
+2. **Why USB File Does Not Appear:** Removable USB flash drives (`FAT32` — 32-bit File Allocation Table / `exFAT` — Extended File Allocation Table) do not trigger Windows Recycle Bin staging by default—deleting from a pen drive executes an immediate permanent directory unlink.
 3. **Disk Free-Space Effect:** While `Project.docx` sits in the Recycle Bin, its physical clusters remain occupied on Drive `C:`. Disk space is reclaimed **only** when the user runs **Empty Recycle Bin** (or deletes permanently with `Shift + Delete`).
 </example>

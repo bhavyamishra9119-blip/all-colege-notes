@@ -65,20 +65,20 @@ border-color, and border-radius (rounds corners; 50% on a square yields a circle
 
 - **negative, and supports margin:** 0 auto; to horizontally center a block element with a defined
 width.
-Clockwise TRBL Shorthand Rule (applies to padding & margin):
+Clockwise TRBL (Top, Right, Bottom, Left) Shorthand Rule (applies to padding & margin):
 - **1 value:** 10px → all 4 sides = 10px.
 - **2 values:** 10px 20px → Top/Bottom = 10px, Left/Right = 20px.
 - **3 values:** 10px 20px 30px → Top = 10px, Left/Right = 20px, Bottom = 30px.
 - **4 values:** 10px 20px 30px 40px → Top, Right, Bottom, Left (clockwise).
 - **Vertical Margin Collapsing:** When two vertical block margins touch (e.g., margin-bottom: 20px
 - **above margin-top:** 30px), they do not add up to 50px; instead, they collapse into the larger
-- **single margin:** Final Gap = max(M1, M2) = 30px. Horizontal margins never collapse.
+- **single margin:** Final Gap = max(M1, M2) = 30px (where M1 and M2 are the two adjacent vertical margin values). Horizontal margins never collapse.
 - **outline vs. border:** outline draws a line outside the border edge, does NOT take up layout
 space, and does not affect total box dimensions.
 MARGIN (Transparent outer spacing)
 BORDER (width, style, color)
 PADDING (Inner cushion)
-CONTENT (w × h)
+CONTENT (w × h, where w = content width, h = content height)
 content-box (Default)
 CSS width = Content only.
 Padding & Border ADD
@@ -116,13 +116,13 @@ Box size stays exact!
 
 | CSS Layout Model | Dimensionality | Primary Design Use Case | Browser Positioning Mechanism |
 | :--- | :--- | :--- | :--- |
-| **Normal Flow (Block/Inline)**| 1D Vertical Stacking | Standard text articles, linear document flows | Default static document flow |
+| **Normal Flow (Block/Inline)**| 1D (1-Dimensional) Vertical Stacking | Standard text articles, linear document flows | Default static document flow |
 | **CSS Flexbox (`display: flex`)**| **1-Dimensional** (Row OR Column) | Navbars, button groups, card alignments, modal centers | Main-axis (`justify-content`) &amp; Cross-axis (`align-items`) |
 | **CSS Grid (`display: grid`)** | **2-Dimensional** (Rows AND Columns) | Master dashboard templates, photo galleries, magazine grids | `grid-template-columns` and `grid-template-rows` tracks |
 
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
-Box Model Exact Dimension Equations (Exam-Critical):
+Box Model Exact Dimension Equations (Exam-Critical — where PL = padding-left, PR = padding-right, BL = border-left, BR = border-right, ML = margin-left, MR = margin-right):
 
 - **1. Standard (box-sizing:** content-box): Total Rendered Width = width + PL + PR + BL +
 
@@ -139,7 +139,7 @@ Content Width = width − (PL + PR + BL + BR)
 - **solid navy; margin:** 10px 25px;. Calculate total visible width, total visible height, and total
 horizontal space occupied under (a) content-box and (b) border-box.
 
-- **1. Extract Side Values:** PT=PB=15px, PL=PR=20px; Ball=5px; MT=MB=10px, ML=MR=25px.
+- **1. Extract Side Values:** PT=PB=15px (padding-top/bottom), PL=PR=20px; Ball=5px (border on all 4 sides); MT=MB=10px (margin-top/bottom), ML=MR=25px.
 
 
 - **2. Case (a) box-sizing:** content-box:
@@ -185,7 +185,7 @@ CALCULATION
 
 > 💡 **Formula: Effective Column Width = [ Container Content Width − (N − 1) × column-gap**
 
-] ÷ N
+] ÷ N (where N = number of columns)
 - **Numerical:** A newspaper container has content width 960px, column-count: 3, and column-
 - **gap:** 30px. Find the width of each column.
 - **Step 1:** Number of gaps = N − 1 = 3 − 1 = 2. Total gap width = 2 × 30px = 60px.

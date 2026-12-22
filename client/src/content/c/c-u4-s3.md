@@ -28,9 +28,8 @@ members
 
 Dot (.) vs. Arrow (->): Use . with normal structure variables (s1.roll); use -> with structure
 pointers (ptr->roll, shorthand for (*ptr).roll).
-- **Nested Structures:** Defining one structure inside another (either separately as struct Date
-doj; or embedded inline). Access nested fields by chaining dots outermost-to-innermost:
-emp.doj.y = 2026; or empPtr->doj.y = 2026;.
+- **Nested Structures:** Defining one structure inside another (either separately as `struct Date doj;` [date of joining] or embedded inline). Access nested fields by chaining dots outermost-to-innermost:
+`emp.doj.y = 2026;` (where `y` is year) or `empPtr->doj.y = 2026;`.
 
 ### 2.4 Array of Structures
 
@@ -67,7 +66,7 @@ struct Date { int d, m, y; };
 struct Student {
 int roll;
 float marks;
-struct Date dob;                     /* Nested structure member */
+struct Date dob;                     /* Nested structure member (Date of Birth) */
 };
 void graceMarks(struct Student *p, float bonus) {
 p->marks += bonus;                   /* Arrow operator modifies caller's
@@ -90,17 +89,17 @@ return 0;
 
 - **Need for Persistent Storage:** Variables and arrays reside in volatile RAM and vanish when
 execution ends. A file is a named sequence of bytes stored permanently on secondary storage
-(HDD/SSD).
-Streams & FILE *fp (<stdio.h>): C treats every file as a byte stream (alongside stdin,
-stdout, stderr). The FILE structure holds the OS descriptor, RAM buffer address, current
-cursor position, and EOF/error flags.
+(HDD [Hard Disk Drive] / SSD [Solid-State Drive]).
+Streams & `FILE *fp` (`<stdio.h>`, where `fp` is a file stream pointer): C treats every file as a byte stream (alongside `stdin`,
+`stdout`, `stderr`). The `FILE` structure holds the OS (Operating System) descriptor, RAM buffer address, current
+cursor position, and EOF (End Of File) / error flags.
 Computational & Problem Solving in C • Unit-IV Study Notes
 
 
 ### 3.2 Types of Files in C (Text vs. Binary)
 
-- **Text Files (.txt, .c, .csv):** Store human-readable ASCII characters separated by \n. Easy to
-edit, but numeric values require ASCII ↔ binary conversion (slower I/O, more bytes for large
+- **Text Files (.txt, .c, .csv):** Store human-readable ASCII (American Standard Code for Information Interchange) characters separated by `\n`. Easy to
+edit, but numeric values require ASCII ↔ binary conversion (slower I/O [Input/Output], more bytes for large
 integers).
 - **Binary Files (.bin, .dat, .exe):** Store raw machine bit patterns identical to RAM layout.
 Faster, compact (e.g., 1234567 uses 4 bytes in binary vs. 7 bytes as ASCII text), and unreadable

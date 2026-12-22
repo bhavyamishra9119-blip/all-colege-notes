@@ -6,8 +6,8 @@ HTTP Req / File
 Web Server (Fixed HTML) No DB • Same Page for All
 B. Dynamic Website (Live Server Script + Database Query)
 Browser App Server (PHP/Node)
-SQL
-Database (MySQL / NoSQL)
+SQL (Structured Query Language)
+Database (MySQL / NoSQL (Not Only SQL))
 
 > 🖼️ **Figure 4: Request–Response Architecture of Static Websites vs. Dynamic Websites**
 
@@ -22,10 +22,10 @@ Cost
 Very fast; cheap hosting & easy to
 build
 Slightly slower (server processing); higher cost
-Content Updates Manual editing of HTML source files Easy live updates via Admin CMS / Dashboard
+Content Updates Manual editing of HTML source files Easy live updates via Admin CMS (Content Management System) / Dashboard
 Security Risk Lower attack surface (no DB to
 hack)
-Higher (must guard against SQL injection/XSS)
+Higher (must guard against SQL injection/XSS (Cross-Site Scripting))
 
 ### 4. Structure of a Webpage and HTML Features
 
@@ -263,8 +263,8 @@ Write valid HTML to render a two-level syllabus outline where:
 <example level="hard" title="Hard: Creating a Complete Glossary with Definition Lists (<dl>) & Document Metadata">
 **Question:**
 Create a complete, valid HTML5 document titled `"Unit 2 Glossary"` that:
-1. Sets `UTF-8` encoding inside `<head>`.
-2. Uses a `<dl>` definition list to define **HTML**, **DOM**, and **Void Tag** with `<dt>` and `<dd>`.
+1. Sets `UTF-8` (8-bit Unicode Transformation Format) encoding inside `<head>`.
+2. Uses a `<dl>` definition list to define **HTML**, **DOM** (Document Object Model), and **Void Tag** with `<dt>` and `<dd>`.
 3. Separates the header from the glossary with a horizontal rule (`<hr>`).
 
 **Step-by-Step Solution:**

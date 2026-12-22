@@ -91,7 +91,7 @@ with an official caption.
 ### 2. Text-Level Semantic & Measurement Elements
 
 <mark>: Highlights relevant text (similar to a yellow highlighter marker for search terms).
-<time datetime="...">: Encodes human-readable dates/times with a machine-readable ISO
+<time datetime="...">: Encodes human-readable dates/times with a machine-readable ISO (International Organization for Standardization)
 timestamp.
 <progress value="70" max="100">: Displays real-time completion progress of an active task
 (e.g., file upload).
@@ -113,7 +113,7 @@ HTML5 Element Category Purpose / Exam Example
 <main> / <aside> Layout Primary page body vs. secondary sidebar content
 <figure> + <figcaption> Media Grouping Pairs an image or diagram with a semantic caption
 <progress> vs. <meter> Indicators Task completion bar (upload) vs. static gauge (disk %)
-<details> + <summary> Interactive Native collapsible FAQ / disclosure widget
+<details> + <summary> Interactive Native collapsible FAQ (Frequently Asked Questions) / disclosure widget
 <mark> / <time> Inline Semantics Highlighted keyword / machine-readable timestamp
 Removed / Deprecated HTML4
 Tag
@@ -175,13 +175,13 @@ supports; fallback text displays only on ancient unsupported browsers.
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
 > 
-- **Always provide MP4 (H.264) and WebM formats for cross-browser video compatibility.**
+- **Always provide MP4 (MPEG-4 Part 14) (H.264 — Advanced Video Coding) and WebM (open web video format) formats for cross-browser video compatibility.**
 - **The controls attribute is required to display native play/pause buttons.**
 
 > ⚠️ **MISTAKES TO AVOID:**
 > 
 - **Autoplaying audio with sound on page load (blocked by modern browser policies).**
-- **Missing MIME type attributes on <source> tags.**
+- **Missing MIME (Multipurpose Internet Mail Extensions) type attributes on <source> tags.**
 
 ---
 
@@ -189,7 +189,7 @@ supports; fallback text displays only on ancient unsupported browsers.
 **Question:**
 1. Which HTML5 element should be used for:
    - (a) A file upload at $65\%$ completion
-   - (b) A disk quota usage gauge at $8\text{ GB}$ out of $10\text{ GB}$
+   - (b) A disk quota usage gauge at $8\text{ GB}$ (Gigabytes) out of $10\text{ GB}$
 2. When should you use `<article>` instead of `<section>`?
 
 **Step-by-Step Solution:**

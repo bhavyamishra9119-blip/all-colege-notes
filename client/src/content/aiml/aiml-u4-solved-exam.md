@@ -81,14 +81,14 @@ min_conf.
 
 ### 2. FP-Growth (Frequent Pattern Growth — Faster Alternative):
 
-Compresses the transaction database into a compact tree (FP-Tree) in just 2 database scans
+Compresses the transaction database into a compact tree (FP-Tree — Frequent Pattern Tree) in just 2 database scans
 without generating huge candidate sets — much faster than Apriori on massive retail
 databases.
 - **Real-World Applications:** Supermarket shelf placement & cross-selling bundles, Amazon
 "Frequently Bought Together" widgets, web clickstream optimization, and medical symptom–drug
 co-occurrence analysis.
 
-### 1. Scan DB
+### 1. Scan DB (Database)
 
 Count Items
 
@@ -129,7 +129,7 @@ Ranked rules X → Y with Support,
 Confidence & Lift
 Core
 Algorithms
-K-Means, Hierarchical Clustering, DBSCAN Apriori, FP-Growth, Eclat
+K-Means, Hierarchical Clustering, DBSCAN Apriori, FP-Growth, Eclat (Equivalence Class Clustering and bottom-up Lattice Traversal)
 Classic
 Example
 Grouping shoppers into Budget vs. Premium

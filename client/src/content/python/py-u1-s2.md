@@ -20,11 +20,11 @@ print(x)             # Output: [1, 2, 3, 4] (x reflects mutation!)
 | :---: | :--- | :--- | :---: |
 | **1** | Parentheses & Indexing | `()`, `[]`, `{}`, calls, slicing | Left-to-Right |
 | **2** | Exponentiation | `**` | **Right-to-Left** |
-| **3** | Unary Operators | `+x`, `-x`, `~x` (Bitwise NOT: `~x = -x-1`) | Right-to-Left |
-| **4** | Multiplicative | `*`, `/` (float div), `//` (floor div), `%` (mod) | Left-to-Right |
+| **3** | Unary Operators | `+x`, `-x`, `~x` (Bitwise NOT of integer `x`: `~x = -x-1`) | Right-to-Left |
+| **4** | Multiplicative | `*`, `/` (float division), `//` (floor division), `%` (modulo / remainder) | Left-to-Right |
 | **5** | Additive | `+`, `-` | Left-to-Right |
 | **6** | Bitwise Shifts | `<<`, `>>` | Left-to-Right |
-| **7** | Bitwise Logic | `&` (AND) &rarr; `^` (XOR) &rarr; `&#124;` (OR) | Left-to-Right |
+| **7** | Bitwise Logic | `&` (AND) &rarr; `^` (XOR, Exclusive OR) &rarr; `&#124;` (OR) | Left-to-Right |
 | **8** | Comparisons & Identity | `==`, `!=`, `<`, `>`, `<=`, `>=`, `is`, `in` | Left-to-Right |
 | **9** | Boolean Logic | `not` &rarr; `and` &rarr; `or` (Short-circuit) | Left-to-Right |
 
@@ -85,7 +85,7 @@ not 0 and 5 + 3 * 2 ** 2 > 16 or 10 // 3 == 3 and 4 & 5
 1. **Exponentiation (Rank 2):** `2 ** 2` $\to$ `4`.
 2. **Multiplicative (Rank 4):** `3 * 4` $\to$ `12`; `10 // 3` $\to$ `3`.
 3. **Additive (Rank 5):** `5 + 12` $\to$ `17`.
-4. **Bitwise Logic (Rank 7):** `4 & 5` (`0b100 & 0b101`) $\to$ `4`.
+4. **Bitwise Logic (Rank 7):** `4 & 5` (binary literals `0b100 & 0b101`, where `0b` denotes base-2) $\to$ `4`.
 5. **Comparisons (Rank 8):** `17 > 16` $\to$ `True`; `3 == 3` $\to$ `True`.
    Expression is now: `not 0 and True or True and 4`.
 6. **Boolean `not` (Rank 9):** `not 0` $\to$ `True`.

@@ -1,5 +1,5 @@
 # Human Being as Co-Existence of Self ('I') and Body
-> 🟢 **BCA UNIT–2 • SECTION 1** | **Syllabus:** Understanding human being as a co-existence of the sentient 'I' and the material Body; Needs of self and body; Body as an instrument of 'I'; Characteristics and activities of 'I' and Harmony in 'I'.
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–2 • SECTION 1** | **Syllabus:** Understanding human being as a co-existence of the sentient 'I' (the conscious Self, distinct from the physical Body) and the material Body; Needs of self and body; Body as an instrument of 'I'; Characteristics and activities of 'I' and Harmony in 'I'.
 
 ---
 

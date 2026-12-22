@@ -4,7 +4,7 @@ B.TECH FIRST YEAR • COMPUTATIONAL & PROBLEM SOLVING IN C
 - **Unit-I:** Programming Fundamentals and Problem
 Solving
 Logic & Types, Algorithm Design, Flowcharts, Pseudocode, Programming Logic, Stepwise Refinement, Debugging &
-Testing, Time & Space Complexity, Basic I/O, Tracing & Dry Run) • Introduction to C Programming (Computer
+Testing, Time & Space Complexity, Basic I/O (Input/Output), Tracing & Dry Run) • Introduction to C Programming (Computer
 Languages, Translators, Features & Applications, Structure of a C Program, Syntax & Semantics, Memory Layout,
 I/O Functions, Indentation & Comments)
 - **UNIT-I:** PROGRAMMING FUNDAMENTALS & PROBLEM SOLVING
@@ -20,7 +20,7 @@ I/O Functions, Indentation & Comments)
 - **• Translators:** Compiler, Interpreter, Assembler
 • Features & Applications of C Language
 • Structure of a C Program, Syntax & Semantics
-• Memory Layout (Text, Data, BSS, Heap, Stack)
+• Memory Layout (Text, Data, BSS [Block Started by Symbol — uninitialized data], Heap, Stack)
 • I/O Functions, Indentation & Comments
 
 
@@ -74,7 +74,7 @@ and Introduction to C Programming.
 - **Definition:** Problem solving in computer science is the systematic process of analyzing a real-
 world or mathematical task, designing a clear step-by-step computational solution, translating it
 into a programming language, and verifying its correctness.
-Six Standard Phases of Computer Problem Solving (SDLC-Aligned):
+Six Standard Phases of Computer Problem Solving (aligned with the SDLC — Software Development Life Cycle):
 
 ### 1. Problem Definition & Analysis: Clearly identify what is given (inputs), what is required
 
@@ -113,7 +113,7 @@ a set of valid inputs (problem instances) and their corresponding desired output
 that can be solved mechanically by a computer algorithm.
 Well-Defined vs. Ill-Defined Problems:
 - **Well-Defined Problem:** Has an unambiguous starting state, explicit rules, and verifiable goal
-state (e.g., Sort an array of N integers in ascending order). Computers solve well-defined
+state (e.g., Sort an array of $N$ integers, where $N$ is the total number of elements, in ascending order). Computers solve well-defined
 problems directly.
 - **Ill-Defined Problem:** Has vague goals or incomplete constraints (e.g., Make this website look
 nice); must first be formalized into measurable criteria before computation.
@@ -126,13 +126,13 @@ Problem Category Formal Goal / Output Classic Computing Examples
 ### 1. Decision Problem Answers a strict YES / NO (True / False)
 
 question for an input instance.
-Is integer N prime? Is year Y a leap year?
-Does element K exist in an array?
+Is integer $N$ prime? Is year $Y$ (a given calendar year) a leap year?
+Does element $K$ (a target search key) exist in an array?
 
 ### 2. Search Problem Finds at least one valid solution (or
 
 index/object) satisfying given constraints.
-Find the index of key X in a list; find a
+Find the index of search value (key) $X$ in a list; find a
 valid path out of a maze.
 
 ### 3. Optimization
@@ -159,7 +159,7 @@ between 1 and N.
 Problem
 Computes a single unique output value
 for every valid input.
-Compute factorial N!; calculate roots of a
+Compute factorial $N!$ (the product $1 \times 2 \times \dots \times N$); calculate roots of a
 quadratic equation; convert Celsius to
 Fahrenheit.
 Classification by Solvability & Efficiency:
@@ -168,8 +168,8 @@ Classification by Solvability & Efficiency:
 Solvable (Decidable) vs. Unsolvable (Undecidable): A problem is decidable if an algorithm
 exists that halts with the correct answer for all inputs (e.g., sorting); it is undecidable if no
 algorithm can ever solve it in general (e.g., the Halting Problem).
-- **Tractable (P) vs. Intractable:** Tractable problems can be solved in reasonable polynomial time
-such as O(n) or O(n2); Intractable problems require exponential time such as O(2n), becoming
+- **Tractable (P) vs. Intractable:** Tractable problems (class **P**, Polynomial time) can be solved in reasonable polynomial time
+such as $O(n)$ or $O(n^2)$—where Big-O notation $O(\dots)$ expresses the worst-case growth rate of steps as input size $n$ increases (linear $O(n)$, quadratic $O(n^2)$)—whereas Intractable problems require exponential time such as $O(2^n)$, becoming
 impractical for large inputs.
 
 ### 1.3 Logic & Its Types
@@ -182,7 +182,7 @@ Types of Logic Relevant to Computer Science:
 ### 1. Propositional (Boolean) Logic: Operates on declarative statements (propositions) that are
 
 strictly either True (1) or False (0), combined via logical connectives: AND ( ∧ ), OR ( ∨ ), NOT
-(¬), Implication (→), and Biconditional (↔). Forms the foundation of C conditions (&&, ||, !)
+(¬), Implication (→), and Biconditional (↔). Forms the foundation of C conditions (logical AND `&&`, logical OR `||`, logical NOT `!`)
 and digital circuits.
 
 ### 2. Predicate (First-Order) Logic: Extends propositional logic with variables, predicates
@@ -203,10 +203,10 @@ formulas).
 
 - **5. Fuzzy Logic (Multi-Valued):** Allows partial degrees of truth continuously between 0.0 and
 
-1.0 (e.g., "warm = 0.7"), used in washing-machine controllers and AI systems—unlike C's
+1.0 (e.g., "warm = 0.7"), used in washing-machine controllers and AI (Artificial Intelligence) systems—unlike C's
 strict binary logic.
 
-> 📊 **Table 2: Core Boolean (Propositional) Logic Truth Table & De Morgan's Laws**
+> 📊 **Table 2: Core Boolean (Propositional) Logic Truth Table & De Morgan's Laws** (where $P$ and $Q$ are Boolean proposition variables taking True/False values)
 
 P Q NOT P (¬P) P AND Q (P ∧  Q) P OR Q (P ∨  Q) P → Q (Implies)
 False (0) False (0) True (1) False (0) False (0) True (1)
@@ -215,7 +215,7 @@ True (1) False (0) False (0) False (0) True (1) False (0)
 True (1) True (1) False (0) True (1) True (1) True (1)
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
-De Morgan's Laws (Essential for Simplifying C Conditions):  ¬(P ∧  Q) ≡  (¬P) ∨  (¬Q)   |
+De Morgan's Laws (Essential for Simplifying C Conditions, where $\equiv$ means "is logically equivalent to"):  ¬(P ∧  Q) ≡  (¬P) ∨  (¬Q)   |
 ¬(P ∨  Q) ≡  (¬P) ∧  (¬Q)
 
 ### 1.4 Algorithm Design
@@ -244,7 +244,7 @@ infinite loops).
 
 finite time using available computing resources.
 
-> 📝 **Worked Example — Algorithm to Find the Largest of Three Numbers (A, B, C):**
+> 📝 **Worked Example — Algorithm to Find the Largest of Three Numbers ($A, B, C$, storing the result in variable `MAX`):**
 
 
 - **1. Step 1:** Start.
@@ -273,7 +273,7 @@ finite time using available computing resources.
 - **Definition:** A flowchart is a standardized graphical (pictorial) representation of an algorithm that
 uses specific geometric shapes connected by directional flow arrows to illustrate the sequence of
 operations and decision paths.
-Strict ANSI Drawing Rules for Full Marks in Exams:
+Strict ANSI (American National Standards Institute) Drawing Rules for Full Marks in Exams:
 Every flowchart must have exactly one Start terminal and at least one Stop terminal.
 Standard flow direction is top-to-bottom and left-to-right; arrowheads are mandatory on
 every connecting line.
@@ -321,7 +321,7 @@ Greatest Common Divisor (GCD) of 48 and 18 is: 6
 ```
 
 **Walkthrough & Execution Notes:**
-Guaranteed logarithmic convergence O(log(min(a,b))). Demonstrates the Knuth Finiteness criterion.
+Guaranteed logarithmic convergence $O(\log(\min(a,b)))$, where $\log$ is the logarithm and $\min(a,b)$ is the smaller of inputs $a$ and $b$. Demonstrates the Knuth Finiteness criterion.
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
 > 

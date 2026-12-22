@@ -6,8 +6,8 @@
 - **Purpose:** Embeds sound tracks (music, podcasts, audio lectures) with native play/pause, timeline
 scrubber, and volume buttons.
 - **Standard Audio Formats:** 
-MP3 (audio/mpeg): Universal support across every browser; compact lossy compression.
-WAV (audio/wav): Uncompressed lossless studio quality; large file sizes.
+MP3 (MPEG Audio Layer III, audio/mpeg): Universal support across every browser; compact lossy compression.
+WAV (Waveform Audio File Format, audio/wav): Uncompressed lossless studio quality; large file sizes.
 Ogg Vorbis (audio/ogg): Open-source, patent-free lossy audio format.
 - **Key Attributes:** controls (shows player UI), autoplay, loop (replays automatically),
 muted, and preload (none | metadata | auto).
@@ -28,7 +28,7 @@ WebM (video/webm): Open-source, royalty-free high-efficiency web video format.
 Ogg Theora (video/ogg): Open-source fallback format.
 - **Extra Video-Only Attributes:** width, height, and poster="thumb.jpg" (shows a preview
 thumbnail image before playback begins).
-Captions & Subtitles (<track>): Attaches WebVTT (.vtt) closed captions or multi-language
+Captions & Subtitles (<track>): Attaches WebVTT (Web Video Text Tracks, .vtt) closed captions or multi-language
 subtitles directly to the player.
 - **Modern Autoplay Policy:** Most modern browsers block autoplay with sound unless the
 muted attribute is also present.
@@ -78,11 +78,11 @@ poster Video only URL of thumbnail image shown before video playback starts
 - **Definition:** The <canvas> element creates a blank rectangular pixel-based drawing surface
 (bitmap) inside a web page on which shapes, paths, images, animations, and charts are painted
 dynamically using JavaScript.
-- **Default Size:** If width and height attributes are omitted, a canvas defaults to 300 px × 150 px
+- **Default Size:** If width and height attributes are omitted, a canvas defaults to 300 px (pixels) × 150 px
 with no visible border.
 Coordinate System (Critical Exam Concept!):
 The origin (0, 0) sits at the TOP-LEFT corner of the canvas.
-X increases moving RIGHT; Y increases moving DOWNWARD (opposite of standard math
+X (+X) increases moving RIGHT; Y (+Y) increases moving DOWNWARD (opposite of standard math
 graphs!).
 
 ### 6.2 The 4-Step Canvas Drawing Workflow
@@ -112,7 +112,7 @@ const ctx = c.getContext("2d");
 ctx.fillStyle = "#0369a1";
 ctx.fillRect(20, 20, 100, 60);             // Filled rectangle
 ctx.beginPath();
-ctx.arc(200, 75, 40, 0, 2 * Math.PI);      // Full circle (0 to 2π radians)
+ctx.arc(200, 75, 40, 0, 2 * Math.PI);      // Full circle (0 to 2π radians, where π ≈ 3.14159)
 ctx.stroke();                              // Draw circle outline
 (a) Canvas Coordinate System
 (0, 0) +X
@@ -143,7 +143,7 @@ Rectangles fillRect(x, y, w, h)
 strokeRect(x, y, w, h)
 clearRect(x, y, w, h)
 Draws solid filled rectangle; draws outlined rectangle;
-erases rectangular area to transparent
+erases rectangular area to transparent (top-left x, y; width w; height h)
 Paths &
 Lines
 beginPath(),
@@ -156,7 +156,7 @@ Circles &
 Arcs
 arc(cx, cy, r, start,
 end)
-Draws circular arc centered at (cx, cy) with radius r; full
+Draws circular arc centered at (cx, cy) with radius r from start angle to end angle in radians; full
 circle = 0 to 2π (2 * Math.PI)
 Text &
 Styles
@@ -260,7 +260,7 @@ ctx.fill();
 **Question:**
 Using a $120 \times 280$ `<canvas id="signal">`, write JavaScript using the 2D Context API to draw:
 - A dark gray housing rectangle at $(20, 20)$ of width $80$ and height $240$.
-- Three vertically stacked circles of radius $28$ centered at $x = 60$ and $y \in \{70, 140, 210\}$ colored Red (`#ef4444`), Amber (`#f59e0b`), and Green (`#22c55e`).
+- Three vertically stacked circles of radius $28$ centered at $x = 60$ and $y \in \{70, 140, 210\}$ (where $\in$ means "belongs to the set") colored Red (`#ef4444`), Amber (`#f59e0b`), and Green (`#22c55e`).
 Explain why `ctx.beginPath()` must be called before **each** circle.
 
 **Step-by-Step Solution:**

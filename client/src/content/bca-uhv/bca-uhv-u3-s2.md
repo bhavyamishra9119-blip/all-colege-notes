@@ -95,7 +95,7 @@ Apply the **Universal Order steps (`Family → Institute → World Family`)**, *
 
 **Step-by-Step Solution:**
 1. **Diagnose Current Flaw:** Treating classmates as competitors (`Animal consciousness`) and seniors asserting dominance (`Differentiation by age/seniority`) violates **Trust** and **Respect**.
-2. **Reframe Hostel as Extended Family:** Replace intimidation with **Guidance (`Vatsalya`)**—seniors run peer C/IT study clubs and welcome freshers warmly, modeling **Undivided Society** at campus scale.
+2. **Reframe Hostel as Extended Family:** Replace intimidation with **Guidance (`Vatsalya`)**—seniors run peer C and IT (Information Technology) study clubs and welcome freshers warmly, modeling **Undivided Society** at campus scale.
 3. **Teacher–Student + True Goal of Education:** Faculty combine conceptual mastery with value mentorship (`Education + Sanskar`), shifting grading pressure from destructive rank envy toward collaborative projects.
 4. **Practice Gratitude:** Students reflect regularly on parents' sacrifices and sanitation/mess workers' care, nurturing campus cleanliness, empathy, and mutual happiness.
 </example>

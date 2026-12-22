@@ -183,7 +183,7 @@ trailing newline
 
 Every variable in C has a Storage Class that defines four exact attributes:
 
-- **1. Storage Location:** Where in hardware it lives (RAM Stack, RAM Data/BSS segment, or CPU
+- **1. Storage Location:** Where in hardware it lives (RAM Stack, RAM Data/BSS [Block Started by Symbol — uninitialized data] segment, or CPU [Central Processing Unit]
 
 Register).
 

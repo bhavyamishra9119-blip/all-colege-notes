@@ -7,14 +7,14 @@
 Nature operated in self-regulating balance for billions of years until **unregulated industrialization** driven by accumulation (*greed rather than prosperity*) triggered acute ecological imbalance:
 1. **Resource Depletion:** Pumping ancient groundwater faster than rain recharges aquifers; mining fossil fuels, rare-earth metals, and cutting tropical forests at unsustainable speeds.
 2. **Pollution Across All Spheres:**
-   - *Air:* Greenhouse emissions (`CO2, CH4`) accelerating climate volatility.
+   - *Air:* Greenhouse emissions (`CO2`, and `CH4` — methane) accelerating climate volatility.
    - *Water & Soil:* Industrial toxic dyes, chemical fertilizers, microplastics, and heavy metals.
    - *Digital / E-Waste:* Short device lifespans creating millions of tons of hazardous electronics waste.
 3. **Double-Edged Role of Technology:** Technology driven solely by profit amplifies extraction (`planned obsolescence, fast fashion, invasive ad tracking`), whereas **human-value-guided technology** regenerates ecosystems (`solar microgrids, modular repairable electronics, precision drip irrigation`).
 
 ---
 
-## 2. Competence in Professional Ethics (3 Core UHV Criteria)
+## 2. Competence in Professional Ethics (3 Core UHV [Universal Human Values] Criteria)
 **Professional Ethics** means practicing one's engineering, software, medical, or legal skill **with Right Understanding**—not merely obeying corporate compliance rules out of fear of lawsuits, but living naturally from inner integrity.
 
 <div class="visual-enrichment-card">
@@ -62,9 +62,9 @@ Nature operated in self-regulating balance for billions of years until **unregul
 - **Holistic Tech Case Study 2 — Ethical Software Engineering & Open Accessibility:** Building lightweight educational software (`All College Notes`, assistive tools, open-source platforms) that runs efficiently even on older phones, guards user privacy by default, and rejects manipulative "dark patterns" or spyware.
 - **Holistic Management Model — Cooperative & Value-Anchored Enterprises:** Models like community dairy cooperatives (*Amul model*) or worker-owned artisan collectives show how profit sharing, fair pricing, and mutual trust scale nationwide without exploiting small producers.
 
-### Code of Conduct for an Engineer / IT Graduate / Scientist
+### Code of Conduct for an Engineer / IT (Information Technology) Graduate / Scientist
 1. **Refuse Harm:** Never engineer malware, deceptive financial algorithms, toxic shortcuts, or unsafe bridges/code just for a bonus or deadline pressure.
-2. **Honest Accountability (`Swatva` & `Sanyam`):** Test code/hardware rigorously, disclose flaws candidly, respect intellectual property (`zero plagiarism`), and maintain data privacy.
+2. **Honest Accountability (`Swatva` — innate self-integrity, and `Sanyam` — self-regulation):** Test code/hardware rigorously, disclose flaws candidly, respect intellectual property (`zero plagiarism`), and maintain data privacy.
 3. **Mentor & Serve:** Share knowledge openly with juniors and design technology accessible across rural and economic divides.
 
 ---
@@ -83,7 +83,7 @@ State the **three specific abilities (`a, b, c`)** defined in Unit-4 for **Compe
 
 <example level="medium" title="Medium: Auditing a Smartphone Design Using 'People-Friendly & Eco-Friendly' Criteria">
 **Question:**
-Compare **Design X** (*glued non-removable battery, proprietary screws, yearly OS slowdown forcing replacement*) with **Design Y** (*modular replaceable battery, standard screws, 6-year OS security updates*) using Unit-4's **Holistic Technology criteria**.
+Compare **Design X** (*glued non-removable battery, proprietary screws, yearly OS (Operating System) slowdown forcing replacement*) with **Design Y** (*modular replaceable battery, standard screws, 6-year OS security updates*) using Unit-4's **Holistic Technology criteria**.
 
 **Step-by-Step Solution:**
 1. **Eco-Friendly Test (Recyclability & Resource Conservation):** `Design X` creates early e-waste and mines fresh lithium/cobalt unnecessarily (`Unethical`). `Design Y` doubles device lifespan and enables clean component recycling (`Eco-Friendly`).

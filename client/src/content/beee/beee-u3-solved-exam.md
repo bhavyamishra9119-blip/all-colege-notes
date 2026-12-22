@@ -16,14 +16,14 @@ gain → highest power gain (with 180° phase inversion).
 
 ### 10.4 Common Collector (CC / Emitter Follower) Configuration
 
-- **Terminals:** Input = Base & Collector (VBC, IB)  |  Output = Emitter & Collector (VEC, IE).
+- **Terminals:** Input = Base & Collector (base–collector voltage $V_{BC}$, $I_B$)  |  Output = Emitter & Collector (emitter–collector voltage $V_{EC}$, $I_E$).
 Input Characteristics (IB vs. VBC at constant VEC):
 Since VEC = VEB + VBC, raising VEC shifts the turn-on curve noticeably to the right.
 - **Input Resistance:** Very high (100 kΩ – 500 kΩ).
 Output Characteristics (IE vs. VEC at constant IB):
 Because IE = (β + 1)IB ≈ IC, the output curve family closely mirrors CE output curves.
 - **Output Resistance:** Very low (10 – 50 Ω).
-- **Key Behavior:** Voltage gain Av ≈ 1 with 0° phase shift → emitter voltage tracks base voltage
+- **Key Behavior:** Voltage gain $A_v \approx 1$ with $0^\circ$ phase shift → emitter voltage tracks base voltage
 (hence Emitter Follower).
 - **UNIT–3:** Semiconductor Devices & Applications and Transistors
 
@@ -60,10 +60,10 @@ Emitter
 Base–Collector / Emitter–
 Collector
 Input Resistance
-(Ri)
+($R_i$)
 Very Low (20 – 50 Ω) Moderate (500 Ω – 2 kΩ) Very High (100 – 500 kΩ)
 Output Resistance
-(Ro)
+($R_o$)
 Very High
 (100 kΩ – 1 MΩ)
 Moderate (10 – 50 kΩ) Very Low (10 – 50 Ω)
@@ -72,33 +72,33 @@ Current Gain α < 1 (0.95 – 0.99) High (β = 20 – 500) Highest (γ = β + 1)
 
 Parameter Common Base (CB) Common Emitter (CE) Common Collector (CC)
 Voltage Gain (Av) High (100 – 500) High (100 – 500) Unity (≈ 1)
-Power Gain (Ap) Moderate Highest (≈ 10,000) Low
+Power Gain ($A_p$) Moderate Highest (≈ 10,000) Low
 Phase Shift 0° (In-phase) 180° (Inverted) 0° (In-phase)
-Main Application High-frequency RF stages Audio & voltage amplifiers Impedance matching / Buffer
+Main Application High-frequency Radio Frequency (RF) stages Audio & voltage amplifiers Impedance matching / Buffer
 
 ### 11. Applications of Bipolar Junction Transistors
 
 
 ### 11.1 BJT as a Linear Amplifier (Active Region)
 
-- **Operating Requirement:** The transistor must be DC-biased stably at a quiescent Q-point in the
-center of the Active Region (JE forward, JC reverse) so both positive and negative AC swings
+- **Operating Requirement:** The transistor must be DC-biased stably at a quiescent operating point (Q-point) in the
+center of the Active Region ($J_E$ forward, $J_C$ reverse) so both positive and negative AC swings
 amplify without clipping.
 Step-by-Step Signal Amplification (CE Amplifier):
 
-### 1. A weak AC input signal (vin, e.g., in mV) is applied at the base terminal.
+### 1. A weak AC input signal ($v_{\text{in}}$, e.g., in mV) is applied at the base terminal.
 
 
-### 2. During the positive input swing, VBE rises slightly → base current rises by ΔIB.
+### 2. During the positive input swing, $V_{BE}$ rises slightly $\to$ base current rises by small change $\Delta I_B$.
 
 
-### 3. Transistor action multiplies this change by β → collector current jumps by ΔIC = βΔIB.
+### 3. Transistor action multiplies this change by $\beta \to$ collector current jumps by $\Delta I_C = \beta \Delta I_B$.
 
 
-### 4. The large ΔIC flowing through collector load RC produces a large drop (ΔICRC).
+### 4. The large $\Delta I_C$ flowing through collector load $R_C$ produces a large drop ($\Delta I_C R_C$).
 
 
-### 5. Because Vout = VCC − ICRC, an increase in IC pulls Vout downward → yields a strongly
+### 5. Because output voltage $V_{\text{out}} = V_{CC} - I_C R_C$, an increase in $I_C$ pulls $V_{\text{out}}$ downward $\to$ yields a strongly
 
 magnified, 180° phase-inverted output wave.
 - **Practical Uses:** Audio speakers and microphone preamplifiers, hearing aids, radio/TV receiver
@@ -124,7 +124,7 @@ Both junctions become forward-biased; collector–emitter path behaves like a cl
 Output voltage collapses to Vout = VCE(sat) ≈ 0.2 V ≈ 0 V (Digital Logic LOW / 0).
 - **UNIT–3:** Semiconductor Devices & Applications and Transistors
 
-- **Practical Uses:** Digital logic gates (NOT inverter, NAND, NOR), microcontroller drivers for LEDs,
+- **Practical Uses:** Digital logic gates (NOT inverter, NAND, NOR), microcontroller drivers for Light-Emitting Diodes (LEDs),
 relays, buzzers, and DC motors, plus switching power supplies.
 
 ### 11.3 Additional Key BJT Applications
@@ -135,7 +135,7 @@ loads like speakers.
 - **Constant Current Source:** Uses the flat active-region collector current (nearly independent of
 VCE) to maintain steady bias currents inside analog ICs.
 High-Frequency RF Amplifier (CB Configuration): Eliminates Miller feedback capacitance,
-enabling stable amplification at VHF and UHF radio frequencies.
+enabling stable amplification at Very High Frequency (VHF) and Ultra High Frequency (UHF) radio frequencies.
 (a) BJT as a CE Amplifier
 Weak vin
 +VCC

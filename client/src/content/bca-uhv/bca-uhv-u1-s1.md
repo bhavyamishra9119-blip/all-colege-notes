@@ -1,5 +1,5 @@
 # Value Education & Self-Exploration (Natural Acceptance & Experiential Validation)
-> 🟢 **BCA UNIT–1 • SECTION 1** | **Syllabus:** Purpose and motivation for the course, recapitulation from UHV-1; Self-Exploration — What is it? Content and process; Natural 'Acceptance' and Experiential validation; Practice session: responsibility vs arbitrariness.
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–1 • SECTION 1** | **Syllabus:** Purpose and motivation for the course, recapitulation from UHV-1 (Universal Human Values – Part 1); Self-Exploration — What is it? Content and process; Natural 'Acceptance' and Experiential validation; Practice session: responsibility vs arbitrariness.
 
 ---
 
@@ -14,7 +14,7 @@
 | **4. All-Encompassing** | Covers thought, behavior, work, and realization across Self, Family, Society, and Nature | Prevents compartmentalized ethics (*honest at home, corrupt at work*) |
 | **5. Leading to Harmony** | Resolves inner conflict and promotes coexistence with people and nature | Replaces rat-race anxiety with calm purpose |
 
-- **Complementarity of Values & Skills (`Sanskar` + `Skill`):** Values provide **direction** (*What is right?*), while skills provide **competence** (*How to build it?*). Technical skills without right understanding can harm society (e.g., malware, unsafe pollution), whereas values without skills cannot deliver practical benefit.
+- **Complementarity of Values & Skills (`Sanskar` + `Skill`):** Values (`Sanskar`, meaning inner values and refined character) provide **direction** (*What is right?*), while skills provide **competence** (*How to build it?*). Technical skills without right understanding can harm society (e.g., malware, unsafe pollution), whereas values without skills cannot deliver practical benefit.
 
 ---
 
@@ -56,7 +56,7 @@
 1. **What is my Basic Aspiration / Desire?** (*What is truly valuable for me?*)
 2. **What is the Program to Fulfil that Desire?** (*How do I live in harmony to achieve it?*)
 
-### Natural Acceptance (`Sahaj Swikriti`) vs. Preconditioning (`Manyata`)
+### Natural Acceptance (`Sahaj Swikriti`) vs. Preconditioning (`Manyata` — unexamined beliefs absorbed from outside)
 - **Natural Acceptance** is our innate, unconditional inner compass that does **not change with time, place, or person** (e.g., *respect vs disrespect*, *trust vs distrust* — everyone naturally accepts relationship over opposition).
 - **Practice Session Key Distinction — Responsibility vs. Arbitrariness:**
   - Living by **Natural Acceptance** leads to **Responsibility** (consistent, caring choices aligned with long-term mutual happiness, regardless of shifting moods).
@@ -65,7 +65,7 @@
 | Feature | Natural Acceptance (`Sahaj Swikriti`) | Liking / Disliking (Preconditioning) |
 | :--- | :--- | :--- |
 | **Stability** | Constant across time, place, and person | Fluctuates daily with mood and external trends |
-| **Source** | Innate human faculty deep within the Self (`I`) | External conditioning, advertisements, peer opinions |
+| **Source** | Innate human faculty deep within the Self (`I` — the conscious inner self, distinct from the physical Body) | External conditioning, advertisements, peer opinions |
 | **Outcome** | Inner certainty, peace, and responsible living | Doubt, comparison, anxiety, and arbitrary action |
 
 ---
@@ -80,7 +80,7 @@ A student argues, *"I am doing BCA only to learn C, Python, and Web Development;
 1. **Define Skill (`How to do`):** Coding teaches *how* to build software systems efficiently, automate workflows, and create applications.
 2. **Define Value (`What is worth doing`):** Value education clarifies *why* and *for whom* technology should be built—ensuring products respect privacy, user wellbeing, and nature.
 3. **Consequence of Imbalance:** Skills without right values create cyber-scams, addictive dark patterns, and e-waste; values without technical skills leave good intentions unbuilt.
-4. **Conclusion:** Both together (`Value + Skill = Holistic Competence`) make a trustworthy IT professional.
+4. **Conclusion:** Both together (`Value + Skill = Holistic Competence`) make a trustworthy IT (Information Technology) professional.
 </example>
 
 <example level="medium" title="Medium: Verifying a Proposal Through Natural Acceptance & Experiential Validation">
@@ -103,5 +103,5 @@ Analyze both using **Natural Acceptance vs. Arbitrariness (Liking-Disliking)**.
 **Step-by-Step Solution:**
 1. **Analyze Case (A):** Acting on peer pressure (`preconditioning`) and aversion to effort (`disliking`) produces **arbitrariness**. Even if the student escapes punishment, internal unease (*fear of exposure, loss of self-respect*) contradicts Natural Acceptance.
 2. **Analyze Case (B):** Returning the wallet reflects **Natural Acceptance**—honesty aligns effortlessly with inner conscience, creating **living with responsibility** and fearless self-confidence.
-3. **Key Principle:** True freedom (`Swatantrata`) means being guided by inner Natural Acceptance rather than being pushed around by shifting likes, dislikes, and sensory cravings (`Partantrata`).
+3. **Key Principle:** True freedom (`Swatantrata`) means being guided by inner Natural Acceptance rather than being pushed around by shifting likes, dislikes, and sensory cravings (`Partantrata` — dependence/enslavement to external pulls).
 </example>

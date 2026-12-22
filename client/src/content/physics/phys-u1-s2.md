@@ -19,16 +19,16 @@
 
 ### 2. Fraunhofer Single Slit Diffraction Derivation
 
-A slit of width $a$ is illuminated normally by a plane wave of wavelength $\lambda$. Dividing the slit into $N$ equal elements of width $dx = a/N$, the resultant amplitude $R$ at angle $\theta$ obtained by phasor addition is:
+A slit of width $a$ is illuminated normally by a plane wave of wavelength $\lambda$. Dividing the slit into $N$ equal elements of width $dx = a/N$, the resultant amplitude $R$ at diffraction angle $\theta$ (measured from the central axis) obtained by phasor addition is:
 $$R = A_0 \frac{\sin\alpha}{\alpha} \quad \text{where } \alpha = \frac{\pi a \sin\theta}{\lambda}$$
-The intensity distribution is:
+Here $A_0$ is the maximum resultant amplitude at the center ($\theta = 0$), and $\alpha$ represents half the total phase difference between waves from the two edges of the slit. The intensity distribution $I(\theta)$ (with $I_0$ denoting the peak intensity at the central maximum) is:
 $$I(\theta) = I_0 \left(\frac{\sin\alpha}{\alpha}\right)^2$$
 
 - **Central Maximum ($\theta = 0$):** As $\alpha \to 0$, $\lim_{\alpha \to 0}\frac{\sin\alpha}{\alpha} = 1 \implies I = I_0$.
-- **Minima Condition:** $\sin\alpha = 0$ while $\alpha \neq 0 \implies \alpha = \pm m\pi$ ($m=1,2,3...$):
+- **Minima Condition:** $\sin\alpha = 0$ while $\alpha \neq 0 \implies \alpha = \pm m\pi$ (where $m = 1, 2, 3, \dots$ is the diffraction minimum order):
   $$a \sin\theta = \pm m \lambda$$
 - **Secondary Maxima Condition:** $\frac{dI}{d\alpha} = 0 \implies \tan\alpha = \alpha$. Solved graphically: $\alpha \approx \pm 1.43\pi, \pm 2.46\pi, \pm 3.47\pi$.
-- **Intensity Ratio:** $I_0 : I_1 : I_2 : I_3 = 1 : 0.045 : 0.016 : 0.008$.
+- **Intensity Ratio:** Comparing the central maximum $I_0$ to the first three secondary maxima intensities ($I_1, I_2, I_3$): $I_0 : I_1 : I_2 : I_3 = 1 : 0.045 : 0.016 : 0.008$.
 - **Central Angular Width:** $2\theta = \frac{2\lambda}{a}$ (Linear width on screen at focal length $f$ is $2f\lambda/a$).
 
 ---

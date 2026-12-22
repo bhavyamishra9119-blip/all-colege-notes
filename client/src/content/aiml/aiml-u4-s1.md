@@ -1,8 +1,8 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-AIML • UNIT–4 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE STUDY NOTES
+AIML (Artificial Intelligence & Machine Learning) • UNIT–4 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE STUDY NOTES
 Introduction to Machine Learning Concepts
-- **Strictly Syllabus-Aligned Notes:** Built point-by-point from zero background to exam depth — covering ML
+- **Strictly Syllabus-Aligned Notes:** Built point-by-point from zero background to exam depth — covering ML (Machine Learning)
 Overview & Significance, Categories of Learning (Supervised, Unsupervised, Reinforcement), Application
 Areas (Recommendation Systems, Automation, Smart Devices), ML Workflow & Lifecycle, Supervised Learning
 (Classification & Regression), and Unsupervised Learning (Clustering & Association).
@@ -28,7 +28,7 @@ Significance
 
 ### 5. Classification Intro
 
-(LogReg, DT, k-NN, SVM)
+(LogReg — Logistic Regression, DT — Decision Trees, k-NN — k-Nearest Neighbors, SVM — Support Vector Machine)
 
 ### 6. Regression Intro
 
@@ -40,7 +40,7 @@ Significance
 
 ### 7. Clustering Intro
 
-(K-Means, Hier., DBSCAN)
+(K-Means, Hier. — Hierarchical Clustering, DBSCAN — Density-Based Spatial Clustering of Applications with Noise)
 
 ### 8. Association Rules
 
@@ -88,10 +88,10 @@ Significance
 | Attribute | Supervised Learning | Unsupervised Learning | Reinforcement Learning |
 | :--- | :--- | :--- | :--- |
 | **Training Data Format** | **Labeled Dataset** (Input features $X$ + Ground truth labels $Y$) | **Unlabeled Dataset** (Only raw input features $X$) | Environment feedback (States $S$, Actions $A$, Rewards $R$) |
-| **Objective** | Learn mapping function: $Y = f(X)$ | Discover hidden underlying patterns or groupings | Maximize cumulative long-term reward: $\sum \gamma^t R_t$ |
+| **Objective** | Learn mapping function: $Y = f(X)$ | Discover hidden underlying patterns or groupings | Maximize cumulative long-term reward: $\sum \gamma^t R_t$ (where $\gamma \in [0, 1)$ is the discount factor, $t$ is the time step, and $R_t$ is the reward at step $t$) |
 | **Core Problem Types** | **Classification & Regression** | **Clustering & Dimensionality Reduction**| Game playing, Autonomous robotics, Navigation |
 | **Feedback Mechanism** | Immediate direct error feedback on every sample | No external teacher or supervisory signal | Delayed reward / punishment after sequence of actions |
-| **Standard Algorithms** | Linear/Logistic Regression, Decision Trees, SVM, KNN | K-Means, Hierarchical Clustering, PCA, Apriori | Q-Learning, Deep Q-Networks (DQN), Policy Gradients |
+| **Standard Algorithms** | Linear/Logistic Regression, Decision Trees, SVM, KNN | K-Means, Hierarchical Clustering, PCA (Principal Component Analysis), Apriori | Q-Learning, Deep Q-Networks (DQN), Policy Gradients |
 
 
 
@@ -144,7 +144,7 @@ ML
 Training
 Learned
 Model
-C. AI ⊃  ML ⊃  DL
+C. AI ⊃  ML ⊃  DL (where ⊃ means "is a superset of")
 Artificial Intelligence
 Machine Learning
 Deep Learning
@@ -155,7 +155,7 @@ Deep Learning
 ### 1.3 Significance of Machine Learning in the Modern World
 
 
-### 1. Handles Massive Data Explosion (Big Data): Modern IoT sensors, e-commerce platforms,
+### 1. Handles Massive Data Explosion (Big Data): Modern IoT (Internet of Things) sensors, e-commerce platforms,
 
 and medical scanners generate terabytes of daily data far beyond human analytical capacity —
 ML extracts actionable insights in seconds.
@@ -200,7 +200,7 @@ forecasting
 
 - **Core Principle:** The algorithm trains on a labeled dataset where every input vector X (features)
 is paired with its correct ground-truth output Y (label/target).
-- **Goal:** Learn an accurate mapping function Y ≈ f(X) so that when new, unseen input Xnew arrives,
+- **Goal:** Learn an accurate mapping function Y ≈ f(X) (where ≈ means "approximately equals") so that when new, unseen input Xnew arrives,
 the model predicts Ynew accurately.
 - **Feedback Mechanism:** Direct error correction — the model compares its prediction (ŷ) against
 the true answer (y) and adjusts internal parameters to minimize error (loss).
@@ -236,7 +236,7 @@ Environment, takes Actions (a), observes the new State (s), and receives numeric
 called a Reward (+R) or Penalty (−R).
 - **Goal:** Learn an optimal decision-making strategy — called a Policy (π) — that maximizes total
 cumulative long-term reward (not just immediate reward).
-- **Five Essential RL Components:** 
+- **Five Essential RL (Reinforcement Learning) Components:** 
 
 - **1. Agent:** The learner / decision maker (e.g., robot, chess AI, self-driving car).
 
@@ -318,7 +318,7 @@ Key Algorithms Linear/Logistic Reg., DT,
 k-NN, SVM
 K-Means, Hierarchical,
 DBSCAN, Apriori
-Q-Learning, SARSA, Deep Q-
+Q-Learning, SARSA (State–Action–Reward–State–Action), Deep Q-
 Network (DQN)
 Real-Life
 Examples
@@ -354,13 +354,13 @@ repeat rigid programmed motions; ML-powered automation perceives, adapts, predic
 decides in real time.
 - **Key Automation Domains:** 
 - **Predictive Maintenance:** ML analyzes vibration, temperature, and acoustic sensor streams
-from turbines or CNC machines to predict part failure days in advance — preventing unplanned
+from turbines or CNC (Computer Numerical Control) machines to predict part failure days in advance — preventing unplanned
 factory downtime.
 Automated Visual Quality Inspection: Computer-vision classifiers scan thousands of
-manufactured PCBs, pills, or car welds per minute to reject microscopic defects automatically.
+manufactured PCBs (Printed Circuit Boards), pills, or car welds per minute to reject microscopic defects automatically.
 - **Autonomous Vehicles & Logistics:** Self-driving cars and warehouse robots combine object
 detection (Supervised), path planning (RL), and LiDAR sensor fusion to navigate safely.
-Intelligent Process Automation (IPA / Business RPA): Automates invoice reading, customer-
+Intelligent Process Automation (IPA / Business RPA — Robotic Process Automation): Automates invoice reading, customer-
 support ticket routing, resume screening, and real-time credit-card fraud blocking.
 
 
@@ -387,7 +387,7 @@ For each ML problem, specify **(a) Learning Category** (`Supervised`, `Unsupervi
 
 **Step-by-Step Solution:**
 1. **Electricity Demand Forecasting:**
-   - *Category / Sub-Type:* **Supervised Learning $\rightarrow$ Regression** (continuous MW output).
+   - *Category / Sub-Type:* **Supervised Learning $\rightarrow$ Regression** (continuous MW — Megawatts — output).
    - *T-E-P:* **T:** Predict peak MW demand; **E:** Historical weather & load records with known MW; **P:** Root Mean Squared Error (RMSE) on unseen days.
 2. **Shopper Segmentation:**
    - *Category / Sub-Type:* **Unsupervised Learning $\rightarrow$ Clustering** (no labels).

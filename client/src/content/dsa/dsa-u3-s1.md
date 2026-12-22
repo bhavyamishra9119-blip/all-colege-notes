@@ -1,6 +1,6 @@
 ### 1. Linear Queue & The False Overflow Problem
-A **Queue** enforces **FIFO (First-In, First-Out)** order. Additions occur at rear, deletions at front.
-In an array-based linear queue, after repeated enqueues and dequeues, rear reaches MAX - 1 while free slots exist at the front. This is known as **False Overflow** or memory wastage.
+A **Queue** enforces **FIFO (First-In, First-Out)** order. Additions occur at the `rear` (insertion end index), deletions at the `front` (deletion end index).
+In an array-based linear queue of fixed capacity `MAX`, after repeated enqueues and dequeues, `rear` reaches `MAX - 1` while free slots exist at the front. This is known as **False Overflow** or memory wastage.
 
 ### 2. Circular Queue Solution (Modulo Arithmetic)
 A circular queue logically connects the last position back to index 0:
@@ -28,7 +28,7 @@ A circular queue logically connects the last position back to index 0:
 - **Deque (Double-Ended Queue):** Insertion and deletion can be performed at both the front and rear ends.
   - *Input-Restricted Deque:* Insertion at one end only, deletion at both ends.
   - *Output-Restricted Deque:* Deletion at one end only, insertion at both ends.
-- **Priority Queue:** Elements are dequeued based on priority value rather than arrival order. Efficiently implemented using a **Binary Heap** (O(log n) insertion/extraction).
+- **Priority Queue:** Elements are dequeued based on priority value rather than arrival order. Efficiently implemented using a **Binary Heap** (O(log n) insertion/extraction, where O denotes Big-O asymptotic upper bound and n is the number of elements).
 
 ---
 

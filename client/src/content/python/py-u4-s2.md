@@ -5,7 +5,7 @@
 - **`self`:** An explicit first parameter in instance methods representing the calling object instance (`obj.method()` &equiv; `Class.method(obj)`).
 - **Class Variables vs Instance Variables:** Class variables are defined in the class body and shared across all instances. Instance variables are bound to `self.var` inside `__init__` and are unique per object.
 
-### 2. Magic (Dunder) Methods & Operator Overloading
+### 2. Magic (Dunder — double-underscore) Methods & Operator Overloading
 
 ```python
 class ComplexNum:
@@ -122,7 +122,7 @@ print(D().show())
 ```
 
 **Step-by-Step Solution:**
-1. Compute C3 linearization bottom-up:
+1. Compute C3 linearization bottom-up, where `L[X]` denotes the MRO list of class `X`, `merge(...)` combines parent linearizations from left to right, the **head** is a list's first element, and the **tail** is all remaining elements:
    - `L[A] = [A, object]`
    - `L[B] = [B, A, object]`
    - `L[C] = [C, A, object]`

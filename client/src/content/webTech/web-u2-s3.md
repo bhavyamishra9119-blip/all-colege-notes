@@ -23,9 +23,9 @@ matter (e.g., shopping lists, website menus).
 - **type attribute values:** "disc" (default solid circle •), "circle" (hollow circle ○), "square"
 (solid square ■).
 
-### 3. Definition / Description List (<dl>): Ideal for glossaries — pairs each term (<dt>) with its
+### 3. Definition / Description List (<dl>): Ideal for glossaries — pairs each term (<dt> — Definition Term) with its
 
-indented definition (<dd>).
+indented definition (<dd> — Definition Description).
 
 - **4. Nested Lists:** Placing an inner <ul> or <ol> cleanly inside an outer <li>...</li> creates
 
@@ -75,7 +75,7 @@ _parent / _top: Opens in the parent frameset or breaks out to the full browser w
 
 ### 1. External Link (Absolute URL): Full web address including protocol: <a
 
-href="https://www.w3.org" target="_blank">Visit W3C</a>.
+href="https://www.w3.org" target="_blank">Visit W3C (World Wide Web Consortium)</a>.
 
 ### 2. Internal Site Link (Relative URL): Short local file path within your own website folder: <a
 

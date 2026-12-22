@@ -11,7 +11,7 @@
 
 ### 2. The Context Manager Protocol (`with` Statement)
 
-Always open files using `with open(...) as f:`. It implements the context management protocol (`__enter__` and `__exit__`), guaranteeing deterministic file handle cleanup and operating system descriptor release even if unhandled runtime exceptions occur!
+Always open files using `with open(...) as f:`. It implements the context management protocol (`__enter__` and `__exit__`), guaranteeing deterministic file handle cleanup and operating system (OS) descriptor release even if unhandled runtime exceptions occur!
 
 ```python
 # File Pointer Manipulation with seek() and tell()

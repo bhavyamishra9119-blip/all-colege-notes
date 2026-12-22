@@ -81,9 +81,9 @@ Consume Meal
 - **Scene 4:** Pay
 - **Result:** Full ✓
 - **(b) Frame:** Student_Record
-- **IS-A:** BTech_Student | Sem: 1 (Default) Name: Ananya | Branch: AIML GPA (IF-
+- **IS-A:** BTech (Bachelor of Technology)_Student | Sem (Semester): 1 (Default) Name: Ananya | Branch: AIML GPA (Grade Point Average, IF-
 - **NEEDED Demon):** calc_gpa() (c) Object: Car (Encapsulated State + Methods)
-- **Attributes:** brand="EV", speed=60, battery=85% Methods: start(), accelerate(), charge()
+- **Attributes:** brand="EV (Electric Vehicle)", speed=60, battery=85% Methods: start(), accelerate(), charge()
 Supports Encapsulation, Inheritance & Polymorphism
 
 > 🖼️ **Figure 9: Structured Knowledge Representation — Restaurant Script Timeline, Frame Slots, and**
@@ -149,7 +149,7 @@ Intuitive visual graphs;
 compact property inheritance
 Weak handling of complex
 quantifiers/negation (in basic
-SN)
+SN — Semantic Networks)
 
 ### 4.
 Structured

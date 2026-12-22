@@ -10,7 +10,7 @@ Design.
 
 ## PART I: Arrays & Strings
 
-1. 1D & 2D Arrays
+1. 1D (One-Dimensional) & 2D (Two-Dimensional) Arrays
 (Decl. & Init.)
 
 ### 2. Searching & Sorting
@@ -69,17 +69,17 @@ memory locations under one single variable name.
 m60) is impossible to loop through cleanly; one array int marks[60]; holds all 60 values and
 lets a single for loop process them in 3 lines of code.
 - **Core Properties of C Arrays:** 
-- **Zero-Based Indexing:** First element is at index 0; last element of an array of size N is at
-index N - 1.
-- **Direct Random Access — O(1):** Any element a[i] is accessed instantaneously via pointer
-arithmetic without scanning earlier elements.
+- **Zero-Based Indexing:** First element is at index 0; last element of an array of size $N$ (total number of elements) is at
+index $N - 1$.
+- **Direct Random Access — $O(1)$:** Any element `a[i]` is accessed instantaneously via pointer
+arithmetic without scanning earlier elements (here Big-O notation $O(1)$ means constant time regardless of array size).
 Array Name = Base Address: The bare array name arr evaluates to the memory address of
 its first element (&arr[0]).
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming
 
 - **No Automatic Bounds Checking in C:** Accessing arr[N] or arr[-1] causes Undefined
 Behavior (corrupts adjacent memory or crashes with a Segmentation Fault).
-Memory Address Calculation Formulas (High-Yield Exam Numericals):
+Memory Address Calculation Formulas (High-Yield Exam Numericals, where `Base_Address` = starting address of element `0`, `i` = row/element index, `j` = column index, `Total_Cols` = columns per row, and `sizeof(data_type)` = byte size of one element):
 - **1D Array Element Address:** Address(A[i]) = Base_Address + (i × sizeof(data_type))
 2D Array Address (Row-Major Order — Used by C):  Address(M[i][j]) = Base_Address + ((i ×
 Total_Cols) + j) × sizeof(data_type)
@@ -111,7 +111,7 @@ Nested Braces (Clear & Recommended): int m[2][3] = { {1, 2, 3}, {4, 5, 6} };
 - **Omitted Row Dimension Rule:** You may omit the first dimension (int m[][3] =
 {1,2,3,4,5,6};), but the column count is strictly mandatory so the compiler knows each
 row’s stride length!
-- **Row-Major Memory Storage:** Physical RAM is strictly 1D (linear). C stores 2D arrays in Row-
+- **Row-Major Memory Storage:** Physical RAM (Random Access Memory) is strictly 1D (linear). C stores 2D arrays in Row-
 Major Order — placing all elements of Row 0 first, immediately followed by Row 1, then Row 2.
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming
 
@@ -189,10 +189,10 @@ Omitted Size Rule int a[] = {1,2,3}; (valid) int m[][3] = {...}; (cols mandatory
 ### 2.1 Searching Techniques (Finding a Target Key)
 
 A. Linear Search (Sequential Search)
-- **Core Idea:** Inspects every array element one by one from index 0 to n - 1 until a[i] == key
+- **Core Idea:** Inspects every array element one by one from index `0` to `n - 1` (where `n` is the array length) until `a[i] == key` (where `key` is the target value)
 is found or the end is reached.
 - **Prerequisite:** None — works on both unsorted and sorted arrays.
-- **Time Complexity:** Best Case = O(1) (found at index 0); Worst / Average Case = O(n).
+- **Time Complexity:** Best Case = $O(1)$ (found at index 0); Worst / Average Case = $O(n)$ (linear time proportional to $n$).
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming
 
 // Linear Search from scratch (returns index or -1 if not found)
@@ -203,8 +203,7 @@ if (a[i] == key) return i;
 return -1;
 }
 B. Binary Search (Divide & Conquer)
-- **Core Idea:** Repeatedly splits a sorted search window in half by checking the middle index mid =
-low + (high - low) / 2.
+- **Core Idea:** Repeatedly splits a sorted search window `[low, high]` (from start index `low` to end index `high`) in half by checking the middle index `mid = low + (high - low) / 2`.
 - **Prerequisite:** Array MUST be sorted (ascending or descending) beforehand!
 - **Step-by-Step Decision Logic:** 
 
@@ -219,7 +218,7 @@ low + (high - low) / 2.
 
 ### 4. Repeat while low <= high; if loop finishes, return -1.
 
-- **Time Complexity:** Best Case = O(1); Worst Case = O(log2 n) (searches 1,000,000 items in at
+- **Time Complexity:** Best Case = $O(1)$; Worst Case = $O(\log_2 n)$ (base-2 logarithm of $n$; searches 1,000,000 items in at
 most 20 comparisons!).
 // Iterative Binary Search from scratch (ascending sorted array)
 int binarySearch(int a[], int n, int key) {
@@ -332,7 +331,7 @@ Max = 45
 Given a $3 \times 4$ integer matrix `M[3][4]` with `Base_Address = 2000` and `sizeof(int) = 4` bytes, calculate the Row-Major address of `M[2][1]`. Also write a C program to compute and print the transpose of a $2 \times 3$ matrix.
 
 **Step-by-Step Solution:**
-1. **Row-Major Formula:** $\text{Address}(M[i][j]) = \text{Base} + (i \times \text{Cols} + j) \times w$.
+1. **Row-Major Formula:** $\text{Address}(M[i][j]) = \text{Base} + (i \times \text{Cols} + j) \times w$ (where $w$ is element size in bytes).
 2. Substitute $i = 2$, $j = 1$, $\text{Cols} = 4$, $w = 4$:
    $$\text{Address}(M[2][1]) = 2000 + (2 \times 4 + 1) \times 4 = 2000 + 9 \times 4 = 2036$$
 3. Transpose swaps row and column indices: `T[j][i] = A[i][j]`.

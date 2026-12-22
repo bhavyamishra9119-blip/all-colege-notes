@@ -84,9 +84,9 @@ Condition Types Supports ranges (x > 10), logical (&&,
 Tests ONLY exact equality against compile-
 time constants
 Execution Speed Evaluates conditions sequentially top-to-
-bottom (O(n))
+bottom ($O(n)$ linear time in number of branches $n$, using Big-O notation)
 Often compiled into a jump table for fast
-direct dispatch (O(1))
+direct dispatch ($O(1)$ constant time)
 Fall-Through
 Behavior
 No fall-through; only one matched branch
@@ -117,7 +117,7 @@ if (inner_condition) {
 // Executed when outer is False
 }
 The Dangling-else Problem (Classic University Exam Question):
-When braces are omitted in if (c1) if (c2) stmtA; else stmtB;, which if does the
+When braces are omitted in `if (c1) if (c2) stmtA; else stmtB;` (for conditions `c1, c2` and statements `stmtA, stmtB`), which if does the
 else belong to?
 - **C Language Rule:** An else always binds to the nearest unmatched preceding if within
 the same block (here, if (c2)), regardless of indentation!

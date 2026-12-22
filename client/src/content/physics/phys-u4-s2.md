@@ -1,6 +1,7 @@
 ### Complete Step-by-Step Derivation of Cubic Geometries
 
 $$\text{Atomic Packing Factor (APF)} = \frac{n_{\text{eff}} \times \frac{4}{3}\pi r^3}{a^3}$$
+where $n_{\text{eff}}$ is the effective number of atoms per unit cell and $r$ is the atomic radius.
 
 | Parameter | Simple Cubic (SC) | Body-Centered Cubic (BCC) | Face-Centered Cubic (FCC) |
 | :--- | :--- | :--- | :--- |
@@ -32,7 +33,7 @@ Copper crystallizes in a Face-Centered Cubic (FCC) lattice with lattice paramete
 
 <example level="medium" title="Medium: Theoretical Density of BCC Iron">
 **Question:**
-$\alpha$-Iron crystallizes in a Body-Centered Cubic (BCC) structure with atomic radius $r = 1.24\text{ \AA}$ and atomic mass $M = 55.85\text{ g/mol}$. Calculate its lattice parameter $a$ and theoretical density $\rho$. ($N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$.)
+$\alpha$-Iron crystallizes in a Body-Centered Cubic (BCC) structure with atomic radius $r = 1.24\text{ \AA}$ and atomic mass $M = 55.85\text{ g/mol}$. Calculate its lattice parameter $a$ and theoretical density $\rho$. (Avogadro's number $N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$.)
 
 **Step-by-Step Solution:**
 1. In BCC, atoms touch along the body diagonal ($4r = \sqrt{3}a$):

@@ -60,8 +60,8 @@ Performance & Predictability Benefit: table-layout: fixed renders large data tab
 significantly faster (row-by-row streaming) and prevents long strings from distorting column
 alignment.
 - **border-collapse:** separate
-TH 1 TH 2
-TD 1 (Double border) border-spacing: 8px
+TH 1 (Table Header cell) TH 2
+TD 1 (Table Data cell, Double border) border-spacing: 8px
 - **border-collapse:** collapse
 TH 1 TH 2
 Single Shared Grid No Gap Between Cells
@@ -89,7 +89,7 @@ and strict predictable column widths.
 | :--- | :---: | :---: | :---: |
 | **`display: none;`** | **NO** (Completely collapsed) | No | **YES** (Heavy layout recomputation) |
 | **`visibility: hidden;`** | **YES** (Invisible empty box kept)| No | **NO** (Triggers repaint only; fast!) |
-| **`opacity: 0;`** | **YES** (Fully transparent) | **YES** (Still clickable!) | **NO** (GPU compositor layer; fastest) |
+| **`opacity: 0;`** | **YES** (Fully transparent) | **YES** (Still clickable!) | **NO** (GPU (Graphics Processing Unit) compositor layer; fastest) |
 
 fixed).
 
@@ -142,9 +142,9 @@ cascade.
 border-left + border-right.
 - **Box Model (border-box):** Total Width = width; Content Width = width − (PL + PR + BL +
 BR).
-- **Vertical Margin Collapse:** Adjacent vertical margins collapse to max(Mtop, Mbottom); horizontal
+- **Vertical Margin Collapse:** Adjacent vertical margins collapse to max(Mtop, Mbottom) (the larger of the adjacent top and bottom margins); horizontal
 margins always add.
-- **Multi-Column Effective Width:** Wcol = [ Wcontainer − (N − 1) × column-gap ] ÷ N.
+- **Multi-Column Effective Width:** Wcol = [ Wcontainer − (N − 1) × column-gap ] ÷ N (where Wcol = effective width per column and Wcontainer = container content width).
 - **Typography Constants:** Default browser root font = 16px = 1rem = 12pt; 1pt = 1/72 in ≈
 - **1.333px; font-weight:** normal = 400, bold = 700.
 - **Color Constants:** RGB channels = 0–255 (00–FF Hex); Alpha = 0.0 (transparent) to 1.0
@@ -171,7 +171,7 @@ margin /
 padding
 top right bottom left
 (Clockwise TRBL)
-- **padding:** 10px 20px; (10px V, 20px H)
+- **padding:** 10px 20px; (10px V (Vertical), 20px H (Horizontal))
 - **border width style color border:** 2px solid #1b365d; (Style
 mandatory to show border)
 columns column-width column-count columns: 200px 3;

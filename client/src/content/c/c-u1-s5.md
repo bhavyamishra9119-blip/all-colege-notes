@@ -1,17 +1,17 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-Source Code (`prog.c`) ➔ Preprocessor (`cpp`) ➔ Expanded Code (`prog.i`) ➔ Compiler (`cc1`) ➔ Assembly (`prog.s`) ➔ Assembler (`as`) ➔ Object Code (`prog.o`) ➔ Linker (`ld`) ➔ Executable Binary (`prog.exe`)
+Source Code (`prog.c`) ➔ Preprocessor (`cpp`, C preprocessor) ➔ Expanded Code (`prog.i`) ➔ Compiler (`cc1`, C compiler core) ➔ Assembly (`prog.s`) ➔ Assembler (`as`, assembler) ➔ Object Code (`prog.o`) ➔ Linker (`ld`) ➔ Executable Binary (`prog.exe`)
 <div class="pdf-figure-caption">Figure 1.3: Complete 4-Stage C Compilation Pipeline Architecture</div>
 
 | Memory Segment | Growth Direction | Typical Contents | Access Permissions |
 |---|---|---|---|
 | **Stack** | Downward (High $\to$ Low) | Function call frames, local variables, return addresses | Read / Write |
-| **Memory Mapping / Shared** | Free space | Shared libraries (`libc.so`), `mmap` regions | Read / Write / Execute |
+| **Memory Mapping / Shared** | Free space | Shared libraries (`libc.so`, standard C library), `mmap` (memory-mapped) regions | Read / Write / Execute |
 | **Heap** | Upward (Low $\to$ High) | Dynamic allocations (`malloc`, `calloc`, `realloc`) | Read / Write |
 | **BSS (Uninitialized Data)** | Fixed | Global &amp; static variables initialized to zero / uninitialized | Read / Write |
 | **Data Segment (Initialized)** | Fixed | Global &amp; static variables with explicit initial values | Read / Write |
 | **Text Segment (Code)** | Fixed | Read-only compiled machine instructions (`main`, functions) | Read / Execute (Read-Only) |
-<div class="pdf-figure-caption">Figure 1.4: Linux / POSIX 32-bit Process Virtual Memory Layout</div>
+<div class="pdf-figure-caption">Figure 1.4: Linux / POSIX (Portable Operating System Interface) 32-bit Process Virtual Memory Layout</div>
 
 Criterion Syntax Semantics
 C Code
@@ -56,7 +56,7 @@ upward toward higher memory addresses.
 parameters, and return addresses inside stack frames (activation records) created on every
 function call and destroyed automatically on return. Grows downward toward lower memory
 addresses.
-High Address
+High Address (using `0x` hexadecimal base-16 notation)
 0xFFFFFFFF
 Low Address
 0x00000000
@@ -76,7 +76,7 @@ Grows Upward ↑ (Dynamic)
 ### 2. Initialized Data (DS)
 
 
-### 1. Text / Code Segment (RO)
+### 1. Text / Code Segment (RO — Read-Only)
 
 - **Stores:** Local variables, params, return addresses
 e.g., int a = 10; inside main()
@@ -183,7 +183,7 @@ Unformatted I/O (reads/writes raw characters or strings without format specifier
 - **Formatting Controls:** Width & precision specifiers control alignment and decimals—e.g.,
 %8.2f prints a float right-aligned in an 8-character field with 2 decimal places; %-8d prints an
 integer left-aligned.
-- **Return Value:** Returns the total number of characters successfully printed (a classic MCQ
+- **Return Value:** Returns the total number of characters successfully printed (a classic MCQ [Multiple-Choice Question]
 exam question!).
 
 ### 2. Formatted Input — scanf():
@@ -201,7 +201,7 @@ putchar(ch) writes a single character to stdout. (Non-standard console variants 
 and getche() in <conio.h> read a key without waiting for Enter.)
 String I/O: puts(str) prints a string and automatically appends a newline \n; fgets(str,
 size, stdin) safely reads a full line including spaces (preferred over legacy gets(), which
-was removed in C11 due to buffer-overflow vulnerabilities).
+was removed in C11 [2011 ISO C standard] due to buffer-overflow vulnerabilities).
 
 > 📊 **Table 8: Summary Reference of Standard C Input/Output Functions & Common Format Specifiers**
 
@@ -238,18 +238,18 @@ of lines to visually represent block hierarchy (statements inside main(), if, el
 extra whitespace outside strings. However, proper indentation is essential for readability,
 preventing logical errors (like misreading dangling-else pairing), and maintaining team
 codebases.
-Standard Style (K&R / Allman): Indent every level inside curly braces { ... } consistently
+Standard Style (K&R [Kernighan & Ritchie] / Allman): Indent every level inside curly braces { ... } consistently
 by 4 spaces and align closing braces with the opening header.
 - **Comments:** 
 - **Definition:** Non-executable explanatory annotations embedded inside source code to
 document program logic, formulas, or assumptions. Stripped completely by the
 preprocessor/compiler—they consume zero memory and add zero runtime overhead.
 
-- **1. Single-Line Comment (C99+):** Starts with // and extends to the end of the current line
+- **1. Single-Line Comment (C99+ [1999 C standard and later]):** Starts with // and extends to the end of the current line
 
 (e.g., // Convert Celsius to Fahrenheit).
 
-### 2. Multi-Line (Block) Comment (ANSI C89+): Starts with /* and ends with */; can span
+### 2. Multi-Line (Block) Comment (ANSI C89+ [1989 ANSI C standard and later]): Starts with /* and ends with */; can span
 
 one or many lines.
 Critical Exam Rule (No Nesting of Block Comments): C does NOT allow nesting /* ...
@@ -263,7 +263,7 @@ compile error because the first */ immediately closes the entire comment!
 #include <stdio.h>
 int main() {
 float p = 1000.0f, r = 5.0f, t = 2.0f, si;
-si = (p * r * t) / 100.0f;      // Formula: SI = (P * R * T) / 100
+si = (p * r * t) / 100.0f;      // Formula: SI = (P * R * T) / 100 (P=Principal, R=Rate %, T=Time in years, SI=Simple Interest)
 if (si > 0) {
 printf("Simple Interest = %.2f\n", si);
 }

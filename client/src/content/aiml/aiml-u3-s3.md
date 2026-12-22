@@ -83,7 +83,7 @@ from the encoded knowledge.
 - **5. 5. Explanation & Justification:** Building transparent trace mechanisms so the ES explains its
 reasoning clearly to end users.
 
-### 8.2 The DIKW Hierarchy & Scope of Knowledge
+### 8.2 The DIKW (Data–Information–Knowledge–Wisdom) Hierarchy & Scope of Knowledge
 
 Understanding the DIKW Progression (From Raw Symbols to Wisdom):
 - **Data:** Raw, unorganized symbols or measurements with no context (e.g., 103.4).
@@ -348,7 +348,7 @@ Classify each statement along **(a) DIKW Hierarchy** (`Data`, `Information`, `Kn
 A hospital is building a Pediatric Triage Expert System and encounters three **Knowledge Acquisition Bottleneck** obstacles:
 1. Senior nurses cannot explain why they immediately flag certain infants as critical (*"I just know it when I see it"*).
 2. Two senior pediatricians disagree on the fever threshold ($101.5^\circ\text{F}$ vs. $102.0^\circ\text{F}$) for ordering a blood culture.
-3. The Knowledge Engineer misinterprets clinical abbreviations like `SOB` and `NPO` during interviews.
+3. The Knowledge Engineer misinterprets clinical abbreviations like `SOB` (Shortness of Breath) and `NPO` (Nothing by Mouth) during interviews.
 
 Identify each KA difficulty and prescribe the best **elicitation/mitigation method**.
 
@@ -371,7 +371,7 @@ You are the Lead Knowledge Engineer building an **Automated Cloud Server Recover
 
 **Step-by-Step Solution:**
 1. **Stage 1 — Knowledge Acquisition:**
-   - Start with **Unstructured Interviews** of SREs to scope outage categories, followed by **Protocol Analysis** (SREs thinking aloud during incident post-mortems) and **Structured Interviews** to pin down exact metric thresholds (CPU $> 95\%$, disk $> 90\%$).
+   - Start with **Unstructured Interviews** of SREs (Site Reliability Engineers) to scope outage categories, followed by **Protocol Analysis** (SREs thinking aloud during incident post-mortems) and **Structured Interviews** to pin down exact metric thresholds (CPU — Central Processing Unit $> 95\%$, disk $> 90\%$).
 2. **Stage 2 — Knowledge Validation:**
    - Run the $40$ rules against $25$ historical outage incident logs to check for **contradictory rules**, **dead-end rules**, and **diagnostic accuracy** before launch.
 3. **Stage 3 — Knowledge Representation:**

@@ -37,10 +37,10 @@ With $r = 6x, s = -3a, t = 6y$ and $\Delta = rt - s^2 = 36xy - 9a^2$:
 
 <example level="hard" title="Question 23 (6 Marks): Constrained Optimization via Lagrange Multipliers">
 **Question:**  
-Find the maximum and minimum distances from the origin to the ellipsoid $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ ($a > b > c > 0$).
+Find the maximum and minimum distances from the origin to the ellipsoid $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ (with semi-axes $a > b > c > 0$).
 
 **Step-by-Step Solution:**
-Using $F = (x^2 + y^2 + z^2) + \lambda\left(\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} - 1\right)$, setting $F_x = F_y = F_z = 0$ yields $\lambda = -a^2, -b^2, -c^2$, corresponding to distances $d_{\max} = a$ and $d_{\min} = c$.
+Using $F = (x^2 + y^2 + z^2) + \lambda\left(\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} - 1\right)$, setting $F_x = F_y = F_z = 0$ yields $\lambda = -a^2, -b^2, -c^2$, corresponding to maximum distance $d_{\max} = a$ and minimum distance $d_{\min} = c$.
 
 <div class="example-answer-box">
 🎯 **Verified Result:** Maximum distance $= a$ | Minimum distance $= c$.

@@ -1,5 +1,5 @@
-### 1. The BST Invariant Property
-For every node X in a Binary Search Tree:
+### 1. The Binary Search Tree (BST) Invariant Property
+For every node X in a Binary Search Tree (where key(...) denotes the stored comparison value):
 key(LeftSubtree(X)) < key(X) < key(RightSubtree(X))
 
 ### 2. BST Traversal Orders

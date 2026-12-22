@@ -12,15 +12,15 @@ Applying vector identity $\nabla \times (\nabla \times \vec{E}) = \nabla(\nabla 
 $$0 - \nabla^2 \vec{E} = -\frac{\partial}{\partial t}\left( \mu_0\varepsilon_0 \frac{\partial\vec{E}}{\partial t} \right) \implies \nabla^2 \vec{E} = \mu_0\varepsilon_0 \frac{\partial^2\vec{E}}{\partial t^2}$$
 Similarly for magnetic field: $\nabla^2 \vec{B} = \mu_0\varepsilon_0 \frac{\partial^2\vec{B}}{\partial t^2}$.
 
-Comparing with 3D classical wave equation $\nabla^2 \psi = \frac{1}{v^2} \frac{\partial^2\psi}{\partial t^2}$ establishes that electromagnetic radiation travels with speed:
+Comparing with the 3D classical wave equation $\nabla^2 \psi = \frac{1}{v^2} \frac{\partial^2\psi}{\partial t^2}$ (for a general scalar wave function $\psi$ traveling at wave speed $v$) establishes that electromagnetic radiation travels in vacuum with speed $c$:
 $$c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}} = \frac{1}{\sqrt{(4\pi \times 10^{-7})(8.854 \times 10^{-12})}} \approx 2.998 \times 10^8\text{ m/s}$$
 
 ---
 
 ### 2. Transverse Nature & Intrinsic Impedance
 - Wavevector $\vec{k}$ is perpendicular to both fields: $\vec{k} \cdot \vec{E} = 0$ and $\vec{k} \cdot \vec{B} = 0$.
-- Amplitude ratio: $E_0 / B_0 = c$.
-- **Characteristic Free-Space Impedance ($Z_0$):**
+- Amplitude ratio: $E_0 / B_0 = c$ (where $B_0$ is the magnetic flux density amplitude).
+- **Characteristic Free-Space Impedance ($Z_0$):** Defining $H_0$ as the magnetic field strength amplitude:
   $$Z_0 = \frac{E_0}{H_0} = \sqrt{\frac{\mu_0}{\varepsilon_0}} = \sqrt{\frac{4\pi \times 10^{-7}}{8.854 \times 10^{-12}}} \approx 376.73\ \Omega \approx 377\ \Omega$$
 
 ---
@@ -52,7 +52,7 @@ A plane electromagnetic wave in free space has electric field $\vec{E}(z,t) = 60
    $$\lambda = \frac{c}{f} = \frac{3.0 \times 10^8}{10^8} = 3.0\text{ m}$$
    $$k = \frac{\omega}{c} = \frac{2\pi \times 10^8}{3.0 \times 10^8} = \frac{2\pi}{3}\text{ rad/m} \approx 2.094\text{ rad/m}$$
 2. **(b) Magnetic field $\vec{B}(z,t)$:**
-   The wave propagates in the $+\hat{k}$ ($+z$) direction and $\vec{E}$ is along $+\hat{i}$. Since $\hat{E} \times \hat{B} = \hat{k}$, $\vec{B}$ must point along $+\hat{j}$.
+   The wave propagates in the $+\hat{k}$ ($+z$) direction and $\vec{E}$ is along $+\hat{i}$. Since the unit vectors obey $\hat{E} \times \hat{B} = \hat{k}$, $\vec{B}$ must point along $+\hat{j}$.
    $$B_0 = \frac{E_0}{c} = \frac{60}{3.0 \times 10^8} = 2.0 \times 10^{-7}\text{ T}$$
    $$\vec{B}(z,t) = 2.0 \times 10^{-7} \cos\left(2\pi \times 10^8 t - \frac{2\pi}{3}z\right)\hat{j}\text{ T}$$
 

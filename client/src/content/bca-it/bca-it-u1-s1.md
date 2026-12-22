@@ -9,11 +9,11 @@
 
 | Characteristic | Real-World Meaning in Modern IT Systems |
 | :--- | :--- |
-| **Digital Convergence** | Combines text, voice, images, and 4K video onto unified binary packets & cloud servers |
+| **Digital Convergence** | Combines text, voice, images, and 4K (ultra-high-definition) video onto unified binary packets & cloud servers |
 | **High-Speed Automation** | Processes millions of banking, exam, or e-commerce transactions in milliseconds |
-| **Global Connectivity** | Eliminates geographic distance through Internet fiber, cellular 5G, and satellites |
-| **Scalability & Persistence** | Instantly scales from kilobytes on USB flash drives to exabytes across distributed cloud farms |
-| **Accuracy & Programmability** | Consistently enforces validation rules cleanly when supplied valid inputs (**GIGO** rule) |
+| **Global Connectivity** | Eliminates geographic distance through Internet fiber, cellular 5G (fifth-generation wireless), and satellites |
+| **Scalability & Persistence** | Instantly scales from kilobytes on USB (Universal Serial Bus) flash drives to exabytes across distributed cloud farms |
+| **Accuracy & Programmability** | Consistently enforces validation rules cleanly when supplied valid inputs (**GIGO** — *Garbage In, Garbage Out* rule) |
 
 ---
 
@@ -67,13 +67,13 @@
 | **1. Cost & Time Efficiency:** Automates payroll, inventory & online tickets in seconds | **1. Cybercrime & Privacy Risks:** Vulnerable to phishing, ransomware, and data breaches |
 | **2. Remote Work & Learning:** Powers video classes, cloud collaboration, and telemedicine | **2. Job Displacement:** Automation replaces repetitive clerical roles unless workers upskill |
 | **3. Paperless Eco-Efficiency:** Digitizes tax filings, e-books & signatures | **3. Digital Divide & E-Waste:** Unequal internet access and toxic discarded hardware |
-| **4. 24/7 Global Services:** Instant UPI/banking, cloud retail & emergency alerts | **4. Screen Addiction & Misinformation:** Health fatigue and rapid viral deepfakes/rumors |
+| **4. 24/7 Global Services:** Instant **UPI** (Unified Payments Interface)/banking, cloud retail & emergency alerts | **4. Screen Addiction & Misinformation:** Health fatigue and rapid viral deepfakes/rumors |
 
 ### Role of Information Technology Across Key Sectors
-1. **Education:** LMS platforms, virtual labs, digital libraries (`All College Notes`), online exams, and AI tutors.
-2. **Banking & Finance:** Core banking servers, **ATMs**, **UPI**, NEFT/RTGS, algorithmic fraud detection.
-3. **Healthcare:** Electronic Health Records (`EHR`), MRI/CT digital imaging, telemedicine, wearable ECG alerts.
-4. **Business & E-Commerce:** Supply-chain ERPs, CRM analytics, Amazon/Flipkart portals, instant digital logistics.
+1. **Education:** **LMS** (Learning Management System) platforms, virtual labs, digital libraries (`All College Notes`), online exams, and **AI** (Artificial Intelligence) tutors.
+2. **Banking & Finance:** Core banking servers, **ATMs** (Automated Teller Machines), **UPI**, **NEFT** (National Electronic Funds Transfer) / **RTGS** (Real-Time Gross Settlement), algorithmic fraud detection.
+3. **Healthcare:** Electronic Health Records (`EHR`), **MRI** (Magnetic Resonance Imaging) / **CT** (Computed Tomography) digital imaging, telemedicine, wearable **ECG** (Electrocardiogram) alerts.
+4. **Business & E-Commerce:** Supply-chain **ERPs** (Enterprise Resource Planning systems), **CRM** (Customer Relationship Management) analytics, Amazon/Flipkart portals, instant digital logistics.
 5. **E-Governance:** Aadhaar identity verification, DigiLocker paperless certificates, online passport/tax portals.
 
 ---
@@ -82,13 +82,13 @@
 
 <example level="easy" title="Easy: Mapping an Online Ticket Booking System to the 5 IT Components">
 **Question:**
-Map a railway ticket booking portal (`IRCTC`) onto the **5 Core Components of Information Technology**.
+Map a railway ticket booking portal (`IRCTC` — Indian Railway Catering and Tourism Corporation) onto the **5 Core Components of Information Technology**.
 
 **Step-by-Step Solution:**
-1. **Hardware:** Passenger's smartphone/PC + remote high-availability backend servers & payment terminals.
-2. **Software:** Booking mobile app/web UI, ticketing logic, and encryption modules.
-3. **Data:** Train schedules, live seat inventory tables, PNR records, and passenger profiles.
-4. **Networks:** 4G/5G cellular, fiber broadband, and TCP/IP HTTPS links connecting client to server.
+1. **Hardware:** Passenger's smartphone/PC (Personal Computer) + remote high-availability backend servers & payment terminals.
+2. **Software:** Booking mobile app/web UI (User Interface), ticketing logic, and encryption modules.
+3. **Data:** Train schedules, live seat inventory tables, PNR (Passenger Name Record) records, and passenger profiles.
+4. **Networks:** 4G (fourth-generation)/5G cellular, fiber broadband, and TCP/IP (Transmission Control Protocol/Internet Protocol) HTTPS (Hypertext Transfer Protocol Secure) links connecting client to server.
 5. **People & Procedures:** Passengers, railway administrators, security officers, and refund/cancellation policy rules.
 </example>
 
@@ -97,8 +97,8 @@ Map a railway ticket booking portal (`IRCTC`) onto the **5 Core Components of In
 A bank migrates from paper passbooks to 24/7 **Mobile Banking & UPI**. Identify **3 Advantages** and **3 Risks/Disadvantages** along with safeguards.
 
 **Step-by-Step Solution:**
-1. **Advantages:** (i) Instant 24/7 transfers without waiting in bank queues; (ii) Massive paper & physical branch overhead savings; (iii) Real-time digital SMS/audit receipts.
-2. **Disadvantages & Safeguards:** (i) **Phishing/OTP Theft** $\implies$ enforce 2FA & biometric locks; (ii) **Digital Divide** for non-tech seniors $\implies$ retain assisted branch counters; (iii) **Server/Network Outages** $\implies$ maintain redundant cloud failover nodes.
+1. **Advantages:** (i) Instant 24/7 transfers without waiting in bank queues; (ii) Massive paper & physical branch overhead savings; (iii) Real-time digital SMS (Short Message Service)/audit receipts.
+2. **Disadvantages & Safeguards:** (i) **Phishing/OTP (One-Time Password) Theft** $\implies$ enforce 2FA (Two-Factor Authentication) & biometric locks; (ii) **Digital Divide** for non-tech seniors $\implies$ retain assisted branch counters; (iii) **Server/Network Outages** $\implies$ maintain redundant cloud failover nodes.
 </example>
 
 <example level="hard" title="Hard: Explaining Data vs. Information Transformation & Role of IT in Healthcare">
@@ -106,7 +106,7 @@ A bank migrates from paper passbooks to 24/7 **Mobile Banking & UPI**. Identify 
 Explain with a hospital example how **IT converts raw Data into actionable Information**, and describe 3 life-saving roles of IT inside modern Healthcare.
 
 **Step-by-Step Solution:**
-1. **Data $\to$ Information Pipeline:** A wearable patient sensor logs raw numbers `[98, 102, 134, 145]` (meaningless alone). Hospital IT software aggregates them over time against thresholds and displays: *"Warning: Resting Heart Rate spiked +45% above baseline in ICU Bed 4"* — **actionable Information**.
+1. **Data $\to$ Information Pipeline:** A wearable patient sensor logs raw numbers `[98, 102, 134, 145]` (meaningless alone). Hospital IT software aggregates them over time against thresholds and displays: *"Warning: Resting Heart Rate spiked +45% above baseline in ICU (Intensive Care Unit) Bed 4"* — **actionable Information**.
 2. **Three Healthcare Roles:**
    - **EHR Cloud Continuity:** Physicians view allergies, X-rays, and lab reports instantly across hospitals.
    - **Telemedicine:** Rural patients consult specialists live over high-speed video links.

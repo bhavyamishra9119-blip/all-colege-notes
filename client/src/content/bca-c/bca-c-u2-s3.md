@@ -5,7 +5,7 @@
 
 ## 1. Library vs User-Defined Functions & Components
 - **Definition:** A **function** is a self-contained, reusable block of code designed to perform a specific sub-task.
-  - **Library Functions:** Pre-compiled functions provided in standard C headers (`printf()` in `<stdio.h>`, `sqrt()` in `<math.h>`, `strlen()` in `<string.h>`).
+  - **Library Functions:** Pre-compiled functions provided in standard C headers (`printf()` in `<stdio.h>` for Standard Input/Output, `sqrt()` in `<math.h>` for Standard Mathematics, `strlen()` in `<string.h>` for String handling).
   - **User-Defined Functions (UDF):** Custom functions authored by the programmer (`calculateGPA()`, `swap()`).
 - **Three Pillars of Every User-Defined Function:**
   1. **Function Declaration / Prototype:** Informs the compiler of return type, name, and parameter types before use:
@@ -61,7 +61,7 @@
 - **Recursion:** A function calling itself to solve smaller sub-problems. Every recursive function requires:
   1. **Base Case:** Termination condition (`if (n <= 1) return 1;`) to prevent Stack Overflow.
   2. **Recursive Case:** Reduces input toward the base case (`return n * fact(n - 1);`).
-- **Recursion vs Iteration:** Recursion yields concise code for trees/Fibonacci/factorial, but consumes Call Stack frames ($O(n)$ space); Iteration uses $O(1)$ stack space.
+- **Recursion vs Iteration:** Recursion yields concise code for trees/Fibonacci/factorial, but consumes Call Stack frames ($O(n)$ space — Big-O space complexity proportional to recursion depth $n$); Iteration uses $O(1)$ (constant) stack space.
 - **Function-Like Macros:** Preprocessor text substitution via `#define SQ(x) ((x) * (x))` — zero function call overhead, **no** type checking, and must parenthesize arguments (`((x)*(x))`) to avoid precedence bugs!
 
 ---
@@ -70,7 +70,7 @@
 
 <example level="easy" title="Easy: Recursive Factorial with Call-Stack Trace">
 **Question:**
-Write a recursive C function `int fact(int n)` and trace the call stack for `fact(4)`.
+Write a recursive C function `int fact(int n)` and trace the call stack for `fact(4)` (the factorial $4! = 4 \times 3 \times 2 \times 1$).
 
 **Step-by-Step Solution:**
 ```c

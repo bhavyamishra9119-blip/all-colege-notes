@@ -4,9 +4,9 @@
 ---
 
 ## 1. Optical Scanners (Flatbed, Sheet-Fed & Handheld)
-- **Optical Scanners** illuminate printed pages, photographs, or documents using a bright LED/white light strip and focus the reflected light onto a **CCD (Charge-Coupled Device)** or **CIS** sensor array to create a bitmap digital image (`DPI` = Dots Per Inch resolution).
+- **Optical Scanners** illuminate printed pages, photographs, or documents using a bright LED/white light strip and focus the reflected light onto a **CCD (Charge-Coupled Device)** or **CIS (Contact Image Sensor)** array to create a bitmap digital image.
   1. **Flatbed Scanner:** Document rests face-down on a glass plate; handles books, IDs, fragile photos at high resolution (`600–4,800 DPI`).
-  2. **Sheet-Fed / ADF Scanner:** Automatically pulls stacks of loose office sheets rapidly across a stationary sensor.
+  2. **Sheet-Fed / ADF (Automatic Document Feeder) Scanner:** Automatically pulls stacks of loose office sheets rapidly across a stationary sensor.
   3. **Handheld Scanner:** Compact wand moved manually over pages/receipts on the go.
 
 <div class="visual-enrichment-card">
@@ -52,10 +52,10 @@
 
 | Device / Tech | Full Form | What It Reads & Working Mechanism | Primary Real-World Use |
 | :--- | :--- | :--- | :--- |
-| **OCR** | **Optical Character Recognition** | Scans printed/handwritten text images and runs pattern/AI recognition to produce **editable ASCII/Unicode text** | Digitizing books, PDFs into MS Word, automatic invoice & license plate reading |
-| **OMR** | **Optical Mark Recognition** | Detects pencil/pen darkening at fixed `(x, y)` bubble positions via light reflectance (~$99.9\%$ accurate, **no character reading**) | Grading MCQ competitive exams (`JEE`, `NEET`, university bubble sheets), surveys |
-| **Bar Code Reader** | **1D / 2D Optical Code Scanner** | Projects laser/camera light onto black-and-white vertical bars (**UPC/EAN**) or **2D QR squares** to decode product IDs/URLs | Supermarket POS billing, library book checkouts, courier parcels, UPI QR |
-| **MICR** | **Magnetic Ink Character Recognition** | Magnetizes and senses special **E-13B iron-oxide magnetic ink** digits printed along the bottom of bank cheques (works even over stamps/folds!) | High-speed automated **banking cheque clearing** |
+| **OCR** | **Optical Character Recognition** | Scans printed/handwritten text images and runs pattern/AI recognition to produce **editable ASCII (American Standard Code for Information Interchange) / Unicode text** | Digitizing books, PDFs into MS Word, automatic invoice & license plate reading |
+| **OMR** | **Optical Mark Recognition** | Detects pencil/pen darkening at fixed horizontal/vertical `(x, y)` bubble positions via light reflectance (~$99.9\%$ accurate, **no character reading**) | Grading **MCQ (Multiple-Choice Question)** competitive exams (`JEE`, `NEET`), surveys |
+| **Bar Code Reader** | **1D (One-Dimensional) / 2D (Two-Dimensional) Optical Code Scanner** | Projects laser/camera light onto black-and-white vertical bars (**UPC** — Universal Product Code / **EAN** — European Article Number) or **2D QR (Quick Response) squares** to decode product IDs/**URLs (Uniform Resource Locators)** | Supermarket POS billing, library book checkouts, courier parcels, **UPI (Unified Payments Interface)** QR |
+| **MICR** | **Magnetic Ink Character Recognition** | Magnetizes and senses special **E-13B (standardized cheque numeric font) iron-oxide magnetic ink** digits printed along the bottom of bank cheques (works even over stamps/folds!) | High-speed automated **banking cheque clearing** |
 
 ---
 
@@ -63,16 +63,16 @@
 
 ### Digitizer (Graphics Tablet)
 - A flat pressure-sensitive electromagnetic drawing pad paired with a cordless puck/stylus.
-- Maps physical drawing coordinates `(x, y)` + pressure directly to CAD blueprints (`AutoCAD`), GIS map tracing, and digital illustration (`Photoshop`).
+- Maps physical drawing coordinates `(x, y)` + pressure directly to CAD blueprints (`AutoCAD`), **GIS (Geographic Information System)** map tracing, and digital illustration (`Photoshop`).
 
 ### Electronic Card Readers (3 Main Standards)
 1. **Magnetic Stripe Reader:** Reads 3 magnetized data tracks swiped across a read head (legacy ATM cards, hotel keycards).
-2. **Smart Card (EMV Chip) Reader:** Communicates directly via gold contact pads with a tamper-resistant embedded microchip (**high encryption**, modern debit/credit/SIM cards).
-3. **Contactless RFID / NFC Reader:** Uses short-range radio waves ($13.56\text{ MHz}$) to read Metro cards, Tap-to-Pay cards, and college smart ID badges without physical insertion.
+2. **Smart Card (EMV — Europay, Mastercard, and Visa Chip) Reader:** Communicates directly via gold contact pads with a tamper-resistant embedded microchip (**high encryption**, modern debit/credit/**SIM [Subscriber Identity Module]** cards).
+3. **Contactless RFID (Radio-Frequency Identification) / NFC (Near-Field Communication) Reader:** Uses short-range radio waves ($13.56\text{ MHz}$, Megahertz) to read Metro cards, Tap-to-Pay cards, and college smart ID badges without physical insertion.
 
 ### Image Capturing Devices — Digital Cameras
 - Replace silver-halide chemical film with solid-state **CMOS or CCD image sensors** containing millions of light-sensitive photosites (**Megapixels**).
-- Light passes through an optical lens $\to$ RGB **Bayer Color Filter** $\to$ Sensor array $\to$ **ISP (Image Signal Processor)** compresses into **JPEG** or lossless **RAW** files on an **SD Flash Card**.
+- Light passes through an optical lens $\to$ **RGB (Red, Green, Blue) Bayer Color Filter** $\to$ Sensor array $\to$ **ISP (Image Signal Processor)** compresses into **JPEG (Joint Photographic Experts Group)** or lossless **RAW (uncompressed sensor format)** files on an **SD (Secure Digital) Flash Card**.
 
 ---
 
@@ -96,7 +96,7 @@ State the exact technology (**OCR**, **OMR**, or **MICR**) used in each case and
 A student scans a printed 3-page report on a Flatbed Scanner (`300 DPI`) and notices they cannot select or edit words inside the saved `.jpg` image. Explain why and describe the exact missing step.
 
 **Step-by-Step Solution:**
-1. **Bitmap vs. Character Data:** A Flatbed Optical Scanner captures only a flat grid of colored pixels (a **raster image** like JPEG/PNG)—it does not know that certain dark pixels represent letters `'A'`, `'B'`, or `'C'`.
+1. **Bitmap vs. Character Data:** A Flatbed Optical Scanner captures only a flat grid of colored pixels (a **raster image** like JPEG/**PNG [Portable Network Graphics]**)—it does not know that certain dark pixels represent letters `'A'`, `'B'`, or `'C'`.
 2. **Missing Step (OCR Engine):** Running **Optical Character Recognition (OCR)** analyzes those pixel shapes, matches them against font/neural character models, and outputs editable `.docx` or searchable PDF text.
 </example>
 

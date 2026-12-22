@@ -5,24 +5,24 @@
 
 ## 1. Internet Evolution, Terminology & Working (`Internet` vs `Intranet` vs `Extranet`)
 - **Internet Evolution:**
-  - `1969`: **ARPANET** (US Defense packet-switching precursor connecting 4 universities).
+  - `1969`: **ARPANET** (Advanced Research Projects Agency Network — US Defense packet-switching precursor connecting 4 universities).
   - `1983`: Adoption of **TCP/IP** protocol suite (official birth of the modern Internet).
-  - `1986`: **NSFNET** academic backbone opened access nationwide.
-  - `1989–1991`: Tim Berners-Lee at **CERN** invented the **World Wide Web (HTTP, HTML, URL)**, turning the Internet into a hyperlinked visual medium.
-- **Core Terminology:** **Client** (device requesting service), **Server** (host serving pages/files), **Packet** (small chunk of routed data), **Bandwidth** (max data rate in `Mbps`/`Gbps`), **Latency** (round-trip delay in `ms`), **ISP (Internet Service Provider)** (Tier 1 global carriers $\to$ Tier 2 regional $\to$ Tier 3 consumer ISPs like Jio, Airtel, AT&T).
+  - `1986`: **NSFNET** (National Science Foundation Network) academic backbone opened access nationwide.
+  - `1989–1991`: Tim Berners-Lee at **CERN** (European Organization for Nuclear Research) invented the **World Wide Web** using **HTTP** (Hypertext Transfer Protocol), **HTML** (Hypertext Markup Language), and **URL** (Uniform Resource Locator), turning the Internet into a hyperlinked visual medium.
+- **Core Terminology:** **Client** (device requesting service), **Server** (host serving pages/files), **Packet** (small chunk of routed data), **Bandwidth** (max data rate in `Mbps` — Megabits per second / `Gbps` — Gigabits per second), **Latency** (round-trip delay in `ms` — milliseconds), **ISP (Internet Service Provider)** (Tier 1 global carriers $\to$ Tier 2 regional $\to$ Tier 3 consumer ISPs like Jio, Airtel, AT&T).
 
 | Scope Type | Access Audience | Security & Usage Example |
 | :--- | :--- | :--- |
 | **Internet** | **Public worldwide network** (open to everyone) | Unowned decentralized network of networks (Google, Wikipedia, E-Commerce) |
-| **Intranet** | **Private internal organization only** (employees/students) | Protected by Firewalls & VPN (`university payroll`, internal HR ERP) |
+| **Intranet** | **Private internal organization only** (employees/students) | Protected by Firewalls & VPN (Virtual Private Network) (`university payroll`, internal HR [Human Resources] ERP) |
 | **Extranet** | **Controlled external partners** (suppliers, vendors, dealers) | Secure login portal letting external partners view shared stock/orders |
 
 - **Modes of Connecting to Internet:**
-  1. **Dial-up (Legacy):** Phone line + audio modem (`56 Kbps`, blocks voice calls).
-  2. **DSL / Cable Broadband:** Uses copper phone/coax lines (`10–300 Mbps`, always on).
-  3. **Fiber-Optic (`FTTH`):** Pulses laser light through glass strands (`100 Mbps – 10 Gbps`, ultra-low latency!).
-  4. **Mobile Wireless (`4G LTE / 5G`):** Cellular towers via SIM modem.
-  5. **Satellite (`Starlink` / GEO):** Covers remote oceans, mountains, and aircraft.
+  1. **Dial-up (Legacy):** Phone line + audio modem (`56 Kbps` — Kilobits per second, blocks voice calls).
+  2. **DSL (Digital Subscriber Line) / Cable Broadband:** Uses copper phone/coax lines (`10–300 Mbps`, always on).
+  3. **Fiber-Optic (`FTTH` — Fiber to the Home):** Pulses laser light through glass strands (`100 Mbps – 10 Gbps`, ultra-low latency!).
+  4. **Mobile Wireless (`4G LTE` — Long-Term Evolution / `5G`):** Cellular towers via SIM (Subscriber Identity Module) modem.
+  5. **Satellite (`Starlink` / GEO — Geostationary Earth Orbit):** Covers remote oceans, mountains, and aircraft.
 
 ---
 
@@ -31,7 +31,7 @@
 | Network Type | Full Form | Geographic Span | Typical Tech & Examples |
 | :--- | :--- | :--- | :--- |
 | **PAN** | **Personal Area Network** | $1–10\text{ meters}$ | Bluetooth earbuds, smartwatch, USB tethering |
-| **LAN** | **Local Area Network** | Room / Building / Campus ($\le 1\text{ km}$) | Ethernet switches (`Cat6`) & Wi-Fi inside college labs/offices |
+| **LAN** | **Local Area Network** | Room / Building / Campus ($\le 1\text{ km}$, kilometers) | Ethernet switches (`Cat6` — Category 6 twisted-pair cable) & Wi-Fi inside college labs/offices |
 | **MAN** | **Metropolitan Area Network** | City-wide ($5–50\text{ km}$) | City cable TV fiber rings, inter-campus university links |
 | **WAN** | **Wide Area Network** | Country / Continent / Global | **The Internet**, international banking ATM backbones |
 
@@ -88,7 +88,7 @@ Classify each network by size (**PAN, LAN, MAN, WAN**) and recommend the ideal t
 (a) Wireless earbuds paired to a laptop, (b) University campus across 5 city blocks connected by municipal fiber, (c) Worldwide Internet connecting continents.
 
 **Step-by-Step Solution:**
-1. **(a) Earbuds + Laptop:** **PAN** (Bluetooth short-range $\le 10\text{ m}$).
+1. **(a) Earbuds + Laptop:** **PAN** (Bluetooth short-range $\le 10\text{ m}$ — meters).
 2. **(b) City Campus Interconnect:** **MAN** (spanning multiple kilometers across a city).
 3. **(c) Worldwide Internet:** **WAN** (global interconnection).
 4. **30-PC Lab Topology:** **Star Topology** via a central 48-port Gigabit Switch—easy fault isolation, fast Ethernet, and adding a PC never disrupts the other 29.
@@ -100,7 +100,7 @@ Classify each network by size (**PAN, LAN, MAN, WAN**) and recommend the ideal t
 (b) Contrast how an airline uses an **Internet**, **Intranet**, and **Extranet**.
 
 **Step-by-Step Solution:**
-1. **Full Mesh Cable Formula ($n = 8$):**
+1. **Full Mesh Cable Formula (where $n$ = total number of network devices/nodes; here $n = 8$):**
    $$\text{Links} = \frac{n(n - 1)}{2} = \frac{8 \times 7}{2} = \mathbf{28\text{ links}}$$
 2. **Airline Network Scopes:**
    - **Internet:** Public flight search & booking site open to passengers globally.

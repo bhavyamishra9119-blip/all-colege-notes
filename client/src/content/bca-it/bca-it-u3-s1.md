@@ -8,14 +8,14 @@
 - **Anatomy of an E-Mail Address:** **`student.bca26@mmumullana.org`**
   1. **Local Part (`Username / User ID`):** `student.bca26` (identifies mailbox on the mail server).
   2. **`@` Separator ("at").**
-  3. **Domain Name:** `mmumullana.org` (resolved via DNS `MX` records to find the receiving mail server).
+  3. **Domain Name:** `mmumullana.org` (resolved via **DNS** [Domain Name System] `MX` [Mail Exchanger] records to find the receiving mail server).
 - **Strong User ID & Password Hygiene:** Combine 12+ mixed-case letters, numbers & symbols, never reuse passwords across mail/banking, and enable **2FA (Two-Factor Authentication)**.
 
 | Advantages of E-Mail | Disadvantages of E-Mail |
 | :--- | :--- |
 | **1. Fast & Free:** Delivers worldwide in seconds regardless of time zones | **1. Spam & Phishing Links:** Unwanted bulk ads and credential-stealing fake alerts |
 | **2. Asynchronous & Paperless:** Recipient reads whenever convenient; keeps searchable logs | **2. Malware Attachments:** Malicious `.exe` / macro `.docm` files spread viruses |
-| **3. Broadcast (`To/Cc/Bcc`) & Attachments:** Attach PDFs, code, and slides cleanly | **3. Size Caps & Overload:** Attachments capped (`~25 MB`); lacks non-verbal tone nuances |
+| **3. Broadcast (`To/Cc/Bcc`) & Attachments:** Attach PDFs (Portable Document Format files), code, and slides cleanly | **3. Size Caps & Overload:** Attachments capped (`~25 MB` — Megabytes); lacks non-verbal tone nuances |
 
 ---
 
@@ -26,11 +26,12 @@
    - **`Bcc:` (Blind Carbon Copy):** Hidden recipients — **privacy safeguard** preventing recipients from seeing other people's addresses!
    - **`Subject:`** Concise topic summary line (never leave blank!).
 2. **Message Body & Composition Etiquette:** Clear greeting, concise paragraphs/bullets, professional closing, and **auto-appended Signature** (Name, Roll/Title, Contact).
-3. **Attachments:** Binary files (`.pdf`, `.docx`, `.zip`) encoded safely into email text via **MIME**.
+3. **Attachments:** Binary files (`.pdf`, `.docx`, `.zip`) encoded safely into email text via **MIME** (Multipurpose Internet Mail Extensions).
 
 ---
 
 ## 3. How E-Mail Works (`MUA → MTA → MDA`) & Mailer Features
+- **Core Mail Pipeline Components:** **MUA** (Mail User Agent — your email client app), **MTA** (Mail Transfer Agent — routing mail server), and **MDA** (Mail Delivery Agent — final mailbox delivery program).
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 STORE-AND-FORWARD E-MAIL DELIVERY PIPELINE (MUA • MTA • MDA)</div>
@@ -87,12 +88,12 @@
 
 <example level="easy" title="Easy: Proper Use of To, Cc, and Bcc in Bulk College Notices">
 **Question:**
-A placement coordinator wants to send an interview invite to the **HOD** (main action), keep the **Dean** visibly informed, and copy **$120$ eligible students** without exposing each student's personal email to the other 119 students. Which fields (`To`, `Cc`, `Bcc`) should hold which recipients?
+A placement coordinator wants to send an interview invite to the **HOD** (Head of Department, main action), keep the **Dean** visibly informed, and copy **$120$ eligible students** without exposing each student's personal email to the other 119 students. Which fields (`To`, `Cc`, `Bcc`) should hold which recipients?
 
 **Step-by-Step Solution:**
 1. **`To:`** Placement Coordinator / HOD (primary recipient).
-2. **`Cc:` (Carbon Copy):** Dean's official email (transparently visible in thread).
-3. **`Bcc:` (Blind Carbon Copy):** All **$120$ student emails** — preserves student privacy so classmates cannot harvest each other's email addresses or accidentally hit *Reply All* to 120 people!
+2. **`Cc:`** Dean's official email (transparently visible in thread).
+3. **`Bcc:`** All **$120$ student emails** — preserves student privacy so classmates cannot harvest each other's email addresses or accidentally hit *Reply All* to 120 people!
 </example>
 
 <example level="medium" title="Medium: Tracing Mail Delivery When Receiver's Laptop Is Turned Off">
@@ -101,8 +102,8 @@ An employee sends an email at `11:00 PM` while the recipient's laptop is complet
 
 **Step-by-Step Solution:**
 1. **Store-and-Forward Architecture:** E-mail does **NOT** require both users online at the same moment.
-2. **Nighttime Push (`11:00 PM`):** Sender's **MUA** submits to Sender's **MTA**, which resolves the receiver domain's DNS **`MX` (Mail Exchanger)** record and pushes the message via **SMTP** to the Receiver's **MTA → MDA**, storing it safely inside the recipient's cloud mailbox on disk.
-3. **Morning Pull (`9:00 AM`):** When the recipient powers on and opens their **MUA**, it connects via **IMAP/POP3** and pulls the waiting message into Inbox.
+2. **Nighttime Push (`11:00 PM`):** Sender's **MUA** submits to Sender's **MTA**, which resolves the receiver domain's DNS **`MX`** record and pushes the message via **SMTP** (Simple Mail Transfer Protocol) to the Receiver's **MTA → MDA**, storing it safely inside the recipient's cloud mailbox on disk.
+3. **Morning Pull (`9:00 AM`):** When the recipient powers on and opens their **MUA**, it connects via **IMAP** (Internet Message Access Protocol) / **POP3** (Post Office Protocol v3) and pulls the waiting message into Inbox.
 </example>
 
 <example level="hard" title="Hard: Designing Automated E-Mail Management Rules & Preventing Reply-All Disaster">

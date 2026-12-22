@@ -13,7 +13,7 @@ else-if, switch, Nesting) • Loop Control Structure (for, while, do-while, Nest
 • Constants & Variables
 • Operators & Expressions
 • Precedence & Associativity
-• Type Conversion (Imp / Exp)
+• Type Conversion (Imp [Implicit] / Exp [Explicit])
 • Header Files (#include)
 
 ### 2. Decision Control
@@ -113,8 +113,8 @@ doubling the positive range).
 - **Size Modifiers:** short (reduces memory footprint, typically 2 bytes) and long / long long
 (expands memory footprint and range, e.g., 4 or 8 bytes; long double expands floating-point
 precision).
-Bit-Range Formulas (Exam Derivation): For an integer data type occupying n bits (where 1 byte
-= 8 bits):
+Bit-Range Formulas (Exam Derivation): For an integer data type occupying $n$ bits (where $n$ is the bit width and 1 byte
+= 8 bits), using 2's complement (the standard signed binary encoding where the leftmost bit has negative weight):
 - **Unsigned Integer Range (n bits):** 0  to  (2n − 1)   |   Signed Integer Range (2's
 - **Complement, n bits):** −2n−1  to  +(2n−1 − 1)
 Worked Derivation (1-Byte Character & 2-Byte Integer):
@@ -125,7 +125,7 @@ Worked Derivation (1-Byte Character & 2-Byte Integer):
 - **Role of void Data Type:** Represents the absence of a value. Used to specify that a function
 returns no value (void display()), takes no parameters (int main(void)), or for generic
 pointers. A regular variable cannot be declared as void x;.
-Precision Difference (float vs. double): float follows IEEE 754 single precision (32 bits: 1
+Precision Difference (float vs. double): float follows IEEE (Institute of Electrical and Electronics Engineers) 754 single precision (32 bits: 1
 sign, 8 exponent, 23 mantissa bits → ~6–7 decimal digits of accuracy), whereas double follows
 - **IEEE 754 double precision (64 bits:** 1 sign, 11 exponent, 52 mantissa bits → ~15–16 decimal
 digits of accuracy).
@@ -151,11 +151,11 @@ Primary Derived User-Def.
 age
 - **Address:** 
 0x1004
-Value (r-value) stored at Address (l-value)
+Value (r-value, data value) stored at Address (l-value, locator memory address)
 8-Bit signed char (Value = +65 = 'A'):
 0 1 0 0 0 0 0 1
-MSB
-(Sign) 7 Magnitude Bits (64 + 1 = 65) LSB
+MSB (Most Significant Bit — leftmost bit)
+(Sign) 7 Magnitude Bits (64 + 1 = 65) LSB (Least Significant Bit — rightmost bit)
 
 > 🖼️ **Figure 2: (A) Classification of C data types showing primary types covered in Unit-II; (B) Variable memory model**
 
@@ -191,7 +191,7 @@ long double 10, 12, or 16
 bytes
 Extended precision (platform dependent) %Lf
 - **Note on Architecture (*):** Older 16-bit compilers (such as Turbo C) allocate 2 bytes to int
-(−32,768 to +32,767), whereas modern 32-bit/64-bit GCC/Clang compilers allocate 4 bytes. Use
+(−32,768 to +32,767), whereas modern 32-bit/64-bit GCC (GNU Compiler Collection) / Clang (LLVM C compiler) compilers allocate 4 bytes. Use
 the sizeof() operator at runtime to verify exact sizes on any machine.
 
 ### 1.2 Constants in C
@@ -201,10 +201,10 @@ cannot be modified during program execution.
 - **Category 1 — Integer Constants:** Whole numbers without fractional parts or decimal points.
 Commas, spaces, and currency symbols are strictly prohibited.
 - **Decimal (Base 10):** Digits 0–9; must not start with 0 (e.g., 42, -150, 0).
-- **Octal (Base 8):** Digits 0–7; MUST begin with a leading zero 0 (e.g., 037 = 3×8 + 7 = 3110).
+- **Octal (Base 8):** Digits 0–7; MUST begin with a leading zero 0 (e.g., 037 = 3×8 + 7 = $31_{10}$, where subscript $10$ denotes base-10 decimal).
 Writing 089 is a syntax error because 8 and 9 are invalid octal digits.
 - **Hexadecimal (Base 16):** Digits 0–9 and letters A–F (or a–f); MUST begin with 0x or 0X
-(e.g., 0x1F = 1×16 + 15 = 3110).
+(e.g., 0x1F = 1×16 + 15 = $31_{10}$).
 - **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
 
 - **Integer Suffixes:** Append U/u for unsigned, L/l for long, or UL for unsigned long
@@ -217,7 +217,7 @@ Default type is double (append f or F for float, e.g., 3.14f).
 exponent, representing mantissa × 10exponent. The exponent MUST be an integer (e.g.,
 6.022e23, 1.6e-19).
 - **Category 3 — Character Constants:** A single character enclosed in single quotes (e.g., 'A',
-'5', '$'). Internally stored as its integer ASCII code (e.g., 'A' = 65, 'a' = 97, '0' = 48).
+'5', '$'). Internally stored as its integer ASCII (American Standard Code for Information Interchange) code (e.g., 'A' = 65, 'a' = 97, '0' = 48).
 Note that '5' (ASCII 53) is NOT equal to integer 5.
 - **Category 4 — String Literals:** Zero or more characters enclosed in double quotes (e.g.,
 "B.Tech", "A", ""). The compiler automatically appends a null terminator '\0' at the end, so
@@ -273,7 +273,7 @@ column left)
 
 ### 1.3 Variables in C
 
-- **Definition:** A variable is a named storage location in main memory (RAM) whose stored value
+- **Definition:** A variable is a named storage location in main memory (RAM — Random Access Memory) whose stored value
 can change during program execution. Every variable has four attributes: name (identifier), data
 type, value (r-value), and memory address (l-value).
 - **Declaration vs. Initialization:** 
@@ -324,8 +324,7 @@ int main() {
     double d = 2.718281828459;
     char c = 'A';
 
-    printf("int:    value = %d, size = %zu bytes
-", i, sizeof(i));
+    printf("int:    value = %d, size = %zu bytes\n", i, sizeof(i)); // %zu formats sizeof's unsigned size_t result
     printf("float:  value = %.5f, size = %zu bytes
 ", f, sizeof(f));
     printf("double: value = %.12lf, size = %zu bytes
@@ -352,8 +351,8 @@ char:   value = 'A' (ASCII 65), size = 1 byte
 
 > ⚠️ **MISTAKES TO AVOID:**
 > 
-- **Integer overflow beyond INT_MAX wrapping to negative values.**
-- **Format mismatch (e.g. %d for float).**
+- **Integer overflow beyond INT_MAX (the maximum `int` value in `<limits.h>`) wrapping to negative values.**
+- **Format mismatch (e.g. `%d` for `float`; note `%e` prints scientific notation).**
 
 
 
@@ -435,7 +434,7 @@ sizeof(char var)=1, sizeof("A")=2
 
 <example level="hard" title="Hard: Signed vs. Unsigned Overflow & Wrap-Around Behavior">
 **Question:**
-Write a C program using `<limits.h>` to demonstrate unsigned 8-bit (`unsigned char`) wrap-around when adding `1` to `UCHAR_MAX` (`255`), and signed 8-bit (`signed char`) overflow from `SCHAR_MAX` (`127`).
+Write a C program using `<limits.h>` to demonstrate unsigned 8-bit (`unsigned char`) wrap-around when adding `1` to `UCHAR_MAX` (`255`, maximum `unsigned char`), and signed 8-bit (`signed char`) overflow from `SCHAR_MAX` (`127`, maximum `signed char`).
 
 **Step-by-Step Solution:**
 1. `unsigned char` holds $0$ to $2^8 - 1 = 255$. Adding $1$ wraps modulo $256$ to `0` (well-defined in C).

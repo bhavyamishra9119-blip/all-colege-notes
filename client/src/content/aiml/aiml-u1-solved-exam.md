@@ -23,7 +23,7 @@ Intent + Entities
 
 ### 3. Dialog & APIs
 
-Context / Action / DB
+Context / Action / DB (Database)
 
 ### 4. NLG Reply
 

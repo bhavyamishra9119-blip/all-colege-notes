@@ -116,7 +116,7 @@ Any arbitrary
 shape
 Excellent (flags
 Noise)
-Spatial maps, GPS hotspots,
+Spatial maps, GPS (Global Positioning System) hotspots,
 anomaly detection
 
 
@@ -129,7 +129,7 @@ anomaly detection
 co-occurrence relationships among items in huge transactional databases (popularly called
 Market Basket Analysis).
 - **Rule Format:** X → Y (where X is the Antecedent [IF], Y is the Consequent [THEN], and X ∩ Y
-= ∅).
+= ∅, meaning X and Y share no common items, with ∩ = set intersection and ∅ = empty set).
 - **Classic Example:** {Bread} → {Butter} means customers who put Bread into their shopping
 cart also have a high likelihood of buying Butter in the same transaction.
 
@@ -137,7 +137,7 @@ cart also have a high likelihood of buying Butter in the same transaction.
 
 Core Association Rule Formulas (Total Transactions = N):
 
-### 1. Support (Popularity / Frequency): Fraction of all transactions containing both X and Y:
+### 1. Support (Popularity / Frequency): Fraction of all transactions containing both X and Y (where ∪ denotes set union):
 
 Support(X → Y) = Count(X ∪  Y)
 N

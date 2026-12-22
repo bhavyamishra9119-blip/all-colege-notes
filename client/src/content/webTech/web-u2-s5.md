@@ -255,7 +255,7 @@ Design an HTML4 frameset layout with:
 <example level="hard" title="Hard: Accessible HTML5 Registration Form with Native Validation">
 **Question:**
 Build an HTML5 student exam registration form (`POST` to `/api/register`) inside a `<fieldset>` that enforces:
-1. A required student roll number matching the pattern `24CS` followed by 3 digits (`pattern="24CS\d{3}"`).
+1. A required student roll number matching the pattern `24CS` followed by 3 digits (`pattern="24CS\d{3}"`, where `\d{3}` matches any 3 digits `0`–`9`).
 2. A required institutional email input (`type="email"`).
 3. Mutually exclusive radio buttons for exam mode (`Online` vs. `Offline`).
 4. Accessible `<label for="...">` bindings for every control.

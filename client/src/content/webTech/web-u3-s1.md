@@ -2,10 +2,10 @@
 
 FUNDAMENTALS OF WEB TECHNOLOGIES • UNIT–3 (6 HOURS) • POINT-WISE STUDY
 NOTES
-- **HTML5:** Semantic Web, Multimedia, Canvas, Storage,
+- **HTML5 (HyperText Markup Language, 5th Revision):** Semantic Web, Multimedia, Canvas, Storage,
 Forms & Charts
 - **Strictly Syllabus-Aligned Notes:** Complete from-scratch coverage of HTML5 Introduction & Advantages,
-Limitations of HTML4, Header/Nav/Section/Article/Footer, HTML5 Elements, Multimedia (Audio & Video),
+Limitations of HTML4 (HTML version 4), Header/Nav/Section/Article/Footer, HTML5 Elements, Multimedia (Audio & Video),
 Canvas, Web Storage, HTML5 Forms, and Creating Graphs & Charts.
 
 ## PART I: Core & Semantics
@@ -33,8 +33,8 @@ Articles & Footer
 
 ### 6. HTML5 Canvas
 
-(2D Drawing & API)
-• Canvas vs. SVG
+(2D (two-dimensional) Drawing & API (Application Programming Interface))
+• Canvas vs. SVG (Scalable Vector Graphics)
 
 ## PART III: Data & Apps
 
@@ -93,9 +93,9 @@ Articles & Footer
 
 | Storage Mechanism | Storage Capacity | Expiration / Lifetime | Sent with Every HTTP Request? | Typical Use Case |
 | :--- | :--- | :--- | :--- | :--- |
-| **`localStorage`** | **$5\text{ MB} - 10\text{ MB}$** per origin | **Permanent** (Until explicitly cleared via JS) | **No** (Client-side access only) | Theme settings, cached offline notes, user preferences |
+| **`localStorage`** | **$5\text{ MB} - 10\text{ MB}$** (Megabytes) per origin | **Permanent** (Until explicitly cleared via JS (JavaScript)) | **No** (Client-side access only) | Theme settings, cached offline notes, user preferences |
 | **`sessionStorage`**| **$5\text{ MB}$** per origin | **Tab Session Only** (Wiped when tab closes) | **No** (Client-side access only) | Multi-step form wizards, active test progress |
-| **HTTP Cookies** | **$4\text{ KB}$** maximum per cookie | Configurable (`Expires` / `Max-Age`) | **Yes** (Automatically sent in HTTP header) | User auth JWT session tokens, tracking IDs |
+| **HTTP (Hypertext Transfer Protocol) Cookies** | **$4\text{ KB}$** (Kilobytes) maximum per cookie | Configurable (`Expires` / `Max-Age`) | **Yes** (Automatically sent in HTTP header) | User auth JWT (JSON Web Token) session tokens, tracking IDs |
 
 
 
@@ -108,14 +108,14 @@ ELEMENTS
 
 ### 1.1 Starting From Scratch: What Is HTML5?
 
-- **Full Form & Definition:** HTML5 (HyperText Markup Language, 5th Revision) is the modern
+- **Full Form & Definition:** HTML5 is the modern
 standard language used to structure, organize, and present content on the World Wide Web.
 - **Evolution & Standardization:** Jointly shaped by WHATWG (Web Hypertext Application
-Technology Working Group) and W3C; finalized as a W3C Recommendation in October 2014 and
+Technology Working Group) and W3C (World Wide Web Consortium); finalized as a W3C Recommendation in October 2014 and
 maintained continuously as the HTML Living Standard to build plugin-free interactive Web
 Applications across desktops, tablets, and smartphones.
 - **Ultra-Simple Document Header:** Uses the short declaration <!DOCTYPE html> (case-
-insensitive; triggers Standards Mode) and <meta charset="UTF-8"> (supports almost every
+insensitive; triggers Standards Mode) and <meta charset="UTF-8"> (8-bit Unicode Transformation Format — supports almost every
 human language and symbol cleanly).
 
 Four Core Design Principles of HTML5
@@ -124,7 +124,7 @@ Four Core Design Principles of HTML5
 
 browsers without breaking.
 
-- **2. Zero Plugin Dependency:** Native audio, video, and 2D/3D graphics run directly inside the
+- **2. Zero Plugin Dependency:** Native audio, video, and 2D/3D (three-dimensional) graphics run directly inside the
 
 browser engine.
 
@@ -143,7 +143,7 @@ screen readers, and offline usage.
 
 external security-prone plugins, lower battery drain, and work on iOS/Android devices.
 
-### 2. Cleaner Semantic Markup & Better SEO: Meaningful tags (<header>, <nav>, <article>,
+### 2. Cleaner Semantic Markup & Better SEO (Search Engine Optimization): Meaningful tags (<header>, <nav>, <article>,
 
 <footer>) help search engines rank pages accurately and help screen readers guide visually
 impaired users.
@@ -170,14 +170,14 @@ for tel, @ key for email).
 
 threads), and offline caching for app-like web experiences.
 HTML 4.01 (1999 Era)
-• Long SGML DOCTYPE header
+• Long SGML (Standard Generalized Markup Language) DOCTYPE (Document Type Declaration) header
 • Generic <div id="..."> soup
 • Needed Flash/Java for media
 • Tiny 4 KB Cookies + JS forms
 Shift
 HTML5 (Modern Web App Platform)
 • Clean <!DOCTYPE html>
-• Semantic tags (SEO & A11y)
+• Semantic tags (SEO & A11y (Accessibility))
 • Native <audio>, <video>, <canvas>
 • 5–10 MB Storage + Smart Forms
 
@@ -214,7 +214,7 @@ cookie traveled back and forth in every HTTP header, wasting bandwidth.
 password, radio, checkbox); date pickers, sliders, and email checks had to be coded
 manually in JavaScript.
 
-### 6. Complex, Error-Prone DOCTYPE: Required memorizing long SGML DTD URLs (Strict,
+### 6. Complex, Error-Prone DOCTYPE: Required memorizing long SGML DTD (Document Type Definition) URLs (Uniform Resource Locators) (Strict,
 
 Transitional, Frameset) that differed subtly across browsers.
 
@@ -293,7 +293,7 @@ navigation blocks so screen-reader users can jump straight to menus or skip over
 Defines a thematic grouping of related content within a document (e.g., Chapters of a report,
 "About Us", "Features", "Contact").
 - **Key Exam Rule:** Almost always includes its own heading (<h2>–<h6>); use <div> only when
-you need a purely visual CSS styling wrapper with no thematic meaning.
+you need a purely visual CSS (Cascading Style Sheets) styling wrapper with no thematic meaning.
 
 ---
 
@@ -388,7 +388,7 @@ For each HTML4 limitation below, name the exact HTML5 feature that solves it and
 <example level="hard" title="Hard: Designing an Accessible HTML5 Page & Choosing Storage Mechanisms">
 **Question:**
 A university portal needs to store three pieces of data on the client:
-- **Item 1:** User's preferred UI theme (`"dark"`), which must persist across browser restarts.
+- **Item 1:** User's preferred UI (User Interface) theme (`"dark"`), which must persist across browser restarts.
 - **Item 2:** Current step (`"step_2"`) of a multi-step scholarship form, which must reset if the user closes the tab.
 - **Item 3:** An authentication session ID (`sid=abc123`) that the server must receive automatically on every HTTP request.
 

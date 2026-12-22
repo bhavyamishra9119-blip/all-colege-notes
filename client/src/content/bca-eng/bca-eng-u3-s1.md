@@ -1,5 +1,5 @@
 # Composition Skills: Paragraph Writing
-> 🟢 **BCA UNIT–3 • SECTION 1** | **Syllabus:** Composition Skills — Paragraph Writing.
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–3 • SECTION 1** | **Syllabus:** Composition Skills — Paragraph Writing.
 
 ---
 
@@ -57,8 +57,8 @@ A **Paragraph** is a self-contained unit of thought focused around **one central
 
 | Paragraph Type | Primary Purpose | Ideal BCA Exam Topics |
 | :--- | :--- | :--- |
-| **1. Expository** | Explains a concept, process, or cause-effect objectively | *How UPI Works*, *Role of Cloud Computing*, *Importance of Cyber Hygiene* |
-| **2. Argumentative / Persuasive** | Takes a clear stand backed by logic and counter-arguments | *Should AI Be Regulated?*, *Digital Privacy vs. Surveillance* |
+| **1. Expository** | Explains a concept, process, or cause-effect objectively | *How UPI (Unified Payments Interface) Works*, *Role of Cloud Computing*, *Importance of Cyber Hygiene* |
+| **2. Argumentative / Persuasive** | Takes a clear stand backed by logic and counter-arguments | *Should AI (Artificial Intelligence) Be Regulated?*, *Digital Privacy vs. Surveillance* |
 | **3. Descriptive** | Paints vivid sensory details of a place, object, or scene | *A College Library Before Exams*, *A Rainy Campus Evening* |
 | **4. Narrative** | Tells a chronological story or real incident with climax & takeaway | *My First Technical Hackathon*, *An Unforgettable Stage Experience* |
 
@@ -105,7 +105,7 @@ Artificial intelligence is far more valuable as a human productivity assistant t
 **Question:**
 Convert the following rough outline into one unified, publication-grade **Paragraph** (~130 words) using strong transitions and zero informal expressions:
 - *Topic:* Cyber Hygiene in the Age of Digital Banking.
-- *Points:* UPI growth in India — weak passwords & phishing SMS links — 2-factor authentication (2FA) — never share OTPs — citizen awareness protects whole ecosystem.
+- *Points:* UPI growth in India — weak passwords & phishing SMS (Short Message Service) links — 2-factor authentication (2FA) — never share OTPs (One-Time Passwords) — citizen awareness protects whole ecosystem.
 
 **Step-by-Step Solution:**
 1. **Transform bullets into one cohesive flow:** Establish national context first (`UPI growth`), contrast with risk (`However, phishing`), deliver practical solutions (`Therefore, adopting 2FA`), and conclude with systemic impact.

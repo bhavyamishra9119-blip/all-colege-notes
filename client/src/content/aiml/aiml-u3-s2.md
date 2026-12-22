@@ -31,7 +31,7 @@ Engineer
 | **Rule Matching Phase** | Matches Antecedents (`IF` conditions of rules) | Matches Consequents (`THEN` conclusions of rules) |
 | **Best Suited For...** | Monitoring, planning, predictive control, robotics | **Diagnostic troubleshooting, medical diagnosis** |
 | **Questioning Strategy** | May generate numerous unneeded deductions | Asks **only questions strictly relevant** to the goal |
-| **Real-World Systems** | R1/XCON (Computer system configurator), OPS5 | MYCIN (Bacterial infection diagnostic system), PROLOG |
+| **Real-World Systems** | R1/XCON (Computer system configurator), OPS5 (Official Production System 5) | MYCIN (Bacterial infection diagnostic system), PROLOG (Programming in Logic) |
 
 
 
@@ -54,7 +54,7 @@ where there is a small set of candidate hypotheses.
 
 ### 1. Forward Chaining (Data-Driven: Facts → Rules → Goal)
 
-- **Facts:** A, B R1: A ∧  B → C R2: C → Goal Goal Proved
+- **Facts:** A, B | R1: A ∧ B → C | R2: C → Goal ⇒ Goal Proved (where ∧ means AND and → means IF–THEN)
 
 ### 2. Backward Chaining (Goal-Driven: Hypothesis → Sub-Goals → Verify Facts)
 
@@ -99,12 +99,12 @@ PROSPECTOR).
 readings (e.g., medical infection diagnosis in MYCIN, automotive engine & circuit fault
 detection).
 - **4. 4. Design:** Configuring components or layouts that satisfy strict technical, cost, and spatial
-constraints (e.g., XCON/R1 for custom computer configuration, VLSI chip layout).
+constraints (e.g., XCON/R1 for custom computer configuration, VLSI — Very-Large-Scale Integration — chip layout).
 - **5. 5. Planning:** Designing an ordered sequence of actions to accomplish a target objective
 efficiently (e.g., military logistics, robot path planning, factory production scheduling).
 
 - **6. 6. Monitoring:** Continuously comparing real-time system readings against safe operating limits
-to trigger timely alarms (e.g., nuclear power plant monitoring, ICU patient vitals, air-traffic
+to trigger timely alarms (e.g., nuclear power plant monitoring, ICU — Intensive Care Unit — patient vitals, air-traffic
 control).
 - **7. 7. Debugging:** Prescribing specific corrective remedies for malfunctions discovered during
 diagnosis (e.g., software bug resolution guides, equipment calibration adjustments).
@@ -173,7 +173,7 @@ MYCIN (blood infections), engine
 diagnostics
 Design Configure objects under strict technical
 constraints
-XCON/R1 (computer hardware), CAD/VLSI
+XCON/R1 (computer hardware), CAD (Computer-Aided Design)/VLSI
 layout
 Planning Generate optimal ordered action
 sequences
@@ -287,7 +287,7 @@ a Machine frame) with default values and attached procedures (demons).
 continuous degrees of truth between 0.0 and 1.0 using linguistic variables like Low, Warm,
 Hot (Fuzzification → Fuzzy Rules → Defuzzification).
 - **Strengths:** Excels with vague, imprecise human concepts and sensor noise (e.g., smart
-washing machines, HVAC climate controllers, anti-lock brakes).
+washing machines, HVAC (Heating, Ventilation, and Air Conditioning) climate controllers, anti-lock brakes).
 
 ### 4. Neural (Connectionist) Expert Systems:
 
@@ -365,7 +365,7 @@ A startup proposes building a Rule-Based Expert System to *"predict stock market
 1. **Narrow, Well-Bounded Domain?** **Fail.** Global financial markets are open, chaotic, and influenced by geopolitics and human psychology.
 2. **Reasonably Stable Knowledge?** **Fail.** Market dynamics and regulations evolve constantly, making static `IF–THEN` rules stale rapidly.
 3. **Verifiable Consensus Among Experts?** **Fail.** Economists and traders frequently disagree on crash indicators, so no unambiguous test-case ground truth exists.
-4. **Heuristic vs. Statistical Nature:** Financial time-series forecasting is better suited to **Machine Learning / Quantitative Models** than static symbolic rules.
+4. **Heuristic vs. Statistical Nature:** Financial time-series forecasting is better suited to **Machine Learning (ML) / Quantitative Models** than static symbolic rules.
 5. **Verdict:** **NO-GO** for a Rule-Based Expert System.
 
 <div class="example-answer-box">
@@ -376,7 +376,7 @@ A startup proposes building a Rule-Based Expert System to *"predict stock market
 <example level="hard" title="Hard: Forward vs. Backward Chaining Efficiency & Fuzzy Membership Calculation">
 **Question:**
 **(a)** A diagnostic ES has $5$ possible disease hypotheses ($H_1 \dots H_5$) and $120$ possible patient lab tests/symptoms. Explain quantitatively why **Backward Chaining** asks far fewer questions than **Forward Chaining**.
-**(b)** In a **Fuzzy Expert System** for room cooling, the linguistic set `Warm` has a triangular membership function peaking at $30^\circ\text{C}$ ($\mu = 1.0$) and dropping linearly to $0.0$ at $20^\circ\text{C}$ and $40^\circ\text{C}$:
+**(b)** In a **Fuzzy Expert System** for room cooling, the linguistic set `Warm` has a triangular membership function $\mu_{\text{Warm}}(T)$ (where $\mu \in [0, 1]$ is the degree of membership and $T$ is room temperature in $^\circ\text{C}$) peaking at $30^\circ\text{C}$ ($\mu = 1.0$) and dropping linearly to $0.0$ at $20^\circ\text{C}$ and $40^\circ\text{C}$:
 $$\mu_{\text{Warm}}(T) = \begin{cases} \frac{T - 20}{10} & 20 \le T \le 30 \\ \frac{40 - T}{10} & 30 < T \le 40 \\ 0 & \text{otherwise} \end{cases}$$
 Compute $\mu_{\text{Warm}}(26^\circ\text{C})$ and $\mu_{\text{Warm}}(33^\circ\text{C})$.
 

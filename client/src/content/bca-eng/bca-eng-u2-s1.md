@@ -1,5 +1,5 @@
 # Common Vocabulary: Legal Idioms, Phrases & One-Word Substitution
-> 🟢 **BCA UNIT–2 • SECTION 1** | **Syllabus:** Idioms and Phrases (specially used in the fields of legal studies); One word Substitution.
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–2 • SECTION 1** | **Syllabus:** Idioms and Phrases (specially used in the fields of legal studies); One word Substitution.
 
 ---
 
@@ -50,7 +50,7 @@ Legal communication blends **Latin legal maxims** (standardized terms from juris
 | **Status quo** | The existing state of affairs before a change | *The judge ordered both parties to maintain the **status quo**.* |
 | **Caveat emptor** | Let the buyer beware (buyer must inspect quality) | *Under **caveat emptor**, buyers must read software licenses carefully.* |
 | **Habeas corpus** | Writ requiring an arrested person be brought before a court | *Her family filed a **habeas corpus** petition challenging unlawful detention.* |
-| **Locus standi** | The legal right or standing to bring a case to court | *A stranger lacking personal injury had no **locus standi** until PIL evolved.* |
+| **Locus standi** | The legal right or standing to bring a case to court | *A stranger lacking personal injury had no **locus standi** until PIL (Public Interest Litigation) evolved.* |
 | **Suo motu** | Action taken by a court on its own initiative without a plea | *The High Court took **suo motu** cognizance of unsafe hostel wiring.* |
 | **Ex parte** | Proceedings conducted in the absence of one party | *An **ex parte** injunction was granted after urgent hearing.* |
 | **In camera** | Private court hearing closed to press and public | *Juvenile testimonies are recorded **in camera** to protect privacy.* |
@@ -64,8 +64,8 @@ Legal communication blends **Latin legal maxims** (standardized terms from juris
 | **Above board** | Honest, open, and legally transparent | *All tender bids must remain **above board**.* |
 | **By the book / Letter of the law** | Strictly following every written rule or literal wording | *The auditor inspected every receipt **by the book**.* |
 | **Caught red-handed** | Apprehended in the very act of committing an offense | *The hacker was **caught red-handed** transferring credentials.* |
-| **At loggerheads** | In strong legal or personal disagreement | *The two founders remained **at loggerheads** over IP rights.* |
-| **Benefit of the doubt** | Accepting innocence until guilt is proven beyond doubt | *Due to weak CCTV evidence, the accused got the **benefit of the doubt**.* |
+| **At loggerheads** | In strong legal or personal disagreement | *The two founders remained **at loggerheads** over IP (Intellectual Property) rights.* |
+| **Benefit of the doubt** | Accepting innocence until guilt is proven beyond doubt | *Due to weak CCTV (Closed-Circuit Television) evidence, the accused got the **benefit of the doubt**.* |
 | **Lay down the law** | To state rules firmly and authoritatively | *The Data Protection Act **lays down the law** on user consent.* |
 | **Take the law into one's own hands** | Punish someone personally instead of using legal channels | *Citizens must never **take the law into their own hands**.* |
 | **Out of court settlement** | Resolving a civil dispute privately without a trial verdict | *Both companies agreed to an **out of court settlement**.* |

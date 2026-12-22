@@ -11,7 +11,7 @@
 
 | Data Type | Size | Format Specifier | Range / Precision |
 | :--- | :--- | :--- | :--- |
-| `char` | $1$ Byte | `%c` | $-128$ to $+127$ (1 ASCII character) |
+| `char` | $1$ Byte | `%c` | $-128$ to $+127$ (1 ASCII — American Standard Code for Information Interchange — character) |
 | `int` | $4$ Bytes | `%d` | $-2,147,483,648$ to $+2,147,483,647$ |
 | `float` | $4$ Bytes | `%f` | $6$–$7$ decimal digits precision |
 | `double` | $8$ Bytes | `%lf` | $15$ decimal digits precision |
@@ -28,7 +28,7 @@
 | Storage Class | Keyword | Memory Location | Default Value | Scope | Lifetime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Automatic** | `auto` (default) | **Stack** | Garbage | Local to block `{ ... }` | Until block exits |
-| **Register** | `register` | **CPU Register** | Garbage | Local to block `{ ... }` | Until block exits |
+| **Register** | `register` | **CPU (Central Processing Unit) Register** | Garbage | Local to block `{ ... }` | Until block exits |
 | **Static (Local)** | `static` | **Data / BSS** | **Zero (`0`)** | Local to block | **Entire program** |
 | **External** | `extern` | **Data / BSS** | **Zero (`0`)** | **Global (all files)** | **Entire program** |
 
@@ -53,7 +53,7 @@
   `char / short` $\to$ `int` $\to$ `unsigned int` $\to$ `long` $\to$ `float` $\to$ `double` $\to$ `long double`.
 - **Explicit Type Conversion (Typecasting):** Manually forced by the programmer using `(target_type) expression` (e.g., `float res = (float)a / b;`).
 - **Header Files:** Contain function prototypes, macros, and type declarations included before compilation:
-  - `<stdio.h>` (`printf`, `scanf`), `<stdlib.h>` (`malloc`, `exit`), `<math.h>` (`sqrt`, `pow`), `<string.h>` (`strlen`, `strcpy`), `<ctype.h>` (`isalpha`, `toupper`).
+  - `<stdio.h>` (`printf`, `scanf`), `<stdlib.h>` (Standard Library: `malloc`, `exit`), `<math.h>` (`sqrt`, `pow`), `<string.h>` (String handling: `strlen`, `strcpy`), `<ctype.h>` (Character classification/conversion: `isalpha`, `toupper`).
 
 ---
 
@@ -74,7 +74,7 @@ Evaluate `int a = 7, b = 2; float r1 = a / b; float r2 = (float)a / b;` and expl
 
 <example level="medium" title="Medium: Expression Evaluation Using Precedence &amp; Pre/Post Increment">
 **Question:**
-Given `int x = 5, y = 2;`, evaluate:
+Given `int x = 5, y = 2;`, evaluate result variable $z$ in:
 $$z = ++x * y-- + 10 / 3 - 1$$
 
 **Step-by-Step Solution:**

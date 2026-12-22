@@ -63,7 +63,7 @@
    - Other exam traps: *luggage, furniture, scenery, equipment, evidence, poetry, machinery*.
 2. **Plural-Looking Singular Subjects:** *Mathematics, Physics, Ethics, News, Innings* take **singular** verbs (`Mathematics **is** challenging.`).
 3. **Pronoun Case & Order:**
-   - Positive situations follow **2-3-1** order (*You, he, and I*); confessing guilt follows **1-2-3** order (*I, you, and he*).
+   - Positive situations follow **2-3-1** order (second person, third person, then first person: *You, he, and I*); confessing guilt follows **1-2-3** order (first person, second person, then third person: *I, you, and he*).
    - Prepositions (`between, except, for`) require **Objective Case**: *Between you and **me*** (NOT *between you and I*).
    - `One` must be followed consistently by `one's`, never `his/their`: ***One** must keep **one's** promise.*
 
@@ -157,7 +157,7 @@ Rewrite the following flawed paragraph completely into polished, error-free stan
    - *Entering the library, **I spotted** a pile of old journals on the table.*
 2. **Fix Dangling Participle & Parallelism (Sentence 2):** Make *I* (not *the librarian*) the subject who searched, and keep participle/clause forms parallel:
    - ***After I had searched** for three hours, the librarian informed me that the archives were closed, which **disappointed and frustrated me**.*
-3. **Fix Type-3 Conditional Tense (Sentence 3):** Past counterfactual requires `would not have` + V3 (`wasted`):
+3. **Fix Type-3 Conditional Tense (Sentence 3):** Past counterfactual requires `would not have` + V3 (past participle, the third form of a verb, here `wasted`):
    - *Had the portal **been updated** earlier, I **would not have wasted** my afternoon.*
 4. **Final Clean Paragraph:**
    *Entering the library, I spotted a pile of old journals on the table. After I had searched for three hours, the librarian informed me that the archives were closed, which disappointed and frustrated me. Had the portal been updated earlier, I would not have wasted my afternoon.*

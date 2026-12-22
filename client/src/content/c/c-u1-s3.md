@@ -8,8 +8,8 @@ misspelled keyword pritnf, unmatched braces). Caught immediately by the compiler
 
 - **2. Linker Errors:** Occur when the compiler accepts the code, but the linker cannot locate a
 
-referenced function definition (e.g., typing Main() instead of main(), or omitting -lm for
-<math.h> on Linux GCC).
+referenced function definition (e.g., typing Main() instead of main(), or omitting the `-lm` math-library linker flag for
+`<math.h>` on Linux GCC [GNU Compiler Collection]).
 
 ### 3. Runtime Errors (Execution-Time): Program compiles cleanly but crashes during execution
 
@@ -23,7 +23,7 @@ r; forgetting 3.14159, or using < instead of <=).
 - **Core Testing Strategies:** 
 - **Black-Box Testing (Functional):** Tests outputs solely against specifications without looking at
 internal source code. Includes Equivalence Partitioning and Boundary Value Analysis (testing
-edge values like 0, -1, MAX, empty inputs).
+edge values like 0, -1, `MAX` (maximum allowed limit), empty inputs).
 - **White-Box Testing (Structural):** Examines internal code paths to ensure every branch
 (if/else) and loop condition is executed (statement & branch coverage).
 - **Testing Levels (Bottom-Up):** Unit Testing (individual functions) → Integration Testing
@@ -32,15 +32,15 @@ user validation).
 - **Core Debugging Techniques:** 
 Trace / Print Debugging: Inserting temporary printf() statements to inspect variable
 values at checkpoints.
-Interactive Debugger (e.g., GDB / VS Code): Setting breakpoints, stepping line-by-line (Step
+Interactive Debugger (e.g., GDB [GNU Debugger] / VS Code [Visual Studio Code]): Setting breakpoints, stepping line-by-line (Step
 Over / Step Into), and watching live variable memory.
 Backtracking & Binary Search Debugging: Tracing backward from the wrong output or
 isolating code halves to pinpoint the faulty line rapidly.
 
 ### 1.10 Introduction to Time and Space Complexity
 
-Why Measure Complexity? Actual wall-clock execution time depends on CPU speed, compiler
-flags, and OS load. Algorithmic complexity expresses resource growth strictly as a
+Why Measure Complexity? Actual wall-clock execution time depends on CPU (Central Processing Unit) speed, compiler
+flags, and OS (Operating System) load. Algorithmic complexity expresses resource growth strictly as a
 mathematical function of input size n, independent of hardware.
 - **Time Complexity T(n):** Measures the number of elementary operations executed by an algorithm
 as input size n grows.
@@ -52,7 +52,7 @@ Three Analysis Cases & Asymptotic Notations:
 
 ### 1. Big-O Notation — O(g(n)) [Upper Bound / Worst Case]: Guarantees the algorithm will never
 
-take worse than c · g(n) time for large n. Most widely used in exams and industry.
+take worse than $c \cdot g(n)$ time for large $n$ (where $c$ is a positive constant and $g(n)$ is a bounding growth function). Most widely used in exams and industry.
 
 ### 2. Big-Omega Notation — Ω(g(n)) [Lower Bound / Best Case]: Represents the minimum time
 
@@ -145,7 +145,7 @@ Efficiency Rating
 | Attribute | Algorithm | Flowchart | Pseudocode |
 | :--- | :--- | :--- | :--- |
 | **Format** | Numbered natural language steps (English) | Visual geometric diagram with flowlines | Text-based structured informal programming syntax |
-| **Standardization** | Informal (Finiteness, Definiteness, Input, Output) | Strictly standardized via ISO / ANSI symbols | Loosely follows Pascal / C control structures |
+| **Standardization** | Informal (Finiteness, Definiteness, Input, Output) | Strictly standardized via ISO (International Organization for Standardization) / ANSI symbols | Loosely follows Pascal / C control structures |
 | **Debugging Ease** | Moderate (Requires mental execution) | **High** (Visual path tracking exposes logic loops) | High (Close to code structure) |
 | **Modification Cost**| Easy to edit or reorder text | Tedious (Requires redrawing shapes & connections)| Very easy to edit |
 
@@ -155,10 +155,10 @@ Worked Step-by-Step Complexity Derivations
 - **Derivation 1 — Constant Time O(1):** int sum = n * (n + 1) / 2; → Executes 3 arithmetic
 steps regardless of whether n = 10 or n = 109 → Time: O(1), Space: O(1).
 - **Derivation 2 — Linear Time O(n):** Single loop for (i = 1; i <= n; i++) sum += i; →
-Loop body executes exactly n times; T(n) = c1n + c2 → dropping constants gives Time: O(n),
+Loop body executes exactly n times; $T(n) = c_1 n + c_2$ (where $c_1, c_2$ are positive constants) → dropping constants gives Time: O(n),
 - **Space:** O(1).
 Derivation 3 — Logarithmic Time O(log2 n): Loop halving/doubling: for (i = 1; i < n; i =
-i * 2) → After k iterations, 2k = n ⇒  k = log2 n → Time: O(log n).
+i * 2) → After $k$ iterations (where $k$ is the step count), $2^k = n \Rightarrow$ (implies) $k = \log_2 n$ → Time: O(log n).
 Derivation 4 — Quadratic Time O(n2): Nested loops for (i=0; i<n; i++) for (j=0; j<n;
 j++) → Inner body runs n × n = n2 times → Time: O(n2). Even a triangular loop (j <= i)
 executes n(n+1)/2 = (n2 + n)/2 times, which drops lower-order terms and constants to
@@ -169,7 +169,7 @@ remain O(n2).
 ### 1.11 Basic Input / Output (I/O) Operations
 
 - **The IPO Model:** Every computing task follows the three-stage Input → Process → Output
-- **pipeline:** external data enters via an input device (keyboard, file), the CPU transforms it in RAM,
+- **pipeline:** external data enters via an input device (keyboard, file), the CPU transforms it in RAM (Random Access Memory),
 and results leave via an output device (monitor, file).
 Three Standard I/O Streams in C (Opened Automatically by OS):
 - **1. stdin (Standard Input):** Default input stream connected to the keyboard.
@@ -227,7 +227,7 @@ Machine Language (1st Generation — 1GL): Written purely in binary strings of 0
 (e.g., 10110000 01100001). Directly understood by the CPU without any translator, ultra-fast,
 but extremely error-prone to write or debug.
 Assembly Language (2nd Generation — 2GL): Replaces raw binary opcodes with short
-symbolic abbreviations called mnemonics (e.g., MOV AX, 5; ADD AX, BX). Requires an
+symbolic abbreviations called mnemonics (e.g., `MOV AX, 5; ADD AX, BX`, where `MOV`/`ADD` are operation codes [opcodes] and `AX`/`BX` are CPU registers). Requires an
 Assembler to convert into machine code.
 
 ### 2. High-Level Languages (3rd Generation — 3GL, Problem-Oriented): Written using human-
@@ -386,7 +386,7 @@ Reversed = 4321
 ```
 
 <div class="example-answer-box">
-🎯 **Verified Result:** `Reversed = 4321` after 4 iterations ($O(\log_{10} n)$ time).
+🎯 **Verified Result:** `Reversed = 4321` after 4 iterations ($O(\log_{10} n)$ time, where $\log_{10}$ is the base-10 logarithm).
 </div>
 </example>
 
@@ -395,7 +395,7 @@ Reversed = 4321
 Write a C program that empirically counts the exact number of loop iterations executed by:
 1. A logarithmic loop `for (i = 1; i < n; i *= 2)` for `n = 64`
 2. A triangular nested loop `for (i = 0; i < m; i++) for (j = 0; j <= i; j++)` for `m = 10`
-Verify that the counts match $\lceil \log_2 n \rceil$ and $\frac{m(m+1)}{2}$.
+Verify that the counts match $\lceil \log_2 n \rceil$ (where the ceiling operator $\lceil \cdot \rceil$ rounds the base-2 logarithm up to the nearest integer) and $\frac{m(m+1)}{2}$ (where $m$ is the outer loop bound).
 
 **Step-by-Step Solution:**
 1. Logarithmic loop with `n = 64`: `i` takes values `1, 2, 4, 8, 16, 32` (6 iterations). Indeed, $\log_2 64 = 6$.

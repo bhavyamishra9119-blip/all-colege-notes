@@ -165,8 +165,7 @@ int main() {
 ", i, i, fact);
     }
 
-    printf("Final Result: %d! = %lld
-", n, fact);
+    printf("Final Result: %d! = %lld\n", n, fact); // %lld prints a long long integer
     return 0;
 }
 ```

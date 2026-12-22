@@ -4,7 +4,7 @@
 ---
 
 ## 1. Positional Number Systems (Radix $2, 8, 10, 16$)
-- Every positional system represents numbers as sums of digits multiplied by powers of its **Base / Radix ($r$)** relative to the radix point:
+- Every positional system represents numbers as sums of digits multiplied by powers of its **Base / Radix ($r$)** relative to the radix point, where $d_i$ = digit at position $i$ ($i \ge 0$ left of the radix point, $i < 0$ right of it) and $n$ = number of integer digits ($\sum_i$ = sum over all digit positions):
   $$(d_{n-1}\dots d_1 d_0 . d_{-1} d_{-2})_r = \sum_{i} d_i \cdot r^i$$
 
 | Number System | Base ($r$) | Valid Digits / Symbols | Typical Role in Digital Computing |
@@ -12,7 +12,7 @@
 | **Binary** | $2$ | `0, 1` (bits) | Native hardware voltage states (`LOW` = 0, `HIGH` = 1) |
 | **Octal** | $8$ | `0, 1, 2, 3, 4, 5, 6, 7` | Groups **3 binary bits** (`000`–`111`); Unix `chmod` permissions |
 | **Decimal** | $10$ | `0`–`9` | Everyday human arithmetic & display |
-| **Hexadecimal** | $16$ | `0`–`9`, `A`(10), `B`(11), `C`(12), `D`(13), `E`(14), `F`(15) | Groups **4 binary bits (nibble)** (`0000`–`1111`); RAM addresses, MACs, RGB colors |
+| **Hexadecimal** | $16$ | `0`–`9`, `A`(10), `B`(11), `C`(12), `D`(13), `E`(14), `F`(15) | Groups **4 binary bits (nibble)** (`0000`–`1111`); **RAM** (Random Access Memory) addresses, **MAC** (Media Access Control) addresses, **RGB** (Red-Green-Blue) colors |
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 BASE CONVERSION HIGHWAY &amp; BIT-GROUPING SHORTCUTS</div>
@@ -75,14 +75,15 @@
 
 | Code Name | Classification | Key Rule / Weighting & Purpose | Example (`5₁₀` / `'A'`) |
 | :--- | :--- | :--- | :--- |
-| **8421 BCD** | **Weighted** ($8, 4, 2, 1$) | Encodes each decimal digit `0–9` into 4 binary bits (`1010`–`1111` invalid!) | `25₁₀` $\to$ `0010 0101` |
+| **8421 BCD** (**Binary-Coded Decimal**) | **Weighted** ($8, 4, 2, 1$) | Encodes each decimal digit `0–9` into 4 binary bits (`1010`–`1111` invalid!) | `25₁₀` $\to$ `0010 0101` |
 | **Excess-3 (X-3)** | **Unweighted, Self-Complementing** | Add **`3` (`0011`)** to every decimal digit, then convert to 4-bit binary (simplifies 9's complement!) | `5₁₀` $\to$ `5+3=8` $\to$ `1000` |
-| **Gray (Grey) Code** | **Unweighted, Unit-Distance** | Adjacent numbers differ in **only 1 bit** $\implies$ prevents glitch errors in optical shaft encoders & K-Maps | `3₁₀` (`010`) $\to$ `4₁₀` (`110`, 1-bit flip!) |
-| **ASCII** | **Alphanumeric** (7-bit / 8-bit) | Standard keyboard/PC character encoding (`'A'=65`, `'a'=97`, `'0'=48`) | `'A'` $\to$ `65₁₀` = `1000001₂` (`41₁₆`) |
+| **Gray (Grey) Code** | **Unweighted, Unit-Distance** | Adjacent numbers differ in **only 1 bit** $\implies$ prevents glitch errors in optical shaft encoders & **K-Maps** (Karnaugh Maps) | `3₁₀` (`010`) $\to$ `4₁₀` (`110`, 1-bit flip!) |
+| **ASCII** (**American Standard Code for Information Interchange**) | **Alphanumeric** (7-bit / 8-bit) | Standard keyboard/PC character encoding (`'A'=65`, `'a'=97`, `'0'=48`) | `'A'` $\to$ `65₁₀` = `1000001₂` (`41₁₆`) |
 | **EBCDIC** | **Alphanumeric** (8-bit) | **Extended BCD Interchange Code** (256 chars) developed by **IBM** for Mainframes | `'A'` $\to$ `193₁₀` (`C1₁₆`) |
 
 ### Binary ↔ Gray Code Conversion Formula
-- **Binary ($B_n \dots B_0$) $\to$ Gray ($G_n \dots G_0$):** Keep MSB $G_n = B_n$, then **XOR** adjacent bits: $G_i = B_{i+1} \oplus B_i$.
+- Here $B_n \dots B_0$ = Binary bits and $G_n \dots G_0$ = Gray code bits (from leftmost **MSB** = Most Significant Bit at index $n$ down to rightmost bit at index $0$), and **XOR** ($\oplus$, Exclusive-OR) outputs `1` when two bits differ and `0` when they match:
+- **Binary ($B_n \dots B_0$) $\to$ Gray ($G_n \dots G_0$):** Keep MSB $G_n = B_n$, then XOR adjacent bits: $G_i = B_{i+1} \oplus B_i$.
 - **Gray ($G_n \dots G_0$) $\to$ Binary ($B_n \dots B_0$):** Keep MSB $B_n = G_n$, then XOR running Binary with next Gray bit: $B_i = B_{i+1} \oplus G_i$.
 
 ---

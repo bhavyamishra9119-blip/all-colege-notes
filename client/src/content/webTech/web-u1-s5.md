@@ -15,7 +15,7 @@ Inverted Index DB
 ### 3. Rank Engine
 
 PageRank & Score
-SERP
+SERP (Search Engine Results Page)
 User Results
 (B) Web-Casting Architecture (Live Encoding → Streaming Server / CDN → Multi-Client Delivery)
 Media Source
@@ -144,7 +144,7 @@ Internal Server Error (Server
 Error).
 7 Forgetting default HTTP
 vs. HTTPS ports
-Frequently tested in 2-mark MCQs
+Frequently tested in 2-mark MCQs (Multiple Choice Questions)
 and viva questions.
 HTTP = Port 80; HTTPS = Port 443;
 DNS = Port 53.
@@ -189,7 +189,7 @@ in a crisp side-by-side tabular matrix with named comparison criteria rather tha
 
 ---
 
-#### 💻 Written Code Example & Layout: Semantic Search Engine Meta Tags & JSON-LD Structured Data
+#### 💻 Written Code Example & Layout: Semantic Search Engine Meta Tags & JSON-LD (JavaScript Object Notation for Linked Data) Structured Data
 
 <!-- Semantic Search Engine Meta Tags & JSON-LD Structured Data -->
 ```html
@@ -308,7 +308,7 @@ Suppose a web crawler indexes three documents:
    - `protocol` → `[Doc 1, Doc 2]`
    - `stateless` → `[Doc 1]`
    - `translates` → `[Doc 3]`
-2. **Boolean Query Evaluation:**
+2. **Boolean Query Evaluation:** (where `∪` denotes set union and `∩` denotes set intersection)
    - `443 OR 80` = `[Doc 2] ∪ [Doc 1]` = `[Doc 1, Doc 2]`.
    - `protocol AND (443 OR 80)` = `[Doc 1, Doc 2] ∩ [Doc 1, Doc 2]` = **`[Doc 1, Doc 2]`**.
 3. **Pipeline to SERP:** **Crawler** fetches HTML obeying `robots.txt` → **Indexer** tokenizes text into the inverted index above → **Ranker** scores `[Doc 1, Doc 2]` by keyword relevance, PageRank authority, and freshness to render the SERP.

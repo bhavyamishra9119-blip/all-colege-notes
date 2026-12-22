@@ -4,33 +4,33 @@
 ---
 
 ## 1. Anatomy of a URL, Domain Name, DNS & IP Address
-- **URL (Uniform Resource Locator):** The unique web address of any resource on the Internet:
+- **URL:** The unique web address of any resource on the Internet:
   `https://all-colege-notes.vercel.app:443/notes/bca?unit=1#kmap`
   1. **Scheme / Protocol:** `https://` (or `http://`, `ftp://`).
-  2. **Domain / Hostname:** `all-colege-notes.vercel.app` (human-friendly name ending with **TLD** `.com`, `.org`, `.edu`, `.in`).
+  2. **Domain / Hostname:** `all-colege-notes.vercel.app` (human-friendly name ending with **TLD** — Top-Level Domain, such as `.com`, `.org`, `.edu`, `.in`).
   3. **Port (optional):** `:443` (HTTPS default) or `:80` (HTTP default).
   4. **Path:** `/notes/bca` (exact server resource route).
   5. **Query String (`?key=val`) & Fragment (`#id`):** Dynamic parameters & page section anchor.
 
 - **IP Address (Internet Protocol Address):** Numerical device address on a network:
-  - **IPv4:** **32-bit** decimal octets (`192.168.1.10`, range `0–255` per octet, ~4.3 billion addresses).
-  - **IPv6:** **128-bit** hexadecimal (`2001:0db8:85a3::8a2e:0370:7334`, solving IPv4 exhaustion).
+  - **IPv4 (Internet Protocol version 4):** **32-bit** decimal octets (`192.168.1.10`, range `0–255` per octet, ~4.3 billion addresses).
+  - **IPv6 (Internet Protocol version 6):** **128-bit** hexadecimal (`2001:0db8:85a3::8a2e:0370:7334`, solving IPv4 exhaustion).
 - **DNS (Domain Name System — "Phonebook of the Internet"):** Automatically translates memorable **Domain Names** (`google.com`) into numerical **IP Addresses** (`142.250.190.78`) via Root $\to$ TLD (`.com`) $\to$ Authoritative DNS servers!
 
 ---
 
 ## 2. Modems & Types of Modems
 - **Modem (`MOdulator–DEModulator`):** Hardware translating between digital computer bits (`0/1`) and analog/carrier transmission signals across phone copper, coaxial TV cable, or optical fiber lines.
-  - **Modulation (TX):** Digital computer bits $\to$ Analog/Carrier wave.
-  - **Demodulation (RX):** Incoming Analog/Carrier wave $\to$ Digital bits.
+  - **Modulation (TX — Transmit):** Digital computer bits $\to$ Analog/Carrier wave.
+  - **Demodulation (RX — Receive):** Incoming Analog/Carrier wave $\to$ Digital bits.
 
 | Modem Type | Medium & Characteristics | Typical Bandwidth & Role |
 | :--- | :--- | :--- |
-| **Dial-Up Modem (Internal PCI / External Serial)** | Uses voiceband telephone lines (`V.92`) | `56 Kbps` legacy backup (blocks voice calls) |
-| **DSL / ADSL Modem** | Uses higher copper telephone frequencies above voiceband | `10–100 Mbps` (asymmetric: faster download than upload) |
-| **Cable Modem** | Connects to shared hybrid fiber-coaxial (HFC) TV cable (`DOCSIS`) | `100 Mbps – 1 Gbps` |
-| **Fiber ONT (Optical Network Terminal)** | Converts light pulses on `FTTH` glass fiber to Ethernet (`RJ-45`) | `300 Mbps – 10 Gbps` (ultra-low latency) |
-| **Wireless Cellular Modem (`4G/5G Dongle / MiFi`)** | Uses SIM radio antennas to connect laptops over mobile towers | Portable wireless Internet anywhere |
+| **Dial-Up Modem (Internal PCI [Peripheral Component Interconnect] / External Serial)** | Uses voiceband telephone lines (`V.92` dial-up standard) | `56 Kbps` (Kilobits per second) legacy backup (blocks voice calls) |
+| **DSL (Digital Subscriber Line) / ADSL (Asymmetric DSL) Modem** | Uses higher copper telephone frequencies above voiceband | `10–100 Mbps` (Megabits per second; asymmetric: faster download than upload) |
+| **Cable Modem** | Connects to shared hybrid fiber-coaxial (HFC) TV cable (`DOCSIS` — Data Over Cable Service Interface Specification) | `100 Mbps – 1 Gbps` (Gigabits per second) |
+| **Fiber ONT (Optical Network Terminal)** | Converts light pulses on `FTTH` (Fiber to the Home) glass fiber to Ethernet (`RJ-45` — Registered Jack 45 connector) | `300 Mbps – 10 Gbps` (ultra-low latency) |
+| **Wireless Cellular Modem (`4G/5G` [fourth/fifth-generation] Dongle / MiFi)** | Uses SIM (Subscriber Identity Module) radio antennas to connect laptops over mobile towers | Portable wireless Internet anywhere |
 
 ---
 
@@ -59,10 +59,10 @@
 
 | Protocol | Default Port | Function & Key Operational Distinction |
 | :--- | :--- | :--- |
-| **Telnet** | **`23`** | Remote virtual terminal login over network — sends **plaintext unencrypted text** (replaced by **SSH Port `22`** in production!) |
-| **FTP (File Transfer Protocol)** | **`20` (Data), `21` (Control)** | Transfers files cleanly between Client & Server (`GET`/`PUT` commands); uses separate control & data TCP connections |
-| **HTTP (Hypertext Transfer Protocol)** | **`80`** (`443` HTTPS) | Stateless Client–Server Request/Response (`GET`, `POST`) fetching HTML pages, images & JSON APIs on the WWW |
-| **TCP/IP Stack** | Transport / Internet | **TCP** guarantees ordered, lossless packet delivery (3-way handshake `SYN → SYN-ACK → ACK`); **IP** routes packets by address |
+| **Telnet** (Teletype Network) | **`23`** | Remote virtual terminal login over network — sends **plaintext unencrypted text** (replaced by **SSH** [Secure Shell] Port `22` in production!) |
+| **FTP (File Transfer Protocol)** | **`20` (Data), `21` (Control)** | Transfers files cleanly between Client & Server (`GET`/`PUT` commands); uses separate control & data TCP (Transmission Control Protocol) connections |
+| **HTTP** | **`80`** (`443` HTTPS) | Stateless Client–Server Request/Response (`GET`, `POST`) fetching HTML pages, images & JSON (JavaScript Object Notation) APIs (Application Programming Interfaces) on the WWW (World Wide Web) |
+| **TCP/IP Stack** | Transport / Internet | **TCP** guarantees ordered, lossless packet delivery (3-way handshake `SYN` [Synchronize] $\to$ `SYN-ACK` [Synchronize-Acknowledge] $\to$ `ACK` [Acknowledge]); **IP** routes packets by address |
 
 ---
 
@@ -84,7 +84,7 @@ Parse every segment of `http://campus.edu.in:8080/bca/notes.html?sem=1#unit2`, a
 Explain step-by-step what happens when you type `wikipedia.org` in Chrome: how **DNS** resolves the address and what role your home **Modem** plays.
 
 **Step-by-Step Solution:**
-1. **DNS Lookup (Name $\to$ IP):** Browser checks local cache; if missing, queries your ISP's Recursive Resolver $\to$ **Root Server (`.`)** $\to$ **`.org` TLD Server** $\to$ **`wikipedia.org` Authoritative Server**, returning its IPv4/IPv6 IP address.
+1. **DNS Lookup (Name $\to$ IP):** Browser checks local cache; if missing, queries your ISP's (Internet Service Provider's) Recursive Resolver $\to$ **Root Server (`.`)** $\to$ **`.org` TLD Server** $\to$ **`wikipedia.org` Authoritative Server**, returning its IPv4/IPv6 IP address.
 2. **TCP + HTTP Request:** Computer establishes a **TCP 3-Way Handshake (`SYN`, `SYN-ACK`, `ACK`)** to that IP on Port `443` and sends an HTTP request.
 3. **Modem Signal Translation:** Your home **DSL/Fiber ONT Modem** modulates outgoing binary Ethernet packets into analog/optical carrier signals toward the ISP, and demodulates incoming web pages back into digital bits for your PC.
 </example>
@@ -92,10 +92,10 @@ Explain step-by-step what happens when you type `wikipedia.org` in Chrome: how *
 <example level="hard" title="Hard: Comparing Telnet vs. SSH, FTP Two-Port Design & TCP vs. UDP">
 **Question:**
 (a) Why is **Telnet (`Port 23`)** dangerous on public Wi-Fi compared to **SSH (`Port 22`)**?
-(b) Why does **FTP** open **two** ports (`21` and `20`), and why do **HTTP/FTP** run over **TCP** rather than **UDP**?
+(b) Why does **FTP** open **two** ports (`21` and `20`), and why do **HTTP/FTP** run over **TCP** rather than **UDP** (User Datagram Protocol)?
 
 **Step-by-Step Solution:**
 1. **Telnet vs. SSH:** Telnet transmits every typed keystroke—including usernames and admin passwords—in **unencrypted plaintext**, enabling trivial packet sniffing (`Wireshark`), whereas **SSH** encrypts the entire remote shell session.
-2. **FTP Dual Ports:** **Port `21` (Control)** remains open for interactive directory commands (`USER`, `LIST`, `RETR`), while **Port `20` (Data)** transfers bulky files independently without blocking control commands.
+2. **FTP Dual Ports:** **Port `21` (Control)** remains open for interactive directory commands (`USER` login, `LIST` directory, `RETR` retrieve file), while **Port `20` (Data)** transfers bulky files independently without blocking control commands.
 3. **TCP over UDP:** **HTTP** and **FTP** cannot tolerate missing bytes or scrambled file chunks—**TCP** provides sequence numbering, acknowledgments, and automatic retransmission of lost packets, unlike best-effort **UDP**.
 </example>

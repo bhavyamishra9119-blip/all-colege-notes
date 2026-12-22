@@ -32,7 +32,7 @@
 ## 3. Editing, Formatting, Tables, Columns, Review & File Protection
 1. **Editing Text:** Selecting words (double-click), sentences (`Ctrl + click`), paragraphs (triple-click), moving blocks via Cut/Paste or Drag-and-Drop, and **Backspace** (deletes left of cursor) vs **Delete** (deletes right of cursor).
 2. **Formatting Text:**
-   - **Character/Font Formatting:** Font family (`Calibri`, `Times New Roman`), Size (`pt`), Color, Highlight, **Subscript (`H₂O`: `Ctrl + =`)**, **Superscript (`x²`: `Ctrl + Shift + +`)**.
+   - **Character/Font Formatting:** Font family (`Calibri`, `Times New Roman`), Size (`pt` — typographic points), Color, Highlight, **Subscript (`H₂O` [water formula]: `Ctrl + =`)**, **Superscript (`x²` [$x$-squared]: `Ctrl + Shift + +`)**.
    - **Paragraph Formatting:** Alignment, Line Spacing (`1.15`, `1.5`), Indentation, Bullets & Numbering, **Format Painter (`Ctrl + Shift + C/V`)**.
 3. **Find & Replace (`Ctrl + H`):** Rapidly locates every occurrence of a word (`Find Next`) and substitutes new text globally (`Replace All`) — even supporting wildcard & formatting search.
 4. **Tables & Columns:**
@@ -42,7 +42,7 @@
    - **Red wavy underline** = spelling error; **Blue double underline** = grammar/contextual suggestion.
    - **Thesaurus (`Shift + F7`)** looks up richer **synonyms and antonyms** for any highlighted word.
 6. **File Protection (`File → Info → Protect Document`):**
-   - **Encrypt with Password:** Scrambles the `.docx` with AES encryption so it cannot open without the password.
+   - **Encrypt with Password:** Scrambles the `.docx` with **AES (Advanced Encryption Standard)** encryption so it cannot open without the password.
    - **Mark as Final / Restrict Editing:** Locks formatting or enforces read-only review mode.
 
 ---
@@ -81,8 +81,8 @@
   </div>
 </div>
 
-- **Mail Merge (`Mailings` Tab):** Automatically generates hundreds of personalized letters, admit cards, certificates, or email invitations by combining one **Main Document** (`<<Name>>`, `<<Course>>`) with an external **Data Source** (Excel/CSV/Outlook list).
-- **Macros (`View → Macros` or Developer Tab):** Records a sequence of repetitive formatting or editing clicks/keystrokes as **VBA (Visual Basic for Applications)** code so one shortcut replays the entire multi-step task instantly. *(Save macro-enabled files as `.docm`.)*
+- **Mail Merge (`Mailings` Tab):** Automatically generates hundreds of personalized letters, admit cards, certificates, or email invitations by combining one **Main Document** (`<<Name>>`, `<<Course>>`) with an external **Data Source** (Excel/**CSV [Comma-Separated Values]**/Outlook list).
+- **Macros (`View → Macros` or Developer Tab):** Records a sequence of repetitive formatting or editing clicks/keystrokes as **VBA (Visual Basic for Applications)** code so one shortcut replays the entire multi-step task instantly. *(Save macro-enabled files as `.docm` — macro-enabled Word document.)*
 - **Use of Grammarly in MS Word:** A cloud AI writing assistant add-in for Word that goes far beyond built-in `F7` spell check by catching **subject–verb agreement, passive voice clutter, punctuation nuances, clarity rewrites, plagiarism checks, and tone adjustments** (Academic/Formal/Concise) live inside the Word sidebar.
 
 ---

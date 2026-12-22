@@ -4,8 +4,9 @@
 ---
 
 ## 1. One-Dimensional (1D) & Two-Dimensional (2D) Arrays
-- **Definition:** An **array** stores a fixed-size collection of homogeneous (same-type) elements in **contiguous RAM** under one identifier, using $0$-based indexing (`0` to `N - 1`).
+- **Definition:** An **array** stores a fixed-size collection of homogeneous (same-type) elements in **contiguous RAM (Random Access Memory)** under one identifier, using $0$-based indexing (`0` to `N - 1`, where $N$ is the total element count).
 - **1D & 2D Address Formulas (Row-Major Order — Used by C):**
+  For a 1D array $A$ at index $i$ and a 2D array $M$ at row $i$, column $j$ (where $\text{Base}$ is the starting address, $\text{Cols}$ is the number of columns per row, and $\text{sizeof}(\text{type})$ is the byte size of each element):
   $$\text{Address}(A[i]) = \text{Base} + i \times \text{sizeof}(\text{type})$$
   $$\text{Address}(M[i][j]) = \text{Base} + \left((i \times \text{Cols}) + j\right) \times \text{sizeof}(\text{type})$$
 - **Declaration & Initialization:**
@@ -30,6 +31,7 @@
 ---
 
 ## 2. Basic Searching & Sorting Algorithms
+For an array of $n$ elements, worst-case **Big-O time complexity** $O(\cdot)$ describes how the maximum step count grows with $n$ (e.g., $O(n)$ = linear, $O(\log_2 n)$ = logarithmic halving, $O(n^2)$ = quadratic):
 
 | Algorithm | Precondition | Time Complexity (Worst) | Core Mechanism |
 | :--- | :--- | :--- | :--- |

@@ -4,8 +4,8 @@
 ---
 
 ## 1. MS Excel Features, Interface & Workbook Anatomy
-- **MS Excel** is an electronic spreadsheet program (`.xlsx`) organized into rows (`1, 2, 3, ...`) and columns (`A, B, C, ...`), intersecting at **Cells** (`A1`, `C5`) inside **Worksheets** within a **Workbook**.
-- **Core UI Parts:** **Name Box** (shows active address like `B4`), **Formula Bar (`fx`)** (edits underlying equations vs visible values), **Ribbon Menus** (`Home`, `Insert`, `Page Layout`, `Formulas`, `Data`, `Review`, `View`), **Sheet Tabs** (`Sheet1`, `Sheet2`), and **Active Cell Pointer**.
+- **MS (Microsoft) Excel** is an electronic spreadsheet program (`.xlsx` — Microsoft Excel XML spreadsheet format) organized into rows (`1, 2, 3, ...`) and columns (`A, B, C, ...`), intersecting at **Cells** (`A1`, `C5`) inside **Worksheets** within a **Workbook**.
+- **Core UI (User Interface) Parts:** **Name Box** (shows active address like `B4`), **Formula Bar (`fx` — function indicator)** (edits underlying equations vs visible values), **Ribbon Menus** (`Home`, `Insert`, `Page Layout`, `Formulas`, `Data`, `Review`, `View`), **Sheet Tabs** (`Sheet1`, `Sheet2`), and **Active Cell Pointer**.
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 MS EXCEL CELL REFERENCING &amp; DATA ANALYSIS WORKFLOW</div>
@@ -61,7 +61,7 @@
 ---
 
 ## 3. Worksheets Protection, Column Freezing, Data Tools & Page Printing
-1. **Cell Formatting (Borders & Shading):** Apply currency/percentage (`₹`, `%`), decimal precision, **Wrap Text**, **Merge & Center**, **Borders** (grid lines), and **Fill Color Shading** (header highlights / Conditional Formatting).
+1. **Cell Formatting (Borders & Shading):** Apply currency/percentage (`₹` [Indian Rupee], `%`), decimal precision, **Wrap Text**, **Merge & Center**, **Borders** (grid lines), and **Fill Color Shading** (header highlights / Conditional Formatting).
 2. **Column / Row Freezing (`View → Freeze Panes`):** Locks header rows (`Freeze Top Row`) or ID columns (`Freeze First Column`) on screen while scrolling through thousands of rows.
 3. **Restricting Data & Protection:**
    - **Data Validation (`Data → Data Validation`):** Restricts what users can type in a cell (e.g., `Marks` strictly between `0` and `100`, or dropdown lists of Valid Semesters).
@@ -82,11 +82,11 @@
 | **Column / Bar Chart** | Compare discrete categories (`Sales by Branch`) | Instant height/length comparison |
 | **Line Chart** | Show continuous trends over time (`Monthly Marks / Profit`) | Highlights rises, drops & slope |
 | **Pie / Doughnut Chart** | Show part-to-whole % share of a single series (`Expense Split`) | Clear proportional slices |
-| **XY Scatter Plot** | Show numeric correlation between two variables (`Study Hrs vs GPA`) | Reveals clusters & outliers |
+| **XY (horizontal $X$ vs. vertical $Y$) Scatter Plot** | Show numeric correlation between two variables (`Study Hrs vs GPA [Grade Point Average]`) | Reveals clusters & outliers |
 | **Combo Chart** | Mix Columns (Revenue) + Line (Growth %) on dual axes | Executive dashboards |
 
-- **AI Integration — Copilot in Excel:**
-  1. **Natural-Language Formula Generation:** Ask *"Add a column calculating 18% GST and flag totals above ₹10,000"* and Copilot inserts exact formulas automatically.
+- **AI (Artificial Intelligence) Integration — Copilot in Excel:**
+  1. **Natural-Language Formula Generation:** Ask *"Add a column calculating 18% **GST (Goods and Services Tax)** and flag totals above ₹10,000"* and Copilot inserts exact formulas automatically.
   2. **Instant PivotTables & Insights:** Identifies anomalies, seasonality trends, and top-performing categories in one prompt.
   3. **Automated Charts & Highlighting:** Generates clean charts and applies color-coded conditional formatting rules without manual menus.
 

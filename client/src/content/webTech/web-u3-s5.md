@@ -81,17 +81,17 @@ A. Creating a Bar Chart (Comparing Discrete Categories)
 
 ### 3. Because Canvas Y grows downward, compute each bar’s top-left Y-coordinate by subtracting
 
-- **height from the baseline:** ytop = baselineY − scaledHeight.
+- **height from the baseline:** ytop = baselineY − scaledHeight (where ytop is the bar's top-left vertical pixel coordinate, baselineY is the chart baseline's vertical coordinate, and scaledHeight is the bar height in pixels).
 
 ### 4. Loop through the data array calling ctx.fillRect(x, yTop, barWidth, scaledHeight) and
 
 render labels with ctx.fillText().
 B. Creating a Line Chart (Showing Trends Over Time)
 
-### 1. Draw axes and grid lines; convert each data point (xi, yi) to Canvas pixel coordinates.
+### 1. Draw axes and grid lines; convert each data point (xi, yi) (the i-th point's horizontal and vertical coordinates) to Canvas pixel coordinates.
 
 
-### 2. Call ctx.beginPath() and ctx.moveTo(x0, y0) at the first data point.
+### 2. Call ctx.beginPath() and ctx.moveTo(x0, y0) at the first data point (x0, y0).
 
 
 ### 3. Loop through remaining points calling ctx.lineTo(xi, yi), then call ctx.stroke() to
@@ -102,7 +102,7 @@ connect the trend line.
 
 C. Creating a Pie Chart (Showing Parts-of-a-Whole Proportions)
 
-- **1. Sum all values:** Total = ∑ vi; initialize startAngle = 0.
+- **1. Sum all values:** Total = ∑ vi (where ∑ denotes summation and vi is the i-th slice value); initialize startAngle = 0.
 
 
 ### 2. For each slice value vi, calculate its wedge angle in radians: sliceAngle = (vi / Total) × 2π.
@@ -125,7 +125,7 @@ moveTo() → lineTo()
 50%
 30%
 20%
-θ = (val / total) × 2π
+θ = (val / total) × 2π (where θ is the central wedge angle in radians)
 
 > 🖼️ **Figure 8: Geometric Construction Blueprints for Bar, Line, and Pie Charts in HTML5 Canvas**
 
@@ -260,7 +260,7 @@ because Canvas Y increases downward!
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
 > 
 - **SVG elements exist directly inside the DOM tree and can respond to click events.**
-- **SVG retains crystal-clear sharpness on high-DPI Retina screens at any zoom level.**
+- **SVG retains crystal-clear sharpness on high-DPI (Dots Per Inch) Retina screens at any zoom level.**
 
 > ⚠️ **MISTAKES TO AVOID:**
 > 
@@ -271,7 +271,7 @@ because Canvas Y increases downward!
 
 <example level="easy" title="Easy: Computing Canvas Bar Chart Y-Coordinates & Pie Wedge Angles">
 **Question:**
-On a `<canvas>` of height $200\text{ px}$ with baseline at $y_{\text{base}} = 180$:
+On a `<canvas>` of height $200\text{ px}$ with baseline at $y_{\text{base}} = 180$ (where $y_{\text{base}}$ is the baseline's vertical pixel coordinate):
 1. A bar has height $h = 110\text{ px}$. What is its top-left `y` coordinate for `ctx.fillRect(x, y, width, h)`?
 2. In a Pie Chart with data `[50, 30, 20]` (Total = $100$), calculate the exact **radian angle** (`sliceAngle`) of the $30\%$ slice.
 
@@ -282,7 +282,7 @@ On a `<canvas>` of height $200\text{ px}$ with baseline at $y_{\text{base}} = 18
    $$\theta = \frac{v_i}{\text{Total}} \times 2\pi = \frac{30}{100} \times 2\pi = 0.6\pi \approx 1.885\text{ radians}$$
 
 <div class="example-answer-box">
-🎯 **Verified Result:** Bar `yTop = 70 px` (`180 - 110`); 30% pie slice angle = $0.6\pi \approx 1.885\text{ rad}$.
+🎯 **Verified Result:** Bar `yTop = 70 px` (`180 - 110`); 30% pie slice angle = $0.6\pi \approx 1.885\text{ rad}$ (radians).
 </div>
 </example>
 

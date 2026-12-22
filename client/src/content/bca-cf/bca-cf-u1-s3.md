@@ -6,12 +6,12 @@
 ## 1. Internal & External Hard Drives (HDD vs. SSD)
 - **Secondary Storage Devices** provide **non-volatile, high-capacity permanent storage** so operating systems, software suites, documents, and media persist after shutdown.
 
-| Feature | Traditional Magnetic HDD | Modern Solid-State Drive (SSD — SATA / NVMe) |
+| Feature | Traditional Magnetic HDD | Modern Solid-State Drive (SSD — **SATA** [Serial Advanced Technology Attachment] / NVMe) |
 | :--- | :--- | :--- |
-| **Mechanism** | Spinning magnetic aluminum/glass platters (5,400–7,200 RPM) + moving read/write head | Solid-state **NAND Flash** integrated circuits with zero moving parts |
-| **Data Transfer Speed** | $100–160\text{ MB/s}$ (slow seek time ~8–12 ms) | SATA: $550\text{ MB/s}$; **NVMe PCIe**: $3,500–7,000+\text{ MB/s}$ |
+| **Mechanism** | Spinning magnetic aluminum/glass platters (5,400–7,200 **RPM** — Revolutions Per Minute) + moving read/write head | Solid-state **NAND (NOT-AND logic gate)** Flash integrated circuits with zero moving parts |
+| **Data Transfer Speed** | $100–160\text{ MB/s}$ (Megabytes per second; slow seek time ~8–12 **ms** [milliseconds]) | SATA: $550\text{ MB/s}$; **NVMe PCIe (Peripheral Component Interconnect Express)**: $3,500–7,000+\text{ MB/s}$ |
 | **Durability & Noise** | Sensitive to physical drops/vibration; audible spin hum | Shock-resistant, completely silent, cool, lower battery drain |
-| **Internal vs. External** | Internal mounted via **SATA** inside PC; External connected via **USB-A/USB-C** for portable backups | Internal **M.2 NVMe** / **2.5" SATA**; rugged **USB-C External SSDs** for 4K video/backups |
+| **Internal vs. External** | Internal mounted via **SATA** inside PC; External connected via **USB (Universal Serial Bus)-A/USB-C** for portable backups | Internal **M.2** (compact expansion card form factor) NVMe / **2.5" SATA**; rugged **USB-C External SSDs** for **4K** (ultra-HD ~4,000-pixel width) video/backups |
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 SECONDARY STORAGE TAXONOMY (MAGNETIC • OPTICAL • SOLID-STATE • CLOUD AI)</div>
@@ -57,20 +57,20 @@
 
 | Optical Medium | Capacity | Laser Wavelength | Write / Rewrite Capability & Common Uses |
 | :--- | :--- | :--- | :--- |
-| **CD-ROM** | $700\text{ MB}$ | Infrared ($780\text{ nm}$) | Factory pre-pressed **Read-Only**; software installation discs, audio albums |
-| **CD-R (Recordable)** | $700\text{ MB}$ | Infrared ($780\text{ nm}$) | **WORM (Write Once, Read Many)** — dye layer permanently darkened by laser |
-| **CD-RW (ReWritable)** | $700\text{ MB}$ | Infrared ($780\text{ nm}$) | Uses **phase-change alloy** — can be erased and rewritten $\sim 1,000$ times |
-| **DVD (Digital Versatile Disc)** | $4.7\text{ GB}$ (Single Layer) / $8.5\text{ GB}$ (Dual Layer) | Red Laser ($650\text{ nm}$) | Tighter track pitch holds $\sim 7\times$ a CD; HD movies, OS ISO images (`DVD-R`, `DVD-RW`) |
+| **CD-ROM (Compact Disc Read-Only Memory)** | $700\text{ MB}$ | Infrared ($780\text{ nm}$, nanometers) | Factory pre-pressed **Read-Only**; software installation discs, audio albums |
+| **CD-R (CD-Recordable)** | $700\text{ MB}$ | Infrared ($780\text{ nm}$) | **WORM (Write Once, Read Many)** — dye layer permanently darkened by laser |
+| **CD-RW (CD-ReWritable)** | $700\text{ MB}$ | Infrared ($780\text{ nm}$) | Uses **phase-change alloy** — can be erased and rewritten $\sim 1,000$ times |
+| **DVD (Digital Versatile Disc)** | $4.7\text{ GB}$ (Single Layer) / $8.5\text{ GB}$ (Dual Layer) | Red Laser ($650\text{ nm}$) | Tighter track pitch holds $\sim 7\times$ a CD; **HD (High-Definition)** movies, OS **ISO** (disc image) files (`DVD-R`, `DVD-RW`) |
 
 ---
 
 ## 3. Flash Memory & USB Drives
-- **Flash Memory:** A non-volatile solid-state **EEPROM** variant storing bits inside **floating-gate MOSFET transistors** organized in **NAND blocks**.
+- **Flash Memory:** A non-volatile solid-state **EEPROM** variant storing bits inside **floating-gate MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor)** switches organized in **NAND blocks**.
 - **USB Flash Drives (Pen Drives):**
   1. Combine a **NAND Flash chip** + **USB Controller IC** inside a pocket-sized casing.
   2. Support **Plug-and-Play (Hot-Swappable)** connection over USB 2.0 / 3.2 / USB-C without external power.
-  3. **Other Flash Form Factors:** MicroSD / SD cards (smartphones, DSLRs), eMMC / UFS mobile storage, and NVMe SSDs.
-- **Care Note:** Always use *"Safely Remove Hardware"* before unplugging a USB drive to prevent half-written FAT32/NTFS directory corruption.
+  3. **Other Flash Form Factors:** MicroSD / **SD (Secure Digital)** cards (smartphones, **DSLRs** — Digital Single-Lens Reflex cameras), **eMMC (embedded MultiMediaCard)** / **UFS (Universal Flash Storage)** mobile storage, and NVMe SSDs.
+- **Care Note:** Always use *"Safely Remove Hardware"* before unplugging a USB drive to prevent half-written **FAT32 (32-bit File Allocation Table)** / **NTFS (New Technology File System)** directory corruption.
 
 ---
 
@@ -79,10 +79,10 @@
 - **Google Drive & AI Backup Features:**
   1. **Desktop Drive Sync & Mobile Auto-Backup:** Continuously mirrors `Desktop`, `Documents`, and Smartphone Photos/Videos automatically.
   2. **Version History & Ransomware Recovery:** Retains prior file revisions (typically 30 days) so accidental overwrites can be rolled back.
-  3. **Gemini AI Integration in Drive:** Automatically summarizes long PDFs, locates files by natural-language meaning rather than exact filenames, and extracts key action items across folders.
+  3. **Gemini AI Integration in Drive:** Automatically summarizes long **PDFs (Portable Document Format)**, locates files by natural-language meaning rather than exact filenames, and extracts key action items across folders.
 - **Microsoft OneDrive with Copilot:**
   1. **Known Folder Move (Windows Auto-Backup):** Transparently backs up Windows `Desktop`, `Documents`, and `Pictures` plus Office 365 **AutoSave**.
-  2. **Personal Vault & Ransomware Detection:** Protects sensitive IDs behind 2FA and alerts users on bulk file encryption.
+  2. **Personal Vault & Ransomware Detection:** Protects sensitive IDs behind **2FA (Two-Factor Authentication)** and alerts users on bulk file encryption.
   3. **Copilot in OneDrive:** Lets students ask questions directly across selected Word/Excel/PDF files (*"Compare differences between Unit 1 and Unit 2 notes"* or *"Generate a 5-bullet summary of this project report"*) **without opening every document manually**.
 
 ---

@@ -1,5 +1,5 @@
 # Harmony in Nature (4 Orders) & Existence as Co-Existence
-> 🟢 **BCA UNIT–4 • SECTION 1** | **Syllabus:** Understanding harmony in Nature; Interconnectedness & mutual fulfilment among the 4 orders of nature — recyclability & self-regulation; Existence as Co-existence in all-pervasive space; Holistic perception at all levels.
+> 🟢 **BCA (Bachelor of Computer Applications) UNIT–4 • SECTION 1** | **Syllabus:** Understanding harmony in Nature; Interconnectedness & mutual fulfilment among the 4 orders of nature — recyclability & self-regulation; Existence as Co-existence in all-pervasive space; Holistic perception at all levels.
 
 ---
 
@@ -48,7 +48,7 @@ Everything observable in the physical universe belongs cleanly to one of **4 Dis
 </div>
 
 ### How Mutual Fulfilment Works Across All 4 Orders
-- **Orders 1 ↔ 2 ↔ 3:** Soil, water, and air (`Material`) nourish plants (`Bio`); decaying leaves replenish fertile humus; animals eat plants, exhale $CO_2$, and fertilize soil/disperse seeds cleanly in an endless circle.
+- **Orders 1 ↔ 2 ↔ 3:** Soil, water, and air (`Material`) nourish plants (`Bio`); decaying leaves replenish fertile humus; animals eat plants, exhale $CO_2$ (carbon dioxide), and fertilize soil/disperse seeds cleanly in an endless circle.
 - **Role of Human Order (`Order 4`):** Nature already supports human beings generously (*oxygen, water, harvests*). However, **without Right Understanding**, humans exploit soil/animals and dump non-biodegradable plastics; **with Right Understanding**, humans protect forests, farm sustainably, and achieve harmony with all 4 orders!
 
 ---
@@ -61,7 +61,7 @@ Everything observable in the physical universe belongs cleanly to one of **4 Dis
 
 ## 3. Existence as Co-Existence (`Astitva Hi Sah-Astitva Hai`)
 At the deepest philosophical level, **Existence** consists of **two fundamental realities co-existing inseparably**:
-1. **Units (`Ikai` / Nature / `Prakriti`):** Everything active and finite—subatomic particles, rocks, plants, animals, and human Selves (`I`) + Bodies. Units are **limited in size**, **active**, and energized continuously.
+1. **Units (`Ikai` / Nature / `Prakriti`):** Everything active and finite—subatomic particles, rocks, plants, animals, and human Selves (`I` — the conscious inner self, distinct from the physical Body) + Bodies. Units are **limited in size**, **active**, and energized continuously.
 2. **Space (`Shunya` / All-Pervasive Space):** Unlimited, transparent, non-material **all-pervading expanse** in which every unit is **submerged (`Samprikt`)**.
 
 | Dimension | Units (`Prakriti` / Nature) | Space (`Shunya` / All-Pervasive) |
@@ -84,7 +84,7 @@ List the **4 Orders of Nature** along with their method of **Conformation (`Anus
 1. **Material Order (`Padartha`):** Constitution-based (iron acts like iron wherever formed by atomic bonds).
 2. **Plant / Bio Order (`Prana`):** Seed-based (a mango seed always grows a mango tree, never a neem).
 3. **Animal Order (`Jeeva`):** Breed-based (offspring inherit instincts and physical features of species).
-4. **Human Order (`Gyana`):** **Right Values / Sanskar-based**—human conduct depends on **education & upbringing (`Right Understanding`)**, not merely DNA!
+4. **Human Order (`Gyana`):** **Right Values / Sanskar-based**—human conduct depends on **education & upbringing (`Right Understanding`)**, not merely DNA (Deoxyribonucleic Acid, our genetic code)!
 </example>
 
 <example level="medium" title="Medium: Explaining Recyclability and Self-Regulation Using the Forest Ecosystem">

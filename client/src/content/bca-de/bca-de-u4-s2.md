@@ -4,13 +4,13 @@
 ---
 
 ## 1. Asynchronous (Ripple) vs. Synchronous Counters
-- A **Counter** is a sequential circuit driven by clock pulses that steps through a predefined sequence of binary states using **T or JK (`J=K=1`) Flip-Flops**.
+- A **Counter** is a sequential circuit driven by clock pulses that steps through a predefined sequence of binary states using **T** (Toggle) or **JK** ($J$ = Set, $K$ = Reset; setting `J=K=1` gives Toggle mode) Flip-Flops.
 
 | Feature | Asynchronous (Ripple) Counter | Synchronous Counter |
 | :--- | :--- | :--- |
-| **Clock Connection** | External clock feeds **only LSB Flip-Flop 0**; every subsequent FF is clocked by the previous FF output ($Q_i$) | A **single common clock (`CLK`)** drives **ALL Flip-Flops simultaneously** |
-| **Delay & Max Speed** | Cumulative **ripple delay** ($n \cdot t_p$); glitches occur briefly during carry ripple | Fixed **single-stage delay** ($t_p$ + gate delay); operates cleanly at **much higher MHz/GHz frequencies** |
-| **Hardware Design** | Very simple wiring (`J=K=1` on every FF) | Requires combinational steering gates feeding $J_i, K_i$ or $D_i$ |
+| **Clock Connection** | External clock feeds **only LSB Flip-Flop 0 (`FF 0`)**; every subsequent FF is clocked by the previous FF output ($Q_i$) | A **single common clock (`CLK`)** drives **ALL Flip-Flops simultaneously** |
+| **Delay & Max Speed** | Cumulative **ripple delay** ($n \cdot t_p$, where $t_p$ = propagation delay per flip-flop); glitches occur briefly during carry ripple | Fixed **single-stage delay** ($t_p$ + gate delay); operates cleanly at **much higher MHz/GHz (Gigahertz, $10^9\text{ Hz}$) frequencies** |
+| **Hardware Design** | Very simple wiring (`J=K=1` on every FF) | Requires combinational steering gates feeding $J_i, K_i$ or $D_i$ (inputs of the $i$-th flip-flop) |
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 COUNTER TOPOLOGIES: MOD-N • UP/DOWN • RING • JOHNSON</div>
@@ -54,14 +54,14 @@
 ## 2. Designing Modulo-N (MOD-N) & Up/Down Counters
 - **Modulus (`MOD-N`):** Total number of distinct states visited before repeating (`0, 1, ..., N−1`).
   - **Minimum Flip-Flops Needed:** Choose smallest integer $n$ such that **$2^n \ge N$**.
-  - **Frequency Division:** A MOD-$N$ counter divides the input clock frequency by $N$: $f_{\text{out}} = \frac{f_{\text{clk}}}{N}$.
+  - **Frequency Division:** A MOD-$N$ counter divides the input clock frequency ($f_{\text{clk}}$) by modulus $N$ to produce output frequency $f_{\text{out}} = \frac{f_{\text{clk}}}{N}$.
 - **Steps to Design a MOD-$N$ Ripple Counter (e.g., MOD-6 or MOD-10 Decade Counter):**
   1. Choose $n$ flip-flops (`2^3 = 8 ≥ 6` $\implies 3$ FFs for MOD-6; `2^4 = 16 ≥ 10` $\implies 4$ FFs for MOD-10).
-  2. Identify the **first invalid state $N$** (for MOD-10 BCD, $10_{10} = \mathbf{1010_2}$, i.e., $Q_3 = 1, Q_1 = 1$).
-  3. Wire those `1`-bits into a **NAND gate** whose output connects to every flip-flop's **Active-Low Asynchronous Reset (`CLR'`)** pin. The instant `1010` appears, `CLR'` drops to `0`, immediately resetting the counter cleanly back to **`0000`**!
+  2. Identify the **first invalid state $N$** (for MOD-10 **BCD** [Binary-Coded Decimal], $10_{10} = \mathbf{1010_2}$, i.e., $Q_3 = 1, Q_1 = 1$).
+  3. Wire those `1`-bits into a **NAND** (NOT-AND) gate whose output connects to every flip-flop's **Active-Low Asynchronous Reset (`CLR'`)** pin. The instant `1010` appears, `CLR'` drops to `0`, immediately resetting the counter cleanly back to **`0000`**!
 - **Up-Counter vs. Down-Counter:**
   - **Ripple Up-Counter (Negative-Edge FFs):** Connect **$Q$** output to the next FF's clock input (`000 → 001 → 010 → ... → 111`).
-  - **Ripple Down-Counter (Negative-Edge FFs):** Connect **$\overline{Q}$** output to the next FF's clock input (`111 → 110 → 101 → ... → 000`).
+  - **Ripple Down-Counter (Negative-Edge FFs):** Connect **$\overline{Q}$** (complemented/inverted output) to the next FF's clock input (`111 → 110 → 101 → ... → 000`).
   - **Up/Down Mode Selector ($M$):** Pass $M \cdot Q + \overline{M} \cdot \overline{Q}$ into the next clock/trigger (`M=1` Counts Up; `M=0` Counts Down).
 
 ---
@@ -70,7 +70,7 @@
 
 | Property | Ring Counter | Johnson (Twisted Ring / Switch-Tail) Counter |
 | :--- | :--- | :--- |
-| **Feedback Connection** | **Normal output $Q_{\text{last}} \to D_0$** (shift register loop) | **Inverted output $\overline{Q_{\text{last}}} \to D_0$** |
+| **Feedback Connection** | **Normal output $Q_{\text{last}} \to D_0$** (output of the last flip-flop feeds back into the first stage input) | **Inverted output $\overline{Q_{\text{last}}} \to D_0$** |
 | **Modulus ($n$ Flip-Flops)** | **MOD-$n$** ($n$ states; e.g., 4 FFs = 4 states) | **MOD-$2n$** ($2n$ states; e.g., 4 FFs = 8 states!) |
 | **Required Initial Seed** | Must pre-load `1000` (cannot start at `0000`!) | Self-starts cleanly from all-zeros **`0000`** |
 | **4-FF State Sequence** | `1000 → 0100 → 0010 → 0001` | `0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001` |
@@ -81,7 +81,7 @@
 
 <example level="easy" title="Easy: Flip-Flop Count & Output Frequency of Cascaded MOD Counters">
 **Question:**
-Find the **minimum number of flip-flops** required for **(a) MOD-12 Counter**, **(b) 4-FF Ring Counter**, and **(c) 4-FF Johnson Counter**, plus the final output frequency if a $120\text{ kHz}$ clock drives a MOD-12 counter.
+Find the **minimum number of flip-flops** required for **(a) MOD-12 Counter**, **(b) 4-FF Ring Counter**, and **(c) 4-FF Johnson Counter**, plus the final output frequency if a $120\text{ kHz}$ (kilohertz, $10^3\text{ Hz}$) clock drives a MOD-12 counter.
 
 **Step-by-Step Solution:**
 1. **(a) MOD-12 Counter:** $2^3 = 8 < 12$, $2^4 = 16 \ge 12 \implies \mathbf{4\text{ Flip-Flops}}$ required.
@@ -104,18 +104,18 @@ Design the reset feedback logic for a **MOD-10 (Decade / BCD) Ripple Counter** (
 
 <example level="hard" title="Hard: Synchronous MOD-6 Up-Counter Design Using Excitation Tables">
 **Question:**
-Design a **3-bit Synchronous Counter** stepping through `000 → 001 → 010 → 011 → 100 → 101 → 000` (**MOD-6**, treating `110, 111` as Don't Cares) using **T Flip-Flops** (`Q_2 Q_1 Q_0`).
+Design a **3-bit Synchronous Counter** stepping through `000 → 001 → 010 → 011 → 100 → 101 → 000` (**MOD-6**, treating unused states `110, 111` as **Don't Cares**) using **T Flip-Flops** (`Q_2 Q_1 Q_0`).
 
 **Step-by-Step Solution:**
-1. **Present $\to$ Next State & T-Excitation (`T_i = Q_i ⊕ Q_i+`):**
+1. **Present $\to$ Next State & T-Excitation ($T_i = Q_i \oplus Q_{i+}$, where $Q_i$ = present state, $Q_{i+}$ = next state, and $\oplus$ = Exclusive-OR `XOR`):**
    - `000 → 001`: $T_2=0, T_1=0, T_0=1$
    - `001 → 010`: $T_2=0, T_1=1, T_0=1$
    - `010 → 011`: $T_2=0, T_1=0, T_0=1$
    - `011 → 100`: $T_2=1, T_1=1, T_0=1$
    - `100 → 101`: $T_2=0, T_1=0, T_0=1$
    - `101 → 000`: $T_2=1, T_1=0, T_0=1$
-   - (`110, 111` have $T = X, X, X$ Don't Cares!)
-2. **Simplify via 3-Variable K-Map:**
+   - (`110, 111` have $T = X, X, X$, where $X$ = Don't Care!)
+2. **Simplify via 3-Variable Karnaugh Map (`K-Map`, using minterms $m_i$):**
    - **$T_0$:** Equals `1` on every valid row $\implies T_0 = \mathbf{1}$ (always toggles!).
    - **$T_1$:** `1` on `001 (m1)` and `011 (m3)`, with Don't Cares `m6, m7` $\implies$ loop `m1, m3` gives $T_1 = \mathbf{\overline{Q_2} Q_0}$.
    - **$T_2$:** `1` on `011 (m3)` and `101 (m5)`, with Don't Cares `m6, m7` $\implies$ loop `(m3, m7)` + `(m5, m7)` gives $T_2 = \mathbf{Q_1 Q_0 + Q_2 Q_0}$.

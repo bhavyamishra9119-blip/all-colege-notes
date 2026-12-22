@@ -185,7 +185,7 @@ First 7 Fibonacci Numbers: 0 1 1 2 3 5 8
 > ⚠️ **MISTAKES TO AVOID:**
 > 
 - **Missing base condition causing stack overflow crashes.**
-- **Exponential O(2^n) time complexity for naive tree recursion.**
+- **Exponential $O(2^n)$ time complexity (doubling work per increment of $n$) for naive tree recursion.**
 
 
 

@@ -8,8 +8,8 @@
 - **Accessing Members:**
   - Direct variable (`s1`): **Dot Operator (`.`)** $\to$ `s1.roll = 101;`
   - Structure pointer (`ptr`): **Arrow Operator (`->`)** $\to$ `ptr->roll = 101;` (equivalent to `(*ptr).roll`).
-- **Nested Structures:** Embedding one structure inside another (e.g., `struct Date doj;` inside `struct Employee`, accessed via `emp.doj.year`).
-- **Arrays of Structures:** Storing $N$ structured records contiguously (`struct Student cls[60];`).
+- **Nested Structures:** Embedding one structure inside another (e.g., `struct Date doj;` — Date of Joining — inside `struct Employee`, accessed via `emp.doj.year`).
+- **Arrays of Structures:** Storing $N$ (a fixed count of) structured records contiguously (`struct Student cls[60];`).
 - **Structures with Functions:**
   - **By Value (`fn(s1)`):** Copies every field; changes inside `fn` do not alter `s1`.
   - **By Pointer (`fn(&s1)`):** Passes only address; fast and updates `s1` via `ptr->marks`.
@@ -22,7 +22,7 @@
 | Comparison Point | Structure (`struct`) | Union (`union`) |
 | :--- | :--- | :--- |
 | **Memory Allocation** | Separate block for **every** member. | Single shared block for **all** members. |
-| **Total Size** | $\ge \sum \text{sizeof(members)}$ | Equal to **largest member** (`max(sizes)`). |
+| **Total Size** | $\ge \sum \text{sizeof(members)}$ (where $\sum$ denotes the sum of all member sizes, plus alignment padding) | Equal to **largest member** (`max(sizes)`). |
 | **Active Members** | **All** members can hold valid data simultaneously. | Only **one** member holds valid data at a time. |
 | **Initialization** | All members initialized together. | Only the **first** member initialized at declaration. |
 | **Best Use Case** | Multi-field records (`Student`, `Book`). | Hardware registers, memory-constrained variant types. |
@@ -147,6 +147,6 @@ int main() {
 ```
 
 <div class="example-answer-box">
-🎯 **Verified Result:** Prints **`Topper: Neha (Roll 2) = 94.0`** in $O(n)$ time without copying structs.
+🎯 **Verified Result:** Prints **`Topper: Neha (Roll 2) = 94.0`** in $O(n)$ (Big-O linear time for $n$ records) without copying structs.
 </div>
 </example>

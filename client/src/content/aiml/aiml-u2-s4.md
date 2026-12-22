@@ -234,7 +234,7 @@ Represent the sentence *"A student reads a book in the library"* as:
 2. **Part (b) — `FlightTicket` Frame:**
    - `Class`: `AKO: TravelDocument`
    - `CabinClass`: `Default: Economy`
-   - `BaseFare`: `Type: Numeric (INR)`
+   - `BaseFare`: `Type: Numeric (INR — Indian Rupees)`
    - `TaxRate`: `Default: 0.05` ($5\%$)
    - `TotalFare`: `IF-NEEDED Demon: return BaseFare * (1 + TaxRate)` (e.g., if `BaseFare = 4000`, demon computes $4000 \times 1.05 = 4200$).
 

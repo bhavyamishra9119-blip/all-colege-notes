@@ -4,8 +4,8 @@
 ---
 
 ## 1. Web Browsers & Web Browsing Software
-- **Web Browser:** Client-side application software that sends HTTP/HTTPS requests to web servers and interprets **HTML, CSS, JavaScript, and media** into interactive visual web pages.
-- **Core Browser Components:** **Address Bar (URL Bar)**, **Rendering Engine** (*Blink/Gecko/WebKit* building the visual page), **JavaScript Engine** (*V8 / SpiderMonkey*), **Cache & Cookies Store**, **Bookmark/History Manager**, and **Extensions Sandbox**.
+- **Web Browser:** Client-side application software that sends **HTTP** (Hypertext Transfer Protocol) / **HTTPS** (Hypertext Transfer Protocol Secure) requests to web servers and interprets **HTML** (Hypertext Markup Language), **CSS** (Cascading Style Sheets), JavaScript, and media into interactive visual web pages.
+- **Core Browser Components:** **Address Bar (URL — Uniform Resource Locator Bar)**, **Rendering Engine** (*Blink/Gecko/WebKit* building the visual page), **JavaScript Engine** (*V8 / SpiderMonkey*), **Cache & Cookies Store**, **Bookmark/History Manager**, and **Extensions Sandbox**.
 - **Popular Web Browsing Softwares:** **Google Chrome** (market leader, V8 + Blink), **Microsoft Edge** (Chromium + Copilot), **Mozilla Firefox** (open-source Gecko, strong privacy), **Apple Safari** (WebKit, optimized for macOS/iOS battery), **Brave** (built-in tracker/ad blocker).
 
 ---
@@ -14,7 +14,7 @@
 
 | Search Tool Category | How Results Are Built | Examples & Key Characteristics |
 | :--- | :--- | :--- |
-| **Web Directories** (Subject Catalogs) | Curated manually by **human editors** sorted into hierarchical categories (`Science → Physics`) | Early *Yahoo! Directory*, *DMOZ (Curlie)* — high accuracy for broad topics, slow coverage of new pages |
+| **Web Directories** (Subject Catalogs) | Curated manually by **human editors** sorted into hierarchical categories (`Science → Physics`) | Early *Yahoo! Directory*, *DMOZ (Directory Mozilla, now Curlie)* — high accuracy for broad topics, slow coverage of new pages |
 | **Search Engines** | Automated software bots (**Spiders/Crawlers**) scan the web and rank billions of indexed pages algorithmically | **Google Search**, **Microsoft Bing**, **Yandex** — huge automated coverage, instant keyword lookup |
 | **Meta Search Engines** | Have **NO large web index of their own** — forward your query simultaneously to multiple search engines, deduplicate & merge top ranks! | **Dogpile**, **MetaCrawler**, **Startpage / SearXNG** — broader consensus perspective across engines |
 
@@ -62,7 +62,7 @@
 | **Boolean Exclusion (`-` / `NOT`)** | `python notes -snake -zoo` | Excludes irrelevant snake/biology websites |
 | **Boolean Alternative (`OR`)** | `microprocessor OR microcontroller` | Matches pages containing either term |
 | **Domain Scoping (`site:`)** | `site:edu "boolean algebra"` | Searches strictly inside `.edu` domains |
-| **File Format Filter (`filetype:`)** | `"digital electronics" filetype:pdf` | Returns direct downloadable PDF notes/books |
+| **File Format Filter (`filetype:`)** | `"digital electronics" filetype:pdf` | Returns direct downloadable PDF (Portable Document Format) notes/books |
 | **Wildcard (`*`)** | `"the * of networking"` | Fills unknown words cleanly in phrases |
 
 ---
@@ -98,5 +98,5 @@ Why doesn't Google scan live web servers across the Internet at the moment you p
 **Step-by-Step Solution:**
 1. **Offline Phase 1 (Crawling):** Web spiders continuously discover pages 24/7 via hyperlinks (checking `robots.txt` permissions) and download HTML locally.
 2. **Offline Phase 2 (Inverted Index):** Instead of scanning every document word-by-word, the engine builds a dictionary mapping each word (`"boolean"` $\to$ `[Doc_12, Doc_904, Doc_3310]`).
-3. **Online Query Phase (< 0.2 s):** When a user searches `"boolean algebra"`, the engine intersects the two short document lists in RAM and sorts results using **PageRank backlinks, semantic intent, HTTPS security, and page load speed**—never waiting on live third-party websites!
+3. **Online Query Phase (< 0.2 s, seconds):** When a user searches `"boolean algebra"`, the engine intersects the two short document lists in RAM (Random Access Memory) and sorts results using **PageRank backlinks, semantic intent, HTTPS security, and page load speed**—never waiting on live third-party websites!
 </example>

@@ -18,7 +18,7 @@ nested structures, array of structures, structure and functions, structures and 
 
 • Basics & Arithmetic
 • 8 Pointer Types
-• Ptr-to-Arr vs Arr-of-Ptr
+• Ptr-to-Arr (Pointer-to-Array) vs Arr-of-Ptr (Array-of-Pointers)
 • Func Returning Ptr
 
 ### 2. Structures
@@ -37,7 +37,7 @@ nested structures, array of structures, structure and functions, structures and 
 
 ### 4. Dynamic Memory
 
-• Static vs Heap DMA
+• Static vs Heap DMA (Dynamic Memory Allocation)
 • malloc() Alloc
 • calloc() Zero-Init
 • realloc() Resizing
@@ -48,7 +48,7 @@ nested structures, array of structures, structure and functions, structures and 
 
 ### 1.1 Basics of Pointers & Memory Addressing
 
-- **RAM Byte-Addressable Model:** Main memory (RAM) is a linear sequence of bytes, each with a
+- **RAM Byte-Addressable Model:** Main memory (RAM — Random Access Memory) is a linear sequence of bytes, each with a
 unique hexadecimal memory address. Declaring int x = 25; reserves sizeof(int)
 contiguous bytes and binds x to its base address.
 - **Definition of a Pointer:** A pointer is a derived variable storing the memory address of another
@@ -59,9 +59,8 @@ many bytes to read/write during dereferencing and pointer arithmetic.
 Dereference (*) accesses/modifies the value at that address (*p = 50;).
 Computational & Problem Solving in C • Unit-IV Study Notes
 
-- **Pointer Size & Arithmetic Rules:** Every standard pointer occupies 2 B (16-bit), 4 B (32-bit), or 8
-B (64-bit) regardless of base type. Valid operations: ptr ± n, ptr++/ptr--, and ptr2 - ptr1
-(same array). Adding/multiplying/dividing pointers is illegal.
+- **Pointer Size & Arithmetic Rules:** Every standard pointer occupies 2 B (bytes, 16-bit), 4 B (32-bit), or 8
+B (64-bit) regardless of base type. Valid operations (for pointer `ptr`, integer offset `n`, and two pointers `ptr1, ptr2` in the same array): `ptr ± n`, `ptr++/ptr--`, and `ptr2 - ptr1` Adding/multiplying/dividing pointers is illegal.
 Pointer Arithmetic Scaling Equations (Exam-Critical):
 
 ### 1. Address Increment/Decrement: New Address (ptr ± n) = Base Address ± ( n ×
@@ -120,14 +119,14 @@ int) = &add;; invoked via (*fp)(10, 20) or fp(10, 20). Used for callbacks and ju
 ### 1.2 Types of Pointers in C (Continued: Legacy 16-bit Segmented Pointers)
 
 
-### 6. Near Pointer (16-bit 8086 DOS Model): A 2-byte (16-bit) pointer storing only an offset address
+### 6. Near Pointer (16-bit 8086 DOS [Disk Operating System] Model): A 2-byte (16-bit) pointer storing only an offset address
 
-within the active 64 KB segment (0x0000 to 0xFFFF). Fast execution, but cannot access memory
+within the active 64 KB (Kilobytes) segment (in `0x` hexadecimal notation: `0x0000` to `0xFFFF`). Fast execution, but cannot access memory
 beyond 64 KB.
 
 ### 7. Far Pointer (16-bit 8086 DOS Model): A 4-byte (32-bit) pointer storing both a 16-bit Segment
 
-- **and 16-bit Offset (Segment:** Offset), accessing the entire 1 MB (220 bytes) RAM. Limitation: Not
+- **and 16-bit Offset (Segment:** Offset), accessing the entire 1 MB (Megabytes, $2^{20}$ bytes) RAM. Limitation: Not
 - **normalized—two different Segment:** Offset pairs can point to the same physical byte, making
 comparisons unreliable, and offset arithmetic wraps around at 64 KB.
 
@@ -279,7 +278,7 @@ int main(void) {
     int *p1 = &arr[1];
     int *p2 = &arr[4];
 
-    printf("Element difference (p2 - p1) = %td\n", p2 - p1);
+    printf("Element difference (p2 - p1) = %td\n", p2 - p1); // %td formats ptrdiff_t pointer difference
     printf("Byte difference    ((char*)p2 - (char*)p1) = %td\n",
            (char *)p2 - (char *)p1);
     return 0;

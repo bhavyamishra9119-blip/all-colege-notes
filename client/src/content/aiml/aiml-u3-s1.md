@@ -1,6 +1,6 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-AIML • UNIT–3 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE STUDY NOTES
+AIML (Artificial Intelligence & Machine Learning) • UNIT–3 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE STUDY NOTES
 Expert Systems & Knowledge Engineering
 - **Strictly Syllabus-Aligned Notes:** Built point-by-point from basic AI foundations to university exam depth —
 covering Introduction, Basic Concepts, Structure, Human Element, Architecture, Problem Areas, Success
@@ -13,7 +13,7 @@ Factors, Types of Expert Systems, and Knowledge Engineering (Scope, Difficulties
 
 Basic Concepts
 
-### 2. Structure of ES
+### 2. Structure of ES (Expert Systems)
 
 
 ### 3. The Human Element
@@ -43,7 +43,7 @@ Systems (7 Paradigms)
 
 Scope of Knowledge
 
-### 9. Difficulties in KA
+### 9. Difficulties in KA (Knowledge Acquisition)
 
 (The KA Bottleneck)
 
@@ -114,7 +114,7 @@ Scope of Knowledge
 | **Primary Focus** | Data manipulation, mathematical calculation & numbers | **Knowledge, heuristics, symbolic reasoning & logic** |
 | **Separation of Concerns** | Knowledge and control logic are hardcoded together | **Strict separation**: Knowledge Base is independent of Inference Engine |
 | **Explanation Capability** | None (Black-box execution; yields output without explanation) | **Built-in Explanation Facility** (Explains HOW & WHY a decision was made) |
-| **Handling Incomplete Data**| Fails or crashes upon receiving missing parameters | **Graceful degradation**: Uses certainty factors ($CF \in [-1, +1]$) |
+| **Handling Incomplete Data**| Fails or crashes upon receiving missing parameters | **Graceful degradation**: Uses certainty factors ($CF \in [-1, +1]$, where $CF$ = Certainty Factor and $\in$ means "lies within") |
 | **Ease of Knowledge Update**| Requires refactoring code and recompiling software | **High modularity**: Add or edit IF-THEN rules without touching the engine |
 
 
@@ -151,10 +151,10 @@ Landmark Historical Expert Systems (Must-Know for University Exams):
 molecular structures from mass-spectrometry data.
 - **MYCIN (1972, Stanford):** Diagnosed bacterial blood infections and recommended exact
 antibiotic dosages; introduced Certainty Factors (CF) for reasoning under uncertainty.
-- **PROSPECTOR (1978, SRI):** Assisted geologists in locating mineral ore deposits using
+- **PROSPECTOR (1978, SRI — Stanford Research Institute):** Assisted geologists in locating mineral ore deposits using
 Bayesian probability networks; successfully discovered a multi-million-dollar molybdenum
 deposit.
-XCON / R1 (1980, DEC): Configured custom VAX computer hardware orders automatically;
+XCON / R1 (1980, DEC — Digital Equipment Corporation): Configured custom VAX (Virtual Address eXtension) computer hardware orders automatically;
 first massive commercial financial success saving tens of millions of dollars per year.
 
 ### 1.2 Fundamental (Basic) Concepts of Expert Systems
@@ -348,7 +348,7 @@ Access
 Read + Write (add, edit, delete rules) Read-Only (rules are queried, not altered)
 Key Active
 Subsystems
-KA Subsystem, KB Editor, Refining
+KA Subsystem, KB (Knowledge Base) Editor, Refining
 Module
 User Interface, Inference Engine,
 Blackboard, Justifier
@@ -395,12 +395,12 @@ responsibly, and provides usability feedback.
 ### 4. System Builder / Programmer:
 
 - **Who:** Software developer responsible for coding custom user interfaces, integrating the ES
-with corporate SQL databases or IoT sensors, and deploying the system securely.
+with corporate SQL (Structured Query Language) databases or IoT (Internet of Things) sensors, and deploying the system securely.
 
 ### 5. Tool Builder & Project Manager / Support Staff:
 
-- **Tool Builder:** Develops reusable Expert System Shells (e.g., CLIPS, Jess, Drools) containing
-a pre-built inference engine and UI so Knowledge Engineers do not code from scratch.
+- **Tool Builder:** Develops reusable Expert System Shells (e.g., CLIPS — C Language Integrated Production System, Jess, Drools) containing
+a pre-built inference engine and UI (User Interface) so Knowledge Engineers do not code from scratch.
 Project Manager / Clerical Staff: Secures budget, schedules expert time, manages
 organizational change, and handles documentation and user training.
 Domain Expert
@@ -435,7 +435,7 @@ Builder
 Builds ES shells, UI screens, database &
 sensor integrations
 Software engineering, AI languages,
-UX design
+UX (User Experience) design
 
 Human Role Primary Responsibility Key Skills Needed
 Manager /

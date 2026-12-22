@@ -4,13 +4,13 @@
 ---
 
 ## 1. MS PowerPoint Features, Interface & Creating Slides
-- **MS PowerPoint** is a presentation graphics suite (`.pptx`) used to create structured visual slide decks for academic seminars, classroom lectures, project vivas, and executive pitches.
+- **MS PowerPoint** is a presentation graphics suite (`.pptx` — Microsoft PowerPoint XML presentation format) used to create structured visual slide decks for academic seminars, classroom lectures, project vivas, and executive pitches.
 - **Ribbon Menus & Toolbars:**
-  - **File, Home** (`New Slide: Ctrl+M`, Layout, Font), **Insert** (`Picture`, `Text Box`, `WordArt`, `Video/Audio`, `Shapes`, `Action`), **Design** (Themes, Slide Size `16:9` widescreen), **Transitions** (slide-to-slide effects), **Animations** (per-object motion), **Slide Show**, **Review**, **View** (`Slide Master`, `Slide Sorter`).
+  - **File, Home** (`New Slide: Ctrl+M`, Layout, Font), **Insert** (`Picture`, `Text Box`, `WordArt`, `Video/Audio`, `Shapes`, `Action`), **Design** (Themes, Slide Size `16:9` [16-to-9 widescreen aspect ratio]), **Transitions** (slide-to-slide effects), **Animations** (per-object motion), **Slide Show**, **Review**, **View** (`Slide Master`, `Slide Sorter`).
 - **Creating, Editing & Designing Slides:**
   1. Choose clean **Slide Layouts** (*Title Slide*, *Title & Content*, *Two Content*, *Comparison*) rather than placing unaligned raw text.
   2. Follow the **6×6 Presentation Rule:** Maximum ~6 bullets per slide and ~6 words per bullet for effortless audience reading.
-  3. **Insert Tools:** Insert **Pictures** (local/stock PNG/JPG), **New Slides (`Ctrl+M` / Reuse Slides)**, **Text Boxes** & **WordArt**, plus **Shapes & SmartArt** diagrams.
+  3. **Insert Tools:** Insert **Pictures** (local/stock **PNG [Portable Network Graphics]**/**JPG [Joint Photographic Experts Group]**), **New Slides (`Ctrl+M` / Reuse Slides)**, **Text Boxes** & **WordArt**, plus **Shapes & SmartArt** diagrams.
 
 ---
 
@@ -54,7 +54,7 @@
 3. **Object Animations (`Animations` Tab):**
    - Controls how *individual items* (bullets, diagrams, images) move on a slide in 4 categories: **Entrance** (Appear/Fly In), **Emphasis** (Pulse/Grow), **Exit** (Fade Out), and **Motion Paths** — sequenced via the **Animation Pane** (*On Click*, *With Previous*, *After Previous*).
 4. **Action Buttons (`Insert → Shapes → Action Buttons`):**
-   - Interactive navigation buttons (*Home, Back, Next, Play Sound, Custom Link*) that trigger jumps to another slide, external URL, or program execution during **Slide Show (`F5` from start / `Shift + F5` from current slide)**.
+   - Interactive navigation buttons (*Home, Back, Next, Play Sound, Custom Link*) that trigger jumps to another slide, external **URL (Uniform Resource Locator / web address)**, or program execution during **Slide Show (`F5` from start / `Shift + F5` from current slide)**.
 
 ---
 
@@ -65,7 +65,7 @@
 | **Normal View** | Default creation workspace (left thumbnail pane + center canvas + bottom speaker notes) |
 | **Slide Sorter View** | Miniature grid view for rapid **drag-and-drop slide reordering**, deleting duplicates, and setting bulk timings |
 | **Reading View** | Full-window preview inside the PowerPoint taskbar window (great for checking animations without dual monitors) |
-| **Slide Show View (`F5`)** | Full-screen projector delivery mode (`Esc` exits; `B`/`W` blanks screen to Black/White during Q&A) |
+| **Slide Show View (`F5`)** | Full-screen projector delivery mode (`Esc` exits; `B`/`W` blanks screen to Black/White during **Q&A [Questions and Answers]**) |
 | **Notes Page View** | Shows 1 slide in the top half and detailed formatted **Speaker Notes** underneath |
 
 ### Printing Presentations (`Ctrl + P` Options)
@@ -82,7 +82,7 @@
 | :--- | :--- | :--- |
 | **Microsoft Copilot in PowerPoint** | Type *"Create a 10-slide presentation from `ProjectReport.docx`"* inside PowerPoint | Generates structured slides, speaker notes, custom themes, and layouts straight from Word files in seconds |
 | **Canva Magic Design** | Enter a short topic prompt (`"Quantum Computing Seminar"`) inside Canva Presentations | Auto-generates multiple designer color/font decks with matched stock photography, exportable directly as **`.pptx`** |
-| **PowerPoint Speaker Coach** (`Slide Show → Rehearse with Coach`) | Listens live via microphone while you practice your presentation | Detects filler words (*"um", "like"*), speaking speed (WPM), monotone pitch, and warns if you are simply **reading text straight off slides** |
+| **PowerPoint Speaker Coach** (`Slide Show → Rehearse with Coach`) | Listens live via microphone while you practice your presentation | Detects filler words (*"um", "like"*), speaking speed (**WPM** — Words Per Minute), monotone pitch, and warns if you are simply **reading text straight off slides** |
 
 ---
 

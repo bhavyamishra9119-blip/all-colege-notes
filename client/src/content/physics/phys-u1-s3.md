@@ -16,7 +16,7 @@ $$\mu = \tan(i_p)$$
 ---
 
 ### 3. Malus's Law
-When plane-polarized light of intensity $I_0$ passes through an analyzer oriented at angle $\theta$ relative to the transmission axis of the polarizer:
+When plane-polarized light of intensity $I_0$ passes through an analyzer oriented at angle $\theta$ relative to the transmission axis of the polarizer, the transmitted intensity $I$ is:
 $$I = I_0 \cos^2\theta$$
 - When $\theta = 0^\circ$ (parallel axes): $I = I_0$ (maximum transmission).
 - When $\theta = 90^\circ$ (crossed nicols): $I = 0$ (complete extinction).
@@ -24,7 +24,7 @@ $$I = I_0 \cos^2\theta$$
 ---
 
 ### 4. Birefringence & Retardation Plates
-In anisotropic crystals (e.g. Calcite $\text{CaCO}_3$, Quartz), an incident ray splits into an **Ordinary Ray (O-ray)** obeying Snell's Law and an **Extraordinary Ray (E-ray)** with direction-dependent velocity.
+In anisotropic crystals (e.g. Calcite $\text{CaCO}_3$, Quartz), an incident ray splits into an **Ordinary Ray (O-ray)** obeying Snell's Law and an **Extraordinary Ray (E-ray)** with direction-dependent velocity. Here $\mu_o$ and $\mu_e$ are the crystal's refractive indices for the O-ray and E-ray, respectively, and $t$ is the plate thickness:
 - **Quarter-Wave Plate (QWP):** Introduces path difference $\lambda/4$ (phase shift $\pi/2$):
   $$t = \frac{\lambda}{4(\mu_o - \mu_e)}$$
 - **Half-Wave Plate (HWP):** Introduces path difference $\lambda/2$ (phase shift $\pi$):

@@ -30,7 +30,7 @@ inline-block
 No (flows
 inline)
 Yes Yes (all 4 sides) Yes
-- **display:** none N/A (removed) N/A N/A No (collapsed)
+- **display:** none N/A (Not Applicable — removed) N/A N/A No (collapsed)
 - **visibility:** 
 hidden
 Retains
@@ -110,7 +110,7 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
 for both absolute children.
 
-- **2. Screen Coordinates of Box A:** x = 50 + 30 = 80px, y = 100 + 20 = 120px.
+- **2. Screen Coordinates of Box A:** x = 50 + 30 = 80px, y = 100 + 20 = 120px (where x is horizontal distance from left and y is vertical distance from top).
 
 
 - **3. Screen Coordinates of Box B:** x = 50 + 40 = 90px, y = 100 + 25 = 125px.

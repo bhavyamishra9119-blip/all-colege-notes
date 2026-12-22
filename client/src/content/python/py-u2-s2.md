@@ -10,11 +10,13 @@ Python supports 4 primary argument configurations:
 
 ### 2. The LEGB Name Resolution Protocol
 
-When an unqualified variable is referenced inside a function, Python searches 4 concentric namespaces in strict order:
+When an unqualified variable is referenced inside a function, Python searches 4 concentric namespaces in strict **LEGB (Local, Enclosing, Global, Built-in)** order:
 1. **L (Local):** Names assigned inside the currently executing function.
 2. **E (Enclosing):** Names in local scopes of enclosing functions from inner to outer (closures).
 3. **G (Global):** Names assigned at the top-level of the current module file.
 4. **B (Built-in):** Pre-assigned built-ins in `builtins` module (`open`, `len`, `range`, `print`).
+
+In Python's `datetime` formatting (`strftime` = format date/time to string; `strptime` = parse string to date/time), `%d` = 2-digit day, `%m` = 2-digit month, `%B` = full month name, `%Y` = 4-digit year, `%H` = 24-hour hour, `%M` = minute, and `%S` = second:
 
 ```python
 # Date and Time Formatting Operations

@@ -77,7 +77,7 @@ rounds with summarized feedback until consensus emerges.
 
 ### 5. Document Analysis & Questionnaires:
 
-Mining textbooks, SOP manuals, fault logs, and regulatory checklists to collect explicit factual
+Mining textbooks, SOP (Standard Operating Procedure) manuals, fault logs, and regulatory checklists to collect explicit factual
 knowledge before interviewing experts.
 B. Semi-Automated Methods (Computer-Assisted Acquisition)
 
@@ -96,7 +96,7 @@ C. Automated Methods (Machine-Led Discovery)
 
 ### 1. Rule Induction (Decision-Tree Algorithms):
 
-Algorithms such as ID3, C4.5, and CART analyze large historical tables of labeled input-output
+Algorithms such as ID3 (Iterative Dichotomiser 3), C4.5, and CART (Classification and Regression Trees) analyze large historical tables of labeled input-output
 examples and automatically induce compact, optimal IF–THEN decision rules (minimizing
 human interviewing time!).
 
@@ -179,7 +179,7 @@ separated KB) vs. conventional code
 (algorithmic, mixed).
 - **Structure of ES 2 Environments:** Development vs.
 Consultation
-- **7 Modules:** KA, KB, IE, Blackboard, UI,
+- **7 Modules:** KA, KB, IE (Inference Engine), Blackboard, UI,
 Justifier, Refiner
 Clearly show who uses each environment:
 KE/Expert in Development; End User in

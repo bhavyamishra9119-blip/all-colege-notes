@@ -1,6 +1,6 @@
 ### 1. Physical Meaning of Wave Function $\psi$
 
-The wave function $\psi(\vec{r},t)$ is a complex probability amplitude. Max Born formulated its statistical interpretation:
+The wave function $\psi(\vec{r},t)$ (a function of 3D position vector $\vec{r}$ and time $t$) is a complex probability amplitude. Max Born formulated its statistical interpretation for the probability density $P(\vec{r},t)$ inside an infinitesimal volume element $dV$ (where $\psi^*$ is the complex conjugate of $\psi$):
 $$P(\vec{r},t) dV = |\psi(\vec{r},t)|^2 dV = \psi^* \psi \, dV$$
 
 #### Well-Behaved Wave Function Conditions:
@@ -13,6 +13,8 @@ $$P(\vec{r},t) dV = |\psi(\vec{r},t)|^2 dV = \psi^* \psi \, dV$$
 ---
 
 ### 2. Quantum Operators & Expectation Values
+
+Here a caret ($\hat{\ }$) denotes a quantum operator, angle brackets ($\langle \ \rangle$) denote an expectation (mean) value, $i = \sqrt{-1}$ is the imaginary unit, $\nabla^2$ is the Laplacian operator, and $V$ is the potential energy:
 
 | Observable | Quantum Operator | Expectation Value Formula |
 | :--- | :--- | :--- |

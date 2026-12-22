@@ -4,8 +4,8 @@
 ---
 
 ## 1. Understanding Heap Memory (Stack vs Heap)
-- **Stack Memory:** Fixed size decided at compile time, managed automatically on function entry/exit (LIFO).
-- **Heap Memory:** Dynamic pool managed explicitly at **runtime** via `<stdlib.h>`. Used when sizes depend on user input (`n`) or when data must outlive the creating function.
+- **Stack Memory:** Fixed size decided at compile time, managed automatically on function entry/exit (LIFO — Last-In, First-Out).
+- **Heap Memory:** Dynamic pool managed explicitly at **runtime** via `<stdlib.h>` (Standard Library header). Used when sizes depend on user input (`n`) or when data must outlive the creating function.
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 C RUNTIME MEMORY SEGMENTS (STACK VS HEAP)</div>
@@ -29,7 +29,7 @@
 | **`malloc()`** | `(int *)malloc(n * sizeof(int))` | **Garbage** | `NULL` | Allocates single contiguous raw block of `size` bytes. |
 | **`calloc()`** | `(int *)calloc(n, sizeof(int))` | **Zero (`0`)** | `NULL` | Allocates `n` elements of equal size and zeros all bits. |
 | **`realloc()`** | `(int *)realloc(ptr, newBytes)` | Preserves old bytes; new bytes uninitialized | `NULL` *(old block stays intact)* | Grows or shrinks an existing heap block. |
-| **`free()`** | `free(ptr); ptr = NULL;` | N/A | N/A | Releases heap block back to OS to prevent leaks. |
+| **`free()`** | `free(ptr); ptr = NULL;` | N/A | N/A | Releases heap block back to the OS (Operating System) to prevent leaks. |
 
 ---
 

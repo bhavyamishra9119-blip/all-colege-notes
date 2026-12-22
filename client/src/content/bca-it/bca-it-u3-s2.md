@@ -3,15 +3,15 @@
 
 ---
 
-## 1. MIME (`Multipurpose Internet Mail Extensions`)
-- **Why MIME Was Needed:** Original 1982 **SMTP (`RFC 821`)** could only transmit plain **7-bit ASCII English text**—it could NOT carry Hindi/Unicode text, `.pdf` files, `.png` images, `.mp3` audio, or `.zip` attachments!
+## 1. MIME
+- **Why MIME Was Needed:** Original 1982 **SMTP (`RFC 821` — Request for Comments 821 standard)** could only transmit plain **7-bit ASCII (American Standard Code for Information Interchange) English text**—it could NOT carry Hindi/Unicode text, `.pdf` files, `.png` images, `.mp3` audio, or `.zip` attachments!
 - **How MIME Solves It:** Adds standard **MIME Headers** (`MIME-Version: 1.0`, `Content-Type: type/subtype`, `Content-Transfer-Encoding: base64`) that safely encode binary attachments into ASCII text at the sender and decode back at the receiver.
 
 | MIME Type (`type/subtype`) | Data / File Format Represented | Typical Example |
 | :--- | :--- | :--- |
-| **`text/plain`** & **`text/html`** | Plain text notes / Formatted Web or HTML emails | `.txt`, `.html` |
+| **`text/plain`** & **`text/html`** | Plain text notes / Formatted Web or HTML (Hypertext Markup Language) emails | `.txt`, `.html` |
 | **`image/jpeg`** & **`image/png`** | Compressed photos & lossless graphics/diagrams | `.jpg`, `.png` |
-| **`application/pdf`** & **`application/json`** | Printable documents & REST API data payloads | `.pdf`, `.json` |
+| **`application/pdf`** & **`application/json`** | Printable documents & REST (Representational State Transfer) API (Application Programming Interface) data payloads | `.pdf`, `.json` |
 | **`audio/mpeg`** & **`video/mp4`** | Audio streams & compressed MP4 video files | `.mp3`, `.mp4` |
 | **`multipart/mixed`** | Email combining readable text body + file attachments | Email with attached Assignment PDF |
 
@@ -19,11 +19,11 @@
 
 ## 2. E-Mail Transfer Protocols: `SMTP` vs. `POP3` vs. `IMAP`
 
-| Protocol | Port (Plain / TLS) | Direction & Primary Behavior |
+| Protocol | Port (Plain / TLS — Transport Layer Security) | Direction & Primary Behavior |
 | :--- | :--- | :--- |
-| **SMTP** (*Simple Mail Transfer Protocol*) | `25` / **`587`** | **Push Protocol** — sends outgoing mail (`MUA → MTA` and `MTA → MTA`) |
-| **POP3** (*Post Office Protocol v3*) | `110` / `995` | **Download & Often Delete** — pulls Inbox to **1 local PC** (bad for multi-device sync!) |
-| **IMAP** (*Internet Message Access Protocol*) | `143` / **`993`** | **Server-Synced Read** — keeps folders, Read/Unread flags synced across **Laptop + Phone + Web** |
+| **SMTP** | `25` / **`587`** | **Push Protocol** — sends outgoing mail (`MUA → MTA` and `MTA → MTA`) |
+| **POP3** | `110` / `995` | **Download & Often Delete** — pulls Inbox to **1 local PC** (Personal Computer — bad for multi-device sync!) |
+| **IMAP** | `143` / **`993`** | **Server-Synced Read** — keeps folders, Read/Unread flags synced across **Laptop + Phone + Web** |
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 SMTP PUSH + POP3/IMAP RETRIEVAL &amp; COMMUNITIES (NEWSGROUPS • LISTS • CHAT)</div>
@@ -58,15 +58,15 @@
 
 | Communication Channel | Delivery Timing | How Users Participate & Key Distinction |
 | :--- | :--- | :--- |
-| **Newsgroups (Usenet)** | Asynchronous | Public hierarchical topic bulletin boards (`comp.lang.c`) accessed via **NNTP** newsreaders — nothing floods personal email Inbox! |
+| **Newsgroups (Usenet)** | Asynchronous | Public hierarchical topic bulletin boards (`comp.lang.c`) accessed via **NNTP** (Network News Transfer Protocol) newsreaders — nothing floods personal email Inbox! |
 | **Mailing Lists** (`LISTSERV` / Google Groups) | Asynchronous | Send 1 email to the list reflector address (`bca-notices@college.edu`) and the server broadcasts copies straight to every **subscribed member's Inbox** |
-| **Chat Rooms** (`IRC`, Slack, Discord) | **Synchronous (Real-Time)** | Multiple users type live in shared channels with instant millisecond visibility — requires participants online simultaneously |
+| **Chat Rooms** (`IRC` [Internet Relay Chat], Slack, Discord) | **Synchronous (Real-Time)** | Multiple users type live in shared channels with instant millisecond visibility — requires participants online simultaneously |
 
 ### Secure E-Mails (Four Protective Layers)
-1. **Transport Encryption (`STARTTLS`):** Encrypts the network hop between mail servers so ISPs/Wi-Fi sniffers cannot read in-transit messages.
-2. **End-to-End Encryption (`PGP` / `S/MIME`):** Encrypts body & attachments with the **recipient's Public Key** so even the mail provider itself cannot read them!
-3. **Anti-Spoofing DNS Auth (`SPF` + `DKIM` + `DMARC`):** Verifies the sending server IP is authorized (`SPF`) and cryptographically signs headers (`DKIM`) to block fake CEO/bank spoofing.
-4. **Access Hardening:** Phishing link caution, attachment sandboxing, and hardware/TOTP **2FA**.
+1. **Transport Encryption (`STARTTLS` — Start Transport Layer Security):** Encrypts the network hop between mail servers so ISPs (Internet Service Providers)/Wi-Fi sniffers cannot read in-transit messages.
+2. **End-to-End Encryption (`PGP` [Pretty Good Privacy] / `S/MIME` [Secure/MIME]):** Encrypts body & attachments with the **recipient's Public Key** so even the mail provider itself cannot read them!
+3. **Anti-Spoofing DNS Auth (`SPF` [Sender Policy Framework] + `DKIM` [DomainKeys Identified Mail] + `DMARC` [Domain-based Message Authentication, Reporting, and Conformance]):** Verifies the sending server IP (Internet Protocol) address is authorized (`SPF`) and cryptographically signs headers (`DKIM`) to block fake CEO/bank spoofing.
+4. **Access Hardening:** Phishing link caution, attachment sandboxing, and hardware/TOTP (Time-based One-Time Password) **2FA**.
 
 ---
 
@@ -98,6 +98,6 @@ A technical community wants to choose between a **Newsgroup**, a **Mailing List*
 (b) Contrast **`STARTTLS` transport encryption** vs **`PGP` / `S/MIME` end-to-end encryption** for confidential whistleblowing emails.
 
 **Step-by-Step Solution:**
-1. **Why MIME Base64 Expands ~33%:** Raw PDFs contain 8-bit binary bytes (`0x00–0xFF`) that break 7-bit ASCII SMTP servers. Base64 converts every **3 binary bytes (24 bits)** into **4 printable ASCII characters** ($4/3 = 1.333\times \implies +33\%$ overhead).
+1. **Why MIME Base64 Expands ~33%:** Raw PDFs contain 8-bit binary bytes (`0x00–0xFF` in hexadecimal) that break 7-bit ASCII SMTP servers. Base64 converts every **3 binary bytes (24 bits)** into **4 printable ASCII characters** ($4/3 = 1.333\times \implies +33\%$ overhead).
 2. **`STARTTLS` vs. `PGP` End-to-End:** `STARTTLS` only scrambles the wire between servers (meaning Gmail/Outlook servers still decrypt and hold readable copies on disk). **`PGP` / `S/MIME`** encrypts the message on the sender's device using the recipient's **Public Key**—only the recipient's **Private Key** can ever decrypt it!
 </example>

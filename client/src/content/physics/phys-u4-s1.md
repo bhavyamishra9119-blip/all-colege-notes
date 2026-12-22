@@ -8,6 +8,8 @@ $$\text{Crystal Structure} = \text{Space Lattice} + \text{Basis}$$
 
 ### 2. The 7 Crystal Systems
 
+Here $a, b, c$ are the unit cell axial (edge) lengths, $\alpha, \beta, \gamma$ are the interaxial angles, and the Bravais lattice centering symbols denote **P** (Primitive), **I** (Body-Centered), **F** (Face-Centered), and **C** (Base/End-Centered):
+
 | Crystal System | Axial Lengths | Interaxial Angles | Bravais Lattices Count |
 | :--- | :--- | :--- | :---: |
 | **Cubic** | $a = b = c$ | $\alpha = \beta = \gamma = 90^\circ$ | 3 (P, I, F) |
@@ -52,7 +54,7 @@ A hexagonal crystal has lattice parameters $a = b = 3.2\text{ \AA}$, $c = 5.2\te
 
 <example level="hard" title="Hard: Lattice + Basis Decomposition of the NaCl Structure">
 **Question:**
-Sodium chloride ($\text{NaCl}$) crystallizes in a cubic structure with lattice parameter $a = 5.64\text{ \AA}$, formed by an FCC space lattice (4 lattice points per unit cell) combined with a two-ion basis: $\text{Na}^+$ at $(0, 0, 0)$ and $\text{Cl}^-$ at $\left(\frac{1}{2}, 0, 0\right)$. Determine:
+Sodium chloride ($\text{NaCl}$) crystallizes in a cubic structure with lattice parameter $a = 5.64\text{ \AA}$, formed by a Face-Centered Cubic (FCC) space lattice (4 lattice points per unit cell) combined with a two-ion basis: $\text{Na}^+$ at $(0, 0, 0)$ and $\text{Cl}^-$ at $\left(\frac{1}{2}, 0, 0\right)$. Determine:
 (a) the total number of $\text{NaCl}$ formula units and total ions per unit cell, and
 (b) the nearest-neighbor distance between a $\text{Na}^+$ ion and a $\text{Cl}^-$ ion.
 

@@ -45,7 +45,7 @@ Columns using CSS, Displaying, Positioning and floating an element, List Styles,
 
 - **Definition:** Cascading Style Sheets (CSS) is a declarative style sheet language developed by
 the W3C (World Wide Web Consortium) to control the visual presentation, layout, typography,
-colors, and formatting of markup documents such as HTML.
+colors, and formatting of markup documents such as HTML (HyperText Markup Language).
 - **Separation of Concerns:** HTML defines the semantic structure and content (headings,
 paragraphs, tables, lists), whereas CSS defines the visual appearance (colors, fonts, spacing,
 positioning).
@@ -87,7 +87,7 @@ separated by semicolons (;).
 - **Declaration:** A single property: value; pair separated by a colon (:).
 - **CSS Comments:** Enclosed between /* and */; ignored by browsers and valid across single or
 multiple lines.
-- **h1 { color:** navy ; font-size : 24px ; }
+- **h1 { color:** navy ; font-size : 24px (pixels) ; }
 Selector Property Value Declaration 2 (Property : Value;) Terminator (;)
 Declaration Block { ... }
 - **Figure 1.2:** Syntax Anatomy of a Standard CSS Rule-Set.
@@ -95,7 +95,7 @@ Declaration Block { ... }
 ### 1.4 Fundamental CSS Selectors & Specificity Weights
 
 - **Specificity Rule:** Every selector carries a 4-tuple specificity weight written as (a, b, c, d), where a
-= Inline style, b = ID selectors, c = Class/Pseudo-class/Attribute selectors, and d =
+= Inline style, b = ID (Identifier) selectors, c = Class/Pseudo-class/Attribute selectors, and d =
 Element/Pseudo-element selectors.
 - **Comparison Rule:** Compare left to right (a first, then b, then c, then d). A higher number in an
 earlier column always wins regardless of lower columns.

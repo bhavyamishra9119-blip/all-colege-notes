@@ -6,10 +6,10 @@
 ## 1. Fundamentals of Pointers & Pointer Arithmetic
 - **Definition:** A **pointer** is a variable that stores the **memory address** of another variable of a compatible data type (`int *ptr = &x;`).
 - **Operators:**
-  - **`&` (Address-of):** Fetches the RAM address of a variable.
+  - **`&` (Address-of):** Fetches the RAM (Random Access Memory) address of a variable.
   - **`*` (Dereference / Indirection):** Reads or writes the value located at the pointer's stored address.
 - **Pointer Size:** Always $4$ bytes (32-bit) or $8$ bytes (64-bit) regardless of base type.
-- **Pointer Arithmetic:** Scales automatically by $\text{sizeof}(\text{data\_type})$ bytes:
+- **Pointer Arithmetic:** Scales automatically by $\text{sizeof}(\text{data\_type})$ bytes (where $p, p_1, p_2$ are pointers of the same `data_type` and $n$ is an integer element offset):
   $$\text{Address}(p + n) = \text{Address}(p) + \left(n \times \text{sizeof}(\text{data\_type})\right)$$
   $$\text{Element Distance} = \frac{\text{Address}(p_2) - \text{Address}(p_1)}{\text{sizeof}(\text{data\_type})}$$
   *(Valid: `p++`, `p--`, `p + n`, `p - n`, `p2 - p1`, `<, ==`. Illegal: `p1 + p2`, `p * 2`, `p / 2`.)*
@@ -50,8 +50,8 @@
 | **3. Wild Pointer** | **Uninitialized** pointer with garbage address. | `int *p;` | Dangerous crash risk; initialize to `NULL`. |
 | **4. Dangling Pointer** | Points to freed or out-of-scope memory. | `free(p);` *(without `p=NULL`)* | Set `p = NULL;` right after `free(p);`. |
 | **5. Function Pointer** | Stores entry code address of a function. | `int (*fp)(int,int) = add;` | Invoked via `fp(3, 4)` for callbacks. |
-| **6. Near Pointer** | 16-bit offset within $64\text{ KB}$ DOS segment. | `char near *p;` | Legacy 16-bit ($2$ bytes). |
-| **7. Far Pointer** | 32-bit unnormalized `Seg:Off` across $1\text{ MB}$. | `char far *p;` | Legacy 16-bit ($4$ bytes); `==` can fail. |
+| **6. Near Pointer** | 16-bit offset within $64\text{ KB}$ (Kilobytes) DOS (Disk Operating System) segment. | `char near *p;` | Legacy 16-bit ($2$ bytes). |
+| **7. Far Pointer** | 32-bit unnormalized `Seg:Off` (Segment:Offset) across $1\text{ MB}$ (Megabyte). | `char far *p;` | Legacy 16-bit ($4$ bytes); `==` can fail. |
 | **8. Huge Pointer** | 32-bit normalized `Seg:Off` across $1\text{ MB}$. | `char huge *p;` | Legacy 16-bit ($4$ bytes); safe arithmetic &amp; `==`. |
 
 ---
@@ -63,8 +63,8 @@
 - **Functions Returning Pointers:** Never return `&local_auto_var`; return pointers only to `static`, global (`extern`), caller-passed, or heap-allocated memory.
 - **Pointers & Storage Classes:**
   - **`auto`**: Stack memory — pointer becomes dangling after block exits.
-  - **`register`**: CPU register — `&regVar` is a **compile error** (no RAM address).
-  - **`static` / `extern`**: Data/BSS segment — pointer stays **valid** for the entire program lifetime.
+  - **`register`**: CPU (Central Processing Unit) register — `&regVar` is a **compile error** (no RAM address).
+  - **`static` / `extern`**: Data/BSS (Block Started by Symbol — uninitialized globals/statics) segment — pointer stays **valid** for the entire program lifetime.
 
 ---
 

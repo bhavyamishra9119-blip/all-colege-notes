@@ -1,6 +1,6 @@
 ### 1. Searching Algorithms Comparison
 - **Linear Search:** Scans sequentially from index 0 to n-1. Best: O(1), Worst: O(n), Space: O(1). Works on unsorted collections.
-- **Binary Search:** Divide-and-conquer on **sorted** arrays. Computes mid = low + (high - low)/2. Best: O(1), Average/Worst: O(log n), Space: O(1) iterative, O(log n) recursive.
+- **Binary Search:** Divide-and-conquer on **sorted** arrays. Computes middle index mid = low + (high - low)/2 between current lower bound `low` and upper bound `high`. Best: O(1), Average/Worst: O(log n), Space: O(1) iterative, O(log n) recursive.
 
 ### 2. Comprehensive Sorting Algorithm Master Matrix
 
@@ -12,7 +12,7 @@
 | **Merge Sort** | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes | Divide & Conquer; out-of-place |
 | **Quick Sort** | O(n log n) | O(n log n) | O(n²) [skewed] | O(log n) | No | Partitioning; in-place |
 | **Heap Sort** | O(n log n) | O(n log n) | O(n log n) | O(1) | No | Complete binary heap; in-place |
-| **Radix Sort** | O(d(n + k)) | O(d(n + k)) | O(d(n + k)) | O(n + k) | Yes | Non-comparative digit buckets |
+| **Radix Sort** | O(d(n + k)) | O(d(n + k)) | O(d(n + k)) | O(n + k) | Yes | Non-comparative digit buckets (d = digits per key, k = radix/base) |
 
 ---
 

@@ -42,8 +42,8 @@ HTTP/1.0 (1996): Non-persistent TCP connection (1 connection per resource — sl
 HTTP/1.1 (1997): Persistent connections (Keep-Alive), Host header (virtual hosting),
 chunked transfers, caching controls.
 HTTP/2 (2015): Binary framing, multiplexing (multiple requests simultaneously over one TCP
-connection), HPACK header compression.
-HTTP/3 (2022): Replaces TCP with QUIC over UDP, eliminating TCP head-of-line blocking
+connection), HPACK (HTTP/2 Header Compression) header compression.
+HTTP/3 (2022): Replaces TCP with QUIC (Quick UDP Internet Connections) over UDP, eliminating TCP head-of-line blocking
 and delivering faster mobile handshakes.
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
@@ -135,7 +135,7 @@ WebSockets, Server-Sent Events).
 convocation, live lecture, sports match), encodes it into compressed packets, distributes via a
 CDN (Content Delivery Network), and streams to viewers in real time.
 
-### 2. On-Demand Webcasting (Pre-Recorded / VoD & Podcasting): Media files are recorded,
+### 2. On-Demand Webcasting (Pre-Recorded / VoD (Video on Demand) & Podcasting): Media files are recorded,
 
 encoded, and stored on streaming servers so users can play, pause, and rewind at their
 convenience (e.g., NPTEL lecture archives, podcasts).
@@ -145,13 +145,13 @@ viewer (simple and universally supported over standard HTTP/HLS/DASH, though ser
 bandwidth scales linearly with audience size—mitigated using CDNs).
 - **IP Multicast Streaming:** Server transmits a single stream that network routers replicate only at
 branching points for subscribed receivers (saves massive backbone bandwidth; common inside
-enterprise/campus IPTV networks).
+enterprise/campus IPTV (Internet Protocol Television) networks).
 RSS / Atom Web Feeds (Really Simple Syndication): Standardized XML files published by
 news sites and blogs; feed aggregators automatically poll and pull updated headlines/podcasts
 to subscribers.
 - **Streaming Protocols:** Modern adaptive webcasts use HLS (HTTP Live Streaming) and
-MPEG-DASH (breaking video into small HTTP chunks that adapt quality dynamically to user
-bandwidth), alongside RTMP (live ingest) and WebRTC (ultra-low-latency interactive video).
+MPEG-DASH (Moving Picture Experts Group Dynamic Adaptive Streaming over HTTP — breaking video into small HTTP chunks that adapt quality dynamically to user
+bandwidth), alongside RTMP (Real-Time Messaging Protocol — live ingest) and WebRTC (Web Real-Time Communication — ultra-low-latency interactive video).
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 ---
@@ -243,9 +243,9 @@ A university plans to broadcast a live convocation to $15,000$ concurrent viewer
 1. **HTTP Version Performance:**
    - **HTTP/1.1** suffers from application-layer head-of-line (HoL) blocking per TCP socket.
    - **HTTP/2** multiplexes streams over one TCP connection, but a single lost TCP packet still stalls *all* streams (TCP HoL blocking).
-   - **HTTP/3** runs over **QUIC (UDP)** with independent streams and faster 0-RTT/1-RTT handshakes, so packet loss in one stream does not block others.
+   - **HTTP/3** runs over **QUIC (UDP)** with independent streams and faster 0-RTT (Zero Round-Trip Time)/1-RTT (One Round-Trip Time) handshakes, so packet loss in one stream does not block others.
 2. **Web-Casting Architecture:**
-   - **Video Stream (Adaptive Pull over CDN):** Live camera → H.264 encoder → RTMP ingest → Media Server segments video into **HLS / MPEG-DASH** chunks cached on CDN edge nodes. Viewers pull adaptive bitrate chunks via **Unicast HTTP/HTTPS** because public Internet routers generally block **IP Multicast**.
+   - **Video Stream (Adaptive Pull over CDN):** Live camera → H.264 (Advanced Video Coding) encoder → RTMP ingest → Media Server segments video into **HLS / MPEG-DASH** chunks cached on CDN edge nodes. Viewers pull adaptive bitrate chunks via **Unicast HTTP/HTTPS** because public Internet routers generally block **IP Multicast**.
    - **Live Alerts/Chat (Push):** Use **WebSockets** or **Server-Sent Events (SSE)** so the server pushes breaking announcements instantly without page reloads.
 
 <div class="example-answer-box">

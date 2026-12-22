@@ -7,7 +7,7 @@ Recursion occurs when a function invokes itself directly or indirectly. The runt
 Omission of a valid **base case** causes unbounded recursive expansion, exhausting available stack memory and triggering a runtime **Stack Overflow**.
 
 ### 2. Tower of Hanoi
-Problem Statement: Move n disks from Source Peg S to Destination Peg D using Auxiliary Peg A, subject to:
+Problem Statement: Move n (total count of) disks from Source Peg S to Destination Peg D using Auxiliary Peg A, subject to:
 1. Only one disk can be moved at a time.
 2. A larger disk may never be placed on top of a smaller disk.
 
@@ -27,10 +27,11 @@ void towerOfHanoi(int n, char S, char A, char D) {
 ```
 
 #### Recurrence Relation & Solution:
+Let T(n) denote the total number of moves required for n disks:
 T(n) = 2·T(n-1) + 1 with T(1) = 1
-Using repeated backward substitution:
+Using repeated backward substitution (where Σ denotes summation over step index i from 0 to n - 1):
 T(n) = 2¹·T(n-1) + 1 = 2²·T(n-2) + 2 + 1 = ... = Σ_{i=0}^{n-1} 2ⁱ = 2ⁿ - 1
-Total moves required: 2ⁿ - 1. Time complexity is strictly Θ(2ⁿ).
+Total moves required: 2ⁿ - 1. Time complexity is strictly Θ(2ⁿ) (where Θ denotes Big-Theta, an asymptotically tight bound).
 
 ---
 

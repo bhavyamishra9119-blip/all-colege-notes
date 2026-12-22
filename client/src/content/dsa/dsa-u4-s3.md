@@ -1,4 +1,5 @@
 ### 1. Graph Representations: Matrix vs List
+For a graph with V vertices and E edges — where (u, v) is an edge between vertices u and v, degree(u) is the number of edges incident to vertex u, O(...) is Big-O (asymptotic upper bound), Θ(...) is Big-Theta (asymptotically tight bound), and ≪ means "much less than":
 
 | Feature | Adjacency Matrix | Adjacency List |
 | :--- | :--- | :--- |
@@ -9,13 +10,13 @@
 | **Best Suited For** | **Dense Graphs** (E ≈ V²) | **Sparse Graphs** (E ≪ V²) |
 
 ### 2. Breadth-First Search (BFS)
-- **Mechanism:** Level-order exploration using a **FIFO Queue** and a visited boolean array.
+- **Mechanism:** Level-order exploration using a **FIFO (First-In, First-Out) Queue** and a visited boolean array.
 - **Applications:** Shortest path in unweighted graphs, minimum spanning trees, connected components.
 - **Time Complexity:** O(V + E) with adjacency list; Space: O(V) queue.
 
 ### 3. Depth-First Search (DFS)
-- **Mechanism:** Deep path exploration using a **LIFO Stack** (or runtime recursion) and backtracking when dead ends are reached.
-- **Applications:** Cycle detection in directed/undirected graphs, Topological Sort (DAG), finding strongly connected components (Kosaraju/Tarjan).
+- **Mechanism:** Deep path exploration using a **LIFO (Last-In, First-Out) Stack** (or runtime recursion) and backtracking when dead ends are reached.
+- **Applications:** Cycle detection in directed/undirected graphs, Topological Sort on a Directed Acyclic Graph (DAG), finding strongly connected components (Kosaraju/Tarjan).
 - **Time Complexity:** O(V + E) with adjacency list; Space: O(V) call stack.
 
 ---

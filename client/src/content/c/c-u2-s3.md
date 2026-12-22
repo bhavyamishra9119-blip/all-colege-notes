@@ -40,11 +40,11 @@ before compilation.
 
 Header File Full Name / Purpose Key Functions / Macros Provided
 <stdio.h> Standard Input / Output printf(), scanf(), getchar(), putchar(),
-puts(), EOF
+puts(), EOF (End Of File constant)
 <math.h> Mathematical Functions sqrt(), pow(), fabs(), ceil(), floor(), sin(),
 cos(), log()
 <stdlib.h> Standard General Utilities abs(), exit(), rand(), srand(), atoi(),
-EXIT_SUCCESS
+EXIT_SUCCESS (standard success status macro, 0)
 <ctype.h> Character Testing &
 Conversion
 isalpha(), isdigit(), isspace(), toupper(),
@@ -55,9 +55,9 @@ strlen(), strcpy(), strcmp(), strcat()
 - **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
 
 Header File Full Name / Purpose Key Functions / Macros Provided
-<limits.h> Integer Data Type Limits INT_MAX, INT_MIN, CHAR_BIT, UINT_MAX,
-SHRT_MAX
-<float.h> Floating-Point Type Limits FLT_MAX, FLT_MIN, DBL_MAX, FLT_DIG
+<limits.h> Integer Data Type Limits INT_MAX, INT_MIN (minimum `int`), CHAR_BIT (bits per `char`), UINT_MAX (max `unsigned int`),
+SHRT_MAX (max `short`)
+<float.h> Floating-Point Type Limits FLT_MAX, FLT_MIN (max/min `float`), DBL_MAX (max `double`), FLT_DIG (decimal digits of `float` precision)
 <stdbool.h> Boolean Type Support
 (C99+)
 bool, true (1), false (0)
@@ -185,7 +185,7 @@ F
 else Block
 Next Statement
 
-> 🖼️ **Figure 4: Standard ANSI flowcharts comparing (A) Simple if, (B) if-else, and (C) if-else-if ladder**
+> 🖼️ **Figure 4: Standard ANSI (American National Standards Institute) flowcharts comparing (A) Simple if, (B) if-else, and (C) if-else-if ladder** (here `T` = True and `F` = False)
 
 control paths.
 2.4 switch Statement (Multi-Way Constant Dispatch)
@@ -286,7 +286,7 @@ int main(void) {
 <example level="medium" title="Medium: Electricity Bill Slab Calculation Using if-else-if Ladder">
 **Question:**
 Compute the electricity bill for `units = 250` using an `if-else-if` ladder:
-- First 100 units: ₹1.50/unit
+- First 100 units: ₹1.50/unit (Indian Rupees)
 - Next 100 units (101–200): ₹2.50/unit
 - Above 200 units: ₹4.00/unit
 
@@ -329,13 +329,13 @@ Units = 250, Total Bill = Rs. 600.00
 
 <example level="hard" title="Hard: Quadratic Equation Discriminant & Roots (<math.h> + if-else-if)">
 **Question:**
-Write a C program using `<math.h>` to classify and compute the roots of $ax^2 + bx + c = 0$ for `(a=1, b=-5, c=6)` and `(a=1, b=2, c=5)`.
+Write a C program using `<math.h>` to classify and compute the roots of $ax^2 + bx + c = 0$ (where $a, b, c$ are quadratic coefficients) for `(a=1, b=-5, c=6)` and `(a=1, b=2, c=5)`.
 
 **Step-by-Step Solution:**
 1. Discriminant $D = b^2 - 4ac$.
 2. Case 1 `(1, -5, 6)`: $D = (-5)^2 - 4(1)(6) = 25 - 24 = 1 > 0$ (Real & Distinct).
-   - $r_1 = \frac{5 + 1}{2} = 3.00$, $r_2 = \frac{5 - 1}{2} = 2.00$.
-3. Case 2 `(1, 2, 5)`: $D = 4 - 20 = -16 < 0$ (Complex Conjugate).
+   - Roots $r_1 = \frac{5 + 1}{2} = 3.00$, $r_2 = \frac{5 - 1}{2} = 2.00$.
+3. Case 2 `(1, 2, 5)`: $D = 4 - 20 = -16 < 0$ (Complex Conjugate, with imaginary unit $i = \sqrt{-1}$).
    - Real part $= \frac{-2}{2} = -1.00$, Imaginary part $= \frac{\sqrt{16}}{2} = 2.00$.
 
 ```c

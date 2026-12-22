@@ -229,7 +229,7 @@ int main(void) {
     return 0;
 }
 
-int shared_config = 42; // Actual definition in .data segment
+int shared_config = 42; // Actual definition in .data (initialized data) segment
 ```
 
 **Expected Output:**

@@ -100,9 +100,9 @@ completely from start to finish (re-initializing its counter every time the oute
 Total Iteration Formula (Independent Bounds):
 - **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
 
-Total Inner Body Executions (Independent Bounds): Ntotal = Nouter × Ninner   |   Triangular
-- **Pattern (1 to i):** Ntotal = n(n + 1) / 2
-- **Common Exam Applications:** Printing 2D star/number patterns, generating multiplication tables,
+Total Inner Body Executions (Independent Bounds): $N_{\text{total}} = N_{\text{outer}} \times N_{\text{inner}}$ (where $N_{\text{total}}$ = total inner executions, $N_{\text{outer}}$ = outer loop iterations, $N_{\text{inner}}$ = inner loop iterations)   |   Triangular
+- **Pattern (1 to i, for $n$ rows):** $N_{\text{total}} = \frac{n(n + 1)}{2}$
+- **Common Exam Applications:** Printing 2D (two-dimensional) star/number patterns, generating multiplication tables,
 finding all prime numbers in a range, and processing 2D grids.
 Worked Program (Right-Angled Number Triangle Pattern):
 #include <stdio.h>

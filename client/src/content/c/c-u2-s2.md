@@ -97,12 +97,12 @@ Given int a = 5, b, c;
 - **Undefined Behavior Warning:** Never modify the same variable more than once in a single
 expression without a sequence point (e.g., a++ + ++a); the C standard leaves its output
 undefined across compilers.
-Bitwise Shift Formulas (for Non-Negative Integers):
+Bitwise Shift Formulas (for Non-Negative Integers, where $x$ is the integer value and $n$ is the number of bit positions shifted):
 Left Shift (x << n): Shifts bits left by n positions, filling vacated right bits with 0. Equivalent
-to x × 2n.
+to $x \times 2^n$.
 Right Shift (x >> n): Shifts bits right by n positions, discarding rightmost bits. Equivalent to
-integer division ⌊x / 2n⌋.
-- **Worked Bitwise Numerical:** Let 8-bit integers a = 12 (000011002) and b = 10 (000010102):
+integer division $\lfloor x / 2^n \rfloor$ (where the floor operator $\lfloor \cdot \rfloor$ rounds down to the nearest integer).
+- **Worked Bitwise Numerical:** Let 8-bit integers a = 12 ($00001100_2$, base-2 binary) and b = 10 ($00001010_2$):
 
 - **1. Bitwise AND (a & b):** 00001100 & 00001010 = 000010002 = 8 (bit is 1 only if both bits are
 
@@ -111,7 +111,7 @@ integer division ⌊x / 2n⌋.
 - **2. Bitwise OR (a | b):** 00001100 | 00001010 = 000011102 = 14 (bit is 1 if either bit is 1).
 
 
-- **3. Bitwise XOR (a ^ b):** 00001100 ^ 00001010 = 000001102 = 6 (bit is 1 if bits differ).
+- **3. Bitwise XOR (Exclusive OR, a ^ b):** 00001100 ^ 00001010 = 00000110₂ = 6 (bit is 1 if bits differ).
 
 
 - **4. Bitwise NOT (~a):** Flips all bits (1's complement). For signed 2's complement integer, formula
@@ -210,7 +210,7 @@ evaluate ans = x < y && y == z || x + y == z
 ### 1.6 Type Conversion (Implicit and Explicit)
 
 - **Definition:** Type conversion is the process of converting a value from one data type to another
-so that mixed-type expressions or assignments can be evaluated consistently by the CPU.
+so that mixed-type expressions or assignments can be evaluated consistently by the CPU (Central Processing Unit).
 
 ### 1. Implicit Type Conversion (Automatic Type Promotion / Coercion):
 
@@ -222,7 +222,7 @@ Usual Arithmetic Conversion Ladder (Widening): The operand of the lower data typ
 temporarily upgraded to match the higher data type to prevent loss of data: char / short →
 int → unsigned int → long → unsigned long → long long → float → double → long
 double.
-- **Assignment Conversion (May Narrow):** During assignment lhs = rhs;, the result on the
+- **Assignment Conversion (May Narrow):** During assignment `lhs = rhs;` (where `lhs` = left-hand side variable and `rhs` = right-hand side expression), the result on the
 right is automatically converted to the data type of the left-hand variable. Assigning a float to
 an int truncates (discards) the fractional part (e.g., int x = 9.87; stores 9, NOT 10).
 - **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
@@ -316,7 +316,7 @@ Shift Right (a >> 1): 6 (divide by 2)
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
 > 
-- **Bitwise shift left (x << k) computes x * 2^k.**
+- **Bitwise shift left (`x << k`, shifting by `k` bit positions) computes `x * 2^k`.**
 - **Logical operators short-circuit; bitwise operators evaluate both sides.**
 
 > ⚠️ **MISTAKES TO AVOID:**
@@ -404,7 +404,7 @@ Write a C program that checks if `n = 27` is odd using bitwise AND (`& 1`), swap
 
 **Step-by-Step Solution:**
 1. `27 & 1`: binary `11011 & 00001 = 1` (True $\to$ Odd).
-2. XOR Swap (`x = 12, y = 25`):
+2. XOR Swap (`x = 12, y = 25`, where $\oplus$ denotes bitwise XOR):
    - `x = x ^ y` ($12 \oplus 25 = 21$)
    - `y = x ^ y` ($21 \oplus 25 = 12$)
    - `x = x ^ y` ($21 \oplus 12 = 25$)

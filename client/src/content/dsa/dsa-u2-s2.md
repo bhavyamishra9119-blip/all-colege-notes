@@ -6,7 +6,7 @@
 ### 2. Operator Precedence & Associativity
 1. **Parentheses (), []:** Evaluated first
 2. **Exponentiation ^:** Highest precedence, **Right-to-Left** associativity
-3. **Multiplication & Division *, /, %:** High precedence, **Left-to-Right**
+3. **Multiplication, Division & Modulo *, /, %:** High precedence, **Left-to-Right**
 4. **Addition & Subtraction +, -:** Lowest precedence, **Left-to-Right**
 
 ### 3. Algorithm: Infix to Postfix (Shunting-Yard)

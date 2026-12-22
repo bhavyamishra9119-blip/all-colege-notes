@@ -6,12 +6,12 @@
 ## 1. Monitors (Soft-Copy Output): CRT vs. LCD/TFT
 - **Output Devices** convert binary machine data into human-readable **Soft Copy** (screen display/audio) or permanent **Hard Copy** (printed paper/blueprints).
 
-| Parameter | CRT Monitor (Cathode Ray Tube — Legacy) | LCD / TFT Monitor (Liquid Crystal / Thin-Film Transistor) |
+| Parameter | CRT Monitor (Legacy Vacuum-Tube Display) | LCD / TFT Monitor (Liquid Crystal Display / Thin-Film Transistor) |
 | :--- | :--- | :--- |
 | **Display Physics** | Electron gun shoots beam onto phosphor-coated glass screen inside vacuum tube | Liquid crystal pixels modulate LED backlight controlled by a **TFT active transistor matrix** |
 | **Form Factor & Weight** | Bulky, deep curved rear housing, heavy (15+ kg) | Slim, lightweight flat panel, wall-mountable |
-| **Power & Heat** | High power consumption ($80–150\text{ W}$), emits heat & EM radiation | Energy efficient ($15–40\text{ W}$), minimal heat |
-| **Image Sharpness** | Strong contrast & viewing angles, noticeable flicker at low Hz | Razor-sharp native pixel grid, zero geometric distortion, modern IPS/OLED upgrades |
+| **Power & Heat** | High power consumption ($80–150\text{ W}$, Watts), emits heat & **EM (electromagnetic)** radiation | Energy efficient ($15–40\text{ W}$), minimal heat |
+| **Image Sharpness** | Strong contrast & viewing angles, noticeable flicker at low **Hz** (Hertz) | Razor-sharp native pixel grid, zero geometric distortion, modern **IPS (In-Plane Switching) / OLED (Organic Light-Emitting Diode)** upgrades |
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 OUTPUT DEVICES ARCHITECTURE (SOFT-COPY • HARD-COPY • INTERACTIVE PROJECTION)</div>
@@ -57,23 +57,23 @@
 | Feature | Dot Matrix Printer (Impact) | Inkjet Printer (Non-Impact) | Laser Printer (Non-Impact) |
 | :--- | :--- | :--- | :--- |
 | **Mechanism** | Printhead pins **physically strike** an inked ribbon against paper | Microscopic nozzles spray liquid ink droplets (thermal/piezoelectric) | Laser draws charge image on **photosensitive drum**, attracting powdered **toner**, melted by heated **fuser** |
-| **Speed & Noise** | Slow (CPS — characters/sec), loud mechanical hammering | Moderate (8–18 PPM), very quiet | Very fast (25–60+ PPM), quiet |
-| **Print Quality** | Low (72–360 DPI visible dots) | High photo quality (up to $4,800\text{ DPI}$ color) | Ultra-crisp business text ($600–2,400\text{ DPI}$) |
+| **Speed & Noise** | Slow (CPS — characters/sec), loud mechanical hammering | Moderate (8–18 **PPM** — Pages Per Minute), very quiet | Very fast (25–60+ PPM), quiet |
+| **Print Quality** | Low (72–360 **DPI** — Dots Per Inch visible dots) | High photo quality (up to $4,800\text{ DPI}$ color) | Ultra-crisp business text ($600–2,400\text{ DPI}$) |
 | **Key Advantage** | **Lowest per-page cost** + supports **carbon multi-part receipts** | Affordable color photo/school printing | Low toner cost per page, waterproof prints, high office volume |
 
 ---
 
 ## 3. Plotters (Drum vs. Flatbed)
-- Unlike raster printers that paint lines of dots, **Plotters** draw continuous vector curves and architectural lines directly onto large paper sheets (`A1` / `A0`) using mechanical ink pens or wide-format heads.
+- Unlike raster printers that paint lines of dots, **Plotters** draw continuous vector curves and architectural lines directly onto large ISO paper sheets (`A1` / `A0` large-format sizes) using mechanical ink pens or wide-format heads.
   1. **Drum Plotter:** Paper wraps over a rotating cylindrical **drum** moving along the $X$-axis while the pen carriage slides along the $Y$-axis; ideal for **extra-long continuous engineering charts** and seismographs.
-  2. **Flatbed Plotter:** Paper lies **flat and stationary** on a horizontal table while a dual-axis gantry arm moves the pen in both $X$ and $Y$ directions; handles **rigid poster board, PCB masks, and high-precision architectural blueprints**.
+  2. **Flatbed Plotter:** Paper lies **flat and stationary** on a horizontal table while a dual-axis gantry arm moves the pen in both $X$ and $Y$ directions; handles **rigid poster board, PCB (Printed Circuit Board) masks, and high-precision architectural blueprints**.
 
 ---
 
 ## 4. Screen Image Projectors, Smart Boards & AI-Enhanced Projectors
-- **Screen Image Projector (LCD / DLP):** Projects large-scale slides, videos, and lectures onto classroom screens/walls for auditorium audiences (`ANSI Lumens` measures brightness).
-- **Interactive Smart Boards (Interactive Flat Panels):** Large touch-enabled display surfaces acting simultaneously as output screen and multi-user digital whiteboard—teachers write, highlight PDFs, record lectures, and export notes directly to students.
-- **AI-Enhanced Projectors:** Next-generation smart projectors embedding on-board vision sensors & NPUs for:
+- **Screen Image Projector (LCD / DLP — Digital Light Processing):** Projects large-scale slides, videos, and lectures onto classroom screens/walls for auditorium audiences (`ANSI Lumens` — American National Standards Institute brightness unit).
+- **Interactive Smart Boards (Interactive Flat Panels):** Large touch-enabled display surfaces acting simultaneously as output screen and multi-user digital whiteboard—teachers write, highlight **PDFs (Portable Document Format)**, record lectures, and export notes directly to students.
+- **AI-Enhanced Projectors:** Next-generation smart projectors embedding on-board vision sensors & **NPUs (Neural Processing Units)** for:
   1. **Auto-Focus & Auto-Keystone Correction:** Instantly squares distorted angled images onto uneven walls.
   2. **Intelligent Obstacle Avoidance:** Automatically shrinks/shifts projection area around wall switches or frames.
   3. **Wall-Color Calibration & Live AI Captions:** Adjusts color balance for tinted walls and supports real-time speech subtitling/ambient noise adaptation.
@@ -89,7 +89,7 @@ Select the right hard-copy output device for: (a) printing carbon-copy railway/c
 **Step-by-Step Solution:**
 1. **(a) Multi-Part Carbon Bills:** **Dot Matrix Printer** — only impact pin strike transfers text onto carbon layers underneath.
 2. **(b) High-Speed Exam Papers:** **Laser Printer** — fastest PPM speed, razor-sharp text, lowest bulk text cost.
-3. **(c) Vivid Glossy Photos:** **Inkjet Printer** — fine liquid CMYK color blending.
+3. **(c) Vivid Glossy Photos:** **Inkjet Printer** — fine liquid **CMYK (Cyan, Magenta, Yellow, Key/Black)** color blending.
 4. **(d) Large `A0` Blueprint:** **Plotter (Flatbed/Drum)** — engineered for large-format precision CAD vectors.
 </example>
 
@@ -98,7 +98,7 @@ Select the right hard-copy output device for: (a) printing carbon-copy railway/c
 Outline the 5 core steps a **Laser Printer** uses to fuse powdered toner permanently onto paper.
 
 **Step-by-Step Solution:**
-1. **Charging:** Corona wire gives the rotating **OPC Drum** a uniform negative electrostatic charge.
+1. **Charging:** Corona wire gives the rotating **OPC (Organic Photoconductor) Drum** a uniform negative electrostatic charge.
 2. **Exposing:** A modulated **laser beam** scans the drum, neutralizing charge only where text/pixels belong.
 3. **Developing:** Positively/negatively charged dry **toner powder** clings strictly to the laser-drawn pattern.
 4. **Transferring:** Paper passes underneath with stronger opposite charge, pulling toner onto the sheet.

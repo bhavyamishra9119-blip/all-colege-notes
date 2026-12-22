@@ -1,12 +1,13 @@
 ### 1. Sequential Storage & Memory Mapping Formulas
 
-Because physical computer RAM is linear (1D byte-addressable memory), multi-dimensional arrays must be flattened deterministically.
+Because physical computer RAM (Random Access Memory) is linear (one-dimensional, 1D byte-addressable memory), multi-dimensional arrays must be flattened deterministically.
 
 Let:
-- B = Base Address (memory address of first element A[L] or A[L₁][L₂]).
+- B = Base Address (memory address of the first element A[L] or A[L₁][L₂] of array A, where L is the 1D lower index bound).
 - W = Width of each element in bytes (e.g., 4 bytes for int, 8 for double).
-- L₁, L₂, L₃ = Lower bounds; U₁, U₂, U₃ = Upper bounds.
+- L₁, L₂, L₃ = Lower index bounds per dimension; U₁, U₂, U₃ = Upper index bounds per dimension.
 - M = (U₁ - L₁ + 1) (total rows); N = (U₂ - L₂ + 1) (total columns); P = (U₃ - L₃ + 1) (depth/planes).
+- Loc(...) = Computed memory address (location) of an element, with indices i (1D or row index), j (column index), and k (depth/plane index).
 
 #### 1D Array Addressing:
 Loc(A[i]) = B + (i - L) × W

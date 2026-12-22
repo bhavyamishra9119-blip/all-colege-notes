@@ -2,9 +2,9 @@
 
 In a conducting medium with conductivity $\sigma$, permittivity $\varepsilon$, and permeability $\mu$, conduction current $\vec{J} = \sigma\vec{E}$. The wave equation becomes:
 $$\nabla^2\vec{E} = \mu\sigma \frac{\partial\vec{E}}{\partial t} + \mu\varepsilon \frac{\partial^2\vec{E}}{\partial t^2}$$
-For a harmonic plane wave $E(z,t) = E_0 e^{i(\omega t - \gamma z)}$, the complex propagation constant is $\gamma = \alpha + i\beta$. For a **good conductor** ($\sigma \gg \omega\varepsilon$):
+For a harmonic plane wave $E(z,t) = E_0 e^{i(\omega t - \gamma z)}$ (where $i = \sqrt{-1}$), the complex propagation constant is $\gamma = \alpha + i\beta$, where $\alpha$ is the spatial attenuation constant and $\beta$ is the phase constant. For a **good conductor** ($\sigma \gg \omega\varepsilon$):
 $$\gamma = \sqrt{-i\omega\mu\sigma} = \sqrt{\omega\mu\sigma} \, e^{-i\pi/4} = \sqrt{\frac{\omega\mu\sigma}{2}} - i\sqrt{\frac{\omega\mu\sigma}{2}}$$
-Hence, the spatial attenuation constant $\alpha$ is:
+Hence, $\alpha$ is:
 $$\alpha = \sqrt{\frac{\omega\mu\sigma}{2}} = \sqrt{\pi f \mu \sigma}$$
 The electric field attenuates exponentially: $E(z) = E_0 e^{-\alpha z} = E_0 e^{-z/\delta}$.
 
@@ -17,9 +17,9 @@ The electric field attenuates exponentially: $E(z) = E_0 e^{-\alpha z} = E_0 e^{
 
 ### 2. Poynting Vector & Work-Energy Theorem
 
-From Maxwell's curl equations, taking the scalar product:
+From Maxwell's curl equations, taking the scalar product with magnetic field strength $\vec{H}$:
 $$-\nabla \cdot (\vec{E} \times \vec{H}) = \frac{\partial}{\partial t}\left[ \frac{1}{2}\varepsilon E^2 + \frac{1}{2}\mu H^2 \right] + \vec{J} \cdot \vec{E}$$
-Integrating over closed volume $V$ bounded by surface $S$:
+Integrating over closed volume $V$ bounded by surface $S$ (where $u_{\text{EM}} = \frac{1}{2}\varepsilon E^2 + \frac{1}{2}\mu H^2$ is the total electromagnetic energy density):
 $$-\oint_S (\vec{E} \times \vec{H}) \cdot d\vec{A} = \frac{\partial}{\partial t} \int_V u_{\text{EM}} dV + \int_V (\vec{J} \cdot \vec{E}) dV$$
 - **Poynting Vector:** $\vec{S} = \vec{E} \times \vec{H}$ represents instantaneous power flow per unit area ($\text{W/m}^2$).
 - **Physical Law:** Net rate of electromagnetic energy flowing inwards across surface $S$ equals time rate of increase of stored field energy plus Ohmic Joule dissipation rate.
@@ -60,16 +60,16 @@ A plane electromagnetic wave traveling in free space has an electric field ampli
 
 <example level="hard" title="Hard: Poynting Theorem Verification in a Current-Carrying Wire">
 **Question:**
-A cylindrical copper wire of radius $r = 1.0\text{ mm}$, length $L = 10\text{ m}$, and resistance $R = 0.055\ \Omega$ carries a steady DC current $I = 5.0\text{ A}$. Using the Poynting vector $\vec{S} = \vec{E} \times \vec{H}$ at the cylindrical surface of the wire, show that the total inward electromagnetic power flux equals the Joule heating rate $I^2 R$, and compute its numerical value.
+A cylindrical copper wire of radius $r = 1.0\text{ mm}$, length $L = 10\text{ m}$, and resistance $R = 0.055\ \Omega$ carries a steady Direct Current (DC) $I = 5.0\text{ A}$. Using the Poynting vector $\vec{S} = \vec{E} \times \vec{H}$ at the cylindrical surface of the wire, show that the total inward electromagnetic power flux equals the Joule heating rate $I^2 R$, and compute its numerical value.
 
 **Step-by-Step Solution:**
-1. The axial electric field inside and at the surface of the wire is:
+1. The axial electric field inside and at the surface of the wire (with voltage drop $V = IR$) is:
    $$E = \frac{V}{L} = \frac{IR}{L}$$
 2. By Ampere's law, the azimuthal magnetic field strength at the wire's surface ($r = 1.0\text{ mm}$) is:
    $$H = \frac{I}{2\pi r}$$
 3. Since $\vec{E}$ is axial and $\vec{H}$ is azimuthal, $\vec{S} = \vec{E} \times \vec{H}$ points **radially inward** into the wire with magnitude:
    $$S = E H = \left(\frac{IR}{L}\right)\left(\frac{I}{2\pi r}\right)$$
-4. Integrate over the lateral surface area $A = 2\pi r L$:
+4. Integrate over the lateral surface area $A = 2\pi r L$ to find the total inward power $P_{\text{in}}$:
    $$P_{\text{in}} = S \cdot A = \left(\frac{IR}{L}\right)\left(\frac{I}{2\pi r}\right)(2\pi r L) = I^2 R$$
 5. Substitute $I = 5.0\text{ A}$ and $R = 0.055\ \Omega$:
    $$P_{\text{in}} = (5.0)^2 (0.055) = 25 \times 0.055 = 1.375\text{ W}$$

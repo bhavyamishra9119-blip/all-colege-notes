@@ -5,7 +5,7 @@ struct Node {
     struct Node* next;
 };
 
-void insertAtBeginning(struct Node** head, int val) {
+void insertAtBeginning(struct Node** head, int val) { // head: pointer to caller's head pointer; val: value to insert
     struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
     newNode->data = val;
     newNode->next = *head; // Point new node to current head
@@ -15,7 +15,7 @@ void insertAtBeginning(struct Node** head, int val) {
 
 ### 2. Singly Linked List: Deleting a Node by Value
 ```c
-void deleteNode(struct Node** head, int key) {
+void deleteNode(struct Node** head, int key) { // key: target data value to delete
     struct Node *temp = *head, *prev = NULL;
     if (temp != NULL && temp->data == key) {
         *head = temp->next; // Head deleted

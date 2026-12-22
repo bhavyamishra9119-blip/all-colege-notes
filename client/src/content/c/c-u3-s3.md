@@ -62,7 +62,7 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 ### 5.1 Standard Library Functions in C
 
 - **Definition:** Pre-written, heavily optimized, compiled functions bundled with every C compiler so
-programmers do not reinvent standard I/O, math, or string routines from scratch.
+programmers do not reinvent standard I/O (Input/Output), math, or string routines from scratch.
 - **How to Use Them:** Include the matching header file at the top of your program using #include
 <header.h> (supplies function prototypes) and the linker automatically binds the pre-compiled
 machine code.
@@ -111,7 +111,7 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 
 Function Syntax Exact Operation Example & Output
 strchr(s, ch) Returns pointer to first occurrence of char ch (or
-NULL)
+NULL, the empty/null pointer constant)
 Finds '@' in an email string
 strstr(s1,
 s2)
@@ -272,7 +272,7 @@ int main(void) {
 
     char *pos = strstr(src, "ring");
     if (pos != NULL) {
-        printf("Substring \"ring\" found at index %ld\n", (long)(pos - src));
+        printf("Substring \"ring\" found at index %ld\n", (long)(pos - src)); // %ld formats long integer
     }
     return 0;
 }

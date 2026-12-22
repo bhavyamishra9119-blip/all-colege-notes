@@ -64,7 +64,7 @@ Low
 STACK (Local vars, Static) ↓
 Free Growth Space
 HEAP (malloc/calloc/realloc) ↑
-DATA / BSS (Global & static)
+DATA / BSS (Block Started by Symbol — uninitialized global & static)
 TEXT / CODE (Instructions)
 Heap Block States by DMA Function
 - **malloc(12):** Single 12B Block (Garbage Values)
@@ -90,7 +90,7 @@ step.
 3. realloc() — Re-Allocation (Resizing Heap Blocks):
 - **Syntax:** new_ptr = (cast_type *) realloc(old_ptr, new_total_size_in_bytes);
 - **Working:** Expands/shrinks in-place if adjacent heap RAM is free; otherwise allocates a new
-block, copies existing data (min(old, new)), frees the old block, and returns the new base
+block, copies existing data (`min(old, new)`, the smaller of old and new byte sizes), frees the old block, and returns the new base
 address. Extra expanded bytes hold garbage.
 Computational & Problem Solving in C • Unit-IV Study Notes
 
@@ -113,7 +113,7 @@ int main() {
     printf("Student ID:    %d\n", s1.id);
     printf("Student Grade: %c\n", s1.grade);
     printf("Student GPA:   %.2f\n", s1.gpa);
-    printf("sizeof(struct Student): %zu bytes (with padding)\n", sizeof(s1));
+    printf("sizeof(struct Student): %zu bytes (with padding)\n", sizeof(s1)); // %zu formats sizeof's size_t integer
     return 0;
 }
 ```

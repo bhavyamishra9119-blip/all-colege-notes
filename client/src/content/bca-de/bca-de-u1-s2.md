@@ -4,7 +4,7 @@
 ---
 
 ## 1. Complement Systems (`(r−1)'s` vs. `r's` Complement)
-- Digital hardware avoids building separate subtractor circuits by converting $A - B$ into **Addition using Complements** (`A + Complement(B)`).
+- Digital hardware avoids building separate subtractor circuits by converting $A - B$ (where $A$ = minuend and $B$ = subtrahend) into **Addition using Complements** (`A + Complement(B)`).
 - For any Base $r$ and an $n$-digit number $N$:
   1. **Diminished Radix Complement (`(Base − 1)'s` Complement):**
      $$(r - 1)\text{'s Comp}(N) = (r^n - 1) - N$$
@@ -48,8 +48,8 @@
 
 | Method | When End Carry = `1` (`A ≥ B`) | When End Carry = `0` (`A < B`) | Hardware Advantage |
 | :--- | :--- | :--- | :--- |
-| **`2's` / `10's` (`r's`) Complement** | **Discard the end carry**; remaining $n$ digits give exact `+` answer | **No carry:** Take `r's` complement of sum and prefix **`−` sign** | **Single `+0` zero representation!** Preferred in all modern CPUs |
-| **`1's` / `9's` (`(r−1)'s`) Complement** | **End-Around Carry:** Add carry `1` to LSB of result (`+` answer) | **No carry:** Take `(r-1)'s` complement of sum and prefix **`−` sign** | Has two zeros (`0000` and `1111` in 4-bit 1's comp) |
+| **`2's` / `10's` (`r's`) Complement** | **Discard the end carry**; remaining $n$ digits give exact `+` answer | **No carry:** Take `r's` complement of sum and prefix **`−` sign** | **Single `+0` zero representation!** Preferred in all modern **CPUs** (Central Processing Units) |
+| **`1's` / `9's` (`(r−1)'s`) Complement** | **End-Around Carry:** Add carry `1` to **LSB** (Least Significant Bit, rightmost lowest-weight bit) of result (`+` answer) | **No carry:** Take `(r-1)'s` complement of sum and prefix **`−` sign** | Has two zeros (`0000` and `1111` in 4-bit 1's comp) |
 
 ---
 

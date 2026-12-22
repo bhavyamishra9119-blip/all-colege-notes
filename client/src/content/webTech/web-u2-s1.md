@@ -2,7 +2,7 @@
 
 FUNDAMENTALS OF WEB TECHNOLOGIES • UNIT–2 (6 HOURS) • COMPLETE POINT-WISE
 STUDY NOTES
-- **Basics of HTML:** Website Development, Tags,
+- **Basics of HTML (HyperText Markup Language):** Website Development, Tags,
 Formatting, Layouts, Images & Frames
 Website, Web Publishing & Hosting, Static vs. Dynamic Websites, Webpage Structure, HTML Features, Tags
 (Header, Title, Body, Paragraph), Lists, Links, Text Styles/Colors/Formatting, Page Layouts, Images &
@@ -31,7 +31,7 @@ Attributes, Image Mapping, and Frames.
 
 (Head, Title, Body, P)
 
-### 6. Lists (OL, UL, DL)
+### 6. Lists (OL — Ordered List, UL — Unordered List, DL — Definition List)
 
 
 ### 7. Creating Links (<a>)
@@ -52,7 +52,7 @@ Attributes, Image Mapping, and Frames.
 ### 11. Image Mapping
 
 
-### 12. Frames & Iframes
+### 12. Frames & Iframes (Inline Frames)
 
 
 ### 13. Exam Cheat Sheet
@@ -125,9 +125,9 @@ Step 1 — Requirement Analysis & Goal Definition: Identify the exact purpose of
 (informational blog, e-commerce store, college portal), define the target audience, and list core
 features and budget.
 Step 2 — Planning & Sitemap Creation: Organize the site hierarchy (Home → About →
-Courses → Contact), plan URL routes, and select the technology stack (HTML, CSS, JavaScript,
+Courses → Contact), plan URL (Uniform Resource Locator) routes, and select the technology stack (HTML, CSS (Cascading Style Sheets), JavaScript,
 backend/database if dynamic).
-Step 3 — UI/UX Design & Wireframing: Sketch low-fidelity page wireframes (header, menu,
+Step 3 — UI/UX (User Interface / User Experience) Design & Wireframing: Sketch low-fidelity page wireframes (header, menu,
 content blocks, footer), choose color palettes, typography, and ensure responsive layouts for both
 desktop and mobile screens.
 Step 4 — Content Creation & Asset Preparation: Write clear text copy, headings, and prepare
@@ -140,7 +140,7 @@ Step 6 — Testing & Quality Assurance (QA): Check every hyperlink (no broken 40
 verify cross-browser compatibility (Chrome, Firefox, Edge, Safari), check mobile responsiveness,
 validate markup syntax, and test loading speed.
 Step 7 — Deployment (Publishing) & Ongoing Maintenance: Register a domain, upload files
-to a web host, verify live HTTPS security, and continuously update content, backups, and security
+to a web host, verify live HTTPS (Hypertext Transfer Protocol Secure) security, and continuously update content, backups, and security
 patches.
 
 ### 1. Analysis
@@ -161,7 +161,7 @@ Copy & Images
 
 ### 5. Coding & Development
 
-HTML, CSS, JS & Backend
+HTML, CSS, JS (JavaScript) & Backend
 
 ### 6. Testing & QA
 
@@ -200,14 +200,14 @@ storage, and database needs.
 
 ### 3. Step 3 — Configure DNS (Domain Name System): Point the domain’s Nameservers / A-Record
 
-to the Web Server’s numeric IP Address so browsers know which server hosts the files.
+to the Web Server’s numeric IP (Internet Protocol) Address so browsers know which server hosts the files.
 
 ### 4. Step 4 — Upload Website Files: Transfer your project folder (with homepage strictly named
 
-index.html) to the server’s root folder (public_html) using FTP/SFTP (e.g., FileZilla), a web
+index.html) to the server’s root folder (public_html) using FTP (File Transfer Protocol)/SFTP (SSH File Transfer Protocol) (e.g., FileZilla), a web
 File Manager (cPanel), or Git auto-deployment (GitHub Pages / Netlify).
 
-### 5. Step 5 — Enable SSL/HTTPS & Verify Live Site: Install an SSL/TLS certificate so the site loads
+### 5. Step 5 — Enable SSL/HTTPS & Verify Live Site: Install an SSL (Secure Sockets Layer)/TLS (Transport Layer Security) certificate so the site loads
 
 - **securely over https:** // (padlock icon) and verify all pages load cleanly online.
 Fundamentals of Web Technologies • UNIT–2: Basics of HTML
@@ -235,10 +235,10 @@ Hosting Type How Server Resources Work Cost Best Used For
 Shared
 Hosting
 Multiple websites share one physical
-server’s CPU & RAM
+server’s CPU (Central Processing Unit) & RAM (Random Access Memory)
 Lowest Personal portfolios, small blogs,
 student projects
-VPS Hosting One server partitioned into isolated
+VPS (Virtual Private Server) Hosting One server partitioned into isolated
 virtual private slices
 Medium Growing business sites & custom
 web apps
@@ -253,7 +253,7 @@ networked cloud servers
 Pay-as-
 you-go
 High-traffic e-commerce & global
-apps (AWS, Azure)
+apps (AWS (Amazon Web Services), Azure)
 
 ### 3. Static vs. Dynamic Website
 
@@ -267,7 +267,7 @@ HTML file manually and re-uploading it.
 - **Examples:** Personal resume/portfolio sites, college syllabus pages, product brochures,
 documentation sites.
 - **Dynamic Website:** 
-Generates customized HTML pages on the fly at request time using server-side scripts (PHP,
+Generates customized HTML pages on the fly at request time using server-side scripts (PHP (Hypertext Preprocessor),
 Python, Node.js, Java) querying a live Database (MySQL, MongoDB).
 Content changes automatically per user, login session, search query, or real-time updates
 without manually rewriting HTML!
@@ -350,13 +350,13 @@ The following HTML snippet violates semantic hierarchy and accessibility rules:
 <h1>Welcome</h1>
 <p><b>Important:</b> Exam starts at <font color="red">9:00 AM</font>. Water formula is H2O.</p>
 ```
-Identify all 4 markup issues and rewrite the snippet using valid, semantic HTML5.
+Identify all 4 markup issues and rewrite the snippet using valid, semantic HTML5 (HTML version 5).
 
 **Step-by-Step Solution:**
 1. **Issues Found:**
    - Heading order skipped/inverted (`<h3>` appears before `<h1>`).
    - `<b>` used for semantic importance instead of `<strong>`.
-   - Deprecated HTML4 `<font>` tag used instead of CSS styling / `<mark>`.
+   - Deprecated HTML4 (HTML version 4) `<font>` tag used instead of CSS styling / `<mark>`.
    - Chemical formula `H2O` lacks `<sub>` subscript markup.
 2. **Semantic HTML5 Rewrite:**
 ```html

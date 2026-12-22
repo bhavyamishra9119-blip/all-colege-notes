@@ -6,8 +6,8 @@
 ## 1. Introduction to Microsoft Office & Its Key Features
 - **Microsoft Office** is the world's leading integrated **office productivity software suite** uniting word processing, spreadsheets, slide presentations, email, and database tools inside one shared interface.
 - **Why Integrated Suites Beat Standalone Apps:**
-  1. **Unified Ribbon UI:** Learning the **File, Home, Insert, View** tabs in Word makes Excel and PowerPoint immediately intuitive.
-  2. **OLE (Object Linking & Embedding):** Embed a live Excel profit table inside a Word report or PowerPoint slide—editing the Excel source automatically updates the chart inside Word/PowerPoint!
+  1. **Unified Ribbon UI (User Interface):** Learning the **File, Home, Insert, View** tabs in Word makes Excel and PowerPoint immediately intuitive.
+  2. **OLE:** Embed a live Excel profit table inside a Word report or PowerPoint slide—editing the Excel source automatically updates the chart inside Word/PowerPoint!
   3. **Shared Spell Checker, Themes & AutoSave:** Custom dictionaries, font palettes, and OneDrive cloud versioning work identically across all apps.
 
 <div class="visual-enrichment-card">
@@ -55,12 +55,12 @@
 
 | Suite Component | File Format | Core Purpose & Typical Output |
 | :--- | :--- | :--- |
-| **MS Word** | `.docx` | Word processing: essays, resumes, books, academic reports, invoices via **Mail Merge** |
-| **MS Excel** | `.xlsx` | Electronic spreadsheet: financial ledgers, budgets, formulas, data filtering, statistical charts |
-| **MS PowerPoint** | `.pptx` | Visual slide decks: seminars, business pitches, multimedia lectures, speaker handouts |
-| **MS Access** | `.accdb` | Desktop Relational Database Management System (**RDBMS**): tables, queries, forms, reports |
-| **MS Outlook** | `.pst` / Cloud | Enterprise email client, shared calendars, meeting invites, tasks, contact address books |
-| **MS OneNote** | `.one` | Free-form digital notebook for typed lecture notes, stylus ink, PDFs, and audio clips |
+| **MS Word** | `.docx` (Word XML document) | Word processing: essays, resumes, books, academic reports, invoices via **Mail Merge** |
+| **MS Excel** | `.xlsx` (Excel XML spreadsheet) | Electronic spreadsheet: financial ledgers, budgets, formulas, data filtering, statistical charts |
+| **MS PowerPoint** | `.pptx` (PowerPoint XML presentation) | Visual slide decks: seminars, business pitches, multimedia lectures, speaker handouts |
+| **MS Access** | `.accdb` (Access Database) | Desktop Relational Database Management System (**RDBMS**): tables, queries, forms, reports |
+| **MS Outlook** | `.pst` (Personal Storage Table) / Cloud | Enterprise email client, shared calendars, meeting invites, tasks, contact address books |
+| **MS OneNote** | `.one` (OneNote section) | Free-form digital notebook for typed lecture notes, stylus ink, **PDFs (Portable Document Format)**, and audio clips |
 
 ---
 
@@ -69,11 +69,11 @@
 
 | Comparison Criterion | Traditional Perpetual MS Office (e.g. Office 2021) | Microsoft 365 (Cloud Subscription) |
 | :--- | :--- | :--- |
-| **Licensing Model** | One-time purchase locked to 1 PC/Mac | Monthly/Annual subscription covering up to **5 devices per user** (PC, Mac, Tablet, Phone) |
+| **Licensing Model** | One-time purchase locked to 1 **PC (Personal Computer)**/Mac | Monthly/Annual subscription covering up to **5 devices per user** (PC, Mac, Tablet, Phone) |
 | **Feature Updates** | Security patches only; **no new major features** until buying a new version | Continuous monthly feature rollouts & latest tools automatically included |
-| **Cloud Storage** | None included (local `.docx`/`.xlsx` files) | **$1\text{ TB}$ OneDrive Cloud Storage** per user + automatic real-time **AutoSave** |
+| **Cloud Storage** | None included (local `.docx`/`.xlsx` files) | **$1\text{ TB}$ (Terabyte) OneDrive Cloud Storage** per user + automatic real-time **AutoSave** |
 | **Collaboration** | Email file attachments back and forth (`Final_v2.docx`) | **Real-Time Co-Authoring** (multiple teammates edit simultaneously with live cursors) |
-| **AI & Web Apps** | Offline desktop apps only | **Word/Excel/PPT for Web** + Teams + **Microsoft Copilot AI** add-on integration |
+| **AI & Web Apps** | Offline desktop apps only | **Word/Excel/PPT for Web** + Teams + **Microsoft Copilot AI (Artificial Intelligence)** add-on integration |
 
 ---
 
@@ -96,7 +96,7 @@ A student maintains quarterly marks inside an **MS Excel** sheet (`Marks.xlsx`) 
 
 **Step-by-Step Solution:**
 1. **Copy-Paste as Static Picture:** Inserts a frozen bitmap snapshot—if Excel scores change tomorrow, PowerPoint stays outdated.
-2. **Paste Link (OLE — Object Linking & Embedding):** Stores a live reference link inside PowerPoint pointing to `Marks.xlsx`. Updating any cell in Excel automatically refreshes the linked table inside PowerPoint on open/refresh.
+2. **Paste Link (OLE):** Stores a live reference link inside PowerPoint pointing to `Marks.xlsx`. Updating any cell in Excel automatically refreshes the linked table inside PowerPoint on open/refresh.
 </example>
 
 <example level="hard" title="Hard: Comparing Perpetual MS Office vs. Microsoft 365 for a Startup Team">
@@ -107,6 +107,6 @@ A 6-member student startup is choosing between buying 6 standalone **Office 2021
 1. **Recommended Choice:** **Microsoft 365** fits multi-device remote teamwork far better.
 2. **Real-Time Co-Authoring + AutoSave:** Multiple members edit the same `.docx` or `.xlsx` simultaneously via OneDrive without overwriting each other's emails (`v1`, `v2`).
 3. **$1\text{ TB}$ Cloud Sync & Version History:** Every teammate receives $1\text{ TB}$ OneDrive backup to recover older versions after accidental edits.
-4. **Multi-Device & Browser Continuity:** Works on Windows/Mac desktops, mobile Android/iOS apps, and browser Web Apps simultaneously.
+4. **Multi-Device & Browser Continuity:** Works on Windows/Mac desktops, mobile Android/**iOS (Apple mobile OS)** apps, and browser Web Apps simultaneously.
 5. **Continuous AI & Security Updates:** Automatically delivers latest features including **Microsoft Copilot** drafting/formula assistance without buying future upgrades.
 </example>

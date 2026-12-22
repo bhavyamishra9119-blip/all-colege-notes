@@ -5,21 +5,21 @@
 
 ## 1. Origin of C & Relationship with BCPL and B
 - **Timeline at Bell Laboratories (USA):**
-  1. **1960 (ALGOL):** Introduced block-structured programming concepts (`{ ... }`).
+  1. **1960 (ALGOL — Algorithmic Language):** Introduced block-structured programming concepts (`{ ... }`).
   2. **1967 (BCPL — Basic Combined Programming Language):** Designed by **Martin Richards** primarily for writing system software and compilers (typeless).
-  3. **1970 (B Language):** Created by **Ken Thompson** at Bell Labs as a simplified version of BCPL to build the early **UNIX** operating system on PDP-7.
-  4. **1972 (C Language):** Developed by **Dennis Ritchie** at **AT&T Bell Labs** on PDP-11. Added **data types** (`int`, `char`, `float`), **structures**, and **rich operators** to B, creating a portable systems programming language used to rewrite UNIX itself!
-- **Why C Influenced Modern Languages:** C++, Java, C#, Python (CPython), and Go all inherit C's `{ ... }` block syntax, control statements, operators, and data types.
+  3. **1970 (B Language):** Created by **Ken Thompson** at Bell Labs as a simplified version of BCPL to build the early **UNIX** operating system on the PDP-7 (Programmed Data Processor-7) minicomputer.
+  4. **1972 (C Language):** Developed by **Dennis Ritchie** at **AT&T (American Telephone and Telegraph) Bell Labs** on the PDP-11 minicomputer. Added **data types** (`int`, `char`, `float`), **structures**, and **rich operators** to B, creating a portable systems programming language used to rewrite UNIX itself!
+- **Why C Influenced Modern Languages:** C++, Java, C#, Python (CPython — the reference C implementation of Python), and Go all inherit C's `{ ... }` block syntax, control statements, operators, and data types.
 
 ---
 
 ## 2. Key Features & Applications of C
 - **Features:**
   - **Mid-Level Language:** Combines high-level portability/structured loops with low-level pointer/bitwise hardware control.
-  - **Fast & Portable:** Compiles directly to native machine code (`gcc`) and runs across Windows, Linux, and microcontrollers.
-  - **Rich Standard Library & Modularity:** Functions organized in reusable modules and standard headers (`<stdio.h>`, `<math.h>`).
+  - **Fast & Portable:** Compiles directly to native machine code (`gcc` — GNU Compiler Collection) and runs across Windows, Linux, and microcontrollers.
+  - **Rich Standard Library & Modularity:** Functions organized in reusable modules and standard headers (`<stdio.h>` for Standard Input/Output, `<math.h>` for Standard Mathematics).
   - **Structured Programming:** Breaks problems cleanly into functions without spaghetti jumps.
-- **Applications:** Operating System kernels (Linux, Windows core, macOS), Embedded systems & IoT firmware, Compilers/Interpreters, Database engines (MySQL, PostgreSQL), and Game engines.
+- **Applications:** Operating System kernels (Linux, Windows core, macOS), Embedded systems & Internet of Things (IoT) firmware, Compilers/Interpreters, Database engines (MySQL, PostgreSQL), and Game engines.
 
 ---
 
@@ -39,6 +39,7 @@ Every standard C program consists of **6 ordered sections**:
 ---
 
 ## 4. Memory Layout of a Running C Program
+A running C program divides **RAM (Random Access Memory)** into five segments: **Text/Code**, **Initialized Data**, **BSS (Block Started by Symbol — uninitialized globals/statics)**, **Heap**, and **Stack**.
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📐 RAM MEMORY SEGMENTS OF A C PROGRAM</div>
@@ -70,7 +71,7 @@ Every standard C program consists of **6 ordered sections**:
 
 ---
 
-## 5. Standard Input/Output Functions, Indentation & Comments
+## 5. Standard Input/Output (I/O) Functions, Indentation & Comments
 - **Formatted I/O (`<stdio.h>`):**
   - `printf("format", args...)`: Writes formatted output (`%d` int, `%f` float, `%.2f` 2 decimals, `%c` char, `%s` string).
   - `scanf("format", &var)`: Reads formatted input from keyboard (must pass `&` address for scalar variables, except string char arrays).
