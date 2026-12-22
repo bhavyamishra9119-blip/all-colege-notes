@@ -1,42 +1,105 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-B.TECH (1ST YEAR) • FUNDAMENTALS OF WEB TECHNOLOGIES • UNIT-IV (6 HOURS)
-Cascading Style Sheets (CSS)
-Comprehensive, Point-Wise, Exam-Ready Technical Study Notes with Diagrams, Formulas & Worked
-Examples
-- **Prescribed Unit-IV Syllabus:** CSS: Style sheets, text formatting using CSS, Embedded CSS, Inline CSS
-and external CSS, Background and Color Gradients in CSS, Fonts and text Styles, Creating Boxes and
-Columns using CSS, Displaying, Positioning and floating an element, List Styles, Table Layouts.
-- **UNIT-IV:** CSS SYLLABUS
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-IV: CASCADING STYLE SHEETS (CSS) FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-web-u4-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="350" rx="10" fill="#f8fafc"/>
 
-### 1. Core & Inclusion
+      <!-- Root Node -->
+      <rect x="130" y="14" width="500" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="33" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-IV: CASCADING STYLE SHEETS (CSS) — 6 HOURS</text>
+      <text x="380" y="49" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Inclusion Modes, Text &amp; Fonts, Box Model, Positioning, Lists &amp; Tables</text>
 
-• Style Sheet Basics
-• Inline CSS
-• Embedded CSS
-• External CSS
+      <!-- Connectors: Root to 4 Branches -->
+      <path d="M 380 58 L 380 74 L 101 74 L 101 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <path d="M 380 58 L 380 74 L 287 74 L 287 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <path d="M 380 58 L 380 74 L 473 74 L 473 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <path d="M 380 58 L 380 74 L 659 74 L 659 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
 
-### 2. Visual Styling
+      <!-- Column 1: Core & Inclusion -->
+      <rect x="16" y="92" width="170" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="101" y="114" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Core &amp; Inclusion</text>
 
-• Text Formatting
-• Fonts & Text Styles
-• Backgrounds
-• Color Gradients
+      <line x1="101" y1="128" x2="101" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="16" y="148" width="170" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="101" y="168" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">Style Sheet Basics</text>
+      <text x="101" y="184" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Cascade, Rules &amp; Selectors</text>
 
-### 3. Layout & Flow
+      <line x1="101" y1="196" x2="101" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="16" y="216" width="170" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="101" y="236" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">Inline &amp; Embedded CSS</text>
+      <text x="101" y="252" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">style="" &amp; &lt;style&gt; Block</text>
 
-• Boxes (Box Model)
-• Multi-Columns
-• Display & Position
-• Float & Clear
+      <line x1="101" y1="264" x2="101" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="16" y="284" width="170" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="101" y="304" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">External CSS</text>
+      <text x="101" y="320" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">&lt;link rel="stylesheet"&gt;</text>
 
-### 4. Element Layouts
+      <!-- Column 2: Visual Styling -->
+      <rect x="202" y="92" width="170" height="36" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="287" y="114" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">2. Visual Styling</text>
 
-• List Style Types
-• List Images/Pos.
-• Table Borders
-• Table Layouts
-- **Figure 1.1:** Master Syllabus Architecture Map of Unit-IV (Cascading Style Sheets).
+      <line x1="287" y1="128" x2="287" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="202" y="148" width="170" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="287" y="168" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#14532d" text-anchor="middle">Text Formatting</text>
+      <text x="287" y="184" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Align, Decor &amp; Transform</text>
+
+      <line x1="287" y1="196" x2="287" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="202" y="216" width="170" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="287" y="236" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#14532d" text-anchor="middle">Fonts &amp; Text Styles</text>
+      <text x="287" y="252" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Family, Size &amp; Weight</text>
+
+      <line x1="287" y1="264" x2="287" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="202" y="284" width="170" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="287" y="304" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#14532d" text-anchor="middle">Backgrounds &amp; Gradients</text>
+      <text x="287" y="320" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Colors, Images &amp; Linear</text>
+
+      <!-- Column 3: Layout & Flow -->
+      <rect x="388" y="92" width="170" height="36" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="473" y="114" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#7c2d12" text-anchor="middle">3. Layout &amp; Flow</text>
+
+      <line x1="473" y1="128" x2="473" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="388" y="148" width="170" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="473" y="168" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#7c2d12" text-anchor="middle">CSS Box Model</text>
+      <text x="473" y="184" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Content, Pad, Border, Margin</text>
+
+      <line x1="473" y1="196" x2="473" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="388" y="216" width="170" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="473" y="236" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#7c2d12" text-anchor="middle">Multi-Column Layout</text>
+      <text x="473" y="252" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">column-count &amp; column-gap</text>
+
+      <line x1="473" y1="264" x2="473" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="388" y="284" width="170" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="473" y="304" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#7c2d12" text-anchor="middle">Display, Position &amp; Float</text>
+      <text x="473" y="320" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Flex, Relative, Float &amp; Clear</text>
+
+      <!-- Column 4: Element Layouts -->
+      <rect x="574" y="92" width="170" height="36" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="659" y="114" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#581c87" text-anchor="middle">4. Element Layouts</text>
+
+      <line x1="659" y1="128" x2="659" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="574" y="148" width="170" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="659" y="168" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#581c87" text-anchor="middle">List Style Types</text>
+      <text x="659" y="184" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">disc, decimal, square &amp; none</text>
+
+      <line x1="659" y1="196" x2="659" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="574" y="216" width="170" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="659" y="236" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#581c87" text-anchor="middle">List Images &amp; Position</text>
+      <text x="659" y="252" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Custom Marker &amp; inside/out</text>
+
+      <line x1="659" y1="264" x2="659" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u4-s1)"/>
+      <rect x="574" y="284" width="170" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="659" y="304" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#581c87" text-anchor="middle">Table Borders &amp; Layout</text>
+      <text x="659" y="320" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Collapse, Fixed &amp; Auto Width</text>
+    </svg>
+  </div>
+</div>
 
 ### 1. Style Sheets & CSS Fundamentals
 

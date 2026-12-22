@@ -200,7 +200,7 @@ ctx.fillText('Canvas 2D API', 150, 105);
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
 > 
-- **Canvas is raster-based (pixel manipulation); SVG is vector-based (XML elements).**
+- **Canvas is raster-based (pixel manipulation); SVG (Scalable Vector Graphics) is vector-based (XML elements).**
 - **Canvas graphics do not exist as DOM elements and cannot be styled with CSS.**
 
 > ⚠️ **MISTAKES TO AVOID:**

@@ -1,53 +1,87 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-AIML (Artificial Intelligence & Machine Learning) • UNIT–3 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE STUDY NOTES
-Expert Systems & Knowledge Engineering
-- **Strictly Syllabus-Aligned Notes:** Built point-by-point from basic AI foundations to university exam depth —
-covering Introduction, Basic Concepts, Structure, Human Element, Architecture, Problem Areas, Success
-Factors, Types of Expert Systems, and Knowledge Engineering (Scope, Difficulties & Acquisition Methods).
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-3 EXPERT SYSTEMS &amp; KNOWLEDGE ENGINEERING FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-aiml-u3-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="320" rx="8" fill="#f8fafc"/>
 
-## PART I: Foundations
+      <!-- Root Node -->
+      <rect x="195" y="14" width="370" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="39" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Unit-3: Expert Systems &amp; Knowledge Engineering</text>
 
+      <!-- Branching Connectors -->
+      <line x1="380" y1="54" x2="380" y2="68" stroke="#2563eb" stroke-width="2"/>
+      <line x1="135" y1="68" x2="625" y2="68" stroke="#2563eb" stroke-width="2"/>
+      <line x1="135" y1="68" x2="135" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <line x1="380" y1="68" x2="380" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <line x1="625" y1="68" x2="625" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
 
-### 1. Introduction &
+      <!-- Part I Column -->
+      <rect x="20" y="84" width="230" height="32" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="135" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">PART I: FOUNDATIONS</text>
 
-Basic Concepts
+      <line x1="135" y1="116" x2="135" y2="127" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="20" y="131" width="230" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="152" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">1. Intro &amp; Basic Concepts</text>
 
-### 2. Structure of ES (Expert Systems)
+      <line x1="135" y1="165" x2="135" y2="176" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="20" y="180" width="230" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="201" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">2. Structure of ES</text>
 
+      <line x1="135" y1="214" x2="135" y2="225" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="20" y="229" width="230" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="250" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">3. The Human Element (Roles)</text>
 
-### 3. The Human Element
+      <line x1="135" y1="263" x2="135" y2="274" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="20" y="278" width="230" height="30" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="297" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">4. Architecture &amp; Chaining</text>
 
+      <!-- Part II Column -->
+      <rect x="265" y="84" width="230" height="32" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="380" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">PART II: SCOPE &amp; TYPES</text>
 
-### 4. Architecture & Chains
+      <line x1="380" y1="116" x2="380" y2="128" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="265" y="132" width="230" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="150" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">5. Problem Areas</text>
+      <text x="380" y="166" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">(10 Core Application Domains)</text>
 
+      <line x1="380" y1="176" x2="380" y2="188" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="265" y="192" width="230" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="210" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">6. ES Success Factors</text>
+      <text x="380" y="226" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">(Feasibility &amp; Failure Pitfalls)</text>
 
-## PART II: Scope & Types
+      <line x1="380" y1="236" x2="380" y2="248" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="265" y="252" width="230" height="46" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="271" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">7. Types of Expert Systems</text>
+      <text x="380" y="287" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">(7 Core Paradigms)</text>
 
+      <!-- Part III Column -->
+      <rect x="510" y="84" width="230" height="32" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="625" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#7c2d12" text-anchor="middle">PART III: KNOWLEDGE ENGG.</text>
 
-### 5. Problem Areas
+      <line x1="625" y1="116" x2="625" y2="128" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="510" y="132" width="230" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="625" y="150" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">8. Knowledge Engineering</text>
+      <text x="625" y="166" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">(Scope of Knowledge &amp; DIKW)</text>
 
-(10 Core Domains)
+      <line x1="625" y1="176" x2="625" y2="188" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="510" y="192" width="230" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="625" y="210" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">9. Difficulties in KA</text>
+      <text x="625" y="226" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">(The Acquisition Bottleneck)</text>
 
-### 6. ES Success Factors
-
-
-### 7. Types of Expert
-
-Systems (7 Paradigms)
-
-## PART III: Knowledge Engg.
-
-
-### 8. Knowledge Engg. &
-
-Scope of Knowledge
-
-### 9. Difficulties in KA (Knowledge Acquisition)
-
-(The KA Bottleneck)
-
-### 10. Methods of KA
+      <line x1="625" y1="236" x2="625" y2="248" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u3-s1)"/>
+      <rect x="510" y="252" width="230" height="46" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="625" y="271" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">10. Methods of KA</text>
+      <text x="625" y="287" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">(Manual, Semi-Auto &amp; Auto)</text>
+    </svg>
+  </div>
+</div>
 
 
 
@@ -348,7 +382,7 @@ Access
 Read + Write (add, edit, delete rules) Read-Only (rules are queried, not altered)
 Key Active
 Subsystems
-KA Subsystem, KB (Knowledge Base) Editor, Refining
+KA (Knowledge Acquisition) Subsystem, KB (Knowledge Base) Editor, Refining
 Module
 User Interface, Inference Engine,
 Blackboard, Justifier

@@ -1,35 +1,85 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-B.TECH • FUNDAMENTALS OF WEB TECHNOLOGIES • UNIT-I (6 HOURS)
-- **Unit-I:** Internet, World Wide Web, Browsers,
-Servers, HTTP & Web-Casting
-Areas of Internet • Requirements for Working with Internet & WWW • Web Browsers • Web Servers • Hypertext
-Transfer Protocol (HTTP) • Searching & Web-Casting Techniques
-- **UNIT-I:** FUNDAMENTALS OF WEB TECHNOLOGIES (6 HRS)
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-I: INTERNET, WWW &amp; WEB ARCHITECTURE FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-web-u1-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="350" rx="10" fill="#f8fafc"/>
 
-### 1. Internet & WWW Basics
+      <!-- Root Node -->
+      <rect x="140" y="14" width="480" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="33" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-I: FUNDAMENTALS OF WEB TECHNOLOGIES (6 HRS)</text>
+      <text x="380" y="49" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Internet, World Wide Web, Browsers, Servers, HTTP &amp; Web-Casting</text>
 
-• Internet vs. WWW
-• History & Web 1.0–3.0
-• Application Areas
-• HW (Hardware), SW (Software), ISP (Internet Service Provider) & Protocols
-• IP (Internet Protocol), DNS (Domain Name System) & URL (Uniform Resource Locator) Anatomy
+      <!-- Connectors: Root to 3 Branches -->
+      <path d="M 380 58 L 380 74 L 130 74 L 130 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <line x1="380" y1="58" x2="380" y2="89" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <path d="M 380 58 L 380 74 L 630 74 L 630 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
 
-### 2. Core Web Architecture
+      <!-- Branch 1: Internet & WWW Basics -->
+      <rect x="25" y="92" width="210" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="130" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Internet &amp; WWW Basics</text>
 
-• Web Browsers & Engines
-• Web Servers (Static/Dyn)
-• HTTP Request & Response
-• HTTP Methods & Codes
-• HTTPS & HTTP/1.1–3
+      <line x1="130" y1="128" x2="130" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="25" y="148" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Internet vs. WWW &amp; History</text>
+      <text x="130" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Web 1.0–3.0 &amp; Application Areas</text>
 
-### 3. Discovery & Delivery
+      <line x1="130" y1="196" x2="130" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="25" y="216" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">HW, SW, ISP &amp; Protocols</text>
+      <text x="130" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Internet Access Requirements</text>
 
-• Search Engine Pipeline
-• Crawling, Indexing, Rank
-• Boolean Search Operators
-• Web-Casting (Push/Pull)
-• Streaming, RSS (Really Simple Syndication) & Unicast
+      <line x1="130" y1="264" x2="130" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="25" y="284" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">IP, DNS &amp; URL Anatomy</text>
+      <text x="130" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Addressing &amp; Name Resolution</text>
+
+      <!-- Branch 2: Core Web Architecture -->
+      <rect x="275" y="92" width="210" height="36" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="380" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">2. Core Web Architecture</text>
+
+      <line x1="380" y1="128" x2="380" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="275" y="148" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Web Browsers &amp; Engines</text>
+      <text x="380" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">DOM, CSSOM &amp; JS Runtime</text>
+
+      <line x1="380" y1="196" x2="380" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="275" y="216" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Web Servers (Static/Dyn)</text>
+      <text x="380" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Apache, Nginx &amp; App Routing</text>
+
+      <line x1="380" y1="264" x2="380" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="275" y="284" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">HTTP Methods &amp; Codes</text>
+      <text x="380" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Request/Response, HTTPS &amp; HTTP/1.1–3</text>
+
+      <!-- Branch 3: Discovery & Delivery -->
+      <rect x="525" y="92" width="210" height="36" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="630" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">3. Discovery &amp; Delivery</text>
+
+      <line x1="630" y1="128" x2="630" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="525" y="148" width="210" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="630" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Search Engine Pipeline</text>
+      <text x="630" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Crawling, Indexing &amp; Ranking</text>
+
+      <line x1="630" y1="196" x2="630" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="525" y="216" width="210" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="630" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Boolean Search Operators</text>
+      <text x="630" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">AND, OR, NOT Query Filtering</text>
+
+      <line x1="630" y1="264" x2="630" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u1-s1)"/>
+      <rect x="525" y="284" width="210" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="630" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Web-Casting (Push / Pull)</text>
+      <text x="630" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Streaming, RSS &amp; Unicast</text>
+    </svg>
+  </div>
+</div>
 
 
 
@@ -93,7 +143,7 @@ Transfer Protocol (HTTP) • Searching & Web-Casting Techniques
 | :--- | :--- | :--- |
 | **Fundamental Nature** | Global physical network of interconnected computers, cables, routers & satellites | High-level distributed information service operating **on top** of the Internet |
 | **Creation Origin** | ARPANET (Advanced Research Projects Agency Network, 1969), DoD (U.S. Department of Defense) / Vint Cerf & Bob Kahn | Invented by Sir Tim Berners-Lee at CERN (European Organization for Nuclear Research, 1989) |
-| **Primary Protocols** | TCP (Transmission Control Protocol), IP, UDP (User Datagram Protocol), BGP (Border Gateway Protocol), ICMP (Internet Control Message Protocol) | HTTP, HTTPS (HTTP Secure), WebSocket |
+| **Primary Protocols** | TCP (Transmission Control Protocol), IP (Internet Protocol), UDP (User Datagram Protocol), BGP (Border Gateway Protocol), ICMP (Internet Control Message Protocol) | HTTP, HTTPS (HTTP Secure), WebSocket |
 | **Addressing System** | IP Addresses (e.g. `192.168.1.1` or IPv6 (Internet Protocol version 6)) | Uniform Resource Locators (URLs e.g. `https://...`) |
 | **Metaphor** | The physical highway and asphalt roads system | The delivery trucks, courier packages & cars driving on the highway |
 
@@ -182,7 +232,7 @@ HTML, CSS (Cascading Style Sheets), Web standards)
 1969 — ARPANET (Precursor of the Internet): The U.S. Department of Defense's Advanced
 Research Projects Agency launched ARPANET, connecting four university computers (UCLA (University of California, Los Angeles),
 Stanford, UCSB (University of California, Santa Barbara), Utah) using packet switching.
-1974–1983 — Birth of TCP/IP & DNS: Vint Cerf and Bob Kahn designed TCP/IP; on January 1,
+1974–1983 — Birth of TCP/IP & DNS (Domain Name System): Vint Cerf and Bob Kahn designed TCP/IP; on January 1,
 1983, ARPANET officially adopted TCP/IP as its standard protocol—widely regarded as the
 birthday of the modern Internet. Paul Mockapetris introduced the Domain Name System (DNS) in
 1983.

@@ -1,54 +1,85 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-FUNDAMENTALS OF WEB TECHNOLOGIES • UNIT–3 (6 HOURS) • POINT-WISE STUDY
-NOTES
-- **HTML5 (HyperText Markup Language, 5th Revision):** Semantic Web, Multimedia, Canvas, Storage,
-Forms & Charts
-- **Strictly Syllabus-Aligned Notes:** Complete from-scratch coverage of HTML5 Introduction & Advantages,
-Limitations of HTML4 (HTML version 4), Header/Nav/Section/Article/Footer, HTML5 Elements, Multimedia (Audio & Video),
-Canvas, Web Storage, HTML5 Forms, and Creating Graphs & Charts.
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-III: HTML5 ARCHITECTURE &amp; APIS FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-web-u3-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="350" rx="10" fill="#f8fafc"/>
 
-## PART I: Core & Semantics
+      <!-- Root Node -->
+      <rect x="130" y="14" width="500" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="33" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-III: HTML5 (5TH REVISION) — 6 HOURS</text>
+      <text x="380" y="49" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Semantic Web, Multimedia, Canvas, Storage, Forms &amp; Charts</text>
 
+      <!-- Connectors: Root to 3 Parts -->
+      <path d="M 380 58 L 380 74 L 130 74 L 130 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <line x1="380" y1="58" x2="380" y2="89" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <path d="M 380 58 L 380 74 L 630 74 L 630 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
 
-### 1. HTML5 Intro & Pros
+      <!-- Part I: Core & Semantics -->
+      <rect x="25" y="92" width="210" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="130" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">PART I: Core &amp; Semantics</text>
 
+      <line x1="130" y1="128" x2="130" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="25" y="148" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">HTML5 Intro &amp; HTML4 Limits</text>
+      <text x="130" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Advantages over Legacy HTML4</text>
 
-### 2. Limitations of HTML4
+      <line x1="130" y1="196" x2="130" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="25" y="216" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Semantic Page Structure</text>
+      <text x="130" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Header, Nav, Section &amp; Article</text>
 
+      <line x1="130" y1="264" x2="130" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="25" y="284" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">New HTML5 Elements</text>
+      <text x="130" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Footer, Aside, Mark &amp; Details</text>
 
-### 3. Header, Nav, Section,
+      <!-- Part II: Media & Graphics -->
+      <rect x="275" y="92" width="210" height="36" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="380" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">PART II: Media &amp; Graphics</text>
 
-Articles & Footer
+      <line x1="380" y1="128" x2="380" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="275" y="148" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">HTML5 Multimedia</text>
+      <text x="380" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Native &lt;audio&gt; &amp; &lt;video&gt; Tags</text>
 
-### 4. HTML5 Elements
+      <line x1="380" y1="196" x2="380" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="275" y="216" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">HTML5 2D Canvas API</text>
+      <text x="380" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">2D Context &amp; Pixel Drawing</text>
 
+      <line x1="380" y1="264" x2="380" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="275" y="284" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Canvas vs. SVG</text>
+      <text x="380" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Raster Bitmap vs. Vector XML</text>
 
-## PART II: Media & Graphics
+      <!-- Part III: Data & Apps -->
+      <rect x="525" y="92" width="210" height="36" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="630" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">PART III: Data &amp; Apps</text>
 
+      <line x1="630" y1="128" x2="630" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="525" y="148" width="210" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="630" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">HTML5 Web Storage</text>
+      <text x="630" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">localStorage vs. sessionStorage</text>
 
-### 5. HTML5 Multimedia
+      <line x1="630" y1="196" x2="630" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="525" y="216" width="210" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="630" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Smart HTML5 Forms</text>
+      <text x="630" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Input Types &amp; Native Validation</text>
 
-(Audio & Video Tags)
-
-### 6. HTML5 Canvas
-
-(2D (two-dimensional) Drawing & API (Application Programming Interface))
-• Canvas vs. SVG (Scalable Vector Graphics)
-
-## PART III: Data & Apps
-
-
-### 7. Web Storage
-
-(local vs. session)
-
-### 8. HTML5 Forms
-
-
-### 9. Graphs & Charts
-
-(Bar, Line, Pie)
+      <line x1="630" y1="264" x2="630" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s1)"/>
+      <rect x="525" y="284" width="210" height="48" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="630" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Graphs &amp; Charts</text>
+      <text x="630" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Bar, Line &amp; Pie Visualizations</text>
+    </svg>
+  </div>
+</div>
 
 
 
@@ -108,7 +139,7 @@ ELEMENTS
 
 ### 1.1 Starting From Scratch: What Is HTML5?
 
-- **Full Form & Definition:** HTML5 is the modern
+- **Full Form & Definition:** HTML5 (HyperText Markup Language, 5th Revision) is the modern
 standard language used to structure, organize, and present content on the World Wide Web.
 - **Evolution & Standardization:** Jointly shaped by WHATWG (Web Hypertext Application
 Technology Working Group) and W3C (World Wide Web Consortium); finalized as a W3C Recommendation in October 2014 and
@@ -120,11 +151,11 @@ human language and symbol cleanly).
 
 Four Core Design Principles of HTML5
 
-- **1. Backward Compatibility:** Existing HTML4 web pages continue rendering smoothly in modern
+- **1. Backward Compatibility:** Existing HTML4 (HTML version 4) web pages continue rendering smoothly in modern
 
 browsers without breaking.
 
-- **2. Zero Plugin Dependency:** Native audio, video, and 2D/3D (three-dimensional) graphics run directly inside the
+- **2. Zero Plugin Dependency:** Native audio, video, and 2D (two-dimensional)/3D (three-dimensional) graphics run directly inside the
 
 browser engine.
 
@@ -166,7 +197,7 @@ JavaScript.
 Android, and iOS; mobile browsers automatically pop up tailored keypads (e.g., numeric keypad
 for tel, @ key for email).
 
-- **7. Rich Modern Web APIs:** Integrates Geolocation, Drag-and-Drop, Web Workers (background
+- **7. Rich Modern Web APIs (Application Programming Interfaces):** Integrates Geolocation, Drag-and-Drop, Web Workers (background
 
 threads), and offline caching for app-like web experiences.
 HTML 4.01 (1999 Era)

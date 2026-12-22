@@ -1,34 +1,89 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-<div class="pdf-roadmap-card">
-  <div class="pdf-roadmap-badge">INTELLIGENT AGENT ARCHITECTURE (SENSE ➔ THINK ➔ ACT)</div>
-  <div class="pdf-roadmap-grid">
-    <div class="pdf-roadmap-col col-blue">
-      <div class="pdf-roadmap-col-header">1. ENVIRONMENT</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• External world containing state, tasks, and constraints</div>
-        <div class="roadmap-item">• Emits observable signals captured by agent Sensors</div>
-      </div>
-    </div>
-    <div class="pdf-roadmap-col col-purple">
-      <div class="pdf-roadmap-col-header">2. AGENT CORE (PERCEPT ➔ ACTION)</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• Sensors (Cameras, Microphones, Network sockets, Keyboards)</div>
-        <div class="roadmap-item">• Agent Function <em>f</em>: <em>P</em>* → <em>A</em> mapping percept sequences to actions (where <em>f</em> = agent function, <em>P</em>* = set of all possible percept sequences, and <em>A</em> = set of possible actions)</div>
-        <div class="roadmap-item">• Actuators (Motors, Robotic arms, Display screens, API — Application Programming Interface — calls)</div>
-      </div>
-    </div>
-    <div class="pdf-roadmap-col col-emerald">
-      <div class="pdf-roadmap-col-header">3. PEAS CRITERIA</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• <strong>P</strong>erformance Measure: Objective utility function</div>
-        <div class="roadmap-item">• <strong>E</strong>nvironment: Physical or digital operating space</div>
-        <div class="roadmap-item">• <strong>A</strong>ctuators: Output devices exerting control</div>
-        <div class="roadmap-item">• <strong>S</strong>ensors: Input instruments measuring state</div>
-      </div>
-    </div>
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ INTELLIGENT AGENT ARCHITECTURE &amp; PEAS FEEDBACK FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-aiml-u1-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+        <marker id="flow-arrow-aiml-u1-s2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+        </marker>
+        <marker id="flow-arrow-aiml-u1-s2-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="286" rx="8" fill="#f8fafc"/>
+
+      <!-- Agent Core Dashed Boundary -->
+      <rect x="218" y="16" width="522" height="148" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="479" y="34" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">AGENT CORE (SENSE → THINK → ACT)</text>
+
+      <!-- Environment -->
+      <rect x="20" y="52" width="144" height="88" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="92" y="75" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">ENVIRONMENT</text>
+      <text x="92" y="94" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">External World State</text>
+      <text x="92" y="110" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">Tasks &amp; Constraints</text>
+      <text x="92" y="125" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">Observable Signals</text>
+
+      <!-- Percept Arrow -->
+      <line x1="164" y1="96" x2="224" y2="96" stroke="#2563eb" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2)"/>
+      <text x="193" y="86" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Percept</text>
+
+      <!-- Sensors -->
+      <rect x="230" y="52" width="134" height="88" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="297" y="75" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">SENSORS</text>
+      <text x="297" y="94" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Cameras &amp; Mics</text>
+      <text x="297" y="110" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Network &amp; Inputs</text>
+      <text x="297" y="125" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Measure State</text>
+
+      <line x1="364" y1="96" x2="395" y2="96" stroke="#2563eb" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2)"/>
+
+      <!-- Agent Function -->
+      <rect x="401" y="46" width="166" height="100" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="484" y="68" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">AGENT FUNCTION</text>
+      <text x="484" y="88" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">f(P*) : P* → A</text>
+      <text x="484" y="106" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Maps Percept Sequence</text>
+      <text x="484" y="121" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">to Optimal Action</text>
+
+      <line x1="567" y1="96" x2="598" y2="96" stroke="#2563eb" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2)"/>
+
+      <!-- Actuators -->
+      <rect x="604" y="52" width="124" height="88" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="666" y="75" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">ACTUATORS</text>
+      <text x="666" y="94" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Motors &amp; Arms</text>
+      <text x="666" y="110" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Screens &amp; APIs</text>
+      <text x="666" y="125" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Exert Control</text>
+
+      <!-- Action Feedback Loop back to Environment -->
+      <path d="M 666 140 L 666 186 L 92 186 L 92 145" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2-green)"/>
+      <rect x="275" y="175" width="210" height="20" rx="4" fill="#ecfdf5" stroke="#16a34a" stroke-width="1"/>
+      <text x="380" y="189" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#14532d" text-anchor="middle">Action (Updates Environment)</text>
+
+      <!-- PEAS Feedback Arrow from Environment/Action Loop -->
+      <path d="M 484 214 L 484 151" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#flow-arrow-aiml-u1-s2-orange)"/>
+      <text x="546" y="207" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#7c2d12" text-anchor="middle">PEAS Utility Feedback</text>
+
+      <!-- PEAS Row -->
+      <rect x="20" y="216" width="170" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="105" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">P: Performance</text>
+      <text x="105" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Objective Utility Metric</text>
+
+      <rect x="203" y="216" width="170" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="288" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">E: Environment</text>
+      <text x="288" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Physical or Digital Space</text>
+
+      <rect x="386" y="216" width="170" height="54" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="471" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">A: Actuators</text>
+      <text x="471" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Output Control Devices</text>
+
+      <rect x="569" y="216" width="171" height="54" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="654.5" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">S: Sensors</text>
+      <text x="654.5" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Input State Instruments</text>
+    </svg>
   </div>
-  <div class="pdf-figure-caption">Figure 1.2: General Architecture of an Intelligent Agent Interacting with its Environment</div>
 </div>
 
 
@@ -76,7 +131,7 @@ conclusion?" by tracing the exact rules fired (vital for medical/legal trust).
 
 human specialists and update the Knowledge Base.
 Worked Inference Example (Medical Rule-Based Trace):
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 - **Rule R1:** IF (fever == HIGH) AND (cough == YES) THEN (suspect =
 RESPIRATORY_INFECTION)
@@ -175,7 +230,7 @@ Human Expert
 
 
 and (C) Expert Systems.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 
 ### 4. Difference Between AI, Machine Learning, and Deep Learning
@@ -212,9 +267,9 @@ tail THEN cat) — fails easily on unusual angles or lighting.
 
 - **2. Traditional ML:** Human extracts numeric edge/shape/color features manually, then feeds them
 
-to a classifier (e.g., Decision Tree or SVM) trained on thousands of labeled photos.
+to a classifier (e.g., Decision Tree or SVM — Support Vector Machine) trained on thousands of labeled photos.
 
-- **3. Deep Learning:** Feed raw pixels directly into a Deep CNN; early layers automatically discover
+- **3. Deep Learning:** Feed raw pixels directly into a Deep CNN (Convolutional Neural Network); early layers automatically discover
 
 edges, middle layers discover ears/eyes, and deep layers recognize "Cat" with >98% accuracy.
 (A) Nested Subset Hierarchy (AI ⊃  ML ⊃  DL, where ⊃ means "is a superset of")
@@ -234,7 +289,7 @@ Rule-Based AI
 > 🖼️ **Figure 5: (A) Nested relationship between AI, Machine Learning, and Deep Learning; (B) Classic scaling curve**
 
 showing why Deep Learning outperforms Traditional ML on large datasets.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 
 > 📊 **Table 4: Comprehensive Exam Comparison Matrix — AI vs. Machine Learning vs. Deep Learning**
@@ -304,7 +359,7 @@ Eight Essential Characteristics of an Intelligent System (Full-Marks Exam List):
 
 - **1. Perception:** Ability to gather raw data from the physical or digital world through sensors
 
-(cameras, microphones, GPS, APIs, text inputs) and interpret it meaningfully.
+(cameras, microphones, GPS, APIs — Application Programming Interfaces, text inputs) and interpret it meaningfully.
 
 - **2. Learning & Adaptation:** Improves accuracy and behavior automatically over time from new
 
@@ -325,7 +380,7 @@ adjusting dynamically to unexpected environmental changes.
 - **6. Goal-Directed Rationality:** Consistently selects actions that maximize an explicit Performance
 
 Measure (e.g., minimum travel time, maximum diagnostic accuracy).
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 
 - **7. Knowledge Representation:** Organizes facts, rules, and relationships in structured internal
@@ -412,7 +467,7 @@ creation, API triggers
 User text input,
 button clicks,
 account history
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**

@@ -1,64 +1,88 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-<div class="pdf-roadmap-card">
-  <div class="pdf-roadmap-badge">AI, ML &amp; DEEP LEARNING TAXONOMY HIERARCHY</div>
-  <div class="pdf-roadmap-grid">
-    <div class="pdf-roadmap-col col-blue">
-      <div class="pdf-roadmap-col-header">1. ARTIFICIAL INTELLIGENCE (1956)</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• Broadest umbrella: Systems mimicking human cognition &amp; problem solving</div>
-        <div class="roadmap-item">• Symbolic AI, Expert Systems, Heuristic Search, Knowledge Bases</div>
-      </div>
-    </div>
-    <div class="pdf-roadmap-col col-purple">
-      <div class="pdf-roadmap-col-header">2. MACHINE LEARNING (1980s)</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• Subset of AI: Algorithms that learn predictive rules directly from data</div>
-        <div class="roadmap-item">• Supervised, Unsupervised &amp; Reinforcement Learning (Decision Trees, SVM — Support Vector Machine, Regression)</div>
-      </div>
-    </div>
-    <div class="pdf-roadmap-col col-maroon">
-      <div class="pdf-roadmap-col-header">3. DEEP LEARNING (2010s)</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• Subset of ML: Multi-layered Artificial Neural Networks with backpropagation</div>
-        <div class="roadmap-item">• Automatic hierarchical feature learning from raw data (CNNs — Convolutional Neural Networks, Transformers, LLMs — Large Language Models)</div>
-      </div>
-    </div>
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-1 FOUNDATIONS OF AI &amp; TAXONOMY FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 326" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-aiml-u1-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="326" rx="8" fill="#f8fafc"/>
+
+      <!-- Row 1: AI -> ML -> DL -->
+      <rect x="20" y="16" width="210" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="125" y="36" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Artificial Intelligence (1956)</text>
+      <text x="125" y="53" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Symbolic AI, Logic &amp; Search</text>
+      <text x="125" y="67" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Broadest Umbrella Discipline</text>
+
+      <line x1="230" y1="47" x2="266" y2="47" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+
+      <rect x="272" y="16" width="215" height="62" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="379.5" y="36" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">2. Machine Learning (1980s)</text>
+      <text x="379.5" y="53" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Learns Rules Directly from Data</text>
+      <text x="379.5" y="67" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Trees, SVM &amp; Regression</text>
+
+      <line x1="487" y1="47" x2="520" y2="47" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+
+      <rect x="526" y="16" width="214" height="62" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="633" y="36" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">3. Deep Learning (2010s)</text>
+      <text x="633" y="53" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Multi-Layer Neural Networks</text>
+      <text x="633" y="67" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">CNNs, Transformers &amp; LLMs</text>
+
+      <!-- Connector from Progression to Unit-1 Hub -->
+      <path d="M 633 78 L 633 93 L 380 93 L 380 104" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+
+      <!-- Hub -->
+      <rect x="215" y="108" width="330" height="34" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="380" y="129" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#14532d" text-anchor="middle">Unit-1 Core Topics: Foundations of AI</text>
+
+      <!-- Branch connectors from Hub -->
+      <line x1="380" y1="142" x2="380" y2="155" stroke="#2563eb" stroke-width="2"/>
+      <line x1="135" y1="155" x2="625" y2="155" stroke="#2563eb" stroke-width="2"/>
+      <line x1="135" y1="155" x2="135" y2="165" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <line x1="380" y1="155" x2="380" y2="165" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <line x1="625" y1="155" x2="625" y2="165" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+
+      <!-- Column 1: Core Theory & Types -->
+      <rect x="20" y="169" width="230" height="30" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="135" y="188" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Core Theory &amp; Types</text>
+      <line x1="135" y1="199" x2="135" y2="210" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <rect x="20" y="214" width="230" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="231" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Definition &amp; Turing Test (1950)</text>
+      <text x="135" y="246" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Evolution (1950–Present)</text>
+      <line x1="135" y1="254" x2="135" y2="265" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <rect x="20" y="269" width="230" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="286" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Capability: ANI / AGI / ASI</text>
+      <text x="135" y="302" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">4 Functional Types &amp; AI/ML/DL</text>
+
+      <!-- Column 2: Key Domains & Agents -->
+      <rect x="265" y="169" width="230" height="30" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.8"/>
+      <text x="380" y="188" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#581c87" text-anchor="middle">2. Key Domains &amp; Agents</text>
+      <line x1="380" y1="199" x2="380" y2="210" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <rect x="265" y="214" width="230" height="40" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="380" y="231" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">NLP &amp; Computer Vision (CV)</text>
+      <text x="380" y="246" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Expert Systems (KB + IE)</text>
+      <line x1="380" y1="254" x2="380" y2="265" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <rect x="265" y="269" width="230" height="42" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="380" y="286" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Intelligent Characteristics</text>
+      <text x="380" y="302" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Agent Model &amp; PEAS Criteria</text>
+
+      <!-- Column 3: Applications & Use Cases -->
+      <rect x="510" y="169" width="230" height="30" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="625" y="188" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">3. Applications &amp; Use Cases</text>
+      <line x1="625" y1="199" x2="625" y2="210" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <rect x="510" y="214" width="230" height="40" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="625" y="231" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Healthcare &amp; Agriculture</text>
+      <text x="625" y="246" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Finance &amp; Smart Cities</text>
+      <line x1="625" y1="254" x2="625" y2="265" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u1-s1)"/>
+      <rect x="510" y="269" width="230" height="42" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="625" y="286" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Virtual Assistants &amp; Chatbots</text>
+      <text x="625" y="302" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Autonomous Systems</text>
+    </svg>
   </div>
-  <div class="pdf-figure-caption">Figure 1.1: Nested Taxonomy: Deep Learning $\subset$ Machine Learning $\subset$ Artificial Intelligence (where $\subset$ denotes "is a subset of")</div>
 </div>
-
-B.TECH • FUNDAMENTALS OF ARTIFICIAL INTELLIGENCE & MACHINE LEARNING (AIML) •
-UNIT-I (9 HOURS)
-- **Unit-I:** Foundations of Artificial Intelligence
-Processing, Computer Vision, Expert Systems) • Difference Between AI, Machine Learning & Deep Learning •
-Characteristics of Intelligent Systems • AI Applications Across Industries (Healthcare, Agriculture, Finance, Smart
-Cities) • Use Cases (Virtual Assistants, Autonomous Systems, Chatbots)
-- **UNIT-I:** FOUNDATIONS OF ARTIFICIAL INTELLIGENCE (9 HRS)
-
-### 1. Core Theory & Types
-
-• Definition & Turing Test
-• Evolution (1950–Present)
-- **• Capability:** ANI (Artificial Narrow Intelligence) / AGI (Artificial General Intelligence) / ASI (Artificial Super Intelligence)
-- **• Functionality:** 4 Types
-• AI vs. ML vs. Deep Learning
-
-### 2. Key Domains & Agents
-
-• Natural Language Processing (NLP)
-• Computer Vision (CV)
-• Expert Systems (KB — Knowledge Base + IE — Inference Engine)
-• Intelligent Characteristics
-• Agent Model & PEAS (Performance measure, Environment, Actuators, Sensors)
-
-### 3. Applications & Use Cases
-
-• Healthcare & Agriculture
-• Finance & Smart Cities
-- **• Use Case:** Virtual Assistants
-- **• Use Case:** Autonomous Sys.
-- **• Use Case:** Chatbots
 
 
 
@@ -135,7 +159,7 @@ external action) and Human Performance vs. Rationality (doing what humans do vs.
 
 > 📊 **Table 1: The Four Foundational Perspectives of Artificial Intelligence (Russell & Norvig)**
 
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 Dimension Human-Centered Approach (Empirical) Rational-Centered Approach (Mathematical)
 Thought
@@ -196,8 +220,8 @@ the Second AI Winter (1987–1993) as hand-coded rule bases proved brittle and c
 maintain.
 1997–2011 — Statistical ML & Landmark Victories: Shift from hand-coded rules to data-driven
 Machine Learning. IBM Deep Blue (1997) defeated World Chess Champion Garry Kasparov; IBM
-Watson (2011) won Jeopardy! using NLP.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+Watson (2011) won Jeopardy! using Natural Language Processing (NLP).
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 2012–Present — Deep Learning & Generative AI Era: Driven by GPUs and Big Data, AlexNet
 (2012) revolutionized Computer Vision; DeepMind AlphaGo (2016) defeated Go champion Lee
@@ -232,15 +256,15 @@ system is compared to humans) and (2) Based on Functionality (how the system pro
 memory, awareness, and interaction).
 - **Type-I:** Based on Capabilities (Scope)
 
-### 1. Narrow AI (ANI / Weak AI) — Exists Today
+### 1. Artificial Narrow Intelligence (Narrow AI / ANI / Weak AI) — Exists Today
 
 Excels at ONE specific task (e.g., Siri, Spam Filter, Chess)
 
-### 2. General AI (AGI / Strong AI) — Theoretical
+### 2. Artificial General Intelligence (General AI / AGI / Strong AI) — Theoretical
 
 Human-level reasoning & transfer across ANY cognitive task
 
-### 3. Super AI (ASI) — Hypothetical Future
+### 3. Artificial Super Intelligence (Super AI / ASI) — Hypothetical Future
 
 Surpasses collective human intellect in every domain
 - **Type-II:** Based on Functionality (Behavior)
@@ -270,7 +294,7 @@ Functionality (Reactive to Self-Aware).
 
 > 📊 **Table 2: Comparison Matrix — Narrow AI (ANI) vs. General AI (AGI) vs. Super AI (ASI)**
 
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 Feature
 Artificial Narrow AI (ANI /
@@ -347,7 +371,7 @@ NLU (Natural Language Understanding): Maps messy, ambiguous human text into
 structured machine-readable meaning (handling synonyms, sarcasm, grammar, and context).
 - **NLG (Natural Language Generation):** Converts structured internal data/decisions back into
 fluent, grammatically correct human sentences.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 Five Standard Stages of the NLP Pipeline:
 
@@ -407,7 +431,7 @@ today automatically via Convolutional Neural Networks — CNNs).
 ### 4. Detection / Classification / Segmentation: Labeling what is in the image and precisely where
 
 each object is located.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**

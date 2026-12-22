@@ -56,7 +56,7 @@ Google Drive).
 ### 4. Requirements for Working with Internet and World Wide Web
 
 - **Overview:** Accessing and interacting with the Internet and WWW requires the coordinated
-integration of five essential components: Hardware, Software, Connectivity/ISP, Communication
+integration of five essential components: Hardware, Software, Connectivity/ISP (Internet Service Provider), Communication
 Protocols, and Addressing Systems (IP, DNS, URL).
 
 ### 1. Hardware Requirements:

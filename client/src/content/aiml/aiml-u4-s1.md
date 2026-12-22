@@ -1,51 +1,85 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-AIML (Artificial Intelligence & Machine Learning) • UNIT–4 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE STUDY NOTES
-Introduction to Machine Learning Concepts
-- **Strictly Syllabus-Aligned Notes:** Built point-by-point from zero background to exam depth — covering ML (Machine Learning)
-Overview & Significance, Categories of Learning (Supervised, Unsupervised, Reinforcement), Application
-Areas (Recommendation Systems, Automation, Smart Devices), ML Workflow & Lifecycle, Supervised Learning
-(Classification & Regression), and Unsupervised Learning (Clustering & Association).
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-4 INTRODUCTION TO MACHINE LEARNING FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-aiml-u4-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="320" rx="8" fill="#f8fafc"/>
 
-## PART I: Core ML & Lifecycle
+      <!-- Root Node -->
+      <rect x="195" y="14" width="370" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="39" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Unit-4: Introduction to Machine Learning</text>
 
+      <!-- Branching Connectors -->
+      <line x1="380" y1="54" x2="380" y2="68" stroke="#2563eb" stroke-width="2"/>
+      <line x1="135" y1="68" x2="625" y2="68" stroke="#2563eb" stroke-width="2"/>
+      <line x1="135" y1="68" x2="135" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <line x1="380" y1="68" x2="380" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <line x1="625" y1="68" x2="625" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
 
-### 1. ML Overview &
+      <!-- Part I Column -->
+      <rect x="20" y="84" width="230" height="32" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="135" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">PART I: CORE ML &amp; LIFECYCLE</text>
 
-Significance
+      <line x1="135" y1="116" x2="135" y2="127" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="20" y="131" width="230" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="152" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">1. ML Overview &amp; Significance</text>
 
-### 2. Categories of Learning
+      <line x1="135" y1="165" x2="135" y2="176" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="20" y="180" width="230" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="201" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">2. Categories of Learning</text>
 
+      <line x1="135" y1="214" x2="135" y2="225" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="20" y="229" width="230" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="250" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">3. ML Application Areas</text>
 
-### 3. Application Areas
+      <line x1="135" y1="263" x2="135" y2="274" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="20" y="278" width="230" height="30" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="135" y="297" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">4. ML Workflow &amp; Lifecycle</text>
 
+      <!-- Part II Column -->
+      <rect x="265" y="84" width="230" height="32" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="380" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">PART II: SUPERVISED ML</text>
 
-### 4. Workflow & Lifecycle
+      <line x1="380" y1="116" x2="380" y2="128" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="265" y="132" width="230" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="152" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">5. Classification Intro</text>
+      <text x="380" y="169" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">LogReg, DT, k-NN &amp; SVM</text>
 
+      <line x1="380" y1="180" x2="380" y2="194" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="265" y="198" width="230" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="218" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">6. Regression Intro</text>
+      <text x="380" y="235" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Linear, Multiple &amp; Polynomial</text>
 
-## PART II: Supervised ML
+      <line x1="380" y1="246" x2="380" y2="260" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="265" y="264" width="230" height="38" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="287" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">Metrics &amp; Model Comparison</text>
 
+      <!-- Part III Column -->
+      <rect x="510" y="84" width="230" height="32" rx="7" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="625" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#581c87" text-anchor="middle">PART III: UNSUPERVISED ML</text>
 
-### 5. Classification Intro
+      <line x1="625" y1="116" x2="625" y2="128" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="510" y="132" width="230" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="625" y="152" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">7. Clustering Intro</text>
+      <text x="625" y="169" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">K-Means, Hierarchical &amp; DBSCAN</text>
 
-(LogReg — Logistic Regression, DT — Decision Trees, k-NN — k-Nearest Neighbors, SVM — Support Vector Machine)
+      <line x1="625" y1="180" x2="625" y2="194" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="510" y="198" width="230" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="625" y="218" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">8. Association Rules</text>
+      <text x="625" y="235" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Apriori, Support &amp; Lift</text>
 
-### 6. Regression Intro
-
-(Linear, Multi, Poly)
-• Metrics & Comparison
-
-## PART III: Unsupervised ML
-
-
-### 7. Clustering Intro
-
-(K-Means, Hier. — Hierarchical Clustering, DBSCAN — Density-Based Spatial Clustering of Applications with Noise)
-
-### 8. Association Rules
-
-(Apriori, Support/Lift)
-• Cheat Sheet & Summary
+      <line x1="625" y1="246" x2="625" y2="260" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u4-s1)"/>
+      <rect x="510" y="264" width="230" height="38" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="625" y="287" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">Cheat Sheet &amp; Exam Summary</text>
+    </svg>
+  </div>
+</div>
 
 
 
@@ -91,7 +125,7 @@ Significance
 | **Objective** | Learn mapping function: $Y = f(X)$ | Discover hidden underlying patterns or groupings | Maximize cumulative long-term reward: $\sum \gamma^t R_t$ (where $\gamma \in [0, 1)$ is the discount factor, $t$ is the time step, and $R_t$ is the reward at step $t$) |
 | **Core Problem Types** | **Classification & Regression** | **Clustering & Dimensionality Reduction**| Game playing, Autonomous robotics, Navigation |
 | **Feedback Mechanism** | Immediate direct error feedback on every sample | No external teacher or supervisory signal | Delayed reward / punishment after sequence of actions |
-| **Standard Algorithms** | Linear/Logistic Regression, Decision Trees, SVM, KNN | K-Means, Hierarchical Clustering, PCA (Principal Component Analysis), Apriori | Q-Learning, Deep Q-Networks (DQN), Policy Gradients |
+| **Standard Algorithms** | Linear/Logistic Regression (LogReg), Decision Trees (DT), Support Vector Machine (SVM), k-Nearest Neighbors (k-NN / KNN) | K-Means, Hierarchical Clustering, PCA (Principal Component Analysis), Apriori | Q-Learning, Deep Q-Networks (DQN), Policy Gradients |
 
 
 
@@ -317,7 +351,7 @@ Games
 Key Algorithms Linear/Logistic Reg., DT,
 k-NN, SVM
 K-Means, Hierarchical,
-DBSCAN, Apriori
+DBSCAN (Density-Based Spatial Clustering of Applications with Noise), Apriori
 Q-Learning, SARSA (State–Action–Reward–State–Action), Deep Q-
 Network (DQN)
 Real-Life

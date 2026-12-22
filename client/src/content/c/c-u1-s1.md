@@ -1,29 +1,79 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-B.TECH FIRST YEAR • COMPUTATIONAL & PROBLEM SOLVING IN C
-- **Unit-I:** Programming Fundamentals and Problem
-Solving
-Logic & Types, Algorithm Design, Flowcharts, Pseudocode, Programming Logic, Stepwise Refinement, Debugging &
-Testing, Time & Space Complexity, Basic I/O (Input/Output), Tracing & Dry Run) • Introduction to C Programming (Computer
-Languages, Translators, Features & Applications, Structure of a C Program, Syntax & Semantics, Memory Layout,
-I/O Functions, Indentation & Comments)
-- **UNIT-I:** PROGRAMMING FUNDAMENTALS & PROBLEM SOLVING
-- **Part 1:** Problem Solving Techniques
-• Problem Solving Steps & Classification
-• Logic & Types (Boolean, Predicate, Deductive)
-• Algorithm Design, Flowcharts & Pseudocode
-• Programming Logic & Stepwise Refinement
-• Debugging, Testing, Time & Space Complexity
-• Basic I/O Operations, Tracing & Dry Run
-- **Part 2:** Introduction to C Programming
-• Computer Languages (Low-Level & High-Level)
-- **• Translators:** Compiler, Interpreter, Assembler
-• Features & Applications of C Language
-• Structure of a C Program, Syntax & Semantics
-• Memory Layout (Text, Data, BSS [Block Started by Symbol — uninitialized data], Heap, Stack)
-• I/O Functions, Indentation & Comments
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-I STUDY FLOWCHART: PROGRAMMING FUNDAMENTALS &amp; INTRODUCTION TO C</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 800 405" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-c-u1-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="792" height="397" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
+      <!-- Root Node -->
+      <rect x="170" y="18" width="460" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="400" y="43" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-I: Programming Fundamentals &amp; Problem Solving</text>
 
+      <!-- Root to Part 1 & Part 2 Connectors -->
+      <path d="M 400 58 L 400 74 L 205 74 L 205 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <path d="M 400 74 L 595 74 L 595 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+
+      <!-- Part 1 Header -->
+      <rect x="40" y="92" width="330" height="34" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="205" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Part 1: Problem Solving Techniques</text>
+
+      <!-- Part 1 Flow Nodes -->
+      <line x1="205" y1="126" x2="205" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="40" y="146" width="330" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="205" y="165" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Problem Definition &amp; Classification</text>
+      <text x="205" y="181" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">SDLC Phases, Decision, Search, Counting, Opt.</text>
+
+      <line x1="205" y1="190" x2="205" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="40" y="210" width="330" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="205" y="229" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">2. Logic &amp; Reasoning Paradigms</text>
+      <text x="205" y="245" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Boolean, Predicate, Deductive &amp; Inductive Logic</text>
+
+      <line x1="205" y1="254" x2="205" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="40" y="274" width="330" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="205" y="293" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">3. Algorithms, Flowcharts &amp; Pseudocode</text>
+      <text x="205" y="309" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Stepwise Refinement &amp; ISO Flowchart Symbols</text>
+
+      <line x1="205" y1="318" x2="205" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="40" y="338" width="330" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="205" y="357" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">4. Dry Run, Debugging &amp; Complexity</text>
+      <text x="205" y="373" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Tracing, Testing, Basic I/O, Time &amp; Space</text>
+
+      <!-- Progression Connector: Part 1 -> Part 2 -->
+      <path d="M 370 360 L 400 360 L 400 109 L 426 109" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#flow-arrow-c-u1-s1)"/>
+
+      <!-- Part 2 Header -->
+      <rect x="430" y="92" width="330" height="34" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="595" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">Part 2: Introduction to C Programming</text>
+
+      <!-- Part 2 Flow Nodes -->
+      <line x1="595" y1="126" x2="595" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="430" y="146" width="330" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="595" y="165" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">5. Languages &amp; Translators</text>
+      <text x="595" y="181" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Low/High-Level, Compiler, Interpreter, Assembler</text>
+
+      <line x1="595" y1="190" x2="595" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="430" y="210" width="330" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="595" y="229" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">6. C Structure, Syntax &amp; Semantics</text>
+      <text x="595" y="245" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Features, Applications, Preprocessor &amp; main()</text>
+
+      <line x1="595" y1="254" x2="595" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="430" y="274" width="330" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="595" y="293" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">7. Virtual Memory Layout</text>
+      <text x="595" y="309" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Text, Data, BSS, Heap &amp; Stack Segments</text>
+
+      <line x1="595" y1="318" x2="595" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u1-s1)"/>
+      <rect x="430" y="338" width="330" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="595" y="357" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">8. I/O Functions &amp; Code Style</text>
+      <text x="595" y="373" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">printf(), scanf(), Indentation &amp; Comments</text>
+    </svg>
+  </div>
+</div>
 
 <div class="visual-enrichment-card">
   <div class="visual-card-header">📊 TAXONOMY OF COMPUTATIONAL PROBLEMS &amp; LOGIC PARADIGMS</div>
@@ -62,9 +112,6 @@ I/O Functions, Indentation & Comments)
     </svg>
   </div>
 </div>
-
-
-and Introduction to C Programming.
 
 ### 1. Problem Solving Techniques
 

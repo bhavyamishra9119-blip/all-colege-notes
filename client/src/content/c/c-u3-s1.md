@@ -1,63 +1,111 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-COMPUTATIONAL & PROBLEM SOLVING IN C • UNIT–3 • COMPLETE POINT-WISE STUDY
-NOTES
-Data Handling (Arrays, Strings & Functions) and
-Modular Programming
-& Sorting, String Handling & Storage, Storage Classes (auto, register, static, extern), Library & Built-in String
-Functions, User-Defined Functions, Parameter Passing, Recursion, Macros, and Modular Procedure-Based
-Design.
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-III STUDY FLOWCHART: DATA HANDLING &amp; MODULAR PROGRAMMING IN C</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 800 405" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-c-u3-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="792" height="397" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
-## PART I: Arrays & Strings
+      <!-- Root Node -->
+      <rect x="135" y="18" width="530" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="400" y="43" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-III: Data Handling (Arrays, Strings, Functions) &amp; Modularity</text>
 
-1. 1D (One-Dimensional) & 2D (Two-Dimensional) Arrays
-(Decl. & Init.)
+      <!-- Root to 3 Branches -->
+      <path d="M 400 58 L 400 74 L 141 74 L 141 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <line x1="400" y1="58" x2="400" y2="88" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <path d="M 400 74 L 659 74 L 659 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
 
-### 2. Searching & Sorting
+      <!-- Part I: Arrays & Strings -->
+      <rect x="28" y="92" width="226" height="34" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="141" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">PART I: Arrays &amp; Strings</text>
 
+      <line x1="141" y1="126" x2="141" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="28" y="146" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. 1D &amp; 2D Arrays</text>
+      <text x="141" y="181" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Decl., Init. &amp; Row-Major RAM</text>
 
-### 3. Strings & Storage
+      <line x1="141" y1="190" x2="141" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="28" y="210" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">2. Searching &amp; Sorting</text>
+      <text x="141" y="245" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Linear/Binary, Bubble/Select</text>
 
+      <line x1="141" y1="254" x2="141" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="28" y="274" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">3. Strings &amp; Storage</text>
+      <text x="141" y="309" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Null-Terminated Char Arrays</text>
 
-### 4. Storage Classes (4)
+      <line x1="141" y1="318" x2="141" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="28" y="338" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">4. Storage Classes (4)</text>
+      <text x="141" y="373" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">auto, register, static, extern</text>
 
+      <!-- Progression Connector: Part I -> Part II -->
+      <path d="M 254 360 L 270 360 L 270 109 L 283 109" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#flow-arrow-c-u3-s1)"/>
 
-## PART II: Functions
+      <!-- Part II: Functions -->
+      <rect x="287" y="92" width="226" height="34" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="400" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">PART II: Functions</text>
 
+      <line x1="400" y1="126" x2="400" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="287" y="146" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">5. Library &amp; String Fns</text>
+      <text x="400" y="181" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">strlen, strcpy, strcmp, math</text>
 
-### 5. Library & String Fns
+      <line x1="400" y1="190" x2="400" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="287" y="210" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">6. User-Defined Functions</text>
+      <text x="400" y="245" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Prototype, Def, Call-by-Value</text>
 
+      <line x1="400" y1="254" x2="400" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="287" y="274" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">7. Recursion &amp; Call Stack</text>
+      <text x="400" y="309" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Base Case &amp; Stack Frames</text>
 
-### 6. User-Defined Fns
+      <line x1="400" y1="318" x2="400" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="287" y="338" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">8. Preprocessor Macros</text>
+      <text x="400" y="373" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">#define Macros vs Functions</text>
 
-(Proto, Def, Params)
+      <!-- Progression Connector: Part II -> Part III -->
+      <path d="M 513 360 L 529 360 L 529 109 L 542 109" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#flow-arrow-c-u3-s1)"/>
 
-### 7. Recursion & Stack
+      <!-- Part III: Modularity -->
+      <rect x="546" y="92" width="226" height="34" rx="7" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="659" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">PART III: Modularity</text>
 
+      <line x1="659" y1="126" x2="659" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="546" y="146" width="226" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="659" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">9a. Cohesion &amp; Coupling</text>
+      <text x="659" y="181" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">High Cohesion, Low Coupling</text>
 
-### 8. Preprocessor Macros
+      <line x1="659" y1="190" x2="659" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="546" y="210" width="226" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="659" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">9b. Top-Down vs Bottom-Up</text>
+      <text x="659" y="245" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Stepwise Design Strategies</text>
 
+      <line x1="659" y1="254" x2="659" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="546" y="274" width="226" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="659" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">9c. Procedure Design</text>
+      <text x="659" y="309" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Reusable Multi-File Modules</text>
 
-## PART III: Modularity
-
-
-### 9. Modular Programming
-
-• Cohesion & Coupling
-• Top-Down vs Bot-Up
-• Procedure Design
-
-### 10. Exam Cheat Sheet
-
-
-> 🖼️ **Figure 1: Complete Syllabus Roadmap of Unit–3 (Data Handling & Modular Programming in C)**
-
+      <line x1="659" y1="318" x2="659" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u3-s1)"/>
+      <rect x="546" y="338" width="226" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="659" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">10. Exam Cheat Sheet</text>
+      <text x="659" y="373" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Formulas, Complexity &amp; Traps</text>
+    </svg>
+  </div>
+</div>
 
 ## PART I: ARRAYS, SEARCHING & SORTING, STRINGS AND STORAGE
 
 CLASSES
 
-### 1. Concepts of Arrays (1D & 2D), Declaration & Initialization
+### 1. Concepts of Arrays (1D [One-Dimensional] & 2D [Two-Dimensional]), Declaration & Initialization
 
 
 ### 1.1 Starting From Scratch: What Is an Array?

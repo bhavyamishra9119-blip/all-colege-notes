@@ -1,47 +1,133 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-B.TECH (1ST YEAR) • COMPUTATIONAL & PROBLEM SOLVING IN C • UNIT-IV
-Advanced Data Handling & Dynamic Memory
-Management
-Comprehensive, Point-Wise, Exam-Ready Technical Study Notes with Memory Diagrams, Formulas &
-Worked Programs
-- **Prescribed Unit-IV Syllabus:** 
-- **Pointers:** Basics of pointers, Types of pointer (Null, Void, Wild, Dangling, Function, Near, Far, and Huge
-Pointers), pointer and array, pointer to array, array of pointers, functions returning a pointer.
-- **Structure:** Basics of structure, structure members, structure vs. union, accessing structure members,
-nested structures, array of structures, structure and functions, structures and pointers.
-- **File Handling:** Introduction about file, type of files, file operations (fopen, fscanf, fprintf, fclose).
-- **Dynamic Memory Allocation:** Introduction, malloc, calloc, realloc.
-- **UNIT-IV:** C PROGRAMMING MAP
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-IV STUDY FLOWCHART: ADVANCED DATA HANDLING &amp; DYNAMIC MEMORY MANAGEMENT</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 840 405" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-c-u4-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="832" height="397" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
-### 1. Pointers
+      <!-- Root Node -->
+      <rect x="150" y="18" width="540" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="420" y="43" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-IV: Advanced Data Handling &amp; Dynamic Memory Management</text>
 
-• Basics & Arithmetic
-• 8 Pointer Types
-• Ptr-to-Arr (Pointer-to-Array) vs Arr-of-Ptr (Array-of-Pointers)
-• Func Returning Ptr
+      <!-- Root to 4 Columns -->
+      <path d="M 420 58 L 420 74 L 118.5 74 L 118.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <path d="M 420 74 L 319.5 74 L 319.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <path d="M 420 74 L 520.5 74 L 520.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <path d="M 420 74 L 721.5 74 L 721.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
 
-### 2. Structures
+      <!-- Column 1: Pointers -->
+      <rect x="26" y="92" width="185" height="34" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="118.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Pointers</text>
 
-• Struct & Members
-• Struct vs Union
-• Nested & Array
-• Functions & Pointers
+      <line x1="118.5" y1="126" x2="118.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="26" y="146" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="118.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Basics &amp; Arithmetic</text>
+      <text x="118.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">&amp; Address, * Deref, Scaling</text>
 
-### 3. File Handling
+      <line x1="118.5" y1="190" x2="118.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="26" y="210" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="118.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">8 Pointer Types</text>
+      <text x="118.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Null, Void, Wild, Dangling</text>
 
-• Streams & FILE *
-• Text vs Binary
-• fopen & Modes
-• fprintf, fscanf, fclose
+      <line x1="118.5" y1="254" x2="118.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="26" y="274" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="118.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Arrays &amp; Pointers</text>
+      <text x="118.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Ptr-to-Arr vs Arr-of-Ptr</text>
 
-### 4. Dynamic Memory
+      <line x1="118.5" y1="318" x2="118.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="26" y="338" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="118.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Func Returning Ptr</text>
+      <text x="118.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Safe Heap/Static Returns</text>
 
-• Static vs Heap DMA (Dynamic Memory Allocation)
-• malloc() Alloc
-• calloc() Zero-Init
-• realloc() Resizing
-- **Figure 1.1:** Master Topic Architecture Map of Unit-IV (Computational & Problem Solving in C).
+      <!-- Progression: Col 1 -> Col 2 -->
+      <path d="M 211 360 L 219 360 L 219 109 L 224 109" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#flow-arrow-c-u4-s1)"/>
+
+      <!-- Column 2: Structures -->
+      <rect x="227" y="92" width="185" height="34" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="319.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">2. Structures</text>
+
+      <line x1="319.5" y1="126" x2="319.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="227" y="146" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="319.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Struct &amp; Members</text>
+      <text x="319.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">struct Tag, . &amp; -&gt; Access</text>
+
+      <line x1="319.5" y1="190" x2="319.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="227" y="210" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="319.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Struct vs Union</text>
+      <text x="319.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Separate vs Shared RAM</text>
+
+      <line x1="319.5" y1="254" x2="319.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="227" y="274" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="319.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Nested &amp; Array</text>
+      <text x="319.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Array of Structs &amp; Nesting</text>
+
+      <line x1="319.5" y1="318" x2="319.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="227" y="338" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="319.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Functions &amp; Pointers</text>
+      <text x="319.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Pass by Value vs Address</text>
+
+      <!-- Progression: Col 2 -> Col 3 -->
+      <path d="M 412 360 L 420 360 L 420 109 L 425 109" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#flow-arrow-c-u4-s1)"/>
+
+      <!-- Column 3: File Handling -->
+      <rect x="428" y="92" width="185" height="34" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="520.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">3. File Handling</text>
+
+      <line x1="520.5" y1="126" x2="520.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="428" y="146" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="520.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Streams &amp; FILE *</text>
+      <text x="520.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">stdin, stdout, File Pointer</text>
+
+      <line x1="520.5" y1="190" x2="520.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="428" y="210" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="520.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Text vs Binary Files</text>
+      <text x="520.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">ASCII vs Raw Byte Storage</text>
+
+      <line x1="520.5" y1="254" x2="520.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="428" y="274" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="520.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">fopen() &amp; Modes</text>
+      <text x="520.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">r, w, a, r+, rb, wb Modes</text>
+
+      <line x1="520.5" y1="318" x2="520.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="428" y="338" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="520.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">File I/O &amp; fclose()</text>
+      <text x="520.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">fprintf, fscanf &amp; Cleanup</text>
+
+      <!-- Progression: Col 3 -> Col 4 -->
+      <path d="M 613 360 L 621 360 L 621 109 L 626 109" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#flow-arrow-c-u4-s1)"/>
+
+      <!-- Column 4: Dynamic Memory -->
+      <rect x="629" y="92" width="185" height="34" rx="7" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="721.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">4. Dynamic Memory</text>
+
+      <line x1="721.5" y1="126" x2="721.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="629" y="146" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="721.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">Static vs Heap DMA</text>
+      <text x="721.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Runtime Heap Allocation</text>
+
+      <line x1="721.5" y1="190" x2="721.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="629" y="210" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="721.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">malloc() Allocation</text>
+      <text x="721.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Uninit. Single Byte Block</text>
+
+      <line x1="721.5" y1="254" x2="721.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="629" y="274" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="721.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">calloc() Zero-Init</text>
+      <text x="721.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Zeroed Element Array</text>
+
+      <line x1="721.5" y1="318" x2="721.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+      <rect x="629" y="338" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="721.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">realloc() &amp; free()</text>
+      <text x="721.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Resize Block, Prevent Leaks</text>
+    </svg>
+  </div>
+</div>
 
 ### 1. Pointers in C
 

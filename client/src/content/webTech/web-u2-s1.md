@@ -1,61 +1,85 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-FUNDAMENTALS OF WEB TECHNOLOGIES • UNIT–2 (6 HOURS) • COMPLETE POINT-WISE
-STUDY NOTES
-- **Basics of HTML (HyperText Markup Language):** Website Development, Tags,
-Formatting, Layouts, Images & Frames
-Website, Web Publishing & Hosting, Static vs. Dynamic Websites, Webpage Structure, HTML Features, Tags
-(Header, Title, Body, Paragraph), Lists, Links, Text Styles/Colors/Formatting, Page Layouts, Images &
-Attributes, Image Mapping, and Frames.
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-II: BASICS OF HTML SYLLABUS FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-web-u2-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="350" rx="10" fill="#f8fafc"/>
 
-## PART I: Web Foundations
+      <!-- Root Node -->
+      <rect x="130" y="14" width="500" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="33" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-II: BASICS OF HTML (6 HOURS)</text>
+      <text x="380" y="49" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Website Development, Tags, Formatting, Layouts, Images &amp; Frames</text>
 
+      <!-- Connectors: Root to 3 Parts -->
+      <path d="M 380 58 L 380 74 L 130 74 L 130 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <line x1="380" y1="58" x2="380" y2="89" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <path d="M 380 58 L 380 74 L 630 74 L 630 89" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
 
-### 1. Website Dev. Steps
+      <!-- Part I: Web Foundations -->
+      <rect x="25" y="92" width="210" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="130" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">PART I: Web Foundations</text>
 
+      <line x1="130" y1="128" x2="130" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="25" y="148" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Website Dev &amp; Hosting</text>
+      <text x="130" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">7-Stage Lifecycle &amp; Publishing</text>
 
-### 2. Publishing & Hosting
+      <line x1="130" y1="196" x2="130" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="25" y="216" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Static vs. Dynamic Sites</text>
+      <text x="130" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Fixed HTML vs. Server/DB Apps</text>
 
+      <line x1="130" y1="264" x2="130" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="25" y="284" width="210" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="130" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Webpage Structure</text>
+      <text x="130" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">HTML Core Features &amp; Syntax</text>
 
-### 3. Static vs. Dynamic
+      <!-- Part II: Core Markup -->
+      <rect x="275" y="92" width="210" height="36" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="380" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">PART II: Core Markup</text>
 
+      <line x1="380" y1="128" x2="380" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="275" y="148" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Core HTML Tags</text>
+      <text x="380" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Head, Title, Body &amp; Paragraph</text>
 
-### 4. Webpage Structure
+      <line x1="380" y1="196" x2="380" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="275" y="216" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Lists (OL, UL &amp; DL)</text>
+      <text x="380" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Ordered, Unordered &amp; Definition</text>
 
-• HTML Core Features
+      <line x1="380" y1="264" x2="380" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="275" y="284" width="210" height="48" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="380" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Links &amp; Text Formatting</text>
+      <text x="380" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">&lt;a&gt; Hyperlinks, Styles &amp; Colors</text>
 
-## PART II: Core Markup
+      <!-- Part III: Visual & Frames -->
+      <rect x="525" y="92" width="210" height="36" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="630" y="114" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">PART III: Visual &amp; Frames</text>
 
+      <line x1="630" y1="128" x2="630" y2="145" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="525" y="148" width="210" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="630" y="168" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">Page Layouts</text>
+      <text x="630" y="184" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Tables, Divs &amp; Structural Grids</text>
 
-### 5. HTML Tags & Core
+      <line x1="630" y1="196" x2="630" y2="213" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="525" y="216" width="210" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="630" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">Images &amp; Image Mapping</text>
+      <text x="630" y="252" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">&lt;img&gt; Attributes &amp; &lt;area&gt; Maps</text>
 
-(Head, Title, Body, P)
-
-### 6. Lists (OL — Ordered List, UL — Unordered List, DL — Definition List)
-
-
-### 7. Creating Links (<a>)
-
-
-### 8. Text Styles & Colors
-
-
-## PART III: Visual & Frames
-
-
-### 9. Page Layouts
-
-
-### 10. Images & Attributes
-
-
-### 11. Image Mapping
-
-
-### 12. Frames & Iframes (Inline Frames)
-
-
-### 13. Exam Cheat Sheet
+      <line x1="630" y1="264" x2="630" y2="281" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u2-s1)"/>
+      <rect x="525" y="284" width="210" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="630" y="304" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">Frames, Iframes &amp; Review</text>
+      <text x="630" y="320" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Inline Frames &amp; Exam Cheat Sheet</text>
+    </svg>
+  </div>
+</div>
 
 
 
@@ -125,7 +149,7 @@ Step 1 — Requirement Analysis & Goal Definition: Identify the exact purpose of
 (informational blog, e-commerce store, college portal), define the target audience, and list core
 features and budget.
 Step 2 — Planning & Sitemap Creation: Organize the site hierarchy (Home → About →
-Courses → Contact), plan URL (Uniform Resource Locator) routes, and select the technology stack (HTML, CSS (Cascading Style Sheets), JavaScript,
+Courses → Contact), plan URL (Uniform Resource Locator) routes, and select the technology stack (HTML (HyperText Markup Language), CSS (Cascading Style Sheets), JavaScript,
 backend/database if dynamic).
 Step 3 — UI/UX (User Interface / User Experience) Design & Wireframing: Sketch low-fidelity page wireframes (header, menu,
 content blocks, footer), choose color palettes, typography, and ensure responsive layouts for both

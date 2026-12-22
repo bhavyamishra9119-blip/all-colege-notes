@@ -1,44 +1,80 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-FUNDAMENTALS OF AIML (Artificial Intelligence & Machine Learning) • UNIT–2 (9 HOURS) • COMPLETE FROM-SCRATCH POINT-WISE
-STUDY NOTES
-Searching Algorithms & Knowledge Representation
-- **Strictly Syllabus-Aligned Notes:** Built point-by-point from basic AI concepts to exam mastery — covering
-Searching for Solutions, Uninformed Search (BFS — Breadth-First Search & DFS — Depth-First Search), Data-Driven & Goal-Driven Search, Search with
-Partial Information (Heuristic Search), Logical KR (Knowledge Representation: Propositional & Predicate Calculus, Unification, Resolution),
-Procedural KR (Production Systems & Types), Network KR (Semantic Networks & Conceptual Graphs), and
-Structured KR (Scripts, Frames & Objects).
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ UNIT-2 SEARCHING ALGORITHMS &amp; KNOWLEDGE REPRESENTATION FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-aiml-u2-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="330" rx="8" fill="#f8fafc"/>
 
-## PART I: SEARCHING ALGORITHMS
+      <!-- Root Node -->
+      <rect x="190" y="14" width="380" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="39" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Unit-2: Search Algorithms &amp; Knowledge Representation</text>
 
+      <!-- Root to Part I & Part II -->
+      <line x1="380" y1="54" x2="380" y2="68" stroke="#2563eb" stroke-width="2"/>
+      <line x1="190" y1="68" x2="570" y2="68" stroke="#2563eb" stroke-width="2"/>
+      <line x1="190" y1="68" x2="190" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
+      <line x1="570" y1="68" x2="570" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
-### 1. Searching for Solutions (State Space)
+      <!-- Part I Header -->
+      <rect x="30" y="84" width="320" height="34" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="190" y="106" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">PART I: SEARCHING ALGORITHMS</text>
 
+      <line x1="190" y1="118" x2="190" y2="130" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
-- **2. Uninformed Search:** BFS & DFS
+      <rect x="30" y="134" width="320" height="38" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="190" y="150" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">1. Searching for Solutions (State Space)</text>
+      <text x="190" y="165" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Initial State, Actions, Goal Test &amp; Path Cost</text>
 
+      <line x1="190" y1="172" x2="190" y2="184" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
-### 3. Data-Driven vs. Goal-Driven Search
+      <rect x="30" y="188" width="320" height="38" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="190" y="204" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">2. Uninformed Search: BFS &amp; DFS</text>
+      <text x="190" y="219" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Breadth-First (FIFO) vs. Depth-First (LIFO)</text>
 
+      <line x1="190" y1="226" x2="190" y2="238" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
-- **4. Search with Partial Info:** Heuristic Search
+      <rect x="30" y="242" width="320" height="34" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="190" y="263" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">3. Data-Driven vs. Goal-Driven Search</text>
 
-(Best-First, A* — A-Star — Search, Hill Climbing)
+      <line x1="190" y1="276" x2="190" y2="286" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
-## PART II: KNOWLEDGE REPRESENTATION
+      <rect x="30" y="290" width="320" height="30" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="190" y="309" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">4. Heuristic Search: Best-First, A*, Hill Climbing</text>
 
+      <!-- Part II Header -->
+      <rect x="410" y="84" width="320" height="34" rx="7" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="570" y="106" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">PART II: KNOWLEDGE REPRESENTATION (KR)</text>
 
-- **5. Logical KR:** Propositional & Predicate
+      <line x1="570" y1="118" x2="570" y2="130" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
-Calculus, Unification & Resolution
+      <rect x="410" y="134" width="320" height="38" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="570" y="150" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">5. Logical KR</text>
+      <text x="570" y="165" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Propositional &amp; Predicate Calculus, Resolution</text>
 
-- **6. Procedural KR:** Production Systems
+      <line x1="570" y1="172" x2="570" y2="184" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
+      <rect x="410" y="188" width="320" height="38" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="570" y="204" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">6. Procedural KR</text>
+      <text x="570" y="219" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Production Systems &amp; Control Types</text>
 
-- **7. Network KR:** Semantic Nets & CGs (Conceptual Graphs)
+      <line x1="570" y1="226" x2="570" y2="238" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
 
+      <rect x="410" y="242" width="320" height="34" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="570" y="263" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">7. Network KR: Semantic Nets &amp; CGs</text>
 
-- **8. Structured KR:** Scripts, Frames & Objects
+      <line x1="570" y1="276" x2="570" y2="286" stroke="#2563eb" stroke-width="1.8" marker-end="url(#flow-arrow-aiml-u2-s1)"/>
+
+      <rect x="410" y="290" width="320" height="30" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+      <text x="570" y="309" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">8. Structured KR: Scripts, Frames &amp; Objects</text>
+    </svg>
+  </div>
+</div>
 
 
 
@@ -302,7 +338,7 @@ Fundamentals of
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
 > 
-> - **A* search is guaranteed optimal and complete if the heuristic function h(n) is admissible (never overestimates true cost to goal).**
+> - **A* (A-Star) search is guaranteed optimal and complete if the heuristic function h(n) is admissible (never overestimates true cost to goal).**
 > - **Breadth-First Search (BFS) uses a FIFO Queue and is optimal for uniform step costs; Depth-First Search (DFS) uses a LIFO Stack.**
 
 > ⚠️ **MISTAKES TO AVOID:**

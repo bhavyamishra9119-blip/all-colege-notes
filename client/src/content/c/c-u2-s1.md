@@ -1,81 +1,105 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-B.TECH FIRST YEAR • COMPUTATIONAL & PROBLEM SOLVING IN C
-- **Unit-II:** Core Programming Concepts and Control
-Structures
-Expressions, Precedence & Associativity, Type Conversion, Header Files) • Decision Control Structure (if, if-else, if-
-else-if, switch, Nesting) • Loop Control Structure (for, while, do-while, Nested Loops, goto, break, continue)
-- **UNIT-II:** CORE CONCEPTS & CONTROL STRUCTURES (C)
-
-### 1. Core Programming
-
-• Data Types & Modifiers
-• Constants & Variables
-• Operators & Expressions
-• Precedence & Associativity
-• Type Conversion (Imp [Implicit] / Exp [Explicit])
-• Header Files (#include)
-
-### 2. Decision Control
-
-• Simple if Statement
-• if-else Statement
-• if-else-if Ladder
-• switch-case & Fall-Through
-• Nesting (Nested if / switch)
-• Dangling-else Resolution
-
-### 3. Loop Control
-
-- **• Entry-Controlled:** for, while
-- **• Exit-Controlled:** do-while
-• Nested Loops & Tracing
-- **• Jumping:** break Statement
-- **• Jumping:** continue Statement
-- **• Jumping:** goto & Labels
-
-
-
 <div class="visual-enrichment-card">
-  <div class="visual-card-header">📊 TAXONOMY OF COMPUTATIONAL PROBLEMS &amp; LOGIC PARADIGMS</div>
+  <div class="visual-card-header">🗺️ UNIT-II STUDY FLOWCHART: CORE PROGRAMMING CONCEPTS &amp; CONTROL STRUCTURES</div>
   <div class="visual-diagram-container">
-    <svg width="100%" height="200" viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg">
-      <rect x="20" y="15" width="720" height="170" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.5"/>
-      <text x="380" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">5 Major Classes of Computational Problems</text>
-      <!-- 5 Classes -->
-      <g transform="translate(35, 55)">
-        <rect x="0" y="0" width="130" height="65" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-        <text x="65" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">1. Decision</text>
-        <text x="65" y="42" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Answers YES / NO</text>
-        <text x="65" y="55" font-family="Inter, sans-serif" font-size="8.5" fill="#475569" text-anchor="middle">Is N Prime?</text>
+    <svg width="100%" viewBox="0 0 800 405" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-c-u2-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="792" height="397" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
-        <rect x="140" y="0" width="130" height="65" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-        <text x="205" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">2. Search</text>
-        <text x="205" y="42" font-family="Inter, sans-serif" font-size="9" fill="#78350f" text-anchor="middle">Finds valid solution</text>
-        <text x="205" y="55" font-family="Inter, sans-serif" font-size="8.5" fill="#475569" text-anchor="middle">Linear / Binary search</text>
+      <!-- Root Node -->
+      <rect x="155" y="18" width="490" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="400" y="43" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-II: Core Programming Concepts &amp; Control Structures</text>
 
-        <rect x="280" y="0" width="130" height="65" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-        <text x="345" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">3. Counting</text>
-        <text x="345" y="42" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Counts valid configs</text>
-        <text x="345" y="55" font-family="Inter, sans-serif" font-size="8.5" fill="#475569" text-anchor="middle">Permutations / Subsets</text>
+      <!-- Root to 3 Branches -->
+      <path d="M 400 58 L 400 74 L 141 74 L 141 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <line x1="400" y1="58" x2="400" y2="88" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <path d="M 400 74 L 659 74 L 659 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
 
-        <rect x="420" y="0" width="130" height="65" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-        <text x="485" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">4. Optimization</text>
-        <text x="485" y="42" font-family="Inter, sans-serif" font-size="9" fill="#991b1b" text-anchor="middle">Finds BEST solution</text>
-        <text x="485" y="55" font-family="Inter, sans-serif" font-size="8.5" fill="#475569" text-anchor="middle">Shortest Path / TSP</text>
+      <!-- Column 1: Core Programming -->
+      <rect x="28" y="92" width="226" height="34" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="141" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Core Programming</text>
 
-        <rect x="560" y="0" width="130" height="65" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
-        <text x="625" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#6b21a8" text-anchor="middle">5. Function</text>
-        <text x="625" y="42" font-family="Inter, sans-serif" font-size="9" fill="#6b21a8" text-anchor="middle">Computes output y</text>
-        <text x="625" y="55" font-family="Inter, sans-serif" font-size="8.5" fill="#475569" text-anchor="middle">y = f(x) [e.g. Factorial]</text>
-      </g>
-      <text x="380" y="155" font-family="Inter, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Reasoning: Deductive (General Rule 🠆 Specific Fact) vs. Inductive (Specific Observations 🠆 General Pattern)</text>
+      <line x1="141" y1="126" x2="141" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="28" y="146" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Data Types &amp; Modifiers</text>
+      <text x="141" y="181" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">int, char, float, signed/long</text>
+
+      <line x1="141" y1="190" x2="141" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="28" y="210" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Constants &amp; Variables</text>
+      <text x="141" y="245" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">#define, const, Identifier Rules</text>
+
+      <line x1="141" y1="254" x2="141" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="28" y="274" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Operators &amp; Precedence</text>
+      <text x="141" y="309" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Expressions &amp; Associativity</text>
+
+      <line x1="141" y1="318" x2="141" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="28" y="338" width="226" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="141" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Type Conversion &amp; Headers</text>
+      <text x="141" y="373" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Implicit, Explicit, #include</text>
+
+      <!-- Progression Connector: Col 1 -> Col 2 -->
+      <path d="M 254 360 L 270 360 L 270 109 L 283 109" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#flow-arrow-c-u2-s1)"/>
+
+      <!-- Column 2: Decision Control -->
+      <rect x="287" y="92" width="226" height="34" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="400" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">2. Decision Control</text>
+
+      <line x1="400" y1="126" x2="400" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="287" y="146" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Simple if &amp; if-else</text>
+      <text x="400" y="181" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Single &amp; Dual-Path Branching</text>
+
+      <line x1="400" y1="190" x2="400" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="287" y="210" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">if-else-if Ladder</text>
+      <text x="400" y="245" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Mutually Exclusive Multi-Branch</text>
+
+      <line x1="400" y1="254" x2="400" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="287" y="274" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">switch-case &amp; Fall-Through</text>
+      <text x="400" y="309" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">break &amp; default Case Routing</text>
+
+      <line x1="400" y1="318" x2="400" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="287" y="338" width="226" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="400" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Nesting &amp; Dangling-else</text>
+      <text x="400" y="373" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Nested Blocks &amp; Brace Resolution</text>
+
+      <!-- Progression Connector: Col 2 -> Col 3 -->
+      <path d="M 513 360 L 529 360 L 529 109 L 542 109" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#flow-arrow-c-u2-s1)"/>
+
+      <!-- Column 3: Loop Control -->
+      <rect x="546" y="92" width="226" height="34" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="659" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">3. Loop Control</text>
+
+      <line x1="659" y1="126" x2="659" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="546" y="146" width="226" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="659" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Entry-Controlled Loops</text>
+      <text x="659" y="181" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">for &amp; while (Test Before Body)</text>
+
+      <line x1="659" y1="190" x2="659" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="546" y="210" width="226" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="659" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Exit-Controlled Loop</text>
+      <text x="659" y="245" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">do-while (Runs At Least Once)</text>
+
+      <line x1="659" y1="254" x2="659" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="546" y="274" width="226" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="659" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Nested Loops &amp; Tracing</text>
+      <text x="659" y="309" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Outer-Inner Iteration Tables</text>
+
+      <line x1="659" y1="318" x2="659" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u2-s1)"/>
+      <rect x="546" y="338" width="226" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="659" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Jump Statements</text>
+      <text x="659" y="373" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">break, continue, goto &amp; Labels</text>
     </svg>
   </div>
 </div>
-
-
-in C.
 
 ### 1. Core Programming Concepts
 

@@ -1,28 +1,74 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-<div class="pdf-roadmap-card">
-  <div class="pdf-roadmap-badge">HTML5 SEMANTIC PAGE LAYOUT BLUEPRINT</div>
-  <div class="pdf-roadmap-grid">
-    <div class="pdf-roadmap-col col-blue">
-      <div class="pdf-roadmap-col-header">&lt;header&gt; &amp; &lt;nav&gt;</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• Site identity, branding logo, global primary navigation menu</div>
-      </div>
-    </div>
-    <div class="pdf-roadmap-col col-purple">
-      <div class="pdf-roadmap-col-header">&lt;main&gt; &amp; &lt;article&gt; / &lt;section&gt;</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• Unique core content of the page, self-contained articles, thematic sections</div>
-      </div>
-    </div>
-    <div class="pdf-roadmap-col col-maroon">
-      <div class="pdf-roadmap-col-header">&lt;aside&gt; &amp; &lt;footer&gt;</div>
-      <div class="pdf-roadmap-items">
-        <div class="roadmap-item">• Related sidebars, ads, author bio, copyright notice, legal links</div>
-      </div>
-    </div>
+<div class="visual-enrichment-card">
+  <div class="visual-card-header">🗺️ HTML5 SEMANTIC PAGE LAYOUT FLOWCHART</div>
+  <div class="visual-diagram-container">
+    <svg width="100%" viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="flow-arrow-web-u3-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="365" rx="10" fill="#f8fafc"/>
+
+      <!-- Document Root -->
+      <rect x="230" y="14" width="300" height="38" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="38" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">&lt;body&gt; — Semantic Document Root</text>
+
+      <!-- Arrow: body -> header -->
+      <line x1="380" y1="52" x2="380" y2="69" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s2)"/>
+
+      <!-- Header -->
+      <rect x="120" y="72" width="520" height="42" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="90" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">&lt;header&gt; — Introductory Banner Container</text>
+      <text x="380" y="106" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Site Identity, Branding Logo, Main Title (&lt;h1&gt;) &amp; Tagline</text>
+
+      <!-- Arrow: header -> nav -->
+      <line x1="380" y1="114" x2="380" y2="131" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s2)"/>
+
+      <!-- Nav -->
+      <rect x="120" y="134" width="520" height="40" rx="7" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="380" y="151" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">&lt;nav&gt; — Global Primary Navigation Block</text>
+      <text x="380" y="166" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Primary Menu Links (Home | Courses | Notes | Contact)</text>
+
+      <!-- Branching Arrows: nav -> main & aside -->
+      <path d="M 380 174 L 380 185 L 265 185 L 265 197" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s2)"/>
+      <path d="M 380 174 L 380 185 L 620 185 L 620 197" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s2)"/>
+
+      <!-- Main Container -->
+      <rect x="35" y="200" width="460" height="94" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="265" y="218" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">&lt;main&gt; — Unique Core Page Content (Once Per Page)</text>
+
+      <!-- Section inside Main -->
+      <rect x="52" y="226" width="426" height="58" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="265" y="241" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#14532d" text-anchor="middle">&lt;section&gt; — Thematic Content Group</text>
+
+      <!-- Article 1 & Article 2 inside Section -->
+      <rect x="66" y="248" width="178" height="28" rx="5" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="155" y="266" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#14532d" text-anchor="middle">&lt;article&gt; #1 (Independent)</text>
+
+      <line x1="244" y1="262" x2="281" y2="262" stroke="#475569" stroke-width="1.6" marker-end="url(#flow-arrow-web-u3-s2)"/>
+
+      <rect x="284" y="248" width="178" height="28" rx="5" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="373" y="266" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#14532d" text-anchor="middle">&lt;article&gt; #2 (Self-Contained)</text>
+
+      <!-- Aside Container -->
+      <rect x="515" y="200" width="210" height="94" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="620" y="224" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">&lt;aside&gt;</text>
+      <text x="620" y="244" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Related Sidebar Content</text>
+      <text x="620" y="261" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Ads, Author Bio &amp;</text>
+      <text x="620" y="276" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Supplementary Links</text>
+
+      <!-- Converging Arrows: main & aside -> footer -->
+      <path d="M 265 294 L 265 304 L 380 304 L 380 311" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s2)"/>
+      <path d="M 620 294 L 620 304 L 380 304 L 380 311" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-web-u3-s2)"/>
+
+      <!-- Footer -->
+      <rect x="120" y="314" width="520" height="40" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="380" y="331" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">&lt;footer&gt; — Closing Metadata Container</text>
+      <text x="380" y="346" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Copyright Notice, Author Bio, Legal &amp; Sitemap Links</text>
+    </svg>
   </div>
-  <div class="pdf-figure-caption">Figure 3.1: Standard HTML5 Semantic Page Layout Hierarchy</div>
 </div>
 
 4. <article> (Self-Contained Independent Content)
