@@ -104,7 +104,7 @@
 ### 1. Core Programming Concepts
 
 
-### 1.1 Data Types in C
+#### 1.1 Data Types in C
 
 - **Definition:** A data type specifies the category of data a variable can store, the exact amount of
 memory (in bytes) allocated to it, the range of permissible values, and the set of operations that
@@ -115,9 +115,7 @@ binary pattern 01000001 represents the integer 65 as an int, or the uppercase le
 char.
 - **Classification of C Data Types:** 
 
-### 1. Primary (Fundamental / Built-in) Data Types: int (integers), char (single characters),
-
-float (single-precision floating-point), double (double-precision floating-point), and void
+1. **Primary (Fundamental / Built-in) Data Types:** int (integers), char (single characters), float (single-precision floating-point), double (double-precision floating-point), and void
 (empty / no value).
 
 - **2. Derived Data Types:** Constructed from primary types (e.g., arrays, pointers, functions—
@@ -218,7 +216,7 @@ Extended precision (platform dependent) %Lf
 (−32,768 to +32,767), whereas modern 32-bit/64-bit GCC (GNU Compiler Collection) / Clang (LLVM C compiler) compilers allocate 4 bytes. Use
 the sizeof() operator at runtime to verify exact sizes on any machine.
 
-### 1.2 Constants in C
+#### 1.2 Constants in C
 
 - **Definition:** A constant (also called a literal when written directly in code) is a fixed value that
 cannot be modified during program execution.
@@ -248,9 +246,7 @@ Note that '5' (ASCII 53) is NOT equal to integer 5.
 "A" occupies 2 bytes ('A' and '\0'), whereas 'A' occupies 1 byte.
 Two Ways to Define Named (Symbolic) Constants:
 
-### 1. Using Preprocessor Macro #define: #define PI 3.14159 — Performs pure text
-
-substitution before compilation; takes no memory address, has no data type check, and MUST
+1. **Using Preprocessor Macro #define:** #define PI 3.14159 — Performs pure text substitution before compilation; takes no memory address, has no data type check, and MUST
 NOT end with a semicolon.
 
 - **2. Using const Keyword:** const float PI = 3.14159f; — Creates a read-only typed
@@ -295,7 +291,7 @@ strings)
 column left)
 \a Audible alert (system beep)
 
-### 1.3 Variables in C
+#### 1.3 Variables in C
 
 - **Definition:** A variable is a named storage location in main memory (RAM — Random Access Memory) whose stored value
 can change during program execution. Every variable has four attributes: name (identifier), data
@@ -316,17 +312,11 @@ side of an assignment (e.g., 10 or a + b). Writing 10 = x; or a + b = 5; causes 
 compile-time "lvalue required" error.
 Strict Rules for Naming Variables (Identifiers):
 
-### 1. Allowed characters are strictly alphabets (A–Z, a–z), digits (0–9), and the underscore
+1. **Allowed characters** are strictly alphabets (A–Z, a–z), digits (0–9), and the underscore (_).
 
-(_).
+2. **The first character** MUST be a letter or an underscore (_); it can NEVER begin with a digit (e.g., 1st_num is invalid; num1 and _count are valid).
 
-### 2. The first character MUST be a letter or an underscore (_); it can NEVER begin with a digit
-
-(e.g., 1st_num is invalid; num1 and _count are valid).
-
-### 3. No whitespace or special symbols (@, #, $, -, %, spaces) are permitted (e.g., net-pay
-
-and total marks are invalid).
+3. **No whitespace or special symbols** (@, #, $, -, %, spaces) are permitted (e.g., net-pay and total marks are invalid).
 
 - **4. Case-Sensitivity:** C treats uppercase and lowercase letters as distinct; Sum, sum, and SUM
 

@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 5.2 The HTML5 <audio> Element
+#### 5.2 The HTML5 <audio> Element
 
 - **Purpose:** Embeds sound tracks (music, podcasts, audio lectures) with native play/pause, timeline
 scrubber, and volume buttons.
@@ -17,7 +17,7 @@ muted, and preload (none | metadata | auto).
 Your browser does not support the HTML5 audio element.
 </audio>
 
-### 5.3 The HTML5 <video> Element
+#### 5.3 The HTML5 <video> Element
 
 - **Purpose:** Embeds video clips or tutorials with native play/pause, seek bar, volume, and fullscreen
 controls.
@@ -73,7 +73,7 @@ poster Video only URL of thumbnail image shown before video playback starts
 ### 6. HTML5 Canvas
 
 
-### 6.1 Starting From Scratch: What Is HTML5 Canvas?
+#### 6.1 Starting From Scratch: What Is HTML5 Canvas?
 
 - **Definition:** The <canvas> element creates a blank rectangular pixel-based drawing surface
 (bitmap) inside a web page on which shapes, paths, images, animations, and charts are painted
@@ -85,25 +85,19 @@ The origin (0, 0) sits at the TOP-LEFT corner of the canvas.
 X (+X) increases moving RIGHT; Y (+Y) increases moving DOWNWARD (opposite of standard math
 graphs!).
 
-### 6.2 The 4-Step Canvas Drawing Workflow
+#### 6.2 The 4-Step Canvas Drawing Workflow
 
 
 - **1. Step 1 — Declare Container:** Add <canvas id="myCanvas" width="400" height="200">
 
 </canvas> in the document.
 
-### 2. Step 2 — Grab 2D Rendering Context: Call const ctx = canvas.getContext("2d"); — this
+2. **Step 2 — Grab 2D Rendering Context:** Call const ctx = canvas.getContext("2d"); — this context object holds all drawing tools (brushes, colors, shapes).
 
-context object holds all drawing tools (brushes, colors, shapes).
-
-### 3. Step 3 — Configure Paint Styles: Set ctx.fillStyle (fill color/gradient), ctx.strokeStyle
-
-(outline color), and ctx.lineWidth.
+3. **Step 3 — Configure Paint Styles:** Set ctx.fillStyle (fill color/gradient), ctx.strokeStyle (outline color), and ctx.lineWidth.
 
 
-### 4. Step 4 — Invoke Drawing Commands: Draw rectangles, lines, circular arcs, or text labels onto
-
-the pixel grid.
+4. **Step 4 — Invoke Drawing Commands:** Draw rectangles, lines, circular arcs, or text labels onto the pixel grid.
 <canvas id="board" width="300" height="150" style="border:1px solid #333;">
 </canvas>
 // JavaScript 2D Drawing Example:
@@ -121,22 +115,22 @@ fillRect() arc()
 moveTo() → lineTo() → stroke()
 (b) 4-Step Drawing Pipeline
 
-### 1. Create <canvas id="c">
+##### 1. Create <canvas id="c">
 
 
-### 2. Get ctx = c.getContext("2d")
+##### 2. Get ctx = c.getContext("2d")
 
 
-### 3. Set fillStyle / strokeStyle
+##### 3. Set fillStyle / strokeStyle
 
 
-### 4. Draw Rects, Arcs, Paths, Text
+##### 4. Draw Rects, Arcs, Paths, Text
 
 
 > 🖼️ **Figure 5: HTML5 Canvas Top-Left Coordinate Grid and 4-Step Drawing Pipeline**
 
 
-### 6.3 Essential Canvas 2D Context Methods Reference
+#### 6.3 Essential Canvas 2D Context Methods Reference
 
 Category 2D Context Method / Property What It Draws / Does
 Rectangles fillRect(x, y, w, h)

@@ -66,7 +66,7 @@ robotics
 - **8. Knowledge Engineering:** Scope of Knowledge
 
 
-### 8.1 What Is Knowledge Engineering (KE)?
+#### 8.1 What Is Knowledge Engineering (KE)?
 
 - **Definition:** The engineering discipline dedicated to integrating human expertise into computer
 systems — encompassing the systematic acquisition, validation, representation, inferencing,
@@ -83,7 +83,7 @@ from the encoded knowledge.
 - **5. 5. Explanation & Justification:** Building transparent trace mechanisms so the ES explains its
 reasoning clearly to end users.
 
-### 8.2 The DIKW (Data–Information–Knowledge–Wisdom) Hierarchy & Scope of Knowledge
+#### 8.2 The DIKW (Data–Information–Knowledge–Wisdom) Hierarchy & Scope of Knowledge
 
 Understanding the DIKW Progression (From Raw Symbols to Wisdom):
 - **Data:** Raw, unorganized symbols or measurements with no context (e.g., 103.4).
@@ -114,23 +114,15 @@ via shortcuts (IF warning_light THEN check_oil); Deep knowledge captures underly
 scientific/causal principles (thermodynamics, anatomy).
 A. The 5-Stage Knowledge Engineering Process
 
-### 1. Acquire
+1. **Acquire:** Elicit Facts
 
-Elicit Facts
+2. **Validate:** Verify Rules
 
-### 2. Validate
+3. **Represent:** Code KB
 
-Verify Rules
+4. **Infer:** Run Engine
 
-### 3. Represent
-
-Code KB
-
-### 4. Infer
-
-Run Engine
-
-### 5. Explain
+5. **Explain**
 
 HOW / WHY
 B. DIKW Knowledge Hierarchy
@@ -166,42 +158,29 @@ Fuel."
 ### 9. Difficulties in Knowledge Acquisition (The KA Bottleneck)
 
 
-### 9.1 Why Knowledge Acquisition Is the Hardest Stage in Building an ES
+#### 9.1 Why Knowledge Acquisition Is the Hardest Stage in Building an ES
 
 The Knowledge Acquisition Bottleneck: Coined by Edward Feigenbaum, this refers to the well-
 known fact that extracting, structuring, and verifying knowledge from human experts is the
 slowest, most expensive, and most error-prone stage of creating an Expert System.
 
 
-### 9.2 Categorized Breakdown of Major KA Difficulties
+#### 9.2 Categorized Breakdown of Major KA Difficulties
 
 Group A — Expert-Related Difficulties:
 
-### 1. Tacit / Subconscious Expertise (Polanyi’s Paradox): Seasoned experts solve problems
+1. **Tacit / Subconscious Expertise (Polanyi’s Paradox):** Seasoned experts solve problems almost instinctively — they "know much more than they can tell" and struggle to translate intuitive judgment into explicit IF–THEN rules.
 
-almost instinctively — they "know much more than they can tell" and struggle to translate
-intuitive judgment into explicit IF–THEN rules.
+2. **Scarcity & Limited Availability:** The best experts are busy doing critical real-world work and rarely have spare hours for lengthy interviews.
 
-### 2. Scarcity & Limited Availability: The best experts are busy doing critical real-world work
+3. **Reluctance & Job-Security Fear:** Some experts hesitate to share trade secrets out of fear that the finished Expert System might replace them or diminish their value.
 
-and rarely have spare hours for lengthy interviews.
-
-### 3. Reluctance & Job-Security Fear: Some experts hesitate to share trade secrets out of fear
-
-that the finished Expert System might replace them or diminish their value.
-
-### 4. Cognitive Biases & Inconsistency: Humans occasionally give inconsistent answers across
-
-different days, overlook edge cases, or overstate confidence in familiar solutions.
+4. **Cognitive Biases & Inconsistency:** Humans occasionally give inconsistent answers across different days, overlook edge cases, or overstate confidence in familiar solutions.
 Group B — Knowledge Engineer-Related Difficulties:
 
-### 5. Vocabulary & Communication Gap: The Knowledge Engineer often lacks deep domain
+5. **Vocabulary & Communication Gap:** The Knowledge Engineer often lacks deep domain jargon initially, leading to misunderstood terms or oversimplified rules.
 
-jargon initially, leading to misunderstood terms or oversimplified rules.
-
-### 6. Interviewing & Modeling Errors: Asking leading questions or choosing the wrong
-
-representation format distorts the expert’s true reasoning process.
+6. **Interviewing & Modeling Errors:** Asking leading questions or choosing the wrong representation format distorts the expert’s true reasoning process.
 
 - **7. Cognitive Overload:** Sifting through hours of transcripts, diagrams, and exceptions without
 
@@ -212,15 +191,11 @@ Group C — Domain & Knowledge-Related Difficulties:
 
 on best practices, priorities, or diagnostic thresholds.
 
-### 9. Uncertainty & Incomplete Knowledge: Real-world domains contain noisy data, exceptions
+9. **Uncertainty & Incomplete Knowledge:** Real-world domains contain noisy data, exceptions to every rule, and probabilistic judgments rather than neat binary truths.
 
-to every rule, and probabilistic judgments rather than neat binary truths.
+10. **Dynamic / Evolving Knowledge:** Medical guidelines, tax laws, and software systems change continuously — making captured knowledge stale unless continuously updated.
 
-### 10. Dynamic / Evolving Knowledge: Medical guidelines, tax laws, and software systems
-
-change continuously — making captured knowledge stale unless continuously updated.
-
-### 1. Expert Factors
+1. **Expert Factors**
 
 • Tacit / intuitive skill
 • Busy / scarce time
@@ -228,7 +203,7 @@ change continuously — making captured knowledge stale unless continuously upda
 • Cognitive biases
 • Hard to verbalize
 
-### 2. Engineer & Domain
+2. **Engineer & Domain**
 
 • Jargon / vocab gap
 • Multi-expert conflict
@@ -268,26 +243,24 @@ audits
 ### 10. Methods of Knowledge Acquisition
 
 
-### 10.1 Three Major Categories of Knowledge Acquisition Methods
+#### 10.1 Three Major Categories of Knowledge Acquisition Methods
 
 Knowledge Acquisition methods fall cleanly into three generations ranging from purely human-
 - **led to fully machine-automated:** 
 
-### 1. Category A — Manual Methods (Human Knowledge Engineer directly elicits knowledge).
+1. Category A — Manual Methods (Human Knowledge Engineer directly elicits knowledge).
 
 
-### 2. Category B — Semi-Automated Methods (Interactive software tools assist the Expert or KE).
+2. Category B — Semi-Automated Methods (Interactive software tools assist the Expert or KE).
 
 
-### 3. Category C — Automated Methods (Machine Learning algorithms extract rules directly from
+3. Category C — Automated Methods (Machine Learning algorithms extract rules directly from data).
 
-data).
-
-### 10.2 Detailed Point-Wise Breakdown of Every Method
+#### 10.2 Detailed Point-Wise Breakdown of Every Method
 
 A. Manual Methods (Most Widely Used in Traditional ES)
 
-### 1. Interviews (Primary Elicitation Tool):
+##### 1. Interviews (Primary Elicitation Tool)
 
 - **Unstructured Interview:** Open-ended informal conversation with no rigid script; best during
 the very first meetings to map broad domain boundaries and build rapport.
@@ -296,14 +269,14 @@ conditions, and edge cases; yields systematic, verifiable knowledge.
 - **Semi-Structured Interview:** Hybrid combining a prepared topic checklist with flexible follow-up
 probing.
 
-### 2. Protocol Analysis (Think-Aloud Method):
+##### 2. Protocol Analysis (Think-Aloud Method)
 
 The expert solves a realistic problem while speaking every thought aloud; the session is
 audio/video recorded and transcribed.
 The Knowledge Engineer extracts hidden step-by-step heuristics directly from the verbal trace
 — highly effective for uncovering tacit knowledge!
 
-### 3. Direct Observation & Case Tracking:
+##### 3. Direct Observation & Case Tracking
 
 The KE silently observes the expert handling real cases on the job (e.g., shadowing a
 technician on a factory floor) without interrupting workflow, recording tools checked and

@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 2.8 Indentation and Comments
+#### 2.8 Indentation and Comments
 
 - **Indentation:** 
 - **Definition:** The systematic use of leading spaces (typically 4 spaces) or tabs at the beginning
@@ -21,9 +21,7 @@ preprocessor/compiler—they consume zero memory and add zero runtime overhead.
 
 (e.g., // Convert Celsius to Fahrenheit).
 
-### 2. Multi-Line (Block) Comment (ANSI C89+): Starts with /* and ends with */; can span
-
-one or many lines.
+2. **Multi-Line (Block) Comment (ANSI C89+):** Starts with /* and ends with */; can span one or many lines.
 Critical Exam Rule (No Nesting of Block Comments): C does NOT allow nesting /* ...
 */ inside another /* ... */. Writing /* outer /* inner */ still outer */ causes a
 compile error because the first */ immediately closes the entire comment!
@@ -47,7 +45,7 @@ return 0;                       // Return 0 indicates successful execution
 ### 3. High-Yield Quick-Revision Cheat Sheet
 
 
-### 3.1 Essential Rules, Formulas & Fast-Recall Summary
+#### 3.1 Essential Rules, Formulas & Fast-Recall Summary
 
 - **5 Algorithm Properties (F-D-I-O-E):** Finiteness, Definiteness, Input (≥ 0), Output (≥ 1),
 Effectiveness.

@@ -4,7 +4,7 @@
 ### 5. High-Yield Quick-Revision Cheat Sheet (Exam Capsule)
 
 
-### 5.1 Master Formulas & Key Constants
+#### 5.1 Master Formulas & Key Constants
 
 - **Pointer Arithmetic:** (ptr ± n) = Base_Addr ± (n × sizeof(base_type)); (p2 − p1) =
 (Addr2 − Addr1) ÷ sizeof(base_type).
@@ -18,7 +18,7 @@ sizeof(union) = max(sizeof(members)).
 - **Library Constants & Headers:** NULL ≡ (void*)0; EOF ≡ -1; File I/O → <stdio.h>; DMA →
 <stdlib.h>.
 
-### 5.2 Master Syntax & Operator Quick-Reference
+#### 5.2 Master Syntax & Operator Quick-Reference
 
 
 > 📊 **Table 5.1: Essential Unit-IV Syntax Patterns for Rapid Pre-Exam Revision**
@@ -53,7 +53,7 @@ before using
 Computational & Problem Solving in C • Unit-IV Study Notes
 
 
-### 5.3 Top 10 Common University Exam Mistakes to Avoid
+#### 5.3 Top 10 Common University Exam Mistakes to Avoid
 
 
 - **1. Mistake 1:** Confusing int (*p)[5] with int *p[5] → Fix: Parentheses bind * to p first =
@@ -97,7 +97,7 @@ pointer first.
 
 values; only calloc() zero-initializes memory.
 
-### 5.4 High-Probability B.Tech University Exam Questions (Unit-IV)
+#### 5.4 High-Probability B.Tech University Exam Questions (Unit-IV)
 
 - **Short-Answer (2–3 Marks):** 
 Differentiate between Wild Pointer and Dangling Pointer with code snippets.

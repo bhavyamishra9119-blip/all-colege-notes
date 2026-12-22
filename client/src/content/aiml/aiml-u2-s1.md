@@ -157,7 +157,7 @@
 ### 1. Searching for Solutions (Problem Formulation & State-Space Search)
 
 
-### 1.1 Starting From Scratch: What Is Search in AI?
+#### 1.1 Starting From Scratch: What Is Search in AI?
 
 - **Simple Definition:** In AI, Searching is the systematic process of exploring possible sequences of
 actions from a known starting situation (Initial State) to reach a desired target situation (Goal
@@ -186,7 +186,7 @@ actions; nodes = explored states).
 - **Explored Set (Closed List):** Stores already-visited states to prevent infinite loops in graphs
 with cycles.
 
-### 1.2 The 4 Standard Metrics for Evaluating Any Search Algorithm
+#### 1.2 The 4 Standard Metrics for Evaluating Any Search Algorithm
 
 
 - **1. Completeness:** Is the algorithm guaranteed to find a solution if at least one exists?
@@ -202,15 +202,11 @@ factor b (max children per node), shallowest goal depth d, and max tree depth m.
 - **4. Space Complexity:** Maximum number of nodes kept simultaneously in RAM.
 
 
-### 1. Init Open
+1. **Init Open:** Push Start S0
 
-Push Start S0
+2. **Pick Node:** Pop Frontier
 
-### 2. Pick Node
-
-Pop Frontier
-
-### 3. Goal Test
+3. **Goal Test**
 
 Is n == Goal?
 No 4. Expand Successors
@@ -225,7 +221,7 @@ Return Solution Path (Start → Goal)
 ### 2. Uninformed (Blind) Search Strategies: BFS and DFS
 
 
-### 2.1 What Is Uninformed (Blind) Search?
+#### 2.1 What Is Uninformed (Blind) Search?
 
 - **Definition:** Search algorithms that have NO extra domain clues (no heuristics) telling them how
 close a state is to the goal — they blindly explore the state space in a rigid mechanical order until
@@ -233,7 +229,7 @@ they stumble upon the goal.
 Fundamentals of
 
 
-### 2.2 Breadth-First Search (BFS)
+#### 2.2 Breadth-First Search (BFS)
 
 - **Core Strategy:** Explores the search tree strictly level by level — expands the root (Depth 0),
 then all nodes at Depth 1, then all nodes at Depth 2, and so on.
@@ -241,18 +237,16 @@ then all nodes at Depth 1, then all nodes at Depth 2, and so on.
 and the oldest shallowest node is removed from the front).
 - **Step-by-Step Algorithm:** 
 
-### 1. Enqueue Initial State S0 into the FIFO Queue and mark it visited.
+1. Enqueue Initial State S0 into the FIFO Queue and mark it visited.
 
 
-### 2. While Queue is not empty, dequeue the front node u.
+2. While Queue is not empty, dequeue the front node u.
 
 
-### 3. If u satisfies the Goal Test, stop and return the path!
+3. If u satisfies the Goal Test, stop and return the path!
 
 
-### 4. Otherwise, generate all unvisited neighbors of u, mark them visited, and enqueue them at the
-
-back.
+4. Otherwise, generate all unvisited neighbors of u, mark them visited, and enqueue them at the back.
 - **Performance Characteristics:** 
 Complete? Yes (if branching factor b is finite).
 Optimal? Yes (guaranteed to find the shortest path in number of edges when all step costs are
@@ -260,7 +254,7 @@ equal!).
 - **Time & Space Complexity:** Both O(bd) — Major Drawback: Exponential RAM usage quickly
 exhausts memory on deep problems!
 
-### 2.3 Depth-First Search (DFS)
+#### 2.3 Depth-First Search (DFS)
 
 - **Core Strategy:** Plunges straight down the deepest branch first until hitting a dead end (leaf
 node), then backtracks to the most recent unexplored branch.
@@ -268,17 +262,16 @@ node), then backtracks to the most recent unexplored branch.
 Recursion).
 - **Step-by-Step Algorithm:** 
 
-### 1. Push Initial State S0 onto the LIFO Stack.
+1. Push Initial State S0 onto the LIFO Stack.
 
 
-### 2. While Stack is not empty, pop the top node u.
+2. While Stack is not empty, pop the top node u.
 
 
-### 3. If u is the Goal, stop and return the path.
+3. If u is the Goal, stop and return the path.
 
 
-### 4. If u is unvisited, mark it visited and push all its unvisited children onto the top of the Stack.
-
+4. If u is unvisited, mark it visited and push all its unvisited children onto the top of the Stack.
 - **Performance Characteristics:** 
 Complete? No (can get trapped forever in infinite branches or cycles without visited tracking /
 depth limit).
@@ -319,10 +312,10 @@ limited
 ### 3. Data-Driven and Goal-Driven Search
 
 
-### 3.1 Direction of Search in State-Space Problem Solving
+#### 3.1 Direction of Search in State-Space Problem Solving
 
 
-### 1. Data-Driven Search (Forward Chaining / Bottom-Up Search):
+##### 1. Data-Driven Search (Forward Chaining / Bottom-Up Search)
 
 - **Starting Point:** Begins from the known initial facts / available data (S0) and applies valid
 rules/operators forward until the goal condition is reached.

@@ -74,20 +74,16 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 ### 7. Recursive Functions
 
 
-### 7.1 Starting From Scratch: How Recursion Works
+#### 7.1 Starting From Scratch: How Recursion Works
 
 - **Definition:** A recursive function is a function that calls itself (directly or indirectly) to break a
 complex problem down into smaller, identical sub-problems.
 Two Mandatory Ingredients (Never Omit Either!):
 
-### 1. Base Case (Stopping Condition): The simplest smallest input solved directly without making
-
-another recursive call (e.g., if (n <= 1) return 1;). Missing the base case causes infinite
+1. **Base Case (Stopping Condition):** The simplest smallest input solved directly without making another recursive call (e.g., if (n <= 1) return 1;). Missing the base case causes infinite
 recursion and a Stack Overflow crash!
 
-### 2. Recursive Case (Step Toward Base): Calls the same function with a strictly smaller argument
-
-(e.g., return n * fact(n - 1);).
+2. **Recursive Case (Step Toward Base):** Calls the same function with a strictly smaller argument (e.g., return n * fact(n - 1);).
 How Memory Handles Recursion (The Call Stack): Every recursive call pushes a fresh Stack
 Frame (storing its own local variables and return address) onto the Stack during the Winding
 Phase, then pops frames in LIFO (Last-In, First-Out) order to compute results during the Unwinding Phase.
@@ -172,7 +168,7 @@ Simple linear counting, array loops
 ### 8. Macros (#define Preprocessor Directives)
 
 
-### 8.1 What Is a Macro in C?
+#### 8.1 What Is a Macro in C?
 
 - **Definition:** A Macro is a named code fragment defined with the #define preprocessor directive.
 Before compilation even begins, the C Preprocessor performs pure textual find-and-replace
@@ -180,15 +176,15 @@ wherever the macro name appears.
 - **Syntax Rule:** Never end a #define line with a semicolon ; — otherwise the semicolon gets
 pasted straight into your expressions and causes syntax errors!
 
-### 8.2 Three Standard Categories of Macros
+#### 8.2 Three Standard Categories of Macros
 
 
-### 1. Object-Like Macros (Symbolic Constants):
+##### 1. Object-Like Macros (Symbolic Constants)
 
 - **Example:** #define PI 3.14159 and #define MAX_SIZE 100 — improves readability and
 lets you update a constant across an entire file in one line.
 
-### 2. Function-Like Macros (Parameterized Macros):
+##### 2. Function-Like Macros (Parameterized Macros)
 
 - **Example:** #define SQUARE(x) ((x) * (x)) and #define MAX(a, b) ((a) > (b) ? (a)
 - **:** (b)).
@@ -199,10 +195,9 @@ The Parentheses Trap (Classic Exam Question!):
 - **Side-Effect Warning:** Never pass ++ or -- into a macro — SQ(i++) expands to ((i++) *
 (i++)), incrementing i twice!
 
-### 3. Predefined Standard C Macros: Automatically supplied by the compiler for logging and
+##### 3. Predefined Standard C Macros
 
-- **debugging:** __FILE__ (current filename), __LINE__ (current line number), __DATE__, and
-__TIME__.
+Automatically supplied by the compiler for logging and debugging: __FILE__ (current filename), __LINE__ (current line number), __DATE__, and __TIME__.
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming
 
 ---

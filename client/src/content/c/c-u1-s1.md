@@ -116,16 +116,14 @@
 ### 1. Problem Solving Techniques
 
 
-### 1.1 Introduction to Problem Solving
+#### 1.1 Introduction to Problem Solving
 
 - **Definition:** Problem solving in computer science is the systematic process of analyzing a real-
 world or mathematical task, designing a clear step-by-step computational solution, translating it
 into a programming language, and verifying its correctness.
 Six Standard Phases of Computer Problem Solving (aligned with the SDLC — Software Development Life Cycle):
 
-### 1. Problem Definition & Analysis: Clearly identify what is given (inputs), what is required
-
-(outputs), constraints, and edge cases.
+1. **Problem Definition & Analysis:** Clearly identify what is given (inputs), what is required (outputs), constraints, and edge cases.
 
 - **2. Solution Design (Planning):** Formulate logic using tools such as stepwise refinement,
 
@@ -153,7 +151,7 @@ software as requirements evolve.
 constraints and dry-running an algorithm prevents 80% of logical errors before a single line of C is
 written.
 
-### 1.2 Computational Problem & Its Classification
+#### 1.2 Computational Problem & Its Classification
 
 - **Definition:** A computational problem is a precisely specified mathematical relationship between
 a set of valid inputs (problem instances) and their corresponding desired outputs (solutions)
@@ -170,41 +168,28 @@ Classification Based on Output Nature (Core Exam Matrix):
 
 Problem Category Formal Goal / Output Classic Computing Examples
 
-### 1. Decision Problem Answers a strict YES / NO (True / False)
-
-question for an input instance.
+1. **Decision Problem:** Answers a strict YES / NO (True / False) question for an input instance.
 Is integer $N$ prime? Is year $Y$ (a given calendar year) a leap year?
 Does element $K$ (a target search key) exist in an array?
 
-### 2. Search Problem Finds at least one valid solution (or
-
-index/object) satisfying given constraints.
+2. **Search Problem:** Finds at least one valid solution (or index/object) satisfying given constraints.
 Find the index of search value (key) $X$ in a list; find a
 valid path out of a maze.
 
-### 3. Optimization
-
-Problem
-Finds the best possible (minimum or
+3. **Optimization Problem:** Finds the best possible (minimum or
 maximum) solution according to an
 objective function.
 Find the shortest route between two
 cities; maximize profit within a budget
 (Knapsack).
 
-### 4. Counting Problem Counts the total number of valid
-
-solutions or occurrences matching a
+4. **Counting Problem:** Counts the total number of valid solutions or occurrences matching a
 condition.
 Count how many vowels appear in a
 string; count total prime numbers
 between 1 and N.
 
-### 5. Function
-
-(Computation)
-Problem
-Computes a single unique output value
+5. **Function (Computation) Problem:** Computes a single unique output value
 for every valid input.
 Compute factorial $N!$ (the product $1 \times 2 \times \dots \times N$); calculate roots of a
 quadratic equation; convert Celsius to
@@ -219,33 +204,24 @@ algorithm can ever solve it in general (e.g., the Halting Problem).
 such as $O(n)$ or $O(n^2)$—where Big-O notation $O(\dots)$ expresses the worst-case growth rate of steps as input size $n$ increases (linear $O(n)$, quadratic $O(n^2)$)—whereas Intractable problems require exponential time such as $O(2^n)$, becoming
 impractical for large inputs.
 
-### 1.3 Logic & Its Types
+#### 1.3 Logic & Its Types
 
 - **Definition:** Logic is the formal study of valid reasoning and truth evaluation. In programming,
 logic provides the exact rules that let a computer evaluate conditions and make unambiguous
 decisions.
 Types of Logic Relevant to Computer Science:
 
-### 1. Propositional (Boolean) Logic: Operates on declarative statements (propositions) that are
-
-strictly either True (1) or False (0), combined via logical connectives: AND ( ∧ ), OR ( ∨ ), NOT
+1. **Propositional (Boolean) Logic:** Operates on declarative statements (propositions) that are strictly either True (1) or False (0), combined via logical connectives: AND ( ∧ ), OR ( ∨ ), NOT
 (¬), Implication (→), and Biconditional (↔). Forms the foundation of C conditions (logical AND `&&`, logical OR `||`, logical NOT `!`)
 and digital circuits.
 
-### 2. Predicate (First-Order) Logic: Extends propositional logic with variables, predicates
-
-(properties like IsEven(x)), and quantifiers: Universal Quantifier ( ∀  — "for all") and
+2. **Predicate (First-Order) Logic:** Extends propositional logic with variables, predicates (properties like IsEven(x)), and quantifiers: Universal Quantifier ( ∀  — "for all") and
 Existential Quantifier ( ∃  — "there exists"). Used to formalize loop invariants and database
 queries.
 
-### 3. Deductive Logic (Top-Down Reasoning): Moves from general rules/axioms to a guaranteed
+3. **Deductive Logic (Top-Down Reasoning):** Moves from general rules/axioms to a guaranteed specific conclusion (e.g., Rule: All even numbers are divisible by 2; Fact: 14 is even; Conclusion: 14 is divisible by 2). Used in program verification and static analysis.
 
-- **specific conclusion (e.g., Rule:** All even numbers are divisible by 2; Fact: 14 is even;
-- **Conclusion:** 14 is divisible by 2). Used in program verification and static analysis.
-
-### 4. Inductive Logic (Bottom-Up Reasoning): Observes specific patterns or base cases to
-
-generalize a rule (e.g., Mathematical Induction used to prove loop correctness and recursive
+4. **Inductive Logic (Bottom-Up Reasoning):** Observes specific patterns or base cases to generalize a rule (e.g., Mathematical Induction used to prove loop correctness and recursive
 formulas).
 
 - **5. Fuzzy Logic (Multi-Valued):** Allows partial degrees of truth continuously between 0.0 and
@@ -265,7 +241,7 @@ True (1) True (1) False (0) True (1) True (1) True (1)
 De Morgan's Laws (Essential for Simplifying C Conditions, where $\equiv$ means "is logically equivalent to"):  ¬(P ∧  Q) ≡  (¬P) ∨  (¬Q)   |
 ¬(P ∨  Q) ≡  (¬P) ∧  (¬Q)
 
-### 1.4 Algorithm Design
+#### 1.4 Algorithm Design
 
 - **Definition:** An algorithm is a finite, well-ordered, unambiguous sequence of step-by-step
 instructions designed to take zero or more inputs and produce the required output for a
@@ -315,7 +291,7 @@ finite time using available computing resources.
 - **7. Step 7:** Stop.
 
 
-### 1.5 Flowchart Creation
+#### 1.5 Flowchart Creation
 
 - **Definition:** A flowchart is a standardized graphical (pictorial) representation of an algorithm that
 uses specific geometric shapes connected by directional flow arrows to illustrate the sequence of

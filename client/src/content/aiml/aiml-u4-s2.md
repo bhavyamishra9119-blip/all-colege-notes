@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 3.3 Smart Devices (IoT, Wearables & Edge Machine Learning)
+#### 3.3 Smart Devices (IoT, Wearables & Edge Machine Learning)
 
 How ML Powers Everyday Smart Devices: Embeds lightweight trained models directly onto
 device microchips (Edge ML / TinyML — Tiny Machine Learning for microcontrollers) or syncs sensor streams with cloud ML models for instant
@@ -18,28 +18,22 @@ Smart Homes & Thermostats (e.g., Nest): Learn household occupancy schedules
 automatically to adjust HVAC (Heating, Ventilation, and Air Conditioning) heating/cooling and cut electricity consumption without manual
 programming.
 
-### 1. Recommendation Systems
-
-- **Inputs:** 
-Clicks, Ratings, History
+1. **Recommendation Systems**
+- **Inputs:** Clicks, Ratings, History
 - **Engines:** 
 Content | Collab. | Hybrid
 - **Examples:** 
 Netflix, Amazon, Spotify
 
-### 2. Automation
-
-- **Inputs:** 
-Cameras, LiDAR (Light Detection and Ranging), Sensors
+2. **Automation**
+- **Inputs:** Cameras, LiDAR (Light Detection and Ranging), Sensors
 - **ML Tasks:** 
 Defect Vision, Fault Pred.
 - **Examples:** 
 Self-Driving, Smart Robots
 
-### 3. Smart Devices (IoT)
-
-- **Inputs:** 
-Voice, Heart Rate, Temp
+3. **Smart Devices (IoT)**
+- **Inputs:** Voice, Heart Rate, Temp
 - **Deployment:** 
 On-Device Edge ML + Cloud
 - **Examples:** 
@@ -73,7 +67,7 @@ compute cost
 ### 4. Machine Learning Workflow & Model Development Lifecycle
 
 
-### 4.1 The 8-Stage End-to-End ML Development Lifecycle
+#### 4.1 The 8-Stage End-to-End ML Development Lifecycle
 
 Stage 1 — Problem Formulation & Goal Definition
 Translate a business or engineering need into a clear ML task (Supervised vs. Unsupervised;
@@ -116,37 +110,21 @@ Deploy the validated model into production (REST — Representational State Tran
 Continuously monitor for Data Drift (live real-world data gradually diverging from training data)
 and retrain periodically to preserve accuracy.
 
-### 1. Problem
+1. **Problem Definition**
 
-Definition
+2. **Data Collection**
 
-### 2. Data
+3. **Cleaning & Preprocessing**
 
-Collection
+4. **Feature Engineering**
 
-### 3. Cleaning &
+5. **Train/Val/Test Split**
 
-Preprocessing
+6. **Model Training**
 
-### 4. Feature
+7. **Evaluation & Tuning**
 
-Engineering
-
-### 5. Train/Val/
-
-Test Split
-
-### 6. Model
-
-Training
-
-### 7. Evaluation
-
-& Tuning
-
-### 8. Deploy &
-
-Monitor
+8. **Deploy & Monitor**
 Drift Retraining
 - **Standard Dataset Split:** Training Set (70%) Val 15% Test 15%
 - **Iterative Lifecycle:** Model quality is continuously validated & updated as live data evolves
@@ -168,7 +146,7 @@ Drift Retraining
 
 
 
-### 4.2 Crucial Lifecycle Pitfalls: Underfitting vs. Optimal Fit vs. Overfitting
+#### 4.2 Crucial Lifecycle Pitfalls: Underfitting vs. Optimal Fit vs. Overfitting
 
 - **Underfitting (High Bias):** Model is too simple to capture underlying patterns → performs poorly
 on both Training AND Test data. Fix: Use a richer model, add better features, train longer.
@@ -232,14 +210,12 @@ Memorizes noise (High Var.)
 
 
 
-## PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION &
-
-REGRESSION)
+## PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION & REGRESSION)
 
 - **5. Supervised ML:** Introduction to Classification Algorithms
 
 
-### 5.1 What Is Classification?
+#### 5.1 What Is Classification?
 
 - **Definition:** A supervised learning task where the model predicts a discrete categorical class
 label for a given input example by learning a Decision Boundary separating different classes in
@@ -252,28 +228,28 @@ K categories (e.g., Handwritten Digit 0–9; Sentiment: Positive / Neutral / Neg
 - **Multi-Label Classification:** One input can receive multiple labels simultaneously (e.g., a movie
 tagged as both Action AND Sci-Fi).
 
-### 5.2 Six Core Classification Algorithms (Beginner-Friendly Breakdown)
+#### 5.2 Six Core Classification Algorithms (Beginner-Friendly Breakdown)
 
 
-### 1. Logistic Regression (Probabilistic Linear Classifier)
+##### 1. Logistic Regression (Probabilistic Linear Classifier)
 
 - **Core Idea:** Despite having "Regression" in its name, it is strictly a Classification algorithm. It
 passes a linear weighted sum through the S-shaped Sigmoid Function: P(y = 1) = 1 / (1 + e−(w·x + b)) (where e ≈ 2.718 is Euler's number, w is the weight vector, x is the input vector, and b is the bias), outputting a probability between 0 and 1.
 - **Decision Rule:** If P ≥ 0.5 → Class 1; else → Class 0. Fast, interpretable baseline for binary tasks.
 
-### 2. Decision Tree Classifier (Rule-Splitting Tree)
+##### 2. Decision Tree Classifier (Rule-Splitting Tree)
 
 - **Core Idea:** Recursively splits the dataset at internal nodes using the best feature question
 (measured by Gini Impurity or Information Gain / Entropy) until leaf nodes assign a final class
 label.
 - **Strength:** Easy to read like a flowchart (transparent rules) and requires no feature scaling.
 
-### 3. Random Forest (Ensemble of Decision Trees)
+##### 3. Random Forest (Ensemble of Decision Trees)
 
 - **Core Idea:** Builds many independent Decision Trees on random subsets of data and features
 (Bagging) and combines their predictions via Majority Voting — drastically reducing overfitting
 and boosting accuracy.
-4. k-Nearest Neighbors (k-NN — Instance-Based / Lazy Learner)
+##### 4. k-Nearest Neighbors (k-NN — Instance-Based / Lazy Learner)
 - **Core Idea:** Stores the training dataset; when a new point arrives, computes its distance (e.g.,
 Euclidean distance) to all points, finds the k closest neighbors, and assigns the majority class
 among them.

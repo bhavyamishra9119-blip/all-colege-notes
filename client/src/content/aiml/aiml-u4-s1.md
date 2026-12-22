@@ -135,7 +135,7 @@
 ### 1. Overview of Machine Learning and Its Significance
 
 
-### 1.1 Starting From Scratch: What Is Machine Learning (ML)?
+#### 1.1 Starting From Scratch: What Is Machine Learning (ML)?
 
 - **Simple Definition:** Machine Learning (ML) is a core subset of Artificial Intelligence (AI) that
 enables computers to automatically learn patterns from historical data and improve their
@@ -160,7 +160,7 @@ of relying on fixed human-coded IF–THEN rules.
 - **Deep Learning (DL):** A specialized subset of ML using multi-layered Artificial Neural Networks
 to learn complex hierarchies automatically from huge image, audio, or text datasets.
 
-### 1.2 Traditional Programming vs. Machine Learning Paradigm
+#### 1.2 Traditional Programming vs. Machine Learning Paradigm
 
 - **Traditional Programming:** Human writes explicit step-by-step logic (Input Data + Hard-
 Coded Rules → Output Answers). Fails when rules are too complex, noisy, or constantly
@@ -186,31 +186,18 @@ Deep Learning
 > 🖼️ **Figure 2: Traditional Programming vs. Machine Learning Paradigm and the AI–ML–DL Hierarchy**
 
 
-### 1.3 Significance of Machine Learning in the Modern World
+#### 1.3 Significance of Machine Learning in the Modern World
 
 
-### 1. Handles Massive Data Explosion (Big Data): Modern IoT (Internet of Things) sensors, e-commerce platforms,
+1. **Handles Massive Data Explosion (Big Data):** Modern IoT (Internet of Things) sensors, e-commerce platforms, and medical scanners generate terabytes of daily data far beyond human analytical capacity — ML extracts actionable insights in seconds.
 
-and medical scanners generate terabytes of daily data far beyond human analytical capacity —
-ML extracts actionable insights in seconds.
+2. **Solves Unprogrammable Complex Problems:** Tasks like tumor detection in X-rays, real-time speech translation, or credit-card fraud detection have millions of subtle cues impossible to encode manually with IF–ELSE statements.
 
-### 2. Solves Unprogrammable Complex Problems: Tasks like tumor detection in X-rays, real-time
+3. **Continuous Adaptation to Changing Environments:** Fraudsters, spam tactics, and consumer trends evolve every week; ML models can be retrained on fresh data to adapt automatically.
 
-speech translation, or credit-card fraud detection have millions of subtle cues impossible to
-encode manually with IF–ELSE statements.
+4. **Hyper-Personalization at Scale:** Delivers tailored product suggestions, learning paths, and medical treatments individually to millions of users simultaneously.
 
-### 3. Continuous Adaptation to Changing Environments: Fraudsters, spam tactics, and
-
-consumer trends evolve every week; ML models can be retrained on fresh data to adapt
-automatically.
-
-### 4. Hyper-Personalization at Scale: Delivers tailored product suggestions, learning paths, and
-
-medical treatments individually to millions of users simultaneously.
-
-### 5. Cost Reduction & Predictive Accuracy: Predicts factory machine failures before breakdowns
-
-occur (predictive maintenance) and automates repetitive cognitive work with 24/7 consistency.
+5. **Cost Reduction & Predictive Accuracy:** Predicts factory machine failures before breakdowns occur (predictive maintenance) and automates repetitive cognitive work with 24/7 consistency.
 
 Feature Traditional Programming Machine Learning
 Inputs Provided Input Data + Human-Written Rules Input Data + Expected Output Examples
@@ -230,7 +217,7 @@ forecasting
 - **2. Categories of Learning:** Supervised, Unsupervised & Reinforcement
 
 
-### 2.1 Category 1 — Supervised Learning ("Learning With a Teacher")
+#### 2.1 Category 1 — Supervised Learning ("Learning With a Teacher")
 
 - **Core Principle:** The algorithm trains on a labeled dataset where every input vector X (features)
 is paired with its correct ground-truth output Y (label/target).
@@ -246,7 +233,7 @@ tomorrow’s temperature, stock revenue).
 - **Real-World Examples:** Email spam filtering, bank loan approval, medical disease diagnosis,
 weather temperature forecasting.
 
-### 2.2 Category 2 — Unsupervised Learning ("Learning Without a Teacher")
+#### 2.2 Category 2 — Unsupervised Learning ("Learning Without a Teacher")
 
 - **Core Principle:** The algorithm receives only unlabeled input data (X only — no target Y) and
 must discover hidden structures, groupings, or relationships entirely on its own.
@@ -263,7 +250,7 @@ large transaction logs (e.g., Apriori market basket analysis: "Buyers of Bread o
 - **Real-World Examples:** Customer market segmentation, anomaly/intrusion detection,
 supermarket shelf placement, news topic grouping.
 
-### 2.3 Category 3 — Reinforcement Learning ("Learning by Trial, Error & Rewards")
+#### 2.3 Category 3 — Reinforcement Learning ("Learning by Trial, Error & Rewards")
 
 - **Core Principle:** An autonomous software Agent interacts sequentially with a dynamic
 Environment, takes Actions (a), observes the new State (s), and receives numerical feedback
@@ -293,21 +280,21 @@ rewards).
 - **Real-World Examples:** Game-playing AI (AlphaGo, Chess), autonomous drone/car navigation,
 robotic arm grasping, dynamic traffic-signal control, and warehouse robot routing.
 
-### 1. Supervised Learning
+1. **Supervised Learning**
 
 Labeled Data (X, Y)
 Model + Error Loss
 Predicted Output (ŷ)
 Classification & Regression
 
-### 2. Unsupervised Learning
+2. **Unsupervised Learning**
 
 Unlabeled Data (X only)
 Pattern Discovery
 Hidden Groups / Rules
 Clustering & Association
 
-### 3. Reinforcement Learning
+3. **Reinforcement Learning**
 
 RL Agent (Policy)
 Environment
@@ -367,7 +354,7 @@ robotics
 
 Devices
 
-### 3.1 Recommendation Systems (Personalization Engines)
+#### 3.1 Recommendation Systems (Personalization Engines)
 
 - **What They Do:** Predict a user’s future preference or rating for unseen items (movies, songs,
 products, courses) by learning from past interactions, search history, and item attributes.
@@ -381,7 +368,7 @@ Problem (struggles for brand-new users or brand-new products with zero ratings).
 3. 3. Hybrid Recommendation Systems: Combines Content-Based + Collaborative Filtering to
 overcome cold-start limits and boost accuracy (used by Netflix, YouTube, Amazon, Spotify).
 
-### 3.2 Automation (Intelligent Industrial & Enterprise Systems)
+#### 3.2 Automation (Intelligent Industrial & Enterprise Systems)
 
 Shift From Fixed Automation to Intelligent ML Automation: Traditional factory machines
 repeat rigid programmed motions; ML-powered automation perceives, adapts, predicts, and

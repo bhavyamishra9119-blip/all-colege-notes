@@ -7,19 +7,14 @@ NORMALIZATION
 
 Offset
 
-### 1. Far Pointer A = 0x1234:0x0025: Physical Address = 0x12340 + 0x0025 = 0x12365.
+1. **Far Pointer A = 0x1234:0x0025:** Physical Address = 0x12340 + 0x0025 = 0x12365.
 
+2. **Far Pointer B = 0x1236:0x0005:** Physical Address = 0x12360 + 0x0005 = 0x12365. (Same byte in RAM, yet Far comparison A == B evaluates to False because raw 32-bit pairs differ!)
 
-### 2. Far Pointer B = 0x1236:0x0005: Physical Address = 0x12360 + 0x0005 = 0x12365. (Same
-
-byte in RAM, yet Far comparison A == B evaluates to False because raw 32-bit pairs differ!)
-
-### 3. Normalized Huge Form of 0x12365: Top 4 hex digits = Segment (0x1236), last hex digit =
-
-Offset (0x0005) ⇒  Both normalize uniquely to 0x1236:0x0005, so Huge comparison A == B
+3. **Normalized Huge Form of 0x12365:** Top 4 hex digits = Segment (0x1236), last hex digit = Offset (0x0005) ⇒  Both normalize uniquely to 0x1236:0x0005, so Huge comparison A == B
 evaluates to True.
 
-### 1.3 Pointer and Array Relationship
+#### 1.3 Pointer and Array Relationship
 
 - **Array Decay Principle:** In C expressions, an array name automatically decays to a constant
 pointer pointing to its first element (`arr ≡ &arr[0]`, where `≡` means "is equivalent to").
@@ -29,7 +24,7 @@ pointer pointing to its first element (`arr ≡ &arr[0]`, where `≡` means "is 
 a pointer variable is modifiable (p++ is valid). Also, sizeof(a) returns total array bytes (e.g., 20
 B), while sizeof(p) returns pointer size (4/8 B).
 
-### 1.4 Pointer to Array vs. Array of Pointers (High-Frequency Exam Topic)
+#### 1.4 Pointer to Array vs. Array of Pointers (High-Frequency Exam Topic)
 
 - **Operator Precedence Rule:** Subscript [] has higher precedence than dereference *;
 parentheses decide the declaration's meaning.
@@ -75,7 +70,7 @@ Skips N × sizeof(int) bytes (entire row) Skips sizeof(int *) bytes (next
 pointer slot)
 Typical Use 2D matrix row traversal Array of strings / jagged arrays
 
-### 1.5 Functions Returning a Pointer
+#### 1.5 Functions Returning a Pointer
 
 - **Definition & Syntax:** A C function can return a memory address using data_type
 *function_name(parameter_list) { ... return ptr; }.
@@ -84,13 +79,11 @@ variable (int x = 10; return &x;). When the function exits, its stack frame is d
 producing a Dangling Pointer.
 Three Safe Patterns for Returning a Pointer:
 
-### 1. Return a pointer to a static local variable (persists in Data Segment for program lifetime).
+1. Return a pointer to a static local variable (persists in Data Segment for program lifetime).
 
+2. Return a pointer to dynamically allocated Heap memory (via malloc / calloc).
 
-### 2. Return a pointer to dynamically allocated Heap memory (via malloc / calloc).
-
-
-### 3. Return a pointer derived from an array/pointer passed as an argument by the caller.
+3. Return a pointer derived from an array/pointer passed as an argument by the caller.
 
 - **WORKED EXAMPLE 1.3:** SAFE FUNCTION RETURNING A POINTER TO MAXIMUM ARRAY
 ELEMENT
@@ -116,7 +109,7 @@ Computational & Problem Solving in C • Unit-IV Study Notes
 ### 2. Structures in C
 
 
-### 2.1 Basics of Structure & Structure Members
+#### 2.1 Basics of Structure & Structure Members
 
 - **Definition:** A structure (struct) is a user-defined heterogeneous composite data type that
 groups logically related variables of different data types (called members or fields) under one
@@ -134,7 +127,7 @@ float cgpa;               /* Structure member 3 (4 bytes, Cumulative Grade Point
 struct Student s1 = {101, 'A', 8.95};   /* Variable declaration + initialization
 */
 
-### 2.2 Structure vs. Union
+#### 2.2 Structure vs. Union
 
 - **Core Architectural Difference:** In a struct, every member receives its own separate memory
 block so all members store values simultaneously. In a union, all members share the exact same

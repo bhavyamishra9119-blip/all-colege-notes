@@ -4,7 +4,7 @@ Pass i (Start) Condition (i <= 4) Body: fact = fact * i Update (i++)
 4 4 4 <= 4 (True) fact = 6 * 4 = 24 i becomes 5
 5 5 5 <= 4 (False) Loop Terminates — (Final fact = 24)
 
-### 3.2 The while Loop (Entry-Controlled)
+#### 3.2 The while Loop (Entry-Controlled)
 
 - **Best Use Case:** Sentinel-controlled or condition-controlled iteration where the exact number of
 repetitions is unknown in advance (e.g., processing digits of an arbitrary number, reading input
@@ -41,7 +41,7 @@ Step-by-Step Dry Run (n = 153, rev = 0):
 - **4. Pass 4:** 0 != 0 (F) → Loop terminates; prints Reversed = 351.
 
 
-### 3.3 The do-while Loop (Exit-Controlled)
+#### 3.3 The do-while Loop (Exit-Controlled)
 
 - **Best Use Case:** Menu-driven programs, password/input validation prompts, or any task that
 MUST execute at least once before checking whether to repeat.
@@ -91,7 +91,7 @@ extraction, sentinels)
 Menu systems and
 input validation
 
-### 3.4 Nested Loops
+#### 3.4 Nested Loops
 
 - **Definition:** A nested loop consists of an inner loop placed entirely inside the body of an outer
 loop. Any combination of for, while, and do-while can be nested.
@@ -127,12 +127,12 @@ i = 3 j = 1, 2, 3 3 1 2 3
 i = 4 j = 1, 2, 3, 4 4 1 2 3 4
 - **Total printf("%d ", j) Executions:** 10 (= 4×5/2) 4 rows printed
 
-### 3.5 Use of Jumping Statements (break, continue, goto)
+#### 3.5 Use of Jumping Statements (break, continue, goto)
 
 - **Definition:** Jumping statements unconditionally transfer program control from one point to
 another, overriding normal loop or sequential execution.
 
-### 1. The break Statement
+##### 1. The break Statement
 
 - **Working Principle:** Immediately terminates the nearest enclosing loop (for, while, do-
 while) or switch statement and transfers control to the first statement immediately following
@@ -153,7 +153,7 @@ break;   // Factor found; no need to test remaining divisors
 }
 printf(isPrime && n > 1 ? "Prime\n" : "Not Prime\n");
 
-### 2. The continue Statement
+##### 2. The continue Statement
 
 - **Working Principle:** Skips the remaining statements of the current loop iteration and
 immediately forces the next iteration of the nearest enclosing loop. Valid ONLY inside loops
@@ -172,7 +172,7 @@ printf("%d ", i);
 }
 // Output: 1 2 4 5
 
-### 3. The goto Statement
+##### 3. The goto Statement
 
 - **Working Principle:** Performs an unconditional jump directly to a user-defined label within the
 same function. A label is any valid identifier followed by a colon (label_name:).

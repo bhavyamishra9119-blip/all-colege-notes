@@ -11,7 +11,7 @@ Best Use Case Small or constantly changing unsorted
 lists
 Large static sorted arrays / dictionaries
 
-### 2.2 Sorting Techniques (Arranging Elements in Order)
+#### 2.2 Sorting Techniques (Arranging Elements in Order)
 
 A. Bubble Sort (Adjacent Swapping)
 - **Mechanism:** Repeatedly scans adjacent pairs (a[j] and a[j+1]) and swaps them if out of
@@ -101,7 +101,7 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 ### 3. String Handling & String Storage in C
 
 
-### 3.1 Starting From Scratch: How Strings Work in C
+#### 3.1 Starting From Scratch: How Strings Work in C
 
 - **No Native String Type:** Unlike Python or Java, C has no dedicated string data type.
 - **C String Definition:** A C string is simply a 1D array of characters (char) terminated by a
@@ -111,29 +111,29 @@ strlen() would keep reading past the end of the array into random garbage RAM!
 - **Sizing Rule:** To store a string of N visible characters, you MUST allocate at least N + 1 bytes (the
 - **extra 1 byte holds '\0'). Example:** "HELLO" has length 5, but occupies 6 bytes!
 
-### 3.2 String Storage & Initialization Methods
+#### 3.2 String Storage & Initialization Methods
 
 
-### 1. String Literal into Mutable Array (Stack Storage — Recommended):
+##### 1. String Literal into Mutable Array (Stack Storage — Recommended)
 
 char s1[] = "HELLO"; → Compiler automatically appends '\0' (size = 6 bytes).
 Characters can be modified (e.g., s1[0] = 'J'; is valid).
 
-### 2. Character-by-Character Brace Initialization:
+##### 2. Character-by-Character Brace Initialization
 
 char s2[6] = {'H', 'E', 'L', 'L', 'O', '\0'}; → You MUST write '\0' explicitly!
 
-### 3. Character Pointer to String Literal (Read-Only Data Segment):
+##### 3. Character Pointer to String Literal (Read-Only Data Segment)
 
 const char *p = "HELLO"; → Pointer p sits on Stack pointing to read-only memory.
 Attempting p[0] = 'J'; causes a runtime crash!
 
-### 4. Array of Strings (2D Character Array):
+##### 4. Array of Strings (2D Character Array)
 
 char names[3][10] = {"Amit", "Neha", "Raj"}; → Each row holds one null-terminated
 string up to 9 characters + '\0'.
 
-### 3.3 String Input / Output & Manual Traversal
+#### 3.3 String Input / Output & Manual Traversal
 
 - **Important scanf Rule:** Never write & before a string array name in scanf("%s", str);
 because str is already a base memory address! However, scanf("%s") stops at the very first
@@ -179,7 +179,7 @@ trailing newline
 ### 4. Storage Classes in C (auto, register, static, extern)
 
 
-### 4.1 What Does a Storage Class Control?
+#### 4.1 What Does a Storage Class Control?
 
 Every variable in C has a Storage Class that defines four exact attributes:
 
@@ -196,7 +196,7 @@ Register).
 - **4. Lifetime (Longevity):** How long the variable stays alive in memory during execution.
 
 
-### 4.2 Detailed Breakdown of All Four C Storage Classes
+#### 4.2 Detailed Breakdown of All Four C Storage Classes
 
 1. auto (Automatic — Default for Local Variables)
 - **Behavior:** Every ordinary local variable declared inside a function or block is auto by default

@@ -4,7 +4,7 @@
 ### 6. AI Applications Across Industries
 
 
-### 6.1 AI in Healthcare
+#### 6.1 AI in Healthcare
 
 Medical Imaging & Early Diagnostics: Computer Vision (CNNs) analyzes X-rays, CT (Computed Tomography) scans,
 MRIs, and retinal scans to detect tumors, fractures, tuberculosis, and diabetic retinopathy earlier
@@ -16,7 +16,7 @@ Predictive Analytics & Patient Monitoring: ML models analyze Electronic Health R
 Robotic-Assisted Surgery & Virtual Triage: Precision surgical assistants stabilize micro-
 incisions, while NLP symptom-checkers route patients to appropriate specialists 24×7.
 
-### 6.2 AI in Agriculture (Smart / Precision Farming)
+#### 6.2 AI in Agriculture (Smart / Precision Farming)
 
 - **Crop Disease & Pest Detection:** Drones and smartphone cameras running Computer Vision
 inspect leaf imagery to identify blights, fungal infections, and locust infestations early, enabling
@@ -28,7 +28,7 @@ on weeds rather than healthy crops, cutting chemical runoff and labor shortages.
 - **Yield Forecasting & Price Advisory:** Satellite imagery and weather-based ML models forecast
 harvest volume and advise farmers on optimal sowing dates and market pricing.
 
-### 6.3 AI in Finance & Banking
+#### 6.3 AI in Finance & Banking
 
 - **Real-Time Fraud Detection:** Anomaly-detection ML models evaluate every credit card or UPI (Unified Payments Interface)
 transaction in milliseconds (checking location, amount, merchant pattern) to block fraudulent
@@ -42,7 +42,7 @@ patterns automatically and offers personalized low-cost investment portfolio man
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
 
 
-### 6.4 AI in Smart Cities
+#### 6.4 AI in Smart Cities
 
 - **Intelligent Traffic Management:** Computer Vision traffic cameras count real-time vehicle density
 at intersections and dynamically optimize signal timings, reducing congestion and emergency-
@@ -92,7 +92,7 @@ Lower commute times, energy
 
 Chatbots
 
-### 7.1 Virtual Assistants
+#### 7.1 Virtual Assistants
 
 - **Definition:** A Virtual Assistant (e.g., Apple Siri, Amazon Alexa, Google Assistant) is an AI-
 powered, voice- and text-enabled personal software agent capable of understanding natural
@@ -104,13 +104,9 @@ Six-Stage End-to-End Voice Working Pipeline:
 
 ("Hey Siri", "Alexa").
 
-### 2. ASR (Automatic Speech Recognition): Converts acoustic sound waves into raw text
+2. **ASR (Automatic Speech Recognition):** Converts acoustic sound waves into raw text transcripts.
 
-transcripts.
-
-### 3. NLU (Intent & Entity Extraction): Identifies what the user wants (Intent) and specific
-
-parameters (Entities).
+3. **NLU (Intent & Entity Extraction):** Identifies what the user wants (Intent) and specific parameters (Entities).
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
 
 
@@ -121,10 +117,10 @@ Weather API).
 - **5. NLG (Response Formulation):** Composes a concise natural-language confirmation sentence.
 
 
-### 6. TTS (Text-to-Speech Synthesis): Converts the text reply into human-like spoken audio.
+6. **TTS (Text-to-Speech Synthesis):** Converts the text reply into human-like spoken audio.
 
 
-### 7.2 Autonomous Systems
+#### 7.2 Autonomous Systems
 
 - **Definition:** An Autonomous System (e.g., Self-Driving Cars like Waymo/Tesla Autopilot,
 Autonomous Delivery Drones, Amazon Warehouse Kiva Robots, Mars Rovers) is an
@@ -141,9 +137,7 @@ Four-Stage Autonomous Control Loop (Sense → Perceive → Plan → Act):
 
 predicts other vehicles' trajectories.
 
-### 3. Plan (Decision & Path Planning): Computes a collision-free, traffic-law-compliant trajectory
-
-and velocity profile in real time.
+3. **Plan (Decision & Path Planning):** Computes a collision-free, traffic-law-compliant trajectory and velocity profile in real time.
 
 - **4. Act (Control Execution):** Sends smooth continuous electrical signals to physical actuators
 
@@ -154,29 +148,20 @@ SAE (Society of Automotive Engineers) Six Levels of Driving Autonomy (Exam Bonus
 full self-driving inside geofenced areas) → Level 5 (Full Autonomy: everywhere, no steering wheel
 required).
 
-### 7.3 Chatbots
+#### 7.3 Chatbots
 
 - **Definition:** A Chatbot is a conversational AI software program designed to simulate human-like
 text or voice dialogues with users over messaging apps, websites, or customer-support portals
 (e.g., banking support bots, e-commerce order trackers, ChatGPT).
 Three Generations / Types of Chatbots:
 
-### 1. Rule-Based (Menu / Decision-Tree) Chatbots: Rely on fixed keyword matching and
+1. **Rule-Based (Menu / Decision-Tree) Chatbots:** Rely on fixed keyword matching and predefined button flows. Fast and predictable for FAQs (Frequently Asked Questions), but break immediately if the user phrases a question unexpectedly.
 
-predefined button flows. Fast and predictable for FAQs (Frequently Asked Questions), but break immediately if the user
-phrases a question unexpectedly.
-
-### 2. AI / NLP-Powered (Retrieval & Intent) Chatbots: Use Machine Learning and NLP to classify
-
-user Intents and extract Entities, handling typos, synonyms, and multi-turn conversation
-context.
+2. **AI / NLP-Powered (Retrieval & Intent) Chatbots:** Use Machine Learning and NLP to classify user Intents and extract Entities, handling typos, synonyms, and multi-turn conversation context.
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
 
 
-### 3. Generative AI (LLM-Powered) Chatbots: Built on large Transformer models capable of open-
-
-ended reasoning, code generation, summarization, and dynamic human-like dialogue across
-virtually any topic.
+3. **Generative AI (LLM-Powered) Chatbots:** Built on large Transformer models capable of open- ended reasoning, code generation, summarization, and dynamic human-like dialogue across virtually any topic.
 - **Worked Chatbot NLU Parsing Example:** 
 - **User Message:** "Book a train ticket from Delhi to Jaipur tomorrow morning."
 -> Detected Intent:   BOOK_TRAIN_TICKET
@@ -185,40 +170,26 @@ virtually any topic.
 -> Action Triggered:  Query Railway API -> Return available trains to user.
 (A) Virtual Assistant & AI Chatbot Pipeline (Voice Adds ASR + TTS; Text Chatbots Start at NLU):
 
-### 1. Wake/ASR
+1. **Wake/ASR:** Speech → Text
 
-Speech → Text
+2. **NLU Engine:** Intent + Entities
 
-### 2. NLU Engine
+3. **Dialog & APIs:** Context / Action / DB
 
-Intent + Entities
+4. **NLG Reply:** Text Response
 
-### 3. Dialog & APIs
-
-Context / Action / DB
-
-### 4. NLG Reply
-
-Text Response
-
-### 5. TTS / UI
+5. **TTS / UI**
 
 Voice or Chat Out
 (B) Autonomous System Closed-Loop Architecture (Self-Driving Vehicle / Drone / Robot):
 
-### 1. Sensor Fusion
+1. **Sensor Fusion:** LiDAR, Radar, Cam
 
-LiDAR, Radar, Cam
+2. **Perception (CV):** Objects, Lanes, Map
 
-### 2. Perception (CV)
+3. **Path Planning:** Safe Trajectory / Rules
 
-Objects, Lanes, Map
-
-### 3. Path Planning
-
-Safe Trajectory / Rules
-
-### 4. Control & Act
+4. **Control & Act**
 
 Steer, Brake, Throttle
 Continuous Real-Time Environmental Feedback Loop

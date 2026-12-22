@@ -3,7 +3,7 @@
 - **Exam Golden Rule of Modular Design:** Always aim for HIGH COHESION inside each module and
 LOW COUPLING between different modules!
 
-### 9.3 Top-Down vs. Bottom-Up Design & Procedure-Based Design in C
+#### 9.3 Top-Down vs. Bottom-Up Design & Procedure-Based Design in C
 
 Top-Down Design (Stepwise Refinement — Classic C Approach):
 Starts with the highest-level problem (main()) and recursively breaks it down into smaller
@@ -36,9 +36,7 @@ across thousands of lines.
 
 stepping on each other’s code.
 
-### 4. Better Readability & Maintenance: Updating one business rule requires editing only one
-
-module.
+4. **Better Readability & Maintenance:** Updating one business rule requires editing only one module.
 
 - **5. Information Hiding:** Callers only need to know what a function takes and returns, not its
 

@@ -2,14 +2,10 @@
 
 - **Two Forms of #include Directive:** 
 
-### 1. Angle Brackets — #include <filename.h>: Used for standard system library header files
-
-(e.g., <stdio.h>). Instructs the preprocessor to search only the standard compiler include
+1. **Angle Brackets — #include <filename.h>:** Used for standard system library header files (e.g., <stdio.h>). Instructs the preprocessor to search only the standard compiler include
 directories.
 
-### 2. Double Quotes — #include "filename.h": Used for user-defined header files (e.g.,
-
-"myutils.h"). Searches the current project directory first, and falls back to standard system
+2. **Double Quotes — #include "filename.h":** Used for user-defined header files (e.g., "myutils.h"). Searches the current project directory first, and falls back to standard system
 directories if not found.
 - **Why Header Files Are Essential:** 
 Enables compile-time verification of function argument types and return types (preventing
@@ -70,7 +66,7 @@ flow by evaluating a condition and choosing which block of statements to execute
 - **Truth Evaluation Rule in C:** Any expression evaluating to zero (0) is treated as False; any non-
 zero value (positive or negative, e.g., 1, -5, 3.14) is treated as True.
 
-### 2.1 Simple if Statement (One-Way Selection)
+#### 2.1 Simple if Statement (One-Way Selection)
 
 - **Working Principle:** Evaluates the test condition inside parentheses. If the condition is True (non-
 zero), the statement block executes. If False (0), the block is skipped and control moves directly

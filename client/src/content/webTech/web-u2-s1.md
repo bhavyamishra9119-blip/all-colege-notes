@@ -143,7 +143,7 @@ STRUCTURE
 ### 1. Steps for Developing a Website
 
 
-### 1.1 Starting From Scratch: The 7-Stage Website Development Lifecycle
+#### 1.1 Starting From Scratch: The 7-Stage Website Development Lifecycle
 
 Step 1 — Requirement Analysis & Goal Definition: Identify the exact purpose of the website
 (informational blog, e-commerce store, college portal), define the target audience, and list core
@@ -167,31 +167,31 @@ Step 7 — Deployment (Publishing) & Ongoing Maintenance: Register a domain, upl
 to a web host, verify live HTTPS (Hypertext Transfer Protocol Secure) security, and continuously update content, backups, and security
 patches.
 
-### 1. Analysis
+##### 1. Analysis
 
 Goal & Audience
 
-### 2. Planning
+##### 2. Planning
 
 Sitemap & Stack
 
-### 3. UI Design
+##### 3. UI Design
 
 Wireframes & UX
 
-### 4. Content
+##### 4. Content
 
 Copy & Images
 
-### 5. Coding & Development
+##### 5. Coding & Development
 
 HTML, CSS, JS (JavaScript) & Backend
 
-### 6. Testing & QA
+##### 6. Testing & QA
 
 Links, Browsers, Speed
 
-### 7. Deploy & Maintain
+##### 7. Deploy & Maintain
 
 Publish, Backup, Update
 
@@ -201,7 +201,7 @@ Publish, Backup, Update
 ### 2. Web Publishing and Hosting a Site
 
 
-### 2.1 Key Concepts: Publishing vs. Hosting
+#### 2.1 Key Concepts: Publishing vs. Hosting
 
 - **Web Publishing:** The complete process of uploading locally created web files (index.html,
 stylesheets, images, scripts) onto a live Internet-connected web server so anyone worldwide can
@@ -210,34 +210,22 @@ open the site via a browser.
 processing power, and high-speed Internet bandwidth on a dedicated computer called a Web
 Server (e.g., Apache, Nginx).
 
-### 2.2 Step-by-Step Procedure to Publish and Host a Website
+#### 2.2 Step-by-Step Procedure to Publish and Host a Website
 
 
-### 1. Step 1 — Register a Domain Name: Purchase a unique human-friendly web address (e.g.,
+1. **Step 1 — Register a Domain Name:** Purchase a unique human-friendly web address (e.g., www.mycollege.edu) through a Domain Registrar; extensions like .com, .org, .in, .edu are Top-Level Domains (TLDs).
 
-www.mycollege.edu) through a Domain Registrar; extensions like .com, .org, .in, .edu
-are Top-Level Domains (TLDs).
+2. **Step 2 — Choose a Web Hosting Plan:** Select a hosting provider matching expected traffic, storage, and database needs.
 
-### 2. Step 2 — Choose a Web Hosting Plan: Select a hosting provider matching expected traffic,
+3. **Step 3 — Configure DNS (Domain Name System):** Point the domain’s Nameservers / A-Record to the Web Server’s numeric IP (Internet Protocol) Address so browsers know which server hosts the files.
 
-storage, and database needs.
+4. **Step 4 — Upload Website Files:** Transfer your project folder (with homepage strictly named index.html) to the server’s root folder (public_html) using FTP (File Transfer Protocol)/SFTP (SSH File Transfer Protocol) (e.g., FileZilla), a web File Manager (cPanel), or Git auto-deployment (GitHub Pages / Netlify).
 
-### 3. Step 3 — Configure DNS (Domain Name System): Point the domain’s Nameservers / A-Record
-
-to the Web Server’s numeric IP (Internet Protocol) Address so browsers know which server hosts the files.
-
-### 4. Step 4 — Upload Website Files: Transfer your project folder (with homepage strictly named
-
-index.html) to the server’s root folder (public_html) using FTP (File Transfer Protocol)/SFTP (SSH File Transfer Protocol) (e.g., FileZilla), a web
-File Manager (cPanel), or Git auto-deployment (GitHub Pages / Netlify).
-
-### 5. Step 5 — Enable SSL/HTTPS & Verify Live Site: Install an SSL (Secure Sockets Layer)/TLS (Transport Layer Security) certificate so the site loads
-
-- **securely over https:** // (padlock icon) and verify all pages load cleanly online.
+5. **Step 5 — Enable SSL/HTTPS & Verify Live Site:** Install an SSL (Secure Sockets Layer)/TLS (Transport Layer Security) certificate so the site loads securely over https:// (padlock icon) and verify all pages load cleanly online.
 Fundamentals of Web Technologies • UNIT–2: Basics of HTML
 
 
-### 1. Developer PC
+##### 1. Developer PC
 
 index.html + imgs
 FTP / Git 2. Web Host Server
@@ -245,7 +233,7 @@ FTP / Git 2. Web Host Server
 HTTPS 3. DNS Lookup
 Domain → IP
 
-### 4. End User
+##### 4. End User
 
 Web Browser
 Publishing = Upload Files to Server | Hosting = 24/7 Online Server Space | DNS = Internet Phonebook
@@ -253,7 +241,7 @@ Publishing = Upload Files to Server | Hosting = 24/7 Online Server Space | DNS =
 > 🖼️ **Figure 3: End-to-End Web Publishing, DNS Resolution, and Web Hosting Architecture**
 
 
-### 2.3 Types of Web Hosting Services
+#### 2.3 Types of Web Hosting Services
 
 Hosting Type How Server Resources Work Cost Best Used For
 Shared
@@ -282,7 +270,7 @@ apps (AWS (Amazon Web Services), Azure)
 ### 3. Static vs. Dynamic Website
 
 
-### 3.1 Core Architectural Difference
+#### 3.1 Core Architectural Difference
 
 - **Static Website:** 
 Consists of fixed, pre-written .html files stored directly on the server.

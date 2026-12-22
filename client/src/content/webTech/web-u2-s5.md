@@ -26,7 +26,7 @@ default (None needed) Covers the entire remaining unmapped area of the image
 ### 12. Frames (<frameset>, <frame> & <iframe>)
 
 
-### 12.1 Classic HTML4 Frameset Architecture
+#### 12.1 Classic HTML4 Frameset Architecture
 
 - **Definition:** HTML Frames divide a single browser window into multiple independent rectangular
 panes, where each pane loads its own separate .html document with its own scrollbar.
@@ -71,7 +71,7 @@ Clicking sidebar link loads new page ONLY in this pane!
 </frameset>
 </html>
 
-### 12.2 Inline Frames (<iframe>) & Limitations of Classic Framesets
+#### 12.2 Inline Frames (<iframe>) & Limitations of Classic Framesets
 
 Inline Frame (<iframe> — Supported in HTML5!): Embeds an external webpage, Google
 Map, or YouTube video directly inside a regular <body> without splitting the entire browser

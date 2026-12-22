@@ -104,7 +104,7 @@
 ### 1. Style Sheets & CSS Fundamentals
 
 
-### 1.1 What is a Style Sheet?
+#### 1.1 What is a Style Sheet?
 
 - **Definition:** Cascading Style Sheets (CSS) is a declarative style sheet language developed by
 the W3C (World Wide Web Consortium) to control the visual presentation, layout, typography,
@@ -123,7 +123,7 @@ Key Advantages over Pure HTML Styling:
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
 
-### 1.2 Browser CSS Processing Mechanism
+#### 1.2 Browser CSS Processing Mechanism
 
 
 - **1. HTML Parsing:** The browser parses the HTML file and builds the DOM (Document Object
@@ -142,7 +142,7 @@ resolved via specificity and source order.
 
 paints pixels onto the screen.
 
-### 1.3 Anatomy of a CSS Rule-Set
+#### 1.3 Anatomy of a CSS Rule-Set
 
 - **Selector:** Identifies which HTML element(s) the styling rule targets (e.g., h1, .intro, #header).
 - **Declaration Block:** Enclosed within curly braces { ... }; contains one or more declarations
@@ -155,7 +155,7 @@ Selector Property Value Declaration 2 (Property : Value;) Terminator (;)
 Declaration Block { ... }
 - **Figure 1.2:** Syntax Anatomy of a Standard CSS Rule-Set.
 
-### 1.4 Fundamental CSS Selectors & Specificity Weights
+#### 1.4 Fundamental CSS Selectors & Specificity Weights
 
 - **Specificity Rule:** Every selector carries a 4-tuple specificity weight written as (a, b, c, d), where a
 = Inline style, b = ID (Identifier) selectors, c = Class/Pseudo-class/Attribute selectors, and d =
@@ -201,10 +201,10 @@ structural position
 ### 2. Embedded CSS, Inline CSS, and External CSS
 
 
-### 2.1 Three Methods of Inserting CSS into HTML
+#### 2.1 Three Methods of Inserting CSS into HTML
 
 
-### 1. Inline CSS:
+##### 1. Inline CSS
 
 - **Definition:** Style rules are written directly inside an individual HTML element's opening tag
 using the global style attribute.
@@ -214,7 +214,7 @@ External CSS.
 - **Limitation:** Violates separation of content and style, bloats HTML code, cannot style pseudo-
 - **classes (like:** hover), and is difficult to maintain.
 
-### 2. Embedded (Internal) CSS:
+##### 2. Embedded (Internal) CSS
 
 - **Definition:** Style rules are grouped inside a <style> element placed within the <head> section
 of an HTML document.
@@ -222,7 +222,7 @@ of an HTML document.
 - **Use Case:** Ideal for single-page standalone documents or page-specific style overrides.
 - **Limitation:** Styles cannot be shared across multiple HTML files without duplicating code.
 
-### 3. External CSS:
+##### 3. External CSS
 
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
@@ -248,13 +248,13 @@ External.</p>
 Cascade Precedence (Highest to Lowest)
 1. !important Declaration (Overrides All)
 
-### 2. Inline CSS (style="..." attribute)
+2. Inline CSS (style="..." attribute)
 
 
-### 3. Embedded & External (Last Loaded Wins)
+3. Embedded & External (Last Loaded Wins)
 
 
-### 4. Browser Default (User-Agent Sheet)
+4. Browser Default (User-Agent Sheet)
 
 Equal priority? Higher Specificity wins;
 equal specificity? Later rule in source wins.

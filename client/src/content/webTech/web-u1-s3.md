@@ -2,24 +2,24 @@
 
 (A) Internal Web Browser Architecture
 
-### 1. User Interface (Address Bar, Tabs, Controls)
+##### 1. User Interface (Address Bar, Tabs, Controls)
 
 
-### 2. Browser Engine (Coordinator)
+##### 2. Browser Engine (Coordinator)
 
 
-### 3. Rendering Engine (HTML / CSS Parser & Painter)
+##### 3. Rendering Engine (HTML / CSS Parser & Painter)
 
 
-### 4. Networking
+##### 4. Networking
 
 HTTP / TLS / DNS
 
-### 5. JS Engine
+##### 5. JS Engine
 
 V8 / SpiderMonkey
 
-### 6. UI & Storage
+##### 6. UI & Storage
 
 Cookies / Cache
 (B) Page Rendering Pipeline
@@ -122,9 +122,7 @@ processes incoming client HTTP requests, and returns formatted HTTP responses.
 
 URLs to files or server-side scripts.
 
-### 2. Static & Dynamic Content Serving: Delivers pre-built files directly from disk or delegates
-
-dynamic requests to application servers/databases.
+2. **Static & Dynamic Content Serving:** Delivers pre-built files directly from disk or delegates dynamic requests to application servers/databases.
 
 - **3. Security & Access Control:** Enforces HTTPS/TLS encryption, authentication, and directory
 
@@ -134,9 +132,7 @@ permissions.
 
 on a single physical server using the HTTP Host header.
 
-### 5. Logging & Bandwidth Management: Records access logs (IP, timestamp, URL, status code),
-
-applies Gzip (GNU zip)/Brotli compression, and performs reverse proxying / load balancing.
+5. **Logging & Bandwidth Management:** Records access logs (IP, timestamp, URL, status code), applies Gzip (GNU zip)/Brotli compression, and performs reverse proxying / load balancing.
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 Static vs. Dynamic Web Server Behavior:
@@ -245,16 +241,14 @@ HTTP/3 and built-in caching.
 ### 7. Hypertext Transfer Protocol (HTTP)
 
 
-### 7.1 Definition & Fundamental Characteristics of HTTP
+#### 7.1 Definition & Fundamental Characteristics of HTTP
 
 - **Definition:** HTTP (Hypertext Transfer Protocol) is an Application Layer client–server
 communication protocol that defines the exact format of requests sent by web browsers and
 responses returned by web servers across TCP/IP networks.
 Four Core Properties of HTTP (Frequently Tested in Exams):
 
-### 1. Client–Server (Request–Response) Model: Communication is always initiated by the client
-
-(browser) sending a request; the server passively waits and sends back a matching response.
+1. **Client–Server (Request–Response) Model:** Communication is always initiated by the client (browser) sending a request; the server passively waits and sends back a matching response.
 
 - **2. Stateless Protocol:** Each HTTP request is processed completely independently—the server
 
@@ -266,13 +260,9 @@ and shopping carts is simulated using Cookies, Sessions, or Tokens.)
 long as both sides identify its format via the Content-Type MIME (Multipurpose Internet Mail Extensions) header (e.g., text/html,
 application/json).
 
-### 4. Connectionless / Persistent TCP Operation: HTTP runs over reliable TCP (default port 80).
+4. **Connectionless / Persistent TCP Operation:** HTTP runs over reliable TCP (default port 80). HTTP/1.0 closed the TCP connection after every single file (non-persistent), whereas HTTP/1.1 introduced persistent connections (Keep-Alive) by default to reuse one TCP socket for multiple assets.
 
-HTTP/1.0 closed the TCP connection after every single file (non-persistent), whereas HTTP/1.1
-introduced persistent connections (Keep-Alive) by default to reuse one TCP socket for
-multiple assets.
-
-### 7.2 Structure of HTTP Request and Response Messages
+#### 7.2 Structure of HTTP Request and Response Messages
 
 HTTP Request Message Anatomy (4 Parts):
 
@@ -329,7 +319,7 @@ Web Browser DNS Server Web Server
 - **2. IP Address:** 93.184.216.34
 
 
-### 3. TCP 3-Way Handshake (SYN (Synchronize) / SYN-ACK (Synchronize-Acknowledge) / ACK (Acknowledgment))
+3. **TCP 3-Way Handshake:** (SYN (Synchronize) / SYN-ACK (Synchronize-Acknowledge) / ACK (Acknowledgment))
 
 
 - **4. HTTP Request:** GET /index.html HTTP/1.1
@@ -338,14 +328,14 @@ Web Browser DNS Server Web Server
 - **5. HTTP Response:** HTTP/1.1 200 OK + HTML Body
 
 
-### 6. Render HTML/CSS
+6. **Render HTML/CSS**
 
 
 > 🖼️ **Figure 6: Complete end-to-end sequence from DNS resolution and TCP handshake through HTTP**
 
 Request/Response exchange to webpage rendering.
 
-### 7.3 HTTP Request Methods & Status Codes
+#### 7.3 HTTP Request Methods & Status Codes
 
 
 > 📊 **Table 7: Standard HTTP Methods & Key Differences Between GET and POST**

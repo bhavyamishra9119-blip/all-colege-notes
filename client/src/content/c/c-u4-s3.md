@@ -24,21 +24,21 @@ members
 Modifying one member overwrites all other
 members
 
-### 2.3 Accessing Structure Members & Nested Structures
+#### 2.3 Accessing Structure Members & Nested Structures
 
 Dot (.) vs. Arrow (->): Use . with normal structure variables (s1.roll); use -> with structure
 pointers (ptr->roll, shorthand for (*ptr).roll).
 - **Nested Structures:** Defining one structure inside another (either separately as `struct Date doj;` [date of joining] or embedded inline). Access nested fields by chaining dots outermost-to-innermost:
 `emp.doj.y = 2026;` (where `y` is year) or `empPtr->doj.y = 2026;`.
 
-### 2.4 Array of Structures
+#### 2.4 Array of Structures
 
 - **Concept:** Stores N homogeneous records of a structure type contiguously: struct Student
 cls[60];.
 - **Memory Footprint & Access:** Occupies N × sizeof(struct Student) bytes; access elements
 inside loops via cls[i].roll and cls[i].cgpa.
 
-### 2.5 Structure and Functions, and Structures and Pointers
+#### 2.5 Structure and Functions, and Structures and Pointers
 
 Passing Structures to Functions (3 Methods):
 
@@ -50,9 +50,7 @@ arguments.
 
 stack; protects original data but adds memory/CPU overhead for large structs.
 
-### 3. Structure by Address / Pointer (Recommended): void addBonus(struct Student *p); —
-
-passes only 4/8 bytes (fast) and allows in-place edits via p->cgpa.
+- **3. Structure by Address / Pointer (Recommended):** void addBonus(struct Student *p); — passes only 4/8 bytes (fast) and allows in-place edits via p->cgpa.
 - **Returning a Structure:** Functions can return complete structures by value (e.g., struct Complex
 add(struct Complex a, struct Complex b)).
 - **Pointer Precedence Trap:** Dot (.) binds tighter than dereference (*). Writing *p.roll parses as
@@ -85,7 +83,7 @@ return 0;
 ### 3. File Handling in C
 
 
-### 3.1 Introduction to Files & The FILE Pointer
+#### 3.1 Introduction to Files & The FILE Pointer
 
 - **Need for Persistent Storage:** Variables and arrays reside in volatile RAM and vanish when
 execution ends. A file is a named sequence of bytes stored permanently on secondary storage
@@ -96,7 +94,7 @@ cursor position, and EOF (End Of File) / error flags.
 Computational & Problem Solving in C • Unit-IV Study Notes
 
 
-### 3.2 Types of Files in C (Text vs. Binary)
+#### 3.2 Types of Files in C (Text vs. Binary)
 
 - **Text Files (.txt, .c, .csv):** Store human-readable ASCII (American Standard Code for Information Interchange) characters separated by `\n`. Easy to
 edit, but numeric values require ASCII ↔ binary conversion (slower I/O [Input/Output], more bytes for large
@@ -121,11 +119,11 @@ Slower (ASCII ↔ binary & \n translation) Faster (direct block copy; zero trans
 Opening Modes "r", "w", "a", "r+", "w+", "a+" "rb", "wb", "ab", "rb+", "wb+",
 "ab+"
 
-### 1. Declare
+1. **Declare**
 
 FILE *fp;
 
-### 2. Open File
+2. **Open File**
 
 fp = fopen(...) fp == NULL?
 YES
@@ -133,7 +131,7 @@ Print Error & Exit
 NO 3. Read/Write
 fprintf / fscanf
 
-### 4. Close
+4. **Close**
 
 fclose(fp)
 Loop until EOF (-1)
@@ -141,12 +139,10 @@ Flushes
 RAM Buffer
 - **Figure 3.1:** Step-by-Step C File Operations Lifecycle and NULL-Check Safety Flowchart.
 
-### 3.3 Core File Operations (fopen, fscanf, fprintf, fclose)
+#### 3.3 Core File Operations (fopen, fscanf, fprintf, fclose)
 
 
-### 1. FILE *fopen(const char *filename, const char *mode); — Opens/creates the file in the
-
-requested mode. Returns a valid FILE * on success or NULL on failure; always verify if (fp ==
+1. FILE *fopen(const char *filename, const char *mode); — Opens/creates the file in the requested mode. Returns a valid FILE * on success or NULL on failure; always verify if (fp ==
 NULL).
 2. int fprintf(FILE *fp, const char *format, ...); — Writes formatted text to stream fp
 (identical to printf but file-directed); returns characters written or negative on error.

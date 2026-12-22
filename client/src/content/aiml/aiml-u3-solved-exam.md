@@ -25,26 +25,24 @@ audits
 ### 10. Methods of Knowledge Acquisition
 
 
-### 10.1 Three Major Categories of Knowledge Acquisition Methods
+#### 10.1 Three Major Categories of Knowledge Acquisition Methods
 
 Knowledge Acquisition methods fall cleanly into three generations ranging from purely human-
 - **led to fully machine-automated:** 
 
-### 1. Category A — Manual Methods (Human Knowledge Engineer directly elicits knowledge).
+1. Category A — Manual Methods (Human Knowledge Engineer directly elicits knowledge).
 
 
-### 2. Category B — Semi-Automated Methods (Interactive software tools assist the Expert or KE).
+2. Category B — Semi-Automated Methods (Interactive software tools assist the Expert or KE).
 
 
-### 3. Category C — Automated Methods (Machine Learning algorithms extract rules directly from
+3. Category C — Automated Methods (Machine Learning algorithms extract rules directly from data).
 
-data).
-
-### 10.2 Detailed Point-Wise Breakdown of Every Method
+#### 10.2 Detailed Point-Wise Breakdown of Every Method
 
 A. Manual Methods (Most Widely Used in Traditional ES)
 
-### 1. Interviews (Primary Elicitation Tool):
+##### 1. Interviews (Primary Elicitation Tool)
 
 - **Unstructured Interview:** Open-ended informal conversation with no rigid script; best during
 the very first meetings to map broad domain boundaries and build rapport.
@@ -53,21 +51,21 @@ conditions, and edge cases; yields systematic, verifiable knowledge.
 - **Semi-Structured Interview:** Hybrid combining a prepared topic checklist with flexible follow-up
 probing.
 
-### 2. Protocol Analysis (Think-Aloud Method):
+##### 2. Protocol Analysis (Think-Aloud Method)
 
 The expert solves a realistic problem while speaking every thought aloud; the session is
 audio/video recorded and transcribed.
 The Knowledge Engineer extracts hidden step-by-step heuristics directly from the verbal trace
 — highly effective for uncovering tacit knowledge!
 
-### 3. Direct Observation & Case Tracking:
+##### 3. Direct Observation & Case Tracking
 
 The KE silently observes the expert handling real cases on the job (e.g., shadowing a
 technician on a factory floor) without interrupting workflow, recording tools checked and
 decisions made.
 
 
-### 4. Group & Consensus Methods (For Multiple Experts):
+##### 4. Group & Consensus Methods (For Multiple Experts)
 
 - **Brainstorming:** Free-flowing group idea generation with zero immediate criticism.
 - **Nominal Group Technique (NGT):** Experts write ideas silently first, share round-robin, and
@@ -75,18 +73,18 @@ rank priorities democratically — prevents loud personalities from dominating.
 - **Delphi Method:** Multiple experts answer anonymous questionnaires across several iterative
 rounds with summarized feedback until consensus emerges.
 
-### 5. Document Analysis & Questionnaires:
+##### 5. Document Analysis & Questionnaires
 
 Mining textbooks, SOP (Standard Operating Procedure) manuals, fault logs, and regulatory checklists to collect explicit factual
 knowledge before interviewing experts.
 B. Semi-Automated Methods (Computer-Assisted Acquisition)
 
-### 1. Interactive Knowledge Editors (Expert-Driven):
+##### 1. Interactive Knowledge Editors (Expert-Driven)
 
 Software interfaces guide the Domain Expert directly to enter, test, and debug rules with
 minimal KE intervention (e.g., TEIRESIAS helped doctors refine MYCIN rules interactively).
 
-### 2. Repertory Grid Analysis (RGA) Tools:
+##### 2. Repertory Grid Analysis (RGA) Tools
 
 Based on Personal Construct Psychology: software prompts the expert to compare triads of
 domain objects (e.g., 3 diseases), rate attributes on a numeric scale, and automatically
@@ -94,38 +92,38 @@ converts the rating grid into IF–THEN rules (e.g., ETS — Expertise Transfer 
 AQUINAS).
 C. Automated Methods (Machine-Led Discovery)
 
-### 1. Rule Induction (Decision-Tree Algorithms):
+##### 1. Rule Induction (Decision-Tree Algorithms)
 
 Algorithms such as ID3 (Iterative Dichotomiser 3), C4.5, and CART (Classification and Regression Trees) analyze large historical tables of labeled input-output
 examples and automatically induce compact, optimal IF–THEN decision rules (minimizing
 human interviewing time!).
 
-### 2. Machine Learning & Neural Network Extraction:
+##### 2. Machine Learning & Neural Network Extraction
 
 Trains statistical or neural models on massive historical sensor/transaction datasets to discover
 complex hidden patterns that even human experts cannot articulate.
 
-### 3. Automated Text & Knowledge Mining:
+##### 3. Automated Text & Knowledge Mining
 
 Uses Natural Language Processing (NLP) to parse thousands of technical papers,
 maintenance tickets, or clinical guidelines into structured entity-relationship graphs.
 METHODS OF KNOWLEDGE ACQUISITION
 
-### 1. Manual (Human-Led)
+1. **Manual (Human-Led)**
 
 • Interviews (Un/Struct.)
 • Protocol Analysis
 • Direct Observation
 • Delphi / NGT / Docs
 
-### 2. Semi-Automated
+2. **Semi-Automated**
 
 • Interactive KA Editors
 (e.g., TEIRESIAS)
 • Repertory Grid Tools
 (e.g., ETS, AQUINAS)
 
-### 3. Automated (ML-Led)
+3. **Automated (ML-Led)**
 
 • Rule Induction
 (ID3, C4.5, CART)

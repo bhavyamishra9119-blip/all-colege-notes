@@ -143,7 +143,7 @@
 ### 1. Evolution and Definition of Artificial Intelligence (AI)
 
 
-### 1.1 Definition of Artificial Intelligence
+#### 1.1 Definition of Artificial Intelligence
 
 Core Definition (John McCarthy, 1956): Artificial Intelligence is "the science and engineering of
 making intelligent machines, especially intelligent computer programs" capable of performing
@@ -166,31 +166,17 @@ Thought
 Processes &
 Reasoning
 
-### 1. Thinking Humanly (Cognitive
+1. **Thinking Humanly (Cognitive Modeling):** Replicating how the human mind thinks using cognitive science and neuroscience models.
 
-- **Modeling):** Replicating how the human
-mind thinks using cognitive science and
-neuroscience models.
-
-### 2. Thinking Rationally (Laws of Thought):
-
-Using formal logic (syllogisms, predicate logic) to
-draw guaranteed valid conclusions.
+2. **Thinking Rationally (Laws of Thought):** Using formal logic (syllogisms, predicate logic) to draw guaranteed valid conclusions.
 External
 Behavior &
 Actions
 
-### 3. Acting Humanly (Turing Test
+3. **Acting Humanly (Turing Test Approach):** Building machines whose observable behavior is indistinguishable from a human's.
 
-- **Approach):** Building machines whose
-observable behavior is indistinguishable
-from a human's.
+4. **Acting Rationally (Rational Agent Approach):** Designing agents that select actions maximizing expected performance toward goals (dominant modern AI paradigm).
 
-### 4. Acting Rationally (Rational Agent
-
-- **Approach):** Designing agents that select actions
-maximizing expected performance toward goals
-(dominant modern AI paradigm).
 The Turing Test (Alan Turing, 1950 — "Imitation Game"):
 - **Setup:** A human interrogator sits in one room and communicates via text terminal with two
 hidden respondents—one human and one machine.
@@ -200,7 +186,7 @@ sustained questioning, the machine exhibits human-level intelligent behavior.
 Knowledge Representation (storing facts), Automated Reasoning (answering questions), and
 Machine Learning (adapting to new patterns).
 
-### 1.2 Evolution and Historical Milestones of AI
+#### 1.2 Evolution and Historical Milestones of AI
 
 1943 — First Artificial Neuron Model: Warren McCulloch and Walter Pitts published the first
 mathematical model of a biological neuron, laying the theoretical seed for neural networks.
@@ -256,40 +242,26 @@ system is compared to humans) and (2) Based on Functionality (how the system pro
 memory, awareness, and interaction).
 - **Type-I:** Based on Capabilities (Scope)
 
-### 1. Artificial Narrow Intelligence (Narrow AI / ANI / Weak AI) — Exists Today
+1. **Artificial Narrow Intelligence (Narrow AI / ANI / Weak AI) — Exists Today:** Excels at ONE specific task (e.g., Siri, Spam Filter, Chess)
 
-Excels at ONE specific task (e.g., Siri, Spam Filter, Chess)
+2. **Artificial General Intelligence (General AI / AGI / Strong AI) — Theoretical:** Human-level reasoning & transfer across ANY cognitive task
 
-### 2. Artificial General Intelligence (General AI / AGI / Strong AI) — Theoretical
-
-Human-level reasoning & transfer across ANY cognitive task
-
-### 3. Artificial Super Intelligence (Super AI / ASI) — Hypothetical Future
-
-Surpasses collective human intellect in every domain
+3. **Artificial Super Intelligence (Super AI / ASI) — Hypothetical Future:** Surpasses collective human intellect in every domain
 - **Type-II:** Based on Functionality (Behavior)
 
-### 1. Reactive Machines [Present]
+1. **Reactive Machines [Present]:** No memory; reacts purely to current state (IBM Deep Blue)
 
-No memory; reacts purely to current state (IBM Deep Blue)
+2. **Limited Memory [Present — Most Modern AI]:** Uses past data/short-term history (Self-Driving Cars, LLMs)
 
-### 2. Limited Memory [Present — Most Modern AI]
+3. **Theory of Mind [Research / Future]:** Understands human emotions, beliefs, intentions socially
 
-Uses past data/short-term history (Self-Driving Cars, LLMs)
-
-### 3. Theory of Mind [Research / Future]
-
-Understands human emotions, beliefs, intentions socially
-
-### 4. Self-Aware AI [Hypothetical]
-
-Possesses genuine consciousness, self-awareness & sentience
+4. **Self-Aware AI [Hypothetical]:** Possesses genuine consciousness, self-awareness & sentience
 
 > 🖼️ **Figure 3: Complete dual-axis classification of Artificial Intelligence by Capability (ANI, AGI, ASI) and by**
 
 Functionality (Reactive to Self-Aware).
 
-### 2.1 Classification Based on Capabilities
+#### 2.1 Classification Based on Capabilities
 
 
 > 📊 **Table 2: Comparison Matrix — Narrow AI (ANI) vs. General AI (AGI) vs. Super AI (ASI)**
@@ -334,13 +306,10 @@ No real-world system exists
 yet
 Science-fiction concepts only
 
-### 2.2 Classification Based on Functionality
+#### 2.2 Classification Based on Functionality
 
 
-### 1. Reactive Machines (Stateless): The most basic AI type. They analyze only the present
-
-situation and choose the best immediate action without storing memories or learning from past
-episodes (e.g., IBM Deep Blue evaluating chess board states; basic Netflix collaborative filters).
+1. **Reactive Machines (Stateless):** The most basic AI type. They analyze only the present situation and choose the best immediate action without storing memories or learning from past episodes (e.g., IBM Deep Blue evaluating chess board states; basic Netflix collaborative filters).
 
 - **2. Limited Memory:** Stores historical training data and recent real-time observations temporarily
 
@@ -348,20 +317,14 @@ to make informed predictions. Nearly all modern Machine Learning and Deep Learni
 applications—including autonomous vehicles (tracking nearby car speeds/lanes) and chatbots
 —belong here.
 
-### 3. Theory of Mind (Psychological Understanding — Under Research): Future systems
+3. **Theory of Mind (Psychological Understanding — Under Research):** Future systems capable of modeling human mental states—beliefs, desires, emotions, and social cues—to interact empathetically as true social partners.
 
-capable of modeling human mental states—beliefs, desires, emotions, and social cues—to
-interact empathetically as true social partners.
-
-### 4. Self-Aware AI (Consciousness — Hypothetical): The theoretical pinnacle where machines
-
-possess internal self-awareness, subjective feelings, and independent consciousness. Does not
-exist today.
+4. **Self-Aware AI (Consciousness — Hypothetical):** The theoretical pinnacle where machines possess internal self-awareness, subjective feelings, and independent consciousness. Does not exist today.
 
 - **3. Key Domains of AI:** NLP, Computer Vision & Expert Systems
 
 
-### 3.1 Natural Language Processing (NLP)
+#### 3.1 Natural Language Processing (NLP)
 
 - **Definition:** Natural Language Processing (NLP) is the AI domain enabling computers to read,
 understand, interpret, translate, and generate human natural languages (such as English or Hindi)
@@ -375,15 +338,9 @@ fluent, grammatically correct human sentences.
 
 Five Standard Stages of the NLP Pipeline:
 
-### 1. Lexical Analysis (Tokenization & Normalization): Splits raw text into words/tokens,
+1. **Lexical Analysis (Tokenization & Normalization):** Splits raw text into words/tokens, lowercases text, removes punctuation/stop words (the, is), and reduces words to root form via Stemming or Lemmatization (e.g., "running" → "run").
 
-lowercases text, removes punctuation/stop words (the, is), and reduces words to root form via
-Stemming or Lemmatization (e.g., "running" → "run").
-
-### 2. Syntactic Analysis (Parsing & POS — Parts of Speech — Tagging): Assigns Parts of Speech (Noun, Verb,
-
-Adjective) and checks grammatical structure via a parse tree (rejects invalid grammar like
-"School goes to boy").
+2. **Syntactic Analysis (Parsing & POS — Parts of Speech — Tagging):** Assigns Parts of Speech (Noun, Verb, Adjective) and checks grammatical structure via a parse tree (rejects invalid grammar like "School goes to boy").
 
 - **3. Semantic Analysis:** Extracts literal dictionary/contextual meaning and verifies logical validity
 
@@ -403,7 +360,7 @@ Action=study, Subject=student, Topic=AI.
 - **Applications:** Machine translation (Google Translate), spam filtering, sentiment analysis on
 product reviews, text summarization, and chatbots.
 
-### 3.2 Computer Vision (CV)
+#### 3.2 Computer Vision (CV)
 
 - **Definition:** Computer Vision (CV) is the AI domain that enables machines to acquire, process,
 analyze, and extract meaningful semantic information from digital images and video streams—
@@ -428,9 +385,7 @@ conversion.
 
 today automatically via Convolutional Neural Networks — CNNs).
 
-### 4. Detection / Classification / Segmentation: Labeling what is in the image and precisely where
-
-each object is located.
+4. **Detection / Classification / Segmentation:** Labeling what is in the image and precisely where each object is located.
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
 

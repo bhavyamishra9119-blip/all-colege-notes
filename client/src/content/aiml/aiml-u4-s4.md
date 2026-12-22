@@ -8,14 +8,12 @@ this?"
 "What is the house price?" / "How many
 units sold?"
 
-## PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING &
-
-ASSOCIATION)
+## PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING & ASSOCIATION)
 
 - **7. Unsupervised ML:** Introduction to Clustering Algorithms
 
 
-### 7.1 What Is Clustering?
+#### 7.1 What Is Clustering?
 
 - **Definition:** An unsupervised learning technique that groups an unlabeled dataset into
 meaningful subsets called Clusters based purely on mathematical similarity (distance).
@@ -26,7 +24,7 @@ each other.
 - **Real-World Uses:** Customer segmentation for targeted marketing, document/news grouping,
 image color compression, biological gene clustering, and fraud/outlier spotting.
 
-### 7.2 Three Major Clustering Algorithms Explained From Scratch
+#### 7.2 Three Major Clustering Algorithms Explained From Scratch
 
 A. K-Means Clustering (Centroid / Partition-Based — Most Famous)
 - **Goal:** Partition data into exactly K non-overlapping clusters, each represented by its geometric
@@ -38,7 +36,7 @@ Step-by-Step K-Means Algorithm (Memorize These 5 Steps!):
 Method, plotting Within-Cluster Sum of Squares [WCSS] vs. K and picking the sharp "elbow"
 bend).
 
-### 2. Step 2 — Initialize Centroids: Randomly pick K starting points as initial cluster centroids.
+2. **Step 2 — Initialize Centroids:** Randomly pick K starting points as initial cluster centroids.
 
 
 - **3. Step 3 — Assignment Step:** Calculate Euclidean distance from every data point to all K
@@ -73,7 +71,7 @@ Outliers.
 - **Major Advantage:** Discovers arbitrarily curved/ring-shaped clusters without needing K
 beforehand and handles outliers naturally.
 
-### 1. Pick K Centers 2. Assign Nearest 3. Recompute Mean 4. Converged? Stop
+**1. Pick K Centers → 2. Assign Nearest → 3. Recompute Mean → 4. Converged? Stop**
 
 (a) K-Means (K = 3)
 ×
@@ -123,7 +121,7 @@ anomaly detection
 - **8. Unsupervised ML:** Introduction to Association Algorithms
 
 
-### 8.1 What Is Association Rule Mining?
+#### 8.1 What Is Association Rule Mining?
 
 - **Definition:** An unsupervised data-mining technique that discovers strong, interesting IF–THEN
 co-occurrence relationships among items in huge transactional databases (popularly called
@@ -133,21 +131,20 @@ Market Basket Analysis).
 - **Classic Example:** {Bread} → {Butter} means customers who put Bread into their shopping
 cart also have a high likelihood of buying Butter in the same transaction.
 
-### 8.2 The Three Mathematical Metrics Evaluating Every Association Rule
+#### 8.2 The Three Mathematical Metrics Evaluating Every Association Rule
 
 Core Association Rule Formulas (Total Transactions = N):
 
-### 1. Support (Popularity / Frequency): Fraction of all transactions containing both X and Y (where ∪ denotes set union):
+1. **Support (Popularity / Frequency):** Fraction of all transactions containing both X and Y (where ∪ denotes set union):
 
 Support(X → Y) = Count(X ∪  Y)
 N
 
-### 2. Confidence (Rule Reliability / Conditional Probability): Fraction of transactions with X that
-
-- **also contain Y:** Confidence(X → Y) = Support(X ∪  Y)
+2. **Confidence (Rule Reliability / Conditional Probability):** Fraction of transactions with X that also contain Y:
+Confidence(X → Y) = Support(X ∪  Y)
 Support(X)
 
-### 3. Lift (True Association Strength): Ratio of observed confidence to expected random chance:
+3. **Lift (True Association Strength):** Ratio of observed confidence to expected random chance:
 
 Lift(X → Y) = Confidence(X → Y)
 Support(Y)  = Support(X ∪  Y)
@@ -156,7 +153,7 @@ Lift > 1: Positive association (buying X genuinely increases probability of buyi
 Lift = 1: Independent (pure coincidence — no real link).
 Lift < 1: Negative association (substitute goods — buying X makes Y less likely).
 
-### 8.3 Worked Step-by-Step Association Example (Market Basket Calculation)
+#### 8.3 Worked Step-by-Step Association Example (Market Basket Calculation)
 
 Transaction ID Items Purchased (N = 5)
 T1 Milk, Bread, Butter

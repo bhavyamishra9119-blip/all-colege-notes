@@ -25,7 +25,7 @@ math)
 int avg = a + b / 2; (Valid syntax, wrong
 formula meaning)
 
-### 2.6 Memory Layout of a C Program
+#### 2.6 Memory Layout of a C Program
 
 - **Overview:** When the operating system loads a compiled C program into main memory (RAM) for
 execution, its virtual address space is systematically divided into five distinct memory segments
@@ -36,14 +36,10 @@ from lowest address to highest address:
 read-only and shareable across processes so accidental memory writes cannot corrupt
 executable code.
 
-### 2. Initialized Data Segment (DS): Stores global and static variables that are explicitly
-
-initialized by the programmer to a non-zero value (e.g., int count = 5; or static float
+2. **Initialized Data Segment (DS):** Stores global and static variables that are explicitly initialized by the programmer to a non-zero value (e.g., int count = 5; or static float
 rate = 2.5;).
 
-### 3. Uninitialized Data Segment (BSS — Block Started by Symbol): Stores global and static
-
-variables that are not explicitly initialized (or initialized to 0). Automatically zero-initialized by
+3. **Uninitialized Data Segment (BSS — Block Started by Symbol):** Stores global and static variables that are not explicitly initialized (or initialized to 0). Automatically zero-initialized by
 the OS loader before main() begins.
 
 - **4. Heap Segment:** Dedicated to dynamic memory allocation at runtime (managed manually by
@@ -61,22 +57,20 @@ High Address (using `0x` hexadecimal base-16 notation)
 Low Address
 0x00000000
 
-### 5. STACK Segment
+5. **STACK Segment**
 
 Grows Downward ↓ (LIFO)
 Free Virtual Space
 
-### 4. HEAP Segment
+4. **HEAP Segment**
 
 Grows Upward ↑ (Dynamic)
 
-### 3. Uninitialized Data (BSS)
+3. **Uninitialized Data (BSS)**
 
+2. **Initialized Data (DS)**
 
-### 2. Initialized Data (DS)
-
-
-### 1. Text / Code Segment (RO — Read-Only)
+1. **Text / Code Segment (RO — Read-Only)**
 
 - **Stores:** Local variables, params, return addresses
 e.g., int a = 10; inside main()
@@ -171,13 +165,13 @@ growth directions.
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
 
-### 2.7 Input / Output Functions in C
+#### 2.7 Input / Output Functions in C
 
 - **Classification:** Standard C library I/O functions (declared in <stdio.h>) fall into two categories:
 Formatted I/O (supports format specifiers to read/display any data type cleanly) and
 Unformatted I/O (reads/writes raw characters or strings without format specifiers).
 
-### 1. Formatted Output — printf():
+##### 1. Formatted Output — printf()
 
 - **Syntax:** printf("format string", arg1, arg2, ...);
 - **Formatting Controls:** Width & precision specifiers control alignment and decimals—e.g.,
@@ -186,7 +180,7 @@ integer left-aligned.
 - **Return Value:** Returns the total number of characters successfully printed (a classic MCQ [Multiple-Choice Question]
 exam question!).
 
-### 2. Formatted Input — scanf():
+##### 2. Formatted Input — scanf()
 
 - **Syntax:** scanf("format string", &var1, &var2, ...);
 - **Address-of Operator (&):** Mandatory before primitive variables (&age, &marks) so
@@ -194,7 +188,7 @@ scanf() knows the exact RAM address where user input must be stored. (Strings/ch
 arrays do NOT use &.)
 - **Return Value:** Returns the number of input items successfully matched and assigned.
 
-### 3. Unformatted I/O Functions:
+##### 3. Unformatted I/O Functions
 
 Character I/O: getchar() reads a single character from stdin (waits for Enter);
 putchar(ch) writes a single character to stdout. (Non-standard console variants getch()
@@ -229,7 +223,7 @@ puts(name); → reads spaces safely
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
 
-### 2.8 Indentation and Comments
+#### 2.8 Indentation and Comments
 
 - **Indentation:** 
 - **Definition:** The systematic use of leading spaces (typically 4 spaces) or tabs at the beginning
@@ -249,9 +243,7 @@ preprocessor/compiler—they consume zero memory and add zero runtime overhead.
 
 (e.g., // Convert Celsius to Fahrenheit).
 
-### 2. Multi-Line (Block) Comment (ANSI C89+ [1989 ANSI C standard and later]): Starts with /* and ends with */; can span
-
-one or many lines.
+2. **Multi-Line (Block) Comment (ANSI C89+ [1989 ANSI C standard and later]):** Starts with /* and ends with */; can span one or many lines.
 Critical Exam Rule (No Nesting of Block Comments): C does NOT allow nesting /* ...
 */ inside another /* ... */. Writing /* outer /* inner */ still outer */ causes a
 compile error because the first */ immediately closes the entire comment!

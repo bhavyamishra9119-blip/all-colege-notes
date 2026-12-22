@@ -5,7 +5,7 @@
 
 int, if, else, for, while, switch, return, break, float, void).
 
-### 1.4 Operators and Expressions
+#### 1.4 Operators and Expressions
 
 - **Operator & Operand:** An operator is a symbol that instructs the compiler to perform a specific
 mathematical, relational, logical, or bit-level operation. The data items on which an operator acts
@@ -23,58 +23,37 @@ Classification by Operand Count (Arity):
 Operator
 Category Operators Key Functional Rules & Behavior
 
-### 1. Arithmetic +, -, *, /,
-
-%
+1. **Arithmetic (+, -, *, /, %):**
 Integer division truncates decimals (7 / 2 == 3). Modulus %
 yields remainder and works ONLY on integers (7 % 2 == 1; 7.5
 % 2 is a syntax error).
 
-### 2. Relational <, <=, >, >=,
-
-==, !=
+2. **Relational (<, <=, >, >=, ==, !=):**
 Compares two values and returns integer 1 (True) or 0 (False).
 - **Beware:** == checks equality, whereas = assigns!
 
-### 3. Logical && (AND), ||
-
-(OR), ! (NOT)
+3. **Logical (&& [AND], || [OR], ! [NOT]):**
 Combines conditions. Any non-zero value is treated as True; 0 is
 False. Always evaluates to 1 or 0. Uses short-circuit evaluation.
 
-### 4. Assignment =, +=, -=,
-
-*=, /=, %=
+4. **Assignment (=, +=, -=, *=, /=, %=):**
 Assigns right-hand value to left-hand variable. Shorthand a += b
 means a = a + (b); a *= b + 2 means a = a * (b +
 2).
 
-### 5. Increment /
-
-Decrement
-++ (add 1), --
-(sub 1)
+5. **Increment / Decrement (++ [add 1], -- [sub 1]):**
 - **Prefix (++a):** Increment first, then use new value.
 - **Postfix (a++):** Use current value first, then increment.
 
-### 6. Conditional
-
-(Ternary)
-expr1 ?
-- **expr2:** 
-expr3
+6. **Conditional (Ternary) (expr1 ? expr2 : expr3):**
 Compact if-else. If expr1 is non-zero (True), evaluates and
 returns expr2; otherwise evaluates and returns expr3.
 
-### 7. Bitwise &, |, ^, ~,
-
-<<, >>
+7. **Bitwise (&, |, ^, ~, <<, >>):**
 Operates directly on individual binary bits of integer operands (int,
 char). Cannot be applied to float or double.
 
-### 8. Special sizeof, ,
-
-(comma)
+8. **Special (sizeof, , [comma]):**
 sizeof(type/var) returns size in bytes (compile-time). Comma
 operator evaluates left-to-right and returns the rightmost expression's
 value.
@@ -89,9 +68,7 @@ be 1.
 skipped; final values are r = 0 and b = 5 (unchanged!).
 - **Prefix vs. Postfix Worked Trace:** 
 Given int a = 5, b, c;
-- **Step 1:** b = a++; → Assigns current a (5) to b, then increments a to 6. State: b = 5, a =
-
-### 6.
+- **Step 1:** b = a++; → Assigns current a (5) to b, then increments a to 6. State: b = 5, a = 6.
 - **Step 2:** c = ++a; → Increments a to 7 first, then assigns 7 to c. State: c = 7, a = 7.
 
 - **Undefined Behavior Warning:** Never modify the same variable more than once in a single
@@ -118,10 +95,10 @@ integer division $\lfloor x / 2^n \rfloor$ (where the floor operator $\lfloor \c
 
 is ~x = −(x + 1) → ~12 = −13.
 
-### 5. Left Shift (a << 2): 001100002 = 12 × 22 = 48.
+5. **Left Shift (a << 2):** 001100002 = 12 × 22 = 48.
 
 
-### 6. Right Shift (a >> 1): 000001102 = ⌊ 12 / 21⌋ = 6.
+6. **Right Shift (a >> 1):** 000001102 = ⌊ 12 / 21⌋ = 6.
 
 - **Ternary Operator Example:** max = (a > b) ? a : b; — Assigns a to max if a > b is true,
 else assigns b.
@@ -138,7 +115,7 @@ A B A && B / A & B A || B / A | B A ^ B (Bitwise XOR) !A (Logical NOT)
 1 0 0 1 1 0
 1 1 1 1 0 0
 
-### 1.5 Operator Precedence and Associativity
+#### 1.5 Operator Precedence and Associativity
 
 - **Precedence (Priority):** Determines which operator is evaluated first when an expression contains
 multiple operators of different priority levels (e.g., in 2 + 3 * 4, multiplication * has higher
@@ -175,7 +152,7 @@ Rank Category Operators Associativity
 Worked Step-by-Step Expression Evaluation Numericals
 - **Numerical 1 (Arithmetic):** Evaluate res = 10 + 20 * 3 - 8 / 4 % 3
 
-### 1. Rank 3 (*, /, %, L → R): First compute 20 * 3 = 60 → 10 + 60 - 8 / 4 % 3.
+1. **Rank 3 (*, /, %, L → R):** First compute 20 * 3 = 60 → 10 + 60 - 8 / 4 % 3.
 
 
 - **2. Next Rank 3 (L → R):** Compute 8 / 4 = 2 → 10 + 60 - 2 % 3.
@@ -187,7 +164,7 @@ Worked Step-by-Step Expression Evaluation Numericals
 - **4. Rank 4 (+, -, L → R):** Compute 10 + 60 = 70, then 70 - 2 = 68.
 
 
-### 5. Rank 14 (=): Final answer res = 68.
+5. **Rank 14 (=):** Final answer res = 68.
 
 Numerical 2 (Mixed Arithmetic, Relational & Logical): Given x = 5, y = 10, z = 15,
 evaluate ans = x < y && y == z || x + y == z
@@ -195,10 +172,10 @@ evaluate ans = x < y && y == z || x + y == z
 - **1. Rank 4 (+):** Compute x + y = 5 + 10 = 15 → 5 < 10 && 10 == 15 || 15 == 15.
 
 
-### 2. Rank 6 (<): Compute 5 < 10 = 1 → 1 && 10 == 15 || 15 == 15.
+2. **Rank 6 (<):** Compute 5 < 10 = 1 → 1 && 10 == 15 || 15 == 15.
 
 
-### 3. Rank 7 (==, L → R): Compute 10 == 15 = 0 and 15 == 15 = 1 → 1 && 0 || 1.
+3. **Rank 7 (==, L → R):** Compute 10 == 15 = 0 and 15 == 15 = 1 → 1 && 0 || 1.
 
 
 - **4. Rank 11 (&& beats ||):** Compute 1 && 0 = 0 → 0 || 1.
@@ -207,12 +184,12 @@ evaluate ans = x < y && y == z || x + y == z
 - **5. Rank 12 (||):** Compute 0 || 1 = 1 → Final answer ans = 1 (True).
 
 
-### 1.6 Type Conversion (Implicit and Explicit)
+#### 1.6 Type Conversion (Implicit and Explicit)
 
 - **Definition:** Type conversion is the process of converting a value from one data type to another
 so that mixed-type expressions or assignments can be evaluated consistently by the CPU (Central Processing Unit).
 
-### 1. Implicit Type Conversion (Automatic Type Promotion / Coercion):
+##### 1. Implicit Type Conversion (Automatic Type Promotion / Coercion)
 
 Performed automatically by the C compiler without programmer intervention whenever
 operands of different types appear in an expression.
@@ -228,7 +205,7 @@ an int truncates (discards) the fractional part (e.g., int x = 9.87; stores 9, N
 - **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
 
 
-### 2. Explicit Type Conversion (Type Casting):
+##### 2. Explicit Type Conversion (Type Casting)
 
 Performed manually by the programmer using the unary cast operator.
 - **Syntax:** (target_data_type) expression — Note that the cast operator has high unary
@@ -267,7 +244,7 @@ c = a + b; (a → 5.0f)
 int a = 5, b = 2; float r =
 (float)a / b; (r = 2.5)
 
-### 1.7 Header Files in C
+#### 1.7 Header Files in C
 
 - **Definition:** A header file (extension .h) is a text file containing function declarations
 (prototypes), macro definitions, symbolic constants, and data type definitions that can be

@@ -37,7 +37,7 @@ return 0;
 ### 4. Dynamic Memory Allocation (DMA)
 
 
-### 4.1 Introduction: Static vs. Dynamic Memory Allocation
+#### 4.1 Introduction: Static vs. Dynamic Memory Allocation
 
 - **Limitation of Static Allocation:** Standard arrays (int a[100];) fix size at compile time on the
 Stack—wasting memory if underused or overflowing if exceeded.
@@ -74,7 +74,7 @@ Heap Block States by DMA Function
 - **Figure 4.1:** C Process Memory Architecture (Left) and Heap Block Mechanics for malloc, calloc, and
 realloc (Right).
 
-### 4.2 Detailed Study of malloc(), calloc(), and realloc()
+#### 4.2 Detailed Study of malloc(), calloc(), and realloc()
 
 - **1. malloc() — Memory Allocation:** 
 - **Syntax:** ptr = (cast_type *) malloc(size_in_bytes); (e.g., (int *) malloc(n *

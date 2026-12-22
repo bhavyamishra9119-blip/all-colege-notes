@@ -98,7 +98,7 @@ continuous ranges
 Best for clean discrete menus and single-
 variable state checks
 
-### 2.5 Nesting of Decision Control Structures
+#### 2.5 Nesting of Decision Control Structures
 
 - **Definition:** Placing one decision control structure (an if, if-else, or switch) completely
 inside the body of another decision control structure is called nesting.
@@ -176,9 +176,7 @@ terminate.
 - **3. Loop Body:** The statements executed during each pass (iteration).
 
 
-### 4. Update (Increment/Decrement): Modifies the loop variable so the condition eventually
-
-becomes False (preventing an infinite loop).
+4. **Update (Increment/Decrement):** Modifies the loop variable so the condition eventually becomes False (preventing an infinite loop).
 - **Classification of Loops in C:** 
 - **Entry-Controlled (Pre-Test) Loops:** Condition is tested before entering the loop body.
 Minimum executions = 0. Examples: for and while.
@@ -186,17 +184,17 @@ Minimum executions = 0. Examples: for and while.
 Minimum executions = 1. Example: do-while.
 (A) for Loop (Entry)
 
-### 1. Initialization
+1. **Initialization**
 
 
-### 2. Cond?
+2. **Cond?**
 
 True
 
-### 3. Loop Body
+3. **Loop Body**
 
 
-### 4. Update
+4. **Update**
 
 False
 Exit Loop
@@ -302,7 +300,7 @@ Exit Loop
 
 test (exit-controlled) do-while loop.
 
-### 3.1 The for Loop (Entry-Controlled)
+#### 3.1 The for Loop (Entry-Controlled)
 
 - **Best Use Case:** Counter-controlled iteration where the exact number of repetitions is known
 beforehand.

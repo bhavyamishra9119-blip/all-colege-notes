@@ -80,7 +80,7 @@ level break / cleanup
 ### 4. High-Yield Quick-Revision Cheat Sheet
 
 
-### 4.1 Essential Formulas, Bit-Ranges & Core Rules
+#### 4.1 Essential Formulas, Bit-Ranges & Core Rules
 
 - **Integer Bit Ranges (n bits):** Unsigned = 0 to 2n − 1; Signed (2's complement) = −2n−1 to +
 (2n−1 − 1).

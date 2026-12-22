@@ -153,14 +153,12 @@
 
 
 
-## PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT &
-
-ARCHITECTURE
+## PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT & ARCHITECTURE
 
 ### 1. Introduction and Basic Concepts of Expert Systems
 
 
-### 1.1 Starting From Scratch: What Is an Expert System?
+#### 1.1 Starting From Scratch: What Is an Expert System?
 
 - **Simple Definition:** An Expert System (ES) is a branch of Artificial Intelligence (AI) that creates
 an interactive computer program capable of mimicking the decision-making, judgment, and
@@ -191,7 +189,7 @@ deposit.
 XCON / R1 (1980, DEC — Digital Equipment Corporation): Configured custom VAX (Virtual Address eXtension) computer hardware orders automatically;
 first massive commercial financial success saving tens of millions of dollars per year.
 
-### 1.2 Fundamental (Basic) Concepts of Expert Systems
+#### 1.2 Fundamental (Basic) Concepts of Expert Systems
 
 
 - **1. Expertise:** Deep, task-specific knowledge acquired through years of education, training, and
@@ -215,10 +213,8 @@ expert, encoding it into a computer, and transferring it on demand to a non-expe
 advice from existing stored knowledge and user-supplied facts — rather than merely retrieving
 pre-written answers.
 
-### 6. Production Rules (IF–THEN Logic): The most common way to encode expert reasoning:
-
-- **Format:** IF <Condition / Premise / Antecedent> THEN <Action / Conclusion /
-Consequent>.
+6. **Production Rules (IF–THEN Logic):** The most common way to encode expert reasoning:
+- **Format:** IF <Condition / Premise / Antecedent> THEN <Action / Conclusion / Consequent>.
 - **Example:** IF (Fever > 101°F) AND (Sore_Throat = Yes) THEN (Suspect =
 Bacterial_Infection, CF = 0.75).
 
@@ -232,10 +228,7 @@ take too long.
 symbols (words, concepts, relationships, logical propositions) to reason conceptually.
 
 
-### 9. Explanation Capability (Transparency): Unlike black-box algorithms, a genuine expert
-
-system can explain HOW it reached a conclusion and WHY it is asking a specific question —
-essential for building human trust.
+9. **Explanation Capability (Transparency):** Unlike black-box algorithms, a genuine expert system can explain HOW it reached a conclusion and WHY it is asking a specific question — essential for building human trust.
 A. Conventional Program (Algorithm + Data Intertwined)
 Input Data Fixed Code (Data + Control Mixed) Exact Answer Only
 B. Expert System (Knowledge Separated From Reasoning)
@@ -244,7 +237,7 @@ User Facts Inference Engine Knowledge Base Advice + Reason
 > 🖼️ **Figure 2: Fundamental Difference Between Conventional Software and an Expert System**
 
 
-### 1.3 Comparison: Expert Systems vs. Conventional Programs & Human Experts
+#### 1.3 Comparison: Expert Systems vs. Conventional Programs & Human Experts
 
 Comparison
 Dimension
@@ -301,7 +294,7 @@ engineers
 ### 2. Structure of Expert Systems
 
 
-### 2.1 The Two Distinct Operational Environments
+#### 2.1 The Two Distinct Operational Environments
 
 An Expert System is structurally divided into two complementary environments serving
 - **completely different audiences:** 
@@ -318,38 +311,24 @@ recommendations, and inspect explanations.
 - **Key Modules Active Here:** User Interface, Inference Engine, Blackboard (Workplace),
 Explanation Subsystem, and Read-Only Access to the Knowledge Base.
 
-### 2.2 The Seven Structural Subsystems Explained Point-by-Point
+#### 2.2 The Seven Structural Subsystems Explained Point-by-Point
 
 
-### 1. Knowledge Acquisition Subsystem: Structured channel for gathering, verifying, and
+1. **Knowledge Acquisition Subsystem:** Structured channel for gathering, verifying, and transferring knowledge from experts, manuals, and databases into the Knowledge Base.
 
-transferring knowledge from experts, manuals, and databases into the Knowledge Base.
+2. **Knowledge Base (Long-Term Memory):** Permanent repository storing two types of domain knowledge — Facts (known truths/concepts) and Heuristics/Rules (IF–THEN decision logic).
 
-### 2. Knowledge Base (Long-Term Memory): Permanent repository storing two types of domain
+3. **Inference Engine (Reasoning Brain):** Domain-independent software processor that evaluates rules against current case facts to infer conclusions.
 
-knowledge — Facts (known truths/concepts) and Heuristics/Rules (IF–THEN decision logic).
-
-### 3. Inference Engine (Reasoning Brain): Domain-independent software processor that evaluates
-
-rules against current case facts to infer conclusions.
-
-### 4. Blackboard / Workplace (Short-Term Working Memory): Dynamic scratchpad recording
-
-intermediate findings, user inputs, hypotheses, and evolving solution plans during one
-consultation session (cleared when the session ends).
+4. **Blackboard / Workplace (Short-Term Working Memory):** Dynamic scratchpad recording intermediate findings, user inputs, hypotheses, and evolving solution plans during one consultation session (cleared when the session ends).
 
 - **5. User Interface:** Interactive front-end enabling smooth two-way communication between the
 
 user and the ES via menus, natural-language Q&A, forms, or graphical prompts.
 
-### 6. Explanation Subsystem (Justifier): Traces the exact sequence of fired rules to answer "WHY
+6. **Explanation Subsystem (Justifier):** Traces the exact sequence of fired rules to answer "WHY are you asking this?" and "HOW did you reach this conclusion?".
 
-are you asking this?" and "HOW did you reach this conclusion?".
-
-### 7. Knowledge Refining System (Self-Analysis Module): Advanced module that analyzes past
-
-successes and failures to suggest new rules or modify faulty rules, helping the system improve
-over time.
+7. **Knowledge Refining System (Self-Analysis Module):** Advanced module that analyzes past successes and failures to suggest new rules or modify faulty rules, helping the system improve over time.
 
 DEVELOPMENT ENVIRONMENT
 Domain Expert
@@ -390,15 +369,15 @@ Blackboard, Justifier
 ### 3. The Human Element in Expert Systems
 
 
-### 3.1 Why People Are the Most Critical Component of an Expert System
+#### 3.1 Why People Are the Most Critical Component of an Expert System
 
 An Expert System cannot build, validate, or trust itself — its accuracy and organizational success
 depend entirely on seamless collaboration among five primary human roles.
 
-### 3.2 Detailed Breakdown of Every Human Role
+#### 3.2 Detailed Breakdown of Every Human Role
 
 
-### 1. Domain Expert:
+##### 1. Domain Expert
 
 - **Who:** A recognized specialist with deep theoretical and practical mastery of the target problem
 area (e.g., senior cardiologist, aerospace fault engineer).
@@ -408,7 +387,7 @@ whether the system’s advice matches true professional standards.
 development.
 
 
-### 2. Knowledge Engineer (KE):
+##### 2. Knowledge Engineer (KE)
 
 - **Who:** The specialized AI architect who acts as the human bridge between the Domain Expert
 and the computer system.
@@ -418,7 +397,7 @@ Knowledge Base, and tests system accuracy.
 - **Ideal Traits:** Strong interpersonal/interviewing skills combined with solid AI software
 engineering expertise.
 
-### 3. End User (Client):
+##### 3. End User (Client)
 
 - **Who:** The person who interacts with the finished Expert System to get decisions, diagnoses, or
 training — can be a novice seeking advice, a student learning, or a peer expert wanting a fast
@@ -426,12 +405,12 @@ second opinion.
 - **Core Responsibilities:** Supplies accurate case inputs, interprets recommendations
 responsibly, and provides usability feedback.
 
-### 4. System Builder / Programmer:
+##### 4. System Builder / Programmer
 
 - **Who:** Software developer responsible for coding custom user interfaces, integrating the ES
 with corporate SQL (Structured Query Language) databases or IoT (Internet of Things) sensors, and deploying the system securely.
 
-### 5. Tool Builder & Project Manager / Support Staff:
+##### 5. Tool Builder & Project Manager / Support Staff
 
 - **Tool Builder:** Develops reusable Expert System Shells (e.g., CLIPS — C Language Integrated Production System, Jess, Drools) containing
 a pre-built inference engine and UI (User Interface) so Knowledge Engineers do not code from scratch.
@@ -482,7 +461,7 @@ leadership
 ### 4. Architecture of Expert Systems
 
 
-### 4.1 Core Architectural Layers & Information Flow
+#### 4.1 Core Architectural Layers & Information Flow
 
 The functional architecture of an Expert System consists of six tightly coordinated modules:
 
@@ -490,20 +469,14 @@ The functional architecture of an Expert System consists of six tightly coordina
 
 representations and displays final advice cleanly.
 
-### 2. Working Memory (Fact Base / Short-Term Memory): Stores initial facts provided by the user
+2. **Working Memory (Fact Base / Short-Term Memory):** Stores initial facts provided by the user during the active session plus all intermediate conclusions inferred so far.
 
-during the active session plus all intermediate conclusions inferred so far.
-
-### 3. Knowledge Base (KB / Long-Term Memory): Stores permanent domain expertise divided
-
-- **into:** 
+3. **Knowledge Base (KB / Long-Term Memory):** Stores permanent domain expertise divided into:
 - **Factual Knowledge:** Widely agreed-upon truths, definitions, and textbook properties.
 - **Heuristic Knowledge:** Private, experience-driven IF–THEN rules, judgmental weights, and
 probabilities.
 
-### 4. Inference Engine (Control Mechanism): Continuously matches facts in Working Memory
-
-against rules in the Knowledge Base using the 3-Step Match–Resolve–Act Cycle:
+4. **Inference Engine (Control Mechanism):** Continuously matches facts in Working Memory against rules in the Knowledge Base using the 3-Step Match–Resolve–Act Cycle:
 - **Step 1 — Match:** Identify all rules whose IF conditions match current Working Memory facts
 (these form the Conflict Set).
 - **Step 2 — Conflict Resolution:** Pick the single best rule to fire next using priority criteria (e.g.,
@@ -518,9 +491,7 @@ WHY? — Shows the current goal rule the Inference Engine is trying to prove.
 HOW? — Walks backward through every fired rule and fact that produced the final
 conclusion.
 
-### 6. Knowledge Acquisition & Editing Facility: Enables Knowledge Engineers to inspect, add,
-
-modify, and consistency-check rules without altering the Inference Engine code.
+6. **Knowledge Acquisition & Editing Facility:** Enables Knowledge Engineers to inspect, add, modify, and consistency-check rules without altering the Inference Engine code.
 
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**

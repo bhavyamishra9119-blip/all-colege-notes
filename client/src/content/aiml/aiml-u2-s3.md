@@ -1,15 +1,11 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-## PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL,
+## PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL, NETWORK & STRUCTURED)
 
-NETWORK & STRUCTURED)
+### 5. Logical Representation Scheme: Propositional & Predicate Calculus, Unification & Resolution
 
-### 5. Logical Representation Scheme: Propositional & Predicate Calculus,
-
-Unification & Resolution
-
-### 5.1 What Is Knowledge Representation (KR)?
+#### 5.1 What Is Knowledge Representation (KR)?
 
 - **Definition:** The study of how facts, beliefs, rules, and relationships about the real world are
 encoded into formal symbols inside a computer so an AI agent can reason and deduce new
@@ -18,7 +14,7 @@ Four Properties of a Good KR Scheme: (1) Representational Adequacy (can express 
 facts), (2) Inferential Adequacy (can derive new knowledge), (3) Inferential Efficiency (guides
 search swiftly), and (4) Acquisitional Efficiency (easy to add/update knowledge).
 
-### 5.2 Propositional Calculus (Propositional Logic — PL)
+#### 5.2 Propositional Calculus (Propositional Logic — PL)
 
 - **Core Idea:** Represents declarative statements (Propositions) as atomic symbols (P, Q, R) that
 are strictly either TRUE (T) or FALSE (F).
@@ -33,7 +29,7 @@ Major Limitation of Propositional Logic: Cannot express internal objects, proper
 "All / Some" statements (e.g., to say "All humans are mortal", PL would need billions of separate
 symbols!).
 
-### 5.3 Predicate Calculus (First-Order Logic — FOL)
+#### 5.3 Predicate Calculus (First-Order Logic — FOL)
 
 - **Core Upgrade Over PL:** Breaks statements into Objects (Constants/Variables), Predicates
 (Relations/Properties), Functions, and Quantifiers — giving immense expressive power!
@@ -49,7 +45,7 @@ Fundamentals of
 Existential Quantifier (∃ x — "There EXISTS at least one x"): Usually paired with ∧: "Some
 student loves AI" ⇒  ∃ x (Student(x) ∧  Loves(x, AI)).
 
-### 5.4 Unification (Pattern Matching in Predicate Logic)
+#### 5.4 Unification (Pattern Matching in Predicate Logic)
 
 - **Definition:** The mechanical algorithm that takes two Predicate Logic expressions and finds a
 Substitution (θ) of variables that makes both expressions strictly identical!
@@ -62,7 +58,7 @@ Example 2 (Failure — Predicate Mismatch): Loves(x, y) vs. Hates(John, Mary) �
 - **Example 3 (Failure — Occurs Check):** P(x) vs. P(f(x)) → FAIL (a variable x cannot unify
 with a function containing itself!).
 
-### 5.5 Resolution (Automated Theorem Proving by Refutation)
+#### 5.5 Resolution (Automated Theorem Proving by Refutation)
 
 Core Rule (Resolution Inference Rule): Given two disjunction clauses containing
 complementary literals (P and ¬P), cancel them out and merge the rest:
@@ -71,35 +67,29 @@ If two unit clauses cancel completely (P and ¬P), they yield the Empty Clause (
 Contradiction / FALSE)!
 5-Step Resolution Refutation Algorithm (Proof by Contradiction):
 
-### 1. Convert all Knowledge Base facts/rules into Conjunctive Normal Form (CNF) (eliminate → via
+1. Convert all Knowledge Base facts/rules into Conjunctive Normal Form (CNF) (eliminate → via ¬A ∨ B, push ¬ inward via De Morgan, drop ∀, Skolemize ∃, distribute ∨ over ∧).
 
-¬A ∨  B, push ¬ inward via De Morgan, drop ∀, Skolemize ∃, distribute ∨ over ∧).
-
-### 2. Negate the Goal you want to prove (¬Goal) and add it into the clause set!
+2. Negate the Goal you want to prove (¬Goal) and add it into the clause set!
 
 
-### 3. Pick two clauses with complementary literals (using Unification in FOL) and resolve them to
+3. Pick two clauses with complementary literals (using Unification in FOL) and resolve them to produce a new clause.
 
-produce a new clause.
-
-### 4. Repeat Step 3 until the Empty Clause (□) is derived.
+4. Repeat Step 3 until the Empty Clause (□) is derived.
 
 
-### 5. Deriving □ proves ¬Goal causes a contradiction → therefore the Original Goal is 100%
-
-PROVED TRUE!
+5. Deriving □ proves ¬Goal causes a contradiction → therefore the Original Goal is 100% PROVED TRUE!
 Resolution Refutation Steps
 
-### 1. Convert KB (Knowledge Base) Rules to CNF
+1. **Convert KB (Knowledge Base) Rules to CNF**
 
 
-### 2. Add Negated Goal (¬Goal)
+2. **Add Negated Goal (¬Goal)**
 
 
-### 3. Unify & Cancel Literals
+3. **Unify & Cancel Literals**
 
 
-### 4. Empty Clause (□) ⇒  PROVED
+4. **Empty Clause (□) ⇒ PROVED**
 
 - **Worked Proof:** Prove Mortal(Socrates)
 - **Clause C1:** ¬Human(x) ∨  Mortal(x) ¬Goal: ¬Mortal(Socrates)
@@ -120,7 +110,7 @@ Unification Needed? No (exact symbol match only) Yes (MGU binds variables during
 ### 6. Procedural Representation Scheme: Production Systems & Types
 
 
-### 6.1 What Is Procedural Representation & a Production System?
+#### 6.1 What Is Procedural Representation & a Production System?
 
 Procedural Knowledge Representation: Encodes knowledge as actionable "Know-How"
 procedures or IF–THEN rules describing how to transform a current state into a better state
@@ -140,34 +130,20 @@ Classic Example (Water Jug Problem): State = (x, y) for 4-L (4-liter) & 3-L jugs
 - **THEN (4, y) (fill 4-L jug); Rule 2:** IF (x + y ≥ 4 AND y > 0) THEN (4, y − (4 − x)) (pour
 from 3-L into 4-L until full).
 
-### 6.2 The Four Different Types of Production Systems (High-Yield Exam Topic!)
+#### 6.2 The Four Different Types of Production Systems (High-Yield Exam Topic!)
 
 
-### 1. Monotonic Production System:
+1. **Monotonic Production System:** Applying one rule NEVER prevents any other previously applicable rule from firing later — facts are only added, never invalidated (e.g., proving geometry theorems).
 
-Applying one rule NEVER prevents any other previously applicable rule from firing later —
-facts are only added, never invalidated (e.g., proving geometry theorems).
-
-### 2. Non-Monotonic Production System:
-
-Applying a rule CAN invalidate or disable other previously valid rules (e.g., chess moves,
-robot block stacking, or revising an assumption when new evidence arrives).
+2. **Non-Monotonic Production System:** Applying a rule CAN invalidate or disable other previously valid rules (e.g., chess moves, robot block stacking, or revising an assumption when new evidence arrives).
 Fundamentals of
 
 
-### 3. Partially Commutative Production System:
-
-If a sequence of rules transforms state X into state Y, then any valid permutation
-(reordering) of those exact same rules that is allowable ALSO transforms X into the exact
-same state Y!
+3. **Partially Commutative Production System:** If a sequence of rules transforms state X into state Y, then any valid permutation (reordering) of those exact same rules that is allowable ALSO transforms X into the exact same state Y!
 - **Benefit:** Ideal for irreversible real-world actions (like robot assembly or chemical mixing)
 because order mistakes don’t trap you in wrong final states.
 
-### 4. Commutative Production System:
-
-A system that is BOTH Monotonic AND Partially Commutative — rules can be applied in any
-arbitrary order and will always remain valid and yield the exact same final state (e.g., pure
-mathematical theorem proving).
+4. **Commutative Production System:** A system that is BOTH Monotonic AND Partially Commutative — rules can be applied in any arbitrary order and will always remain valid and yield the exact same final state (e.g., pure mathematical theorem proving).
 (a) Production System Control Cycle
 Rule Base
 (IF → THEN)
@@ -175,7 +151,7 @@ Working Memory
 (Current State)
 Control Strategy (Inference Cycle)
 
-### 1. Match → 2. Resolve → 3. Act
+**1. Match → 2. Resolve → 3. Act**
 
 (b) 4 Types of Production Systems
 Monotonic Non-Monotonic
@@ -195,11 +171,9 @@ Comm.
 > 🖼️ **Figure 7: Production System Architecture and 2×2 Classification of Production System Types**
 
 
-### 7. Network Representation Scheme: Semantic Networks & Conceptual
+### 7. Network Representation Scheme: Semantic Networks & Conceptual Graphs
 
-Graphs
-
-### 7.1 Semantic Networks (Associative Networks)
+#### 7.1 Semantic Networks (Associative Networks)
 
 - **Definition:** A graphical knowledge representation where knowledge is modeled as a directed
 - **labeled graph consisting of:** 

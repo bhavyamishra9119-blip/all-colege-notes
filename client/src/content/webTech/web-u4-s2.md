@@ -32,7 +32,7 @@ Inline overrides it ⇒  Final font-size = 14px (properties merge across sheets)
 ### 3. Text Formatting, Fonts, and Text Styles in CSS
 
 
-### 3.1 CSS Text Formatting & Text Style Properties
+#### 3.1 CSS Text Formatting & Text Style Properties
 
 - **color:** Sets the foreground color of text (inherited by child elements).
 - **text-align:** Controls horizontal alignment of inline content inside a block container — values:
@@ -60,7 +60,7 @@ aligns inline elements or table cells vertically (baseline, sub, super, top, mid
 - **text-shadow:** Adds drop shadow to text: text-shadow: h-offset v-offset blur-radius
 color; (e.g., 2px 2px 4px #64748b).
 
-### 3.2 CSS Font Properties & Generic Font Families
+#### 3.2 CSS Font Properties & Generic Font Families
 
 - **font-family (Font Stack):** Specifies a prioritized comma-separated fallback list of typefaces.
 Multi-word font names must be enclosed in quotes, and the list must end with a generic family:
@@ -159,7 +159,7 @@ size
 - **font-size:** 1.5em; line-height: 1.5; }, and inner p.b { font-size: 1.5rem; } inside
 that <div>. Compute pixel sizes.
 
-### 1. Outer <div>: Parent is <html> (16px) ⇒  1.5 × 16px = 24px.
+1. **Outer <div>:** Parent is <html> (16px) ⇒ 1.5 × 16px = 24px.
 
 
 - **2. Inner p.a (using em):** Compounds relative to parent <div> (24px) ⇒  1.5 × 24px = 36px.
@@ -173,7 +173,7 @@ compounding).
 ### 4. Background and Color Gradients in CSS
 
 
-### 4.1 CSS Color Models & Key Constants
+#### 4.1 CSS Color Models & Key Constants
 
 - **Named Colors:** 140+ predefined W3C (World Wide Web Consortium) keywords (e.g., navy, teal, crimson, transparent).
 Hexadecimal (#RRGGBB (6-digit Red-Green-Blue hex) / #RGB (3-digit shorthand)): Base-16 notation for Red, Green, Blue channels ranging from
@@ -186,7 +186,7 @@ white).
 Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 
 
-### 4.2 CSS Background Properties
+#### 4.2 CSS Background Properties
 
 - **background-color:** Fills the element's content + padding + border area with a solid color (default:
 transparent).
@@ -206,7 +206,7 @@ positioning begins; clip defines how far the background paints (border-box, padd
 content-box).
 - **background Shorthand:** background: color image position/size repeat attachment;
 
-### 4.3 Color Gradients in CSS
+#### 4.3 Color Gradients in CSS
 
 - **Core Principle:** CSS gradients display smooth transitions between two or more specified color
 stops. Technically, gradients generate a dynamic image and MUST be applied to background-

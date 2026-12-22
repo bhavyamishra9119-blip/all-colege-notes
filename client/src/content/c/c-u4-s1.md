@@ -132,7 +132,7 @@
 ### 1. Pointers in C
 
 
-### 1.1 Basics of Pointers & Memory Addressing
+#### 1.1 Basics of Pointers & Memory Addressing
 
 - **RAM Byte-Addressable Model:** Main memory (RAM — Random Access Memory) is a linear sequence of bytes, each with a
 unique hexadecimal memory address. Declaring int x = 25; reserves sizeof(int)
@@ -149,13 +149,9 @@ Computational & Problem Solving in C • Unit-IV Study Notes
 B (64-bit) regardless of base type. Valid operations (for pointer `ptr`, integer offset `n`, and two pointers `ptr1, ptr2` in the same array): `ptr ± n`, `ptr++/ptr--`, and `ptr2 - ptr1` Adding/multiplying/dividing pointers is illegal.
 Pointer Arithmetic Scaling Equations (Exam-Critical):
 
-### 1. Address Increment/Decrement: New Address (ptr ± n) = Base Address ± ( n ×
+1. **Address Increment/Decrement:** New Address (ptr ± n) = Base Address ± ( n × sizeof(base_type) )
 
-sizeof(base_type) )
-
-### 2. Pointer Difference (same array): (ptr2 − ptr1) = ( Address(ptr2) − Address(ptr1) ) ÷
-
-sizeof(base_type)
+2. **Pointer Difference (same array):** (ptr2 − ptr1) = ( Address(ptr2) − Address(ptr1) ) ÷ sizeof(base_type)
 Normal Variable (int x)
 25
 - **Address (&x):** 0x1004
@@ -175,7 +171,7 @@ and pc - 4.
 - **2. pd + 2:** 1000 + (2 × 8) = 1000 + 16 = 1016.
 - **3. pc - 4:** 1000 − (4 × 1) = 1000 − 4 = 996.
 
-### 1.2 Types of Pointers in C (All 8 Syllabus Categories)
+#### 1.2 Types of Pointers in C (All 8 Syllabus Categories)
 
 
 - **1. Null Pointer:** Explicitly assigned NULL ((void *)0 in <stdio.h>/<stddef.h>), signifying it points
@@ -202,23 +198,16 @@ Computational & Problem Solving in C • Unit-IV Study Notes
 
 int) = &add;; invoked via (*fp)(10, 20) or fp(10, 20). Used for callbacks and jump tables.
 
-### 1.2 Types of Pointers in C (Continued: Legacy 16-bit Segmented Pointers)
+#### 1.2 Types of Pointers in C (Continued: Legacy 16-bit Segmented Pointers)
 
 
-### 6. Near Pointer (16-bit 8086 DOS [Disk Operating System] Model): A 2-byte (16-bit) pointer storing only an offset address
-
-within the active 64 KB (Kilobytes) segment (in `0x` hexadecimal notation: `0x0000` to `0xFFFF`). Fast execution, but cannot access memory
+6. **Near Pointer (16-bit 8086 DOS [Disk Operating System] Model):** A 2-byte (16-bit) pointer storing only an offset address within the active 64 KB (Kilobytes) segment (in `0x` hexadecimal notation: `0x0000` to `0xFFFF`). Fast execution, but cannot access memory
 beyond 64 KB.
 
-### 7. Far Pointer (16-bit 8086 DOS Model): A 4-byte (32-bit) pointer storing both a 16-bit Segment
-
-- **and 16-bit Offset (Segment:** Offset), accessing the entire 1 MB (Megabytes, $2^{20}$ bytes) RAM. Limitation: Not
-- **normalized—two different Segment:** Offset pairs can point to the same physical byte, making
+7. **Far Pointer (16-bit 8086 DOS Model):** A 4-byte (32-bit) pointer storing both a 16-bit Segment and 16-bit Offset (Segment:Offset), accessing the entire 1 MB (Megabytes, $2^{20}$ bytes) RAM. Limitation: Not normalized—two different Segment:Offset pairs can point to the same physical byte, making
 comparisons unreliable, and offset arithmetic wraps around at 64 KB.
 
-### 8. Huge Pointer (16-bit 8086 DOS Model): Also a 4-byte (32-bit) Segment:Offset pointer covering
-
-1 MB RAM, but automatically normalized after every arithmetic step so offset always stays in
+8. **Huge Pointer (16-bit 8086 DOS Model):** Also a 4-byte (32-bit) Segment:Offset pointer covering 1 MB RAM, but automatically normalized after every arithmetic step so offset always stays in
 0x0000–0x000F. Guarantees a unique address per physical byte, safe comparisons (==, <), and
 arrays larger than 64 KB.
 

@@ -4,15 +4,15 @@
 WWW Pages
 Billions of URLs
 
-### 1. Web Crawler
+##### 1. Web Crawler
 
 Spiders Fetch HTML
 
-### 2. Indexer
+##### 2. Indexer
 
 Inverted Index DB
 
-### 3. Rank Engine
+##### 3. Rank Engine
 
 PageRank & Score
 SERP (Search Engine Results Page)
@@ -77,7 +77,7 @@ SSH Secure Shell 22 (TCP) Encrypted remote terminal login
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 
-### 9.1 Rapid-Fire Exam Facts & Key Anchors
+#### 9.1 Rapid-Fire Exam Facts & Key Anchors
 
 - **Key Pioneers & Years:** 1969 (ARPANET), 1983 (TCP/IP & DNS), 1989–1991 (Tim Berners-Lee
 invents WWW, HTML, HTTP, URL at CERN), 1993 (NCSA Mosaic graphical browser), 1994 (W3C

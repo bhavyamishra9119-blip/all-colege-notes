@@ -15,7 +15,7 @@ Simple linear counting, array loops
 ### 8. Macros (#define Preprocessor Directives)
 
 
-### 8.1 What Is a Macro in C?
+#### 8.1 What Is a Macro in C?
 
 - **Definition:** A Macro is a named code fragment defined with the #define preprocessor directive.
 Before compilation even begins, the C Preprocessor performs pure textual find-and-replace
@@ -23,15 +23,15 @@ wherever the macro name appears.
 - **Syntax Rule:** Never end a #define line with a semicolon ; — otherwise the semicolon gets
 pasted straight into your expressions and causes syntax errors!
 
-### 8.2 Three Standard Categories of Macros
+#### 8.2 Three Standard Categories of Macros
 
 
-### 1. Object-Like Macros (Symbolic Constants):
+##### 1. Object-Like Macros (Symbolic Constants)
 
 - **Example:** #define PI 3.14159 and #define MAX_SIZE 100 — improves readability and
 lets you update a constant across an entire file in one line.
 
-### 2. Function-Like Macros (Parameterized Macros):
+##### 2. Function-Like Macros (Parameterized Macros)
 
 - **Example:** #define SQUARE(x) ((x) * (x)) and #define MAX(a, b) ((a) > (b) ? (a)
 - **:** (b)).
@@ -42,10 +42,9 @@ The Parentheses Trap (Classic Exam Question!):
 - **Side-Effect Warning:** Never pass ++ or -- into a macro — SQ(i++) expands to ((i++) *
 (i++)), incrementing i twice!
 
-### 3. Predefined Standard C Macros: Automatically supplied by the compiler for logging and
+##### 3. Predefined Standard C Macros
 
-- **debugging:** __FILE__ (current filename), __LINE__ (current line number), __DATE__, and
-__TIME__.
+Automatically supplied by the compiler for logging and debugging: __FILE__ (current filename), __LINE__ (current line number), __DATE__, and __TIME__.
 Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Programming
 
 Source (.c)
@@ -79,7 +78,7 @@ recursion
 ### 9. Concept of Modularity, Functions & Procedure-Based Design
 
 
-### 9.1 Starting From Scratch: What Is Modular Programming?
+#### 9.1 Starting From Scratch: What Is Modular Programming?
 
 - **Definition:** Modular Programming is a software engineering discipline that breaks a large,
 complex problem into small, independent, self-contained, and reusable sub-programs called
@@ -88,16 +87,16 @@ Core Philosophy (Divide and Conquer): Instead of cramming 2,000 lines of logic i
 gigantic main() function (Monolithic Programming), each logical sub-task becomes its own clean
 function that can be written, tested, and debugged in isolation.
 
-### 9.2 Two Golden Quality Metrics of Modularity
+#### 9.2 Two Golden Quality Metrics of Modularity
 
 
-### 1. High Cohesion (STRONGLY DESIRED):
+##### 1. High Cohesion (STRONGLY DESIRED)
 
 Measures how closely related the tasks inside a single module are.
 A high-cohesion function performs ONE clear, focused responsibility (e.g.,
 calculateGrade() only computes a grade — it does not also read files or print menus).
 
-### 2. Low / Loose Coupling (STRONGLY DESIRED):
+##### 2. Low / Loose Coupling (STRONGLY DESIRED)
 
 Measures how little one module depends on the internal implementation of another module.
 Achieved by passing explicit parameters and returning values cleanly instead of relying on
@@ -107,7 +106,7 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 - **Exam Golden Rule of Modular Design:** Always aim for HIGH COHESION inside each module and
 LOW COUPLING between different modules!
 
-### 9.3 Top-Down vs. Bottom-Up Design & Procedure-Based Design in C
+#### 9.3 Top-Down vs. Bottom-Up Design & Procedure-Based Design in C
 
 Top-Down Design (Stepwise Refinement — Classic C Approach):
 Starts with the highest-level problem (main()) and recursively breaks it down into smaller
@@ -140,9 +139,7 @@ across thousands of lines.
 
 stepping on each other’s code.
 
-### 4. Better Readability & Maintenance: Updating one business rule requires editing only one
-
-module.
+4. **Better Readability & Maintenance:** Updating one business rule requires editing only one module.
 
 - **5. Information Hiding:** Callers only need to know what a function takes and returns, not its
 

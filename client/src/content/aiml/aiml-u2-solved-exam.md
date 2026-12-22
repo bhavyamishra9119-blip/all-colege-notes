@@ -14,7 +14,7 @@ Natural Language Understanding (NLU)
 ### 8. Structured Representation Scheme: Scripts, Frames, and Objects
 
 
-### 8.1 Frames (Marvin Minsky, 1975)
+#### 8.1 Frames (Marvin Minsky, 1975)
 
 - **Definition:** A Frame is a structured record-like knowledge template representing a stereotyped
 object, concept, or situation using a collection of attribute–value pairs called Slots and Fillers.
@@ -26,7 +26,7 @@ automatically (IF-NEEDED to compute a missing value, IF-ADDED to validate a newl
 value).
 - **Class & Instance Hierarchy:** Supports AKO / IS-A inheritance just like Semantic Networks.
 
-### 8.2 Scripts (Roger Schank & Robert Abelson, 1977)
+#### 8.2 Scripts (Roger Schank & Robert Abelson, 1977)
 
 - **Definition:** A Script is a specialized frame-like structure designed specifically to represent a
 stereotypical sequence of events in time (e.g., Eating at a Restaurant, Visiting a Doctor, or
@@ -47,7 +47,7 @@ more money).
 Fundamentals of
 
 
-### 8.3 Objects (Object-Oriented Knowledge Representation)
+#### 8.3 Objects (Object-Oriented Knowledge Representation)
 
 - **Definition:** Evolves the Frame concept into full Object-Oriented Programming (OOP) entities
 that bundle Data (Attributes/State) AND Behavior (Methods/Functions) together inside one
@@ -117,49 +117,10 @@ Fundamentals of
 
 KR Scheme Key Techniques Main Strength Main Limitation
 
-### 1. Logical
-
-KR
-Propositional & Predicate
-Calculus, Unification,
-Resolution
-Mathematically sound, exact,
-unambiguous proofs
-Computationally slow on huge
-KBs; rigid on uncertainty
-
-### 2.
-Procedural
-
-KR
-Production Systems (IF–
-THEN rules + Control)
-Modular, natural
-representation of "know-how"
-steps
-Hard to trace rule interactions
-when rules grow huge
-
-### 3. Network
-
-KR
-Semantic Networks &
-Conceptual Graphs
-Intuitive visual graphs;
-compact property inheritance
-Weak handling of complex
-quantifiers/negation (in basic
-SN — Semantic Networks)
-
-### 4.
-Structured
-
-KR
-Scripts, Frames & Objects Handles default assumptions,
-expectations & event
-sequences
-Brittle when real-world situations
-break stereotypes
+1. **Logical KR:** Propositional & Predicate Calculus, Unification, Resolution Mathematically sound, exact, unambiguous proofs Computationally slow on huge KBs; rigid on uncertainty
+2. **Procedural KR:** Production Systems (IF– THEN rules + Control) Modular, natural representation of "know-how" steps Hard to trace rule interactions when rules grow huge
+3. **Network KR:** Semantic Networks & Conceptual Graphs Intuitive visual graphs; compact property inheritance Weak handling of complex quantifiers/negation (in basic SN — Semantic Networks)
+4. **Structured KR:** Scripts, Frames & Objects Handles default assumptions, expectations & event sequences Brittle when real-world situations break stereotypes
 
 ### 10. Quick Exam-Revision Cheat Sheet (AIML Unit–2 Master Summary)
 

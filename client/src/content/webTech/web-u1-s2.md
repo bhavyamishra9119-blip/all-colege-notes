@@ -2,9 +2,7 @@
 
 Application Domain Key Internet-Powered Services Core Benefits / Examples
 
-### 3. Education & E-
-
-Learning
+##### 3. Education & E-Learning
 MOOCs (Massive Open Online Courses), Learning Management
 Systems (LMS), virtual labs, digital
 libraries
@@ -12,40 +10,31 @@ Remote lectures, open courseware,
 IEEE (Institute of Electrical and Electronics Engineers)/ACM (Association for Computing Machinery) research access (NPTEL (National Programme on Technology Enhanced Learning),
 SWAYAM (Study Webs of Active-Learning for Young Aspiring Minds), Coursera).
 
-### 4. Banking & FinTech Net Banking, UPI (Unified Payments Interface), NEFT (National Electronic Funds Transfer)/RTGS (Real-Time Gross Settlement), mobile
-
-wallets, online stock trading
+##### 4. Banking & FinTech
+Net Banking, UPI (Unified Payments Interface), NEFT (National Electronic Funds Transfer)/RTGS (Real-Time Gross Settlement), mobile wallets, online stock trading
 Instant cashless transfers, 24×7 account
 access, encrypted bill payments.
 
-### 5. E-Governance &
-
-Public Services
+##### 5. E-Governance & Public Services
 Tax filing, digital identity verification,
 online passports & certificates
 Transparent citizen services, reduced
 paperwork (DigiLocker, Income Tax Portal,
 Passport Seva).
 
-### 6. Healthcare &
-
-Telemedicine
+##### 6. Healthcare & Telemedicine
 Remote doctor consultations, Electronic
 Health Records (EHR), wearable IoT
 Medical access in rural areas, digital
 diagnostics, online pharmacy delivery.
 
-### 7. Entertainment &
-
-Media
+##### 7. Entertainment & Media
 OTT (Over-The-Top) video/audio streaming, cloud
 gaming, live webcasts, podcasts
 On-demand HD (High Definition) media delivery across
 devices (YouTube, Netflix, Spotify).
 
-### 8. Research, Cloud &
-
-File Sharing
+##### 8. Research, Cloud & File Sharing
 Cloud storage/compute
 (IaaS (Infrastructure as a Service)/PaaS (Platform as a Service)/SaaS (Software as a Service)), FTP/Git repositories,
 open datasets
@@ -59,7 +48,7 @@ Google Drive).
 integration of five essential components: Hardware, Software, Connectivity/ISP (Internet Service Provider), Communication
 Protocols, and Addressing Systems (IP, DNS, URL).
 
-### 1. Hardware Requirements:
+##### 1. Hardware Requirements
 
 - **Client Computing Device:** Desktop PC (Personal Computer), laptop, tablet, or smartphone equipped with a
 processor, RAM (Random Access Memory), and display.
@@ -72,7 +61,7 @@ back to digital bits.
 Router / Access Point: Directs IP packets between a local network (LAN — Local Area Network) and the wider
 Internet (WAN — Wide Area Network), allowing multiple devices to share a single connection via Wi-Fi or Ethernet.
 
-### 2. Software Requirements:
+##### 2. Software Requirements
 
 Operating System (OS) with TCP/IP Network Stack: Manages network interfaces, sockets, and
 packet routing (Windows, Linux, macOS, Android, iOS).
@@ -83,12 +72,12 @@ unauthorized network access.
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 
-### 3. Internet Service Provider (ISP) & Transmission Medium:
+##### 3. Internet Service Provider (ISP) & Transmission Medium
 
 An ISP is an organization (e.g., Jio, Airtel, BSNL, AT&T) that leases network bandwidth,
 assigns an IP address to the user's router, and routes traffic onto the global Internet backbone.
 
-### 4. Core Communication Protocols & Addressing Systems:
+##### 4. Core Communication Protocols & Addressing Systems
 
 TCP/IP Suite: IP (Internet Protocol) handles logical addressing and routing of packets; TCP
 (Transmission Control Protocol) guarantees reliable, ordered, error-checked delivery of data
@@ -115,27 +104,27 @@ Hosts Web Pages
 (B) Complete Structural Anatomy of a URL (Uniform Resource Locator)
 https:// www.btech.edu.in :443 /notes/wt.html ?unit=1&v=2 #http
 
-### 1. Scheme
+##### 1. Scheme
 
 (Protocol)
 
-### 2. Host / Domain
+##### 2. Host / Domain
 
 (Sub (Subdomain) + SLD (Second-Level Domain) + TLD (Top-Level Domain))
 
-### 3. Port
+##### 3. Port
 
 (Optional)
 
-### 4. Resource Path
+##### 4. Resource Path
 
 (File Location)
 
-### 5. Query String
+##### 5. Query String
 
 (Key=Value Pairs)
 
-### 6. Fragment
+##### 6. Fragment
 
 (Page Anchor)
 
@@ -234,10 +223,7 @@ the target Web Server's IP and port (80 or 443).
 - **5. HTTP Response Receipt:** Receives HTML/CSS/JS/media payload from the server.
 
 
-### 6. Parsing & Rendering Pipeline: Builds the DOM Tree (from HTML) and CSSOM (CSS Object Model) Tree (from
-
-CSS), merges them into a Render Tree, computes element geometry (Layout / Reflow), and
-draws pixels on screen (Painting).
+6. **Parsing & Rendering Pipeline:** Builds the DOM Tree (from HTML) and CSSOM (CSS Object Model) Tree (from CSS), merges them into a Render Tree, computes element geometry (Layout / Reflow), and draws pixels on screen (Painting).
 
 - **7. Script Execution:** Executes embedded/linked JavaScript via the JS (JavaScript) Engine to handle
 
@@ -259,9 +245,7 @@ Gecko, WebKit).
 
 response caching.
 
-### 5. JavaScript Interpreter (JS Engine): Parses and JIT (Just-In-Time)-compiles JavaScript code (e.g., V8,
-
-SpiderMonkey).
+5. **JavaScript Interpreter (JS Engine):** Parses and JIT (Just-In-Time)-compiles JavaScript code (e.g., V8, SpiderMonkey).
 
 - **6. UI Backend:** Draws native OS widgets (scrollbars, dropdowns, windows).
 

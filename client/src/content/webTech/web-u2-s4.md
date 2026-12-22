@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 8.3 Text Colors & Background Colors/Images
+#### 8.3 Text Colors & Background Colors/Images
 
 - **Setting Colors & Backgrounds:** 
 - **Classic HTML4 Body Attributes:** <body bgcolor="#eef2ff" text="#1e293b"
@@ -11,22 +11,18 @@ background="pattern.png">.
 Three Standard Ways to Specify Colors in HTML:
 Color System Syntax Format Examples (Red, Green, Blue, White, Black)
 
-### 1. Color Names 140 predefined English
-
-names
+##### 1. Color Names
+140 predefined English names
 red, teal, navy, white, black
 
-### 2. Hexadecimal
-
-(Hex)
+##### 2. Hexadecimal (Hex)
 #RRGGBB (Red-Green-Blue pairs, each
 00 to FF in base-16)
 #FF0000 (Red), #00FF00 (Green), #0000FF (Blue),
 #FFFFFF (White), #000000 (Black)
 
-### 3. RGB Decimal rgb(R, G, B) (Red, Green, Blue, each
-
-0 to 255)
+##### 3. RGB Decimal
+rgb(R, G, B) (Red, Green, Blue, each 0 to 255)
 rgb(255, 0, 0) (Red), rgb(0, 128, 128) (Teal)
 
 ## PART III: PAGE LAYOUTS, IMAGES, IMAGE MAPPING AND FRAMES
@@ -35,13 +31,13 @@ rgb(255, 0, 0) (Red), rgb(0, 128, 128) (Teal)
 ### 9. Page Layouts in HTML
 
 
-### 9.1 What Is a Page Layout?
+#### 9.1 What Is a Page Layout?
 
 - **Definition:** A Page Layout defines the visual arrangement of core interface regions (Header,
 Navigation Bar, Main Content Columns, Sidebar, and Footer) so users can scan information
 effortlessly.
 
-### 9.2 Evolution of HTML Page Layout Techniques
+#### 9.2 Evolution of HTML Page Layout Techniques
 
 1. 1. Table-Based Layout (Classic HTML4 Approach):
 Uses an invisible <table width="100%" border="0"> with colspan (to span header/footer
@@ -91,7 +87,7 @@ standard
 ### 10. Images and Their Attributes
 
 
-### 10.1 Embedding Images with <img>
+#### 10.1 Embedding Images with <img>
 
 - **Empty Inline Tag:** The <img> tag embeds graphics into a webpage and has no closing tag.
 - **Two Mandatory Attributes:** 
@@ -123,7 +119,7 @@ SVG (.svg — Scalable Vector Graphics) Vector XML (eXtensible Markup Language);
 ### 11. Image Mapping
 
 
-### 11.1 Starting From Scratch: What Is an Image Map?
+#### 11.1 Starting From Scratch: What Is an Image Map?
 
 - **Definition:** An Image Map is a single image divided into multiple clickable geometric regions
 (hotspots), where clicking each different region navigates to a different destination URL (e.g.,
@@ -135,20 +131,14 @@ requires zero server load.
 Server-Side Image Map (Legacy — Uses ismap): Sends raw (x, y) click coordinates (horizontal distance $x$ from left, vertical distance $y$ from top)
 over the network to a server script (map.cgi (Common Gateway Interface)?120,45); slow and rarely used today.
 
-### 11.2 How to Build a Client-Side Image Map (3-Step Formula)
+#### 11.2 How to Build a Client-Side Image Map (3-Step Formula)
 
 
-### 1. Step 1 — Attach usemap to <img>: Write <img src="desk.jpg" alt="Desk"
+1. **Step 1 — Attach usemap to <img>:** Write <img src="desk.jpg" alt="Desk" usemap="#deskmap"> (note the mandatory leading # hash symbol!).
 
-usemap="#deskmap"> (note the mandatory leading # hash symbol!).
+2. **Step 2 — Define <map> Container:** Match the exact name without the hash: <map name="deskmap"> ... </map>.
 
-### 2. Step 2 — Define <map> Container: Match the exact name without the hash: <map
-
-name="deskmap"> ... </map>.
-
-### 3. Step 3 — Add Clickable <area> Hotspots: Each empty <area> tag defines one hotspot using
-
-shape, coords (pixel coordinates measured from top-left 0,0 along rightward +X and downward +Y axes), href, and alt!
+3. **Step 3 — Add Clickable <area> Hotspots:** Each empty <area> tag defines one hotspot using shape, coords (pixel coordinates measured from top-left 0,0 along rightward +X and downward +Y axes), href, and alt!
 (0,0) +X
 +Y
 (x1, y1) top-left corner

@@ -19,40 +19,22 @@ crushers
 ### 10. Single-Phase Induction Motor: Principle, Construction, and Working
 
 
-### 10.1 Why a Single-Phase Induction Motor Is NOT Self-Starting
+#### 10.1 Why a Single-Phase Induction Motor Is NOT Self-Starting
 
 Double-Field Revolving Theory (Exam Favorite!):
 
-### 1. A single-phase AC stator winding creates a pulsating (standing) magnetic field that merely
+1. A single-phase AC stator winding creates a pulsating (standing) magnetic field that merely grows and reverses along one fixed axis — it does NOT rotate!
+2. Mathematically, a pulsating field Φm cos(ωt) resolves into two equal rotating fields, each of amplitude Φm / 2, rotating in opposite directions at +Ns (Forward) and −Ns (Backward).
+3. At standstill (N = 0, s = 1), Forward Torque (Tf) and Backward Torque (Tb) are equal and opposite → Net Starting Torque = Tf − Tb = 0! The rotor simply hums and refuses to turn.
+4. **Running Condition:** If given an initial kick in either direction, forward slip decreases (s < 1) while backward slip increases (2 − s), making Tf > Tb — so net torque accelerates the rotor up to normal speed!
 
-grows and reverses along one fixed axis — it does NOT rotate!
-
-### 2. Mathematically, a pulsating field Φm cos(ωt) resolves into two equal rotating fields, each of
-
-amplitude Φm / 2, rotating in opposite directions at +Ns (Forward) and −Ns (Backward).
-
-### 3. At standstill (N = 0, s = 1), Forward Torque (Tf) and Backward Torque (Tb) are equal and
-
-opposite → Net Starting Torque = Tf − Tb = 0! The rotor simply hums and refuses to turn.
-
-- **4. Running Condition:** If given an initial kick in either direction, forward slip decreases (s < 1)
-
-while backward slip increases (2 − s), making Tf > Tb — so net torque accelerates the rotor up
-to normal speed!
-
-### 10.2 Construction & How We Make It Self-Starting (Split-Phase Principle)
+#### 10.2 Construction & How We Make It Self-Starting (Split-Phase Principle)
 
 - **Construction:** Uses a standard rugged Squirrel-Cage Rotor inside a slotted laminated stator
 housing TWO stator windings placed 90° electrical degrees apart:
 
-- **1. Main (Running) Winding:** Thick wire, low resistance, high inductance (current Im lags
-
-supply voltage V strongly).
-
-### 2. Auxiliary (Starting) Winding: Connected in parallel with the main winding; designed with
-
-either higher resistance or a series Starting Capacitor (C) so its current Ia is phase-shifted by
-30° – 90° ahead of Im.
+1. **Main (Running) Winding:** Thick wire, low resistance, high inductance (current Im lags supply voltage V strongly).
+2. **Auxiliary (Starting) Winding:** Connected in parallel with the main winding; designed with either higher resistance or a series Starting Capacitor (C) so its current Ia is phase-shifted by 30° – 90° ahead of Im.
 - **Working (Artificial 2-Phase RMF):** Because Im and Ia are out of phase in time AND displaced 90°
 in space, they create a Rotating Magnetic Field that kicks the rotor into rotation automatically!
 - **Role of Centrifugal Switch:** Once the rotor reaches ~75%–80% of rated speed, a spring-loaded

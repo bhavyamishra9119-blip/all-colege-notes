@@ -56,7 +56,7 @@ Computational & Problem Solving in C • Unit-IV Study Notes
 ### 5. High-Yield Quick-Revision Cheat Sheet (Exam Capsule)
 
 
-### 5.1 Master Formulas & Key Constants
+#### 5.1 Master Formulas & Key Constants
 
 - **Pointer Arithmetic:** (ptr ± n) = Base_Addr ± (n × sizeof(base_type)); (p2 − p1) =
 (Addr2 − Addr1) ÷ sizeof(base_type).
@@ -70,7 +70,7 @@ sizeof(union) = max(sizeof(members)) (largest member size).
 - **Library Constants & Headers:** NULL ≡ (void*)0; EOF ≡ -1; File I/O → <stdio.h>; DMA →
 <stdlib.h>.
 
-### 5.2 Master Syntax & Operator Quick-Reference
+#### 5.2 Master Syntax & Operator Quick-Reference
 
 
 > 📊 **Table 5.1: Essential Unit-IV Syntax Patterns for Rapid Pre-Exam Revision**

@@ -19,14 +19,13 @@ Radiates from center (50% 50%)
 Gradient Radiation.
 - **WORKED EXAMPLE 4.1:** RGB-TO-HEX CONVERSION & GRADIENT SYNTAX
 
-### 1. Convert rgb(27, 54, 93) to Hexadecimal: Divide each channel by 16 (Quotient = 1st hex
-
-digit, Remainder = 2nd hex digit):
+##### 1. Convert rgb(27, 54, 93) to Hexadecimal
+Divide each channel by 16 (Quotient = 1st hex digit, Remainder = 2nd hex digit):
 - **Red 27:** 27 ÷ 16 = 1 rem 11 (B) ⇒  1B.
 - **Green 54:** 54 ÷ 16 = 3 rem 6 ⇒  36.
 - **Blue 93:** 93 ÷ 16 = 5 rem 13 (D) ⇒  5D ⇒  Final Hex = #1B365D.
 
-### 2. Layered Gradient + Background Code:
+##### 2. Layered Gradient + Background Code
 
 .hero-panel {
 - **background-color:** #1B365D; /* Fallback for legacy browsers */
@@ -41,7 +40,7 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 ### 5. Creating Boxes and Columns using CSS
 
 
-### 5.1 Creating Boxes: The CSS Box Model
+#### 5.1 Creating Boxes: The CSS Box Model
 
 - **Fundamental Concept:** In CSS layout, every HTML element generates a rectangular box
 consisting of four concentric layers from innermost to outermost: Content → Padding → Border
@@ -132,7 +131,7 @@ BR
 
 Content Width = width − (PL + PR + BL + BR)
 
-### 3. Total Horizontal Layout Space Occupied = Total Rendered Width + ML + MR
+3. **Total Horizontal Layout Space Occupied** = Total Rendered Width + ML + MR
 
 - **WORKED EXAMPLE 5.1 (NUMERICAL):** COMPUTING BOX DIMENSIONS
 - **Given:** A <div> has width: 300px; height: 150px; padding: 15px 20px; border: 5px
@@ -154,7 +153,7 @@ Visible Width = 300px; Actual Content Width = 300 − (20 + 20 + 5 + 5) = 250px.
 Visible Height = 150px; Actual Content Height = 150 − (15 + 15 + 5 + 5) = 110px.
 Total Horizontal Space (incl. margin) = 300 + 25 + 25 = 350px.
 
-### 5.2 Creating Columns using CSS (Multi-Column Layout)
+#### 5.2 Creating Columns using CSS (Multi-Column Layout)
 
 - **Purpose:** CSS Multi-Column Layout splits a continuous block of content automatically into
 balanced vertical columns—similar to newspapers and magazines—without manually creating
@@ -198,7 +197,7 @@ solid #94a3b8; }
 ### 6. Displaying, Positioning, and Floating an Element
 
 
-### 6.1 Displaying Elements (display & visibility)
+#### 6.1 Displaying Elements (display & visibility)
 
 - **Normal Document Flow:** By default, block-level elements (<div>, <p>, <h1>) start on a new
 line and stretch to 100% available width, while inline elements (<span>, <a>, <strong>) sit side-

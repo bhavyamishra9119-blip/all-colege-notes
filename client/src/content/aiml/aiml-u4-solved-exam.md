@@ -4,7 +4,7 @@
 - **8. Unsupervised ML:** Introduction to Association Algorithms
 
 
-### 8.1 What Is Association Rule Mining?
+#### 8.1 What Is Association Rule Mining?
 
 - **Definition:** An unsupervised data-mining technique that discovers strong, interesting IF–THEN
 co-occurrence relationships among items in huge transactional databases (popularly called
@@ -14,21 +14,20 @@ Market Basket Analysis).
 - **Classic Example:** {Bread} → {Butter} means customers who put Bread into their shopping
 cart also have a high likelihood of buying Butter in the same transaction.
 
-### 8.2 The Three Mathematical Metrics Evaluating Every Association Rule
+#### 8.2 The Three Mathematical Metrics Evaluating Every Association Rule
 
 Core Association Rule Formulas (Total Transactions = N):
 
-### 1. Support (Popularity / Frequency): Fraction of all transactions containing both X and Y:
+1. **Support (Popularity / Frequency):** Fraction of all transactions containing both X and Y:
 
 Support(X → Y) = Count(X ∪  Y)
 N
 
-### 2. Confidence (Rule Reliability / Conditional Probability): Fraction of transactions with X that
-
-- **also contain Y:** Confidence(X → Y) = Support(X ∪  Y)
+2. **Confidence (Rule Reliability / Conditional Probability):** Fraction of transactions with X that also contain Y:
+Confidence(X → Y) = Support(X ∪  Y)
 Support(X)
 
-### 3. Lift (True Association Strength): Ratio of observed confidence to expected random chance:
+3. **Lift (True Association Strength):** Ratio of observed confidence to expected random chance:
 
 Lift(X → Y) = Confidence(X → Y)
 Support(Y)  = Support(X ∪  Y)
@@ -37,7 +36,7 @@ Lift > 1: Positive association (buying X genuinely increases probability of buyi
 Lift = 1: Independent (pure coincidence — no real link).
 Lift < 1: Negative association (substitute goods — buying X makes Y less likely).
 
-### 8.3 Worked Step-by-Step Association Example (Market Basket Calculation)
+#### 8.3 Worked Step-by-Step Association Example (Market Basket Calculation)
 
 Transaction ID Items Purchased (N = 5)
 T1 Milk, Bread, Butter
@@ -54,10 +53,10 @@ Support(Butter) = 3/5 = 0.60.
 - **Confidence({Bread} → {Butter}):** 3 / 4 = 0.75 (75%).
 - **Lift({Bread} → {Butter}):** 0.75 / 0.60 = 1.25 (> 1) → Verdict: Strong positive association!
 
-### 8.4 Major Association Algorithms (Apriori & FP-Growth)
+#### 8.4 Major Association Algorithms (Apriori & FP-Growth)
 
 
-### 1. Apriori Algorithm (Most Famous Level-Wise Algorithm):
+##### 1. Apriori Algorithm (Most Famous Level-Wise Algorithm)
 
 Apriori Principle (Anti-Monotone Pruning Rule): "If an itemset is infrequent (below minimum
 support), then ALL of its supersets MUST also be infrequent and can be pruned immediately!"
@@ -67,19 +66,13 @@ support), then ALL of its supersets MUST also be infrequent and can be pruned im
 - **1. Set user thresholds:** Minimum Support (min_sup) and Minimum Confidence (min_conf).
 
 
-### 2. Scan database to count 1-itemsets; discard any item below min_sup to keep Frequent 1-
+2. Scan database to count 1-itemsets; discard any item below min_sup to keep Frequent 1-itemsets (L1).
 
-itemsets (L1).
+3. Join frequent k-itemsets to build candidate (k+1)-itemsets (Ck+1), prune infrequent subsets, and scan support iteratively until no frequent sets remain.
 
-### 3. Join frequent k-itemsets to build candidate (k+1)-itemsets (Ck+1), prune infrequent subsets,
+4. Generate all strong rules X → Y from the final frequent itemsets whose Confidence ≥ min_conf.
 
-and scan support iteratively until no frequent sets remain.
-
-### 4. Generate all strong rules X → Y from the final frequent itemsets whose Confidence ≥
-
-min_conf.
-
-### 2. FP-Growth (Frequent Pattern Growth — Faster Alternative):
+##### 2. FP-Growth (Frequent Pattern Growth — Faster Alternative)
 
 Compresses the transaction database into a compact tree (FP-Tree — Frequent Pattern Tree) in just 2 database scans
 without generating huge candidate sets — much faster than Apriori on massive retail
@@ -88,19 +81,13 @@ databases.
 "Frequently Bought Together" widgets, web clickstream optimization, and medical symptom–drug
 co-occurrence analysis.
 
-### 1. Scan DB (Database)
+1. **Scan DB (Database):** Count Items
 
-Count Items
+2. **Prune Rare:** Sup ≥ min_sup
 
-### 2. Prune Rare
+3. **Join Sets:** Build Pairs/Triples
 
-Sup ≥ min_sup
-
-### 3. Join Sets
-
-Build Pairs/Triples
-
-### 4. Build Rules
+4. **Build Rules**
 
 Conf ≥ min
 Strong

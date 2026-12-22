@@ -11,15 +11,15 @@ check
 <input type="file"
 multiple>
 
-### 1. User Fills
+##### 1. User Fills
 
 HTML5 Form
 
-### 2. Clicks Submit
+##### 2. Clicks Submit
 
 (Check novalidate)
 
-### 3. Native Validation
+##### 3. Native Validation
 
 required / type / pattern
 Valid 4. Send Data
@@ -29,7 +29,7 @@ Invalid → Block Submit & Show Browser Tooltip Warning
 > 🖼️ **Figure 7: HTML5 Native Form Validation & Submission Flowchart**
 
 
-### 8.4 Complete HTML5 Form Example
+#### 8.4 Complete HTML5 Form Example
 
 <form action="/register" method="post">
 <label>Email:</label>
@@ -50,71 +50,54 @@ autofocus>
 ### 9. Creating Graphs & Charts in HTML5
 
 
-### 9.1 Three Ways to Build Graphs & Charts in HTML5
+#### 9.1 Three Ways to Build Graphs & Charts in HTML5
 
 
-### 1. Native HTML5 Canvas Charts (Custom Pixel Drawing): Uses <canvas> and the 2D API
+1. **Native HTML5 Canvas Charts (Custom Pixel Drawing):** Uses <canvas> and the 2D API (fillRect, lineTo, arc, fillText) to compute pixel coordinates mathematically and draw Bar, Line, or Pie charts from scratch — ideal for exams and live sensor plots.
 
-(fillRect, lineTo, arc, fillText) to compute pixel coordinates mathematically and draw
-Bar, Line, or Pie charts from scratch — ideal for exams and live sensor plots.
-
-### 2. Native HTML5 SVG Charts (Scalable Vector Drawing): Uses declarative XML tags (<rect>
-
-for bars, <polyline> for trend lines, <path> for pie wedges); stays razor-sharp at any zoom
-level and supports mouse hover events on individual bars.
+2. **Native HTML5 SVG Charts (Scalable Vector Drawing):** Uses declarative XML tags (<rect> for bars, <polyline> for trend lines, <path> for pie wedges); stays razor-sharp at any zoom level and supports mouse hover events on individual bars.
 
 
-### 3. HTML5 Charting Libraries (Production Apps): Popular libraries layered over Canvas (e.g.,
+3. **HTML5 Charting Libraries (Production Apps):** Popular libraries layered over Canvas (e.g., Chart.js) or SVG (e.g., D3.js, Google Charts) automate axis scaling, legends, tooltips, and smooth animations.
 
-Chart.js) or SVG (e.g., D3.js, Google Charts) automate axis scaling, legends, tooltips, and
-smooth animations.
-
-### 9.2 Step-by-Step Mathematical Blueprint for Bar, Line & Pie Charts
+#### 9.2 Step-by-Step Mathematical Blueprint for Bar, Line & Pie Charts
 
 A. Creating a Bar Chart (Comparing Discrete Categories)
 
-### 1. Store labels and numeric values in arrays (e.g., values = [60, 120, 90, 140]).
+1. Store labels and numeric values in arrays (e.g., values = [60, 120, 90, 140]).
 
 
-### 2. Draw vertical Y-axis and horizontal X-axis baseline using moveTo() and lineTo().
+2. Draw vertical Y-axis and horizontal X-axis baseline using moveTo() and lineTo().
 
 
-### 3. Because Canvas Y grows downward, compute each bar’s top-left Y-coordinate by subtracting
+3. Because Canvas Y grows downward, compute each bar’s top-left Y-coordinate by subtracting height from the baseline: `ytop = baselineY − scaledHeight` (where `ytop` is the bar's top-left vertical pixel coordinate, `baselineY` is the chart baseline's vertical coordinate, and `scaledHeight` is the bar height in pixels).
 
-- **height from the baseline:** ytop = baselineY − scaledHeight (where ytop is the bar's top-left vertical pixel coordinate, baselineY is the chart baseline's vertical coordinate, and scaledHeight is the bar height in pixels).
-
-### 4. Loop through the data array calling ctx.fillRect(x, yTop, barWidth, scaledHeight) and
-
-render labels with ctx.fillText().
+4. Loop through the data array calling ctx.fillRect(x, yTop, barWidth, scaledHeight) and render labels with ctx.fillText().
 B. Creating a Line Chart (Showing Trends Over Time)
 
-### 1. Draw axes and grid lines; convert each data point (xi, yi) (the i-th point's horizontal and vertical coordinates) to Canvas pixel coordinates.
+1. Draw axes and grid lines; convert each data point (xi, yi) (the i-th point's horizontal and vertical coordinates) to Canvas pixel coordinates.
 
 
-### 2. Call ctx.beginPath() and ctx.moveTo(x0, y0) at the first data point (x0, y0).
+2. Call ctx.beginPath() and ctx.moveTo(x0, y0) at the first data point (x0, y0).
 
 
-### 3. Loop through remaining points calling ctx.lineTo(xi, yi), then call ctx.stroke() to
+3. Loop through remaining points calling ctx.lineTo(xi, yi), then call ctx.stroke() to connect the trend line.
 
-connect the trend line.
-
-### 4. Mark each vertex with small circular dots using ctx.arc(xi, yi, 4, 0, 2 * Math.PI).
+4. Mark each vertex with small circular dots using ctx.arc(xi, yi, 4, 0, 2 * Math.PI).
 
 C. Creating a Pie Chart (Showing Parts-of-a-Whole Proportions)
 
 - **1. Sum all values:** Total = ∑ vi (where ∑ denotes summation and vi is the i-th slice value); initialize startAngle = 0.
 
 
-### 2. For each slice value vi, calculate its wedge angle in radians: sliceAngle = (vi / Total) × 2π.
+2. For each slice value vi, calculate its wedge angle in radians: sliceAngle = (vi / Total) × 2π.
 
 
 - **3. Draw the filled wedge:** beginPath() → moveTo(cx, cy) → arc(cx, cy, r, startAngle,
 
 startAngle + sliceAngle) → closePath() → fill().
 
-### 4. Advance startAngle += sliceAngle and repeat for every slice with a distinct fillStyle
-
-color.
+4. Advance startAngle += sliceAngle and repeat for every slice with a distinct fillStyle color.
 (a) Bar Chart (fillRect)
 Q1 Q2 Q3 Q4
 y = baseY − height
@@ -131,7 +114,7 @@ moveTo() → lineTo()
 
 
 
-### 9.3 Compact Canvas Bar Chart Logic Example
+#### 9.3 Compact Canvas Bar Chart Logic Example
 
 // Draw a 4-bar chart inside <canvas id="barChart" width="320" height="180">
 const ctx = document.getElementById("barChart").getContext("2d");
@@ -144,23 +127,23 @@ let y = 160 - values[i];      // Subtract height because Y grows downward
 ctx.fillRect(x, y, 40, values[i]);
 }
 
-### 1. Raw Data
+##### 1. Raw Data
 
 Arrays / JSON
 
-### 2. Scale Math
+##### 2. Scale Math
 
 Map to Pixels
 
-### 3. Draw Axes
+##### 3. Draw Axes
 
 Grid & Ticks
 
-### 4. Plot Shapes
+##### 4. Plot Shapes
 
 Bars/Lines/Arcs
 
-### 5. Labels
+##### 5. Labels
 
 Text & Legend
 

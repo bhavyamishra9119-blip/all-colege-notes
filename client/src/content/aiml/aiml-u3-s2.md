@@ -35,7 +35,7 @@ Engineer
 
 
 
-### 4.2 Reasoning Strategies Inside the Inference Engine
+#### 4.2 Reasoning Strategies Inside the Inference Engine
 
 Strategy 1 — Forward Chaining (Data-Driven / Bottom-Up Reasoning):
 - **Direction:** Starts from known initial facts → matches IF parts of rules → fires rules to
@@ -52,11 +52,11 @@ premises as sub-goals) → succeeds if all premises are verified.
 where there is a small set of candidate hypotheses.
 
 
-### 1. Forward Chaining (Data-Driven: Facts → Rules → Goal)
+##### 1. Forward Chaining (Data-Driven: Facts → Rules → Goal)
 
 - **Facts:** A, B | R1: A ∧ B → C | R2: C → Goal ⇒ Goal Proved (where ∧ means AND and → means IF–THEN)
 
-### 2. Backward Chaining (Goal-Driven: Hypothesis → Sub-Goals → Verify Facts)
+##### 2. Backward Chaining (Goal-Driven: Hypothesis → Sub-Goals → Verify Facts)
 
 - **Goal:** Flu? Check: C → Flu Sub-goal: A, B? Ask User A, B
 
@@ -80,14 +80,12 @@ Configuration (XCON)
 Diagnosis (MYCIN), Troubleshooting,
 Debugging
 
-## PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT
-
-SYSTEMS
+## PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT SYSTEMS
 
 ### 5. Problem Areas Addressed by Expert Systems
 
 
-### 5.1 The 10 Classic Problem Categories (Standard AI Taxonomy)
+#### 5.1 The 10 Classic Problem Categories (Standard AI Taxonomy)
 
 Expert systems are most effective across 10 well-defined generic problem categories:
 - **1. 1. Interpretation:** Inferring meaningful situation descriptions from raw, noisy sensor data (e.g.,
@@ -119,40 +117,36 @@ plants, smart grid load control).
 10 EXPERT SYSTEM PROBLEM AREAS
 Analysis & Fault Finding
 
-### 1. Interpretation (DENDRAL)
+1. **Interpretation (DENDRAL)**
 
 
-### 2. Prediction (Weather/Risk)
+2. **Prediction (Weather/Risk)**
 
 
-### 3. Diagnosis (MYCIN)
+3. **Diagnosis (MYCIN)**
 
 
-### 4. Debugging (Remedies)
-
+4. **Debugging (Remedies)**
 - **→ Input:** Data / Symptoms
 Synthesis & Action
 
-### 5. Design (XCON / VLSI)
+5. **Design (XCON / VLSI)**
 
 
-### 6. Planning (Logistics)
+6. **Planning (Logistics)**
 
 
-### 7. Repair (Execute Fix)
-
+7. **Repair (Execute Fix)**
 - **→ Output:** Build / Schedule
 Oversight & Teaching
 
-### 8. Monitoring (ICU / Plant)
+8. **Monitoring (ICU / Plant)**
 
 
-### 9. Control (Smart Grid)
+9. **Control (Smart Grid)**
 
 
-### 10. Instruction (GUIDON)
-
-→ Continuous Closed Loop
+10. **Instruction (GUIDON):** → Continuous Closed Loop
 
 > 🖼️ **Figure 7: Structured Grouping of the 10 Generic Problem Areas Addressed by Expert Systems**
 
@@ -201,7 +195,7 @@ dispatch
 ### 6. Expert Systems Success Factors
 
 
-### 6.1 What Makes an Expert System Succeed in Practice?
+#### 6.1 What Makes an Expert System Succeed in Practice?
 
 Category 1 — Right Problem Selection (Domain Feasibility):
 - **Narrow, Well-Bounded Domain:** Focuses on a specific high-value task rather than attempting
@@ -233,9 +227,7 @@ and expands iteratively.
 after deployment.
 
 
-### 1. Narrow &
-
-Heuristic Task?
+1. **Narrow & Heuristic Task?**
 Yes 2. Expert Exists
 & Cooperates?
 Yes 3. High Payoff &
@@ -260,10 +252,10 @@ Dedicated maintenance plan after launch Stale, outdated rules left unmaintained 
 ### 7. Types of Expert Systems
 
 
-### 7.1 Classification by Knowledge Representation & Reasoning Paradigm
+#### 7.1 Classification by Knowledge Representation & Reasoning Paradigm
 
 
-### 1. Rule-Based Expert Systems (Production Systems):
+##### 1. Rule-Based Expert Systems (Production Systems)
 
 - **How It Works:** Stores knowledge explicitly as modular IF–THEN rules executed via Forward or
 Backward Chaining.
@@ -272,7 +264,7 @@ tasks (e.g., MYCIN, XCON).
 - **Limitation:** Becomes slow and hard to maintain when thousands of rules interact
 unexpectedly.
 
-### 2. Frame-Based Expert Systems:
+##### 2. Frame-Based Expert Systems
 
 - **How It Works:** Organizes knowledge into structured object-like templates called Frames
 containing Slots (attributes) and Fillers (values/defaults), linked in class hierarchies supporting
@@ -281,7 +273,7 @@ inheritance.
 a Machine frame) with default values and attached procedures (demons).
 
 
-### 3. Fuzzy Expert Systems:
+##### 3. Fuzzy Expert Systems
 
 - **How It Works:** Replaces crisp binary True/False logic (0 or 1) with Fuzzy Logic —
 continuous degrees of truth between 0.0 and 1.0 using linguistic variables like Low, Warm,
@@ -289,7 +281,7 @@ Hot (Fuzzification → Fuzzy Rules → Defuzzification).
 - **Strengths:** Excels with vague, imprecise human concepts and sensor noise (e.g., smart
 washing machines, HVAC (Heating, Ventilation, and Air Conditioning) climate controllers, anti-lock brakes).
 
-### 4. Neural (Connectionist) Expert Systems:
+##### 4. Neural (Connectionist) Expert Systems
 
 - **How It Works:** Uses trained Artificial Neural Networks (ANNs) where knowledge is stored
 implicitly inside weighted synaptic connections rather than hand-written rules.
@@ -297,7 +289,7 @@ implicitly inside weighted synaptic connections rather than hand-written rules.
 without manual rule writing.
 - **Limitation:** Weak explanation capability ("black-box" nature) compared to symbolic rules.
 
-### 5. Case-Based Reasoning (CBR) Expert Systems:
+##### 5. Case-Based Reasoning (CBR) Expert Systems
 
 - **How It Works:** Solves a new problem by searching a library of past solved cases using the 4-R
 - **Cycle:** Retrieve similar past case → Reuse solution → Revise to fit current context → Retain
@@ -305,19 +297,19 @@ new case in memory.
 - **Strengths:** Ideal when explicit rules are hard to write but rich historical records exist (e.g., IT
 helpdesks, legal precedents, medical case archives).
 
-### 6. Model-Based Expert Systems:
+##### 6. Model-Based Expert Systems
 
 - **How It Works:** Encodes a deep structural & causal model of how a physical device works
 from first principles (schematics, physics laws) rather than shallow symptom-to-cause rules.
 - **Strengths:** Can diagnose brand-new, never-before-seen hardware faults by comparing
 simulated behavior against actual sensor readings.
 
-### 7. Hybrid Expert Systems (Neuro-Symbolic / Neuro-Fuzzy):
+##### 7. Hybrid Expert Systems (Neuro-Symbolic / Neuro-Fuzzy)
 
 - **How It Works:** Combines two or more paradigms (e.g., Neuro-Fuzzy or Rule + Frame) to get
 both automatic learning from data and transparent human-readable explanations.
 
-### 7.2 Secondary Classification (By Deployment Mode)
+#### 7.2 Secondary Classification (By Deployment Mode)
 
 - **Standalone vs. Embedded ES:** Standalone runs independently for human consultation;
 Embedded runs silently inside larger software/hardware (e.g., fraud engines inside banking apps

@@ -1,15 +1,8 @@
 > 🟢 **EXAM WEIGHTAGE:** 22 - 26 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 5. Step 5 — Overlapping Is Allowed (Redundancy Is Not): A 1 may be shared by two or more
-
-groups if that makes a group larger, but never add a redundant group whose every 1 is already
-covered by other groups.
-
-### 6. Step 6 — Read Out Each Simplified Term: For each loop, drop any variable that changes
-
-between 0 and 1 inside the loop, and keep only variables that stay constant (1 → A, 0 → A). OR
-all group terms together.
+5. **Step 5 — Overlapping Is Allowed (Redundancy Is Not):** A 1 may be shared by two or more groups if that makes a group larger, but never add a redundant group whose every 1 is already covered by other groups.
+6. **Step 6 — Read Out Each Simplified Term:** For each loop, drop any variable that changes between 0 and 1 inside the loop, and keep only variables that stay constant (1 → A, 0 → A). OR all group terms together.
 - **Worked 3-Variable K-Map Example:** Minimize F(A, B, C) = Σm(0, 2, 4, 5, 6)
 - **Plot 1s:** Row A=0 has 1 at m0(00), m2(10); Row A=1 has 1 at m4(00), m5(01), m6(10).
 - **Group 1 (Wrap-Around Quad:** m0, m2, m4, m6): Leftmost col (BC=00) wraps to rightmost col
@@ -18,7 +11,7 @@ all group terms together.
 changes → Term = A·B.
 - **Minimized Result:** F(A, B, C) = C + A·B.
 
-### 8.3 Don’t Care Conditions (d or X) & 4-Variable K-Map Simplification
+#### 8.3 Don’t Care Conditions (d or X) & 4-Variable K-Map Simplification
 
 What Is a Don’t Care Condition? An input combination whose output can safely be either 0 or 1
 — either because that input state can never physically occur (e.g., invalid BCD codes
@@ -26,13 +19,8 @@ What Is a Don’t Care Condition? An input combination whose output can safely b
 - **Notation:** Marked as X (or d) inside the K-Map and written as F = Σm(…) + d(…).
 Two Golden Rules for Using Don’t Care (X) Cells:
 
-### 1. Include an X as 1 ONLY when it expands a group of real 1s into a larger power-of-2 loop (e.g.,
-
-turning a Pair into a Quad or a Quad into an Octet).
-
-### 2. NEVER form a group consisting solely of Xs — any leftover X that does not help cover a
-
-real 1 is simply treated as 0 and ignored!
+1. Include an X as 1 ONLY when it expands a group of real 1s into a larger power-of-2 loop (e.g., turning a Pair into a Quad or a Quad into an Octet).
+2. NEVER form a group consisting solely of Xs — any leftover X that does not help cover a real 1 is simply treated as 0 and ignored!
 Worked 4-Variable K-Map Problem with Don’t Care: Minimize
 F(A, B, C, D) = Σm(0, 2, 4, 6, 8, 10, 15) + d(5, 11, 12, 14)
 Group 1 (Wrap-Around Octet — Col CD=00 + Col CD=10): Combines real 1s {0, 2, 4, 6, 8, 10}
@@ -70,7 +58,7 @@ OR F
 ### 9. Industrial Use of Logic Circuits
 
 
-### 9.1 Why Industries Rely on Digital Logic Circuits
+#### 9.1 Why Industries Rely on Digital Logic Circuits
 
 - **Deterministic Safety:** Logic gates evaluate sensor conditions instantaneously (nanosecond
 response) with zero human hesitation.
@@ -79,29 +67,29 @@ by heavy industrial motors and welding equipment.
 - **Low Cost & Easy Expansion:** Combinational gate networks and Programmable Logic
 Controllers (PLCs) replace bulky electromechanical relay racks.
 
-### 9.2 Five Major Real-World Industrial Applications
+#### 9.2 Five Major Real-World Industrial Applications
 
 
-### 1. Machine Safety Interlock Systems (AND + NOT Logic):
+##### 1. Machine Safety Interlock Systems (AND + NOT Logic)
 
 - **Example:** A heavy hydraulic press or Computer Numerical Control (CNC) cutter is allowed to start (M = 1) ONLY IF the
 protective safety guard is closed (G = 1), the operator presses both two-hand start buttons
 (S = 1), AND the emergency-stop button is NOT pressed (E = 0 → E = 1).
 - **Boolean Logic:** M = G · S · E — instantly halts the machine if any single safety condition fails.
 
-### 2. Plant Fault Detection & Alarm Annunciators (OR / NAND Logic):
+##### 2. Plant Fault Detection & Alarm Annunciators (OR / NAND Logic)
 
 - **Example:** In a chemical plant or power transformer, an alarm siren sounds (A = 1) whenever
 over-temperature (T = 1) OR over-pressure (P = 1) OR coolant-level low (L = 1) is triggered.
 - **Boolean Logic:** A = T + P + L.
 
-### 3. Automated Tank Liquid-Level & Boiler Control (SOP/K-Map Logic):
+##### 3. Automated Tank Liquid-Level & Boiler Control (SOP/K-Map Logic)
 
 Level, temperature, and flow sensors output binary 0/1 signals into a K-Map minimized
 combinational logic circuit that automatically turns inlet valves, heaters, or drainage pumps
 ON/OFF without operator intervention.
 
-### 4. Programmable Logic Controllers (PLCs) & Factory Assembly Lines:
+##### 4. Programmable Logic Controllers (PLCs) & Factory Assembly Lines
 
 Industrial conveyors, robotic sorting arms, bottling lines, and elevator controllers execute
 Boolean AND/OR/NOT ladder logic inside PLCs to coordinate optical sensors, limit switches,
@@ -109,7 +97,7 @@ and pneumatic actuators.
 - **UNIT–4:** Number Systems, Boolean Algebra & Logic Gates and Circuits
 
 
-### 5. Data Integrity (XOR/XNOR) & Fault-Tolerant Majority Voting Systems:
+##### 5. Data Integrity (XOR/XNOR) & Fault-Tolerant Majority Voting Systems
 
 Error Checking (XOR/XNOR): Industrial communication buses use XOR/XNOR parity
 generators and comparators to detect bit errors caused by factory electrical noise.
@@ -118,7 +106,7 @@ Triple-Modular Majority Voting (Aerospace / Nuclear Plants): Three redundant sen
 any 2 out of 3 sensors agree, preventing a single faulty sensor from causing false alarms or
 missed hazards.
 
-### 1. Plant Sensors 2. Combinational Logic 3. Industrial Actuators
+**1. Plant Sensors | 2. Combinational Logic | 3. Industrial Actuators**
 
 Guard Closed (G)
 Start Button (S)

@@ -22,7 +22,7 @@ ul.navbar li a {
 ### 8. Table Layouts in CSS
 
 
-### 8.1 Essential CSS Table Properties
+#### 8.1 Essential CSS Table Properties
 
 - **Table Borders:** Applying border: 1px solid #1b365d; to table alone draws only the outer
 perimeter. To draw internal grid lines, apply the border to table, th, td together.
@@ -48,7 +48,7 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 - **Responsive Overflow Handling:** Wrap wide tables in a <div style="overflow-x: auto;">
 to enable horizontal scrolling on narrow viewports.
 
-### 8.2 The table-layout Algorithm (auto vs. fixed)
+#### 8.2 The table-layout Algorithm (auto vs. fixed)
 
 - **table-layout:** auto (Default): The browser must download and scan every row and cell before
 calculating final column widths. Column widths automatically expand to accommodate the widest
@@ -133,7 +133,7 @@ table.marks th, table.marks td {
 ### 9. High-Yield Quick-Revision Cheat Sheet (Exam Capsule)
 
 
-### 9.1 Master Formulas, Key Constants & Priority Rules
+#### 9.1 Master Formulas, Key Constants & Priority Rules
 
 - **Specificity Tuple (a, b, c, d):** Inline (1,0,0,0) > ID (0,1,0,0) > Class / Pseudo-class
 (0,0,1,0) > Element (0,0,0,1) > Universal (0,0,0,0). !important overrides normal
@@ -150,7 +150,7 @@ margins always add.
 - **Color Constants:** RGB channels = 0–255 (00–FF Hex); Alpha = 0.0 (transparent) to 1.0
 - **(opaque); Linear Gradient angles:** 0° = Up, 90° = Right, 180° = Down (default).
 
-### 9.2 Master CSS Shorthand Syntax Reference
+#### 9.2 Master CSS Shorthand Syntax Reference
 
 
 > 📊 **Table 9.1: Quick-Revision Shorthand Order & Mandatory Rules**
@@ -178,7 +178,7 @@ columns column-width column-count columns: 200px 3;
 column-rule width style color column-rule: 1px dashed #64748b;
 list-style type position image list-style: square outside none;
 
-### 9.3 Top 10 Common University Exam Mistakes to Avoid
+#### 9.3 Top 10 Common University Exam Mistakes to Avoid
 
 
 - **1. Mistake 1:** Writing background-color: linear-gradient(...) → Fix: Gradients are CSS
@@ -221,7 +221,7 @@ includes Content + Padding + Border only; Margin always stays outside.
 
 required; omitting either makes the entire declaration invalid and ignored by the browser.
 
-### 9.4 High-Probability B.Tech University Exam Questions (Unit-IV)
+#### 9.4 High-Probability B.Tech University Exam Questions (Unit-IV)
 
 - **Short-Answer (2–3 Marks):** Differentiate display: none vs. visibility: hidden; Define CSS
 specificity; Explain list-style-position: inside vs. outside; State the purpose of box-

@@ -1,14 +1,14 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 5. Naive Bayes Classifier (Probabilistic Bayes Theorem)
+##### 5. Naive Bayes Classifier (Probabilistic Bayes Theorem)
 
 - **Core Idea:** Applies Bayes’ Theorem (P(C|X) ∝ P(X|C)·P(C), where C = class, X = features, and ∝ means "is proportional to") assuming features are conditionally
 independent (the "naive" assumption).
 - **Strength:** Ultra-fast even on huge vocabularies — the classic choice for Spam Filtering & Text
 Classification.
 
-### 6. Support Vector Machine (SVM — Maximum-Margin Classifier)
+##### 6. Support Vector Machine (SVM — Maximum-Margin Classifier)
 
 - **Core Idea:** Finds the optimal separating line or plane (Hyperplane) that maximizes the safety gap
 (Margin) between the closest boundary points (Support Vectors) of each class. Uses the Kernel
@@ -27,7 +27,7 @@ Widest Gap + Support Vecs
 > 🖼️ **Figure 7: Visual Intuition of Core Classification Algorithms — Decision Tree, k-NN, and SVM**
 
 
-### 5.3 Evaluating Classification Models: Confusion Matrix & Key Metrics
+#### 5.3 Evaluating Classification Models: Confusion Matrix & Key Metrics
 
 - **The 4 Confusion Matrix Outcomes:** 
 - **True Positive (TP):** Actually Positive, predicted Positive (Correct!).
@@ -85,17 +85,17 @@ Slow to train on millions of rows
 - **6. Supervised ML:** Introduction to Regression Algorithms
 
 
-### 6.1 What Is Regression?
+#### 6.1 What Is Regression?
 
 - **Definition:** A supervised learning task that models the mathematical relationship between
 independent input feature(s) X and a continuous numerical output variable Y.
 - **Goal:** Fit a smooth line or curve through the training points that minimizes the vertical prediction
 - **errors (Residuals:** ei = yi − ŷi).
 
-### 6.2 Five Important Regression Algorithms
+#### 6.2 Five Important Regression Algorithms
 
 
-### 1. Simple Linear Regression (1 Input Feature)
+##### 1. Simple Linear Regression (1 Input Feature)
 
 - **Fits the best straight line:** ŷ = m·x + c (or ŷ = β0 + β1x), where m (or β1) is the slope (rate of change) and c (or β0)
 is the y-intercept.
@@ -103,23 +103,23 @@ Training Objective (Ordinary Least Squares / Gradient Descent): Find m and c tha
 the sum of squared residuals.
 - **Example:** Predicting House Price (Y) solely from Area in sq. ft. (X).
 
-### 2. Multiple Linear Regression (2+ Input Features)
+##### 2. Multiple Linear Regression (2+ Input Features)
 
 Extends straight-line modeling to multiple features: ŷ = β0 + β1x1 + β2x2 + … + βnxn.
 - **Example:** Predicting House Price from Area (x1), Bedrooms (x2), and City Distance (x3).
 
-### 3. Polynomial Regression (Curved Non-Linear Trends)
+##### 3. Polynomial Regression (Curved Non-Linear Trends)
 
 - **Includes higher powers of x:** ŷ = β0 + β1x + β2x2 + … + βdxd (where d is the polynomial degree) to capture curved relationships (e.g.,
 bacterial growth or crop yield vs. rainfall).
 
 
-### 4. Regularized Regression (Ridge L2 & Lasso L1)
+##### 4. Regularized Regression (Ridge L2 & Lasso L1)
 
 Adds a penalty term for overly large weights to prevent overfitting when many correlated features
 exist (Lasso can shrink useless feature weights all the way to zero).
 
-### 5. Decision Tree / Random Forest Regression & SVR
+##### 5. Decision Tree / Random Forest Regression & SVR
 
 Tree-based regressors predict the average numeric value inside each leaf region; Support Vector
 Regression (SVR) fits a smooth curve within an error tolerance tube.
@@ -134,7 +134,7 @@ Error ei = y − ŷ
 > 🖼️ **Figure 8: Visual Contrast Between Supervised Classification (Boundary) and Regression (Best-Fit Line)**
 
 
-### 6.3 Regression Evaluation Metrics & Classification vs. Regression Summary
+#### 6.3 Regression Evaluation Metrics & Classification vs. Regression Summary
 
 Standard Regression Evaluation Formulas (n = samples, yi = actual, ŷi = predicted, ȳ =
 - **mean):** 

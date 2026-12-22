@@ -108,7 +108,7 @@ CLASSES
 ### 1. Concepts of Arrays (1D [One-Dimensional] & 2D [Two-Dimensional]), Declaration & Initialization
 
 
-### 1.1 Starting From Scratch: What Is an Array?
+#### 1.1 Starting From Scratch: What Is an Array?
 
 - **Definition:** An array is a derived data structure that stores a fixed-size, ordered collection of
 elements of the exact same data type (homogeneous) inside contiguous (side-by-side)
@@ -133,7 +133,7 @@ Memory Address Calculation Formulas (High-Yield Exam Numericals, where `Base_Add
 Total_Cols) + j) × sizeof(data_type)
 - **Total Memory Occupied:** 1D: N × sizeof(type) bytes  |  2D: Rows × Cols × sizeof(type) bytes.
 
-### 1.2 One-Dimensional (1D) Arrays: Declaration & Initialization
+#### 1.2 One-Dimensional (1D) Arrays: Declaration & Initialization
 
 - **Declaration Syntax:** data_type array_name[size]; (e.g., int marks[5]; reserves 5 × 4 =
 20 contiguous bytes on a 32/64-bit system).
@@ -147,7 +147,7 @@ elements and sets size to 3.
 - **Run-Time Initialization:** Read values dynamically from the user inside a for loop using
 scanf("%d", &a[i]);.
 
-### 1.3 Two-Dimensional (2D) Arrays (Matrices)
+#### 1.3 Two-Dimensional (2D) Arrays (Matrices)
 
 - **Concept:** An "array of arrays" organized conceptually as a rectangular table of Rows and
 Columns (ideal for mathematical matrices, game boards, and spreadsheets).
@@ -234,7 +234,7 @@ Omitted Size Rule int a[] = {1,2,3}; (valid) int m[][3] = {...}; (cols mandatory
 ### 2. Searching and Sorting Algorithms on Arrays
 
 
-### 2.1 Searching Techniques (Finding a Target Key)
+#### 2.1 Searching Techniques (Finding a Target Key)
 
 A. Linear Search (Sequential Search)
 - **Core Idea:** Inspects every array element one by one from index `0` to `n - 1` (where `n` is the array length) until `a[i] == key` (where `key` is the target value)
@@ -255,16 +255,13 @@ B. Binary Search (Divide & Conquer)
 - **Prerequisite:** Array MUST be sorted (ascending or descending) beforehand!
 - **Step-by-Step Decision Logic:** 
 
-### 1. If a[mid] == key → Match found! Return mid.
+1. If a[mid] == key → Match found! Return mid.
 
+2. If key < a[mid] → Discard right half; set high = mid - 1.
 
-### 2. If key < a[mid] → Discard right half; set high = mid - 1.
+3. If key > a[mid] → Discard left half; set low = mid + 1.
 
-
-### 3. If key > a[mid] → Discard left half; set low = mid + 1.
-
-
-### 4. Repeat while low <= high; if loop finishes, return -1.
+4. Repeat while low <= high; if loop finishes, return -1.
 
 - **Time Complexity:** Best Case = $O(1)$; Worst Case = $O(\log_2 n)$ (base-2 logarithm of $n$; searches 1,000,000 items in at
 most 20 comparisons!).

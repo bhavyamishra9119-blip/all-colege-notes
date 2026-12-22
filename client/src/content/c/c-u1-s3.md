@@ -2,18 +2,14 @@
 
 Four Categories of Programming Errors:
 
-### 1. Syntax Errors (Compile-Time): Violations of C grammar rules (e.g., missing semicolon ;,
-
-misspelled keyword pritnf, unmatched braces). Caught immediately by the compiler.
+1. **Syntax Errors (Compile-Time):** Violations of C grammar rules (e.g., missing semicolon ;, misspelled keyword pritnf, unmatched braces). Caught immediately by the compiler.
 
 - **2. Linker Errors:** Occur when the compiler accepts the code, but the linker cannot locate a
 
 referenced function definition (e.g., typing Main() instead of main(), or omitting the `-lm` math-library linker flag for
 `<math.h>` on Linux GCC [GNU Compiler Collection]).
 
-### 3. Runtime Errors (Execution-Time): Program compiles cleanly but crashes during execution
-
-(e.g., division by zero 10 / 0, out-of-bounds memory access, stack overflow from infinite
+3. **Runtime Errors (Execution-Time):** Program compiles cleanly but crashes during execution (e.g., division by zero 10 / 0, out-of-bounds memory access, stack overflow from infinite
 recursion).
 
 - **4. Logical (Semantic) Errors:** Hardest to detect—the program runs to completion without
@@ -37,7 +33,7 @@ Over / Step Into), and watching live variable memory.
 Backtracking & Binary Search Debugging: Tracing backward from the wrong output or
 isolating code halves to pinpoint the faulty line rapidly.
 
-### 1.10 Introduction to Time and Space Complexity
+#### 1.10 Introduction to Time and Space Complexity
 
 Why Measure Complexity? Actual wall-clock execution time depends on CPU (Central Processing Unit) speed, compiler
 flags, and OS (Operating System) load. Algorithmic complexity expresses resource growth strictly as a
@@ -166,7 +162,7 @@ remain O(n2).
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
 
-### 1.11 Basic Input / Output (I/O) Operations
+#### 1.11 Basic Input / Output (I/O) Operations
 
 - **The IPO Model:** Every computing task follows the three-stage Input → Process → Output
 - **pipeline:** external data enters via an input device (keyboard, file), the CPU transforms it in RAM (Random Access Memory),
@@ -181,7 +177,7 @@ called an input buffer until the user presses Enter (\n). Leftover newline chara
 can accidentally be consumed by subsequent character reads (solved by placing a leading space
 in scanf(" %c", &ch)).
 
-### 1.12 Tracing and Dry Run of Code
+#### 1.12 Tracing and Dry Run of Code
 
 - **Definition:** A dry run (manual code tracing) is the process of executing a program or algorithm by
 hand on paper, line by line, using a trace table to record the exact value of every variable and
@@ -214,15 +210,12 @@ Pass 4 0 > 0 (False) Loop terminates → Final Output: Sum = 13
 ### 2. Introduction to C Programming
 
 
-### 2.1 Computer Languages (Low-Level & High-Level)
+#### 2.1 Computer Languages (Low-Level & High-Level)
 
 - **Definition:** A computer programming language is a formal notation of vocabulary and grammar
 rules used to write instructions that a computer can execute.
 
-### 1. Low-Level Languages (Machine-Oriented): Close to the physical hardware architecture; fast
-
-execution but hard for humans to write and machine-dependent (not portable across different
-CPUs).
+1. **Low-Level Languages (Machine-Oriented):** Close to the physical hardware architecture; fast execution but hard for humans to write and machine-dependent (not portable across different CPUs).
 Machine Language (1st Generation — 1GL): Written purely in binary strings of 0s and 1s
 (e.g., 10110000 01100001). Directly understood by the CPU without any translator, ultra-fast,
 but extremely error-prone to write or debug.
@@ -230,11 +223,7 @@ Assembly Language (2nd Generation — 2GL): Replaces raw binary opcodes with sho
 symbolic abbreviations called mnemonics (e.g., `MOV AX, 5; ADD AX, BX`, where `MOV`/`ADD` are operation codes [opcodes] and `AX`/`BX` are CPU registers). Requires an
 Assembler to convert into machine code.
 
-### 2. High-Level Languages (3rd Generation — 3GL, Problem-Oriented): Written using human-
-
-readable English keywords and mathematical notation (e.g., C, C++, Java, Python). Machine-
-independent (portable), easy to learn and maintain, but require a Compiler or Interpreter to
-translate into machine code.
+2. **High-Level Languages (3rd Generation — 3GL, Problem-Oriented):** Written using human-readable English keywords and mathematical notation (e.g., C, C++, Java, Python). Machine-independent (portable), easy to learn and maintain, but require a Compiler or Interpreter to translate into machine code.
 Why C Is Called a "Middle-Level Language": C uniquely bridges both worlds—it provides high-
 level structured control constructs (functions, loops, data types) while also permitting low-level
 hardware operations (bitwise manipulation, direct memory addressing via pointers, inline

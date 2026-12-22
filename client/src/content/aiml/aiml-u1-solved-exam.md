@@ -1,10 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 3. Generative AI (LLM-Powered) Chatbots: Built on large Transformer models capable of open-
-
-ended reasoning, code generation, summarization, and dynamic human-like dialogue across
-virtually any topic.
+3. **Generative AI (LLM-Powered) Chatbots:** Built on large Transformer models capable of open- ended reasoning, code generation, summarization, and dynamic human-like dialogue across virtually any topic.
 - **Worked Chatbot NLU Parsing Example:** 
 - **User Message:** "Book a train ticket from Delhi to Jaipur tomorrow morning."
 -> Detected Intent:   BOOK_TRAIN_TICKET
@@ -13,40 +10,26 @@ virtually any topic.
 -> Action Triggered:  Query Railway API -> Return available trains to user.
 (A) Virtual Assistant & AI Chatbot Pipeline (Voice Adds ASR + TTS; Text Chatbots Start at NLU):
 
-### 1. Wake/ASR
+1. **Wake/ASR:** Speech → Text
 
-Speech → Text
+2. **NLU Engine:** Intent + Entities
 
-### 2. NLU Engine
+3. **Dialog & APIs:** Context / Action / DB (Database)
 
-Intent + Entities
+4. **NLG Reply:** Text Response
 
-### 3. Dialog & APIs
-
-Context / Action / DB (Database)
-
-### 4. NLG Reply
-
-Text Response
-
-### 5. TTS / UI
+5. **TTS / UI**
 
 Voice or Chat Out
 (B) Autonomous System Closed-Loop Architecture (Self-Driving Vehicle / Drone / Robot):
 
-### 1. Sensor Fusion
+1. **Sensor Fusion:** LiDAR, Radar, Cam
 
-LiDAR, Radar, Cam
+2. **Perception (CV):** Objects, Lanes, Map
 
-### 2. Perception (CV)
+3. **Path Planning:** Safe Trajectory / Rules
 
-Objects, Lanes, Map
-
-### 3. Path Planning
-
-Safe Trajectory / Rules
-
-### 4. Control & Act
+4. **Control & Act**
 
 Steer, Brake, Throttle
 Continuous Real-Time Environmental Feedback Loop
@@ -100,7 +83,7 @@ Drones, Warehouse Robots
 ### 8. High-Yield Quick-Revision Cheat Sheet
 
 
-### 8.1 Essential Milestones, Acronyms & Fast-Recall Anchors
+#### 8.1 Essential Milestones, Acronyms & Fast-Recall Anchors
 
 - **Must-Memorize Years & Pioneers:** 1950 (Alan Turing — Turing Test), 1956 (John McCarthy —
 Dartmouth Conference coined "AI"), 1966 (ELIZA chatbot), 1970s–80s (MYCIN Expert System &

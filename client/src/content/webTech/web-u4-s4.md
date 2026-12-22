@@ -38,7 +38,7 @@ original type
 Yes Yes Yes (blank
 hole)
 
-### 6.2 Positioning Elements (position, Offsets, and z-index)
+#### 6.2 Positioning Elements (position, Offsets, and z-index)
 
 - **Offset Properties:** top, right, bottom, and left shift a positioned element (any element
 whose position is NOT static) relative to its reference container.
@@ -120,7 +120,7 @@ for both absolute children.
 
 A in the overlapping region.
 
-### 6.3 Floating and Clearing Elements (float & clear)
+#### 6.3 Floating and Clearing Elements (float & clear)
 
 - **float Property:** Shifts an element horizontally to the far left or right edge of its containing block
 while allowing surrounding inline text to wrap smoothly around it.
@@ -142,25 +142,23 @@ Three Exam-Standard Solutions to Container Collapse:
 
 establish a new Block Formatting Context (BFC).
 
-### 2. Clearfix Hack (Recommended Best Practice): Add a CSS pseudo-element rule to the parent:
+2. **Clearfix Hack (Recommended Best Practice):** Add a CSS pseudo-element rule to the parent:
 
 - **.clearfix:** :after { content: ""; display: table; clear: both; }
 
-### 3. Empty Clearing Element (Legacy): Insert <div style="clear: both;"></div> as the final
-
-child inside the parent.
+3. **Empty Clearing Element (Legacy):** Insert <div style="clear: both;"></div> as the final child inside the parent.
 - **1. float:** left + clear: both
 Floated
 Image
 - **Footer (clear:** both)
 
-### 2. Parent Collapse Problem
+##### 2. Parent Collapse Problem
 
 ↑ Parent collapses to 0px!
 Float Left Float Right
 Children escape parent box
 
-### 3. Clearfix / overflow: auto
+##### 3. Clearfix / overflow: auto
 
 Float Left Float Right
 - **:** :after { clear: both; }
@@ -171,7 +169,7 @@ Fundamentals of Web Technologies • Unit-IV: CSS Study Notes
 ### 7. List Styles in CSS
 
 
-### 7.1 Core CSS List Properties
+#### 7.1 Core CSS List Properties
 
 - **HTML List Types Targeted:** CSS list properties style both unordered lists (<ul>, default bullet =
 disc) and ordered lists (<ol>, default marker = decimal), as well as individual <li> elements.

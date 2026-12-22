@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 2.2 Translators (Compiler, Interpreter, Assembler)
+#### 2.2 Translators (Compiler, Interpreter, Assembler)
 
 - **Definition:** A language translator is system software that converts human-written source code
 (Assembly or High-Level Language) into binary object / machine code executable by the CPU.
@@ -21,17 +21,11 @@ statement) without producing a standalone machine-code file (e.g., standard Pyth
 BASIC [Beginner's All-purpose Symbolic Instruction Code]). Stops immediately upon encountering the first syntax error; easier to debug interactively,
 but slower at runtime because translation repeats every execution.
 
-### 1. Compiler Workflow (e.g., C via GCC) — Translates Entire File First:
+1. **Compiler Workflow (e.g., C via GCC) — Translates Entire File First:** Source (prog.c) Compiler Object (.obj) Linker Executable (.exe)
 
-Source (prog.c) Compiler Object (.obj) Linker Executable (.exe)
+2. **Interpreter Workflow (e.g., Python) — Translates & Executes Line-by-Line:** HLL (High-Level Language) Source (1 line/step) Interpreter (No .exe saved) Immediate Program Output
 
-### 2. Interpreter Workflow (e.g., Python) — Translates & Executes Line-by-Line:
-
-HLL (High-Level Language) Source (1 line/step) Interpreter (No .exe saved) Immediate Program Output
-
-### 3. Assembler Workflow — Translates Low-Level Assembly Mnemonics to Binary:
-
-Assembly (MOV, ADD) Assembler (1-to-1 Map) Machine Code (010110...)
+3. **Assembler Workflow — Translates Low-Level Assembly Mnemonics to Binary:** Assembly (MOV, ADD) Assembler (1-to-1 Map) Machine Code (010110...)
 
 > 🖼️ **Figure 5: Side-by-side translation pipelines comparing Compiler, Interpreter, and Assembler operation.**
 
@@ -69,7 +63,7 @@ instructions)
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
 
-### 2.3 Features and Applications of C
+#### 2.3 Features and Applications of C
 
 - **Origin:** Developed by Dennis Ritchie at AT&T Bell Laboratories in 1972 (evolving from BCPL [Basic Combined Programming Language] and
 B) primarily to build the UNIX Operating System; later standardized by ANSI (C89/C90) and ISO
@@ -96,9 +90,7 @@ runtime overhead.
 
 microcontrollers with minimal modification.
 
-### 6. Rich Standard Library & Extensibility: Ships with built-in headers (<stdio.h>, <math.h>,
-
-<string.h>) and lets programmers add custom functions/libraries.
+6. **Rich Standard Library & Extensibility:** Ships with built-in headers (<stdio.h>, <math.h>, <string.h>) and lets programmers add custom functions/libraries.
 
 - **7. Direct Memory Management:** Supports pointers and dynamic heap allocation (malloc,
 
@@ -115,7 +107,7 @@ PostgreSQL, Oracle, and SQLite.
 - **Device Drivers & Graphics Engines:** Hardware drivers, game engines, and high-frequency
 scientific simulations.
 
-### 2.4 Structure of a C Program
+#### 2.4 Structure of a C Program
 
 Six Standard Sections of a Complete C Program (Top to Bottom):
 
@@ -123,9 +115,7 @@ Six Standard Sections of a Complete C Program (Top to Bottom):
 
 purpose (/* ... */).
 
-### 2. Link (Preprocessor Include) Section: Links system/user header files via #include
-
-<stdio.h> so library functions like printf are declared.
+2. **Link (Preprocessor Include) Section:** Links system/user header files via #include <stdio.h> so library functions like printf are declared.
 
 - **3. Definition Section:** Defines symbolic constants and macros via #define PI 3.14159.
 
@@ -139,25 +129,20 @@ user-defined function prototypes.
 one main() function—the entry point where execution starts. Inside { ... } sit the
 Declaration Part (local variables) and the Executable Part (logic statements + return 0;).
 
-### 6. Subprogram Section (Optional): Definitions of all user-defined helper functions called from
+6. **Subprogram Section (Optional):** Definitions of all user-defined helper functions called from main().
 
-main().
+1. **Documentation Section**
 
-### 1. Documentation Section
+2. **Link Section (#include)**
 
+3. **Definition Section (#define)**
 
-### 2. Link Section (#include)
-
-
-### 3. Definition Section (#define)
-
-
-### 4. Global Declaration Section
+4. **Global Declaration Section**
 
 5. main() Function [Mandatory]
 (Local Declarations + Executable Code)
 
-### 6. Subprogram Section (Helper Fns)
+6. **Subprogram Section (Helper Fns)**
 
 /* Program: Area of a Circle */
 #include <stdio.h>
@@ -170,7 +155,7 @@ float calcArea(float r) { return PI*r*r; }
 > 🖼️ **Figure 6: Standard six-section structure of a C program mapped directly to a complete working example.**
 
 
-### 2.5 Syntax and Semantics
+#### 2.5 Syntax and Semantics
 
 - **Syntax (Grammatical Form):** The strict set of structural rules defining how valid C statements,
 tokens, punctuation, and symbols must be arranged. Violating syntax causes a compile-time

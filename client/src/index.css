@@ -697,20 +697,34 @@ button,
 
 .theme-cyber h4, .theme-cyber .note-h4 {
   color: #34d399 !important;
-  font-size: 1.2rem;
-  margin-top: 20px;
+  font-size: 1.22rem;
+  margin-top: 22px;
   margin-bottom: 10px;
   font-weight: 800;
-  border-left: 3px solid #34d399;
-  padding-left: 10px;
+  border-left: 4px solid #34d399;
+  padding: 4px 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 0 8px 8px 0;
 }
 
 .theme-cyber h5, .theme-cyber .note-h5 {
   color: #f472b6 !important;
-  font-size: 1.08rem;
+  font-size: 1.09rem;
   margin-top: 18px;
   margin-bottom: 8px;
   font-weight: 800;
+  border-left: 3px solid #f472b6;
+  padding-left: 10px;
+}
+
+.theme-cyber h6, .theme-cyber .note-h6 {
+  color: #fbbf24 !important;
+  font-size: 1rem;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  border-left: 2.5px solid #fbbf24;
+  padding-left: 9px;
 }
 
 .theme-cyber p, .theme-cyber li {
@@ -1081,34 +1095,51 @@ button,
 }
 
 .theme-clean h3, .theme-clean .note-h3 {
-  color: #0f172a !important;
+  color: #4338ca !important;
   font-weight: 800 !important;
   font-family: 'Inter', sans-serif !important;
   font-size: 1.38rem;
   margin-top: 24px;
   margin-bottom: 12px;
-  border-bottom: 1px solid #e2e8f0 !important;
+  border-bottom: 2px solid #c7d2fe !important;
   padding-bottom: 8px;
   text-shadow: none !important;
 }
 
 .theme-clean h4, .theme-clean .note-h4 {
-  color: #2563eb !important; /* Clean modern royal blue */
+  color: #047857 !important; /* Emerald main topic */
   font-family: 'Inter', sans-serif !important;
   font-size: 1.2rem;
   margin-top: 20px;
   margin-bottom: 10px;
-  font-weight: 700;
+  font-weight: 800;
+  border-left: 4px solid #10b981;
+  padding: 3px 12px;
+  background: #ecfdf5;
+  border-radius: 0 8px 8px 0;
   text-shadow: none !important;
 }
 
 .theme-clean h5, .theme-clean .note-h5 {
-  color: #475569 !important;
+  color: #7c3aed !important; /* Distinct purple subtopic */
   font-family: 'Inter', sans-serif !important;
-  font-size: 1.05rem;
+  font-size: 1.07rem;
   margin-top: 16px;
   margin-bottom: 8px;
   font-weight: 700;
+  border-left: 3px solid #8b5cf6;
+  padding-left: 10px;
+}
+
+.theme-clean h6, .theme-clean .note-h6 {
+  color: #b45309 !important; /* Warm amber minor heading */
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.99rem;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 700;
+  border-left: 2.5px solid #f59e0b;
+  padding-left: 9px;
 }
 
 .theme-clean p, .theme-clean li {
@@ -2859,21 +2890,35 @@ button,
 
 .theme-paper h4, 
 .theme-paper .note-h4 {
-  color: #0369a1 !important; /* Blue/Teal gel pen for subheadings */
+  color: #0369a1 !important; /* Blue/Teal gel pen for main topics */
   font-family: 'Caveat', 'Patrick Hand', cursive !important;
   font-size: 1.7rem !important;
   margin-top: 18px !important;
   margin-bottom: 8px !important;
   font-weight: 700 !important;
+  border-left: 4px solid #0284c7 !important;
+  padding-left: 10px !important;
 }
 
 .theme-paper h5, 
 .theme-paper .note-h5 {
-  color: #7c2d12 !important; /* Amber gel pen */
+  color: #7e22ce !important; /* Purple gel pen for subtopics */
   font-family: 'Caveat', 'Patrick Hand', cursive !important;
   font-size: 1.5rem !important;
   margin-top: 16px !important;
   margin-bottom: 6px !important;
+  font-weight: 700 !important;
+  border-left: 3px solid #9333ea !important;
+  padding-left: 10px !important;
+}
+
+.theme-paper h6,
+.theme-paper .note-h6 {
+  color: #047857 !important; /* Emerald gel pen for minor headings */
+  font-family: 'Caveat', 'Patrick Hand', cursive !important;
+  font-size: 1.35rem !important;
+  margin-top: 14px !important;
+  margin-bottom: 5px !important;
   font-weight: 700 !important;
 }
 
@@ -3045,10 +3090,24 @@ button,
 
 .handwritten-num {
   color: #38bdf8;
-  font-weight: 700;
+  font-weight: 800;
   min-width: 24px;
   flex-shrink: 0;
 }
+
+.theme-cyber .handwritten-list-item:nth-of-type(6n+1) .handwritten-num { color: #38bdf8; }
+.theme-cyber .handwritten-list-item:nth-of-type(6n+2) .handwritten-num { color: #34d399; }
+.theme-cyber .handwritten-list-item:nth-of-type(6n+3) .handwritten-num { color: #c084fc; }
+.theme-cyber .handwritten-list-item:nth-of-type(6n+4) .handwritten-num { color: #fb7185; }
+.theme-cyber .handwritten-list-item:nth-of-type(6n+5) .handwritten-num { color: #fbbf24; }
+.theme-cyber .handwritten-list-item:nth-of-type(6n+6) .handwritten-num { color: #818cf8; }
+
+.theme-clean .handwritten-list-item:nth-of-type(6n+1) .handwritten-num { color: #2563eb; }
+.theme-clean .handwritten-list-item:nth-of-type(6n+2) .handwritten-num { color: #059669; }
+.theme-clean .handwritten-list-item:nth-of-type(6n+3) .handwritten-num { color: #7c3aed; }
+.theme-clean .handwritten-list-item:nth-of-type(6n+4) .handwritten-num { color: #e11d48; }
+.theme-clean .handwritten-list-item:nth-of-type(6n+5) .handwritten-num { color: #d97706; }
+.theme-clean .handwritten-list-item:nth-of-type(6n+6) .handwritten-num { color: #4f46e5; }
 
 .theme-paper .handwritten-num {
   color: #b91c1c !important; /* Teacher red pen numbers */

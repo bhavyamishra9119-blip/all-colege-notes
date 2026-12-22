@@ -70,21 +70,18 @@ Stop
 
 sum of the first N natural numbers.
 
-### 1.6 Writing Pseudocode
+#### 1.6 Writing Pseudocode
 
 - **Definition:** Pseudocode ("false code") is an informal, structured English notation that mimics the
 control structures of high-level programming languages (IF, ELSE, WHILE, FOR) without
 enforcing strict compiler syntax like semicolons or data-type declarations.
 Standard Pseudocode Writing Conventions:
 
-### 1. Write control keywords in UPPERCASE (BEGIN, END, READ, PRINT, IF ... THEN ...
+1. **Write control keywords in UPPERCASE** (BEGIN, END, READ, PRINT, IF ... THEN ... ELSE ... ENDIF, WHILE ... ENDWHILE).
 
-ELSE ... ENDIF, WHILE ... ENDWHILE).
+2. **Write one statement per line** and use consistent indentation to visually show nested blocks.
 
-### 2. Write one statement per line and use consistent indentation to visually show nested blocks.
-
-
-### 3. Focus on algorithmic intent rather than language-specific syntax (no #include, %d, or ;).
+3. **Focus on algorithmic intent** rather than language-specific syntax (no #include, %d, or ;).
 
 
 > 📝 **Worked Example: Pseudocode for Checking Whether a Number Is Prime** (here `sqrt(N)` is the square root of $N$, and `MOD` gives the remainder after integer division)
@@ -138,7 +135,7 @@ diamonds/loops
 Fastest (nearly 1-to-1 with C
 code)
 
-### 1.7 Basics of Programming Logic
+#### 1.7 Basics of Programming Logic
 
 Structured Program Theorem (Böhm–Jacopini Principle): Any computable algorithm—no
 matter how large or complex—can be constructed using combinations of just three fundamental
@@ -148,20 +145,16 @@ matter how large or complex—can be constructed using combinations of just thre
 
 skipping or repeating (e.g., read input → compute formula → display result).
 
-### 2. Selection (Decision / Branching) Logic: Evaluates a Boolean condition to choose between
+2. **Selection (Decision / Branching) Logic:** Evaluates a Boolean condition to choose between alternative execution paths (e.g., if, if-else, switch).
 
-alternative execution paths (e.g., if, if-else, switch).
-
-### 3. Iteration (Repetition / Looping) Logic: Repeats a sequence of statements until a termination
-
-condition becomes False (e.g., for, while, do-while).
+3. **Iteration (Repetition / Looping) Logic:** Repeats a sequence of statements until a termination condition becomes False (e.g., for, while, do-while).
 - **Key Logic Building Blocks:** Every algorithmic problem relies on core state variables such as
 Counters (count = count + 1), Accumulators (sum = sum + x), Flags (found = 0 or 1),
 and Sentinel Values (a special marker like -1 signaling end of input).
 - **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
 
 
-### 1.8 Stepwise Refinement
+#### 1.8 Stepwise Refinement
 
 - **Definition:** Stepwise refinement (introduced by Niklaus Wirth) is a top-down problem-solving
 strategy in which a complex problem is initially written as a small set of high-level abstract tasks,
@@ -197,24 +190,24 @@ Step 1
 Step 2
 Step 3
 
-### 1. Sequence
+1. **Sequence**
 
 C? (Condition check)
 T (True) F (False)
 
-### 2. Selection
+2. **Selection**
 
 C?
 Body
 
-### 3. Iteration
+3. **Iteration**
 
 
 > 🖼️ **Figure 3: (A) Stepwise refinement decomposing a problem from abstract Goal (L0) to executable steps (L2); (B)**
 
 The three universal structured logic constructs.
 
-### 1.9 Debugging and Testing Strategies
+#### 1.9 Debugging and Testing Strategies
 
 - **Testing vs. Debugging:** 
 - **Testing:** The process of executing a program with carefully chosen inputs to verify

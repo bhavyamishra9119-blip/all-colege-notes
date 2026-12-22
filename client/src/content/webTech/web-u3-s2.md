@@ -97,7 +97,7 @@ Related Links
 
 
 
-### 3.3 Clean HTML5 Semantic Page Skeleton (Exam Code Template)
+#### 3.3 Clean HTML5 Semantic Page Skeleton (Exam Code Template)
 
 <!DOCTYPE html>
 <html lang="en">
@@ -124,17 +124,17 @@ Related Links
 ### 4. HTML5 Elements (New Additions & Deprecated Tags)
 
 
-### 4.1 Categorized Guide to New HTML5 Elements
+#### 4.1 Categorized Guide to New HTML5 Elements
 
 
-### 1. Structural & Figure Elements
+##### 1. Structural & Figure Elements
 
 <main>: Wraps the unique dominant content of the document (use only once per page).
 <aside>: Holds tangentially related side content (sidebars, pull quotes, related links).
 <figure> & <figcaption>: Groups self-contained diagrams, photos, or code blocks together
 with an official caption.
 
-### 2. Text-Level Semantic & Measurement Elements
+##### 2. Text-Level Semantic & Measurement Elements
 
 <mark>: Highlights relevant text (similar to a yellow highlighter marker for search terms).
 <time datetime="...">: Encodes human-readable dates/times with a machine-readable ISO (International Organization for Standardization)
@@ -145,7 +145,7 @@ timestamp.
 range (e.g., disk quota or battery level).
 
 
-### 3. Interactive, Media, Graphics & Form Elements
+##### 3. Interactive, Media, Graphics & Form Elements
 
 <details> & <summary>: Native clickable accordion that expands/collapses hidden notes with
 zero JavaScript.
@@ -153,7 +153,7 @@ zero JavaScript.
 - **Media, Graphics & Forms:** <audio>, <video>, <source>, <track>; <canvas> & <svg>;
 <datalist> & <output>.
 
-### 4.2 Summary of New HTML5 Elements & Deprecated HTML4 Tags
+#### 4.2 Summary of New HTML5 Elements & Deprecated HTML4 Tags
 
 HTML5 Element Category Purpose / Exam Example
 <main> / <aside> Layout Primary page body vs. secondary sidebar content
@@ -187,7 +187,7 @@ redundant tag
 - **5. HTML5 Multimedia:** Audio and Video
 
 
-### 5.1 Native Browser Multimedia Concept
+#### 5.1 Native Browser Multimedia Concept
 
 - **Core Breakthrough:** HTML5 embeds sound and video directly inside standard web pages using
 <audio> and <video> tags — decoded natively by the browser with zero third-party plugins.

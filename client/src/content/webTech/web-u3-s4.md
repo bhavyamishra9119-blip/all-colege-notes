@@ -1,7 +1,7 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
 
-### 6.4 High-Yield Exam Comparison: HTML5 Canvas vs. SVG
+#### 6.4 High-Yield Exam Comparison: HTML5 Canvas vs. SVG
 
 Feature HTML5 Canvas (<canvas>) SVG (<svg>)
 Graphic Type Raster (Pixel-based) — blurs if
@@ -28,7 +28,7 @@ CHARTS
 ### 7. HTML5 Web Storage
 
 
-### 7.1 Starting From Scratch: What Is Web Storage?
+#### 7.1 Starting From Scratch: What Is Web Storage?
 
 - **Definition:** HTML5 Web Storage is a built-in browser API that allows web applications to store
 structured key–value string pairs locally inside the user’s browser.
@@ -38,7 +38,7 @@ attached to every HTTP server request — drastically boosting speed.
 - **Same-Origin Security Isolation:** Pages from siteA.com cannot read storage written by
 siteB.com (Origin = Protocol + Domain + Port).
 
-### 7.2 The Two Types of Web Storage
+#### 7.2 The Two Types of Web Storage
 
 1. window.localStorage (Persistent Storage)
 Stores data with NO expiration date; data remains intact even after closing the tab, closing the
@@ -52,7 +52,7 @@ Isolated per tab — opening the same site in two tabs creates two separate stor
 multi-step form progress, temporary checkout wizard).
 
 
-### 7.3 Core Web Storage API Methods & JSON Rule
+#### 7.3 Core Web Storage API Methods & JSON Rule
 
 Save / Update Value: localStorage.setItem("key", "value")
 - **Read Value:** localStorage.getItem("key") (returns null if missing).
@@ -109,7 +109,7 @@ Isolated to one tab only
 ### 8. HTML5 Forms
 
 
-### 8.1 Why HTML5 Forms Are a Huge Upgrade
+#### 8.1 Why HTML5 Forms Are a Huge Upgrade
 
 - **Native Client-Side Validation:** Browsers check required fields, email formats, URLs, numeric
 ranges, and regular-expression patterns automatically before form submission — cutting repetitive
@@ -118,7 +118,7 @@ Native UI Widgets & Smart Mobile Keyboards: Browsers render native calendar date
 range sliders, and color palettes automatically, and smartphones switch to context-aware
 keyboards (@ for email, numeric dialpad for phone).
 
-### 8.2 New HTML5 Input Types & Form Elements
+#### 8.2 New HTML5 Input Types & Form Elements
 
 Input Type / Element UI Widget / Purpose Built-In Behavior / Benefit
 type="email" / url Email address / Web link
@@ -152,7 +152,7 @@ value
 Semantically binds computed outputs to form
 controls
 
-### 8.3 Essential HTML5 Form Validation Attributes
+#### 8.3 Essential HTML5 Form Validation Attributes
 
 Attribute What It Enforces / Does Usage Example
 required Blocks submission if field is left empty <input type="text" required>
@@ -179,15 +179,15 @@ check
 <input type="file"
 multiple>
 
-### 1. User Fills
+##### 1. User Fills
 
 HTML5 Form
 
-### 2. Clicks Submit
+##### 2. Clicks Submit
 
 (Check novalidate)
 
-### 3. Native Validation
+##### 3. Native Validation
 
 required / type / pattern
 Valid 4. Send Data
@@ -197,7 +197,7 @@ Invalid → Block Submit & Show Browser Tooltip Warning
 > 🖼️ **Figure 7: HTML5 Native Form Validation & Submission Flowchart**
 
 
-### 8.4 Complete HTML5 Form Example
+#### 8.4 Complete HTML5 Form Example
 
 <form action="/register" method="post">
 <label>Email:</label>
@@ -218,18 +218,12 @@ autofocus>
 ### 9. Creating Graphs & Charts in HTML5
 
 
-### 9.1 Three Ways to Build Graphs & Charts in HTML5
+#### 9.1 Three Ways to Build Graphs & Charts in HTML5
 
 
-### 1. Native HTML5 Canvas Charts (Custom Pixel Drawing): Uses <canvas> and the 2D API
+1. **Native HTML5 Canvas Charts (Custom Pixel Drawing):** Uses <canvas> and the 2D API (fillRect, lineTo, arc, fillText) to compute pixel coordinates mathematically and draw Bar, Line, or Pie charts from scratch — ideal for exams and live sensor plots.
 
-(fillRect, lineTo, arc, fillText) to compute pixel coordinates mathematically and draw
-Bar, Line, or Pie charts from scratch — ideal for exams and live sensor plots.
-
-### 2. Native HTML5 SVG Charts (Scalable Vector Drawing): Uses declarative XML (eXtensible Markup Language) tags (<rect>
-
-for bars, <polyline> for trend lines, <path> for pie wedges); stays razor-sharp at any zoom
-level and supports mouse hover events on individual bars.
+2. **Native HTML5 SVG Charts (Scalable Vector Drawing):** Uses declarative XML (eXtensible Markup Language) tags (<rect> for bars, <polyline> for trend lines, <path> for pie wedges); stays razor-sharp at any zoom level and supports mouse hover events on individual bars.
 
 ---
 

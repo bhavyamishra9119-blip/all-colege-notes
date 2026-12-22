@@ -1078,9 +1078,10 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   // Step 4: Markdown Headings (with deterministic roadmap anchor IDs)
   let hIdx = 0;
   html = html
-    .replace(/^(#{2,4}) (.*?)$/gm, (m, hashes, text) => {
+    .replace(/^(#{2,5}) (.*?)$/gm, (m, hashes, text) => {
       hIdx++;
       const anchorId = `roadmap-${sectionId}-h-${hIdx}`;
+      if (hashes.length === 5) return `<h6 id="${anchorId}" style="scroll-margin-top: 90px;" class="note-h6">${text}</h6>`;
       if (hashes.length === 4) return `<h5 id="${anchorId}" style="scroll-margin-top: 90px;" class="note-h5">⚡ ${text}</h5>`;
       if (hashes.length === 3) return `<h4 id="${anchorId}" style="scroll-margin-top: 90px;" class="note-h4">${text}</h4>`;
       return `<h3 id="${anchorId}" style="scroll-margin-top: 90px;" class="note-h3">${text}</h3>`;
@@ -1379,7 +1380,7 @@ export default function SensoryLab({
       if (subjectContext?.targetTopic && unitNotesRef.current) {
         const needle = String(subjectContext.targetTopic).toLowerCase().trim();
         if (needle) {
-          const headings = unitNotesRef.current.querySelectorAll('h1, h2, h3, h4');
+          const headings = unitNotesRef.current.querySelectorAll('h1, h2, h3, h4, h5, h6');
           for (const h of headings) {
             const txt = (h.textContent || '').toLowerCase();
             if (txt.includes(needle)) {

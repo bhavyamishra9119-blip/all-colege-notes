@@ -59,7 +59,7 @@ Computational & Problem Solving in C • UNIT–3: Data Handling & Modular Progr
 ### 5. Concepts of Library Functions & Built-in String Functions
 
 
-### 5.1 Standard Library Functions in C
+#### 5.1 Standard Library Functions in C
 
 - **Definition:** Pre-written, heavily optimized, compiled functions bundled with every C compiler so
 programmers do not reinvent standard I/O (Input/Output), math, or string routines from scratch.
@@ -81,7 +81,7 @@ abs(), rand(), atoi(), exit(), malloc(),
 free()
 <ctype.h> Character Testing & Case isalpha(), isdigit(), toupper(), tolower()
 
-### 5.2 Built-in String Functions (#include <string.h>)
+#### 5.2 Built-in String Functions (#include <string.h>)
 
 - **Important Rule:** In C, you cannot assign or compare strings with =, ==, or + (e.g., s1 =
 s2; or if (s1 == s2) compares memory addresses, NOT text!). Always use <string.h>
@@ -124,7 +124,7 @@ Checks if "cat" is in
 
 Passing
 
-### 6.1 The Three Essential Components of a User-Defined Function
+#### 6.1 The Three Essential Components of a User-Defined Function
 
 1. 1. Function Prototype (Declaration): Placed above main() (ends with a semicolon ;).
 Informs the compiler about the function’s return type, name, and parameter data types so it can
@@ -135,26 +135,18 @@ plus the executable block { ... } ending with a return statement (if non-void).
 - **3. 3. Function Call (Invocation):** Transfers CPU control from the caller (e.g., main()) to the callee;
 once the callee executes return, control resumes immediately at the exact call site.
 
-### 6.2 Four Categories of User-Defined Functions
+#### 6.2 Four Categories of User-Defined Functions
 
 
-### 1. No Arguments, No Return Value: void printBanner(void); — self-contained
+1. **No Arguments, No Return Value:** void printBanner(void); — self-contained display/menu tasks.
 
-display/menu tasks.
+2. **Arguments Passed, No Return Value:** void displaySum(int a, int b); — caller sends data, callee prints output directly.
 
-### 2. Arguments Passed, No Return Value: void displaySum(int a, int b); — caller sends
+3. **No Arguments, Returns a Value:** int readAge(void); — callee reads/generates a value and hands it back.
 
-data, callee prints output directly.
+4. **Arguments Passed, Returns a Value (Most Modular):** int add(int a, int b); — pure reusable computation cleanly decoupled from I/O.
 
-### 3. No Arguments, Returns a Value: int readAge(void); — callee reads/generates a value
-
-and hands it back.
-
-### 4. Arguments Passed, Returns a Value (Most Modular): int add(int a, int b); — pure
-
-reusable computation cleanly decoupled from I/O.
-
-### 6.3 Parameter Types & Parameter Passing Mechanisms
+#### 6.3 Parameter Types & Parameter Passing Mechanisms
 
 - **Parameter Types:** 
 - **Actual Parameters (Arguments):** Real values/variables written inside the function call (e.g.,

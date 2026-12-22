@@ -152,7 +152,7 @@
 ### 1. Introduction to Internet and World Wide Web (WWW)
 
 
-### 1.1 What Is the Internet?
+#### 1.1 What Is the Internet?
 
 - **Definition:** The Internet (short for Interconnected Network) is a massive, global "network of
 networks" linking billions of heterogeneous computers, servers, routers, smartphones, and IoT (Internet of Things)
@@ -169,7 +169,7 @@ and Voice/Video Calling (VoIP (Voice over Internet Protocol)).
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 
-### 1.2 What Is the World Wide Web (WWW)?
+#### 1.2 What Is the World Wide Web (WWW)?
 
 - **Definition:** The World Wide Web (WWW or simply "the Web") is a global information-sharing
 system built on top of the Internet that allows users to access interlinked hypertext and
@@ -177,17 +177,11 @@ hypermedia documents (web pages containing text, images, audio, video, and click
 hyperlinks) via a Web Browser.
 Three Core Technical Pillars of the WWW:
 
-### 1. URL (Uniform Resource Locator): A globally unique address specifying where a resource
+1. **URL (Uniform Resource Locator):** A globally unique address specifying where a resource resides on the Web (e.g., https://www.example.edu/notes/unit1.pdf).
 
-- **resides on the Web (e.g., https:** //www.example.edu/notes/unit1.pdf).
+2. **HTTP / HTTPS (Hypertext Transfer Protocol):** The application-layer request–response protocol governing how browsers and web servers exchange web documents.
 
-### 2. HTTP / HTTPS (Hypertext Transfer Protocol): The application-layer request–response
-
-protocol governing how browsers and web servers exchange web documents.
-
-### 3. HTML (HyperText Markup Language): The standard markup language defining the structure
-
-and hyperlinks of web pages.
+3. **HTML (HyperText Markup Language):** The standard markup language defining the structure and hyperlinks of web pages.
 - **Key Analogy (Exam Favorite):** Think of the Internet as the physical network of roads, highways,
 and traffic rules, while the World Wide Web is just one major service (like delivery trucks carrying
 hyperlinked books) traveling on top of those roads.
@@ -227,7 +221,7 @@ HTML, CSS (Cascading Style Sheets), Web standards)
 ### 2. Evolution and History of the World Wide Web
 
 
-### 2.1 Historical Milestones (From ARPANET to Modern Web)
+#### 2.1 Historical Milestones (From ARPANET to Modern Web)
 
 1969 — ARPANET (Precursor of the Internet): The U.S. Department of Defense's Advanced
 Research Projects Agency launched ARPANET, connecting four university computers (UCLA (University of California, Los Angeles),
@@ -275,7 +269,7 @@ generations.
 - **Unit-I:** Fundamentals of Web Technologies • B.Tech Exam-Ready Study Notes
 
 
-### 2.2 Generations of the World Wide Web (Web 1.0 vs. Web 2.0 vs. Web 3.0)
+#### 2.2 Generations of the World Wide Web (Web 1.0 vs. Web 2.0 vs. Web 3.0)
 
 Web 1.0 (The Static / Read-Only Web, ~1991–2004): Consisted primarily of static HTML pages
 published by organizations; users were passive consumers who could only read information with
@@ -334,18 +328,14 @@ academia, governance, and engineering.
 
 Application Domain Key Internet-Powered Services Core Benefits / Examples
 
-### 1. Communication &
-
-Collaboration
+##### 1. Communication & Collaboration
 Email (SMTP/IMAP), Instant
 Messaging, VoIP, Video
 Conferencing
 Real-time global text, voice, and video
 collaboration (Gmail, Zoom, Slack, Teams).
 
-### 2. E-Commerce &
-
-Digital Marketing
+##### 2. E-Commerce & Digital Marketing
 Online marketplaces (B2C (Business-to-Consumer), B2B (Business-to-Business),
 C2C (Consumer-to-Consumer)), digital catalogs, payment
 gateways

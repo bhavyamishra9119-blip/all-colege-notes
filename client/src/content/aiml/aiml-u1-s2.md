@@ -87,9 +87,7 @@
 </div>
 
 
-### 5. Decision / Action: Triggering downstream action (e.g., unlocking a smartphone via Face ID or
-
-braking for a pedestrian).
+5. **Decision / Action:** Triggering downstream action (e.g., unlocking a smartphone via Face ID or braking for a pedestrian).
 - **Four Core Computer Vision Tasks:** 
 - **Image Classification:** Assigns a single label to an entire image (e.g., "Tumor Detected" vs.
 "Normal").
@@ -100,7 +98,7 @@ boundaries.
 OCR (Optical Character Recognition): Extracts editable text from scanned documents or
 vehicle license plates.
 
-### 3.3 Expert Systems
+#### 3.3 Expert Systems
 
 - **Definition:** An Expert System is a knowledge-based AI software program designed to emulate
 the decision-making ability of a specialized human domain expert (such as a doctor, geologist, or
@@ -127,9 +125,7 @@ diagnoses or recommendations.
 
 conclusion?" by tracing the exact rules fired (vital for medical/legal trust).
 
-### 6. Knowledge Acquisition Module: Tool used by Knowledge Engineers to extract expertise from
-
-human specialists and update the Knowledge Base.
+6. **Knowledge Acquisition Module:** Tool used by Knowledge Engineers to extract expertise from human specialists and update the Knowledge Base.
 Worked Inference Example (Medical Rule-Based Trace):
 - **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
 
@@ -240,25 +236,14 @@ Nested Subset Relationship (Must-Know Rule): Deep Learning (DL) ⊂  Machine Lea
 every Machine Learning model is Artificial Intelligence—but NOT all AI uses Machine Learning
 (e.g., rule-based Expert Systems are AI without ML).
 
-### 1. Artificial Intelligence (Broadest Umbrella): Any technique enabling computers to mimic
+1. **Artificial Intelligence (Broadest Umbrella):** Any technique enabling computers to mimic intelligent behavior—spanning static IF–THEN expert rules, classical search algorithms, Machine Learning, and Deep Learning.
 
-intelligent behavior—spanning static IF–THEN expert rules, classical search algorithms, Machine
-Learning, and Deep Learning.
-
-### 2. Machine Learning (Subset of AI): Algorithms that automatically learn statistical patterns
-
-from historical data to improve performance without being explicitly programmed with hard-
-coded rules. Requires human experts to perform Manual Feature Engineering (choosing which
-attributes matter—e.g., petal length, email word count).
+2. **Machine Learning (Subset of AI):** Algorithms that automatically learn statistical patterns from historical data to improve performance without being explicitly programmed with hard- coded rules. Requires human experts to perform Manual Feature Engineering (choosing which attributes matter—e.g., petal length, email word count).
 - **Three Learning Modes:** Supervised Learning (labeled data: Spam vs. Not Spam),
 Unsupervised Learning (unlabeled data: Customer Clustering), and Reinforcement Learning
 - **(trial-and-error rewards:** Game Playing/Robotics).
 
-### 3. Deep Learning (Specialized Subset of ML): Uses multi-layered Artificial Neural Networks
-
-(ANNs) (many hidden layers → "deep") inspired by the human cortex. Performs Automatic End-
-to-End Feature Extraction directly from raw unstructured data (images, audio, text), thriving on
-massive datasets and high-compute GPUs/TPUs.
+3. **Deep Learning (Specialized Subset of ML):** Uses multi-layered Artificial Neural Networks (ANNs) (many hidden layers → "deep") inspired by the human cortex. Performs Automatic End- to-End Feature Extraction directly from raw unstructured data (images, audio, text), thriving on massive datasets and high-compute GPUs/TPUs.
 Worked Analogy (Recognizing a Cat in an Image):
 
 - **1. Rule-Based AI:** Human manually codes rigid rules (IF pointy_ears AND whiskers AND
@@ -387,16 +372,12 @@ Measure (e.g., minimum travel time, maximum diagnostic accuracy).
 
 formats (knowledge graphs, rules, neural weights) for rapid retrieval.
 
-### 8. Handling Uncertainty & Natural Interaction: Makes sensible probabilistic decisions despite
+8. **Handling Uncertainty & Natural Interaction:** Makes sensible probabilistic decisions despite noisy or missing sensor data, and communicates seamlessly via human-friendly interfaces (speech, text, visual dashboards).
 
-noisy or missing sensor data, and communicates seamlessly via human-friendly interfaces
-(speech, text, visual dashboards).
-The PEAS Framework (Specifying Any Intelligent System): Before engineering an intelligent
-system, AI designers define its task environment using four pillars: Performance Measure,
-Environment, Actuators, and Sensors.
+The PEAS Framework (Specifying Any Intelligent System): Before engineering an intelligent system, AI designers define its task environment using four pillars: Performance Measure, Environment, Actuators, and Sensors.
 INTELLIGENT SYSTEM (RATIONAL AGENT)
 
-### 1. SENSORS2. THINK (Cognitive Core)
+1. **SENSORS → 2. THINK (Cognitive Core)**
 
 • Knowledge Representation
 • Reasoning & Inference

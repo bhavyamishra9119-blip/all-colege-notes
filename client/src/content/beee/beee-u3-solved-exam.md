@@ -14,7 +14,7 @@ Cut-off Region (below IB = 0): Leakage current ICEO = (β + 1)ICBO remains.
 Why Most Popular? Only configuration delivering both high voltage gain AND high current
 gain → highest power gain (with 180° phase inversion).
 
-### 10.4 Common Collector (CC / Emitter Follower) Configuration
+#### 10.4 Common Collector (CC / Emitter Follower) Configuration
 
 - **Terminals:** Input = Base & Collector (base–collector voltage $V_{BC}$, $I_B$)  |  Output = Emitter & Collector (emitter–collector voltage $V_{EC}$, $I_E$).
 Input Characteristics (IB vs. VBC at constant VEC):
@@ -79,32 +79,22 @@ Main Application High-frequency Radio Frequency (RF) stages Audio & voltage ampl
 ### 11. Applications of Bipolar Junction Transistors
 
 
-### 11.1 BJT as a Linear Amplifier (Active Region)
+#### 11.1 BJT as a Linear Amplifier (Active Region)
 
 - **Operating Requirement:** The transistor must be DC-biased stably at a quiescent operating point (Q-point) in the
 center of the Active Region ($J_E$ forward, $J_C$ reverse) so both positive and negative AC swings
 amplify without clipping.
 Step-by-Step Signal Amplification (CE Amplifier):
 
-### 1. A weak AC input signal ($v_{\text{in}}$, e.g., in mV) is applied at the base terminal.
-
-
-### 2. During the positive input swing, $V_{BE}$ rises slightly $\to$ base current rises by small change $\Delta I_B$.
-
-
-### 3. Transistor action multiplies this change by $\beta \to$ collector current jumps by $\Delta I_C = \beta \Delta I_B$.
-
-
-### 4. The large $\Delta I_C$ flowing through collector load $R_C$ produces a large drop ($\Delta I_C R_C$).
-
-
-### 5. Because output voltage $V_{\text{out}} = V_{CC} - I_C R_C$, an increase in $I_C$ pulls $V_{\text{out}}$ downward $\to$ yields a strongly
-
-magnified, 180° phase-inverted output wave.
+1. A weak AC input signal ($v_{\text{in}}$, e.g., in mV) is applied at the base terminal.
+2. During the positive input swing, $V_{BE}$ rises slightly $\to$ base current rises by small change $\Delta I_B$.
+3. Transistor action multiplies this change by $\beta \to$ collector current jumps by $\Delta I_C = \beta \Delta I_B$.
+4. The large $\Delta I_C$ flowing through collector load $R_C$ produces a large drop ($\Delta I_C R_C$).
+5. Because output voltage $V_{\text{out}} = V_{CC} - I_C R_C$, an increase in $I_C$ pulls $V_{\text{out}}$ downward $\to$ yields a strongly magnified, 180° phase-inverted output wave.
 - **Practical Uses:** Audio speakers and microphone preamplifiers, hearing aids, radio/TV receiver
 stages, and biomedical sensor amplification.
 
-### 11.2 BJT as an Electronic Switch (Cut-off & Saturation Regions)
+#### 11.2 BJT as an Electronic Switch (Cut-off & Saturation Regions)
 
 - **Operating Principle:** Operates exclusively at the two extreme ends of its load line — Cut-off
 (OFF) and Saturation (ON) — switching millions of times per second with zero mechanical wear.
@@ -127,7 +117,7 @@ Output voltage collapses to Vout = VCE(sat) ≈ 0.2 V ≈ 0 V (Digital Logic LOW
 - **Practical Uses:** Digital logic gates (NOT inverter, NAND, NOR), microcontroller drivers for Light-Emitting Diodes (LEDs),
 relays, buzzers, and DC motors, plus switching power supplies.
 
-### 11.3 Additional Key BJT Applications
+#### 11.3 Additional Key BJT Applications
 
 Impedance Matching / Buffer Stage (CC Configuration): Very high input impedance avoids
 loading weak signal sources, while very low output impedance efficiently drives low-resistance
@@ -156,7 +146,7 @@ Cut-off (OFF) ↔ Saturation (ON)
 > 🖼️ **Figure 13: Practical BJT Circuits — (a) Common-Emitter Amplifier and (b) Electronic Switch**
 
 
-### 11.4 Quick Exam-Revision Summary Table (Unit–3 High-Yield Values)
+#### 11.4 Quick Exam-Revision Summary Table (Unit–3 High-Yield Values)
 
 Topic Key Constant / Formula Critical Exam Takeaway
 Band Theory Eg(Si) = 1.12 eV; Eg(Ge) = 0.67 eV Conductors: PTC; Semiconductors: NTC

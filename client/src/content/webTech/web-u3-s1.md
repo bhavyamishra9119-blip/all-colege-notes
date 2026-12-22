@@ -137,7 +137,7 @@ ELEMENTS
 ### 1. Introduction and Advantages of HTML5
 
 
-### 1.1 Starting From Scratch: What Is HTML5?
+#### 1.1 Starting From Scratch: What Is HTML5?
 
 - **Full Form & Definition:** HTML5 (HyperText Markup Language, 5th Revision) is the modern
 standard language used to structure, organize, and present content on the World Wide Web.
@@ -163,39 +163,22 @@ browser engine.
 
 uniform parsing algorithm.
 
-### 4. Mobile & Accessibility First: Built-in support for touchscreens, smart form keyboards, semantic
+4. **Mobile & Accessibility First:** Built-in support for touchscreens, smart form keyboards, semantic screen readers, and offline usage.
 
-screen readers, and offline usage.
-
-### 1.2 Major Advantages of HTML5
+#### 1.2 Major Advantages of HTML5
 
 
-### 1. Native Multimedia (No Flash or Silverlight): Built-in <audio> and <video> tags eliminate
+1. **Native Multimedia (No Flash or Silverlight):** Built-in <audio> and <video> tags eliminate external security-prone plugins, lower battery drain, and work on iOS/Android devices.
 
-external security-prone plugins, lower battery drain, and work on iOS/Android devices.
+2. **Cleaner Semantic Markup & Better SEO (Search Engine Optimization):** Meaningful tags (<header>, <nav>, <article>, <footer>) help search engines rank pages accurately and help screen readers guide visually impaired users.
 
-### 2. Cleaner Semantic Markup & Better SEO (Search Engine Optimization): Meaningful tags (<header>, <nav>, <article>,
+3. **Rich Client-Side Web Storage:** Replaces tiny ~4 KB cookies with 5–10 MB of fast local storage (localStorage and sessionStorage) that never slows down HTTP network traffic.
 
-<footer>) help search engines rank pages accurately and help screen readers guide visually
-impaired users.
+4. **Powerful Built-In 2D Graphics (<canvas> & <svg>):** Enables interactive charts, animations, photo editors, and browser games directly inside a web page.
 
-### 3. Rich Client-Side Web Storage: Replaces tiny ~4 KB cookies with 5–10 MB of fast local
+5. **Smart Forms & Native Validation:** Built-in input types (email, date, number, range, color) and attributes (required, pattern) validate user entries automatically without custom JavaScript.
 
-storage (localStorage and sessionStorage) that never slows down HTTP network traffic.
-
-### 4. Powerful Built-In 2D Graphics (<canvas> & <svg>): Enables interactive charts, animations,
-
-photo editors, and browser games directly inside a web page.
-
-### 5. Smart Forms & Native Validation: Built-in input types (email, date, number, range,
-
-color) and attributes (required, pattern) validate user entries automatically without custom
-JavaScript.
-
-### 6. Cross-Platform & Mobile-Friendly: Works identically across Windows, macOS, Linux,
-
-Android, and iOS; mobile browsers automatically pop up tailored keypads (e.g., numeric keypad
-for tel, @ key for email).
+6. **Cross-Platform & Mobile-Friendly:** Works identically across Windows, macOS, Linux, Android, and iOS; mobile browsers automatically pop up tailored keypads (e.g., numeric keypad for tel, @ key for email).
 
 - **7. Rich Modern Web APIs (Application Programming Interfaces):** Integrates Geolocation, Drag-and-Drop, Web Workers (background
 
@@ -219,46 +202,26 @@ HTML5 (Modern Web App Platform)
 ### 2. Limitations of HTML4
 
 
-### 2.1 Why HTML4 Could No Longer Meet Modern Web Demands
+#### 2.1 Why HTML4 Could No Longer Meet Modern Web Demands
 
 
-### 1. No Native Audio or Video Support: Playing media required heavy third-party plugins (Adobe
+1. **No Native Audio or Video Support:** Playing media required heavy third-party plugins (Adobe Flash, QuickTime, Java Applets) that crashed browsers, caused security vulnerabilities, and failed on smartphones.
 
-Flash, QuickTime, Java Applets) that crashed browsers, caused security vulnerabilities, and failed
-on smartphones.
+2. **Lack of Semantic Structural Tags:** Developers built entire layouts out of meaningless <div id="header"> and <div id="footer"> wrappers ("div soup"), leaving search engines and screen readers unable to distinguish navigation from main content.
 
-### 2. Lack of Semantic Structural Tags: Developers built entire layouts out of meaningless <div
+3. **No Built-In Vector or 2D Bitmap Graphics:** Drawing interactive charts, diagrams, or animations required static images or external plugins — no <canvas> or seamless inline <svg>.
 
-id="header"> and <div id="footer"> wrappers ("div soup"), leaving search engines and
-screen readers unable to distinguish navigation from main content.
+4. **Severe Client-Side Storage Constraints:** Only HTTP Cookies (~4 KB max) existed, and every cookie traveled back and forth in every HTTP header, wasting bandwidth.
 
-### 3. No Built-In Vector or 2D Bitmap Graphics: Drawing interactive charts, diagrams, or
+5. **Weak Forms & Manual JavaScript Validation:** Supported only basic inputs (text, password, radio, checkbox); date pickers, sliders, and email checks had to be coded manually in JavaScript.
 
-animations required static images or external plugins — no <canvas> or seamless inline <svg>.
+6. **Complex, Error-Prone DOCTYPE:** Required memorizing long SGML DTD (Document Type Definition) URLs (Uniform Resource Locators) (Strict, Transitional, Frameset) that differed subtly across browsers.
 
-### 4. Severe Client-Side Storage Constraints: Only HTTP Cookies (~4 KB max) existed, and every
+7. **Inconsistent Browser Error Handling:** HTML4 never standardized how browsers should fix malformed markup, causing identical pages to break differently in Internet Explorer, Firefox, and Opera.
 
-cookie traveled back and forth in every HTTP header, wasting bandwidth.
+8. **Poor Mobile & Offline Readiness:** Designed in 1999 for static desktop documents — lacked offline storage, geolocation, responsive semantics, and mobile keyboard hints.
 
-### 5. Weak Forms & Manual JavaScript Validation: Supported only basic inputs (text,
-
-password, radio, checkbox); date pickers, sliders, and email checks had to be coded
-manually in JavaScript.
-
-### 6. Complex, Error-Prone DOCTYPE: Required memorizing long SGML DTD (Document Type Definition) URLs (Uniform Resource Locators) (Strict,
-
-Transitional, Frameset) that differed subtly across browsers.
-
-### 7. Inconsistent Browser Error Handling: HTML4 never standardized how browsers should fix
-
-malformed markup, causing identical pages to break differently in Internet Explorer, Firefox, and
-Opera.
-
-### 8. Poor Mobile & Offline Readiness: Designed in 1999 for static desktop documents — lacked
-
-offline storage, geolocation, responsive semantics, and mobile keyboard hints.
-
-### 2.2 High-Yield Exam Comparison: HTML4 vs. HTML5
+#### 2.2 High-Yield Exam Comparison: HTML4 vs. HTML5
 
 Feature HTML4 HTML5
 DOCTYPE
@@ -300,14 +263,14 @@ Inconsistent across browsers Strict standardized parsing rules
 
 Footer
 
-### 3.1 What Are Semantic Elements?
+#### 3.1 What Are Semantic Elements?
 
 - **Definition:** A semantic element clearly describes its meaning and structural role to both human
 developers and machines (browsers, Google search crawlers, assistive screen readers).
 - **Non-Semantic vs. Semantic:** <div> and <span> tell nothing about their contents; <header>,
 <nav>, <section>, <article>, and <footer> explicitly declare their purpose.
 
-### 3.2 Detailed Guide to the Five Core Structural Tags
+#### 3.2 Detailed Guide to the Five Core Structural Tags
 
 1. <header> (Introductory Banner Container)
 Holds introductory content or navigational aids — site logo, main page title (<h1>), tagline,
