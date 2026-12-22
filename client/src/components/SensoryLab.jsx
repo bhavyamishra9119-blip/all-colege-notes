@@ -2947,7 +2947,7 @@ export default function SensoryLab({
             boxSizing: 'border-box',
             overflowWrap: 'break-word',
             wordBreak: 'break-word',
-            overflow: 'hidden',
+            overflow: 'clip',
             transition: 'all 0.3s ease'
           }}
         >
