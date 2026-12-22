@@ -21,21 +21,22 @@ export function fixAllBrokenSvgs(containerEl) {
     wrap.appendChild(table);
   });
 
-  // 2. Repair every raw <svg> diagram (skip UI icons, KaTeX, Mermaid internal SVGs, and deterministic SmartDiagram SVGs)
-  containerEl.querySelectorAll('svg').forEach((svg) => {
+  // 2. Repair every raw <svg> diagram (skip UI icons, KaTeX, Mermaid internal SVGs, deterministic SmartDiagrams, and hand-crafted step-diagram decks)
+  const pendingSvgs = Array.from(containerEl.querySelectorAll('svg')).filter((svg) => {
     const attrW = parseFloat(svg.getAttribute('width') || '');
     const attrH = parseFloat(svg.getAttribute('height') || '');
     const isSmallAttrIcon =
       (Number.isFinite(attrW) && attrW > 0 && attrW <= 32) ||
       (Number.isFinite(attrH) && attrH > 0 && attrH <= 32);
 
-    if (
+    return !(
       svg.dataset.svgFixed === 'true' ||
       svg.dataset.smartDiagram === 'true' ||
       svg.dataset.uiIcon === 'true' ||
       isSmallAttrIcon ||
       svg.classList.contains('lucide') ||
       svg.classList.contains('katex-svg') ||
+      svg.closest('.step-diagram-deck') ||
       svg.closest('.ai-diagram-header') ||
       svg.closest('.ai-diagram-actions') ||
       svg.closest('.ai-diagram-modal-bar') ||
@@ -44,9 +45,11 @@ export function fixAllBrokenSvgs(containerEl) {
       svg.closest('.katex') ||
       svg.closest('.mermaid-scroll-wrap') ||
       svg.closest('.is-mermaid')
-    ) {
-      return;
-    }
+    );
+  });
+
+  const repairSingleSvg = (svg) => {
+    if (!svg.isConnected || svg.dataset.svgFixed === 'true') return;
 
     const domRect = svg.getBoundingClientRect();
     if (domRect.width > 0 && domRect.height > 0 && Math.max(domRect.width, domRect.height) <= 44) {
@@ -131,7 +134,7 @@ export function fixAllBrokenSvgs(containerEl) {
       if (!geomCTM) return;
       const toRoot = invRootCTM.multiply(geomCTM);
 
-      const steps = Math.min(80, Math.max(16, Math.ceil(totalLen / 8)));
+      const steps = Math.min(32, Math.max(10, Math.ceil(totalLen / 16)));
       for (let i = 0; i <= steps; i++) {
         const d = (totalLen * i) / steps;
         const p = geom.getPointAtLength(d);
@@ -308,7 +311,21 @@ export function fixAllBrokenSvgs(containerEl) {
     }
 
     svg.dataset.svgFixed = 'true';
-  });
+  };
+
+  // Process SVGs in small chunks across animation frames so large units (e.g., BEEE Unit 1) never freeze the UI thread
+  const BATCH_SIZE = 4;
+  let cursor = 0;
+  const runBatch = () => {
+    const end = Math.min(cursor + BATCH_SIZE, pendingSvgs.length);
+    for (; cursor < end; cursor++) {
+      repairSingleSvg(pendingSvgs[cursor]);
+    }
+    if (cursor < pendingSvgs.length && typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(runBatch);
+    }
+  };
+  runBatch();
 }
 
 function getElementRootRect(el, invRootCTM) {
