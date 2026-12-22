@@ -673,7 +673,7 @@ button,
   border: 1px solid rgba(0, 240, 255, 0.35) !important;
   box-shadow: 0 0 35px rgba(0, 240, 255, 0.12), 0 12px 40px rgba(0, 0, 0, 0.85) !important;
   color: #f1f5f9 !important;
-  padding: 36px 44px !important;
+  padding: 18px 22px !important;
 }
 
 .theme-cyber h1, .theme-cyber h2 {
@@ -1077,7 +1077,7 @@ button,
   border: 1px solid #e2e8f0 !important;
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08) !important;
   color: #334155 !important;
-  padding: 38px 48px !important;
+  padding: 18px 22px !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
 
@@ -1323,7 +1323,7 @@ button,
 .study-deck-grid {
   display: grid;
   grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
-  gap: 24px;
+  gap: 14px;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -1482,7 +1482,7 @@ button,
 @media (max-width: 1200px) {
   .theme-cyber, 
   .theme-clean {
-    padding: 26px 22px !important;
+    padding: 16px 16px !important;
   }
   .theme-paper {
     padding-left: 68px !important;
@@ -1510,7 +1510,7 @@ button,
   }
   .theme-cyber, 
   .theme-clean {
-    padding: 20px 14px !important;
+    padding: 14px 12px !important;
   }
 }
 

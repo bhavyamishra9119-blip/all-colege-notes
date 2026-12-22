@@ -2501,12 +2501,12 @@ export default function SensoryLab({
   //          Download Unit PDF, and All 4 Units PDF
   // ══════════════════════════════════════════════════════════════════
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
       {/* -------------------------------------------------------------------
          PART A: READER HEADER & ADVANCED CONTROLS
          Theme Mode Selector, Bookmark, Print
          ------------------------------------------------------------------- */}
-      <div className="glass-panel" style={{ padding: '20px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '18px', width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
+      <div className="glass-panel" style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
         <div style={{ flex: '1 1 320px', minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
             <span className="badge-neon font-display">
@@ -2938,7 +2938,7 @@ export default function SensoryLab({
           style={{ 
             display: 'flex', 
             flexDirection: 'column', 
-            gap: '28px',
+            gap: '16px',
             position: 'relative',
             borderRadius: '16px',
             width: '100%',
