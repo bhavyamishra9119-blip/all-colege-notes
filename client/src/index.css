@@ -4802,12 +4802,16 @@ button:not(:disabled):not(.no-glow):hover {
 }
 
 .ai-chat-step-split {
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(340px, 1.08fr);
   gap: 14px;
 }
 
 .ai-chat-step-split .step-sync-deck-col.is-pinned {
   top: 8px;
+}
+
+.ai-builder-output .ai-chat-step-split .step-sync-deck-col.is-pinned {
+  top: 84px;
 }
 
 /* AI Studio Vision Photo Upload Bar */

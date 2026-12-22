@@ -19,6 +19,7 @@ export function VisualBlockRouter({ language, code, paperMode = false, activeSte
   if (language === 'schematic' || language === 'step_diagrams') {
     return (
       <SchematicBlock
+        language={language}
         rawJson={code}
         paperMode={paperMode}
         activeStepIndex={activeStepIndex}
@@ -37,11 +38,17 @@ export function VisualBlockRouter({ language, code, paperMode = false, activeSte
 
 function safeParseJsonSpec(rawJson = '') {
   try {
-    const cleaned = String(rawJson || '').trim();
+    let cleaned = String(rawJson || '').trim().replace(/^json\s*\n/i, '');
     if (!cleaned) return { ok: false, spec: null };
-    const parsed = JSON.parse(cleaned);
-    if (!parsed || typeof parsed !== 'object') return { ok: false, spec: null };
-    return { ok: true, spec: parsed };
+    try {
+      const parsed = JSON.parse(cleaned);
+      if (parsed && typeof parsed === 'object') return { ok: true, spec: parsed };
+    } catch {
+      cleaned = cleaned.replace(/,\s*([}\]])/g, '$1');
+      const parsed = JSON.parse(cleaned);
+      if (parsed && typeof parsed === 'object') return { ok: true, spec: parsed };
+    }
+    return { ok: false, spec: null };
   } catch {
     return { ok: false, spec: null };
   }
@@ -317,7 +324,7 @@ function MathVerifyBlock({ rawJson, paperMode }) {
   );
 }
 
-function SchematicBlock({ rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
+function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
@@ -331,7 +338,7 @@ function SchematicBlock({ rawJson, paperMode, activeStepIndex = null, onStepChan
     );
   }
 
-  if (spec.type === 'step_diagrams' && Array.isArray(spec.steps) && spec.steps.length > 0) {
+  if ((language === 'step_diagrams' || spec.type === 'step_diagrams' || Array.isArray(spec.steps)) && Array.isArray(spec.steps) && spec.steps.length > 0) {
     return (
       <StepDiagramsBlock
         spec={spec}
@@ -429,6 +436,23 @@ function detectCircuitTemplateFromText(text = '') {
   return null;
 }
 
+function formatStepMetaHtml(str = '') {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\b([IVPR])(?:²|\^2)_?([a-zA-Z0-9]{1,3})\b/g, '$1<sub>$2</sub><sup>2</sup>')
+    .replace(/\b([IVPR])_([a-zA-Z0-9]{1,3})\^([a-zA-Z0-9]+)\b/g, '$1<sub>$2</sub><sup>$3</sup>')
+    .replace(/\b([IVPR])('{1,2}|″|′)_?([a-zA-Z0-9]{1,3})\b/g, '$1$2<sub>$3</sub>')
+    .replace(/\b([A-Za-z])_([0-9a-zA-Z]{1,3})\b/g, '$1<sub>$2</sub>')
+    .replace(/\b([A-Za-z0-9])\^([0-9a-zA-Z\-+]+)\b/g, '$1<sup>$2</sup>')
+    .replace(/\b(V)(th|oc|rms|dc|max|min|in|out|cc|be|ce|gs|ds|s|L)\b/g, '$1<sub>$2</sub>')
+    .replace(/\b(R)(th|eq|max|in|out|se|sh|p|s|L|N|0|1|2|3|4)\b/g, '$1<sub>$2</sub>')
+    .replace(/\b(I)(sc|rms|dc|max|min|in|out|b|c|e|p|s|L|N|0|1|2|3|4)\b/g, '$1<sub>$2</sub>')
+    .replace(/\b(P)(max|avg|rms|in|out|cu|core|L|1|2)\b/g, '$1<sub>$2</sub>');
+}
+
 function StepDiagramsBlock({ spec, rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
   const [localIdx, setLocalIdx] = useState(0);
   const [showSource, setShowSource] = useState(false);
@@ -486,9 +510,8 @@ function StepDiagramsBlock({ spec, rawJson, paperMode, activeStepIndex = null, o
                   type="button"
                   className={`step-pill ${idx === activeIdx ? 'is-active' : ''}`}
                   onClick={() => selectStep(idx)}
-                >
-                  {st.label || `Step ${idx + 1}`}
-                </button>
+                  dangerouslySetInnerHTML={{ __html: formatStepMetaHtml(st.label || `Step ${idx + 1}`) }}
+                />
               ))}
             </div>
             <button
@@ -501,7 +524,11 @@ function StepDiagramsBlock({ spec, rawJson, paperMode, activeStepIndex = null, o
             </button>
           </div>
           {current.summary && (
-            <div className="step-deck-summary" style={{ marginBottom: '8px' }}>{current.summary}</div>
+            <div
+              className="step-deck-summary"
+              style={{ marginBottom: '8px' }}
+              dangerouslySetInnerHTML={{ __html: formatStepMetaHtml(current.summary) }}
+            />
           )}
           {current.schematic ? (
             <VisualBlockRouter language="schematic" code={JSON.stringify(current.schematic)} paperMode={paperMode} />

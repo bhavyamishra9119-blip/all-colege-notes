@@ -545,10 +545,11 @@ function splitRichSegments(content = '', isStreaming = false) {
 function isStepDiagramsSegment(seg) {
   if (!seg) return false;
   if (seg.type === 'step_diagrams') return true;
-  if (seg.type === 'schematic') {
+  if (seg.type === 'schematic' || seg.type === 'diagram') {
     try {
-      const obj = JSON.parse(seg.content);
-      return obj?.type === 'step_diagrams' && Array.isArray(obj.steps) && obj.steps.length > 0;
+      const cleaned = String(seg.content || '').trim().replace(/,\s*([}\]])/g, '$1');
+      const obj = JSON.parse(cleaned);
+      return Array.isArray(obj?.steps) && obj.steps.length > 0;
     } catch {
       return false;
     }
@@ -600,7 +601,8 @@ function AiStepSyncSplit({ stepSeg, proseSegments, paperMode }) {
 
   const slideCount = useMemo(() => {
     try {
-      const obj = JSON.parse(stepSeg.content);
+      const cleaned = String(stepSeg.content || '').trim().replace(/,\s*([}\]])/g, '$1');
+      const obj = JSON.parse(cleaned);
       return Array.isArray(obj?.steps) ? obj.steps.length : 0;
     } catch {
       return 0;
@@ -609,39 +611,58 @@ function AiStepSyncSplit({ stepSeg, proseSegments, paperMode }) {
 
   useEffect(() => {
     const proseEl = proseRef.current;
-    if (!proseEl || slideCount <= 1 || typeof IntersectionObserver === 'undefined') return undefined;
+    if (!proseEl || slideCount <= 1) return undefined;
 
-    const allHeadings = Array.from(proseEl.querySelectorAll('.ai-md-h3, .ai-md-h4'));
-    const stepTargets = allHeadings.filter((el) => /step\s*\d|stage\s*\d|case\s*\d|^\s*\d+[.)]/i.test(el.textContent || ''));
-    const targets = stepTargets.length > 0 ? stepTargets : allHeadings;
+    const allHeadings = Array.from(proseEl.querySelectorAll('.ai-md-h3, .ai-md-h4, .ai-md-block p > strong:first-child'));
+    const stepTargets = allHeadings
+      .filter((el) => /^(?:\d+\.|step\s*\d|stage\s*\d|case\s*\d|phase\s*\d|final\s*(?:result|answer|solution))/i.test((el.textContent || '').trim()))
+      .map((el) => (el.tagName === 'STRONG' && el.parentElement ? el.parentElement : el));
+    const targets = stepTargets.length > 0
+      ? stepTargets
+      : Array.from(proseEl.querySelectorAll('.ai-md-h3, .ai-md-h4'));
     if (targets.length === 0) return undefined;
 
     const hasIntro = slideCount > targets.length;
-    const introEl = proseEl.querySelector('.ai-md-block p, .ai-md-h2, .ai-md-h3');
+    const scrollRoot = proseEl.closest('.ai-chat-feed');
+    let rafId = 0;
 
-    const scrollRoot = proseEl.closest('.ai-chat-feed') || null;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (manualLockRef.current) return;
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          if (hasIntro && entry.target === introEl && !targets.includes(introEl)) {
-            setActiveIdx(0);
-            continue;
-          }
-          const idx = targets.indexOf(entry.target);
-          if (idx !== -1) {
-            const nextSlide = hasIntro ? Math.min(idx + 1, slideCount - 1) : Math.min(idx, slideCount - 1);
-            setActiveIdx(nextSlide);
-          }
+    const syncSlide = () => {
+      rafId = 0;
+      if (manualLockRef.current) return;
+      const rootRect = scrollRoot ? scrollRoot.getBoundingClientRect() : null;
+      const focusY = rootRect
+        ? rootRect.top + rootRect.height * 0.36
+        : window.innerHeight * 0.36;
+
+      let passedIdx = -1;
+      for (let i = 0; i < targets.length; i++) {
+        const r = targets[i].getBoundingClientRect();
+        if (r.top <= focusY + 16) {
+          passedIdx = i;
+        } else {
+          break;
         }
-      },
-      { root: scrollRoot, rootMargin: '-18% 0px -55% 0px', threshold: 0.1 }
-    );
+      }
 
-    if (hasIntro && introEl && !targets.includes(introEl)) obs.observe(introEl);
-    targets.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+      if (passedIdx === -1) {
+        setActiveIdx(0);
+      } else {
+        setActiveIdx(hasIntro ? Math.min(passedIdx + 1, slideCount - 1) : Math.min(passedIdx, slideCount - 1));
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(syncSlide);
+    };
+
+    const listenerTarget = scrollRoot || window;
+    listenerTarget.addEventListener('scroll', onScroll, { passive: true });
+    requestAnimationFrame(syncSlide);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      listenerTarget.removeEventListener('scroll', onScroll);
+    };
   }, [proseSegments, slideCount]);
 
   const handleManualStep = (nextIdx) => {
