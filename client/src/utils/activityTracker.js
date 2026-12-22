@@ -2,7 +2,7 @@
    ACTIVITY TRACKER & AUDIT TELEMETRY UTILITY (activityTracker.js)
    =========================================================================
    Tracks:
-   1. User downloads (Handwritten PDFs, bundles, lab manuals)
+   1. User downloads (Digital Notes PDFs, bundles, lab manuals)
    2. User views (Units, chapters, subjects)
    3. Account registrations & logins
    4. Super Admin audit reporting & statistics
@@ -69,8 +69,8 @@ const INITIAL_ACTIVITIES = [
     id: 'act-1',
     username: 'mikumandal',
     action: 'DOWNLOAD',
-    resource: 'BCSE-011: Fundamentals of AI & ML (12-Page Handwritten PDF)',
-    details: 'Downloaded authentic classroom handwritten PDF with A* trace & Apriori numericals',
+    resource: 'BCSE-011: Fundamentals of AI & ML (12-Page Digital Notes PDF)',
+    details: 'Downloaded university syllabus digital PDF with A* trace & Apriori numericals',
     device: 'Android Phone (Chrome)',
     timestamp: new Date(Date.now() - 8 * 60 * 1000).toISOString(),
     badgeColor: '#f59e0b'

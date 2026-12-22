@@ -499,7 +499,7 @@ export default function SuperAdminPanel() {
             {totalDownloads}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#fde68a', marginTop: '2px' }}>
-            Handwritten PDFs & Bundles
+            Digital Notes PDFs &amp; Bundles
           </div>
         </div>
 

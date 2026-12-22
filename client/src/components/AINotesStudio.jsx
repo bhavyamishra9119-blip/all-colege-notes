@@ -1220,10 +1220,10 @@ ${el.innerHTML}
                   <button
                     type="button"
                     onClick={() => setPaperMode((p) => !p)}
-                    title="Toggle Paper / Dark Mode"
+                    title="Toggle Digital Light / Cyber Dark Mode"
                   >
                     {paperMode ? <Moon size={14} /> : <Sun size={14} />}
-                    <span>{paperMode ? 'Dark' : 'Paper'}</span>
+                    <span>{paperMode ? 'Cyber' : 'Digital'}</span>
                   </button>
                   <button
                     type="button"

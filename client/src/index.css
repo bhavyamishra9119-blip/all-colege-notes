@@ -4650,8 +4650,36 @@ button:not(:disabled):not(.no-glow):hover {
 }
 
 .step-slides-stage {
-  background: #f8fafc;
+  background: #09111f;
   padding: 10px;
+}
+
+.theme-clean .step-slides-stage,
+.rich-notes-renderer.paper-mode .step-slides-stage,
+.ai-diagram-card.step-diagram-deck.paper .step-slides-stage,
+.paper-surface .step-slides-stage {
+  background: #f8fafc;
+}
+
+.theme-cyber .step-slides-stage svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
+.rich-notes-renderer.dark-mode .step-slides-stage svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
+.ai-diagram-card:not(.paper) .step-slides-stage svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]) {
+  filter: invert(0.93) hue-rotate(180deg) saturate(1.18) brightness(1.03);
+  border-radius: 8px;
+}
+
+.ai-diagram-card:not(.paper) .is-inline-svg svg,
+.ai-diagram-card:not(.paper) .is-mermaid svg,
+.is-inline-svg svg,
+.is-mermaid svg {
+  filter: none !important;
+}
+
+.theme-cyber .flowchart-card,
+.theme-cyber .circuit-diagram-card,
+.theme-cyber .handwritten-diagram-container {
+  background: #09111f !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
 }
 
 .step-slide-pane {

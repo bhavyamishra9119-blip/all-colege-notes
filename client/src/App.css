@@ -2879,9 +2879,45 @@ body.theme-light .nav-item.active {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  background: #f8fafc !important;
+  background: #f8fafc;
   padding: 14px;
   box-sizing: border-box;
+}
+
+.theme-clean .visual-diagram-container,
+.theme-clean .pdf-svg-card,
+.rich-notes-renderer.paper-mode .visual-diagram-container,
+.rich-notes-renderer.paper-mode .pdf-svg-card,
+.paper-surface .visual-diagram-container,
+.paper-surface .pdf-svg-card {
+  background: #f8fafc !important;
+}
+
+.theme-cyber .visual-enrichment-card {
+  background: #0b1324 !important;
+  border: 1px solid rgba(56, 189, 248, 0.38) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
+}
+
+.theme-cyber .visual-diagram-container,
+.theme-cyber .pdf-svg-card,
+.rich-notes-renderer.dark-mode .visual-diagram-container,
+.rich-notes-renderer.dark-mode .pdf-svg-card,
+.ai-diagram-card:not(.paper) .visual-diagram-container,
+.ai-diagram-card:not(.paper) .pdf-svg-card {
+  background: #09111f !important;
+  border-color: rgba(56, 189, 248, 0.32) !important;
+}
+
+.theme-cyber .visual-diagram-container svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]):not(.handwritten-svg),
+.theme-cyber .pdf-svg-card svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]):not(.handwritten-svg),
+.theme-cyber .notes-html-content > svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]):not(.handwritten-svg),
+.theme-cyber .flowchart-card svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]):not(.handwritten-svg),
+.rich-notes-renderer.dark-mode .visual-diagram-container svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
+.rich-notes-renderer.dark-mode .pdf-svg-card svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
+.ai-diagram-card:not(.paper) .visual-diagram-container svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]) {
+  filter: invert(0.93) hue-rotate(180deg) saturate(1.18) brightness(1.03);
+  border-radius: 8px;
 }
 
 .pdf-svg-card {

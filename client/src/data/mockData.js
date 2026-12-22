@@ -68,7 +68,7 @@ export const initialSubjects = [
     instructor: 'Prof. S. K. Mukherjee & Department Faculty',
     notesCount: '4 Units Exhaustive Notes & MMDU Solved Papers',
     rating: 5.0,
-    description: 'Complete handwritten god-level notes for DC/AC circuits, transformers, electrical machines, semiconductor diodes, BJTs, number systems, and Boolean algebra with MMDU solved examination papers.',
+    description: 'Complete digital interactive notes for DC/AC circuits, transformers, electrical machines, semiconductor diodes, BJTs, number systems, and Boolean algebra with MMDU solved examination papers.',
     banner: '/images/beee.jpg',
     textbook: '1. Basic Electrical Engineering by D. P. Kothari & I. J. Nagrath | 2. Electronic Devices and Circuit Theory by Boylestad',
     units: [

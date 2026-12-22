@@ -699,6 +699,25 @@ function escapeAttrValue(str = '') {
     .replace(/>/g, '&gt;');
 }
 
+function formatStepMetaText(str = '') {
+  if (!str) return '';
+  return String(str)
+    .replace(/\$([^$\n]+)\$/g, '$1')
+    .replace(/\\(?:Omega|omega)\b/g, 'Ω')
+    .replace(/\\[,;! ]/g, ' ')
+    .replace(/\b([A-Za-z])_\{([^{}]+)\}/g, (_, base, sub) => {
+      const converted = sub.split('').map(ch => SUBSCRIPTS_MAP[ch] || ch).join('');
+      return `${base}${converted}`;
+    })
+    .replace(/\b([A-Za-z])_([0-9a-zA-Z]{1,2})\b/g, (_, base, sub) => {
+      const converted = sub.split('').map(ch => SUBSCRIPTS_MAP[ch] || ch).join('');
+      return `${base}${converted}`;
+    })
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
   const titleMatch = attrs.match(/title="([^"]*)"/i);
   const badgeMatch = attrs.match(/badge="([^"]*)"/i);
@@ -713,8 +732,8 @@ function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
     const labelMatch = sAttrs.match(/label="([^"]*)"/i);
     const summaryMatch = sAttrs.match(/summary="([^"]*)"/i);
     steps.push({
-      label: labelMatch ? labelMatch[1] : `Step ${steps.length + 1}`,
-      summary: summaryMatch ? summaryMatch[1] : '',
+      label: formatStepMetaText(labelMatch ? labelMatch[1] : `Step ${steps.length + 1}`),
+      summary: formatStepMetaText(summaryMatch ? summaryMatch[1] : ''),
       body: (m[2] || '').trim()
     });
   }
@@ -814,6 +833,15 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     const placeholder = `\x00SVGBLOCK_${svgBlocks.length}\x00`;
     svgBlocks.push(cleanSvg);
     return placeholder;
+  });
+
+  // Shield <step ...> attribute strings from Pre-clean 0D & KaTeX $...$ extraction so
+  // data-summary attributes and step pills never receive \x00MATH_INLINE_...\x00 placeholders.
+  const stepTagAttrs = [];
+  html = html.replace(/<step\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi, (full, attrs) => {
+    const idx = stepTagAttrs.length;
+    stepTagAttrs.push(attrs);
+    return `<step data-shield-idx="${idx}">`;
   });
 
   // Pre-clean 0A: Auto-fix unescaped \f formfeed from \frac in JS strings and stray arrow symbols
@@ -1078,6 +1106,14 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     return tableHtml;
   });
 
+  // Restore shielded <step> attributes right before <example>/<derivation>/<step-diagrams> parsing
+  if (stepTagAttrs.length > 0) {
+    html = html.replace(/<step\s+data-shield-idx="(\d+)"\s*>/gi, (_, iStr) => {
+      const saved = stepTagAttrs[Number(iStr)] ?? '';
+      return `<step${saved}>`;
+    });
+  }
+
   // Step 3.5: Multi-line Worked Numerical Examples with Graded Difficulty (Easy, Medium, Hard)
   let exIdx = 0;
   html = html.replace(/<example\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/example>/g, (match, attrs, body) => {
@@ -1286,7 +1322,11 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   }
   html = textSegments.join('');
 
-  // Step 8: Restore Math placeholders (both inline and display)
+  // Step 8: Restore HTML cards first so any nested math placeholders inside cards resolve cleanly,
+  // then restore inline & display Math placeholders, followed by code and SVG blocks.
+  htmlCardBlocks.forEach((rendered, i) => {
+    html = html.replace(`\x00HTMLCARDBLOCK_${i}\x00`, rendered);
+  });
   mathInlineBlocks.forEach((rendered, i) => {
     html = html.replace(`\x00MATH_INLINE_${i}\x00`, rendered);
   });
@@ -1294,10 +1334,7 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     html = html.replace(`\x00MATH_DISPLAY_${i}\x00`, rendered);
   });
 
-  // Step 9 (POST-PASS): Restore HTML cards FIRST, then SVG & code blocks (so SVGs nested inside step decks also restore)
-  htmlCardBlocks.forEach((rendered, i) => {
-    html = html.replace(`\x00HTMLCARDBLOCK_${i}\x00`, rendered);
-  });
+  // Step 9 (POST-PASS): Restore code & SVG blocks last (so SVGs nested inside step decks also restore)
   codeBlocks.forEach((rendered, i) => {
     html = html.replace(`\x00CODEBLOCK_${i}\x00`, rendered);
   });
@@ -1494,9 +1531,10 @@ export default function SensoryLab({
   const [selectedUnitNum, setSelectedUnitNum] = useState(() => subjectContext?.targetUnitNum || 1);
   const [themeMode, setThemeMode] = useState(() => {
     try {
-      return localStorage.getItem('college_notes_theme_mode') || 'paper';
+      const saved = localStorage.getItem('college_notes_theme_mode');
+      return saved === 'clean' ? 'clean' : 'cyber';
     } catch (e) {
-      return 'paper';
+      return 'cyber';
     }
   });
 
@@ -1598,19 +1636,13 @@ export default function SensoryLab({
   }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic]);
 
   const handleSetThemeMode = (mode) => {
-    setThemeMode(mode);
+    const safeMode = mode === 'clean' ? 'clean' : 'cyber';
+    setThemeMode(safeMode);
     try {
-      localStorage.setItem('college_notes_theme_mode', mode);
+      localStorage.setItem('college_notes_theme_mode', safeMode);
     } catch (e) {}
   };
 
-  const [downloadModal, setDownloadModal] = useState({
-    isOpen: false,
-    type: 'unit', // 'unit' | 'master'
-    unitNum: 1,
-    subjectName: '',
-    unitTitle: ''
-  });
   const [internalUnitsCollapsed, setInternalUnitsCollapsed] = useState(false);
   
   const isUnitsCollapsed = controlledIsUnitsCollapsed !== undefined ? controlledIsUnitsCollapsed : internalUnitsCollapsed;
@@ -2292,53 +2324,18 @@ export default function SensoryLab({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedUnitNum, activeSubject]);
 
-  const handleExecuteDownload = (format) => {
-    const isHandwritten = format === 'handwritten';
-    if (downloadModal.type === 'unit') {
-      const uNum = downloadModal.unitNum;
-      const unitPdf = getUnitPdf(uNum);
-      const name = isHandwritten 
-        ? `${activeSubject?.code || 'Notes'}_Unit_${uNum}_Handwritten_Notes.pdf`
-        : unitPdf.name;
-      if (!unitPdf.url) {
-        triggerUniversalPrint(name.replace(/\.pdf$/i, ''));
-        setDownloadModal({ isOpen: false, type: 'unit', unitNum: 1, subjectName: '', unitTitle: '' });
-        return;
-      }
-      try {
-        window.open(unitPdf.url, '_blank');
-      } catch (e) {
-        console.warn('Open PDF tab error:', e);
-      }
-      downloadPdf(unitPdf.url, name, `${activeSubject?.name} - Unit ${uNum} (${isHandwritten ? 'Handwritten' : 'Official Digital'})`);
-    } else {
-      const masterPdf = getSubjectMasterPdf();
-      let url = masterPdf.url;
-      let name = masterPdf.name;
-      if (isHandwritten) {
-        if (isAIML) {
-          url = '/AIML_notes_handwritten.pdf';
-          name = 'BCSE011_AIML_Handwritten_Notes.pdf';
-        } else if (isMath1) {
-          url = '/BMAT001_Mathematics_I_MMU_Handwritten_Notes.pdf';
-          name = 'BMAT001_Mathematics_I_Handwritten_Notes.pdf';
-        } else {
-          name = `${activeSubject?.code || 'Notes'}_Handwritten_Master_Notes.pdf`;
-        }
-      }
-      if (!url) {
-        triggerUniversalPrint(name.replace(/\.pdf$/i, ''));
-        setDownloadModal({ isOpen: false, type: 'unit', unitNum: 1, subjectName: '', unitTitle: '' });
-        return;
-      }
-      try {
-        window.open(url, '_blank');
-      } catch (e) {
-        console.warn('Open master PDF tab error:', e);
-      }
-      downloadPdf(url, name, `${activeSubject?.name} (${isHandwritten ? 'Handwritten' : 'Official Digital'})`);
+  const handleDownloadMasterPdf = () => {
+    const masterPdf = getSubjectMasterPdf();
+    if (!masterPdf.url) {
+      triggerUniversalPrint(masterPdf.name.replace(/\.pdf$/i, ''));
+      return;
     }
-    setDownloadModal({ isOpen: false, type: 'unit', unitNum: 1, subjectName: '', unitTitle: '' });
+    try {
+      window.open(masterPdf.url, '_blank');
+    } catch (e) {
+      console.warn('Open master PDF tab error:', e);
+    }
+    downloadPdf(masterPdf.url, masterPdf.name, `${activeSubject?.name} (Official Digital All Units PDF)`);
   };
 
   const getUnitFormulas = (unitNum) => {
@@ -2500,8 +2497,8 @@ export default function SensoryLab({
 
   // ══════════════════════════════════════════════════════════════════
   // [SECTION 4]: TOP ACTION BAR & CONTROLS
-  // Purpose: Header navigation, Handwritten vs Digital mode toggle,
-  //          Print/Save PDF button, Download Unit PDF, and All 4 Units PDF
+  // Purpose: Header navigation, Digital vs Cyber mode toggle,
+  //          Download Unit PDF, and All 4 Units PDF
   // ══════════════════════════════════════════════════════════════════
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
@@ -2523,7 +2520,7 @@ export default function SensoryLab({
             {activeSubject.name} Notes
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', maxWidth: '750px', marginTop: '4px', lineHeight: 1.4 }}>
-            Exhaustive, high-yield university lecture notes with step-by-step proofs, hand-drawn vector circuits, and interactive simulation.
+            Exhaustive, high-yield university lecture notes with step-by-step proofs, interactive vector diagrams, and step-by-step circuit simulation.
           </p>
         </div>
 
@@ -2643,7 +2640,7 @@ export default function SensoryLab({
             <span>{isUnitsCollapsed ? 'Show Units' : 'Hide Units'}</span>
           </button>
 
-          {/* ✍️ Handwritten Mode vs 💻 Digital Mode Toggle */}
+          {/* 💻 Digital Mode vs ⚡ Cyber Mode Toggle */}
           <div style={{
             display: 'inline-flex',
             borderRadius: '8px',
@@ -2651,26 +2648,6 @@ export default function SensoryLab({
             background: 'rgba(255, 255, 255, 0.08)',
             border: '1px solid var(--border-dim)'
           }}>
-            <button
-              type="button"
-              onClick={() => handleSetThemeMode('paper')}
-              style={{
-                padding: '6px 12px',
-                borderRadius: '6px',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                border: 'none',
-                cursor: 'pointer',
-                background: themeMode === 'paper' ? '#2563eb' : 'transparent',
-                color: themeMode === 'paper' ? '#fff' : 'var(--text-dim)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px'
-              }}
-              title="Switch to authentic handwritten notebook mode with blue ink and ruled lines"
-            >
-              ✍️ Handwritten
-            </button>
             <button
               type="button"
               onClick={() => handleSetThemeMode('clean')}
@@ -2687,7 +2664,7 @@ export default function SensoryLab({
                 alignItems: 'center',
                 gap: '5px'
               }}
-              title="Switch to clean digital textbook mode"
+              title="Switch to clean digital light mode"
             >
               💻 Digital
             </button>
@@ -2713,18 +2690,10 @@ export default function SensoryLab({
             </button>
           </div>
 
-          {/* 📥 1-Click Current Unit PDF Download with Format Options */}
+          {/* 📥 Direct 1-Click Current Unit Digital PDF Download */}
           <button
             type="button"
-            onClick={() => {
-              setDownloadModal({
-                isOpen: true,
-                type: 'unit',
-                unitNum: selectedUnitNum,
-                subjectName: activeSubject?.name || 'Subject',
-                unitTitle: beeeUnit?.title || `Unit ${selectedUnitNum}`
-              });
-            }}
+            onClick={() => handlePrintOrSavePdf(selectedUnitNum)}
             className="btn-outline"
             style={{
               borderColor: '#38bdf8',
@@ -2740,23 +2709,15 @@ export default function SensoryLab({
               gap: '6px',
               cursor: 'pointer'
             }}
-            title={`Download Unit ${selectedUnitNum} Notes PDF`}
+            title={`Download Unit ${selectedUnitNum} Official Digital Notes PDF`}
           >
             <Download size={15} /> Download Unit {selectedUnitNum} PDF
           </button>
 
-          {/* 📚 1-Click Complete 4-Unit Master Notes PDF Download with Format Options */}
+          {/* 📚 Direct 1-Click Complete 4-Unit Digital Master Notes PDF Download */}
           <button
             type="button"
-            onClick={() => {
-              setDownloadModal({
-                isOpen: true,
-                type: 'master',
-                unitNum: selectedUnitNum,
-                subjectName: activeSubject?.name || 'Subject',
-                unitTitle: 'Complete 4-Unit Master Notes'
-              });
-            }}
+            onClick={handleDownloadMasterPdf}
             className="btn-outline"
             style={{
               borderColor: '#a855f7',
@@ -2772,7 +2733,7 @@ export default function SensoryLab({
               gap: '6px',
               cursor: 'pointer'
             }}
-            title={`Download Complete 4-Unit Master Notes PDF for ${activeSubject.name}`}
+            title={`Download Complete 4-Unit Official Digital Master Notes PDF for ${activeSubject.name}`}
           >
             <FileText size={15} /> All 4 Units PDF
           </button>
@@ -2965,18 +2926,14 @@ export default function SensoryLab({
 
         {/* ══════════════════════════════════════════════════════════════════
            [SECTION 6]: MAIN NOTES READING CANVAS
-           Purpose: The actual notebook canvas: ruled paper margins, handwritten
-                    font, syllabus roadmaps, exam weightage, and chapter notes
+           Purpose: Digital & Cyber reading canvas with syllabus roadmaps,
+                    exam weightage, interactive figures, and chapter notes
            ══════════════════════════════════════════════════════════════════ */}
         {/* === COLUMN 2: RIGHT NOTES READER VIEWPORT === */}
         <div 
           ref={notesPanelRef}
           className={`glass-panel notes-reader-panel ${
-            themeMode === 'cyber' 
-              ? 'theme-cyber' 
-              : themeMode === 'paper' 
-                ? 'theme-paper' 
-                : 'theme-clean'
+            themeMode === 'cyber' ? 'theme-cyber' : 'theme-clean'
           }`} 
           style={{ 
             display: 'flex', 
@@ -3004,9 +2961,9 @@ export default function SensoryLab({
               alignItems: 'center',
               overflowX: 'auto',
               padding: '12px 18px',
-              background: themeMode === 'clean' ? '#f1f5f9' : themeMode === 'paper' ? '#fef3c7' : 'rgba(7, 10, 20, 0.85)',
+              background: themeMode === 'clean' ? '#f1f5f9' : 'rgba(7, 10, 20, 0.85)',
               borderRadius: '12px',
-              border: themeMode === 'clean' ? '1px solid #cbd5e1' : themeMode === 'paper' ? '1px solid #fde68a' : '1px solid var(--border-glow)',
+              border: themeMode === 'clean' ? '1px solid #cbd5e1' : '1px solid var(--border-glow)',
               marginBottom: '4px'
             }}>
               <button
@@ -3032,7 +2989,7 @@ export default function SensoryLab({
               </button>
               <span style={{ 
                 fontSize: '0.75rem', 
-                color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#92400e' : 'var(--text-dim)', 
+                color: themeMode === 'clean' ? '#64748b' : 'var(--text-dim)', 
                 fontWeight: 900, 
                 letterSpacing: '1px', 
                 whiteSpace: 'nowrap' 
@@ -3051,14 +3008,14 @@ export default function SensoryLab({
                       padding: '7px 16px',
                       borderRadius: '20px',
                       border: isSelected 
-                        ? (themeMode === 'clean' ? '1px solid #2563eb' : themeMode === 'paper' ? '1px solid #d97706' : '1px solid var(--neon-cyan)')
-                        : (themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : '1px solid rgba(255,255,255,0.08)'),
+                        ? (themeMode === 'clean' ? '1px solid #2563eb' : '1px solid var(--neon-cyan)')
+                        : (themeMode === 'clean' ? '1px solid #e2e8f0' : '1px solid rgba(255,255,255,0.08)'),
                       background: isSelected 
-                        ? (themeMode === 'clean' ? '#eff6ff' : themeMode === 'paper' ? '#fde68a' : 'rgba(0, 240, 255, 0.22)')
-                        : (themeMode === 'clean' ? '#ffffff' : themeMode === 'paper' ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.03)'),
+                        ? (themeMode === 'clean' ? '#eff6ff' : 'rgba(0, 240, 255, 0.22)')
+                        : (themeMode === 'clean' ? '#ffffff' : 'rgba(255,255,255,0.03)'),
                       color: isSelected 
-                        ? (themeMode === 'clean' ? '#1d4ed8' : themeMode === 'paper' ? '#78350f' : '#fff')
-                        : (themeMode === 'clean' ? '#475569' : themeMode === 'paper' ? '#92400e' : 'var(--text-muted)'),
+                        ? (themeMode === 'clean' ? '#1d4ed8' : '#fff')
+                        : (themeMode === 'clean' ? '#475569' : 'var(--text-muted)'),
                       fontSize: '0.82rem',
                       fontWeight: isSelected ? 800 : 500,
                       cursor: 'pointer',
@@ -3084,7 +3041,7 @@ export default function SensoryLab({
 
           {/* Top Unit Banner */}
           <div style={{ 
-            borderBottom: themeMode === 'clean' ? '2px solid #e2e8f0' : themeMode === 'paper' ? '2px dashed #cbd5e1' : '2px solid rgba(255, 255, 255, 0.12)', 
+            borderBottom: themeMode === 'clean' ? '2px solid #e2e8f0' : '2px solid rgba(255, 255, 255, 0.12)', 
             paddingBottom: '18px' 
           }}>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap' }}>
@@ -3093,7 +3050,7 @@ export default function SensoryLab({
               <span className="badge-amber">{beeeUnit.examWeightage || '25 Marks'}</span>
               <span style={{ 
                 fontSize: '0.82rem', 
-                color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#64748b' : 'var(--text-dim)' 
+                color: themeMode === 'clean' ? '#64748b' : 'var(--text-dim)' 
               }}>
                 Reading Time: {beeeUnit.readingTime || '35 mins'}
               </span>
@@ -3138,10 +3095,10 @@ export default function SensoryLab({
               </button>
             </div>
 
-            <h2 className={themeMode === 'paper' ? 'handwritten-heading' : ''} style={{ 
+            <h2 style={{ 
               fontSize: 'clamp(1.35rem, 2.2vw, 1.95rem)', 
               fontWeight: 900, 
-              color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fef08a',
+              color: themeMode === 'clean' ? '#0f172a' : '#fef08a',
               overflowWrap: 'break-word',
               wordBreak: 'break-word',
               lineHeight: 1.25
@@ -3377,7 +3334,7 @@ export default function SensoryLab({
               display: 'flex', 
               alignItems: 'center', 
               gap: '8px', 
-              color: themeMode === 'clean' ? '#2563eb' : themeMode === 'paper' ? '#b45309' : 'var(--neon-amber)', 
+              color: themeMode === 'clean' ? '#2563eb' : 'var(--neon-amber)', 
               fontWeight: 800, 
               fontSize: '0.95rem', 
               marginBottom: '4px' 
@@ -3385,7 +3342,7 @@ export default function SensoryLab({
               <Lightbulb size={18} /> TOPPER'S EXAM NOTE (MUST-DO FOR FULL MARKS)
             </div>
             <p style={{ 
-              color: themeMode === 'clean' ? '#1e40af' : themeMode === 'paper' ? '#78350f' : '#fef3c7', 
+              color: themeMode === 'clean' ? '#1e40af' : '#fef3c7', 
               fontSize: '0.9rem', 
               lineHeight: 1.6 
             }}>
@@ -3402,12 +3359,12 @@ export default function SensoryLab({
           ) : beeeUnit.sections ? (
             beeeUnit.sections.map(section => (
               <div key={section.sectionId} style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
-                <h3 id={`section-${section.sectionId}`} className={themeMode === 'paper' ? 'handwritten-heading' : ''} style={{ 
+                <h3 id={`section-${section.sectionId}`} style={{ 
                   scrollMarginTop: '90px',
                   fontSize: '1.45rem', 
                   fontWeight: 900, 
-                  color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#0369a1' : 'var(--neon-cyan)', 
-                  borderBottom: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1.5px dashed #cbd5e1' : '1px solid rgba(255,255,255,0.08)', 
+                  color: themeMode === 'clean' ? '#0f172a' : 'var(--neon-cyan)', 
+                  borderBottom: themeMode === 'clean' ? '1px solid #e2e8f0' : '1px solid rgba(255,255,255,0.08)', 
                   paddingBottom: '8px',
                   display: 'flex',
                   alignItems: 'center',
@@ -3416,15 +3373,14 @@ export default function SensoryLab({
                   {section.title}
                 </h3>
 
-                {/* High-Contrast, High-Legibility Note Content (With Real Handwriting Font in Paper Mode) */}
+                {/* High-Contrast, High-Legibility Note Content (Digital Light vs Cyber Dark) */}
                 <div 
                   className="notes-html-content"
                   style={{ 
-                    color: themeMode === 'clean' ? '#334155' : themeMode === 'paper' ? '#1e3a8a' : '#f1f5f9', 
-                    fontSize: themeMode === 'paper' ? '1.55rem' : '1.02rem',
-                    lineHeight: themeMode === 'paper' ? '34px' : 1.85,
-                    fontFamily: themeMode === 'clean' ? "'Inter', sans-serif" : themeMode === 'paper' ? "'Caveat', 'Patrick Hand', cursive, sans-serif" : undefined,
-                    letterSpacing: themeMode === 'paper' ? '0.3px' : undefined,
+                    color: themeMode === 'clean' ? '#334155' : '#f1f5f9', 
+                    fontSize: '1.02rem',
+                    lineHeight: 1.85,
+                    fontFamily: themeMode === 'clean' ? "'Inter', sans-serif" : undefined,
                     whiteSpace: 'normal',
                     wordBreak: 'break-word',
                     overflowWrap: 'anywhere',
@@ -3443,7 +3399,7 @@ export default function SensoryLab({
                   sectionTitle={section.title}
                   sectionContent={section.content}
                   themeMode={themeMode}
-                  isHandwrittenMode={themeMode !== 'clean'} 
+                  isHandwrittenMode={false} 
                 />
 
                 {/* Live Interactive Circuit Simulator (for Unit 1 Section 3: Thevenin & MPTT) */}
@@ -3490,14 +3446,14 @@ export default function SensoryLab({
 
           {/* Guaranteed Exam Questions Section */}
           <div style={{ 
-            borderTop: themeMode === 'clean' ? '2px solid #e2e8f0' : themeMode === 'paper' ? '2px dashed #cbd5e1' : '2px dashed rgba(255,255,255,0.15)', 
+            borderTop: themeMode === 'clean' ? '2px solid #e2e8f0' : '2px dashed rgba(255,255,255,0.15)', 
             paddingTop: '20px', 
             marginTop: '14px' 
           }}>
             <h4 style={{ 
               fontSize: '1.2rem', 
               fontWeight: 800, 
-              color: themeMode === 'clean' ? '#dc2626' : themeMode === 'paper' ? '#b91c1c' : 'var(--neon-pink)', 
+              color: themeMode === 'clean' ? '#dc2626' : 'var(--neon-pink)', 
               marginBottom: '12px', 
               display: 'flex', 
               alignItems: 'center', 
@@ -3509,30 +3465,30 @@ export default function SensoryLab({
               {isAIML && selectedUnitNum === 1 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. Explain Russell & Norvig's 4 Approaches to AI with real-world examples.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Contrast Thinking Humanly vs Thinking Rationally, and Acting Humanly (Turing Test) vs Acting Rationally (Rational Agent Approach).
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Provide the complete PEAS analysis for an Autonomous Self-Driving Vehicle.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Define Performance measure, Environment, Actuators, Sensors, and characterize all 6 task environment dimensions.
                     </p>
                   </div>
@@ -3541,30 +3497,30 @@ export default function SensoryLab({
               {isAIML && selectedUnitNum === 2 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. State and prove the optimality conditions of the A* Search Algorithm.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Define Admissibility and Consistency. Trace A* search on a weighted graph with Open and Closed list tables.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Convert First-Order Logic to Conjunctive Normal Form (CNF) and prove via Resolution Refutation.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       List all 8 conversion steps including Skolemization and derive the empty clause (contradiction) step-by-step.
                     </p>
                   </div>
@@ -3573,30 +3529,30 @@ export default function SensoryLab({
               {isAIML && selectedUnitNum === 3 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. Draw and explain the complete 5-component architecture of an Expert System.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Explain the Knowledge Base, Inference Engine, Working Memory, and differentiate between HOW and WHY explanation facilities.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. What is Feigenbaum's Knowledge Acquisition Bottleneck? Explain the Expert System Triad.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Describe the collaborative roles of the Domain Expert, Knowledge Engineer, and End User, and modern automated solutions.
                     </p>
                   </div>
@@ -3605,30 +3561,30 @@ export default function SensoryLab({
               {isAIML && selectedUnitNum === 4 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. Calculate Shannon Entropy and Information Gain using the ID3 Algorithm.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Formulate the mathematical definitions of Entropy H(S) and Information Gain IG(S, A) and demonstrate with a worked example.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Execute the Apriori Algorithm step-by-step on a given transactional database.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Apply the downward closure property to prune candidate itemsets, and compute Support, Confidence, and Lift for strong association rules.
                     </p>
                   </div>
@@ -3638,30 +3594,30 @@ export default function SensoryLab({
               {isMath1 && selectedUnitNum === 1 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. Reduce Matrix A to Normal Form [Iᵣ 0; 0 0] and find its Rank. Solve system AX = B using Gauss-Jordan.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Apply elementary row and column operations to determine rank. Test consistency and find unique or infinite solutions using augmented matrix [A|B].
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. State Cayley-Hamilton Theorem. Verify it for Matrix A and compute A⁻¹ and A⁴.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Find characteristic roots (eigenvalues) and linearly independent eigenvectors. Prove that every square matrix satisfies its own characteristic equation.
                     </p>
                   </div>
@@ -3670,30 +3626,30 @@ export default function SensoryLab({
               {isMath1 && selectedUnitNum === 2 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. State Taylor's and Maclaurin's Theorems with remainders and expand e^x cos(x) up to x⁴.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Derive Lagrange's and Cauchy's forms of remainder Rn(x) and evaluate series approximation accuracy for standard functions.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Find the Radius, Centre, and Circle of Curvature for y² = 4ax at (a, 2a), and evaluate Indeterminate Forms using L'Hôpital's Rule.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Derive chord of curvature through origin and calculate limits of indeterminate forms (0/0, ∞/∞, 0·∞, 1^∞).
                     </p>
                   </div>
@@ -3702,30 +3658,30 @@ export default function SensoryLab({
               {isMath1 && selectedUnitNum === 3 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. State and prove Euler's Theorem on Homogeneous Functions and evaluate x·(∂u/∂x) + y·(∂u/∂y).
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Apply to u = sin⁻¹[(x + y)/(√x + √y)] to verify x·ux + y·uy = (1/2) tan u. Explain Total Derivatives and Jacobians.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Find the Directional Derivative of φ = x²yz + 4xz² at (1, -2, -1) in the direction of 2i - j - 2k, and test if F is irrotational.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Compute grad(φ), div(F), and curl(F). Find the scalar potential function φ such that F = ∇φ.
                     </p>
                   </div>
@@ -3734,30 +3690,30 @@ export default function SensoryLab({
               {isMath1 && selectedUnitNum === 4 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. Test convergence of positive and alternating series using D'Alembert's Ratio Test and Leibniz's Test.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Differentiate absolute and conditional convergence. Apply Cauchy's root test and integral test with solved examples.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Obtain the Fourier Series expansion for f(x) = x² in (-π, π) and deduce Σ 1/n² = π²/6.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Compute Euler's coefficients a₀, aₙ, and bₙ for even/odd functions and determine half-range cosine and sine series on [0, L].
                     </p>
                   </div>
@@ -3768,30 +3724,30 @@ export default function SensoryLab({
               {!isAIML && !isMath1 && selectedUnitNum === 1 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. State and prove the Maximum Power Transfer Theorem for DC circuits.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Derive the condition RL = Rth and prove that the maximum efficiency is 50% with circuit diagrams.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Explain Series R-L-C Resonance.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Derive the resonant frequency f0 = 1 / [2π√(LC)], draw the impedance and current resonance curves, and define Quality factor Q.
                     </p>
                   </div>
@@ -3800,30 +3756,30 @@ export default function SensoryLab({
               {!isAIML && !isMath1 && selectedUnitNum === 2 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. Derive the EMF equation of a single-phase transformer.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Derive E1 = 4.44 * f * N1 * Φm. Explain why Core loss remains constant while Copper loss varies with load current.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Explain the Open Circuit (OC) and Short Circuit (SC) tests.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Draw the experimental connection diagrams and explain how equivalent circuit parameters (R0, X0, Req, Xeq) are determined.
                     </p>
                   </div>
@@ -3832,30 +3788,30 @@ export default function SensoryLab({
               {!isAIML && !isMath1 && selectedUnitNum === 3 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. Explain the working of a Full-Wave Bridge Rectifier with circuit diagram and waveforms.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Derive expressions for Idc, Ripple Factor (γ = 0.482), Rectification Efficiency (η = 81.2%), and Peak Inverse Voltage (PIV).
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Draw and explain the Input & Output characteristics of BJT in Common Emitter (CE) configuration.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Identify the Cutoff, Active, and Saturation regions. Derive the relation between α and β current gains.
                     </p>
                   </div>
@@ -3864,30 +3820,30 @@ export default function SensoryLab({
               {!isAIML && !isMath1 && selectedUnitNum === 4 && (
                 <>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : themeMode === 'paper' ? '4px solid #0284c7' : '3px solid var(--neon-cyan)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #2563eb' : '3px solid var(--neon-cyan)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q1. State and prove De Morgan\'s Theorems using truth tables and Boolean algebra.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Prove (A • B)\' = A\' + B\' and (A + B)\' = A\' • B\'. Show their logic gate equivalence diagrams.
                     </p>
                   </div>
                   <div style={{ 
-                    background: themeMode === 'clean' ? '#f8fafc' : themeMode === 'paper' ? '#fffbeb' : 'rgba(255,255,255,0.03)', 
+                    background: themeMode === 'clean' ? '#f8fafc' : 'rgba(255,255,255,0.03)', 
                     padding: '14px 18px', 
                     borderRadius: '8px', 
-                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : themeMode === 'paper' ? '1px solid #fde68a' : undefined,
-                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : themeMode === 'paper' ? '4px solid #b45309' : '3px solid var(--neon-amber)' 
+                    border: themeMode === 'clean' ? '1px solid #e2e8f0' : undefined,
+                    borderLeft: themeMode === 'clean' ? '4px solid #d97706' : '3px solid var(--neon-amber)' 
                   }}>
-                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : themeMode === 'paper' ? '#1e3a8a' : '#fff' }}>
+                    <strong style={{ color: themeMode === 'clean' ? '#0f172a' : '#fff' }}>
                       Q2. Convert (257.625)₁₀ into Binary, Octal, and Hexadecimal.
                     </strong>
-                    <p style={{ color: themeMode === 'clean' ? '#64748b' : themeMode === 'paper' ? '#475569' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
+                    <p style={{ color: themeMode === 'clean' ? '#64748b' : 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>
                       Explain the concept and self-complementing property of Excess-3 code with step-by-step arithmetic examples.
                     </p>
                   </div>
@@ -4180,201 +4136,6 @@ export default function SensoryLab({
                   ? `← Back to Unit ${selectedUnitNum} Formula Sheet`
                   : `✨ View Complete Subject Formula Sheet (All Units • ${getAllSubjectUnitsFormulas().reduce((s, g) => s + g.formulas.length, 0)} Formulae)`}
               </button>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
-
-      {/* 📥 Universal Format Selection Download Modal (Handwritten vs Digital) */}
-      {downloadModal.isOpen && createPortal(
-        <div 
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 999999,
-            background: 'rgba(3, 6, 12, 0.88)',
-            backdropFilter: 'blur(10px)',
-            WebkitBackdropFilter: 'blur(10px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '16px'
-          }}
-          onClick={() => setDownloadModal({ ...downloadModal, isOpen: false })}
-        >
-          <div 
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: '100%',
-              maxWidth: '560px',
-              borderRadius: '20px',
-              border: '1.5px solid rgba(56, 189, 248, 0.4)',
-              background: 'linear-gradient(145deg, #0f172a 0%, #030712 100%)',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.15)',
-              overflow: 'hidden',
-              display: 'flex',
-              flexDirection: 'column'
-            }}
-          >
-            {/* Modal Header */}
-            <div style={{
-              padding: '20px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center'
-            }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', background: 'rgba(56, 189, 248, 0.2)', color: '#38bdf8' }}>
-                    📥 PDF DOWNLOAD CENTER
-                  </span>
-                  <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)' }}>
-                    {downloadModal.type === 'unit' ? `Unit ${downloadModal.unitNum}` : 'All 4 Units'}
-                  </span>
-                </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#fff', margin: 0 }}>
-                  Choose Your Study Format
-                </h3>
-              </div>
-              <button 
-                type="button"
-                onClick={() => setDownloadModal({ ...downloadModal, isOpen: false })}
-                style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: 'none',
-                  borderRadius: '50%',
-                  width: '34px',
-                  height: '34px',
-                  color: '#94a3b8',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer'
-                }}
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <p style={{ color: '#94a3b8', fontSize: '0.88rem', margin: '0 0 4px 0', lineHeight: 1.5 }}>
-                Select how you prefer to revise <strong>{downloadModal.subjectName}</strong>:
-              </p>
-
-              {/* Option 1: Handwritten Format Card */}
-              <div 
-                style={{
-                  padding: '18px 20px',
-                  borderRadius: '14px',
-                  background: 'rgba(37, 99, 235, 0.08)',
-                  border: '1.5px solid rgba(59, 130, 246, 0.4)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(59, 130, 246, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem' }}>
-                      ✍️
-                    </div>
-                    <div>
-                      <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#93c5fd' }}>
-                        Handwritten Notes Format
-                      </h4>
-                      <span style={{ fontSize: '0.78rem', color: '#60a5fa' }}>
-                        Authentic student notebook edition with hand-drawn flowcharts
-                      </span>
-                    </div>
-                  </div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', background: '#2563eb', color: '#fff' }}>
-                    TOP RATED
-                  </span>
-                </div>
-                <p style={{ margin: 0, fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.45 }}>
-                  Includes hand-drawn vector circuit schematics, pen sketches, highlighted formulas, and quick-revision exam mnemonics.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => handleExecuteDownload('handwritten')}
-                  style={{
-                    padding: '10px 16px',
-                    borderRadius: '10px',
-                    background: 'linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%)',
-                    color: '#fff',
-                    border: 'none',
-                    fontWeight: 800,
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    boxShadow: '0 4px 15px rgba(37, 99, 235, 0.35)'
-                  }}
-                >
-                  <Download size={16} /> Download Handwritten Notes (PDF)
-                </button>
-              </div>
-
-              {/* Option 2: Normal / Digital Format Card */}
-              <div 
-                style={{
-                  padding: '18px 20px',
-                  borderRadius: '14px',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1.5px solid rgba(255, 255, 255, 0.12)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem' }}>
-                      📄
-                    </div>
-                    <div>
-                      <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc' }}>
-                        Official Digital / Printed Edition
-                      </h4>
-                      <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                        Standard university curriculum technical study notes
-                      </span>
-                    </div>
-                  </div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', background: 'rgba(255, 255, 255, 0.1)', color: '#e2e8f0' }}>
-                    OFFICIAL
-                  </span>
-                </div>
-                <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.45 }}>
-                  Clean, structured point-wise text with mathematical derivations, comparison matrices, and textbook layout.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => handleExecuteDownload('digital')}
-                  style={{
-                    padding: '10px 16px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    color: '#fff',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    fontWeight: 800,
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px'
-                  }}
-                >
-                  <Download size={16} /> Download Digital Notes (PDF)
-                </button>
-              </div>
             </div>
           </div>
         </div>,
