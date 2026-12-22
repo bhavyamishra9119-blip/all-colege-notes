@@ -161,8 +161,10 @@ export function fixAllBrokenSvgs(containerEl) {
         .sort((a, b) => a.area - b.area)[0] || null;
     };
 
-    // PASS A: Sample points + tangents along drawn wires/shapes (exempting short horizontal fraction bars)
+    // PASS A: Sample points + tangents along drawn wires & component shapes (circles/resistors),
+    // while tracking & exempting short horizontal mathematical fraction bars.
     const strokeSamples = [];
+    const fractionLines = [];
     svg.querySelectorAll('path, line, polyline, polygon').forEach((geom) => {
       if (typeof geom.getTotalLength !== 'function') return;
       const style = window.getComputedStyle(geom);
@@ -194,7 +196,10 @@ export function fixAllBrokenSvgs(containerEl) {
             const tcy = tb.y + tb.height / 2;
             return tcx >= minLx - 14 && tcx <= maxLx + 14 && Math.abs(tcy - lineY) <= 24;
           });
-          if (hasNumOrDen) return; // Mathematical fraction bar — never push numerator/denominator out of card
+          if (hasNumOrDen) {
+            fractionLines.push({ minX: minLx, maxX: maxLx, y: lineY });
+            return; // Mathematical fraction bar — never push numerator/denominator into box edges
+          }
         }
       }
 
@@ -220,6 +225,60 @@ export function fixAllBrokenSvgs(containerEl) {
           ny: tx / tLen
         });
       }
+    });
+
+    // Also sample component <circle> perimeters (e.g. voltage/current sources) & small component <rect> resistors
+    svg.querySelectorAll('circle').forEach((circ) => {
+      const style = window.getComputedStyle(circ);
+      if (style.stroke === 'none' || style.opacity === '0') return;
+      const r = parseFloat(circ.getAttribute('r') || '0');
+      if (r < 8) return;
+      const cx = parseFloat(circ.getAttribute('cx') || '0');
+      const cy = parseFloat(circ.getAttribute('cy') || '0');
+      const geomCTM = circ.getScreenCTM();
+      if (!geomCTM) return;
+      const toRoot = invRootCTM.multiply(geomCTM);
+      const rc = new DOMPoint(cx, cy).matrixTransform(toRoot);
+      const rxPoint = new DOMPoint(cx + r, cy).matrixTransform(toRoot);
+      const rootR = Math.hypot(rxPoint.x - rc.x, rxPoint.y - rc.y);
+      const segs = 20;
+      for (let i = 0; i < segs; i++) {
+        const theta = (Math.PI * 2 * i) / segs;
+        const nx = Math.cos(theta);
+        const ny = Math.sin(theta);
+        strokeSamples.push({
+          x: rc.x + rootR * nx,
+          y: rc.y + rootR * ny,
+          nx,
+          ny,
+          circleCenter: { x: rc.x, y: rc.y, r: rootR }
+        });
+      }
+    });
+
+    svg.querySelectorAll('rect').forEach((rect) => {
+      const style = window.getComputedStyle(rect);
+      if (style.stroke === 'none' || style.opacity === '0') return;
+      const rb = getRootRect(rect);
+      if (!rb || rb.width < 10 || rb.height < 10 || rb.width > 120 || rb.height > 120) return;
+      const edges = [
+        { x1: rb.x, y1: rb.y, x2: rb.x + rb.width, y2: rb.y, nx: 0, ny: -1 },
+        { x1: rb.x + rb.width, y1: rb.y, x2: rb.x + rb.width, y2: rb.y + rb.height, nx: 1, ny: 0 },
+        { x1: rb.x, y1: rb.y + rb.height, x2: rb.x + rb.width, y2: rb.y + rb.height, nx: 0, ny: 1 },
+        { x1: rb.x, y1: rb.y, x2: rb.x, y2: rb.y + rb.height, nx: -1, ny: 0 }
+      ];
+      edges.forEach((e) => {
+        for (let t = 0; t <= 4; t++) {
+          const k = t / 4;
+          strokeSamples.push({
+            x: e.x1 + (e.x2 - e.x1) * k,
+            y: e.y1 + (e.y2 - e.y1) * k,
+            nx: e.nx,
+            ny: e.ny,
+            rectBox: rb
+          });
+        }
+      });
     });
 
     // PASS B: Apply readability halo + nudge labels off intersecting strokes (clamped strictly inside host box)
@@ -252,14 +311,31 @@ export function fixAllBrokenSvgs(containerEl) {
       const relY = (cy - svgBox.y) / svgBox.height;
       if (relY < 0.12 || relY > 0.88) return;
 
-      const pad = 2;
-      const hits = strokeSamples.filter(
-        (pt) =>
+      const pad = 2.5;
+      const hits = strokeSamples.filter((pt) => {
+        if (pt.circleCenter) {
+          // Ignore interior polarity marks (+ / -) centered well inside a source circle
+          const distFromCirc = Math.hypot(cx - pt.circleCenter.x, cy - pt.circleCenter.y);
+          if (distFromCirc < pt.circleCenter.r * 0.55) return false;
+        }
+        if (pt.rectBox) {
+          // Ignore text centered cleanly inside its own resistor/component box
+          if (
+            cx >= pt.rectBox.x + 3 &&
+            cx <= pt.rectBox.x + pt.rectBox.width - 3 &&
+            cy >= pt.rectBox.y + 3 &&
+            cy <= pt.rectBox.y + pt.rectBox.height - 3
+          ) {
+            return false;
+          }
+        }
+        return (
           pt.x >= tb.x - pad &&
           pt.x <= tb.x + tb.width + pad &&
           pt.y >= tb.y - pad &&
           pt.y <= tb.y + tb.height + pad
-      );
+        );
+      });
 
       if (hits.length === 0) return;
 
@@ -275,22 +351,33 @@ export function fixAllBrokenSvgs(containerEl) {
           x: acc.x + p.x / hits.length,
           y: acc.y + p.y / hits.length,
           nx: acc.nx + p.nx,
-          ny: acc.ny + p.ny
+          ny: acc.ny + p.ny,
+          circ: acc.circ || p.circleCenter
         }),
-        { x: 0, y: 0, nx: 0, ny: 0 }
+        { x: 0, y: 0, nx: 0, ny: 0, circ: null }
       );
 
-      const nLen = Math.hypot(avg.nx, avg.ny) || 1;
-      let nx = avg.nx / nLen;
-      let ny = avg.ny / nLen;
-
-      const refCenterX = enclosingRect ? enclosingRect.box.x + enclosingRect.box.width / 2 : svgCenterX;
-      const refCenterY = enclosingRect ? enclosingRect.box.y + enclosingRect.box.height / 2 : svgCenterY;
-      const outX = avg.x - refCenterX;
-      const outY = avg.y - refCenterY;
-      if (nx * outX + ny * outY < 0) {
-        nx = -nx;
-        ny = -ny;
+      let nx;
+      let ny;
+      if (avg.circ) {
+        // Push radially away from the colliding circle center
+        const rx = cx - avg.circ.x;
+        const ry = cy - avg.circ.y;
+        const rLen = Math.hypot(rx, ry) || 1;
+        nx = rx / rLen;
+        ny = ry / rLen;
+      } else {
+        const nLen = Math.hypot(avg.nx, avg.ny) || 1;
+        nx = avg.nx / nLen;
+        ny = avg.ny / nLen;
+        const refCenterX = enclosingRect ? enclosingRect.box.x + enclosingRect.box.width / 2 : svgCenterX;
+        const refCenterY = enclosingRect ? enclosingRect.box.y + enclosingRect.box.height / 2 : svgCenterY;
+        const outX = avg.x - refCenterX;
+        const outY = avg.y - refCenterY;
+        if (nx * outX + ny * outY < 0) {
+          nx = -nx;
+          ny = -ny;
+        }
       }
 
       const clearance =
@@ -361,15 +448,22 @@ export function fixAllBrokenSvgs(containerEl) {
         }
         const postTb = getRootRect(textEl);
         if (postTb) {
-          nudgeText(textEl, 0, 0, host.box);
-          let fixDx = 0;
-          let fixDy = 0;
-          if (postTb.x < host.box.x + 5) fixDx = (host.box.x + 5) - postTb.x;
-          else if (postTb.x + postTb.width > host.box.x + host.box.width - 5) fixDx = (host.box.x + host.box.width - 5) - (postTb.x + postTb.width);
-          if (postTb.y < host.box.y + 4) fixDy = (host.box.y + 4) - postTb.y;
-          else if (postTb.y + postTb.height > host.box.y + host.box.height - 4) fixDy = (host.box.y + host.box.height - 4) - (postTb.y + postTb.height);
-          if (Math.abs(fixDx) > 0.5 || Math.abs(fixDy) > 0.5) {
-            nudgeText(textEl, fixDx, fixDy, host.box);
+          const postCx = postTb.x + postTb.width / 2;
+          const postCy = postTb.y + postTb.height / 2;
+          const nearFractionBar = fractionLines.some(
+            (fl) => postCx >= fl.minX - 14 && postCx <= fl.maxX + 14 && Math.abs(postCy - fl.y) <= 24
+          );
+          if (!nearFractionBar) {
+            nudgeText(textEl, 0, 0, host.box);
+            let fixDx = 0;
+            let fixDy = 0;
+            if (postTb.x < host.box.x + 5) fixDx = (host.box.x + 5) - postTb.x;
+            else if (postTb.x + postTb.width > host.box.x + host.box.width - 5) fixDx = (host.box.x + host.box.width - 5) - (postTb.x + postTb.width);
+            if (postTb.y < host.box.y + 4) fixDy = (host.box.y + 4) - postTb.y;
+            else if (postTb.y + postTb.height > host.box.y + host.box.height - 4) fixDy = (host.box.y + host.box.height - 4) - (postTb.y + postTb.height);
+            if (Math.abs(fixDx) > 0.5 || Math.abs(fixDy) > 0.5) {
+              nudgeText(textEl, fixDx, fixDy, host.box);
+            }
           }
         }
       });

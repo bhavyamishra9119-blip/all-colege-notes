@@ -2850,6 +2850,43 @@ body.theme-light .nav-item.active {
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
 }
 
+.visual-formula-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  padding: 11px 14px;
+  background: rgba(15, 23, 42, 0.92);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  color: #e2e8f0;
+  font-size: 0.86rem;
+}
+
+.visual-formula-pill {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.theme-clean .visual-formula-footer {
+  background: #f1f5f9;
+  border-top-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.theme-clean .visual-formula-pill {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
 .theme-paper .visual-enrichment-card {
   background: #ffffff;
   border: 1.5px solid #93c5fd;
