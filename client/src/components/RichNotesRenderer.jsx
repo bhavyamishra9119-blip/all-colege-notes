@@ -508,7 +508,7 @@ function splitRichSegments(content = '', isStreaming = false) {
   if (!content) return [];
   const segments = [];
   // Match completed visual code blocks (mermaid, diagram, chart, schematic, illustration, svg) or legacy raw <svg>
-  const regex = /```(mermaid|diagram|chart|schematic|illustration|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
+  const regex = /```(mermaid|diagram|chart|schematic|step_diagrams|illustration|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
   let lastIndex = 0;
   let match;
 
@@ -528,8 +528,8 @@ function splitRichSegments(content = '', isStreaming = false) {
   if (lastIndex < content.length) {
     const tail = content.slice(lastIndex);
     // If streaming and an unclosed visual fence is at the end, show live placeholder
-    if (isStreaming && /```(mermaid|diagram|chart|schematic|illustration|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
-      const idx = tail.search(/```(mermaid|diagram|chart|schematic|illustration|svg)\b/i);
+    if (isStreaming && /```(mermaid|diagram|chart|schematic|step_diagrams|illustration|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
+      const idx = tail.search(/```(mermaid|diagram|chart|schematic|step_diagrams|illustration|svg)\b/i);
       if (idx > 0) {
         segments.push({ type: 'markdown', content: tail.slice(0, idx) });
       }
@@ -560,7 +560,7 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
         if (seg.type === 'diagram') {
           return <SmartDiagramRenderer key={`diag-${idx}`} rawJson={seg.content} paperMode={paperMode} />;
         }
-        if (seg.type === 'chart' || seg.type === 'schematic' || seg.type === 'illustration') {
+        if (seg.type === 'chart' || seg.type === 'schematic' || seg.type === 'step_diagrams' || seg.type === 'illustration') {
           return <VisualBlockRouter key={`vis-${idx}`} language={seg.type} code={seg.content} paperMode={paperMode} />;
         }
         if (seg.type === 'svg') {

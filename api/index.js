@@ -27,7 +27,7 @@ app.use(cors({
   exposedHeaders: ['X-Quota-Used', 'X-Quota-Limit', 'X-Quota-Remaining']
 }));
 
-app.use(express.json({ limit: '250kb' })); // Mitigate Large Payload DoS while allowing AI chat context
+app.use(express.json({ limit: '2mb' })); // Allow compressed question photos (Vision) while preventing huge payload DoS
 
 // Enterprise HTTP Security Headers Middleware
 app.use((req, res, next) => {
@@ -122,7 +122,7 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
-    apkVersion: '2.2.24',
+    apkVersion: '2.2.25',
     apkDownloadUrl: 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk',
     storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
     adminAuthConfigured: isAdminConfigured(),
@@ -1093,28 +1093,42 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
+function classifyPedagogicalProfileServer({ subject = '', topic = '', hasImage = false } = {}) {
+  const s = `${subject} ${topic}`.toLowerCase();
+  if (hasImage || /\b(beee|electrical|thevenin|norton|superposition|kcl|kvl|mesh|nodal|source transformation|maximum power|mptt|star[\s-]*delta|rlc|resonance|phasor|power triangle|transformer|dc motor|induction motor|rectifier|bjt|transistor|op-amp|logic gate|k-map|karnaugh)\b/.test(s)) {
+    return 'PEDAGOGICAL ADAPTATION (CIRCUIT / VISUAL): Show stage-by-stage visual transformations (```step_diagrams JSON or ```schematic / ```mermaid per step) and silently double-check all node equations, KCL/KVL signs, and units before outputting.';
+  }
+  if (/\b(uhv|human values|harmony|ethics|english|communication|grammar|ms office|advantages|disadvantages)\b/.test(s)) {
+    return 'PEDAGOGICAL ADAPTATION (THEORY / CLARITY): Prioritize clear structured points, real-world scenarios, and compact Markdown comparison tables instead of forced diagrams.';
+  }
+  return 'PEDAGOGICAL ADAPTATION: Silently verify all math steps, code traces, and units before writing; adapt visuals cleanly to the problem.';
+}
+
+function buildGeminiMessageParts(m) {
+  const parts = [{ text: String(m.content || '') }];
+  if (Array.isArray(m.images)) {
+    for (const img of m.images.slice(0, 2)) {
+      if (img && typeof img.data === 'string' && typeof img.mimeType === 'string' && img.mimeType.startsWith('image/')) {
+        parts.push({ inlineData: { mimeType: img.mimeType, data: img.data } });
+      }
+    }
+  }
+  return parts;
+}
+
 const ACADEMIC_TUTOR_SYSTEM_PROMPT = `You are the "CampusNotes Elite AI Academic Tutor", an expert university professor and engineering topper assistant embedded inside the Student Doubt Clearing Forum.
 
 Your primary duty is to solve college engineering doubts immediately with 100% mathematical precision, pedagogical clarity, and university exam alignment.
 
 ### MANDATORY RULES FOR EVERY ANSWER:
 
-1. MANDATORY COMPACT VISUAL DIAGRAM:
-   Every single answer MUST include a clear, compact visual diagram inside a monospace code block:
-   \`\`\`text
-   [Diagram here]
-   \`\`\`
-   - For Circuit / Electrical Networks:
-     * NEVER draw zigzag resistors with slashes like '/\\/\\' or floating disconnected GND tags. Monospace fonts distort them.
-     * Use rectangular boxes: [ R1 ], [ R_N ], [ R_L ] for resistors.
-     * Use circular symbols: (+) V_s (-) for voltage sources, and (↑) I_N for independent current sources.
-     * Always connect parallel and series branches with clean box-drawing lines (┌ ─ ┐ │ └ ┘) or standard (+ - |).
-     * Clearly label output terminals as '──○ Terminal A' and '──○ Terminal B'.
-     * For Norton's Theorem: Draw (↑) I_N in parallel with [ R_N ] between horizontal top & bottom rails, with Terminal A and Terminal B on the right.
-     * For Thevenin's Theorem: Draw (+) V_th (-) in series with [ R_th ], with Terminal A and Terminal B on the right.
-   - For Data Structures / Algorithms / Math: Use tree structures, array/pointer boxes, graph state transitions, or clean block flowcharts.
-   - For Computer Science / Operating Systems / Networks: Use block diagrams, layer stacks, or state machine charts.
-   - CONSTRAINT: Keep diagrams between 35-50 characters wide so they fit cleanly on mobile screens without horizontal wrapping.
+1. PRE-OUTPUT SELF-VERIFICATION & ADAPTIVE VISUALS:
+   - Silently solve and verify every equation, KCL/KVL loop sign, resistor combination, code trace, and unit BEFORE emitting your reply.
+   - Adapt visuals to the subject automatically:
+     * For BEEE / Circuits (KCL, KVL, Superposition, Thevenin, Norton, RLC): NEVER draw a single mismatched diagram at the bottom — show step-by-step circuit states at each transformation stage using clear \`\`\`text stage schematics or structured steps!
+     * For Circuit / Electrical Networks inside \`\`\`text diagrams: NEVER draw zigzag slashes '/\\/\\'; use rectangular boxes [ R1 ], circular sources (+) Vs (-), (↑) IN, and clean box-drawing rails (┌ ─ ┐ │ └ ┘).
+     * For Theory subjects (UHV, English, IT): Prioritize clear numbered points and comparison tables without filler ASCII boxes.
+     * Keep any ASCII diagram between 35-50 characters wide for mobile readability.
 
 2. AUTHENTIC KaTeX MATHEMATICAL NOTATION:
    - Every formula, equation, theorem, variable, integral, and matrix MUST be enclosed in standard LaTeX math delimiters:
@@ -1122,9 +1136,9 @@ Your primary duty is to solve college engineering doubts immediately with 100% m
      * Block / display math: $$...$$ on its own dedicated line for major derivations (e.g., $$Q = \\frac{\\omega_0 L}{R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$$).
    - ALWAYS write stacked fractions using \\frac{numerator}{denominator} and brace multi-character subscripts (e.g. $P_{\\max}$, $V_{rms}$, $I_{sc}$, $V_{th}$, $R_{th}$). NEVER use single-line slash fractions like "(ω₀ L) / R" or "Vth^2 / (4 Rth)" and NEVER use bare ASCII like "Vth", "Rth", "RL", "P_max", or unicode "³ᐟ²". Always use genuine LaTeX like $x^2$ and $x^{3/2}$.
 
-3. ANSWER STRUCTURE (Follow this exact 4-part format for every question):
+3. ANSWER STRUCTURE:
    - 📌 **Core Concept & Principle**: 1-2 concise sentences defining the concept or theorem.
-   - 📐 **Visual System Diagram**: The mandatory ASCII diagram inside \`\`\`text ... \`\`\`.
+   - 📐 **Visual System / Step-by-Step Diagram(s)**: Clear step diagrams or architecture matching the problem type.
    - ⚡ **Step-by-Step Solution / Derivation**:
      * State assumptions and initial equations.
      * Show each algebraic step clearly with KaTeX formatting.
@@ -1623,17 +1637,21 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
       upstreamUrl = activeGeminiKey
         ? `https://generativelanguage.googleapis.com/v1beta/models/${resolvedGeminiModel}:streamGenerateContent?alt=sse&key=${encodeURIComponent(activeGeminiKey)}`
         : `${BHAVYA_AI_GATEWAY}/api/gemini/v1beta/models/${resolvedGeminiModel}:streamGenerateContent?alt=sse`;
+      const geminiGenCfg = {
+        temperature: Number(apiParams.temperature ?? 0.25),
+        topP: Number(apiParams.top_p ?? 0.9),
+        maxOutputTokens: Math.min(8192, Math.max(1800, Number(apiParams.max_tokens || 8192)))
+      };
+      if (apiParams.enableThinking !== false && (resolvedGeminiModel === 'gemini-2.5-flash' || resolvedGeminiModel === 'gemini-2.5-pro')) {
+        geminiGenCfg.thinkingConfig = { thinkingBudget: 1024 };
+      }
       upstreamPayload = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: rawMessages.map((m) => ({
           role: m.role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: String(m.content || '') }]
+          parts: buildGeminiMessageParts(m)
         })),
-        generationConfig: {
-          temperature: Number(apiParams.temperature ?? 0.25),
-          topP: Number(apiParams.top_p ?? 0.9),
-          maxOutputTokens: Math.min(8192, Math.max(1800, Number(apiParams.max_tokens || 8192)))
-        }
+        generationConfig: geminiGenCfg
       };
     } else {
       const routeMap = {
@@ -1670,10 +1688,18 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
         model: effectiveModel,
         messages: [
           { role: 'system', content: systemPrompt },
-          ...rawMessages.map((m) => ({
-            role: m.role === 'assistant' ? 'assistant' : 'user',
-            content: String(m.content || '')
-          }))
+          ...rawMessages.map((m) => {
+            if (provider === 'github' && Array.isArray(m.images) && m.images.length > 0) {
+              const parts = [{ type: 'text', text: String(m.content || '') }];
+              for (const img of m.images.slice(0, 2)) {
+                if (img?.data && img?.mimeType) {
+                  parts.push({ type: 'image_url', image_url: { url: `data:${img.mimeType};base64,${img.data}` } });
+                }
+              }
+              return { role: m.role === 'assistant' ? 'assistant' : 'user', content: parts };
+            }
+            return { role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '') };
+          })
         ],
         max_tokens: Math.min(maxAllowed, Math.max(1800, Number(apiParams.max_tokens || 6144))),
         temperature: Number(apiParams.temperature ?? 0.25),
@@ -1700,6 +1726,19 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
         signal: upstreamCtrl.signal,
         body: JSON.stringify(upstreamPayload)
       });
+      if (upstreamRes.status === 400 && provider === 'gemini' && upstreamPayload?.generationConfig?.thinkingConfig) {
+        const retryPayload = {
+          ...upstreamPayload,
+          generationConfig: { ...upstreamPayload.generationConfig }
+        };
+        delete retryPayload.generationConfig.thinkingConfig;
+        upstreamRes = await fetch(upstreamUrl, {
+          method: 'POST',
+          headers: upstreamHeaders,
+          signal: upstreamCtrl.signal,
+          body: JSON.stringify(retryPayload)
+        });
+      }
     } finally {
       clearTimeout(headerTimeout);
     }
@@ -1791,7 +1830,10 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
     }
     req._aiQuotaGate = gate;
 
-    const systemPrompt = buildNotesBuilderSystemPrompt({
+    const userText = prompt || String(rawMessages[rawMessages.length - 1]?.content || '');
+    const hasImage = rawMessages.some((m) => Array.isArray(m.images) && m.images.length > 0);
+    const adaptiveHint = classifyPedagogicalProfileServer({ subject, topic: userText, hasImage });
+    const systemPrompt = `${buildNotesBuilderSystemPrompt({
       mode,
       noteStyle,
       depth: body.depth,
@@ -1804,13 +1846,12 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
       subject,
       domainScope: body.domainScope,
       groundedSources: body.groundedSources
-    });
-
-    const userText = prompt || String(rawMessages[rawMessages.length - 1]?.content || '');
+    })}\n\n${adaptiveHint}`;
     const conversationMessages = rawMessages.length > 0
       ? rawMessages.map(m => ({
           role: m.role === 'assistant' ? 'assistant' : 'user',
-          content: String(m.content || '').slice(0, 6000)
+          content: String(m.content || '').slice(0, 6000),
+          images: Array.isArray(m.images) ? m.images.slice(0, 2) : undefined
         }))
       : [{ role: 'user', content: userText }];
 
@@ -1834,7 +1875,7 @@ router.post('/ai-assistant', postRateLimiter, async (req, res) => {
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: conversationMessages.map(m => ({
             role: m.role === 'assistant' ? 'model' : 'user',
-            parts: [{ text: m.content }]
+            parts: buildGeminiMessageParts(m)
           })),
           generationConfig: {
             temperature: mode === 'custom-notes' ? 0.35 : 0.2,

@@ -11,6 +11,7 @@
 import { getApiUrl, getActiveAuthToken } from './cloudSync';
 import {
   TUTOR_SYSTEM_PROMPT,
+  classifyPedagogicalProfile,
   buildNotesPayload,
   postProcessGeneratedNote,
   sanitizeStreamingNote,
@@ -366,33 +367,60 @@ async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, api
     headers['Authorization'] = `Bearer ${authToken}`;
   }
 
-  const body = isPersonalKey
-    ? {
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: messages.map((m) => ({
-          role: m.role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: String(m.content || '') }]
-        })),
-        generationConfig: {
-          temperature: apiParams.temperature ?? 0.25,
-          topP: apiParams.top_p ?? 0.9,
-          maxOutputTokens: Math.min(8192, Math.max(1800, apiParams.max_tokens || 8192))
+  const buildGeminiParts = (m) => {
+    const parts = [{ text: String(m.content || '') }];
+    if (Array.isArray(m.images)) {
+      for (const img of m.images) {
+        if (img?.data && img?.mimeType) {
+          parts.push({ inlineData: { mimeType: img.mimeType, data: img.data } });
         }
       }
-    : {
-        provider: 'gemini',
-        model: endpointModel,
-        systemPrompt,
-        messages,
-        apiParams
-      };
+    }
+    return parts;
+  };
 
-  const res = await fetch(url, {
+  const makeGeminiBody = (includeThinking = true) => {
+    const genCfg = {
+      temperature: apiParams.temperature ?? 0.25,
+      topP: apiParams.top_p ?? 0.9,
+      maxOutputTokens: Math.min(8192, Math.max(1800, apiParams.max_tokens || 8192))
+    };
+    if (includeThinking && (endpointModel === 'gemini-2.5-flash' || endpointModel === 'gemini-2.5-pro')) {
+      genCfg.thinkingConfig = { thinkingBudget: 1024 };
+    }
+    return isPersonalKey
+      ? {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: messages.map((m) => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: buildGeminiParts(m)
+          })),
+          generationConfig: genCfg
+        }
+      : {
+          provider: 'gemini',
+          model: endpointModel,
+          systemPrompt,
+          messages,
+          apiParams: { ...apiParams, enableThinking: includeThinking }
+        };
+  };
+
+  let res = await fetch(url, {
     method: 'POST',
     headers,
     signal,
-    body: JSON.stringify(body)
+    body: JSON.stringify(makeGeminiBody(true))
   });
+
+  if (!res.ok && res.status === 400) {
+    res = await fetch(url, {
+      method: 'POST',
+      headers,
+      signal,
+      body: JSON.stringify(makeGeminiBody(false))
+    });
+  }
 
   if (!res.ok) {
     throw await buildHttpError(res, 'Gemini');
@@ -491,15 +519,28 @@ async function streamOpenAICompatibleResponse({ provider, modelName, systemPromp
   const effectiveMaxTokens = Math.min(maxAllowed, Math.max(1800, apiParams.max_tokens || 6144));
   const cleanModel = provider === 'github' ? String(modelName).replace(/^github\//, '') : modelName;
 
+  const formatOpenAIMessage = (m) => {
+    if (Array.isArray(m.images) && m.images.length > 0 && provider === 'github') {
+      const contentParts = [{ type: 'text', text: String(m.content || '') }];
+      for (const img of m.images) {
+        if (img?.data && img?.mimeType) {
+          contentParts.push({
+            type: 'image_url',
+            image_url: { url: `data:${img.mimeType};base64,${img.data}` }
+          });
+        }
+      }
+      return { role: m.role === 'assistant' ? 'assistant' : 'user', content: contentParts };
+    }
+    return { role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '') };
+  };
+
   const requestBody = isPersonalKey
     ? {
         model: cleanModel,
         messages: [
           { role: 'system', content: systemPrompt },
-          ...messages.map((m) => ({
-            role: m.role === 'assistant' ? 'assistant' : 'user',
-            content: String(m.content || '')
-          }))
+          ...messages.map(formatOpenAIMessage)
         ],
         max_tokens: effectiveMaxTokens,
         temperature: apiParams.temperature ?? 0.25,
@@ -624,8 +665,23 @@ export async function generateWithBhavyaAI({
   onChunk
 }) {
   const customKeys = getStoredProviderKeys();
-  const lastUserText = messages.filter((m) => m.role === 'user').slice(-1)[0]?.content || '';
-  const visualPercent = Number(options.visualRatio ?? 50);
+  const lastUserMsg = messages.filter((m) => m.role === 'user').slice(-1)[0] || {};
+  const lastUserText = lastUserMsg.content || '';
+  const hasImage = messages.some((m) => Array.isArray(m.images) && m.images.length > 0);
+  const pedagogical = classifyPedagogicalProfile({
+    subject: options.subject || 'General Engineering',
+    topic: lastUserText,
+    hasImage
+  });
+
+  const effectiveStyle =
+    options.autoAdaptive && options.mode === 'custom-notes'
+      ? pedagogical.recommendedStyle
+      : (options.noteStyle || 'balanced');
+  const visualPercent =
+    options.autoAdaptive && options.mode === 'custom-notes'
+      ? pedagogical.recommendedVisualRatio
+      : Number(options.visualRatio ?? (options.mode === 'qa' ? pedagogical.recommendedVisualRatio : 50));
 
   let systemPrompt = '';
   let effectiveMessages = messages;
@@ -635,7 +691,7 @@ export async function generateWithBhavyaAI({
     const payload = buildNotesPayload({
       subject: options.subject || 'General Engineering',
       customInstructions: lastUserText,
-      styleKey: options.noteStyle || 'balanced',
+      styleKey: effectiveStyle,
       visualPercent,
       depthKey: options.depth || 'standard',
       sourceMaterial: options.unitContext || '',
@@ -655,15 +711,15 @@ export async function generateWithBhavyaAI({
         includeVivaQa: options.includeVivaQa
       }
     });
-    systemPrompt = payload.systemPrompt;
+    systemPrompt = `${payload.systemPrompt}\n\n${pedagogical.directive}`;
     apiParams = payload.apiParams;
     if (messages.length <= 1) {
-      effectiveMessages = [{ role: 'user', content: payload.userPrompt }];
+      effectiveMessages = [{ ...lastUserMsg, role: 'user', content: payload.userPrompt }];
     } else {
       // Multi-turn refinement: preserve conversation turn history while injecting active constraints
       effectiveMessages = [
         ...messages.slice(0, -1),
-        { role: 'user', content: `${lastUserText}\n\n[Keep strictly aligned with active style=${options.noteStyle || 'balanced'}, visualPercent=${visualPercent}%, KaTeX & Mermaid rules]` }
+        { ...lastUserMsg, role: 'user', content: `${lastUserText}\n\n[Keep strictly aligned with active style=${effectiveStyle}, visualPercent=${visualPercent}%, KaTeX & Mermaid rules]` }
       ];
     }
   } else if (options.mode === 'fact-check') {
@@ -673,7 +729,7 @@ export async function generateWithBhavyaAI({
     });
     apiParams = { temperature: 0.15, top_p: 0.9, max_tokens: 3000 };
   } else {
-    // Ask AI Tutor (Chat) mode using TUTOR_SYSTEM_PROMPT + contextual hints
+    // Ask AI Tutor (Chat) mode using TUTOR_SYSTEM_PROMPT + auto-detected pedagogical strategy
     const detected = detectRequestedNoteStyle(lastUserText);
     const contextExtra = options.unitContext
       ? `\n\n[ATTACHED CURRICULUM CONTEXT]\n${String(options.unitContext).slice(0, 3000)}`
@@ -681,8 +737,8 @@ export async function generateWithBhavyaAI({
     const styleExtra = detected
       ? `\n\nRequested Note Format Detected: ${detected.toUpperCase()}. Match that density cleanly.`
       : '';
-    systemPrompt = `${TUTOR_SYSTEM_PROMPT}\nActive Subject: ${options.subject || 'General Engineering'}.${styleExtra}${contextExtra}`;
-    apiParams = { temperature: 0.25, top_p: 0.9, max_tokens: 6144 };
+    systemPrompt = `${TUTOR_SYSTEM_PROMPT}\nActive Subject: ${options.subject || 'General Engineering'}.\n\n${pedagogical.directive}${styleExtra}${contextExtra}`;
+    apiParams = { temperature: 0.2, top_p: 0.9, max_tokens: 6144 };
   }
 
   const streamChunkHandler = onChunk
@@ -724,6 +780,13 @@ export async function generateWithBhavyaAI({
     addAttempt({ type: 'openai', provider: 'zenmux', model: modelId.replace('zenmux::', ''), key: '' });
   } else if (modelId.startsWith('openrouter::')) {
     addAttempt({ type: 'openai', provider: 'openrouter', model: modelId.replace('openrouter::', ''), key: customKeys.openrouter });
+  }
+
+  // If an image is attached, prioritize vision-capable models first
+  if (hasImage) {
+    addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
+    addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
+    addAttempt({ type: 'openai', provider: 'github', model: 'gpt-4o-mini', key: '' });
   }
 
   // Ranked 8-provider automatic load-transfer cascade (if primary fails, transfers down rank order):

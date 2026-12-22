@@ -34,7 +34,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  BookMarked
+  BookMarked,
+  ImagePlus
 } from 'lucide-react';
 import { initialSubjects } from '../data/mockData';
 import { logUserActivity } from '../utils/activityTracker';
@@ -88,8 +89,10 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
   const [builderSubject, setBuilderSubject] = useState('General Engineering');
   const [builderTopic, setBuilderTopic] = useState('');
   const [attachedContext, setAttachedContext] = useState('');
-  const [noteStyle, setNoteStyle] = useState('diagram-heavy');
-  const [visualRatio, setVisualRatio] = useState(85); // 0 = Pure Text, 50 = Balanced, 100 = Max Diagrams
+  const [noteStyle, setNoteStyle] = useState('balanced');
+  const [autoAdaptive, setAutoAdaptive] = useState(true);
+  const [visualRatio, setVisualRatio] = useState(55); // 0 = Pure Text, 50 = Balanced, 100 = Max Diagrams
+  const [builderImage, setBuilderImage] = useState(null); // { mimeType, data, previewUrl, name }
   const [depthScore, setDepthScore] = useState(55); // 0..100 -> concise / standard / exhaustive
   const [showAdvancedControls, setShowAdvancedControls] = useState(false);
   const [diagramTypes, setDiagramTypes] = useState(['flowchart', 'mindmap', 'sequence', 'svg-schematic']);
@@ -133,6 +136,7 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
   const [chatHydrated, setChatHydrated] = useState(false);
   const [chatSubject, setChatSubject] = useState('General Engineering');
   const [chatInput, setChatInput] = useState('');
+  const [chatImage, setChatImage] = useState(null); // { mimeType, data, previewUrl, name }
   const [isChatting, setIsChatting] = useState(false);
   const [copiedMsgId, setCopiedMsgId] = useState(null);
 
@@ -256,8 +260,56 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
     }
   }, [chatMessages, studioTab]);
 
+  const compressQuestionImageFile = (file) =>
+    new Promise((resolve, reject) => {
+      if (!file || !file.type?.startsWith('image/')) {
+        reject(new Error('Please select a valid image file (PNG/JPG/WEBP).'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read selected image.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid image format.'));
+        img.onload = () => {
+          const maxDim = 1024;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          const base64 = dataUrl.split(',')[1] || '';
+          resolve({
+            mimeType: 'image/jpeg',
+            data: base64,
+            previewUrl: dataUrl,
+            name: file.name || 'question-photo.jpg'
+          });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+  const handleAttachImage = async (file, target = 'chat') => {
+    try {
+      const processed = await compressQuestionImageFile(file);
+      if (target === 'builder') setBuilderImage(processed);
+      else setChatImage(processed);
+    } catch (err) {
+      setBuilderError(err.message || 'Image upload failed');
+    }
+  };
+
   // Adjust smart meter positions & advanced controls when user picks a style preset
   const handleSelectStyle = (styleId) => {
+    setAutoAdaptive(false);
     setNoteStyle(styleId);
     const preset = STYLE_PRESETS[normalizeStyleKey(styleId)] || STYLE_PRESETS.balanced;
     setVisualRatio(preset.defaultVisualPercent);
@@ -279,6 +331,7 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
 
   // Sync top style card automatically when sliding the Text <-> Diagram meter
   const handleSlideVisualRatio = (val) => {
+    setAutoAdaptive(false);
     const next = Math.max(0, Math.min(100, Number(val)));
     setVisualRatio(next);
     if (noteStyle !== 'code-lab' && noteStyle !== 'exam-cram') {
@@ -320,7 +373,7 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
   };
 
   const handleBuildCustomNotes = async (overridePrompt = null) => {
-    const topicText = (overridePrompt || builderTopic).trim();
+    const topicText = (overridePrompt || builderTopic).trim() || (builderImage ? 'Solve the attached question image completely with step-by-step diagrams and notes.' : '');
     if (!topicText || isBuilding) return;
     if (!ensureAiAccessAllowed()) return;
 
@@ -367,7 +420,8 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
       : [
           {
             role: 'user',
-            content: `Build complete custom study notes for Subject: "${builderSubject}".\nTopic / Requirements: ${topicText}\nRequested Format: ${styleObj?.name || noteStyle}.`
+            content: `Build complete custom study notes for Subject: "${builderSubject}".\nTopic / Requirements: ${topicText}\nRequested Format: ${autoAdaptive ? 'Smart Auto-Adaptive' : (styleObj?.name || noteStyle)}.`,
+            images: builderImage ? [{ mimeType: builderImage.mimeType, data: builderImage.data }] : undefined
           }
         ];
 
@@ -378,6 +432,7 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
         signal: controller.signal,
         options: {
           mode: 'custom-notes',
+          autoAdaptive,
           noteStyle,
           depth,
           visualRatio,
@@ -464,7 +519,9 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
   };
 
   const handleSendChat = async (customText = null) => {
-    const text = (customText ?? chatInput).trim();
+    const rawText = (customText ?? chatInput).trim();
+    const attachedImg = customText === null ? chatImage : null;
+    const text = rawText || (attachedImg ? 'Analyze this question picture carefully and solve it step-by-step with diagrams for each stage.' : '');
     if (!text || isChatting) return;
     if (!ensureAiAccessAllowed()) return;
 
@@ -475,7 +532,9 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
     const userMsg = {
       id: `u-${Date.now()}`,
       role: 'user',
-      content: text
+      content: text,
+      previewUrl: attachedImg?.previewUrl || null,
+      images: attachedImg ? [{ mimeType: attachedImg.mimeType, data: attachedImg.data }] : undefined
     };
     const botId = `a-${Date.now() + 1}`;
     const placeholderBot = {
@@ -487,14 +546,21 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
 
     const nextHistory = [...chatMessages, userMsg];
     setChatMessages([...nextHistory, placeholderBot]);
-    if (customText === null) setChatInput('');
+    if (customText === null) {
+      setChatInput('');
+      setChatImage(null);
+    }
     setIsChatting(true);
 
     // Send up to last 10 turns (excluding welcome greeting)
     const apiMessages = nextHistory
       .filter((m) => m.id !== 'welcome-bhavya-ai')
       .slice(-10)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .map((m) => ({
+        role: m.role,
+        content: m.content,
+        images: m.images
+      }));
 
     try {
       const result = await generateWithBhavyaAI({
@@ -754,7 +820,17 @@ ${el.innerHTML}
           <div className="glass-panel ai-builder-config">
             {/* Step 1: Note Style Presets */}
             <div className="ai-config-block">
-              <div className="ai-config-label">1. Choose Your Desired Notes Style</div>
+              <div className="ai-config-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <span>1. Choose Your Desired Notes Style</span>
+                <button
+                  type="button"
+                  onClick={() => setAutoAdaptive((v) => !v)}
+                  className={`ai-pill-btn ${autoAdaptive ? 'active' : ''}`}
+                  title="Automatically matches diagram density vs. prose based on whether your topic is circuit-heavy, derivation-heavy, or theory"
+                >
+                  <Sparkles size={13} /> {autoAdaptive ? '✓ Smart Auto-Adaptive ON' : 'Smart Auto-Adaptive OFF'}
+                </button>
+              </div>
               <div className="ai-style-grid">
                 {NOTE_STYLES.map((style) => {
                   const Icon = STYLE_ICONS[style.id] || Layers;
@@ -813,8 +889,47 @@ ${el.innerHTML}
                 rows={3}
                 value={builderTopic}
                 onChange={(e) => setBuilderTopic(e.target.value)}
-                placeholder="Enter any topic or instructions (e.g., proofs, flowcharts, code, or exam focus)..."
+                onPaste={(e) => {
+                  const items = e.clipboardData?.items || [];
+                  for (const item of items) {
+                    if (item.type?.startsWith('image/')) {
+                      const file = item.getAsFile();
+                      if (file) handleAttachImage(file, 'builder');
+                      break;
+                    }
+                  }
+                }}
+                placeholder="Enter any topic or instructions (or upload/paste a question pic below)..."
               />
+
+              <div className="ai-vision-upload-bar" style={{ marginTop: '8px' }}>
+                <label className="ai-vision-btn">
+                  <ImagePlus size={14} /> Upload Question Pic (Vision)
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) handleAttachImage(file, 'builder');
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {builderImage && (
+                  <span className="ai-vision-preview-chip">
+                    <img src={builderImage.previewUrl} alt="Uploaded question" />
+                    <span>{builderImage.name}</span>
+                    <button
+                      type="button"
+                      className="ai-vision-remove-btn"
+                      onClick={() => setBuilderImage(null)}
+                    >
+                      Remove
+                    </button>
+                  </span>
+                )}
+              </div>
 
               {/* Research Lens & Live Web Grounding Controls */}
               <div className="ai-grounding-bar">
@@ -1340,7 +1455,16 @@ ${el.innerHTML}
                       <div className="ai-typing-indicator">Thinking & drawing diagrams...</div>
                     )
                   ) : (
-                    <div style={{ whiteSpace: 'pre-wrap' }}>{msg.content}</div>
+                    <div>
+                      {msg.previewUrl && (
+                        <img
+                          src={msg.previewUrl}
+                          alt="Uploaded question"
+                          style={{ maxWidth: '240px', maxHeight: '180px', borderRadius: '10px', marginBottom: '8px', display: 'block', border: '1px solid rgba(56,189,248,0.4)' }}
+                        />
+                      )}
+                      <div style={{ whiteSpace: 'pre-wrap' }}>{msg.content}</div>
+                    </div>
                   )}
                 </div>
 
@@ -1377,18 +1501,57 @@ ${el.innerHTML}
             <div ref={chatEndRef} />
           </div>
 
+          <div className="ai-vision-upload-bar" style={{ padding: '0 4px' }}>
+            <label className="ai-vision-btn">
+              <ImagePlus size={14} /> Upload Question Pic
+              <input
+                type="file"
+                accept="image/*"
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) handleAttachImage(file, 'chat');
+                  e.target.value = '';
+                }}
+              />
+            </label>
+            {chatImage && (
+              <span className="ai-vision-preview-chip">
+                <img src={chatImage.previewUrl} alt="Attached question" />
+                <span>{chatImage.name}</span>
+                <button
+                  type="button"
+                  className="ai-vision-remove-btn"
+                  onClick={() => setChatImage(null)}
+                >
+                  Remove
+                </button>
+              </span>
+            )}
+          </div>
+
           <div className="ai-chat-composer">
             <textarea
               rows={2}
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
+              onPaste={(e) => {
+                const items = e.clipboardData?.items || [];
+                for (const item of items) {
+                  if (item.type?.startsWith('image/')) {
+                    const file = item.getAsFile();
+                    if (file) handleAttachImage(file, 'chat');
+                    break;
+                  }
+                }
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault();
                   handleSendChat();
                 }
               }}
-              placeholder="Ask any question, or ask for 'text-heavy notes' / 'diagram-heavy flowcharts' on any topic..."
+              placeholder="Ask any question, paste/upload a circuit photo, or ask for 'text-heavy notes' / 'diagram-heavy flowcharts'..."
             />
             {isChatting ? (
               <button type="button" className="ai-stop-btn" onClick={handleStopGeneration}>
@@ -1398,7 +1561,7 @@ ${el.innerHTML}
               <button
                 type="button"
                 className="ai-primary-btn"
-                disabled={!chatInput.trim()}
+                disabled={!chatInput.trim() && !chatImage}
                 onClick={() => handleSendChat()}
               >
                 <Send size={16} /> Send

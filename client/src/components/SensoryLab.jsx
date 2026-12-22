@@ -673,6 +673,80 @@ function simulateCodeExecution(code, langBadge = '') {
    Renders LaTeX math via KaTeX, colored callout cards (Traps, Mnemonics, Laws),
    headings (###, ####), and highlighters.
    ------------------------------------------------------------------------- */
+function activateStepDeckSlide(deck, idx) {
+  if (!deck) return;
+  const panes = deck.querySelectorAll('.step-slide-pane');
+  const pills = deck.querySelectorAll('.step-pill');
+  const counter = deck.querySelector('.step-deck-counter');
+  const summaryEl = deck.querySelector('.step-deck-summary');
+  const clamped = Math.max(0, Math.min(idx, panes.length - 1));
+  deck.setAttribute('data-active-step', String(clamped));
+  panes.forEach((p, i) => p.classList.toggle('is-active', i === clamped));
+  pills.forEach((b, i) => b.classList.toggle('is-active', i === clamped));
+  if (counter) counter.textContent = `STEP ${clamped + 1} / ${panes.length}`;
+  if (summaryEl && panes[clamped]) {
+    const msg = panes[clamped].getAttribute('data-summary') || '';
+    summaryEl.textContent = msg;
+    summaryEl.style.display = msg ? 'block' : 'none';
+  }
+}
+
+function renderStepDiagramsDeck(attrs = '', inner = '') {
+  const titleMatch = attrs.match(/title="([^"]*)"/i);
+  const badgeMatch = attrs.match(/badge="([^"]*)"/i);
+  const deckTitle = titleMatch ? titleMatch[1] : 'Step-by-Step Visual Transformation';
+  const deckBadge = badgeMatch ? badgeMatch[1] : 'STEP FLOW';
+
+  const steps = [];
+  const stepRx = /<step\b([^>]*)>([\s\S]*?)<\/step>/gi;
+  let m;
+  while ((m = stepRx.exec(inner)) !== null) {
+    const sAttrs = m[1] || '';
+    const labelMatch = sAttrs.match(/label="([^"]*)"/i);
+    const summaryMatch = sAttrs.match(/summary="([^"]*)"/i);
+    steps.push({
+      label: labelMatch ? labelMatch[1] : `Step ${steps.length + 1}`,
+      summary: summaryMatch ? summaryMatch[1] : '',
+      body: (m[2] || '').trim()
+    });
+  }
+  if (steps.length === 0) return inner;
+
+  const pillsHtml = steps
+    .map(
+      (s, i) =>
+        `<button type="button" class="step-pill ${i === 0 ? 'is-active' : ''}" data-step-idx="${i}">${s.label}</button>`
+    )
+    .join('');
+
+  const panesHtml = steps
+    .map(
+      (s, i) =>
+        `<div class="step-slide-pane ${i === 0 ? 'is-active' : ''}" data-step-index="${i}" data-summary="${s.summary.replace(/"/g, '&quot;')}">${s.body}</div>`
+    )
+    .join('');
+
+  const firstSummary = steps[0]?.summary || '';
+  return `<div class="step-diagram-deck" data-active-step="0" data-manual-lock="0">
+  <div class="step-deck-header">
+    <div class="step-deck-title-row">
+      <span class="step-deck-title">📐 ${deckTitle}</span>
+      <div class="step-deck-meta-actions">
+        <span class="step-deck-counter">${deckBadge} • 1 / ${steps.length}</span>
+        <button type="button" class="step-deck-pin-btn" aria-pressed="true" title="Toggle floating sticky diagram on scroll">📌 Pinned</button>
+      </div>
+    </div>
+    <div class="step-pills-bar">
+      <button type="button" class="step-deck-nav-btn step-deck-prev" aria-label="Previous step">‹</button>
+      <div class="step-pills-row">${pillsHtml}</div>
+      <button type="button" class="step-deck-nav-btn step-deck-next" aria-label="Next step">›</button>
+    </div>
+    <div class="step-deck-summary" style="${firstSummary ? '' : 'display:none;'}">${firstSummary}</div>
+  </div>
+  <div class="step-slides-stage">${panesHtml}</div>
+</div>`;
+}
+
 const noteContentCache = new Map();
 
 function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec') {
@@ -1020,7 +1094,16 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
       </div>` : '';
 
     let enhancedBody = body;
-    if (!/<svg\b/i.test(enhancedBody)) {
+    let stepDeckHtml = '';
+    enhancedBody = enhancedBody.replace(/<step-diagrams\b([^>]*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) => {
+      if (!stepDeckHtml) {
+        stepDeckHtml = renderStepDiagramsDeck(sdAttrs, sdInner);
+        return '';
+      }
+      return renderStepDiagramsDeck(sdAttrs, sdInner);
+    });
+
+    if (!stepDeckHtml && !/<(?:svg|step-diagrams)\b|\x00SVGBLOCK_/i.test(enhancedBody)) {
       const figHtml = getQuestionFigureHtml(enhancedBody, inferSubjectFromSectionId(sectionId));
       if (figHtml) {
         if (/\*\*Step-by-Step Solution:\*\*/i.test(enhancedBody)) {
@@ -1031,16 +1114,35 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
       }
     }
 
+    const aiQuestionRaw = body
+      .replace(/<step-diagrams[\s\S]*?<\/step-diagrams>/gi, '')
+      .replace(/\x00SVGBLOCK_\d+\x00/g, '')
+      .replace(/<div class="example-answer-box">[\s\S]*?<\/div>/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 600);
+    const aiQuestionEncoded = encodeURIComponent(`${cleanTitle}: ${aiQuestionRaw}`);
+
+    const bodyContentHtml = stepDeckHtml
+      ? `<div class="step-sync-split">
+          <div class="step-sync-prose">${enhancedBody}</div>
+          <div class="step-sync-deck-col is-pinned">${stepDeckHtml}</div>
+        </div>`
+      : enhancedBody;
+
     return `<div id="${anchorId}" style="scroll-margin-top: 90px;" class="worked-example-box ${badgeClass} ${activeRecallMode ? 'active-recall-masked' : ''}">
       <div class="example-tag-header">
         <div class="example-header-left">
           <span class="difficulty-pill ${badgeClass}">${badgeLabel}</span>
           <span class="example-header-title">${cleanTitle}</span>
         </div>
-        <span class="example-level-tag">${levelTag}</span>
+        <div class="example-header-right">
+          <button type="button" class="example-ai-btn" data-ai-question="${aiQuestionEncoded}" title="Ask Bhavya AI for an interactive step-by-step diagram breakdown">🤖 Ask AI Steps</button>
+          <span class="example-level-tag">${levelTag}</span>
+        </div>
       </div>
       <div class="worked-example-body">
-        ${enhancedBody}
+        ${bodyContentHtml}
       </div>
       ${maskOverlay}
     </div>`;
@@ -1056,11 +1158,28 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     const title = titleMatch ? titleMatch[1] : 'ANALYTICAL MATHEMATICAL PROOF';
     const marks = marksMatch ? marksMatch[1] : '';
 
+    let enhancedBody = body;
+    let stepDeckHtml = '';
+    enhancedBody = enhancedBody.replace(/<step-diagrams\b([^>]*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) => {
+      if (!stepDeckHtml) {
+        stepDeckHtml = renderStepDiagramsDeck(sdAttrs, sdInner);
+        return '';
+      }
+      return renderStepDiagramsDeck(sdAttrs, sdInner);
+    });
+
     const maskOverlay = activeRecallMode ? `
       <div class="active-recall-mask-curtain">
         <span class="active-recall-pill">🔒 Click to Reveal Proof & Steps (Active Recall)</span>
         <span style="font-size:0.75rem; color:#94a3b8; margin-top:6px;">Test your derivation memory before verifying!</span>
       </div>` : '';
+
+    const derivationBodyHtml = stepDeckHtml
+      ? `<div class="step-sync-split">
+          <div class="step-sync-prose">${enhancedBody}</div>
+          <div class="step-sync-deck-col is-pinned">${stepDeckHtml}</div>
+        </div>`
+      : enhancedBody;
 
     return `<div id="${anchorId}" style="scroll-margin-top: 90px;" class="academic-derivation-box ${activeRecallMode ? 'active-recall-masked' : ''}">
       <div class="derivation-header">
@@ -1069,11 +1188,16 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
         ${marks ? `<span class="derivation-marks-pill">⭐ ${marks}</span>` : ''}
       </div>
       <div class="derivation-body">
-        ${body}
+        ${derivationBodyHtml}
       </div>
       ${maskOverlay}
     </div>`;
   });
+
+  // Step 3.7: Any standalone <step-diagrams> blocks in theory notes
+  html = html.replace(/<step-diagrams\b([^>]*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) =>
+    renderStepDiagramsDeck(sdAttrs, sdInner)
+  );
 
   // Step 4: Markdown Headings (with deterministic roadmap anchor IDs)
   let hIdx = 0;
@@ -1374,13 +1498,14 @@ export default function SensoryLab({
 
   useEffect(() => {
     if (loadedNotes.loading) return undefined;
+    const rootEl = unitNotesRef.current;
     const rafId = requestAnimationFrame(() => {
-      fixAllBrokenSvgs(unitNotesRef.current);
+      fixAllBrokenSvgs(rootEl);
       // Auto-scroll to matched heading when jumped from Ctrl+K Section Search
-      if (subjectContext?.targetTopic && unitNotesRef.current) {
+      if (subjectContext?.targetTopic && rootEl) {
         const needle = String(subjectContext.targetTopic).toLowerCase().trim();
         if (needle) {
-          const headings = unitNotesRef.current.querySelectorAll('h1, h2, h3, h4, h5, h6');
+          const headings = rootEl.querySelectorAll('h1, h2, h3, h4, h5, h6');
           for (const h of headings) {
             const txt = (h.textContent || '').toLowerCase();
             if (txt.includes(needle)) {
@@ -1391,8 +1516,63 @@ export default function SensoryLab({
         }
       }
     });
-    return () => cancelAnimationFrame(rafId);
-  }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic]);
+
+    // Scroll-sync Observer for Floating Step-Diagram Slides inside <example> / <derivation>
+    if (!rootEl || typeof IntersectionObserver === 'undefined') {
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    const observers = [];
+    const splits = rootEl.querySelectorAll('.step-sync-split');
+    splits.forEach((split) => {
+      const prose = split.querySelector('.step-sync-prose');
+      const deck = split.querySelector('.step-diagram-deck');
+      if (!prose || !deck) return;
+      const slideCount = deck.querySelectorAll('.step-slide-pane').length;
+      if (slideCount <= 1) return;
+
+      const stepTargets = Array.from(
+        prose.querySelectorAll(':scope > .handwritten-list-item:not(.sub-list-item), :scope > .note-step-header')
+      );
+      if (stepTargets.length === 0) return;
+
+      // Determine offset: slide 0 is usually Original Circuit/Given unless slideCount === stepTargets.length
+      const hasIntroSlide = slideCount > stepTargets.length;
+      const introAnchor = prose.querySelector(':scope > p, :scope > .handwritten-list-item, :scope > .katex-display-box');
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (deck.dataset.manualLock === '1') return;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            if (hasIntroSlide && entry.target === introAnchor) {
+              activateStepDeckSlide(deck, 0);
+              continue;
+            }
+            const idx = stepTargets.indexOf(entry.target);
+            if (idx !== -1) {
+              const slideIdx = hasIntroSlide
+                ? Math.min(idx + 1, slideCount - 1)
+                : Math.min(idx, slideCount - 1);
+              activateStepDeckSlide(deck, slideIdx);
+            }
+          }
+        },
+        { rootMargin: '-28% 0px -52% 0px', threshold: 0.1 }
+      );
+
+      if (hasIntroSlide && introAnchor && !stepTargets.includes(introAnchor)) {
+        obs.observe(introAnchor);
+      }
+      stepTargets.forEach((el) => obs.observe(el));
+      observers.push(obs);
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observers.forEach((o) => o.disconnect());
+    };
+  }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic, activeRecallMode]);
 
   const handleSetThemeMode = (mode) => {
     setThemeMode(mode);
@@ -1539,11 +1719,64 @@ export default function SensoryLab({
       maskCurtain.style.display = 'none';
       return;
     }
+
+    // 4. Step-Diagram Slide Controls (Step Pills, Prev/Next, Floating Pin Toggle)
+    const stepPill = e.target.closest('.step-pill');
+    if (stepPill) {
+      const deck = stepPill.closest('.step-diagram-deck');
+      const idx = parseInt(stepPill.getAttribute('data-step-idx') || '0', 10);
+      if (deck && !Number.isNaN(idx)) {
+        deck.dataset.manualLock = '1';
+        clearTimeout(Number(deck.dataset.lockTimer || 0));
+        deck.dataset.lockTimer = String(setTimeout(() => { deck.dataset.manualLock = '0'; }, 3500));
+        activateStepDeckSlide(deck, idx);
+      }
+      return;
+    }
+
+    const navBtn = e.target.closest('.step-deck-prev, .step-deck-next');
+    if (navBtn) {
+      const deck = navBtn.closest('.step-diagram-deck');
+      if (!deck) return;
+      const total = deck.querySelectorAll('.step-slide-pane').length;
+      const cur = parseInt(deck.getAttribute('data-active-step') || '0', 10);
+      const delta = navBtn.classList.contains('step-deck-next') ? 1 : -1;
+      const next = (cur + delta + total) % Math.max(1, total);
+      deck.dataset.manualLock = '1';
+      clearTimeout(Number(deck.dataset.lockTimer || 0));
+      deck.dataset.lockTimer = String(setTimeout(() => { deck.dataset.manualLock = '0'; }, 3500));
+      activateStepDeckSlide(deck, next);
+      return;
+    }
+
+    const pinBtn = e.target.closest('.step-deck-pin-btn');
+    if (pinBtn) {
+      const col = pinBtn.closest('.step-sync-deck-col');
+      if (col) {
+        const nextPinned = !col.classList.contains('is-pinned');
+        col.classList.toggle('is-pinned', nextPinned);
+        pinBtn.textContent = nextPinned ? '📌 Pinned' : '📍 Float';
+        pinBtn.setAttribute('aria-pressed', String(nextPinned));
+      }
+      return;
+    }
+
+    // 5. "Ask AI Steps" Quick Launch inside Worked Examples
+    const aiExampleBtn = e.target.closest('.example-ai-btn');
+    if (aiExampleBtn && typeof onOpenAiStudio === 'function') {
+      const q = decodeURIComponent(aiExampleBtn.getAttribute('data-ai-question') || '');
+      onOpenAiStudio({
+        mode: 'chat',
+        subject: loadedNotes?.subjectDetails?.name || currentSubjectId || 'Engineering',
+        topic: `Solve this step-by-step with visual circuit/system transformation diagrams for each step:\n\n${q}`
+      });
+      return;
+    }
   };
 
     document.addEventListener('click', handleCodeBlockClick);
     return () => document.removeEventListener('click', handleCodeBlockClick);
-  }, []);
+  }, [onOpenAiStudio, loadedNotes?.subjectDetails?.name, currentSubjectId]);
 
   // Active Subject & Active Unit Data
   const isBCAUHV = currentSubjectId === 'sub-bca-uhv' || currentSubjectId === 'BCA-C106';

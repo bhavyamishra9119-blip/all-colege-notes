@@ -53,6 +53,16 @@ for (const mdFile of walk(contentRoot, '.md')) {
       errors.push(`${rel}:${lineNo} double-escaped "\\\\," inside Markdown`);
     }
   });
+  // BEEE Unit 1 requires explicit circuit/step diagrams inside every <example> and <derivation> (never generic fallback)
+  if (/content[\\/]beee[\\/]u1-s\d+\.md$/.test(rel)) {
+    const fullText = lines.join('\n');
+    const blocks = [...fullText.matchAll(/<(example|derivation)\b[^>]*>([\s\S]*?)<\/\1>/gi)];
+    for (const blk of blocks) {
+      if (!/<(?:svg|step-diagrams)\b/i.test(blk[2])) {
+        errors.push(`${rel} has <${blk[1]}> missing explicit <svg> or <step-diagrams>`);
+      }
+    }
+  }
 }
 
 // 2. Audit HandwrittenDiagram.jsx & SmartDiagramRenderer.jsx for raw ^ or unsubscripted engineering vars inside SVG <text>

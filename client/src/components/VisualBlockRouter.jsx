@@ -13,7 +13,7 @@ export function VisualBlockRouter({ language, code, paperMode = false }) {
   if (language === 'chart') {
     return <EngineeringChartBlock rawJson={code} paperMode={paperMode} />;
   }
-  if (language === 'schematic') {
+  if (language === 'schematic' || language === 'step_diagrams') {
     return <SchematicBlock rawJson={code} paperMode={paperMode} />;
   }
   if (language === 'illustration') {
@@ -259,6 +259,10 @@ function SchematicBlock({ rawJson, paperMode }) {
     );
   }
 
+  if (spec.type === 'step_diagrams' && Array.isArray(spec.steps) && spec.steps.length > 0) {
+    return <StepDiagramsBlock spec={spec} rawJson={rawJson} paperMode={paperMode} />;
+  }
+
   if (spec.type !== 'right_triangle') {
     return <SmartDiagramRenderer rawJson={rawJson} paperMode={paperMode} />;
   }
@@ -343,6 +347,91 @@ function detectCircuitTemplateFromText(text = '') {
   if (/thevenin|th[eé]venin/.test(q)) return 'thevenin_equivalent';
   if (/r-?l-?c|series.*resistor.*inductor.*capacitor/.test(q)) return 'series_rlc';
   return null;
+}
+
+function StepDiagramsBlock({ spec, rawJson, paperMode }) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [showSource, setShowSource] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const steps = Array.isArray(spec?.steps) ? spec.steps : [];
+  const current = steps[activeIdx] || steps[0] || {};
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(rawJson);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <div className={`ai-diagram-card step-diagram-deck ${paperMode ? 'paper' : ''}`}>
+      <div className="ai-diagram-header">
+        <span className="ai-diagram-badge">
+          <Compass size={13} /> {spec.title || 'Step-by-Step Circuit / Visual Flow'} ({activeIdx + 1}/{steps.length})
+        </span>
+        <div className="ai-diagram-actions">
+          <button type="button" onClick={() => setShowSource((s) => !s)}>
+            <Code2 size={13} /> {showSource ? 'Diagram' : 'Source'}
+          </button>
+          <button type="button" onClick={handleCopy}>
+            {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+          </button>
+        </div>
+      </div>
+
+      {showSource ? (
+        <pre className="ai-diagram-source"><code>{rawJson}</code></pre>
+      ) : (
+        <div style={{ padding: '10px 12px' }}>
+          <div className="step-pills-bar" style={{ marginBottom: '8px' }}>
+            <button
+              type="button"
+              className="step-deck-nav-btn"
+              onClick={() => setActiveIdx((i) => (i - 1 + steps.length) % steps.length)}
+              aria-label="Previous step"
+            >
+              ‹
+            </button>
+            <div className="step-pills-row">
+              {steps.map((st, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`step-pill ${idx === activeIdx ? 'is-active' : ''}`}
+                  onClick={() => setActiveIdx(idx)}
+                >
+                  {st.label || `Step ${idx + 1}`}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="step-deck-nav-btn"
+              onClick={() => setActiveIdx((i) => (i + 1) % steps.length)}
+              aria-label="Next step"
+            >
+              ›
+            </button>
+          </div>
+          {current.summary && (
+            <div className="step-deck-summary" style={{ marginBottom: '8px' }}>{current.summary}</div>
+          )}
+          {current.schematic ? (
+            <VisualBlockRouter language="schematic" code={JSON.stringify(current.schematic)} paperMode={paperMode} />
+          ) : current.chart ? (
+            <VisualBlockRouter language="chart" code={JSON.stringify(current.chart)} paperMode={paperMode} />
+          ) : current.diagram ? (
+            <SmartDiagramRenderer rawJson={JSON.stringify(current.diagram)} paperMode={paperMode} />
+          ) : current.svg ? (
+            <div className="visual-diagram-container" dangerouslySetInnerHTML={{ __html: current.svg }} />
+          ) : (
+            <div style={{ color: paperMode ? '#334155' : '#cbd5e1', fontSize: '0.88rem', padding: '10px' }}>
+              {current.caption || 'No diagram data for this step.'}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function AiIllustrationBlock({ rawJson, paperMode }) {
