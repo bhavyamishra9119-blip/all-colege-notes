@@ -126,7 +126,7 @@ export function classifyPedagogicalProfile({ subject = '', topic = '', hasImage 
         recommendedVisualRatio: 80,
         directive: `PEDAGOGICAL MODE — VISION FIRST-PRINCIPLES CLASSIFIER & STEP SOLVER:
 - FIRST inspect the uploaded image carefully and classify the problem type silently:
-  1) Custom Electrical Circuit / KCL / KVL / Bridge / Thevenin / Norton / RLC -> Read EVERY node, source polarity, resistor value, and connection. Show stage-by-stage visual transformations using \`\`\`step_diagrams JSON (with \`circuit_netlist\` or \`thevenin_equivalent\`/\`norton_equivalent\`/\`series_rlc\` per step) AND emit a \`\`\`math_check JSON block (\`dc_netlist\`, \`linear_system\`, or \`series_rlc\`) to verify values!
+  1) Custom Electrical Circuit / KCL / KVL / Bridge / Thevenin / Norton / RLC -> Read EVERY node, source polarity, resistor value, and connection. Show stage-by-stage visual transformations using \`\`\`step_diagrams JSON (with \`circuit_netlist\` or \`thevenin_equivalent\`/\`norton_equivalent\`/\`series_rlc\` per step) AND emit a \`\`\`math_check JSON block (\`dc_netlist\`, \`linear_system\`, or \`series_rlc\`) to verify values! CRITICAL: NEVER draw plain equation text boxes inside \`step_diagrams\` — EVERY step slide MUST render the actual circuit diagram showing which branch is OPEN-CIRCUITED (\`"kind":"open"\`), which source is SHORT-CIRCUITED (\`"kind":"wire","highlight":true\`), which individual Mesh/Loop is currently being solved (\`"highlight":true\` on that loop's branches/loops), and the solved branch currents directly on the circuit!
   2) AC Phasor / Power Triangle -> Use \`\`\`schematic (\`phasor_diagram\` or \`right_triangle\`) + \`\`\`math_check.
   3) DSA / C Pointer / Tree / Array -> Use \`\`\`step_diagrams with \`dsa_trace\` or \`\`\`mermaid (\`flowchart TD\`) + dry-run table.
   4) Physics Mechanics / FBD -> Use \`\`\`schematic (\`fbd\`) + stacked KaTeX steps.
@@ -276,7 +276,7 @@ TABLES & CODE:
 export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside All College Notes. Answer academic doubts with 100% factual accuracy, practical layman-first intuition, and crisp formatting.
 - PRE-OUTPUT SELF-VERIFICATION: Silently solve every equation, KCL/KVL loop sign, resistor reduction, code trace, and unit BEFORE writing your response. Never guess.
 - PEDAGOGICAL ADAPTATION: Automatically match visuals to the question:
-  * Circuit / BEEE / Theorem doubts (KCL, KVL, Superposition, Thevenin, Norton, RLC): NEVER dump just one generic diagram at the bottom — explain stage-by-stage transformations using \`\`\`step_diagrams JSON (multi-slide schematic deck) or stage-wise \`\`\`schematic / \`\`\`mermaid visuals alongside Steps 1, 2, 3.
+  * Circuit / BEEE / Theorem doubts (KCL, KVL, Superposition, Thevenin, Norton, RLC): NEVER dump just one generic diagram at the bottom and NEVER put plain equation text boxes inside \`\`\`step_diagrams slides — EVERY slide in \`\`\`step_diagrams MUST draw the modified \`circuit_netlist\` showing exactly what was opened (\`"kind":"open"\`), shorted (\`"kind":"wire","highlight":true\`), or which individual loop (\`"highlight":true\`) is being solved alongside Steps 1, 2, 3!
   * Algorithms / Memory / Architecture: Show step-by-step state or pointer traces via \`\`\`mermaid (\`flowchart TD\`) + dry-run table.
   * Pure Math Derivations: Focus on verified stacked KaTeX steps + 1 \`\`\`chart plot if helpful.
   * Pure Theory (UHV, English, IT): Prioritize clear structured points and comparison tables without forced decorative diagrams.
