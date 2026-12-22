@@ -386,7 +386,8 @@ async function streamGeminiResponse({ model, systemPrompt, messages, apiKey, api
       maxOutputTokens: Math.min(8192, Math.max(1800, apiParams.max_tokens || 8192))
     };
     if (includeThinking && (endpointModel === 'gemini-2.5-flash' || endpointModel === 'gemini-2.5-pro')) {
-      genCfg.thinkingConfig = { thinkingBudget: 1024 };
+      const budget = Math.min(4096, Math.max(512, Number(apiParams.thinkingBudget) || 1024));
+      genCfg.thinkingConfig = { thinkingBudget: budget };
     }
     return isPersonalKey
       ? {
@@ -741,6 +742,12 @@ export async function generateWithBhavyaAI({
     apiParams = { temperature: 0.2, top_p: 0.9, max_tokens: 6144 };
   }
 
+  if (options.deepThink) {
+    apiParams = { ...apiParams, thinkingBudget: 4096 };
+  } else if (apiParams && !apiParams.thinkingBudget) {
+    apiParams = { ...apiParams, thinkingBudget: 1024 };
+  }
+
   const streamChunkHandler = onChunk
     ? (partialRaw) => {
         const cleaned = options.mode === 'fact-check'
@@ -782,7 +789,15 @@ export async function generateWithBhavyaAI({
     addAttempt({ type: 'openai', provider: 'openrouter', model: modelId.replace('openrouter::', ''), key: customKeys.openrouter });
   }
 
-  // If an image is attached, prioritize vision-capable models first
+  // If Deep Think is enabled, prioritize thinking-capable Gemini models first
+  if (options.deepThink && !hasImage && (modelId === 'auto' || modelId === 'gemini-2.5-flash')) {
+    if (customKeys.gemini) {
+      addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-pro', key: customKeys.gemini });
+    }
+    addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
+  }
+
+  // If an image is attached, prioritize vision-capable models first (and avoid blind text-only hallucination)
   if (hasImage) {
     addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
     addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
@@ -815,6 +830,11 @@ export async function generateWithBhavyaAI({
     const attempt = attempts[i];
     if (signal?.aborted) {
       throw new DOMException('Aborted', 'AbortError');
+    }
+    // Never send image-only questions blindly to text-only fallback models
+    const supportsVision = attempt.type === 'gemini' || attempt.provider === 'github';
+    if (hasImage && !supportsVision) {
+      continue;
     }
     try {
       const rawResult = attempt.type === 'gemini'
@@ -872,6 +892,10 @@ export async function generateWithBhavyaAI({
   if (bestPartialResult && bestPartialResult.content.trim().length >= 80) {
     onChunk?.(bestPartialResult.content);
     return bestPartialResult;
+  }
+
+  if (hasImage) {
+    throw lastError || new Error('Vision models are temporarily busy. Please retry in a moment or add a Gemini API key in Keys.');
   }
 
   // Final resilient fallback to CampusNotes serverless endpoint (includes KB + Pollinations)

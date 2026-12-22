@@ -81,6 +81,7 @@ Ask any academic doubt or ask me to generate **structured study notes**, **flowc
 export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthModal, prefill = null, onClearPrefill }) {
   const [studioTab, setStudioTab] = useState('builder'); // 'builder' | 'chat' | 'saved'
   const [selectedModel, setSelectedModel] = useState('auto');
+  const [deepThink, setDeepThink] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [providerKeys, setProviderKeys] = useState(() => getStoredProviderKeys());
   const [keysSavedToast, setKeysSavedToast] = useState(false);
@@ -433,6 +434,7 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
         options: {
           mode: 'custom-notes',
           autoAdaptive,
+          deepThink,
           noteStyle,
           depth,
           visualRatio,
@@ -569,6 +571,7 @@ export default function AINotesStudio({ currentUser, aiQuota = null, onOpenAuthM
         signal: controller.signal,
         options: {
           mode: 'qa',
+          deepThink,
           subject: chatSubject,
           unitContext: attachedContext
         },
@@ -731,6 +734,15 @@ ${el.innerHTML}
         </div>
 
         <div className="ai-studio-controls">
+          <button
+            type="button"
+            className={`ai-pill-btn ${deepThink ? 'active' : ''}`}
+            onClick={() => setDeepThink((v) => !v)}
+            title="Allocates a deeper Gemini thinking budget (4096 tokens) for tricky proofs, circuits & derivations"
+          >
+            <Sparkles size={14} /> {deepThink ? 'Deep Think ON' : 'Deep Think'}
+          </button>
+
           <select
             className="ai-select-control ai-model-select"
             value={selectedModel}

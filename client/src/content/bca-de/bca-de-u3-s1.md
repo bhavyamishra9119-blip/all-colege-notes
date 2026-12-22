@@ -90,6 +90,150 @@ For a **4:1 Multiplexer** with $I_0 = 1, I_1 = 0, I_2 = 1, I_3 = 0$, determine o
 Implement Boolean function $F(A, B, C) = \sum m(1, 3, 5, 6)$ (where $\sum m(\dots)$ denotes the OR/sum of listed minterms) using a single **4:1 Multiplexer** with select lines $S_1 = A, S_0 = B$ and data inputs in terms of $C$.
 
 **Step-by-Step Solution:**
+
+<step-diagrams title="3-Variable Function via 4:1 MUX" badge="4-STEP MUX DESIGN">
+  <step label="Pair by A, B" summary="Group the 8 minterms into 4 pairs by select lines (A, B) = 00, 01, 10, 11">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Step 1: Partition Minterms of F(A,B,C) = ∑m(1, 3, 5, 6) by (A, B)</text>
+      <rect x="44" y="38" width="492" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="44" y="38" width="492" height="32" rx="8" fill="#e2e8f0"/>
+      <text x="108" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">Row \ (A,B)</text>
+      <text x="208" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">I<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> (00)</tspan></text>
+      <text x="298" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">I<tspan dy="2" font-size="7.5">1</tspan><tspan dy="-2"> (01)</tspan></text>
+      <text x="388" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">I<tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2"> (10)</tspan></text>
+      <text x="480" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#7c3aed">I<tspan dy="2" font-size="7.5">3</tspan><tspan dy="-2"> (11)</tspan></text>
+      <line x1="164" y1="38" x2="164" y2="158" stroke="#cbd5e1"/>
+      <line x1="254" y1="38" x2="254" y2="158" stroke="#cbd5e1"/>
+      <line x1="344" y1="38" x2="344" y2="158" stroke="#cbd5e1"/>
+      <line x1="434" y1="38" x2="434" y2="158" stroke="#cbd5e1"/>
+      <line x1="44" y1="114" x2="536" y2="114" stroke="#cbd5e1"/>
+      <!-- Row C'=0 -->
+      <text x="108" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#c2410c">C&#x2032; (C = 0)</text>
+      <text x="208" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">m<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> (0)</tspan></text>
+      <text x="298" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">m<tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2"> (0)</tspan></text>
+      <text x="388" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">m<tspan dy="2" font-size="7.5">4</tspan><tspan dy="-2"> (0)</tspan></text>
+      <rect x="448" y="76" width="64" height="28" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="480" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">m<tspan dy="2" font-size="7.5">6</tspan><tspan dy="-2"> (1)</tspan></text>
+      <!-- Row C=1 -->
+      <text x="108" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">C (C = 1)</text>
+      <rect x="176" y="121" width="64" height="28" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="208" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">m<tspan dy="2" font-size="7.5">1</tspan><tspan dy="-2"> (1)</tspan></text>
+      <rect x="266" y="121" width="64" height="28" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="298" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">m<tspan dy="2" font-size="7.5">3</tspan><tspan dy="-2"> (1)</tspan></text>
+      <rect x="356" y="121" width="64" height="28" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="388" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">m<tspan dy="2" font-size="7.5">5</tspan><tspan dy="-2"> (1)</tspan></text>
+      <text x="480" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">m<tspan dy="2" font-size="7.5">7</tspan><tspan dy="-2"> (0)</tspan></text>
+      <text x="290" y="182" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#475569">Select lines S<tspan dy="2" font-size="7.5">1</tspan><tspan dy="-2">=A, S</tspan><tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2">=B pick one column; C determines the data pin value</tspan></text>
+    </svg>
+  </step>
+  <step label="Derive I0..I3" summary="Compare each (A, B) column against C: I0 = C, I1 = C, I2 = C, and I3 = C'">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Step 2: Read Each MUX Data Pin (I<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2">..I</tspan><tspan dy="2" font-size="7.5">3</tspan><tspan dy="-2">) in Terms of C</tspan></text>
+      <!-- 4 Column cards -->
+      <rect x="24" y="42" width="122" height="126" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="85" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e3a8a">I<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> (AB = 00)</tspan></text>
+      <text x="85" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">m<tspan dy="2" font-size="7">0</tspan><tspan dy="-2">=0 (C=0)</tspan></text>
+      <text x="85" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#15803d">m<tspan dy="2" font-size="7">1</tspan><tspan dy="-2">=1 (C=1)</tspan></text>
+      <rect x="48" y="128" width="74" height="26" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="85" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">I<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> = C</tspan></text>
+
+      <rect x="160" y="42" width="122" height="126" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="221" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e3a8a">I<tspan dy="2" font-size="7.5">1</tspan><tspan dy="-2"> (AB = 01)</tspan></text>
+      <text x="221" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">m<tspan dy="2" font-size="7">2</tspan><tspan dy="-2">=0 (C=0)</tspan></text>
+      <text x="221" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#15803d">m<tspan dy="2" font-size="7">3</tspan><tspan dy="-2">=1 (C=1)</tspan></text>
+      <rect x="184" y="128" width="74" height="26" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="221" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">I<tspan dy="2" font-size="7.5">1</tspan><tspan dy="-2"> = C</tspan></text>
+
+      <rect x="296" y="42" width="122" height="126" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="357" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e3a8a">I<tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2"> (AB = 10)</tspan></text>
+      <text x="357" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">m<tspan dy="2" font-size="7">4</tspan><tspan dy="-2">=0 (C=0)</tspan></text>
+      <text x="357" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#15803d">m<tspan dy="2" font-size="7">5</tspan><tspan dy="-2">=1 (C=1)</tspan></text>
+      <rect x="320" y="128" width="74" height="26" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="357" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">I<tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2"> = C</tspan></text>
+
+      <rect x="432" y="42" width="124" height="126" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="494" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#991b1b">I<tspan dy="2" font-size="7.5">3</tspan><tspan dy="-2"> (AB = 11)</tspan></text>
+      <text x="494" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#15803d">m<tspan dy="2" font-size="7">6</tspan><tspan dy="-2">=1 (C=0)</tspan></text>
+      <text x="494" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">m<tspan dy="2" font-size="7">7</tspan><tspan dy="-2">=0 (C=1)</tspan></text>
+      <rect x="457" y="128" width="74" height="26" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="494" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#b91c1c">I<tspan dy="2" font-size="7.5">3</tspan><tspan dy="-2"> = C&#x2032;</tspan></text>
+      <text x="290" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">Rule: Only 1=m(C=1) → C | Only 1=m(C=0) → C&#x2032; | Both 1 → 1 | Neither → 0</text>
+    </svg>
+  </step>
+  <step label="4:1 MUX Circuit" summary="Wire C directly to I0, I1, I2 and pass C through a NOT gate into I3; drive S1=A, S0=B">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Step 3: Complete 4:1 MUX Hardware Wiring</text>
+      <!-- Input C rail -->
+      <text x="58" y="60" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#2563eb">C</text>
+      <line x1="74" y1="56" x2="260" y2="56" stroke="#2563eb" stroke-width="2.2"/>
+      <circle cx="118" cy="56" r="3.5" fill="#2563eb"/>
+      <circle cx="118" cy="80" r="3.5" fill="#2563eb"/>
+      <circle cx="118" cy="104" r="3.5" fill="#2563eb"/>
+      <line x1="118" y1="56" x2="118" y2="128" stroke="#2563eb" stroke-width="2.2"/>
+      <line x1="118" y1="80" x2="260" y2="80" stroke="#2563eb" stroke-width="2.2"/>
+      <line x1="118" y1="104" x2="260" y2="104" stroke="#2563eb" stroke-width="2.2"/>
+      <line x1="118" y1="128" x2="162" y2="128" stroke="#2563eb" stroke-width="2.2"/>
+      <!-- NOT Gate for I3 -->
+      <polygon points="162,118 162,138 184,128" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <circle cx="188.5" cy="128" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+      <line x1="192.5" y1="128" x2="260" y2="128" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="226" y="121" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c">C&#x2032;</text>
+      <!-- 4:1 MUX Trapezoid -->
+      <polygon points="260,36 370,56 370,132 260,152" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+      <text x="275" y="60" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#1e3a8a">I<tspan dy="2" font-size="7">0</tspan></text>
+      <text x="275" y="84" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#1e3a8a">I<tspan dy="2" font-size="7">1</tspan></text>
+      <text x="275" y="108" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#1e3a8a">I<tspan dy="2" font-size="7">2</tspan></text>
+      <text x="275" y="132" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c">I<tspan dy="2" font-size="7">3</tspan></text>
+      <text x="322" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">4:1</text>
+      <text x="322" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1d4ed8">MUX</text>
+      <!-- Select lines -->
+      <line x1="296" y1="145" x2="296" y2="174" stroke="#7c3aed" stroke-width="2.2"/>
+      <line x1="334" y1="138" x2="334" y2="174" stroke="#7c3aed" stroke-width="2.2"/>
+      <text x="296" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#6d28d9">S<tspan dy="2" font-size="7.5">1</tspan><tspan dy="-2"> = A</tspan></text>
+      <text x="338" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#6d28d9">S<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> = B</tspan></text>
+      <!-- Output -->
+      <line x1="370" y1="94" x2="412" y2="94" stroke="#16a34a" stroke-width="2.4"/>
+      <rect x="412" y="72" width="144" height="44" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="484" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#14532d">Y = F(A, B, C)</text>
+      <text x="484" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#15803d">1 IC + 1 NOT Gate!</text>
+    </svg>
+  </step>
+  <step label="Verify AB=11" summary="Check A=1, B=1, C=0 (m6): (S1, S0)=11 routes I3 = C' = 1 to output Y">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Step 4: Live Signal Trace for Input (A=1, B=1, C=0) → Minterm m<tspan dy="2" font-size="7.5">6</tspan></text>
+      <text x="58" y="60" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#64748b">C=0</text>
+      <line x1="76" y1="56" x2="260" y2="56" stroke="#cbd5e1" stroke-width="1.8"/>
+      <line x1="118" y1="56" x2="118" y2="128" stroke="#16a34a" stroke-width="2.4"/>
+      <line x1="118" y1="80" x2="260" y2="80" stroke="#cbd5e1" stroke-width="1.8"/>
+      <line x1="118" y1="104" x2="260" y2="104" stroke="#cbd5e1" stroke-width="1.8"/>
+      <line x1="118" y1="128" x2="162" y2="128" stroke="#16a34a" stroke-width="2.4"/>
+      <polygon points="162,118 162,138 184,128" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.2"/>
+      <circle cx="188.5" cy="128" r="4" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+      <line x1="192.5" y1="128" x2="260" y2="128" stroke="#16a34a" stroke-width="2.8"/>
+      <text x="226" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#15803d">C&#x2032; = 1</text>
+      <polygon points="260,36 370,56 370,132 260,152" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+      <!-- Active internal path -->
+      <line x1="260" y1="128" x2="370" y2="94" stroke="#16a34a" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <text x="275" y="60" font-family="Inter, sans-serif" font-size="9" fill="#94a3b8">I<tspan dy="2" font-size="7">0</tspan></text>
+      <text x="275" y="84" font-family="Inter, sans-serif" font-size="9" fill="#94a3b8">I<tspan dy="2" font-size="7">1</tspan></text>
+      <text x="275" y="108" font-family="Inter, sans-serif" font-size="9" fill="#94a3b8">I<tspan dy="2" font-size="7">2</tspan></text>
+      <text x="275" y="132" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#15803d">I<tspan dy="2" font-size="7">3</tspan></text>
+      <line x1="296" y1="145" x2="296" y2="174" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="334" y1="138" x2="334" y2="174" stroke="#7c3aed" stroke-width="2.4"/>
+      <text x="292" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#6d28d9">S<tspan dy="2" font-size="7">1</tspan><tspan dy="-2">=1</tspan></text>
+      <text x="340" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#6d28d9">S<tspan dy="2" font-size="7">0</tspan><tspan dy="-2">=1</tspan></text>
+      <line x1="370" y1="94" x2="412" y2="94" stroke="#16a34a" stroke-width="2.8"/>
+      <rect x="412" y="70" width="144" height="48" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="484" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#14532d">Y = I<tspan dy="2" font-size="8">3</tspan><tspan dy="-2"> = 1 ✓</tspan></text>
+      <text x="484" y="109" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#15803d">Matches m<tspan dy="2" font-size="7">6</tspan><tspan dy="-2"> = 1!</tspan></text>
+    </svg>
+  </step>
+</step-diagrams>
+
 1. **Group Minterms by $(A, B)$:**
    - $(A, B) = 00 \to m_0(0), m_1(1)$: `0` when $C=0$, `1` when $C=1 \implies I_0 = \mathbf{C}$.
    - $(A, B) = 01 \to m_2(0), m_3(1)$: `0` when $C=0$, `1` when $C=1 \implies I_1 = \mathbf{C}$.

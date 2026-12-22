@@ -83,6 +83,148 @@ How many clock pulses are needed to completely **load AND retrieve** an **8-bit 
 A 4-bit SIPO Shift Register (`Q_A Q_B Q_C Q_D`, initially cleared `0000`) receives serial input **`1011`** **LSB** (Least Significant Bit)-first (`1`, then `1`, then `0`, then `1`) into $D_A$. Trace `Q_A Q_B Q_C Q_D` after each of the 4 clock pulses.
 
 **Step-by-Step Solution:**
+
+<step-diagrams title="4-Bit SIPO Shift Register Trace (1011)" badge="4-CLOCK TRACE">
+  <step label="Clock 1" summary="Initial 0000 → Clock 1 shifts LSB '1' into QA → register becomes 1 0 0 0">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Clock 1: Initial 0000 → LSB Bit '1' Shifts into Q<tspan dy="2" font-size="7.5">A</tspan></text>
+      <!-- Serial In -->
+      <rect x="16" y="64" width="52" height="28" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="42" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">In = 1</text>
+      <line x1="68" y1="78" x2="100" y2="78" stroke="#2563eb" stroke-width="2.4"/>
+      <polygon points="100,78 92,74 92,82" fill="#2563eb"/>
+      <!-- 4 D Flip-Flops -->
+      <rect x="102" y="54" width="84" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+      <text x="144" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1e3a8a">FF-A (Q<tspan dy="2" font-size="7">A</tspan><tspan dy="-2">)</tspan></text>
+      <text x="144" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">1</text>
+      <line x1="186" y1="78" x2="218" y2="78" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="220" y="54" width="84" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="262" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#64748b">FF-B (Q<tspan dy="2" font-size="7">B</tspan><tspan dy="-2">)</tspan></text>
+      <text x="262" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#94a3b8">0</text>
+      <line x1="304" y1="78" x2="336" y2="78" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="338" y="54" width="84" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="380" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#64748b">FF-C (Q<tspan dy="2" font-size="7">C</tspan><tspan dy="-2">)</tspan></text>
+      <text x="380" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#94a3b8">0</text>
+      <line x1="422" y1="78" x2="454" y2="78" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="456" y="54" width="84" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="498" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#64748b">FF-D (Q<tspan dy="2" font-size="7">D</tspan><tspan dy="-2">)</tspan></text>
+      <text x="498" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#94a3b8">0</text>
+      <!-- Shared CLK rail -->
+      <text x="42" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#475569">CLK ↑</text>
+      <line x1="68" y1="144" x2="498" y2="144" stroke="#475569" stroke-width="1.8"/>
+      <line x1="144" y1="144" x2="144" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="262" y1="144" x2="262" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="380" y1="144" x2="380" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="498" y1="144" x2="498" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <rect x="130" y="164" width="320" height="24" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="290" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">After Clock 1: Q<tspan dy="2" font-size="7.5">A</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">B</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">D</tspan><tspan dy="-2"> = 1 0 0 0 (Remaining: 1 0 1)</tspan></text>
+    </svg>
+  </step>
+  <step label="Clock 2" summary="Clock 2 shifts next '1' into QA and pushes previous bit to QB → 1 1 0 0">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Clock 2: New '1' Enters Q<tspan dy="2" font-size="7.5">A</tspan><tspan dy="-2"> ; Previous '1' Shifts Right → Q</tspan><tspan dy="2" font-size="7.5">B</tspan></text>
+      <rect x="16" y="64" width="52" height="28" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="42" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">In = 1</text>
+      <line x1="68" y1="78" x2="100" y2="78" stroke="#2563eb" stroke-width="2.4"/>
+      <polygon points="100,78 92,74 92,82" fill="#2563eb"/>
+      <rect x="102" y="54" width="84" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+      <text x="144" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1e3a8a">FF-A (Q<tspan dy="2" font-size="7">A</tspan><tspan dy="-2">)</tspan></text>
+      <text x="144" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">1</text>
+      <line x1="186" y1="78" x2="218" y2="78" stroke="#ea580c" stroke-width="2.4"/>
+      <polygon points="218,78 210,74 210,82" fill="#ea580c"/>
+      <rect x="220" y="54" width="84" height="68" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+      <text x="262" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#9a3412">FF-B (Q<tspan dy="2" font-size="7">B</tspan><tspan dy="-2">)</tspan></text>
+      <text x="262" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#c2410c">1</text>
+      <line x1="304" y1="78" x2="336" y2="78" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="338" y="54" width="84" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="380" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#64748b">FF-C (Q<tspan dy="2" font-size="7">C</tspan><tspan dy="-2">)</tspan></text>
+      <text x="380" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#94a3b8">0</text>
+      <line x1="422" y1="78" x2="454" y2="78" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="456" y="54" width="84" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="498" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#64748b">FF-D (Q<tspan dy="2" font-size="7">D</tspan><tspan dy="-2">)</tspan></text>
+      <text x="498" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#94a3b8">0</text>
+      <text x="42" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#475569">CLK ↑</text>
+      <line x1="68" y1="144" x2="498" y2="144" stroke="#475569" stroke-width="1.8"/>
+      <line x1="144" y1="144" x2="144" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="262" y1="144" x2="262" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="380" y1="144" x2="380" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="498" y1="144" x2="498" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <rect x="130" y="164" width="320" height="24" rx="6" fill="#fff7ed" stroke="#ea580c"/>
+      <text x="290" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#9a3412">After Clock 2: Q<tspan dy="2" font-size="7.5">A</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">B</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">D</tspan><tspan dy="-2"> = 1 1 0 0 (Remaining: 1 0)</tspan></text>
+    </svg>
+  </step>
+  <step label="Clock 3" summary="Clock 3 shifts '0' into QA and shifts existing bits right → 0 1 1 0">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Clock 3: Bit '0' Enters Q<tspan dy="2" font-size="7.5">A</tspan><tspan dy="-2"> ; Previous Bits Shift Right → 0 1 1 0</tspan></text>
+      <rect x="16" y="64" width="52" height="28" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="42" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#334155">In = 0</text>
+      <line x1="68" y1="78" x2="100" y2="78" stroke="#475569" stroke-width="2.4"/>
+      <polygon points="100,78 92,74 92,82" fill="#475569"/>
+      <rect x="102" y="54" width="84" height="68" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2.2"/>
+      <text x="144" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#334155">FF-A (Q<tspan dy="2" font-size="7">A</tspan><tspan dy="-2">)</tspan></text>
+      <text x="144" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#334155">0</text>
+      <line x1="186" y1="78" x2="218" y2="78" stroke="#2563eb" stroke-width="2.2"/>
+      <polygon points="218,78 210,74 210,82" fill="#2563eb"/>
+      <rect x="220" y="54" width="84" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="262" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1e3a8a">FF-B (Q<tspan dy="2" font-size="7">B</tspan><tspan dy="-2">)</tspan></text>
+      <text x="262" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">1</text>
+      <line x1="304" y1="78" x2="336" y2="78" stroke="#ea580c" stroke-width="2.2"/>
+      <polygon points="336,78 328,74 328,82" fill="#ea580c"/>
+      <rect x="338" y="54" width="84" height="68" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+      <text x="380" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#9a3412">FF-C (Q<tspan dy="2" font-size="7">C</tspan><tspan dy="-2">)</tspan></text>
+      <text x="380" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#c2410c">1</text>
+      <line x1="422" y1="78" x2="454" y2="78" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="456" y="54" width="84" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="498" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#64748b">FF-D (Q<tspan dy="2" font-size="7">D</tspan><tspan dy="-2">)</tspan></text>
+      <text x="498" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#94a3b8">0</text>
+      <text x="42" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#475569">CLK ↑</text>
+      <line x1="68" y1="144" x2="498" y2="144" stroke="#475569" stroke-width="1.8"/>
+      <line x1="144" y1="144" x2="144" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="262" y1="144" x2="262" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="380" y1="144" x2="380" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <line x1="498" y1="144" x2="498" y2="122" stroke="#475569" stroke-width="1.8"/>
+      <rect x="130" y="164" width="320" height="24" rx="6" fill="#faf5ff" stroke="#9333ea"/>
+      <text x="290" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#581c87">After Clock 3: Q<tspan dy="2" font-size="7.5">A</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">B</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2">Q</tspan><tspan dy="2" font-size="7.5">D</tspan><tspan dy="-2"> = 0 1 1 0 (Remaining MSB: 1)</tspan></text>
+    </svg>
+  </step>
+  <step label="Clock 4 (Done)" summary="Clock 4 shifts MSB '1' into QA → full word 1 0 1 1 ready on parallel pins QA..QD">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#14532d">Clock 4: MSB '1' Loaded → Parallel Output Q<tspan dy="2" font-size="7.5">A</tspan><tspan dy="-2">..Q</tspan><tspan dy="2" font-size="7.5">D</tspan><tspan dy="-2"> = 1 0 1 1 Ready!</tspan></text>
+      <rect x="16" y="64" width="52" height="28" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="42" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#15803d">In = 1</text>
+      <line x1="68" y1="78" x2="100" y2="78" stroke="#16a34a" stroke-width="2.4"/>
+      <polygon points="100,78 92,74 92,82" fill="#16a34a"/>
+      <!-- All 4 FFs active green -->
+      <rect x="102" y="54" width="84" height="68" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.4"/>
+      <text x="144" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#14532d">Q<tspan dy="2" font-size="7">A</tspan><tspan dy="-2"> (MSB)</tspan></text>
+      <text x="144" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#15803d">1</text>
+      <line x1="186" y1="78" x2="218" y2="78" stroke="#16a34a" stroke-width="2.2"/>
+      <rect x="220" y="54" width="84" height="68" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.4"/>
+      <text x="262" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#14532d">Q<tspan dy="2" font-size="7">B</tspan></text>
+      <text x="262" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#15803d">0</text>
+      <line x1="304" y1="78" x2="336" y2="78" stroke="#16a34a" stroke-width="2.2"/>
+      <rect x="338" y="54" width="84" height="68" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.4"/>
+      <text x="380" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#14532d">Q<tspan dy="2" font-size="7">C</tspan></text>
+      <text x="380" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#15803d">1</text>
+      <line x1="422" y1="78" x2="454" y2="78" stroke="#16a34a" stroke-width="2.2"/>
+      <rect x="456" y="54" width="84" height="68" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.4"/>
+      <text x="498" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#14532d">Q<tspan dy="2" font-size="7">D</tspan><tspan dy="-2"> (LSB)</tspan></text>
+      <text x="498" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#15803d">1</text>
+      <!-- Parallel tap arrows down -->
+      <line x1="144" y1="122" x2="144" y2="152" stroke="#16a34a" stroke-width="2.2"/>
+      <line x1="262" y1="122" x2="262" y2="152" stroke="#16a34a" stroke-width="2.2"/>
+      <line x1="380" y1="122" x2="380" y2="152" stroke="#16a34a" stroke-width="2.2"/>
+      <line x1="498" y1="122" x2="498" y2="152" stroke="#16a34a" stroke-width="2.2"/>
+      <rect x="112" y="156" width="416" height="28" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="320" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#14532d">Parallel Output Bus Readout: 1 0 1 1 (Total = 4 Clocks)</text>
+    </svg>
+  </step>
+</step-diagrams>
+
 - **Initial State:** `0 0 0 0`
 1. **Clock 1 (Input = `1`):** `Q_A` becomes `1`, old `Q_A..Q_C` shift right $\implies$ **`1 0 0 0`**.
 2. **Clock 2 (Input = `1`):** New `1` enters `Q_A`, previous `1` shifts to `Q_B` $\implies$ **`1 1 0 0`**.

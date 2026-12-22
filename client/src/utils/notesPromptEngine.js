@@ -116,21 +116,24 @@ export function normalizeDepthKey(depthKey = 'standard') {
 export function classifyPedagogicalProfile({ subject = '', topic = '', hasImage = false } = {}) {
   const s = `${subject} ${topic}`.toLowerCase();
 
-  if (
-    hasImage &&
-    /\b(circuit|kcl|kvl|thevenin|norton|superposition|ohm|resistor|mesh|nodal|rlc|impedance|phasor|ac|dc|diode|bjt|rectifier|beee)\b/.test(s)
-  ) {
-    return {
-      profile: 'circuit_transformation',
-      label: 'Circuit & Step-Diagram Mode',
-      recommendedStyle: 'diagram-heavy',
-      recommendedVisualRatio: 80,
-      directive: `PEDAGOGICAL MODE — CIRCUIT / STEP-BY-STEP VISUAL SOLVER (VISION + MULTI-STAGE):
-- Carefully read EVERY node, source polarity, resistor value, and connection from the uploaded image/question before calculating.
-- Show STEP-BY-STEP CIRCUIT TRANSFORMATIONS (never dump only a single final picture at the end!).
-- Whenever two or more stages exist (e.g., Original Circuit -> Source Deactivation / Case 1 -> Case 2 -> Equivalent), emit a \`\`\`step_diagrams JSON block (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Circuit","summary":"...","schematic":{...}},{"label":"Step 1","summary":"...","schematic":{...}}]}\`) OR stage-wise Mermaid/schematic visuals directly matched to Steps 1, 2, 3.
-- Internally double-check KCL/KVL loop signs, parallel combinations, and units before printing final values.`
-    };
+  if (hasImage) {
+    const isTheoryImg = /\b(uhv|human values|english|grammar|essay|ms office|word|excel|powerpoint|advantages|disadvantages)\b/.test(s);
+    if (!isTheoryImg) {
+      return {
+        profile: 'vision_adaptive_solver',
+        label: 'Vision + Step-Diagram Mode',
+        recommendedStyle: 'diagram-heavy',
+        recommendedVisualRatio: 80,
+        directive: `PEDAGOGICAL MODE — VISION FIRST-PRINCIPLES CLASSIFIER & STEP SOLVER:
+- FIRST inspect the uploaded image carefully and classify the problem type silently:
+  1) Custom Electrical Circuit / KCL / KVL / Bridge / Thevenin / Norton / RLC -> Read EVERY node, source polarity, resistor value, and connection. Show stage-by-stage visual transformations using \`\`\`step_diagrams JSON (with \`circuit_netlist\` or \`thevenin_equivalent\`/\`norton_equivalent\`/\`series_rlc\` per step) AND emit a \`\`\`math_check JSON block (\`dc_netlist\`, \`linear_system\`, or \`series_rlc\`) to verify values!
+  2) AC Phasor / Power Triangle -> Use \`\`\`schematic (\`phasor_diagram\` or \`right_triangle\`) + \`\`\`math_check.
+  3) DSA / C Pointer / Tree / Array -> Use \`\`\`step_diagrams with \`dsa_trace\` or \`\`\`mermaid (\`flowchart TD\`) + dry-run table.
+  4) Physics Mechanics / FBD -> Use \`\`\`schematic (\`fbd\`) + stacked KaTeX steps.
+  5) Pure Math / Matrix / Calculus -> Focus on verified stacked KaTeX steps + \`\`\`math_check (\`linear_system\` / \`determinant\`) + \`\`\`chart ONLY if a curve helps.
+- NEVER dump only one generic final diagram at the bottom when multiple transformation stages exist.`
+      };
+    }
   }
 
   if (/\b(beee|electrical|thevenin|norton|superposition|kcl|kvl|mesh|nodal|source transformation|maximum power|mptt|star[\s-]*delta|rlc|resonance|phasor|power triangle|transformer|dc motor|induction motor|rectifier|bjt|transistor|op-amp|logic gate|k-map|karnaugh|flip-flop)\b/.test(s)) {
@@ -245,13 +248,21 @@ NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accur
 }
 \`\`\`
 Supported presets: "sine", "cosine", "damped_sine", "exponential_growth", "exponential_decay", "step", or supply \`"series": [{ "name": "O(n log n)", "points": [[1,0],[2,2],[4,8]] }]\`.
-3. TRIANGLES, PHASORS & ELECTRICAL CIRCUITS -> Use \`\`\`schematic JSON:
+3. TRIANGLES, PHASORS, DSA TRACES, FBDs & ARBITRARY ELECTRICAL CIRCUITS -> Use \`\`\`schematic JSON:
 Supported \`"type"\` values:
+- \`"circuit_netlist"\` (USE THIS FOR ANY MULTI-MESH KVL/KCL, BRIDGE, OR CUSTOM CIRCUIT TOPOLOGY):
+  \`{"type":"circuit_netlist","title":"2-Mesh DC Circuit","nodes":[{"id":"0","x":0,"y":1,"ground":true},{"id":"A","x":0,"y":0,"label":"V_A"},{"id":"B","x":1,"y":0,"label":"V_B"},{"id":"B0","x":1,"y":1},{"id":"C","x":2,"y":0},{"id":"C0","x":2,"y":1}],"branches":[{"from":"0","to":"A","kind":"vsource","value":20,"label":"20V"},{"from":"A","to":"B","kind":"resistor","value":4,"label":"4 ohm"},{"from":"B","to":"B0","kind":"resistor","value":4,"label":"4 ohm"},{"from":"B","to":"C","kind":"wire"},{"from":"C0","to":"C","kind":"isource","value":3,"label":"3A"},{"from":"0","to":"B0","kind":"wire"},{"from":"B0","to":"C0","kind":"wire"}],"loops":[{"x":0.5,"y":0.5,"label":"I_1"}]}\`
+  Supported branch \`kind\`: \`"resistor"\`, \`"vsource"\`, \`"isource"\`, \`"inductor"\`, \`"capacitor"\`, \`"diode"\`, \`"switch"\`, \`"wire"\`, \`"open"\`.
+- \`"phasor_diagram"\`: \`{"type":"phasor_diagram","title":"Lagging Inductive Phasor","vectors":[{"label":"I (0 deg)","mag":1,"angleDeg":0},{"label":"V (36.9 deg)","mag":1.3,"angleDeg":36.9}],"footer":"V leads I by 36.9 deg"}\`
+- \`"dsa_trace"\`: \`{"type":"dsa_trace","structure":"array","title":"Binary Search Step 1","items":[{"value":10},{"value":24,"highlight":true},{"value":35},{"value":50}],"pointers":[{"index":1,"label":"mid"}]}\` (also supports \`"structure":"linked_list"\`).
+- \`"fbd"\`: \`{"type":"fbd","title":"Block on Incline","bodyLabel":"m","forces":[{"label":"N","angleDeg":90},{"label":"mg","angleDeg":-90},{"label":"f_k","angleDeg":180}]}\`
 - \`"right_triangle"\`: \`{"type":"right_triangle","title":"Impedance Triangle (R-L-C)","baseLabel":"Resistance R","heightLabel":"X = XL - XC","hypotenuseLabel":"Z = sqrt(R^2 + X^2)","angleLabel":"phi","footer":"cos phi = R / Z"}\`
 - \`"norton_equivalent"\`: \`{"type":"norton_equivalent","title":"Original Circuit vs. Norton Equivalent","sourceLabel":"IN","resistorLabel":"RN","loadLabel":"RL","footer":"IL = IN x RN / (RN + RL)"}\`
 - \`"thevenin_equivalent"\`: \`{"type":"thevenin_equivalent","title":"Original Circuit vs. Thevenin Equivalent","sourceLabel":"Vth","resistorLabel":"Rth","loadLabel":"RL","footer":"IL = Vth / (Rth + RL)"}\`
 - \`"series_rlc"\`: \`{"type":"series_rlc","title":"Series R-L-C AC Circuit","sourceLabel":"V(t)","rLabel":"R","lLabel":"L","cLabel":"C","footer":"Z = sqrt(R^2 + (XL - XC)^2)"}\`
-- \`"step_diagrams"\` (use inside \`\`\`step_diagrams JSON when solving multi-step circuits!): \`{"type":"step_diagrams","title":"Superposition Step-by-Step","steps":[{"label":"Circuit","summary":"Given sources","schematic":{"type":"thevenin_equivalent","title":"Original","sourceLabel":"20 V","resistorLabel":"4 ohm","loadLabel":"4 ohm","footer":"20 V + 3 A active"}},{"label":"Step 1","summary":"3 A Open-Circuited","schematic":{"type":"thevenin_equivalent","title":"Case 1","sourceLabel":"20 V","resistorLabel":"4 ohm","loadLabel":"4 ohm","footer":"IL1 = 2.5 A"}}]}\`
+- \`"step_diagrams"\` (use inside \`\`\`step_diagrams JSON when solving multi-step circuits or DSA traces alongside ### Step 1, ### Step 2 headings so slides auto-sync on scroll!): \`{"type":"step_diagrams","title":"Superposition Step-by-Step","steps":[{"label":"Circuit","summary":"Given sources","schematic":{"type":"circuit_netlist",...}},{"label":"Step 1","summary":"3 A Open-Circuited","schematic":{"type":"circuit_netlist",...}}]}\`
+4. DETERMINISTIC MATH / CIRCUIT VERIFICATION (optional for numericals & matrices) -> Use \`\`\`math_check JSON:
+Supported \`"mode"\`: \`"linear_system"\` (\`{"mode":"linear_system","A":[[6,-2],[-2,8]],"b":[12,0]}\`), \`"determinant"\`, \`"series_rlc"\` (\`{"mode":"series_rlc","r":10,"xl":20,"xc":10,"vRms":230}\`), or \`"dc_netlist"\` (\`{"mode":"dc_netlist","branches":[...]}\`).
 NEVER invent raw text cards for circuit illustrations; always prefer \`\`\`step_diagrams JSON, \`\`\`schematic JSON, or \`\`\`mermaid.
 
 TABLES & CODE:
@@ -271,7 +282,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
   * Pure Theory (UHV, English, IT): Prioritize clear structured points and comparison tables without forced decorative diagrams.
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, NEVER \`\\(...\\)\` or \`\\[...\\]\`. ALWAYS use stacked \`\\frac{num}{den}\` (NEVER single-line slash fractions like \`(w0 L)/R\` or \`Vth^2 / (4 Rth)\`) and braced subscripts (\`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$P_{\\max}$\`, \`$I_{sc}$\`, \`$V_{oc}$\`), escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`. NEVER wrap programming code/signatures/headers (\`malloc()\`, \`calloc(n, size)\`, \`*ptr\`, \`#include <stdio.h>\`) in \`$...$\`—use backticks (\`...\`) or code fences instead.
-- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels with ZERO LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`schematic (\`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\`). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
+- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels with ZERO LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`schematic (\`circuit_netlist\`, \`phasor_diagram\`, \`dsa_trace\`, \`fbd\`, \`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), \`\`\`math_check (\`linear_system\`, \`determinant\`, \`series_rlc\`, \`dc_netlist\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\` paired with \`### Step 1\`, \`### Step 2\` headings). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 

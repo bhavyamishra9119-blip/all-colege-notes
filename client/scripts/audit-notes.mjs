@@ -63,6 +63,22 @@ for (const mdFile of walk(contentRoot, '.md')) {
       }
     }
   }
+
+  // Validate <step-diagrams> blocks contain balanced <step> and <svg> elements
+  const fullMd = lines.join('\n');
+  for (const sdMatch of fullMd.matchAll(/<step-diagrams\b[^>]*>([\s\S]*?)<\/step-diagrams>/gi)) {
+    const steps = [...sdMatch[1].matchAll(/<step\b[^>]*>([\s\S]*?)<\/step>/gi)];
+    if (steps.length === 0) {
+      errors.push(`${rel} has empty <step-diagrams> without <step> children`);
+    }
+    for (const st of steps) {
+      const svgOpen = (st[1].match(/<svg\b/gi) || []).length;
+      const svgClose = (st[1].match(/<\/svg>/gi) || []).length;
+      if (svgOpen === 0 || svgOpen !== svgClose) {
+        errors.push(`${rel} has <step> with unbalanced or missing <svg> (${svgOpen}/${svgClose})`);
+      }
+    }
+  }
 }
 
 // 2. Audit HandwrittenDiagram.jsx & SmartDiagramRenderer.jsx for raw ^ or unsubscripted engineering vars inside SVG <text>

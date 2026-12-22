@@ -1,20 +1,33 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Code2, Copy, Check, Image as ImageIcon, LineChart, Compass } from 'lucide-react';
+import { Code2, Copy, Check, Image as ImageIcon, LineChart, Compass, CheckCircle2, AlertCircle } from 'lucide-react';
 import SmartDiagramRenderer, { CircuitSchematicSvg } from './SmartDiagramRenderer';
 import { getApiUrl } from '../utils/cloudSync';
+import { verifyStructuredMathSpec, fmtNum } from '../utils/mathCircuitVerifier';
 
 /**
- * Unified 4-Engine Visual Block Router for Markdown fences:
+ * Unified Visual Block Router for Markdown fences:
  * - ```chart        -> EngineeringChartBlock (Apache ECharts)
- * - ```schematic    -> SchematicBlock (deterministic geometry templates)
+ * - ```schematic    -> SchematicBlock (deterministic geometry/netlist templates)
+ * - ```step_diagrams-> StepDiagramsBlock (interactive multi-slide step deck)
+ * - ```math_check   -> MathVerifyBlock (deterministic JS solver verification)
  * - ```illustration -> AiIllustrationBlock (/api/generate-diagram-image + cache)
  */
-export function VisualBlockRouter({ language, code, paperMode = false }) {
+export function VisualBlockRouter({ language, code, paperMode = false, activeStepIndex = null, onStepChange = null }) {
   if (language === 'chart') {
     return <EngineeringChartBlock rawJson={code} paperMode={paperMode} />;
   }
   if (language === 'schematic' || language === 'step_diagrams') {
-    return <SchematicBlock rawJson={code} paperMode={paperMode} />;
+    return (
+      <SchematicBlock
+        rawJson={code}
+        paperMode={paperMode}
+        activeStepIndex={activeStepIndex}
+        onStepChange={onStepChange}
+      />
+    );
+  }
+  if (language === 'math_check') {
+    return <MathVerifyBlock rawJson={code} paperMode={paperMode} />;
   }
   if (language === 'illustration') {
     return <AiIllustrationBlock rawJson={code} paperMode={paperMode} />;
@@ -245,7 +258,66 @@ function EngineeringChartBlock({ rawJson, paperMode }) {
   );
 }
 
-function SchematicBlock({ rawJson, paperMode }) {
+function MathVerifyBlock({ rawJson, paperMode }) {
+  const [showSource, setShowSource] = useState(false);
+  const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
+  const verified = useMemo(() => (parsed.ok ? verifyStructuredMathSpec(parsed.spec) : null), [parsed]);
+
+  if (!parsed.ok || !parsed.spec) return null;
+
+  return (
+    <div className={`ai-diagram-card ${paperMode ? 'paper' : ''}`} style={{ borderColor: verified?.ok ? 'rgba(16, 185, 129, 0.48)' : 'rgba(245, 158, 11, 0.45)' }}>
+      <div className="ai-diagram-header">
+        <span className="ai-diagram-badge" style={{ color: verified?.ok ? (paperMode ? '#047857' : '#34d399') : '#fbbf24' }}>
+          {verified?.ok ? <CheckCircle2 size={13} /> : <AlertCircle size={13} />}
+          {parsed.spec.title || 'Deterministic Solver Verification'}
+        </span>
+        <div className="ai-diagram-actions">
+          <button type="button" onClick={() => setShowSource((s) => !s)}>
+            <Code2 size={13} /> {showSource ? 'Result' : 'Spec'}
+          </button>
+        </div>
+      </div>
+      {showSource ? (
+        <pre className="ai-diagram-source"><code>{rawJson}</code></pre>
+      ) : (
+        <div style={{ padding: '10px 14px', fontSize: '0.86rem', lineHeight: 1.55, color: paperMode ? '#0f172a' : '#e2e8f0' }}>
+          {verified?.ok ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center' }}>
+              {Array.isArray(verified.solution) && (
+                <span>
+                  <strong>Solved Vector:</strong>{' '}
+                  [{verified.solution.map((v, i) => `x${i + 1} = ${fmtNum(v)}`).join(', ')}]
+                </span>
+              )}
+              {verified.determinant !== undefined && (
+                <span><strong>det(A):</strong> {fmtNum(verified.determinant)}</span>
+              )}
+              {verified.Z !== undefined && (
+                <span>
+                  <strong>Z:</strong> {fmtNum(verified.Z)} Ω ∠ {fmtNum(verified.phiDeg, 2)}° · <strong>I:</strong> {fmtNum(verified.currentRms)} A · <strong>pf:</strong> {fmtNum(verified.powerFactor, 3)} ({verified.pfNature})
+                </span>
+              )}
+              {verified.nodeVoltages && (
+                <span>
+                  <strong>Node Voltages (ref {verified.refNode}):</strong>{' '}
+                  {Object.entries(verified.nodeVoltages)
+                    .filter(([k]) => k !== verified.refNode)
+                    .map(([k, v]) => `V(${k}) = ${fmtNum(v)} V`)
+                    .join(' | ')}
+                </span>
+              )}
+            </div>
+          ) : (
+            <span>{verified?.error || 'Unable to verify specification.'}</span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SchematicBlock({ rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
@@ -260,7 +332,15 @@ function SchematicBlock({ rawJson, paperMode }) {
   }
 
   if (spec.type === 'step_diagrams' && Array.isArray(spec.steps) && spec.steps.length > 0) {
-    return <StepDiagramsBlock spec={spec} rawJson={rawJson} paperMode={paperMode} />;
+    return (
+      <StepDiagramsBlock
+        spec={spec}
+        rawJson={rawJson}
+        paperMode={paperMode}
+        activeStepIndex={activeStepIndex}
+        onStepChange={onStepChange}
+      />
+    );
   }
 
   if (spec.type !== 'right_triangle') {
@@ -349,12 +429,20 @@ function detectCircuitTemplateFromText(text = '') {
   return null;
 }
 
-function StepDiagramsBlock({ spec, rawJson, paperMode }) {
-  const [activeIdx, setActiveIdx] = useState(0);
+function StepDiagramsBlock({ spec, rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
+  const [localIdx, setLocalIdx] = useState(0);
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const steps = Array.isArray(spec?.steps) ? spec.steps : [];
+  const controlled = typeof activeStepIndex === 'number' && activeStepIndex >= 0 && activeStepIndex < steps.length;
+  const activeIdx = controlled ? activeStepIndex : Math.min(localIdx, Math.max(0, steps.length - 1));
   const current = steps[activeIdx] || steps[0] || {};
+
+  const selectStep = (nextIdx) => {
+    const clamped = ((nextIdx % steps.length) + steps.length) % steps.length;
+    setLocalIdx(clamped);
+    onStepChange?.(clamped);
+  };
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(rawJson);
@@ -386,7 +474,7 @@ function StepDiagramsBlock({ spec, rawJson, paperMode }) {
             <button
               type="button"
               className="step-deck-nav-btn"
-              onClick={() => setActiveIdx((i) => (i - 1 + steps.length) % steps.length)}
+              onClick={() => selectStep(activeIdx - 1)}
               aria-label="Previous step"
             >
               ‹
@@ -397,7 +485,7 @@ function StepDiagramsBlock({ spec, rawJson, paperMode }) {
                   key={idx}
                   type="button"
                   className={`step-pill ${idx === activeIdx ? 'is-active' : ''}`}
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => selectStep(idx)}
                 >
                   {st.label || `Step ${idx + 1}`}
                 </button>
@@ -406,7 +494,7 @@ function StepDiagramsBlock({ spec, rawJson, paperMode }) {
             <button
               type="button"
               className="step-deck-nav-btn"
-              onClick={() => setActiveIdx((i) => (i + 1) % steps.length)}
+              onClick={() => selectStep(activeIdx + 1)}
               aria-label="Next step"
             >
               ›

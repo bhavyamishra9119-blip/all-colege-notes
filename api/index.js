@@ -122,7 +122,7 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
-    apkVersion: '2.2.25',
+    apkVersion: '2.2.26',
     apkDownloadUrl: 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk',
     storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
     adminAuthConfigured: isAdminConfigured(),
@@ -1151,9 +1151,10 @@ Your primary duty is to solve college engineering doubts immediately with 100% m
 
 const { matchAcademicKB, generateAnalyticalSolution } = require('./academicKnowledgeBase');
 
-async function callAcademicAI(subject, question, customApiKey = null) {
+async function callAcademicAI(subject, question, customApiKey = null, images = []) {
+  const hasImages = Array.isArray(images) && images.length > 0;
   // 1. TIER 1: CURRICULUM THEOREM KNOWLEDGE BASE (Instant, Peer-Reviewed Exam-Grade Solutions)
-  const kbMatch = matchAcademicKB(question, subject);
+  const kbMatch = !hasImages ? matchAcademicKB(question, subject) : null;
   if (kbMatch) {
     return {
       content: kbMatch.content,
@@ -1168,16 +1169,17 @@ async function callAcademicAI(subject, question, customApiKey = null) {
   if (activeGeminiKey) {
     try {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 12000);
+      const timeout = setTimeout(() => controller.abort(), 14000);
 
       const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${activeGeminiKey}`;
+      const promptText = `${ACADEMIC_TUTOR_SYSTEM_PROMPT}\n\n[STUDENT QUESTION DETAILS]\nSubject: ${subject}\nQuestion: ${question}\n\nPlease provide an exam-grade solution following the mandatory 4-part format (Core Concept, Visual Diagram, Step-by-Step Solution with KaTeX, and Exam Tip).`;
       const response = await fetch(geminiEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{
             role: 'user',
-            parts: [{ text: `${ACADEMIC_TUTOR_SYSTEM_PROMPT}\n\n[STUDENT QUESTION DETAILS]\nSubject: ${subject}\nQuestion: ${question}\n\nPlease provide an exam-grade solution following the mandatory 4-part format (Core Concept, Visual Diagram, Step-by-Step Solution with KaTeX, and Exam Tip).` }]
+            parts: buildGeminiMessageParts({ content: promptText, images })
           }],
           generationConfig: {
             temperature: 0.1,
@@ -1311,12 +1313,15 @@ router.post('/solve-doubt', postRateLimiter, async (req, res) => {
   }
 
   try {
+    const rawImages = Array.isArray(req.body.images)
+      ? req.body.images.filter((img) => img && typeof img.data === 'string' && typeof img.mimeType === 'string' && img.mimeType.startsWith('image/')).slice(0, 2)
+      : [];
     const apiKey = req.body.apiKey ? String(req.body.apiKey).trim() : (req.headers['x-custom-api-key'] || req.headers['x-api-key'] || null);
     const gate = await checkAiQuotaGate(req, apiKey, 'solve-doubt');
     if (!gate.ok) {
       return res.status(gate.status).json({ error: gate.error, code: gate.code, quota: gate.quota });
     }
-    const aiResult = await callAcademicAI(subject || 'General Engineering', question, apiKey);
+    const aiResult = await callAcademicAI(subject || 'General Engineering', question, apiKey, rawImages);
     await gate.consume();
     const newDoubt = {
       id: 'f' + (doubts.length + 1),
@@ -1643,7 +1648,8 @@ router.post('/ai/stream', postRateLimiter, async (req, res) => {
         maxOutputTokens: Math.min(8192, Math.max(1800, Number(apiParams.max_tokens || 8192)))
       };
       if (apiParams.enableThinking !== false && (resolvedGeminiModel === 'gemini-2.5-flash' || resolvedGeminiModel === 'gemini-2.5-pro')) {
-        geminiGenCfg.thinkingConfig = { thinkingBudget: 1024 };
+        const budget = Math.min(4096, Math.max(512, Number(apiParams.thinkingBudget) || 1024));
+        geminiGenCfg.thinkingConfig = { thinkingBudget: budget };
       }
       upstreamPayload = {
         systemInstruction: { parts: [{ text: systemPrompt }] },

@@ -507,8 +507,8 @@ function renderMarkdownChunkHtml(mdText = '', paperMode = false) {
 function splitRichSegments(content = '', isStreaming = false) {
   if (!content) return [];
   const segments = [];
-  // Match completed visual code blocks (mermaid, diagram, chart, schematic, illustration, svg) or legacy raw <svg>
-  const regex = /```(mermaid|diagram|chart|schematic|step_diagrams|illustration|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
+  // Match completed visual code blocks (mermaid, diagram, chart, schematic, step_diagrams, math_check, illustration, svg) or legacy raw <svg>
+  const regex = /```(mermaid|diagram|chart|schematic|step_diagrams|math_check|illustration|svg)\s*\n([\s\S]*?)```|(<svg\b[\s\S]*?<\/svg>)/gi;
   let lastIndex = 0;
   let match;
 
@@ -528,8 +528,8 @@ function splitRichSegments(content = '', isStreaming = false) {
   if (lastIndex < content.length) {
     const tail = content.slice(lastIndex);
     // If streaming and an unclosed visual fence is at the end, show live placeholder
-    if (isStreaming && /```(mermaid|diagram|chart|schematic|step_diagrams|illustration|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
-      const idx = tail.search(/```(mermaid|diagram|chart|schematic|step_diagrams|illustration|svg)\b/i);
+    if (isStreaming && /```(mermaid|diagram|chart|schematic|step_diagrams|math_check|illustration|svg)\b/i.test(tail) && !tail.trim().endsWith('```')) {
+      const idx = tail.search(/```(mermaid|diagram|chart|schematic|step_diagrams|math_check|illustration|svg)\b/i);
       if (idx > 0) {
         segments.push({ type: 'markdown', content: tail.slice(0, idx) });
       }
@@ -542,6 +542,137 @@ function splitRichSegments(content = '', isStreaming = false) {
   return segments;
 }
 
+function isStepDiagramsSegment(seg) {
+  if (!seg) return false;
+  if (seg.type === 'step_diagrams') return true;
+  if (seg.type === 'schematic') {
+    try {
+      const obj = JSON.parse(seg.content);
+      return obj?.type === 'step_diagrams' && Array.isArray(obj.steps) && obj.steps.length > 0;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+function renderStandardSegment(seg, idx, paperMode) {
+  if (seg.type === 'mermaid') {
+    return <MermaidDiagramBlock key={`mmd-${idx}`} code={seg.content} paperMode={paperMode} />;
+  }
+  if (seg.type === 'diagram') {
+    return <SmartDiagramRenderer key={`diag-${idx}`} rawJson={seg.content} paperMode={paperMode} />;
+  }
+  if (seg.type === 'chart' || seg.type === 'schematic' || seg.type === 'step_diagrams' || seg.type === 'math_check' || seg.type === 'illustration') {
+    return <VisualBlockRouter key={`vis-${idx}`} language={seg.type} code={seg.content} paperMode={paperMode} />;
+  }
+  if (seg.type === 'svg') {
+    return <SvgDiagramBlock key={`svg-${idx}`} rawSvg={seg.content} paperMode={paperMode} />;
+  }
+  if (seg.type === 'diagram-pending') {
+    return (
+      <div key={`pend-${idx}`} className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
+        <div className="ai-diagram-header">
+          <span className="ai-diagram-badge">
+            <GitBranch size={13} /> Generating Visual Diagram...
+          </span>
+        </div>
+        <div className="ai-diagram-loading">Building flowchart & nodes from Bhavya's AI Assistant...</div>
+      </div>
+    );
+  }
+  const html = renderMarkdownChunkHtml(seg.content, paperMode);
+  if (!html.trim()) return null;
+  return (
+    <div
+      key={`md-${idx}`}
+      className="ai-md-block"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
+
+function AiStepSyncSplit({ stepSeg, proseSegments, paperMode }) {
+  const proseRef = useRef(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const manualLockRef = useRef(false);
+  const lockTimerRef = useRef(null);
+
+  const slideCount = useMemo(() => {
+    try {
+      const obj = JSON.parse(stepSeg.content);
+      return Array.isArray(obj?.steps) ? obj.steps.length : 0;
+    } catch {
+      return 0;
+    }
+  }, [stepSeg.content]);
+
+  useEffect(() => {
+    const proseEl = proseRef.current;
+    if (!proseEl || slideCount <= 1 || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const allHeadings = Array.from(proseEl.querySelectorAll('.ai-md-h3, .ai-md-h4'));
+    const stepTargets = allHeadings.filter((el) => /step\s*\d|stage\s*\d|case\s*\d|^\s*\d+[.)]/i.test(el.textContent || ''));
+    const targets = stepTargets.length > 0 ? stepTargets : allHeadings;
+    if (targets.length === 0) return undefined;
+
+    const hasIntro = slideCount > targets.length;
+    const introEl = proseEl.querySelector('.ai-md-block p, .ai-md-h2, .ai-md-h3');
+
+    const scrollRoot = proseEl.closest('.ai-chat-feed') || null;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (manualLockRef.current) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (hasIntro && entry.target === introEl && !targets.includes(introEl)) {
+            setActiveIdx(0);
+            continue;
+          }
+          const idx = targets.indexOf(entry.target);
+          if (idx !== -1) {
+            const nextSlide = hasIntro ? Math.min(idx + 1, slideCount - 1) : Math.min(idx, slideCount - 1);
+            setActiveIdx(nextSlide);
+          }
+        }
+      },
+      { root: scrollRoot, rootMargin: '-18% 0px -55% 0px', threshold: 0.1 }
+    );
+
+    if (hasIntro && introEl && !targets.includes(introEl)) obs.observe(introEl);
+    targets.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [proseSegments, slideCount]);
+
+  const handleManualStep = (nextIdx) => {
+    manualLockRef.current = true;
+    clearTimeout(lockTimerRef.current);
+    lockTimerRef.current = setTimeout(() => {
+      manualLockRef.current = false;
+    }, 3500);
+    setActiveIdx(nextIdx);
+  };
+
+  useEffect(() => () => clearTimeout(lockTimerRef.current), []);
+
+  return (
+    <div className="step-sync-split ai-chat-step-split">
+      <div ref={proseRef} className="step-sync-prose">
+        {proseSegments.map(({ seg, idx }) => renderStandardSegment(seg, idx, paperMode))}
+      </div>
+      <div className="step-sync-deck-col is-pinned">
+        <VisualBlockRouter
+          language={stepSeg.type}
+          code={stepSeg.content}
+          paperMode={paperMode}
+          activeStepIndex={activeIdx}
+          onStepChange={handleManualStep}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function RichNotesRenderer({ content = '', paperMode = false, isStreaming = false }) {
   const rootRef = useRef(null);
   const segments = useMemo(() => splitRichSegments(content, isStreaming), [content, isStreaming]);
@@ -551,43 +682,25 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
     return () => cancelAnimationFrame(rafId);
   }, [segments]);
 
+  const firstStepIdx = useMemo(() => segments.findIndex((s) => isStepDiagramsSegment(s)), [segments]);
+  const hasProseForSplit = useMemo(
+    () => firstStepIdx !== -1 && segments.some((s, i) => i !== firstStepIdx && s.type === 'markdown' && s.content.trim().length > 40),
+    [segments, firstStepIdx]
+  );
+
   return (
     <div ref={rootRef} className={`rich-notes-renderer note-content ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
-      {segments.map((seg, idx) => {
-        if (seg.type === 'mermaid') {
-          return <MermaidDiagramBlock key={`mmd-${idx}`} code={seg.content} paperMode={paperMode} />;
-        }
-        if (seg.type === 'diagram') {
-          return <SmartDiagramRenderer key={`diag-${idx}`} rawJson={seg.content} paperMode={paperMode} />;
-        }
-        if (seg.type === 'chart' || seg.type === 'schematic' || seg.type === 'step_diagrams' || seg.type === 'illustration') {
-          return <VisualBlockRouter key={`vis-${idx}`} language={seg.type} code={seg.content} paperMode={paperMode} />;
-        }
-        if (seg.type === 'svg') {
-          return <SvgDiagramBlock key={`svg-${idx}`} rawSvg={seg.content} paperMode={paperMode} />;
-        }
-        if (seg.type === 'diagram-pending') {
-          return (
-            <div key={`pend-${idx}`} className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
-              <div className="ai-diagram-header">
-                <span className="ai-diagram-badge">
-                  <GitBranch size={13} /> Generating Visual Diagram...
-                </span>
-              </div>
-              <div className="ai-diagram-loading">Building flowchart & nodes from Bhavya's AI Assistant...</div>
-            </div>
-          );
-        }
-        const html = renderMarkdownChunkHtml(seg.content, paperMode);
-        if (!html.trim()) return null;
-        return (
-          <div
-            key={`md-${idx}`}
-            className="ai-md-block"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        );
-      })}
+      {hasProseForSplit ? (
+        <AiStepSyncSplit
+          stepSeg={segments[firstStepIdx]}
+          proseSegments={segments
+            .map((seg, idx) => ({ seg, idx }))
+            .filter(({ idx }) => idx !== firstStepIdx)}
+          paperMode={paperMode}
+        />
+      ) : (
+        segments.map((seg, idx) => renderStandardSegment(seg, idx, paperMode))
+      )}
     </div>
   );
 }

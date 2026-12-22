@@ -113,34 +113,8 @@
     "title": "aiml-u2-s1",
     "subtitle": "BCSE-011 • Fundamentals of AI & ML (Unit 2)",
     "badge": "BCSE-011 U2",
-    "weightage": "3 Topics",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s1 PART I: SEARCHING ALGORITHMS PART II: KNOWLEDGE REPRESENTATION PART I: SEARCHING ALGORITHMS IN ARTIFICIAL INTELLIGENCE"
-  },
-  {
-    "id": "h2-aiml-u2-s1-part-i-searching-algorithms",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 2,
-    "sectionId": "aiml-u2-s1",
-    "title": "PART I: SEARCHING ALGORITHMS",
-    "subtitle": "BCSE-011 • Unit 2 — aiml-u2-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 2",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s1 PART I: SEARCHING ALGORITHMS"
-  },
-  {
-    "id": "h2-aiml-u2-s1-part-ii-knowledge-representation",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 2,
-    "sectionId": "aiml-u2-s1",
-    "title": "PART II: KNOWLEDGE REPRESENTATION",
-    "subtitle": "BCSE-011 • Unit 2 — aiml-u2-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 2",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s1 PART II: KNOWLEDGE REPRESENTATION"
+    "weightage": "1 Topics",
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s1 PART I: SEARCHING ALGORITHMS IN ARTIFICIAL INTELLIGENCE"
   },
   {
     "id": "h2-aiml-u2-s1-part-i-searching-algorithms-in-a",
@@ -179,7 +153,7 @@
     "subtitle": "BCSE-011 • Fundamentals of AI & ML (Unit 2)",
     "badge": "BCSE-011 U2",
     "weightage": "1 Topics",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s3 PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL,"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s3 PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL, NETWORK & STRUCTURED)"
   },
   {
     "id": "h2-aiml-u2-s3-part-ii-knowledge-representation",
@@ -188,11 +162,11 @@
     "subjectId": "sub-aiml",
     "unitNum": 2,
     "sectionId": "aiml-u2-s3",
-    "title": "PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL,",
+    "title": "PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL, NETWORK & STRUCTURED)",
     "subtitle": "BCSE-011 • Unit 2 — aiml-u2-s3",
     "badge": "BCSE-011 TOPIC",
     "weightage": "Unit 2",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s3 PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL,"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u2-s3 PART II: KNOWLEDGE REPRESENTATION (LOGICAL, PROCEDURAL, NETWORK & STRUCTURED)"
   },
   {
     "id": "sec-aiml-u2-s4",
@@ -230,47 +204,8 @@
     "title": "aiml-u3-s1",
     "subtitle": "BCSE-011 • Fundamentals of AI & ML (Unit 3)",
     "badge": "BCSE-011 U3",
-    "weightage": "4 Topics",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s1 PART I: Foundations PART II: Scope & Types PART III: Knowledge Engg. PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT &"
-  },
-  {
-    "id": "h2-aiml-u3-s1-part-i-foundations",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 3,
-    "sectionId": "aiml-u3-s1",
-    "title": "PART I: Foundations",
-    "subtitle": "BCSE-011 • Unit 3 — aiml-u3-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s1 PART I: Foundations"
-  },
-  {
-    "id": "h2-aiml-u3-s1-part-ii-scope-types",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 3,
-    "sectionId": "aiml-u3-s1",
-    "title": "PART II: Scope & Types",
-    "subtitle": "BCSE-011 • Unit 3 — aiml-u3-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s1 PART II: Scope & Types"
-  },
-  {
-    "id": "h2-aiml-u3-s1-part-iii-knowledge-engg-",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 3,
-    "sectionId": "aiml-u3-s1",
-    "title": "PART III: Knowledge Engg.",
-    "subtitle": "BCSE-011 • Unit 3 — aiml-u3-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s1 PART III: Knowledge Engg."
+    "weightage": "1 Topics",
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s1 PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT & ARCHITECTURE"
   },
   {
     "id": "h2-aiml-u3-s1-part-i-introduction-concepts-str",
@@ -279,11 +214,11 @@
     "subjectId": "sub-aiml",
     "unitNum": 3,
     "sectionId": "aiml-u3-s1",
-    "title": "PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT &",
+    "title": "PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT & ARCHITECTURE",
     "subtitle": "BCSE-011 • Unit 3 — aiml-u3-s1",
     "badge": "BCSE-011 TOPIC",
     "weightage": "Unit 3",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s1 PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT &"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s1 PART I: INTRODUCTION, CONCEPTS, STRUCTURE, HUMAN ELEMENT & ARCHITECTURE"
   },
   {
     "id": "sec-aiml-u3-s2",
@@ -296,7 +231,7 @@
     "subtitle": "BCSE-011 • Fundamentals of AI & ML (Unit 3)",
     "badge": "BCSE-011 U3",
     "weightage": "1 Topics",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s2 PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s2 PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT SYSTEMS"
   },
   {
     "id": "h2-aiml-u3-s2-part-ii-problem-areas-success-fa",
@@ -305,11 +240,11 @@
     "subjectId": "sub-aiml",
     "unitNum": 3,
     "sectionId": "aiml-u3-s2",
-    "title": "PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT",
+    "title": "PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT SYSTEMS",
     "subtitle": "BCSE-011 • Unit 3 — aiml-u3-s2",
     "badge": "BCSE-011 TOPIC",
     "weightage": "Unit 3",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s2 PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u3-s2 PART II: PROBLEM AREAS, SUCCESS FACTORS & TYPES OF EXPERT SYSTEMS"
   },
   {
     "id": "sec-aiml-u3-s3",
@@ -360,47 +295,8 @@
     "title": "aiml-u4-s1",
     "subtitle": "BCSE-011 • Fundamentals of AI & ML (Unit 4)",
     "badge": "BCSE-011 U4",
-    "weightage": "4 Topics",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s1 PART I: Core ML & Lifecycle PART II: Supervised ML PART III: Unsupervised ML PART I: OVERVIEW, CATEGORIES, APPLICATIONS & ML LIFECYCLE"
-  },
-  {
-    "id": "h2-aiml-u4-s1-part-i-core-ml-lifecycle",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 4,
-    "sectionId": "aiml-u4-s1",
-    "title": "PART I: Core ML & Lifecycle",
-    "subtitle": "BCSE-011 • Unit 4 — aiml-u4-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 4",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s1 PART I: Core ML & Lifecycle"
-  },
-  {
-    "id": "h2-aiml-u4-s1-part-ii-supervised-ml",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 4,
-    "sectionId": "aiml-u4-s1",
-    "title": "PART II: Supervised ML",
-    "subtitle": "BCSE-011 • Unit 4 — aiml-u4-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 4",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s1 PART II: Supervised ML"
-  },
-  {
-    "id": "h2-aiml-u4-s1-part-iii-unsupervised-ml",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-aiml",
-    "unitNum": 4,
-    "sectionId": "aiml-u4-s1",
-    "title": "PART III: Unsupervised ML",
-    "subtitle": "BCSE-011 • Unit 4 — aiml-u4-s1",
-    "badge": "BCSE-011 TOPIC",
-    "weightage": "Unit 4",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s1 PART III: Unsupervised ML"
+    "weightage": "1 Topics",
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s1 PART I: OVERVIEW, CATEGORIES, APPLICATIONS & ML LIFECYCLE"
   },
   {
     "id": "h2-aiml-u4-s1-part-i-overview-categories-appli",
@@ -426,7 +322,7 @@
     "subtitle": "BCSE-011 • Fundamentals of AI & ML (Unit 4)",
     "badge": "BCSE-011 U4",
     "weightage": "1 Topics",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s2 PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION &"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s2 PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION & REGRESSION)"
   },
   {
     "id": "h2-aiml-u4-s2-part-ii-supervised-machine-learn",
@@ -435,11 +331,11 @@
     "subjectId": "sub-aiml",
     "unitNum": 4,
     "sectionId": "aiml-u4-s2",
-    "title": "PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION &",
+    "title": "PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION & REGRESSION)",
     "subtitle": "BCSE-011 • Unit 4 — aiml-u4-s2",
     "badge": "BCSE-011 TOPIC",
     "weightage": "Unit 4",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s2 PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION &"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s2 PART II: SUPERVISED MACHINE LEARNING (CLASSIFICATION & REGRESSION)"
   },
   {
     "id": "sec-aiml-u4-s3",
@@ -465,7 +361,7 @@
     "subtitle": "BCSE-011 • Fundamentals of AI & ML (Unit 4)",
     "badge": "BCSE-011 U4",
     "weightage": "1 Topics",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s4 PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING &"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s4 PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING & ASSOCIATION)"
   },
   {
     "id": "h2-aiml-u4-s4-part-iii-unsupervised-machine-le",
@@ -474,11 +370,11 @@
     "subjectId": "sub-aiml",
     "unitNum": 4,
     "sectionId": "aiml-u4-s4",
-    "title": "PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING &",
+    "title": "PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING & ASSOCIATION)",
     "subtitle": "BCSE-011 • Unit 4 — aiml-u4-s4",
     "badge": "BCSE-011 TOPIC",
     "weightage": "Unit 4",
-    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s4 PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING &"
+    "keywords": "Fundamentals of AI & ML BCSE-011 aiml-u4-s4 PART III: UNSUPERVISED MACHINE LEARNING (CLUSTERING & ASSOCIATION)"
   },
   {
     "id": "sec-aiml-u4-solved-exam",
@@ -919,47 +815,8 @@
     "title": "c-u3-s1",
     "subtitle": "BCSE-008 • Computational & Problem Solving in C (Unit 3)",
     "badge": "BCSE-008 U3",
-    "weightage": "4 Topics",
-    "keywords": "Computational & Problem Solving in C BCSE-008 c-u3-s1 PART I: Arrays & Strings PART II: Functions PART III: Modularity PART I: ARRAYS, SEARCHING & SORTING, STRINGS AND STORAGE"
-  },
-  {
-    "id": "h2-c-u3-s1-part-i-arrays-strings",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-c1",
-    "unitNum": 3,
-    "sectionId": "c-u3-s1",
-    "title": "PART I: Arrays & Strings",
-    "subtitle": "BCSE-008 • Unit 3 — c-u3-s1",
-    "badge": "BCSE-008 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Computational & Problem Solving in C BCSE-008 c-u3-s1 PART I: Arrays & Strings"
-  },
-  {
-    "id": "h2-c-u3-s1-part-ii-functions",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-c1",
-    "unitNum": 3,
-    "sectionId": "c-u3-s1",
-    "title": "PART II: Functions",
-    "subtitle": "BCSE-008 • Unit 3 — c-u3-s1",
-    "badge": "BCSE-008 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Computational & Problem Solving in C BCSE-008 c-u3-s1 PART II: Functions"
-  },
-  {
-    "id": "h2-c-u3-s1-part-iii-modularity",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-c1",
-    "unitNum": 3,
-    "sectionId": "c-u3-s1",
-    "title": "PART III: Modularity",
-    "subtitle": "BCSE-008 • Unit 3 — c-u3-s1",
-    "badge": "BCSE-008 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Computational & Problem Solving in C BCSE-008 c-u3-s1 PART III: Modularity"
+    "weightage": "1 Topics",
+    "keywords": "Computational & Problem Solving in C BCSE-008 c-u3-s1 PART I: ARRAYS, SEARCHING & SORTING, STRINGS AND STORAGE"
   },
   {
     "id": "h2-c-u3-s1-part-i-arrays-searching-sorting-",
@@ -1218,47 +1075,8 @@
     "title": "web-u2-s1",
     "subtitle": "BCSE-012 • Fundamentals of Web Technologies (Unit 2)",
     "badge": "BCSE-012 U2",
-    "weightage": "4 Topics",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u2-s1 PART I: Web Foundations PART II: Core Markup PART III: Visual & Frames PART I: WEBSITE DEVELOPMENT, PUBLISHING, HOSTING & CORE"
-  },
-  {
-    "id": "h2-web-u2-s1-part-i-web-foundations",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-webtech",
-    "unitNum": 2,
-    "sectionId": "web-u2-s1",
-    "title": "PART I: Web Foundations",
-    "subtitle": "BCSE-012 • Unit 2 — web-u2-s1",
-    "badge": "BCSE-012 TOPIC",
-    "weightage": "Unit 2",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u2-s1 PART I: Web Foundations"
-  },
-  {
-    "id": "h2-web-u2-s1-part-ii-core-markup",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-webtech",
-    "unitNum": 2,
-    "sectionId": "web-u2-s1",
-    "title": "PART II: Core Markup",
-    "subtitle": "BCSE-012 • Unit 2 — web-u2-s1",
-    "badge": "BCSE-012 TOPIC",
-    "weightage": "Unit 2",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u2-s1 PART II: Core Markup"
-  },
-  {
-    "id": "h2-web-u2-s1-part-iii-visual-frames",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-webtech",
-    "unitNum": 2,
-    "sectionId": "web-u2-s1",
-    "title": "PART III: Visual & Frames",
-    "subtitle": "BCSE-012 • Unit 2 — web-u2-s1",
-    "badge": "BCSE-012 TOPIC",
-    "weightage": "Unit 2",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u2-s1 PART III: Visual & Frames"
+    "weightage": "1 Topics",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u2-s1 PART I: WEBSITE DEVELOPMENT, PUBLISHING, HOSTING & CORE"
   },
   {
     "id": "h2-web-u2-s1-part-i-website-development-publi",
@@ -1361,47 +1179,8 @@
     "title": "web-u3-s1",
     "subtitle": "BCSE-012 • Fundamentals of Web Technologies (Unit 3)",
     "badge": "BCSE-012 U3",
-    "weightage": "4 Topics",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u3-s1 PART I: Core & Semantics PART II: Media & Graphics PART III: Data & Apps PART I: INTRODUCTION, HTML4 LIMITATIONS, SEMANTIC LAYOUT &"
-  },
-  {
-    "id": "h2-web-u3-s1-part-i-core-semantics",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-webtech",
-    "unitNum": 3,
-    "sectionId": "web-u3-s1",
-    "title": "PART I: Core & Semantics",
-    "subtitle": "BCSE-012 • Unit 3 — web-u3-s1",
-    "badge": "BCSE-012 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u3-s1 PART I: Core & Semantics"
-  },
-  {
-    "id": "h2-web-u3-s1-part-ii-media-graphics",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-webtech",
-    "unitNum": 3,
-    "sectionId": "web-u3-s1",
-    "title": "PART II: Media & Graphics",
-    "subtitle": "BCSE-012 • Unit 3 — web-u3-s1",
-    "badge": "BCSE-012 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u3-s1 PART II: Media & Graphics"
-  },
-  {
-    "id": "h2-web-u3-s1-part-iii-data-apps",
-    "type": "sections",
-    "program": "BTECH",
-    "subjectId": "sub-webtech",
-    "unitNum": 3,
-    "sectionId": "web-u3-s1",
-    "title": "PART III: Data & Apps",
-    "subtitle": "BCSE-012 • Unit 3 — web-u3-s1",
-    "badge": "BCSE-012 TOPIC",
-    "weightage": "Unit 3",
-    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u3-s1 PART III: Data & Apps"
+    "weightage": "1 Topics",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 web-u3-s1 PART I: INTRODUCTION, HTML4 LIMITATIONS, SEMANTIC LAYOUT &"
   },
   {
     "id": "h2-web-u3-s1-part-i-introduction-html4-limita",
@@ -2103,7 +1882,7 @@
     "subtitle": "BCA-C101 • Problem Solving using C (Unit 1)",
     "badge": "BCA-C101 U1",
     "weightage": "5 Topics",
-    "keywords": "Problem Solving using C BCA-C101 Introduction to C Programming (History, Structure, Memory Layout & I/O) Origin of C & Relationship with BCPL and B Key Features & Applications of C Structure of a C Program & Syntax vs Semantics Memory Layout of a Running C Program Standard Input/Output Functions, Indentation & Comments"
+    "keywords": "Problem Solving using C BCA-C101 Introduction to C Programming (History, Structure, Memory Layout & I/O) Origin of C & Relationship with BCPL and B Key Features & Applications of C Structure of a C Program & Syntax vs Semantics Memory Layout of a Running C Program Standard Input/Output (I/O) Functions, Indentation & Comments"
   },
   {
     "id": "h2-bca-c-u1-s2-origin-of-c-relationship-with-bc",
@@ -2158,17 +1937,17 @@
     "keywords": "Problem Solving using C BCA-C101 Introduction to C Programming (History, Structure, Memory Layout & I/O) Memory Layout of a Running C Program"
   },
   {
-    "id": "h2-bca-c-u1-s2-standard-input-output-functions-",
+    "id": "h2-bca-c-u1-s2-standard-input-output-i-o-functi",
     "type": "sections",
     "program": "BCA",
     "subjectId": "sub-bca-c",
     "unitNum": 1,
     "sectionId": "bca-c-u1-s2",
-    "title": "Standard Input/Output Functions, Indentation & Comments",
+    "title": "Standard Input/Output (I/O) Functions, Indentation & Comments",
     "subtitle": "BCA-C101 • Unit 1 — Introduction to C Programming (History, Structure, Memory Layout & I/O)",
     "badge": "BCA-C101 TOPIC",
     "weightage": "Unit 1",
-    "keywords": "Problem Solving using C BCA-C101 Introduction to C Programming (History, Structure, Memory Layout & I/O) Standard Input/Output Functions, Indentation & Comments"
+    "keywords": "Problem Solving using C BCA-C101 Introduction to C Programming (History, Structure, Memory Layout & I/O) Standard Input/Output (I/O) Functions, Indentation & Comments"
   },
   {
     "id": "sec-bca-c-u1-s3",
@@ -2428,7 +2207,7 @@
     "subtitle": "BCA-C101 • Problem Solving using C (Unit 3)",
     "badge": "BCA-C101 U3",
     "weightage": "2 Topics",
-    "keywords": "Problem Solving using C BCA-C101 Strings (Declaration, Null Terminator, <string.h> & Manipulation) String Storage, Declaration & Initialization Standard String Functions (<string.h>)"
+    "keywords": "Problem Solving using C BCA-C101 Strings (Declaration, Null Terminator, <string.h> & Manipulation) String Storage, Declaration & Initialization Standard String Functions (<string.h> — String-Handling Header)"
   },
   {
     "id": "h2-bca-c-u3-s2-string-storage-declaration-initi",
@@ -2450,11 +2229,11 @@
     "subjectId": "sub-bca-c",
     "unitNum": 3,
     "sectionId": "bca-c-u3-s2",
-    "title": "Standard String Functions (<string.h>)",
+    "title": "Standard String Functions (<string.h> — String-Handling Header)",
     "subtitle": "BCA-C101 • Unit 3 — Strings (Declaration, Null Terminator, <string.h> & Manipulation)",
     "badge": "BCA-C101 TOPIC",
     "weightage": "Unit 3",
-    "keywords": "Problem Solving using C BCA-C101 Strings (Declaration, Null Terminator, <string.h> & Manipulation) Standard String Functions (<string.h>)"
+    "keywords": "Problem Solving using C BCA-C101 Strings (Declaration, Null Terminator, <string.h> & Manipulation) Standard String Functions (<string.h> — String-Handling Header)"
   },
   {
     "id": "sec-bca-c-u3-s3",
@@ -4001,20 +3780,20 @@
     "subtitle": "BCA-C104 • Introduction to Information Technology (Unit 3)",
     "badge": "BCA-C104 U3",
     "weightage": "3 Topics",
-    "keywords": "Introduction to Information Technology BCA-C104 MIME Types, Online Communities (Newsgroups, Mailing Lists, Chat Rooms), Secure Mail & SMTP MIME (Multipurpose Internet Mail Extensions) E-Mail Transfer Protocols: SMTP vs. POP3 vs. IMAP Newsgroups, Mailing Lists, Chat Rooms & Secure E-Mails"
+    "keywords": "Introduction to Information Technology BCA-C104 MIME Types, Online Communities (Newsgroups, Mailing Lists, Chat Rooms), Secure Mail & SMTP MIME E-Mail Transfer Protocols: SMTP vs. POP3 vs. IMAP Newsgroups, Mailing Lists, Chat Rooms & Secure E-Mails"
   },
   {
-    "id": "h2-bca-it-u3-s2-mime-multipurpose-internet-mail-",
+    "id": "h2-bca-it-u3-s2-mime",
     "type": "sections",
     "program": "BCA",
     "subjectId": "sub-bca-it",
     "unitNum": 3,
     "sectionId": "bca-it-u3-s2",
-    "title": "MIME (Multipurpose Internet Mail Extensions)",
+    "title": "MIME",
     "subtitle": "BCA-C104 • Unit 3 — MIME Types, Online Communities (Newsgroups, Mailing Lists, Chat Rooms), Secure Mail & SMTP",
     "badge": "BCA-C104 TOPIC",
     "weightage": "Unit 3",
-    "keywords": "Introduction to Information Technology BCA-C104 MIME Types, Online Communities (Newsgroups, Mailing Lists, Chat Rooms), Secure Mail & SMTP MIME (Multipurpose Internet Mail Extensions)"
+    "keywords": "Introduction to Information Technology BCA-C104 MIME Types, Online Communities (Newsgroups, Mailing Lists, Chat Rooms), Secure Mail & SMTP MIME"
   },
   {
     "id": "h2-bca-it-u3-s2-e-mail-transfer-protocols-smtp-v",
@@ -4053,7 +3832,7 @@
     "subtitle": "BCA-C104 • Introduction to Information Technology (Unit 4)",
     "badge": "BCA-C104 U4",
     "weightage": "3 Topics",
-    "keywords": "Introduction to Information Technology BCA-C104 Privacy, Principles of Security, Threats & Computer Attacks Introduction & Principles of Security (CIA Triad + AAA) Types of Computer Attacks (Passive vs. Active) Major Security Threats & Malware Taxonomy"
+    "keywords": "Introduction to Information Technology BCA-C104 Privacy, Principles of Security, Threats & Computer Attacks Introduction & Principles of Security (CIA [Confidentiality, Integrity, Availability] Triad + AAA [Authentication, Authorization, Accounting]) Types of Computer Attacks (Passive vs. Active) Major Security Threats & Malware Taxonomy"
   },
   {
     "id": "h2-bca-it-u4-s1-introduction-principles-of-secur",
@@ -4062,11 +3841,11 @@
     "subjectId": "sub-bca-it",
     "unitNum": 4,
     "sectionId": "bca-it-u4-s1",
-    "title": "Introduction & Principles of Security (CIA Triad + AAA)",
+    "title": "Introduction & Principles of Security (CIA [Confidentiality, Integrity, Availability] Triad + AAA [Authentication, Authorization, Accounting])",
     "subtitle": "BCA-C104 • Unit 4 — Privacy, Principles of Security, Threats & Computer Attacks",
     "badge": "BCA-C104 TOPIC",
     "weightage": "Unit 4",
-    "keywords": "Introduction to Information Technology BCA-C104 Privacy, Principles of Security, Threats & Computer Attacks Introduction & Principles of Security (CIA Triad + AAA)"
+    "keywords": "Introduction to Information Technology BCA-C104 Privacy, Principles of Security, Threats & Computer Attacks Introduction & Principles of Security (CIA [Confidentiality, Integrity, Availability] Triad + AAA [Authentication, Authorization, Accounting])"
   },
   {
     "id": "h2-bca-it-u4-s1-types-of-computer-attacks-passiv",
@@ -4105,7 +3884,7 @@
     "subtitle": "BCA-C104 • Introduction to Information Technology (Unit 4)",
     "badge": "BCA-C104 U4",
     "weightage": "3 Topics",
-    "keywords": "Introduction to Information Technology BCA-C104 Encryption (Private vs. Public Key), HTTPS, Digital Signatures, Firewalls & IDS Encryption: Private Key (Symmetric) vs. Public Key (Asymmetric) HTTP vs. HTTPS (Secure Web Document) & Digital Signatures Firewalls & Intrusion Detection Systems (IDS)"
+    "keywords": "Introduction to Information Technology BCA-C104 Encryption (Private vs. Public Key), HTTPS, Digital Signatures, Firewalls & IDS Encryption: Private Key (Symmetric) vs. Public Key (Asymmetric) HTTP vs. HTTPS (Secure Web Document) & Digital Signatures Firewalls & IDS"
   },
   {
     "id": "h2-bca-it-u4-s2-encryption-private-key-symmetric",
@@ -4134,17 +3913,17 @@
     "keywords": "Introduction to Information Technology BCA-C104 Encryption (Private vs. Public Key), HTTPS, Digital Signatures, Firewalls & IDS HTTP vs. HTTPS (Secure Web Document) & Digital Signatures"
   },
   {
-    "id": "h2-bca-it-u4-s2-firewalls-intrusion-detection-sy",
+    "id": "h2-bca-it-u4-s2-firewalls-ids",
     "type": "sections",
     "program": "BCA",
     "subjectId": "sub-bca-it",
     "unitNum": 4,
     "sectionId": "bca-it-u4-s2",
-    "title": "Firewalls & Intrusion Detection Systems (IDS)",
+    "title": "Firewalls & IDS",
     "subtitle": "BCA-C104 • Unit 4 — Encryption (Private vs. Public Key), HTTPS, Digital Signatures, Firewalls & IDS",
     "badge": "BCA-C104 TOPIC",
     "weightage": "Unit 4",
-    "keywords": "Introduction to Information Technology BCA-C104 Encryption (Private vs. Public Key), HTTPS, Digital Signatures, Firewalls & IDS Firewalls & Intrusion Detection Systems (IDS)"
+    "keywords": "Introduction to Information Technology BCA-C104 Encryption (Private vs. Public Key), HTTPS, Digital Signatures, Firewalls & IDS Firewalls & IDS"
   },
   {
     "id": "sec-bca-eng-u1-s1",
@@ -4755,7 +4534,7 @@
     "subtitle": "BCA-C106 • Universal Human Values (Unit 3)",
     "badge": "BCA-C106 U3",
     "weightage": "3 Topics",
-    "keywords": "Universal Human Values BCA-C106 Harmony in Family: Justice, 9 Values, Trust & Respect Justice (Nyaya) & The 9 Universal Values in Relationships Trust (Vishwas): Intention (Chahana) vs. Competence (Yogyata) Respect (Samman): Right Evaluation vs. Differentiation (Asamman)"
+    "keywords": "Universal Human Values BCA-C106 Harmony in Family: Justice, 9 Values, Trust & Respect Justice (Nyaya) & The 9 Universal Values in Relationships Trust (Vishwas): Intention (Chahana) vs. Competence (Yogyata) Respect (Samman): Right Evaluation vs. Differentiation (Asamman — lack of true respect)"
   },
   {
     "id": "h2-bca-uhv-u3-s1-justice-nyaya-the-9-universal-va",
@@ -4790,11 +4569,11 @@
     "subjectId": "sub-bca-uhv",
     "unitNum": 3,
     "sectionId": "bca-uhv-u3-s1",
-    "title": "Respect (Samman): Right Evaluation vs. Differentiation (Asamman)",
+    "title": "Respect (Samman): Right Evaluation vs. Differentiation (Asamman — lack of true respect)",
     "subtitle": "BCA-C106 • Unit 3 — Harmony in Family: Justice, 9 Values, Trust & Respect",
     "badge": "BCA-C106 TOPIC",
     "weightage": "Unit 3",
-    "keywords": "Universal Human Values BCA-C106 Harmony in Family: Justice, 9 Values, Trust & Respect Respect (Samman): Right Evaluation vs. Differentiation (Asamman)"
+    "keywords": "Universal Human Values BCA-C106 Harmony in Family: Justice, 9 Values, Trust & Respect Respect (Samman): Right Evaluation vs. Differentiation (Asamman — lack of true respect)"
   },
   {
     "id": "sec-bca-uhv-u3-s2",
@@ -4911,7 +4690,7 @@
     "subtitle": "BCA-C106 • Universal Human Values (Unit 4)",
     "badge": "BCA-C106 U4",
     "weightage": "3 Topics",
-    "keywords": "Universal Human Values BCA-C106 Professional Ethics, Holistic Tech & Ecological Responsibility Human Imbalance in Nature (Insights from Documentary \"Home\" & Modern Crisis) Competence in Professional Ethics (3 Core UHV Criteria) Case Studies: Holistic Models & Ethical Conduct of Engineers / Scientists"
+    "keywords": "Universal Human Values BCA-C106 Professional Ethics, Holistic Tech & Ecological Responsibility Human Imbalance in Nature (Insights from Documentary \"Home\" & Modern Crisis) Competence in Professional Ethics (3 Core UHV [Universal Human Values] Criteria) Case Studies: Holistic Models & Ethical Conduct of Engineers / Scientists"
   },
   {
     "id": "h2-bca-uhv-u4-s2-human-imbalance-in-nature-insigh",
@@ -4933,11 +4712,11 @@
     "subjectId": "sub-bca-uhv",
     "unitNum": 4,
     "sectionId": "bca-uhv-u4-s2",
-    "title": "Competence in Professional Ethics (3 Core UHV Criteria)",
+    "title": "Competence in Professional Ethics (3 Core UHV [Universal Human Values] Criteria)",
     "subtitle": "BCA-C106 • Unit 4 — Professional Ethics, Holistic Tech & Ecological Responsibility",
     "badge": "BCA-C106 TOPIC",
     "weightage": "Unit 4",
-    "keywords": "Universal Human Values BCA-C106 Professional Ethics, Holistic Tech & Ecological Responsibility Competence in Professional Ethics (3 Core UHV Criteria)"
+    "keywords": "Universal Human Values BCA-C106 Professional Ethics, Holistic Tech & Ecological Responsibility Competence in Professional Ethics (3 Core UHV [Universal Human Values] Criteria)"
   },
   {
     "id": "h2-bca-uhv-u4-s2-case-studies-holistic-models-eth",

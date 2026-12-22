@@ -691,14 +691,22 @@ function activateStepDeckSlide(deck, idx) {
   }
 }
 
-function renderStepDiagramsDeck(attrs = '', inner = '') {
+function escapeAttrValue(str = '') {
+  return String(str)
+    .replace(/&(?!(?:amp|lt|gt|quot|#39|apos);)/gi, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderStepDiagramsDeck(attrs = '', inner = '', htmlCardBlocks = null) {
   const titleMatch = attrs.match(/title="([^"]*)"/i);
   const badgeMatch = attrs.match(/badge="([^"]*)"/i);
   const deckTitle = titleMatch ? titleMatch[1] : 'Step-by-Step Visual Transformation';
   const deckBadge = badgeMatch ? badgeMatch[1] : 'STEP FLOW';
 
   const steps = [];
-  const stepRx = /<step\b([^>]*)>([\s\S]*?)<\/step>/gi;
+  const stepRx = /<step\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/step>/gi;
   let m;
   while ((m = stepRx.exec(inner)) !== null) {
     const sAttrs = m[1] || '';
@@ -715,24 +723,24 @@ function renderStepDiagramsDeck(attrs = '', inner = '') {
   const pillsHtml = steps
     .map(
       (s, i) =>
-        `<button type="button" class="step-pill ${i === 0 ? 'is-active' : ''}" data-step-idx="${i}">${s.label}</button>`
+        `<button type="button" class="step-pill ${i === 0 ? 'is-active' : ''}" data-step-idx="${i}">${escapeAttrValue(s.label)}</button>`
     )
     .join('');
 
   const panesHtml = steps
     .map(
       (s, i) =>
-        `<div class="step-slide-pane ${i === 0 ? 'is-active' : ''}" data-step-index="${i}" data-summary="${s.summary.replace(/"/g, '&quot;')}">${s.body}</div>`
+        `<div class="step-slide-pane ${i === 0 ? 'is-active' : ''}" data-step-index="${i}" data-summary="${escapeAttrValue(s.summary)}">${s.body}</div>`
     )
     .join('');
 
   const firstSummary = steps[0]?.summary || '';
-  return `<div class="step-diagram-deck" data-active-step="0" data-manual-lock="0">
+  const deckHtml = `<div class="step-diagram-deck" data-active-step="0" data-manual-lock="0">
   <div class="step-deck-header">
     <div class="step-deck-title-row">
-      <span class="step-deck-title">📐 ${deckTitle}</span>
+      <span class="step-deck-title">📐 ${escapeAttrValue(deckTitle)}</span>
       <div class="step-deck-meta-actions">
-        <span class="step-deck-counter">${deckBadge} • 1 / ${steps.length}</span>
+        <span class="step-deck-counter">${escapeAttrValue(deckBadge)} • 1 / ${steps.length}</span>
         <button type="button" class="step-deck-pin-btn" aria-pressed="true" title="Toggle floating sticky diagram on scroll">📌 Pinned</button>
       </div>
     </div>
@@ -741,10 +749,17 @@ function renderStepDiagramsDeck(attrs = '', inner = '') {
       <div class="step-pills-row">${pillsHtml}</div>
       <button type="button" class="step-deck-nav-btn step-deck-next" aria-label="Next step">›</button>
     </div>
-    <div class="step-deck-summary" style="${firstSummary ? '' : 'display:none;'}">${firstSummary}</div>
+    <div class="step-deck-summary" style="${firstSummary ? '' : 'display:none;'}">${escapeAttrValue(firstSummary)}</div>
   </div>
   <div class="step-slides-stage">${panesHtml}</div>
 </div>`;
+
+  if (Array.isArray(htmlCardBlocks)) {
+    const ph = `\x00HTMLCARDBLOCK_${htmlCardBlocks.length}\x00`;
+    htmlCardBlocks.push(deckHtml);
+    return ph;
+  }
+  return deckHtml;
 }
 
 const noteContentCache = new Map();
@@ -1065,7 +1080,7 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
 
   // Step 3.5: Multi-line Worked Numerical Examples with Graded Difficulty (Easy, Medium, Hard)
   let exIdx = 0;
-  html = html.replace(/<example\b([^>]*)>([\s\S]*?)<\/example>/g, (match, attrs, body) => {
+  html = html.replace(/<example\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/example>/g, (match, attrs, body) => {
     exIdx++;
     const anchorId = `roadmap-${sectionId}-ex-${exIdx}`;
     const titleMatch = attrs.match(/title="([^"]*)"/);
@@ -1095,12 +1110,12 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
 
     let enhancedBody = body;
     let stepDeckHtml = '';
-    enhancedBody = enhancedBody.replace(/<step-diagrams\b([^>]*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) => {
+    enhancedBody = enhancedBody.replace(/<step-diagrams\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) => {
       if (!stepDeckHtml) {
-        stepDeckHtml = renderStepDiagramsDeck(sdAttrs, sdInner);
+        stepDeckHtml = renderStepDiagramsDeck(sdAttrs, sdInner, htmlCardBlocks);
         return '';
       }
-      return renderStepDiagramsDeck(sdAttrs, sdInner);
+      return renderStepDiagramsDeck(sdAttrs, sdInner, htmlCardBlocks);
     });
 
     if (!stepDeckHtml && !/<(?:svg|step-diagrams)\b|\x00SVGBLOCK_/i.test(enhancedBody)) {
@@ -1116,12 +1131,20 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
 
     const aiQuestionRaw = body
       .replace(/<step-diagrams[\s\S]*?<\/step-diagrams>/gi, '')
-      .replace(/\x00SVGBLOCK_\d+\x00/g, '')
+      .replace(/\x00[A-Z_]+_\d+\x00/g, ' ')
       .replace(/<div class="example-answer-box">[\s\S]*?<\/div>/gi, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[*`]/g, '')
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 600);
-    const aiQuestionEncoded = encodeURIComponent(`${cleanTitle}: ${aiQuestionRaw}`);
+    const aiQuestionEncoded = encodeURIComponent(`${cleanTitle.replace(/[*`]/g, '')}: ${aiQuestionRaw}`)
+      .replace(/\*/g, '%2A')
+      .replace(/'/g, '%27');
+    const aiBtnPlaceholder = `\x00HTMLCARDBLOCK_${htmlCardBlocks.length}\x00`;
+    htmlCardBlocks.push(
+      `<button type="button" class="example-ai-btn" data-ai-question="${aiQuestionEncoded}" title="Ask Bhavya AI for an interactive step-by-step diagram breakdown">🤖 Ask AI Steps</button>`
+    );
 
     const bodyContentHtml = stepDeckHtml
       ? `<div class="step-sync-split">
@@ -1137,7 +1160,7 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
           <span class="example-header-title">${cleanTitle}</span>
         </div>
         <div class="example-header-right">
-          <button type="button" class="example-ai-btn" data-ai-question="${aiQuestionEncoded}" title="Ask Bhavya AI for an interactive step-by-step diagram breakdown">🤖 Ask AI Steps</button>
+          ${aiBtnPlaceholder}
           <span class="example-level-tag">${levelTag}</span>
         </div>
       </div>
@@ -1150,7 +1173,7 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
 
   // Step 3.6: Multi-line Formal Academic Derivations & University Proofs
   let derIdx = 0;
-  html = html.replace(/<derivation\b([^>]*)>([\s\S]*?)<\/derivation>/g, (match, attrs, body) => {
+  html = html.replace(/<derivation\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/derivation>/g, (match, attrs, body) => {
     derIdx++;
     const anchorId = `roadmap-${sectionId}-der-${derIdx}`;
     const titleMatch = attrs.match(/title="([^"]*)"/);
@@ -1160,12 +1183,12 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
 
     let enhancedBody = body;
     let stepDeckHtml = '';
-    enhancedBody = enhancedBody.replace(/<step-diagrams\b([^>]*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) => {
+    enhancedBody = enhancedBody.replace(/<step-diagrams\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) => {
       if (!stepDeckHtml) {
-        stepDeckHtml = renderStepDiagramsDeck(sdAttrs, sdInner);
+        stepDeckHtml = renderStepDiagramsDeck(sdAttrs, sdInner, htmlCardBlocks);
         return '';
       }
-      return renderStepDiagramsDeck(sdAttrs, sdInner);
+      return renderStepDiagramsDeck(sdAttrs, sdInner, htmlCardBlocks);
     });
 
     const maskOverlay = activeRecallMode ? `
@@ -1195,8 +1218,8 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   });
 
   // Step 3.7: Any standalone <step-diagrams> blocks in theory notes
-  html = html.replace(/<step-diagrams\b([^>]*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) =>
-    renderStepDiagramsDeck(sdAttrs, sdInner)
+  html = html.replace(/<step-diagrams\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/step-diagrams>/gi, (m, sdAttrs, sdInner) =>
+    renderStepDiagramsDeck(sdAttrs, sdInner, htmlCardBlocks)
   );
 
   // Step 4: Markdown Headings (with deterministic roadmap anchor IDs)
@@ -1271,15 +1294,15 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
     html = html.replace(`\x00MATH_DISPLAY_${i}\x00`, rendered);
   });
 
-  // Step 9 (POST-PASS): Restore code block, SVG, and HTML card placeholders with their rendered HTML
+  // Step 9 (POST-PASS): Restore HTML cards FIRST, then SVG & code blocks (so SVGs nested inside step decks also restore)
+  htmlCardBlocks.forEach((rendered, i) => {
+    html = html.replace(`\x00HTMLCARDBLOCK_${i}\x00`, rendered);
+  });
   codeBlocks.forEach((rendered, i) => {
     html = html.replace(`\x00CODEBLOCK_${i}\x00`, rendered);
   });
   svgBlocks.forEach((rendered, i) => {
     html = html.replace(`\x00SVGBLOCK_${i}\x00`, rendered);
-  });
-  htmlCardBlocks.forEach((rendered, i) => {
-    html = html.replace(`\x00HTMLCARDBLOCK_${i}\x00`, rendered);
   });
   html = html.replace(/\x00LIT_DOLLAR\x00/g, '$');
 
@@ -1572,7 +1595,7 @@ export default function SensoryLab({
       cancelAnimationFrame(rafId);
       observers.forEach((o) => o.disconnect());
     };
-  }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic, activeRecallMode]);
+  }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic]);
 
   const handleSetThemeMode = (mode) => {
     setThemeMode(mode);
@@ -1661,7 +1684,7 @@ export default function SensoryLab({
     try {
       const subName = activeSubject?.name || 'Notes';
       const subCode = activeSubject?.code || '';
-      const unitTitle = activeUnit?.title || `Unit ${selectedUnitNum}`;
+      const unitTitle = beeeUnit?.title || `Unit ${selectedUnitNum}`;
       logUserActivity(
         currentUser?.username || 'student',
         'VIEW',

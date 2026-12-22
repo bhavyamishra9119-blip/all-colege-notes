@@ -90,6 +90,94 @@ In a Newton's rings experiment using light of wavelength $\lambda = 600\text{ nm
 (b) the radius of curvature $R$ of the plano-convex lens.
 
 **Step-by-Step Solution:**
+<step-diagrams title="Newton's Rings: Air vs. Liquid Film" badge="4-STEP OPTICS">
+  <step label="Air Setup" summary="Plano-convex lens (radius R) on glass plate forms wedge air film (μ = 1); plate reflection adds λ/2 phase shift">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">1. Plano-Convex Lens on Glass Plate (Air Film)</text>
+      <rect x="70" y="148" width="440" height="24" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+      <text x="290" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1e293b">Optically Flat Glass Plate (μ = 1.5)</text>
+      <path d="M 95 90 Q 290 198 485 90 L 485 78 L 95 78 Z" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2"/>
+      <text x="155" y="96" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1d4ed8">Plano-Convex Lens (R)</text>
+      <circle cx="290" cy="146" r="4" fill="#dc2626"/>
+      <text x="290" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c">O (t = 0)</text>
+      <line x1="395" y1="28" x2="395" y2="122" stroke="#ea580c" stroke-width="2"/>
+      <polygon points="395,70 391,60 399,60" fill="#ea580c"/>
+      <line x1="395" y1="122" x2="387" y2="34" stroke="#16a34a" stroke-width="2"/>
+      <polygon points="387,34 384,44 392,43" fill="#16a34a"/>
+      <line x1="395" y1="122" x2="404" y2="148" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <line x1="404" y1="148" x2="414" y2="34" stroke="#9333ea" stroke-width="2"/>
+      <polygon points="414,34 409,43 417,44" fill="#9333ea"/>
+      <circle cx="404" cy="148" r="3.5" fill="#9333ea"/>
+      <rect x="424" y="98" width="140" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.4"/>
+      <text x="494" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#6b21a8">Stokes' Shift at Plate</text>
+      <text x="494" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#581c87">Δ = 2t − λ/2 (Air: μ = 1)</text>
+    </svg>
+  </step>
+  <step label="Air Rings" summary="Measure ring pair in air: (D12² − D2²)air = 24 × 10⁻⁶ m² across p = 10 dark rings">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">2. Concentric Newton's Rings in Air (λ = 600 nm)</text>
+      <circle cx="170" cy="110" r="74" fill="#fef08a" fill-opacity="0.35" stroke="#0f172a" stroke-width="3.2"/>
+      <circle cx="170" cy="110" r="58" fill="none" stroke="#334155" stroke-width="2.2"/>
+      <circle cx="170" cy="110" r="42" fill="none" stroke="#334155" stroke-width="2"/>
+      <circle cx="170" cy="110" r="28" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+      <circle cx="170" cy="110" r="14" fill="none" stroke="#475569" stroke-width="1.8"/>
+      <circle cx="170" cy="110" r="6" fill="#0f172a"/>
+      <line x1="96" y1="110" x2="244" y2="110" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2"/>
+      <line x1="142" y1="132" x2="198" y2="132" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="170" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="800" fill="#1d4ed8">D<tspan dy="2" font-size="7">2</tspan></text>
+      <text x="252" y="114" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c">D<tspan dy="2" font-size="7">12</tspan></text>
+      <rect x="300" y="48" width="255" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="427" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#1e3a8a">Air Film Measurement</text>
+      <text x="427" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">Ring order gap: p = 12 − 2 = 10</text>
+      <text x="427" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">(D<tspan dy="2" font-size="7.5">12</tspan><tspan dy="-2">² − D</tspan><tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2">²)</tspan><tspan dy="2" font-size="7.5">air</tspan><tspan dy="-2"> = 24 × 10⁻⁶ m²</tspan></text>
+      <text x="427" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">Central spot is dark (2t = 0, Δ = −λ/2)</text>
+    </svg>
+  </step>
+  <step label="Liquid Film" summary="Liquid (μ) compresses wavelength to λ/μ, shrinking ring diameters → μ = 24 / 18 = 1.33">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f766e">3. Liquid Introduced in Wedge: Rings Contract by √μ</text>
+      <circle cx="170" cy="110" r="74" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <circle cx="170" cy="110" r="64" fill="#ccfbf1" fill-opacity="0.5" stroke="#0f766e" stroke-width="3.2"/>
+      <circle cx="170" cy="110" r="46" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="170" cy="110" r="24" fill="none" stroke="#0f766e" stroke-width="2.6"/>
+      <circle cx="170" cy="110" r="5" fill="#0f172a"/>
+      <line x1="98" y1="110" x2="106" y2="110" stroke="#dc2626" stroke-width="2.2"/>
+      <polygon points="106,110 100,107 100,113" fill="#dc2626"/>
+      <line x1="242" y1="110" x2="234" y2="110" stroke="#dc2626" stroke-width="2.2"/>
+      <polygon points="234,110 240,107 240,113" fill="#dc2626"/>
+      <text x="170" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f766e">Dashed = Air D<tspan dy="2" font-size="7">12</tspan><tspan dy="-2"> | Solid = Shrunk Liquid D</tspan><tspan dy="2" font-size="7">12</tspan></text>
+      <rect x="300" y="48" width="255" height="122" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="427" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#14532d">Refractive Index Calculation</text>
+      <text x="427" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#0f172a">(D<tspan dy="2" font-size="7.5">12</tspan><tspan dy="-2">² − D</tspan><tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2">²)</tspan><tspan dy="2" font-size="7.5">liq</tspan><tspan dy="-2"> = 18 × 10⁻⁶ m²</tspan></text>
+      <text x="427" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">μ = (24 × 10⁻⁶) / (18 × 10⁻⁶)</text>
+      <text x="427" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#14532d">μ = 4/3 ≈ 1.33</text>
+    </svg>
+  </step>
+  <step label="Lens Radius R" summary="Solve R = (D12² − D2²)air / (4 p λ) = 24×10⁻⁶ / (4 × 10 × 600×10⁻⁹) = 1.0 m">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#581c87">4. Lens Curvature Geometry: rₙ² ≈ 2Rt → R = 1.0 m</text>
+      <circle cx="155" cy="96" r="56" fill="#eff6ff" fill-opacity="0.45" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+      <path d="M 103 116 A 56 56 0 0 0 207 116" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <line x1="65" y1="152" x2="245" y2="152" stroke="#475569" stroke-width="2.5"/>
+      <line x1="155" y1="96" x2="155" y2="152" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="155" y1="96" x2="207" y2="116" stroke="#dc2626" stroke-width="1.8"/>
+      <line x1="155" y1="116" x2="207" y2="116" stroke="#16a34a" stroke-width="2"/>
+      <text x="184" y="100" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#dc2626">R</text>
+      <text x="181" y="130" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#15803d">rₙ</text>
+      <text x="148" y="138" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">t</text>
+      <rect x="280" y="48" width="275" height="122" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.6"/>
+      <text x="417" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#581c87">Radius of Curvature R</text>
+      <text x="417" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#0f172a">R = (D<tspan dy="2" font-size="7.5">12</tspan><tspan dy="-2">² − D</tspan><tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2">²)</tspan><tspan dy="2" font-size="7.5">air</tspan><tspan dy="-2"> / (4 · p · λ)</tspan></text>
+      <text x="417" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#6b21a8">= (24 × 10⁻⁶) / (4 × 10 × 600 × 10⁻⁹)</text>
+      <text x="417" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#581c87">R = 1.0 m</text>
+    </svg>
+  </step>
+</step-diagrams>
+
 1. **(a) Refractive index of the liquid:**
    $$\mu = \frac{(D_{12}^2 - D_2^2)_{\text{air}}}{(D_{12}^2 - D_2^2)_{\text{liquid}}} = \frac{24 \times 10^{-6}}{18 \times 10^{-6}} = \frac{4}{3} \approx 1.33$$
 2. **(b) Radius of curvature $R$ of the lens:**

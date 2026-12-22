@@ -206,6 +206,93 @@ Traversing array via pointer arithmetic:
 Write a C program verifying the indexing identities `a[2]`, `*(a + 2)`, `*(p + 2)`, `p[2]`, and `2[a]` for `int a[] = {5, 15, 25, 35};` and `int *p = a;`.
 
 **Step-by-Step Solution:**
+<step-diagrams title="Array-Pointer Equivalence: a[2] ≡ *(p + 2) ≡ 2[a]" badge="4-STEP EQUIVALENCE">
+  <step label="Array Decay" summary="int a[4] = {5,15,25,35} starts at 0x2000; array name a decays to &amp;a[0], copied into int *p">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">1. Array Decay Principle: int *p = a ≡ &amp;a[0] (0x2000)</text>
+      <rect x="75" y="48" width="105" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+      <rect x="180" y="48" width="105" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <rect x="285" y="48" width="105" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <rect x="390" y="48" width="105" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="127" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">5</text>
+      <text x="232" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">15</text>
+      <text x="337" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">25</text>
+      <text x="442" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">35</text>
+      <text x="127" y="118" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#64748b">a[0] 0x2000</text>
+      <text x="232" y="118" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#64748b">a[1] 0x2004</text>
+      <text x="337" y="118" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#64748b">a[2] 0x2008</text>
+      <text x="442" y="118" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#64748b">a[3] 0x200C</text>
+      <rect x="65" y="138" width="130" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+      <text x="130" y="157" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="#1e3a8a">int *p = a</text>
+      <text x="130" y="172" text-anchor="middle" font-family="monospace" font-size="10" fill="#1d4ed8">0x2000</text>
+      <line x1="127" y1="138" x2="127" y2="123" stroke="#1d4ed8" stroke-width="2"/>
+      <polygon points="127,120 123,127 131,127" fill="#1d4ed8"/>
+      <rect x="220" y="138" width="285" height="44" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="362" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a">a is a constant address (0x2000)</text>
+      <text x="362" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">p is a modifiable pointer variable storing 0x2000</text>
+    </svg>
+  </step>
+  <step label="Offset + 2" summary="a + 2 and p + 2 both add 2 × sizeof(int) = 8 bytes → target address 0x2008">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#c2410c">2. Pointer Scaling: a + 2 = p + 2 = 0x2000 + (2 × 4) = 0x2008</text>
+      <rect x="75" y="54" width="105" height="52" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+      <rect x="180" y="54" width="105" height="52" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+      <rect x="285" y="54" width="105" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2.6"/>
+      <rect x="390" y="54" width="105" height="52" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+      <text x="127" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#64748b">5</text>
+      <text x="232" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#64748b">15</text>
+      <text x="337" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#c2410c">25</text>
+      <text x="442" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#64748b">35</text>
+      <path d="M 127 50 Q 232 24 337 50" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+      <polygon points="340,52 332,46 336,54" fill="#ea580c"/>
+      <text x="232" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#c2410c">+2 ints (+8 bytes)</text>
+      <text x="337" y="122" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="#c2410c">0x2008 (&amp;a[2])</text>
+      <rect x="95" y="138" width="390" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="290" y="158" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#9a3412">a + 2 == p + 2 == 0x2008</text>
+      <text x="290" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#7c2d12">Both yield the exact address of element index 2</text>
+    </svg>
+  </step>
+  <step label="Dereference *" summary="a[2], *(a + 2), *(p + 2), and p[2] all dereference 4 bytes at 0x2008 → value 25">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#14532d">3. Compiler Desugars Subscript x[y] into *(x + y)</text>
+      <rect x="45" y="48" width="215" height="128" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="152" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">Four Equivalent Forms</text>
+      <text x="152" y="96" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">a[2]    → *(a + 2)</text>
+      <text x="152" y="118" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">*(a + 2) → *(0x2008)</text>
+      <text x="152" y="140" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">*(p + 2) → *(0x2008)</text>
+      <text x="152" y="162" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">p[2]    → *(p + 2)</text>
+      <line x1="265" y1="112" x2="325" y2="112" stroke="#16a34a" stroke-width="2.6"/>
+      <polygon points="332,112 322,107 322,117" fill="#16a34a"/>
+      <rect x="338" y="64" width="196" height="96" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="436" y="90" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#15803d">Read 4B at 0x2008</text>
+      <text x="436" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="800" fill="#14532d">25</text>
+      <text x="436" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#166534">Identical machine code</text>
+    </svg>
+  </step>
+  <step label="Why 2[a] Works" summary="Addition is commutative: 2[a] ≡ *(2 + a) ≡ *(a + 2) = 25">
+    <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="580" height="200" rx="10" fill="#f8fafc"/>
+      <text x="290" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#581c87">4. Commutative Pointer Addition: Why 2[a] Evaluates to 25</text>
+      <rect x="40" y="62" width="115" height="54" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="97" y="94" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#581c87">2[a]</text>
+      <line x1="158" y1="89" x2="195" y2="89" stroke="#7e22ce" stroke-width="2.4"/>
+      <polygon points="200,89 192,85 192,93" fill="#7e22ce"/>
+      <rect x="204" y="62" width="145" height="54" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="276" y="94" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#6b21a8">*(2 + a)</text>
+      <line x1="352" y1="89" x2="389" y2="89" stroke="#7e22ce" stroke-width="2.4"/>
+      <polygon points="394,89 386,85 386,93" fill="#7e22ce"/>
+      <rect x="398" y="62" width="142" height="54" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="469" y="87" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#15803d">*(a + 2)</text>
+      <text x="469" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#14532d">= 25</text>
+      <rect x="75" y="138" width="430" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="290" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#92400e">All 5 expressions (a[2], *(a+2), *(p+2), p[2], 2[a]) → 25</text>
+    </svg>
+  </step>
+</step-diagrams>
+
 1. In C, `x[y]` is defined as `*((x) + (y))`.
 2. Therefore `a[2]`, `*(a + 2)`, `*(p + 2)`, `p[2]`, and `2[a]` (`*(2 + a)`) all evaluate to the element at index 2, which is `25`.
 
