@@ -409,3 +409,8 @@ Derive algebraically how connecting **two Half Adders** (`HA1` and `HA2`) plus o
    Since $AB + \overline{A}BC_{\text{in}} = B(A + \overline{A}C_{\text{in}}) = B(A + C_{\text{in}}) = AB + BC_{\text{in}}$, similarly simplifying with $A$ gives:
    $$C_{\text{out}} = \mathbf{AB + BC_{\text{in}} + AC_{\text{in}}}$$
 </example>
+
+
+```interactive_lab
+{"type":"logic_gate_lab","title":"Interactive Logic Gate & 4-NAND Universal XOR Sandbox","defaultGate":"NAND4_XOR"}
+```

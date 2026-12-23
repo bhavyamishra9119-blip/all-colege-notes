@@ -145,3 +145,8 @@ int main() {
 🎯 **Verified Result:** Prints **`Total Book Cost = 900.00`** with zero memory leaks.
 </div>
 </example>
+
+
+```interactive_lab
+{"type":"algo_memory_lab","preset":"pointer_dma","title":"Interactive C Stack vs Heap Memory & malloc()/free() Trace"}
+```

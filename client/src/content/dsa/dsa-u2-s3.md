@@ -89,3 +89,8 @@ For `towerOfHanoi(n, 'S', 'A', 'D')`:
 🎯 **Verified Result:** Max stack depth is $n$ ($O(n)$ space); $n = 30$ takes $\approx 1073.74\text{ s}$ ($\approx 17.9\text{ min}$).
 </div>
 </example>
+
+
+```interactive_lab
+{"type":"algo_memory_lab","preset":"recursion_stack","title":"Interactive Recursion Call-Stack Trace Visualizer"}
+```

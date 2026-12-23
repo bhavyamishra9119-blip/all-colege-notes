@@ -68,6 +68,7 @@ import { triggerUniversalPrint } from '../utils/printHelper';
 import { FORMULA_SHEETS_BY_SUBJECT, getSubjectKeyFromFlags } from '../data/formulaSheetsData';
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
+import { InteractiveLabRouter } from './InteractiveLabs';
 import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
 import katex from 'katex';
 
@@ -3477,11 +3478,21 @@ export default function SensoryLab({
                   {section.title}
                 </h3>
 
-                {/* High-Contrast, High-Legibility Note Content (Digital Light vs Cyber Dark) */}
-                <div 
-                  className="notes-html-content"
-                  style={{ 
-                    color: themeMode === 'clean' ? '#334155' : '#f1f5f9', 
+                {/* High-Contrast, High-Legibility Note Content (Digital Light vs Cyber Dark) + Inline Interactive Labs */}
+                {(() => {
+                  const raw = String(section.content || '');
+                  const labRe = /```interactive_lab\s*\n([\s\S]*?)```/gi;
+                  const parts = [];
+                  let lastIdx = 0;
+                  let m;
+                  while ((m = labRe.exec(raw)) !== null) {
+                    if (m.index > lastIdx) parts.push({ kind: 'html', text: raw.slice(lastIdx, m.index) });
+                    parts.push({ kind: 'lab', json: m[1].trim() });
+                    lastIdx = labRe.lastIndex;
+                  }
+                  if (lastIdx < raw.length) parts.push({ kind: 'html', text: raw.slice(lastIdx) });
+                  const contentStyle = {
+                    color: themeMode === 'clean' ? '#334155' : '#f1f5f9',
                     fontSize: '1.02rem',
                     lineHeight: 1.85,
                     fontFamily: themeMode === 'clean' ? "'Inter', sans-serif" : undefined,
@@ -3491,11 +3502,26 @@ export default function SensoryLab({
                     maxWidth: '100%',
                     minWidth: 0,
                     boxSizing: 'border-box'
-                  }}
-                  dangerouslySetInnerHTML={{
-                    __html: formatNoteContent(section.content, false, section.sectionId)
-                  }}
-                />
+                  };
+                  return parts.map((p, idx) =>
+                    p.kind === 'lab' ? (
+                      <InteractiveLabRouter
+                        key={`${section.sectionId}-lab-${idx}`}
+                        rawJson={p.json}
+                        paperMode={themeMode !== 'cyber'}
+                      />
+                    ) : (
+                      <div
+                        key={`${section.sectionId}-html-${idx}`}
+                        className="notes-html-content"
+                        style={contentStyle}
+                        dangerouslySetInnerHTML={{
+                          __html: formatNoteContent(p.text, false, section.sectionId)
+                        }}
+                      />
+                    )
+                  );
+                })()}
 
                 {/* Vector SVG Diagram with dynamic themeMode */}
                 <HandwrittenDiagram 

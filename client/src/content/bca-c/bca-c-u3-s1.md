@@ -122,3 +122,8 @@ int main() {
 🎯 **Verified Result:** Final sorted array is **`1 2 4 5`**.
 </div>
 </example>
+
+
+```interactive_lab
+{"type":"algo_memory_lab","preset":"binary_search","title":"Interactive Binary Search, Pointers & C Execution Trace"}
+```

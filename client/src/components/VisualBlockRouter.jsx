@@ -7,16 +7,26 @@ import { verifyStructuredMathSpec, fmtNum } from '../utils/mathCircuitVerifier';
 import { DOMPURIFY_NOTES_CONFIG } from '../utils/notesPromptEngine';
 import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
 import { normalizeDiagramSpecStrings } from '../utils/diagramTextNormalizer';
+import { InteractiveLabRouter } from './InteractiveLabs';
+import InteractiveWidgetFrame from './InteractiveWidgetFrame';
 
 /**
  * Unified Visual Block Router for Markdown fences:
- * - ```chart        -> EngineeringChartBlock (Apache ECharts)
- * - ```schematic    -> SchematicBlock (deterministic geometry/netlist templates)
- * - ```step_diagrams-> StepDiagramsBlock (interactive multi-slide step deck)
- * - ```math_check   -> MathVerifyBlock (deterministic JS solver verification)
- * - ```illustration -> AiIllustrationBlock (/api/generate-diagram-image + cache)
+ * - ```chart             -> EngineeringChartBlock (Apache ECharts)
+ * - ```schematic         -> SchematicBlock (deterministic geometry/netlist templates)
+ * - ```step_diagrams     -> StepDiagramsBlock (interactive multi-slide step deck)
+ * - ```interactive_lab   -> InteractiveLabRouter (parameterized React simulators + ECharts sliders)
+ * - ```interactive_widget-> InteractiveWidgetFrame (hardened sandboxed iframe fallback)
+ * - ```math_check        -> MathVerifyBlock (deterministic JS solver verification)
+ * - ```illustration      -> AiIllustrationBlock (/api/generate-diagram-image + cache)
  */
 export function VisualBlockRouter({ language, code, paperMode = false, activeStepIndex = null, onStepChange = null }) {
+  if (language === 'interactive_lab') {
+    return <InteractiveLabRouter rawJson={code} paperMode={paperMode} />;
+  }
+  if (language === 'interactive_widget') {
+    return <InteractiveWidgetFrame htmlCode={code} paperMode={paperMode} />;
+  }
   if (language === 'chart') {
     return <EngineeringChartBlock rawJson={code} paperMode={paperMode} />;
   }
@@ -375,6 +385,17 @@ function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStep
         onStepChange={onStepChange}
       />
     );
+  }
+
+  const interactiveLabTypes = new Set([
+    'logic_gate_lab',
+    'kmap_lab',
+    'echarts_slider_lab',
+    'algo_memory_lab',
+    'thevenin_lab'
+  ]);
+  if (interactiveLabTypes.has(String(spec.type || '').toLowerCase())) {
+    return <InteractiveLabRouter spec={spec} rawJson={rawJson} paperMode={paperMode} />;
   }
 
   if (spec.type !== 'right_triangle') {

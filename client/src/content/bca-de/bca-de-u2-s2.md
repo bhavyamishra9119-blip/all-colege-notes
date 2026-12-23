@@ -416,3 +416,8 @@ Simplify $F(A, B, C, D) = \sum m(1, 3, 7, 11, 15) + \sum d(0, 2, 5)$ (where $\su
 3. **Check Coverage:** Every mandatory `1` (`1, 3, 7, 11, 15`) is covered; Don't Care `m5` is safely ignored (never add extra terms just for `×`!).
 4. **Final Answer:** $F = \mathbf{\overline{A}\overline{B} + CD}$.
 </example>
+
+
+```interactive_lab
+{"type":"kmap_lab","title":"Interactive 2/3/4-Variable Karnaugh Map Minimizer (SOP & POS)","vars":3,"minterms":[0,2,4,5,6]}
+```
