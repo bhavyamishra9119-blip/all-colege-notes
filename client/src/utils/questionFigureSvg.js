@@ -34,7 +34,9 @@ export function detectFigureKind(q = '', subjectId = '') {
     if (/transformer|turns ratio|open circuit|short circuit test|emf equation/.test(s)) return 'beee_transformer';
     if (/rectifier|p-n junction|diode|bridge/.test(s)) return 'beee_rectifier';
     if (/bjt|transistor|common emitter|collector|base current|active region/.test(s)) return 'beee_bjt';
-    if (/k-map|karnaugh|boolean|logic gate|half adder|full adder|flip-flop/.test(s)) return 'beee_kmap';
+    if (/\b(?:k-map|karnaugh|minterm|maxterm)\b/.test(s)) return 'beee_kmap';
+    if (/\b(?:logic gate|universal gate|half adder|full adder|flip-flop)\b/.test(s)) return 'beee_logic_gate';
+    if (/\bboolean\b/.test(s)) return 'beee_boolean_laws';
   }
 
   // Applied Physics
@@ -264,22 +266,79 @@ export function getQuestionFigureHtml(question = '', subjectId = '', explicitFig
         <text x="360" y="122" fill="#f9a8d4" font-size="11.5" font-weight="700">Emitter (I<tspan dy="2" font-size="8">E</tspan><tspan dy="-2"> = I</tspan><tspan dy="2" font-size="8">B</tspan><tspan dy="-2"> + I</tspan><tspan dy="2" font-size="8">C</tspan><tspan dy="-2">)</tspan></text>
       </svg>`);
 
-    case 'beee_kmap':
-      return wrapCard('Karnaugh Map (Gray Code Adjacency)', 'DIGITAL LOGIC', `<svg viewBox="0 0 640 155" width="100%" style="display:block;">
+    case 'beee_boolean_laws':
+      return wrapCard('Boolean Algebra & De Morgan Simplification Rules', 'BOOLEAN LOGIC', `<svg viewBox="0 0 640 148" width="100%" style="display:block;max-width:580px;margin:0 auto;">
+        <rect x="4" y="4" width="632" height="140" rx="8" fill="#0b1220" stroke="#1e293b"/>
+        <rect x="24" y="22" width="184" height="104" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="116" y="48" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">1. Complement Law</text>
+        <text x="116" y="76" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">A + A' = 1</text>
+        <text x="116" y="100" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">A · A' = 0</text>
+        <rect x="228" y="22" width="184" height="104" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="320" y="48" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700">2. Distributive Law</text>
+        <text x="320" y="76" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">AB + AB' = A(B+B')</text>
+        <text x="320" y="100" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="700">= A · 1 = A</text>
+        <rect x="432" y="22" width="184" height="104" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="524" y="48" text-anchor="middle" fill="#fcd34d" font-size="11.5" font-weight="700">3. De Morgan's Laws</text>
+        <text x="524" y="76" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">(A·B)' = A' + B'</text>
+        <text x="524" y="100" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">(A+B)' = A' · B'</text>
+      </svg>`);
+
+    case 'beee_logic_gate':
+      return wrapCard('Universal NAND & Logic Gate Equivalence', 'DIGITAL LOGIC', `<svg viewBox="0 0 640 155" width="100%" style="display:block;max-width:580px;margin:0 auto;">
         <rect x="4" y="4" width="632" height="147" rx="8" fill="#0b1220" stroke="#1e293b"/>
-        <g transform="translate(210, 26)">
-          <rect x="0" y="0" width="220" height="104" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-          <line x1="55" y1="0" x2="55" y2="104" stroke="#334155"/>
-          <line x1="110" y1="0" x2="110" y2="104" stroke="#334155"/>
-          <line x1="165" y1="0" x2="165" y2="104" stroke="#334155"/>
-          <line x1="0" y1="26" x2="220" y2="26" stroke="#334155"/>
-          <line x1="0" y1="52" x2="220" y2="52" stroke="#334155"/>
-          <line x1="0" y1="78" x2="220" y2="78" stroke="#334155"/>
-          <text x="110" y="-8" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">CD: 00   01   11   10</text>
-          <text x="-10" y="17" text-anchor="end" fill="#fcd34d" font-size="10">00</text>
-          <text x="-10" y="43" text-anchor="end" fill="#fcd34d" font-size="10">01</text>
-          <text x="-10" y="69" text-anchor="end" fill="#fcd34d" font-size="10">11</text>
-          <text x="-10" y="95" text-anchor="end" fill="#fcd34d" font-size="10">10</text>
+        <text x="320" y="26" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">Universal Gate Realizations (Using Only 2-Input NAND)</text>
+        <rect x="28" y="42" width="176" height="90" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+        <text x="116" y="68" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">1× NAND → NOT</text>
+        <text x="116" y="92" text-anchor="middle" fill="#e2e8f0" font-size="11.5">(A · A)' = A'</text>
+        <text x="116" y="114" text-anchor="middle" fill="#94a3b8" font-size="10">Tie inputs together</text>
+        <rect x="232" y="42" width="176" height="90" rx="8" fill="#0f172a" stroke="#22c55e"/>
+        <text x="320" y="68" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="800">2× NAND → AND</text>
+        <text x="320" y="92" text-anchor="middle" fill="#e2e8f0" font-size="11.5">((A · B)')' = A · B</text>
+        <text x="320" y="114" text-anchor="middle" fill="#94a3b8" font-size="10">NAND + Inverter</text>
+        <rect x="436" y="42" width="176" height="90" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+        <text x="524" y="68" text-anchor="middle" fill="#fcd34d" font-size="11.5" font-weight="800">4× NAND → XOR</text>
+        <text x="524" y="92" text-anchor="middle" fill="#e2e8f0" font-size="11.5">A·B' + A'·B = A ⊕ B</text>
+        <text x="524" y="114" text-anchor="middle" fill="#94a3b8" font-size="10">De Morgan minimal</text>
+      </svg>`);
+
+    case 'beee_kmap':
+      return wrapCard('4-Variable Karnaugh Map (Gray Code & SOP Grouping)', 'DIGITAL LOGIC', `<svg viewBox="0 0 640 190" width="100%" style="display:block;max-width:560px;margin:0 auto;">
+        <rect x="4" y="4" width="632" height="182" rx="8" fill="#0b1220" stroke="#1e293b"/>
+        <g transform="translate(185, 36)">
+          <text x="-14" y="-10" text-anchor="end" fill="#38bdf8" font-size="11" font-weight="800">AB \\ CD</text>
+          <text x="32" y="-10" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">00</text>
+          <text x="97" y="-10" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">01</text>
+          <text x="162" y="-10" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">11</text>
+          <text x="227" y="-10" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">10</text>
+          <rect x="0" y="0" width="260" height="128" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+          <line x1="65" y1="0" x2="65" y2="128" stroke="#334155"/>
+          <line x1="130" y1="0" x2="130" y2="128" stroke="#334155"/>
+          <line x1="195" y1="0" x2="195" y2="128" stroke="#334155"/>
+          <line x1="0" y1="32" x2="260" y2="32" stroke="#334155"/>
+          <line x1="0" y1="64" x2="260" y2="64" stroke="#334155"/>
+          <line x1="0" y1="96" x2="260" y2="96" stroke="#334155"/>
+          <text x="-14" y="21" text-anchor="end" fill="#fcd34d" font-size="11" font-weight="700">00</text>
+          <text x="-14" y="53" text-anchor="end" fill="#fcd34d" font-size="11" font-weight="700">01</text>
+          <text x="-14" y="85" text-anchor="end" fill="#fcd34d" font-size="11" font-weight="700">11</text>
+          <text x="-14" y="117" text-anchor="end" fill="#fcd34d" font-size="11" font-weight="700">10</text>
+          <rect x="70" y="37" width="120" height="54" rx="10" fill="rgba(34,197,94,0.16)" stroke="#22c55e" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="32" y="21" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="97" y="21" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="162" y="21" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="227" y="21" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="32" y="53" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="97" y="53" text-anchor="middle" fill="#22c55e" font-size="13" font-weight="800">1</text>
+          <text x="162" y="53" text-anchor="middle" fill="#22c55e" font-size="13" font-weight="800">1</text>
+          <text x="227" y="53" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="32" y="85" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="97" y="85" text-anchor="middle" fill="#22c55e" font-size="13" font-weight="800">1</text>
+          <text x="162" y="85" text-anchor="middle" fill="#22c55e" font-size="13" font-weight="800">1</text>
+          <text x="227" y="85" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="32" y="117" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="97" y="117" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="162" y="117" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="227" y="117" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">0</text>
+          <text x="130" y="146" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">Example Quad: m(5, 7, 13, 15) = B · D</text>
         </g>
       </svg>`);
 

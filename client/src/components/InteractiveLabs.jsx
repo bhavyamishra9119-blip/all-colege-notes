@@ -1603,7 +1603,14 @@ export function InteractiveLabRouter({ rawJson, spec: directSpec = null, paperMo
     );
   }
 
-  const kind = String(spec.type || '').toLowerCase();
+  const rawKind = String(spec.type || spec.engine || '').toLowerCase();
+  const aliasMap = {
+    kmap: 'kmap_lab',
+    logic_gate: 'logic_gate_lab',
+    echarts_param: 'echarts_slider_lab',
+    algo_trace: 'algo_memory_lab'
+  };
+  const kind = aliasMap[rawKind] || rawKind;
   if (kind === 'logic_gate_lab') {
     return <LogicGateLab spec={spec} rawJson={rawJson} paperMode={paperMode} />;
   }

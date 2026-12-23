@@ -1360,6 +1360,15 @@ button,
   overflow-wrap: anywhere;
 }
 
+.notes-html-content svg:not(.lucide):not(.katex-svg) {
+  max-width: 640px;
+  max-height: 440px;
+  width: 100%;
+  height: auto;
+  margin: 12px auto;
+  display: block;
+}
+
 /* =========================================================================
    KATEX MATHEMATICAL ENGINE TYPOGRAPHY & LAYOUT INTEGRATION
    ========================================================================= */
