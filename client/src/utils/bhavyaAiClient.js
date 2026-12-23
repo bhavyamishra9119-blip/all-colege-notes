@@ -745,7 +745,7 @@ export async function generateWithBhavyaAI({
   if (options.deepThink) {
     apiParams = { ...apiParams, thinkingBudget: 4096 };
   } else if (apiParams && !apiParams.thinkingBudget) {
-    apiParams = { ...apiParams, thinkingBudget: 1024 };
+    apiParams = { ...apiParams, thinkingBudget: 2048 };
   }
 
   const streamChunkHandler = onChunk
@@ -809,9 +809,9 @@ export async function generateWithBhavyaAI({
     addAttempt({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });
   }
   addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-3-flash-preview', key: customKeys.gemini });
+  addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
   addAttempt({ type: 'openai', provider: 'nvidia', model: 'nvidia/nemotron-3-ultra-550b-a55b', key: '' });
   addAttempt({ type: 'openai', provider: 'groq', model: 'openai/gpt-oss-120b', key: customKeys.groq });
-  addAttempt({ type: 'gemini', provider: 'gemini', model: 'gemini-2.5-flash', key: customKeys.gemini });
   addAttempt({ type: 'openai', provider: 'groq', model: 'qwen/qwen3.8-27b', key: customKeys.groq });
   addAttempt({ type: 'openai', provider: 'cohere', model: 'command-r-plus-08-2024', key: '' });
   addAttempt({ type: 'openai', provider: 'mistral', model: 'codestral-latest', key: '' });

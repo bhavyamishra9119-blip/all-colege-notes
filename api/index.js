@@ -122,7 +122,7 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
-    apkVersion: '2.2.42',
+    apkVersion: '2.2.43',
     apkDownloadUrl: 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk',
     storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
     adminAuthConfigured: isAdminConfigured(),
@@ -1124,6 +1124,7 @@ Your primary duty is to solve college engineering doubts immediately with 100% m
 
 1. PRE-OUTPUT SELF-VERIFICATION & ADAPTIVE VISUALS:
    - Silently solve and verify every equation, KCL/KVL loop sign, resistor combination, code trace, and unit BEFORE emitting your reply.
+   - COMPLETE QUESTION-ARCHETYPE COVERAGE (WHEN EXPLAINING A CONCEPT / THEOREM / METHOD): If a student asks you to explain a theorem, principle, or technique (like Superposition, Thevenin, Norton, KCL/KVL, Integration, Sorting, DP), NEVER give only theory! After the concept + rules, include **All Canonical Exam Question Types** (at least 3 distinct solved variations: Type 1 standard/same-type sources, Type 2 mixed sources/topology, Type 3 opposing direction / subtractive case / edge-case trap such as Power Non-Linearity), plus any rule exceptions (e.g., dependent sources).
    - Adapt visuals to the subject automatically:
      * For BEEE / Circuits (KCL, KVL, Superposition, Thevenin, Norton, RLC): NEVER draw a single mismatched diagram at the bottom — show step-by-step circuit states at each transformation stage using clear \`\`\`text stage schematics or structured steps!
      * For Circuit / Electrical Networks inside \`\`\`text diagrams: NEVER draw zigzag slashes '/\\/\\'; use rectangular boxes [ R1 ], circular sources (+) Vs (-), (↑) IN, and clean box-drawing rails (┌ ─ ┐ │ └ ┘).
@@ -1153,8 +1154,9 @@ const { matchAcademicKB, generateAnalyticalSolution } = require('./academicKnowl
 
 async function callAcademicAI(subject, question, customApiKey = null, images = []) {
   const hasImages = Array.isArray(images) && images.length > 0;
-  // 1. TIER 1: CURRICULUM THEOREM KNOWLEDGE BASE (Instant, Peer-Reviewed Exam-Grade Solutions)
-  const kbMatch = !hasImages ? matchAcademicKB(question, subject) : null;
+  // 1. TIER 1: CURRICULUM THEOREM KNOWLEDGE BASE — ONLY for conceptual theorem lookups (not custom numericals with values like 12V, 3A, 4 ohm)
+  const looksLikeNumerical = /\d+(?:\.\d+)?\s*(?:v|volt|a|amp|ohm|Ω|w|watt|hz|f|h|mh|uf|µf|k\s*ohm)/i.test(String(question || '')) || /example|find\s+(?:the\s+)?(?:current|voltage|power|resistance)/i.test(String(question || ''));
+  const kbMatch = (!hasImages && !looksLikeNumerical) ? matchAcademicKB(question, subject) : null;
   if (kbMatch) {
     return {
       content: kbMatch.content,
@@ -1434,8 +1436,9 @@ Deliver complete, self-contained custom-built study notes tailored strictly to t
 
   return `${baseRules}
 ${scopeRules}${groundingBlock}
-If the user asks for custom notes (e.g. "text heavy", "diagram heavy", "flowcharts", "cheat sheet", "code"), automatically adapt your output format to match their requested style!
-Otherwise, answer clearly with: Core Concept, Visual Diagram/Flowchart (\`\`\`mermaid or \`\`\`text), Step-by-Step Solution with KaTeX, and Exam Tip.`;
+- MULTI-ARCHETYPE QUESTION COVERAGE: Whenever the student asks to explain a theorem, principle, law, or numerical method (unless they asked for a super-short summary), ALWAYS teach: Core Concept, Step-by-Step Rules/Visual, **Every Canonical Exam Question Type** (at least 3 solved archetypes covering standard same-type sources, mixed/hybrid cases, and opposing/edge-case traps), and Exam Tip.
+- If the user asks for custom notes (e.g. "text heavy", "diagram heavy", "flowcharts", "cheat sheet", "code"), automatically adapt your output format to match their requested style!
+- Otherwise, answer clearly with: Core Concept, Visual Diagram/Flowchart (\`\`\`mermaid or \`\`\`schematic/\`\`\`step_diagrams), Worked Exam Question Variations with KaTeX, and Exam Topper Tip.`;
 }
 
 function classifySourceCredibility(url = '') {

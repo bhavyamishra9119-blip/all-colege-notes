@@ -178,8 +178,22 @@ export default {
       id: "u1-s3-q5",
       level: "medium",
       marks: "4M",
-      q: "Using Superposition Theorem, find the downward current $I_L$ through $R_L = 6\\,\\Omega$ connected to a node fed by a $24\\text{ V}$ source via $R_1 = 6\\,\\Omega$ and an upward $2\\text{ A}$ current source.",
+      q: "[Type 1 — Two Voltage Sources] A T-network has left branch $V_1 = 24\\text{ V}$ in series with $R_1 = 6\\,\\Omega$, right branch $V_2 = 12\\text{ V}$ in series with $R_2 = 6\\,\\Omega$, and center resistor $R_3 = 3\\,\\Omega$ connected from the middle junction to ground. Using Superposition Theorem, find the downward current $I$ through $R_3$.",
+      ans: "1. **Case 1 ($V_1 = 24\\text{ V}$ active alone, $V_2$ shorted):**\n   $$R_{23} = 6 \\parallel 3 = \\frac{6 \\times 3}{6 + 3} = 2\\,\\Omega \\implies I_{s1} = \\frac{24}{6 + 2} = 3\\text{ A}$$\n   By Current Divider: $I' = 3 \\times \\frac{6}{6 + 3} = 2\\text{ A (downward)}$.\n2. **Case 2 ($V_2 = 12\\text{ V}$ active alone, $V_1$ shorted):**\n   $$R_{13} = 6 \\parallel 3 = 2\\,\\Omega \\implies I_{s2} = \\frac{12}{6 + 2} = 1.5\\text{ A}$$\n   By Current Divider: $I'' = 1.5 \\times \\frac{6}{6 + 3} = 1\\text{ A (downward)}$.\n3. **Total Current:** $I = I' + I'' = 2 + 1 = \\mathbf{3\\text{ A (downward)}}$."
+    },
+    {
+      id: "u1-s3-q5b",
+      level: "medium",
+      marks: "4M",
+      q: "[Type 2 — Mixed Voltage + Current Source] Using Superposition Theorem, find the downward current $I_L$ through $R_L = 6\\,\\Omega$ connected to a node fed by a $24\\text{ V}$ source via $R_1 = 6\\,\\Omega$ and an upward $2\\text{ A}$ current source.",
       ans: "1. **Case 1 ($24\\text{ V}$ active alone, $2\\text{ A}$ open-circuited):**\n   $$I_L' = \\frac{24}{6 + 6} = 2\\text{ A (downward)}$$\n2. **Case 2 ($2\\text{ A}$ active alone, $24\\text{ V}$ short-circuited):**\n   By Current Divider between parallel $6\\,\\Omega$ and $6\\,\\Omega$:\n   $$I_L'' = 2 \\times \\frac{6}{6 + 6} = 1\\text{ A (downward)}$$\n3. **Total Current:**\n   $$I_L = I_L' + I_L'' = 2 + 1 = 3\\text{ A (downward)}$$\n**Final Answer:** $I_L = 3\\text{ A}$."
+    },
+    {
+      id: "u1-s3-q5c",
+      level: "hard",
+      marks: "6M",
+      q: "[Type 3 — Opposing Sources & The Power Trap] A single series loop contains $V_1 = 30\\text{ V}$ (pushing current clockwise), $R_1 = 3\\,\\Omega$, $R_2 = 2\\,\\Omega$, and $V_2 = 10\\text{ V}$ (pushing current counter-clockwise). Using Superposition Theorem, find (a) the net current $I$ in the loop and (b) the true power $P$ dissipated in $R_2$, explaining why $P \\neq P' + P''$.",
+      ans: "1. **Case 1 ($V_1 = 30\\text{ V}$ active alone, $V_2$ shorted):** $I' = \\frac{30}{3 + 2} = 6\\text{ A (clockwise)}$.\n2. **Case 2 ($V_2 = 10\\text{ V}$ active alone, $V_1$ shorted):** $I'' = \\frac{10}{3 + 2} = 2\\text{ A (counter-clockwise)}$.\n3. **Net Current (Opposing Directions):** $I = I' - I'' = 6 - 2 = \\mathbf{4\\text{ A (clockwise)}}$.\n4. **True Power in $R_2$:** $P = I^2 R_2 = 4^2 \\times 2 = \\mathbf{32\\text{ W}}$. Adding $P' + P'' = 6^2(2) + 2^2(2) = 80\\text{ W}$ is invalid because power is quadratic ($P \\propto I^2$), not linear."
     },
     {
       id: "u1-s3-q6",
