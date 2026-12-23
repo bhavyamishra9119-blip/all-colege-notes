@@ -33,7 +33,16 @@ assert.match(repaired, /x²/);
 assert.match(repaired, /Ω/);
 assert.match(repaired, /<br\/>/);
 
-// 5. Schematic JSON label normalization preserves structural keys
+// 5. Heal illegal `--` undirected edges outside quotes + literal `\n` inside labels (without corrupting \neq or inline labels)
+const expertFlow = repairMermaidBlock(
+  'flowchart TD\n  User("User (Non-Expert)") -- UI("User Interface")\n  UI -- IE("Inference Engine\\n(The<br/>Brain)")\n  A["x -- y"] -- yes --> B["a \\neq b"]'
+);
+assert.match(expertFlow, /User\("User \(Non-Expert\)"\) --- UI\("User Interface"\)/);
+assert.match(expertFlow, /UI --- IE\("Inference Engine<br\/>\(The<br\/>Brain\)"\)/);
+assert.doesNotMatch(expertFlow, /\\n/);
+assert.match(expertFlow, /A\["x -- y"\] -- yes --> B\["a ≠ b"\]/);
+
+// 6. Schematic JSON label normalization preserves structural keys
 const normSpec = normalizeDiagramSpecStrings({
   type: 'right_triangle',
   title: 'Impedance ($Z = \\sqrt{R^2 + X_L^2}$)',
@@ -44,4 +53,4 @@ assert.equal(normSpec.type, 'right_triangle');
 assert.equal(normSpec.angleLabel, 'θ');
 assert.equal(normSpec.baseLabel, 'R = 4Ω');
 
-console.log('Diagram normalizer unit tests passed: all 5 assertion groups verified.');
+console.log('Diagram normalizer unit tests passed: all 6 assertion groups verified.');

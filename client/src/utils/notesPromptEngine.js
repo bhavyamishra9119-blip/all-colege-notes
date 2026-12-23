@@ -231,7 +231,7 @@ KATEX SPECIFICATION:
 
 5. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
 NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately. Choose the exact visual engine that fits the concept:
-1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (strongly prefer vertical \`flowchart TD\` over wide horizontal \`flowchart LR\` so mobile screens never clip). Quote every node label (2–5 words max) and edge label (1–3 words max); NEVER leave empty \`[]\` node labels; NEVER put LaTeX/KaTeX (\`$\`, \`_\`, \`{}\`, \`\\\`), HTML tags (\`<br/>\`, \`<b>\`), or angle brackets (\`<stdio.h>\`, \`<Heap>\`) inside Mermaid labels—write plain text like \`Isc\`, \`Req\`, \`RL\`, \`Heap Memory\`, \`stdio.h\`. For \`mindmap\`, keep depth <= 3 with short root labels and pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
+1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (strongly prefer vertical \`flowchart TD\` over wide horizontal \`flowchart LR\` so mobile screens never clip). ONLY use \`-->\`, \`<-->\`, or \`---\` (three hyphens) between nodes — NEVER use \`--\` (two hyphens) as a connector. Quote every node label (2–5 words max) and edge label (1–3 words max); NEVER leave empty \`[]\` node labels; NEVER put LaTeX/KaTeX (\`$\`, \`_\`, \`{}\`, \`\\\`), literal \`\\n\`, or angle brackets (\`<stdio.h>\`, \`<Heap>\`) inside Mermaid labels—write plain text like \`Isc\`, \`Req\`, \`RL\`, \`Heap Memory\`, \`stdio.h\`. For \`mindmap\`, keep depth <= 3 with short root labels and pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
 2. WAVEFORMS, MATH PLOTS, FUNCTION GRAPHS, BAR/LINE DATA -> Use \`\`\`chart JSON:
 \`\`\`chart
 {
@@ -291,7 +291,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
   * Pure Theory (UHV, English, IT): Prioritize clear structured points and comparison tables without forced decorative diagrams.
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, NEVER \`\\(...\\)\` or \`\\[...\\]\`. ALWAYS use stacked \`\\frac{num}{den}\` (NEVER single-line slash fractions like \`(w0 L)/R\` or \`Vth^2 / (4 Rth)\`) and braced subscripts (\`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$P_{\\max}$\`, \`$I_{sc}$\`, \`$V_{oc}$\`), escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`. NEVER wrap programming code/signatures/headers (\`malloc()\`, \`calloc(n, size)\`, \`*ptr\`, \`#include <stdio.h>\`) in \`$...$\`—use backticks (\`...\`) or code fences instead.
-- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels with ZERO LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`interactive_lab (\`logic_gate_lab\`, \`kmap_lab\`, \`echarts_slider_lab\`, \`algo_memory_lab\`, \`thevenin_lab\`), \`\`\`schematic (\`circuit_netlist\`, \`phasor_diagram\`, \`dsa_trace\`, \`fbd\`, \`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), \`\`\`math_check (\`linear_system\`, \`determinant\`, \`series_rlc\`, \`dc_netlist\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\` paired with \`### Step 1\`, \`### Step 2\` headings). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
+- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels, ALWAYS use \`-->\`, \`<-->\`, or \`---\` between nodes (NEVER \`--\` two hyphens), with ZERO literal \`\\n\` or LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`interactive_lab (\`logic_gate_lab\`, \`kmap_lab\`, \`echarts_slider_lab\`, \`algo_memory_lab\`, \`thevenin_lab\`), \`\`\`schematic (\`circuit_netlist\`, \`phasor_diagram\`, \`dsa_trace\`, \`fbd\`, \`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), \`\`\`math_check (\`linear_system\`, \`determinant\`, \`series_rlc\`, \`dc_netlist\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\` paired with \`### Step 1\`, \`### Step 2\` headings). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 
@@ -854,17 +854,23 @@ export function repairMermaidBlock(rawCode) {
     .replace(/```$/i, '')
     .trim();
 
-  // Strip KaTeX delimiters, HTML styling tags, entities, while preserving <br/> breaks for Mermaid's lineBreakRegex
-  code = code.replace(/\$\$([^$]+)\$\$/g, (_, expr) => expr.trim());
-  code = code.replace(/\$(?!\s*\d+(?:[.,]\d+)?(?:\s|$))([^$\n]+)\$/g, (_, expr) => expr.trim());
-  code = code.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-  code = code.replace(/<br\s*\/?>/gi, '@@MERMAID_BR@@');
-  code = code.replace(/<\/?(?:b|strong|i|em|code|span|sub|sup)>/gi, '');
-  // Preserve text inside pseudo-tags like <Heap Memory>, <Data>, <stdio.h> so strict DOMPurify won't strip the entire node label
-  code = code.replace(/<([A-Za-z0-9_.\s\/-]{1,40})>/g, '$1');
-  code = code.replace(/@@MERMAID_BR@@/g, '<br/>');
+  // Strip KaTeX delimiters, smart quotes, HTML styling tags, entities, while preserving <br/> breaks for Mermaid's lineBreakRegex
+  code = code
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/\$\$([^$]+)\$\$/g, (_, expr) => expr.trim())
+    .replace(/\$(?!\s*\d+(?:[.,]\d+)?(?:\s|$))([^$\n]+)\$/g, (_, expr) => expr.trim())
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/<br\s*\/?>/gi, '@@MERMAID_BR@@')
+    .replace(/<\/?(?:b|strong|i|em|code|span|sub|sup)>/gi, '')
+    // Preserve text inside pseudo-tags like <Heap Memory>, <Data>, <stdio.h> so strict DOMPurify won't strip the entire node label
+    .replace(/<([A-Za-z0-9_.\s\/-]{1,40})>/g, '$1')
+    .replace(/@@MERMAID_BR@@/g, '<br/>')
+    .replace(/(<br\s*\/?>\s*){2,}/gi, '<br/>');
 
-  // Quote, normalize & word-wrap flowchart/graph node & edge labels and prevent empty boxes
+  // Quote, normalize & word-wrap flowchart/graph node & edge labels and prevent empty boxes + illegal `--` edges
   if (/^\s*(flowchart|graph)\b/i.test(code)) {
     code = code
       .split('\n')
@@ -881,7 +887,7 @@ export function repairMermaidBlock(rawCode) {
         let repairedLine = line.replace(/\b([A-Za-z0-9_-]+)\[\s*(?:"\s*"|'\s*')?\s*\]/g, '$1["$1"]');
 
         // Single-pass repair: normalize quoted labels ("...") AND auto-quote & wrap unquoted brackets/diamonds/edges
-        return repairedLine.replace(
+        repairedLine = repairedLine.replace(
           /"([^"\n]*)"|(\b[A-Za-z0-9_-]+)\[(?![\[(/\\"'])([^\[\]\n]+?)\]|(\b[A-Za-z0-9_-]+)\{(?!\{|\\|"|')([^{}\n]+?)\}|\|(?!")([^|\n]+?)\|/g,
           (full, quotedText, boxId, boxLabel, diaId, diaLabel, edgeLabel) => {
             if (quotedText !== undefined) {
@@ -903,6 +909,15 @@ export function repairMermaidBlock(rawCode) {
             return full;
           }
         );
+
+        // Repair illegal two-hyphen links (`User(...) -- UI(...)`) strictly OUTSIDE "..." quotes
+        const unquotedPart = repairedLine.replace(/"[^"\n]*"/g, '');
+        if (/\s--\s/.test(unquotedPart) && !/-->|---|-\.->|==>/.test(unquotedPart)) {
+          repairedLine = repairedLine.replace(/"[^"\n]*"|(\s--\s)/g, (m, badEdge) =>
+            badEdge ? ' --- ' : m
+          );
+        }
+        return repairedLine;
       })
       .join('\n');
   }

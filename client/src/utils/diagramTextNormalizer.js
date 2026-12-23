@@ -132,8 +132,8 @@ export function normalizeRawMathToHtmlTags(input = '') {
 export function formatForMermaidLabel(raw = '', maxChars = 28) {
   let str = replaceLatexSymbols(raw);
 
-  // Normalize explicit <br/> to newline first so intentional breaks stay intact
-  str = str.replace(/<br\s*\/?>/gi, '\n');
+  // Normalize explicit <br/> and standalone literal \n (excluding LaTeX \neq, \nu, \nabla, \not) cleanly
+  str = str.replace(/\\n(?!(?:eq|u|abla|ot(?:in)?|atural)\b)|<br\s*\/?>/gi, '\n');
 
   // Convert HTML <sub>/<sup> and LaTeX _{...} / ^{...} cleanly into Unicode or compact notation
   str = str
@@ -185,7 +185,7 @@ export function formatForMermaidLabel(raw = '', maxChars = 28) {
     if (current) wrappedLines.push(current);
   }
 
-  return wrappedLines.join('<br/>');
+  return wrappedLines.join('<br/>').replace(/(<br\s*\/?>\s*){2,}/gi, '<br/>');
 }
 
 const MATH_TOKEN_DETECT_RE = /<sub>|<sup>|_\{|\^\{|\$(?=[^$\n]*[\\_^={}])|\\(?:Omega|omega|theta|varphi|phi|pi|Delta|delta|mu|alpha|beta|gamma|lambda|sigma|pm|times|cdot|leq|geq|neq|approx|infty|degree|rightarrow|leftrightarrow)|(?<![A-Za-z0-9_])[A-Za-zΩωθφΔ]_([A-Za-z0-9+-]{1,4})(?![A-Za-z0-9_])|[A-Za-z0-9)]\^[+-]?[A-Za-z0-9]{1,4}/i;

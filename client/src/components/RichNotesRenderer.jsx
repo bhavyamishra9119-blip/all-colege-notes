@@ -264,8 +264,11 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
           <pre className="ai-diagram-source"><code>{code}</code></pre>
         ) : errorMsg ? (
           <div className="ai-diagram-fallback">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fbbf24', fontSize: '0.78rem', marginBottom: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fbbf24', fontSize: '0.78rem', marginBottom: '4px' }}>
               <AlertTriangle size={14} /> Diagram preview fallback (showing structured source):
+            </div>
+            <div style={{ fontSize: '0.72rem', color: paperMode ? '#64748b' : '#94a3b8', fontFamily: 'monospace', marginBottom: '8px' }}>
+              {errorMsg}
             </div>
             <pre className="ai-diagram-source"><code>{code}</code></pre>
           </div>
