@@ -5097,7 +5097,7 @@ button:not(:disabled):not(.no-glow):hover {
 }
 
 .acn-hero-formula {
-  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
+  font-size: clamp(1.05rem, 1.85vw, 1.32rem);
   font-weight: 800;
   letter-spacing: 0.01em;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

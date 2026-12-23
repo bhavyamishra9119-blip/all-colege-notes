@@ -7,6 +7,7 @@ import SmartDiagramRenderer from './SmartDiagramRenderer';
 import { VisualBlockRouter } from './VisualBlockRouter';
 import {
   DOMPURIFY_NOTES_CONFIG,
+  compileFlowchartGraphSpec,
   repairMermaidBlock,
   safeRenderMermaid
 } from '../utils/notesPromptEngine';
@@ -563,6 +564,12 @@ function isStepDiagramsSegment(seg) {
 function renderStandardSegment(seg, idx, paperMode) {
   if (seg.type === 'mermaid') {
     return <MermaidDiagramBlock key={`mmd-${idx}`} code={seg.content} paperMode={paperMode} />;
+  }
+  if (seg.type === 'schematic') {
+    const compiledFlow = compileFlowchartGraphSpec(seg.content);
+    if (compiledFlow) {
+      return <MermaidDiagramBlock key={`mmd-fg-${idx}`} code={compiledFlow} paperMode={paperMode} />;
+    }
   }
   if (seg.type === 'diagram') {
     return <SmartDiagramRenderer key={`diag-${idx}`} rawJson={seg.content} paperMode={paperMode} />;

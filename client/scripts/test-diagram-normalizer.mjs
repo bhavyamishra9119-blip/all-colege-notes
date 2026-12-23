@@ -5,7 +5,7 @@ import {
   normalizeRawMathToHtmlTags,
   replaceLatexSymbols
 } from '../src/utils/diagramTextNormalizer.js';
-import { repairMermaidBlock } from '../src/utils/notesPromptEngine.js';
+import { compileFlowchartGraphSpec, repairMermaidBlock } from '../src/utils/notesPromptEngine.js';
 
 // 1. Preserve snake_case code identifiers while normalizing true math variables
 assert.equal(normalizeRawMathToHtmlTags('binary_search(arr, x_0)'), 'binary_search(arr, x<sub>0</sub>)');
@@ -53,4 +53,21 @@ assert.equal(normSpec.type, 'right_triangle');
 assert.equal(normSpec.angleLabel, 'θ');
 assert.equal(normSpec.baseLabel, 'R = 4Ω');
 
-console.log('Diagram normalizer unit tests passed: all 6 assertion groups verified.');
+// 7. Compile typed flowchart_graph JSON cleanly to crash-proof Mermaid (never `--` edges or broken `\n`)
+const compiledGraph = compileFlowchartGraphSpec({
+  type: 'flowchart_graph',
+  direction: 'TD',
+  nodes: [
+    { id: 'U', label: 'User (Non-Expert)', shape: 'round' },
+    { id: 'IE', label: 'Inference Engine ($V_{th}$)' }
+  ],
+  edges: [
+    { from: 'U', to: 'IE', label: 'ask query', arrow: '--' }
+  ]
+});
+assert.match(compiledGraph, /^flowchart TD/m);
+assert.match(compiledGraph, /U\("User \(Non-Expert\)"\)/);
+assert.match(compiledGraph, /IE\["Inference Engine \(Vth\)"\]/);
+assert.match(compiledGraph, /U ---\|"ask query"\| IE/);
+
+console.log('Diagram normalizer unit tests passed: all 7 assertion groups verified.');

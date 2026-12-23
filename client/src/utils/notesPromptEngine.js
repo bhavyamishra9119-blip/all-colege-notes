@@ -231,7 +231,7 @@ KATEX SPECIFICATION:
 
 5. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
 NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately. Choose the exact visual engine that fits the concept:
-1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> Use \`\`\`mermaid blocks (strongly prefer vertical \`flowchart TD\` over wide horizontal \`flowchart LR\` so mobile screens never clip). ONLY use \`-->\`, \`<-->\`, or \`---\` (three hyphens) between nodes — NEVER use \`--\` (two hyphens) as a connector. Quote every node label (2–5 words max) and edge label (1–3 words max); NEVER leave empty \`[]\` node labels; NEVER put LaTeX/KaTeX (\`$\`, \`_\`, \`{}\`, \`\\\`), literal \`\\n\`, or angle brackets (\`<stdio.h>\`, \`<Heap>\`) inside Mermaid labels—write plain text like \`Isc\`, \`Req\`, \`RL\`, \`Heap Memory\`, \`stdio.h\`. For \`mindmap\`, keep depth <= 3 with short root labels and pure indentation ONLY (NEVER add \`-->\` arrows or \`{}\` braces inside mindmap nodes).
+1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> STRONGLY PREFER typed JSON \`\`\`schematic \`{"type":"flowchart_graph","direction":"TD","nodes":[{"id":"U","label":"User"}],"edges":[{"from":"U","to":"IE","label":"Query","arrow":"-->"}]}\` (arrow options: \`"-->"\`, \`"---"\`, \`"-.->"\`, \`"<-->"\`) which compiles deterministically to 100% crash-proof flowcharts! If using raw \`\`\`mermaid directly, ONLY use \`-->\`, \`<-->\`, or \`---\` (never \`--\`), short quoted non-empty labels, ZERO literal \`\\n\` or LaTeX \`$\`/\`_\`/\`{}\`. For \`mindmap\`, depth <= 3 with pure indentation ONLY.
 2. WAVEFORMS, MATH PLOTS, FUNCTION GRAPHS, BAR/LINE DATA -> Use \`\`\`chart JSON:
 \`\`\`chart
 {
@@ -267,7 +267,7 @@ Supported \`"type"\` values:
 - Logic Gates & Universal NAND Realizations: \`{"type":"logic_gate_lab","title":"Logic Gate Sandbox","defaultGate":"NAND4_XOR"}\` (gates: "NOT", "AND", "OR", "NAND", "NOR", "XOR", "XNOR", "NAND4_XOR", "NAND5_XNOR").
 - Karnaugh Map (SOP/POS Minimization): \`{"type":"kmap_lab","title":"3-Var K-Map Minimizer","vars":3,"minterms":[0,2,4,5,6]}\` (supports vars 2, 3, or 4).
 - Interactive Slider Curves (AC Resonance / Taylor / Waves): \`{"type":"echarts_slider_lab","preset":"rlc_resonance"}\` (presets: "rlc_resonance", "taylor_series", "damped_wave").
-- C Memory / Pointer / DSA Trace: \`{"type":"algo_memory_lab","preset":"binary_search"}\` (presets: "binary_search", "pointer_dma", "recursion_stack").
+- C Memory / Pointer / DSA Trace: \`{"type":"algo_memory_lab","preset":"binary_search","array":[10,22,35,47,58],"target":35}\` (presets: "binary_search", "bubble_sort", "pointer_dma", "recursion_stack"; supports custom array/target!).
 - Thevenin / Maximum Power Slider Lab: \`{"type":"thevenin_lab"}\`.
 - Strictly offline \`\`\`interactive_widget HTML/JS fallback ONLY if a unique topic needs custom simulation not covered above (use only CSS vars --bg, --surface, --border, --text, --muted, --accent, --high; ZERO external CDN script/link tags).
 5. DETERMINISTIC MATH / CIRCUIT VERIFICATION (optional for numericals & matrices) -> Use \`\`\`math_check JSON:
@@ -291,7 +291,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
   * Pure Theory (UHV, English, IT): Prioritize clear structured points and comparison tables without forced decorative diagrams.
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, NEVER \`\\(...\\)\` or \`\\[...\\]\`. ALWAYS use stacked \`\\frac{num}{den}\` (NEVER single-line slash fractions like \`(w0 L)/R\` or \`Vth^2 / (4 Rth)\`) and braced subscripts (\`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$P_{\\max}$\`, \`$I_{sc}$\`, \`$V_{oc}$\`), escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`. NEVER wrap programming code/signatures/headers (\`malloc()\`, \`calloc(n, size)\`, \`*ptr\`, \`#include <stdio.h>\`) in \`$...$\`—use backticks (\`...\`) or code fences instead.
-- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels, ALWAYS use \`-->\`, \`<-->\`, or \`---\` between nodes (NEVER \`--\` two hyphens), with ZERO literal \`\\n\` or LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`interactive_lab (\`logic_gate_lab\`, \`kmap_lab\`, \`echarts_slider_lab\`, \`algo_memory_lab\`, \`thevenin_lab\`), \`\`\`schematic (\`circuit_netlist\`, \`phasor_diagram\`, \`dsa_trace\`, \`fbd\`, \`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), \`\`\`math_check (\`linear_system\`, \`determinant\`, \`series_rlc\`, \`dc_netlist\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\` paired with \`### Step 1\`, \`### Step 2\` headings). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
+- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels, ALWAYS use \`-->\`, \`<-->\`, or \`---\` between nodes (NEVER \`--\` two hyphens), with ZERO literal \`\\n\` or LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`interactive_lab (\`logic_gate_lab\`, \`kmap_lab\`, \`echarts_slider_lab\`, \`algo_memory_lab\`, \`thevenin_lab\`), \`\`\`schematic (\`flowchart_graph\`, \`circuit_netlist\`, \`phasor_diagram\`, \`dsa_trace\`, \`fbd\`, \`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), \`\`\`math_check (\`linear_system\`, \`determinant\`, \`series_rlc\`, \`dc_netlist\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\` paired with \`### Step 1\`, \`### Step 2\` headings). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - Be direct and concise—no filler greetings or empty wrap-ups.`;
 
@@ -841,6 +841,70 @@ function cleanKaTeXBody(math) {
     .replace(/\bV_?rms\b/g, 'V_{rms}')
     .replace(/\bV_?avg\b/g, 'V_{avg}')
     .replace(/([A-Za-z0-9])_([a-zA-Z0-9]{2,})\b/g, '$1_{$2}');
+}
+
+export function compileFlowchartGraphSpec(rawOrObj) {
+  let spec = rawOrObj;
+  if (typeof rawOrObj === 'string') {
+    try {
+      const cleaned = rawOrObj.trim().replace(/^json\s*\n/i, '').replace(/,\s*([}\]])/g, '$1');
+      spec = JSON.parse(cleaned);
+    } catch {
+      return null;
+    }
+  }
+  if (!spec || typeof spec !== 'object' || String(spec.type || '').toLowerCase() !== 'flowchart_graph') {
+    return null;
+  }
+
+  const dir = ['TD', 'TB', 'LR', 'RL', 'BT'].includes(String(spec.direction || '').toUpperCase())
+    ? String(spec.direction).toUpperCase()
+    : 'TD';
+  const nodes = Array.isArray(spec.nodes) ? spec.nodes : [];
+  const edges = Array.isArray(spec.edges) ? spec.edges : [];
+  if (nodes.length === 0 && edges.length === 0) return null;
+
+  const sanitizeId = (id, idx) =>
+    String(id || `N${idx}`).replace(/[^A-Za-z0-9_]/g, '_') || `N${idx}`;
+
+  const lines = [`flowchart ${dir}`];
+  const declaredIds = new Set();
+
+  nodes.forEach((n, idx) => {
+    const id = sanitizeId(n?.id, idx);
+    declaredIds.add(id);
+    const label = formatForMermaidLabel(String(n?.label || n?.id || `Node ${idx + 1}`), 26) || id;
+    const shape = String(n?.shape || 'rect').toLowerCase();
+    if (shape === 'diamond' || shape === 'decision') {
+      lines.push(`  ${id}{"${label}"}`);
+    } else if (shape === 'round' || shape === 'pill') {
+      lines.push(`  ${id}("${label}")`);
+    } else if (shape === 'circle') {
+      lines.push(`  ${id}(("${label}"))`);
+    } else {
+      lines.push(`  ${id}["${label}"]`);
+    }
+  });
+
+  const allowedArrows = new Set(['-->', '---', '-.->', '<-->', '==>']);
+  edges.forEach((e, idx) => {
+    const fromId = sanitizeId(e?.from, `f${idx}`);
+    const toId = sanitizeId(e?.to, `t${idx}`);
+    const rawArrow = String(e?.arrow || '-->').trim();
+    const arrow = allowedArrows.has(rawArrow) ? rawArrow : rawArrow === '--' ? '---' : '-->';
+    const edgeLabel = e?.label ? formatForMermaidLabel(String(e.label), 20) : '';
+    if (!declaredIds.has(fromId)) {
+      declaredIds.add(fromId);
+      lines.push(`  ${fromId}["${fromId}"]`);
+    }
+    if (!declaredIds.has(toId)) {
+      declaredIds.add(toId);
+      lines.push(`  ${toId}["${toId}"]`);
+    }
+    lines.push(edgeLabel ? `  ${fromId} ${arrow}|"${edgeLabel}"| ${toId}` : `  ${fromId} ${arrow} ${toId}`);
+  });
+
+  return lines.join('\n');
 }
 
 function formatMermaidMathLabels(str) {

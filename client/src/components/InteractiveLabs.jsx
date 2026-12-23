@@ -143,10 +143,30 @@ function IeeeNandMini({ x, y, label, active, selected, onClick }) {
   );
 }
 
+function GlowLine({ x1, y1, x2, y2, stroke, glow = false, width = 3 }) {
+  return (
+    <>
+      {glow && (
+        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeOpacity="0.28" strokeWidth={width + 5} strokeLinecap="round" />
+      )}
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth={width} strokeLinecap="round" />
+    </>
+  );
+}
+
+function GlowPath({ d, stroke, glow = false, width = 2.6 }) {
+  return (
+    <>
+      {glow && (
+        <path d={d} fill="none" stroke={stroke} strokeOpacity="0.26" strokeWidth={width + 4.5} strokeLinecap="round" />
+      )}
+      <path d={d} fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" />
+    </>
+  );
+}
+
 export function LogicGateSvg({ gate = 'AND', a = 1, b = 0, y = 0, quizHidden = false }) {
-  const uid = useId().replace(/:/g, '');
-  const glowId = `wireGlow-${uid}`;
-  const wireOff = 'var(--lab-wire-off, #475569)';
+  const wireOff = 'var(--lab-wire-off, #64748b)';
   const wireOn = 'var(--lab-wire-on, #22c55e)';
 
   const isSingle = gate === 'NOT';
@@ -164,67 +184,21 @@ export function LogicGateSvg({ gate = 'AND', a = 1, b = 0, y = 0, quizHidden = f
 
   return (
     <svg viewBox="0 0 280 140" className="lab-gate-svg" role="img" aria-label={`${gate} gate`}>
-      <defs>
-        <filter id={glowId} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2.4" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
       {isSingle ? (
         <>
           <text x="38" y="75" textAnchor="end" className="lab-pin-label">A={a}</text>
-          <line
-            x1="46"
-            y1="70"
-            x2="96"
-            y2="70"
-            stroke={a ? wireOn : wireOff}
-            strokeWidth="3"
-            strokeLinecap="round"
-            filter={a ? `url(#${glowId})` : undefined}
-          />
+          <GlowLine x1="46" y1="70" x2="96" y2="70" stroke={a ? wireOn : wireOff} glow={Boolean(a)} />
         </>
       ) : (
         <>
           <text x="38" y="57" textAnchor="end" className="lab-pin-label">A</text>
-          <line
-            x1="46"
-            y1="52"
-            x2={inEndX}
-            y2="52"
-            stroke={a ? wireOn : wireOff}
-            strokeWidth="3"
-            strokeLinecap="round"
-            filter={a ? `url(#${glowId})` : undefined}
-          />
+          <GlowLine x1="46" y1="52" x2={inEndX} y2="52" stroke={a ? wireOn : wireOff} glow={Boolean(a)} />
           <text x="38" y="93" textAnchor="end" className="lab-pin-label">B</text>
-          <line
-            x1="46"
-            y1="88"
-            x2={inEndX}
-            y2="88"
-            stroke={b ? wireOn : wireOff}
-            strokeWidth="3"
-            strokeLinecap="round"
-            filter={b ? `url(#${glowId})` : undefined}
-          />
+          <GlowLine x1="46" y1="88" x2={inEndX} y2="88" stroke={b ? wireOn : wireOff} glow={Boolean(b)} />
         </>
       )}
 
-      <line
-        x1={outStartX}
-        y1="70"
-        x2="217"
-        y2="70"
-        stroke={outStroke}
-        strokeWidth="3"
-        strokeLinecap="round"
-        filter={!quizHidden && y ? `url(#${glowId})` : undefined}
-      />
+      <GlowLine x1={outStartX} y1="70" x2="217" y2="70" stroke={outStroke} glow={!quizHidden && Boolean(y)} />
 
       <circle
         cx="228"
@@ -255,8 +229,6 @@ export function LogicGateSvg({ gate = 'AND', a = 1, b = 0, y = 0, quizHidden = f
 }
 
 export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
-  const uid = useId().replace(/:/g, '');
-  const glowId = `nandGlow-${uid}`;
   const gates = Object.keys(GATE_DEFS);
   const initialGate = GATE_DEFS[spec.defaultGate] ? spec.defaultGate : 'AND';
 
@@ -399,21 +371,11 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
                 width="100%"
                 style={{ minWidth: '290px', maxWidth: '440px', margin: '0 auto', display: 'block' }}
               >
-                <defs>
-                  <filter id={glowId} x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="2.2" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                {/* Bus lines */}
-                <path d="M 58 42 H 184" fill="none" stroke={wireStroke(a)} strokeWidth="2.6" filter={a ? `url(#${glowId})` : undefined} />
-                <path d="M 58 130 H 184" fill="none" stroke={wireStroke(b)} strokeWidth="2.6" filter={b ? `url(#${glowId})` : undefined} />
-                <path d="M 86 42 V 78 H 104" fill="none" stroke={wireStroke(a)} strokeWidth="2.6" />
-                <path d="M 86 130 V 94 H 104" fill="none" stroke={wireStroke(b)} strokeWidth="2.6" />
+                {/* Bus lines using zero-filter dual-stroke glow (immune to horizontal bbox clip) */}
+                <GlowPath d="M 58 42 H 184" stroke={wireStroke(a)} glow={Boolean(a)} />
+                <GlowPath d="M 58 130 H 184" stroke={wireStroke(b)} glow={Boolean(b)} />
+                <GlowPath d="M 86 42 V 78 H 104" stroke={wireStroke(a)} glow={Boolean(a)} />
+                <GlowPath d="M 86 130 V 94 H 104" stroke={wireStroke(b)} glow={Boolean(b)} />
                 <circle cx="86" cy="42" r="3.2" fill={wireStroke(a)} />
                 <circle cx="86" cy="130" r="3.2" fill={wireStroke(b)} />
 
@@ -425,23 +387,23 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
                 <text x="32" y="134" textAnchor="middle" fill="var(--lab-text)" fontSize="11.5" fontWeight="800" fontFamily="ui-monospace, monospace">B = {b}</text>
 
                 {/* G1 output split to G2 & G3 */}
-                <path d="M 148 86 H 166 V 56 H 184" fill="none" stroke={wireStroke(y1)} strokeWidth="2.6" filter={y1 ? `url(#${glowId})` : undefined} />
-                <path d="M 166 86 V 116 H 184" fill="none" stroke={wireStroke(y1)} strokeWidth="2.6" />
+                <GlowPath d="M 148 86 H 166 V 56 H 184" stroke={wireStroke(y1)} glow={Boolean(y1)} />
+                <GlowPath d="M 166 86 V 116 H 184" stroke={wireStroke(y1)} glow={Boolean(y1)} />
                 <circle cx="166" cy="86" r="3.2" fill={wireStroke(y1)} />
 
                 {/* G2 & G3 outputs to G4 */}
-                <path d="M 228 49 H 250 V 78 H 266" fill="none" stroke={wireStroke(y2)} strokeWidth="2.6" filter={y2 ? `url(#${glowId})` : undefined} />
-                <path d="M 228 123 H 250 V 94 H 266" fill="none" stroke={wireStroke(y3)} strokeWidth="2.6" filter={y3 ? `url(#${glowId})` : undefined} />
+                <GlowPath d="M 228 49 H 250 V 78 H 266" stroke={wireStroke(y2)} glow={Boolean(y2)} />
+                <GlowPath d="M 228 123 H 250 V 94 H 266" stroke={wireStroke(y3)} glow={Boolean(y3)} />
 
                 {/* Final Output Wire */}
                 {gate === 'NAND5_XNOR' ? (
                   <>
-                    <path d="M 310 86 H 330" fill="none" stroke={wireStroke(y4)} strokeWidth="2.6" />
-                    <path d="M 330 86 V 78 H 336 M 330 86 V 94 H 336" fill="none" stroke={wireStroke(y4)} strokeWidth="2.6" />
-                    <path d="M 380 86 H 398" fill="none" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} strokeWidth="2.6" />
+                    <GlowPath d="M 310 86 H 330" stroke={wireStroke(y4)} glow={Boolean(y4)} />
+                    <GlowPath d="M 330 86 V 78 H 336 M 330 86 V 94 H 336" stroke={wireStroke(y4)} glow={Boolean(y4)} />
+                    <GlowPath d="M 380 86 H 398" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} glow={!quizHidden && Boolean(out)} />
                   </>
                 ) : (
-                  <path d="M 310 86 H 334" fill="none" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} strokeWidth="2.6" filter={!quizHidden && out ? `url(#${glowId})` : undefined} />
+                  <GlowPath d="M 310 86 H 334" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} glow={!quizHidden && Boolean(out)} />
                 )}
 
                 <IeeeNandMini x={104} y={86} label="G1" active={y1} selected={selectedNand === 'G1'} onClick={() => setSelectedNand('G1')} />
@@ -1121,7 +1083,7 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
 /* ============================================================================
  * 4. TRACE-DRIVEN ALGORITHM & C MEMORY VISUALIZER
  * ============================================================================ */
-function buildAlgoTrace(preset) {
+function buildAlgoTrace(preset, spec = {}) {
   if (preset === 'pointer_dma') {
     return {
       title: 'C Stack vs Heap Memory & Pointer Trace',
@@ -1159,36 +1121,111 @@ function buildAlgoTrace(preset) {
       ]
     };
   }
-  const arr = [10, 22, 35, 47, 58, 71, 89];
+  if (preset === 'bubble_sort') {
+    const rawArr = Array.isArray(spec.array) && spec.array.length >= 3
+      ? spec.array.slice(0, 7).map((n) => Number(n) || 0)
+      : [42, 17, 63, 25, 11];
+    const work = [...rawArr];
+    const frames = [
+      { line: 0, arr: [...work], compare: [], sortedFrom: work.length, msg: `Initial unsorted array [${work.join(', ')}].` }
+    ];
+    for (let i = 0; i < work.length - 1; i++) {
+      let swapped = false;
+      for (let j = 0; j < work.length - 1 - i; j++) {
+        const gt = work[j] > work[j + 1];
+        frames.push({
+          line: 2,
+          arr: [...work],
+          compare: [j, j + 1],
+          sortedFrom: work.length - i,
+          msg: gt
+            ? `Pass ${i + 1}: arr[${j}] (${work[j]}) > arr[${j + 1}] (${work[j + 1]}) → SWAP!`
+            : `Pass ${i + 1}: arr[${j}] (${work[j]}) <= arr[${j + 1}] (${work[j + 1]}) → keep order.`
+        });
+        if (gt) {
+          [work[j], work[j + 1]] = [work[j + 1], work[j]];
+          swapped = true;
+          frames.push({
+            line: 3,
+            arr: [...work],
+            compare: [j, j + 1],
+            sortedFrom: work.length - i,
+            msg: `Swapped → [${work.join(', ')}].`
+          });
+        }
+      }
+      if (!swapped) break;
+    }
+    frames.push({
+      line: 4,
+      arr: [...work],
+      compare: [],
+      sortedFrom: 0,
+      msg: `Array fully sorted: [${work.join(', ')}]!`
+    });
+    return {
+      title: `Bubble Sort Dry-Run Trace (${rawArr.length} Elements)`,
+      code: [
+        'for (int i = 0; i < n - 1; i++)',
+        '  for (int j = 0; j < n - 1 - i; j++)',
+        '    if (arr[j] > arr[j + 1])',
+        '      swap(arr[j], arr[j + 1]);',
+        '// Sorted!'
+      ],
+      frames
+    };
+  }
+
+  // Deterministic dynamic Binary Search generator
+  const baseArr = Array.isArray(spec.array) && spec.array.length >= 3
+    ? [...spec.array.slice(0, 8).map((n) => Number(n) || 0)].sort((x, y) => x - y)
+    : [10, 22, 35, 47, 58, 71, 89];
+  const key = Number.isFinite(Number(spec.target)) ? Number(spec.target) : baseArr[Math.min(4, baseArr.length - 1)];
+  let low = 0;
+  let high = baseArr.length - 1;
+  const frames = [
+    { line: 0, low, mid: null, high, found: -1, msg: `Initialize low = 0 (${baseArr[0]}) and high = ${high} (${baseArr[high]}), target = ${key}.` }
+  ];
+  while (low <= high) {
+    const mid = low + Math.floor((high - low) / 2);
+    frames.push({ line: 2, low, mid, high, found: -1, msg: `mid = ${low} + (${high} - ${low})/2 = ${mid} → arr[${mid}] = ${baseArr[mid]}.` });
+    if (baseArr[mid] === key) {
+      frames.push({ line: 3, low, mid, high, found: mid, msg: `arr[${mid}] == ${key} FOUND in ${Math.ceil(frames.length / 2)} probe(s)!` });
+      break;
+    } else if (baseArr[mid] < key) {
+      low = mid + 1;
+      frames.push({ line: 4, low, mid, high, found: -1, msg: `${baseArr[mid]} < ${key} → discard left half; set low = ${low}.` });
+    } else {
+      high = mid - 1;
+      frames.push({ line: 4, low, mid, high, found: -1, msg: `${baseArr[mid]} > ${key} → discard right half; set high = ${high}.` });
+    }
+  }
+  if (frames[frames.length - 1].found === -1) {
+    frames.push({ line: 1, low, mid: null, high, found: -1, msg: `low (${low}) > high (${high}) → ${key} is NOT present in array.` });
+  }
   return {
-    title: 'Binary Search Pointer Trace (Target = 58)',
+    title: `Binary Search Pointer Trace (Target = ${key})`,
     code: [
-      'int low = 0, high = 6, key = 58;',
+      `int low = 0, high = ${baseArr.length - 1}, key = ${key};`,
       'while (low <= high) {',
       '  int mid = low + (high - low) / 2;',
       '  if (arr[mid] == key) return mid;',
-      '  else if (arr[mid] < key) low = mid + 1;',
+      '  else low/high adjusted;',
       '}'
     ],
-    arr,
-    frames: [
-      { line: 0, low: 0, mid: null, high: 6, found: -1, msg: 'Initialize pointers low = 0 (10) and high = 6 (89).' },
-      { line: 2, low: 0, mid: 3, high: 6, found: -1, msg: 'mid = 0 + (6 - 0)/2 = 3 → arr[3] = 47.' },
-      { line: 4, low: 4, mid: 3, high: 6, found: -1, msg: '47 < 58 → discard left half; low = mid + 1 = 4.' },
-      { line: 2, low: 4, mid: 5, high: 6, found: -1, msg: 'mid = 4 + (6 - 4)/2 = 5 → arr[5] = 71.' },
-      { line: 4, low: 4, mid: 5, high: 4, found: -1, msg: '71 > 58 → discard right half; high = mid - 1 = 4.' },
-      { line: 3, low: 4, mid: 4, high: 4, found: 4, msg: 'mid = 4 → arr[4] == 58 FOUND in 3 probes!' }
-    ]
+    arr: baseArr,
+    frames
   };
 }
 
 export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
   const [preset, setPreset] = useState(spec.preset || 'binary_search');
-  const trace = useMemo(() => buildAlgoTrace(preset), [preset]);
+  const trace = useMemo(() => buildAlgoTrace(preset, spec), [preset, spec]);
   const [stepIdx, setStepIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
 
   const cur = trace.frames[Math.min(stepIdx, trace.frames.length - 1)] || trace.frames[0];
+  const activeArr = cur.arr || trace.arr;
 
   useEffect(() => {
     setStepIdx(0);
@@ -1222,6 +1259,7 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
         <div className="acn-lab-tabs" style={{ marginBottom: 0 }}>
           {[
             ['binary_search', 'Binary Search'],
+            ['bubble_sort', 'Bubble Sort'],
             ['pointer_dma', 'C Pointers & malloc()'],
             ['recursion_stack', 'Recursion Stack']
           ].map(([key, label]) => (
@@ -1275,12 +1313,14 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
         </div>
 
         <div className="acn-lab-surface" style={{ overflowX: 'auto' }}>
-          {trace.arr && (
+          {activeArr && (
             <div style={{ display: 'flex', gap: '6px', justifyContent: 'center', marginTop: '8px', minWidth: '280px' }}>
-              {trace.arr.map((val, idx) => {
+              {activeArr.map((val, idx) => {
                 const isMid = cur.mid === idx;
                 const isFound = cur.found === idx;
-                const outOfBounds = idx < cur.low || idx > cur.high;
+                const isCompare = Array.isArray(cur.compare) && cur.compare.includes(idx);
+                const isSorted = typeof cur.sortedFrom === 'number' && idx >= cur.sortedFrom;
+                const outOfBounds = typeof cur.low === 'number' && (idx < cur.low || idx > cur.high);
                 return (
                   <div key={idx} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: outOfBounds ? 0.32 : 1 }}>
                     <div
@@ -1288,8 +1328,19 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
                         width: '38px',
                         height: '38px',
                         borderRadius: '10px',
-                        border: `1.8px solid ${isFound ? 'var(--lab-high)' : isMid ? 'var(--lab-accent)' : 'var(--lab-border)'}`,
-                        background: isFound ? 'var(--lab-high-soft)' : isMid ? 'var(--lab-accent-soft)' : 'var(--lab-surface-2)',
+                        border: `1.8px solid ${
+                          isFound || isSorted
+                            ? 'var(--lab-high)'
+                            : isMid || isCompare
+                              ? 'var(--lab-accent)'
+                              : 'var(--lab-border)'
+                        }`,
+                        background:
+                          isFound || isSorted
+                            ? 'var(--lab-high-soft)'
+                            : isMid || isCompare
+                              ? 'var(--lab-accent-soft)'
+                              : 'var(--lab-surface-2)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1300,8 +1351,14 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
                       {val}
                     </div>
                     <span style={{ fontSize: '0.68rem', color: 'var(--lab-muted)', marginTop: '2px' }}>[{idx}]</span>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 800, color: isFound ? 'var(--lab-high)' : isMid ? 'var(--lab-accent)' : 'var(--lab-warn)' }}>
-                      {[cur.low === idx ? 'L' : '', cur.mid === idx ? 'M' : '', cur.high === idx ? 'H' : ''].filter(Boolean).join('/')}
+                    <span style={{ fontSize: '0.68rem', fontWeight: 800, color: isFound || isSorted ? 'var(--lab-high)' : isMid || isCompare ? 'var(--lab-accent)' : 'var(--lab-warn)' }}>
+                      {[
+                        cur.low === idx ? 'L' : '',
+                        cur.mid === idx ? 'M' : '',
+                        cur.high === idx ? 'H' : '',
+                        Array.isArray(cur.compare) && cur.compare[0] === idx ? 'j' : '',
+                        Array.isArray(cur.compare) && cur.compare[1] === idx ? 'j+1' : ''
+                      ].filter(Boolean).join('/')}
                     </span>
                   </div>
                 );
