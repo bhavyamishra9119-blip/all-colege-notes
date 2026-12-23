@@ -4885,33 +4885,40 @@ button:not(:disabled):not(.no-glow):hover {
    INTERACTIVE LAB INSTRUMENTS (Tonal Elevation + Cyber & Digital Parity)
    ========================================================================= */
 .acn-lab-card {
-  --lab-bg: #09111f;
-  --lab-surface: #0f192d;
-  --lab-surface-2: #16233d;
-  --lab-border: rgba(148, 163, 184, 0.14);
-  --lab-text: #e2e8f0;
-  --lab-muted: #94a3b8;
+  --lab-bg: #0b0f17;
+  --lab-surface: #131924;
+  --lab-surface-2: #1c2536;
+  --lab-border: rgba(255, 255, 255, 0.09);
+  --lab-text: #f8fafc;
+  --lab-muted: #cbd5e1;
   --lab-accent: #38bdf8;
-  --lab-accent-soft: rgba(56, 189, 248, 0.16);
+  --lab-accent-soft: rgba(56, 189, 248, 0.18);
   --lab-high: #22c55e;
-  --lab-high-soft: rgba(34, 197, 94, 0.16);
+  --lab-high-soft: rgba(34, 197, 94, 0.18);
   --lab-warn: #fbbf24;
-  --lab-gate-fill: #0b1324;
-  --lab-gate-stroke: #f1f5f9;
-  --lab-wire-off: #475569;
+  --lab-gate-fill: #0f1623;
+  --lab-gate-stroke: #f8fafc;
+  --lab-wire-off: #64748b;
   --lab-wire-on: #22c55e;
 
   max-width: 840px;
   width: 100%;
-  margin: 20px auto;
-  padding: 20px 22px;
+  margin: 22px auto;
+  padding: 22px 24px;
   border-radius: 20px;
   background: var(--lab-bg);
   color: var(--lab-text);
   border: 1px solid var(--lab-border);
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.42);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   overflow: clip;
   box-sizing: border-box;
+  isolation: isolate;
+}
+
+.acn-lab-card button {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
 }
 
 .acn-lab-card.paper,
@@ -4936,31 +4943,38 @@ button:not(:disabled):not(.no-glow):hover {
 
 .acn-lab-header {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 680px) {
+  .acn-lab-header {
+    flex-wrap: wrap;
+  }
 }
 
 .acn-lab-title {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin: 0 0 3px;
+  margin: 0 0 4px;
   color: var(--lab-text);
   line-height: 1.25;
 }
 
 .acn-lab-subtitle {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: var(--lab-muted);
   margin: 0;
+  opacity: 0.88;
 }
 
 .acn-lab-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
 }
@@ -4969,14 +4983,15 @@ button:not(:disabled):not(.no-glow):hover {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 11px;
   border-radius: 999px;
   border: 1px solid var(--lab-border);
-  background: var(--lab-surface);
+  background: var(--lab-surface-2);
   color: var(--lab-muted);
   cursor: pointer;
+  white-space: nowrap;
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
@@ -4997,7 +5012,7 @@ button:not(:disabled):not(.no-glow):hover {
   padding: 6px 13px;
   border-radius: 999px;
   background: var(--lab-surface);
-  border: 1px solid transparent;
+  border: 1px solid var(--lab-border);
   color: var(--lab-muted);
   font-size: 0.78rem;
   font-weight: 700;
@@ -5032,8 +5047,18 @@ button:not(:disabled):not(.no-glow):hover {
   background: var(--lab-surface);
   border: 1px solid var(--lab-border);
   border-radius: 16px;
-  padding: 14px 16px;
+  padding: 16px;
   min-width: 0;
+}
+
+.acn-lab-canvas-center {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 190px;
+  overflow-x: auto;
 }
 
 .acn-input-bar {
@@ -5072,12 +5097,13 @@ button:not(:disabled):not(.no-glow):hover {
 }
 
 .acn-hero-formula {
-  font-size: 1.6rem;
+  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
   font-weight: 800;
   letter-spacing: 0.01em;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--lab-text);
-  margin: 6px 0 4px;
+  line-height: 1.25;
+  margin: 8px 0 6px;
 }
 
 .acn-tt-list {

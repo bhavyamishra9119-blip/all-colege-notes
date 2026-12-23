@@ -35,32 +35,12 @@ function LabShell({ title, subtitle, badge, icon: Icon, rawJson, paperMode, head
   return (
     <div className={`acn-lab-card interactive-lab-shell ${paperMode ? 'paper' : ''}`}>
       <div className="acn-lab-header">
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', minWidth: 0 }}>
-          {Icon && (
-            <div
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '10px',
-                background: 'var(--lab-accent-soft)',
-                color: 'var(--lab-accent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                marginTop: '2px'
-              }}
-            >
-              <Icon size={16} />
-            </div>
-          )}
-          <div>
-            <h4 className="acn-lab-title">{title}</h4>
-            {subtitle && <p className="acn-lab-subtitle">{subtitle}</p>}
-          </div>
+        <div style={{ minWidth: 0, flex: '1 1 auto' }}>
+          <div className="acn-lab-title">{title}</div>
+          {subtitle && <p className="acn-lab-subtitle">{subtitle}</p>}
         </div>
 
-        <div className="acn-lab-actions">
+        <div className="acn-lab-actions" style={{ flexShrink: 0 }}>
           {badge && (
             <span
               style={{
@@ -69,7 +49,7 @@ function LabShell({ title, subtitle, badge, icon: Icon, rawJson, paperMode, head
                 padding: '4px 10px',
                 borderRadius: '999px',
                 background: 'var(--lab-surface-2)',
-                color: 'var(--lab-muted)'
+                color: 'var(--lab-text)'
               }}
             >
               {badge}
@@ -82,11 +62,12 @@ function LabShell({ title, subtitle, badge, icon: Icon, rawJson, paperMode, head
                 type="button"
                 className={`acn-lab-btn ${showSource ? 'is-active' : ''}`}
                 onClick={() => setShowSource((s) => !s)}
+                title="View Spec JSON"
               >
-                <Code2 size={12} /> {showSource ? 'Lab' : 'Spec'}
+                <Code2 size={13} />
               </button>
               <button type="button" className="acn-lab-btn" onClick={handleCopy} title="Copy Lab Spec">
-                {copied ? <Check size={12} /> : <Copy size={12} />}
+                {copied ? <Check size={13} /> : <Copy size={13} />}
               </button>
             </>
           )}
@@ -310,11 +291,11 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
       ];
 
   const nandGateInfo = {
-    G1: { title: `Gate G1: Y₁ = (A · B)' = ${y1}`, detail: `Inputs A=${a}, B=${b} → NAND outputs (${a}·${b})' = ${y1}.` },
-    G2: { title: `Gate G2: Y₂ = (A · Y₁)' = ${y2}`, detail: `Inputs A=${a}, Y₁=${y1} → captures A·B' branch.` },
-    G3: { title: `Gate G3: Y₃ = (B · Y₁)' = ${y3}`, detail: `Inputs B=${b}, Y₁=${y1} → captures A'·B branch.` },
-    G4: { title: `Gate G4: Y₄ = (Y₂ · Y₃)' = ${y4}`, detail: `By De Morgan: (${y2}·${y3})' = A·B' + A'·B = A ⊕ B.` },
-    G5: { title: `Gate G5 (Inverter): Y = (Y₄ · Y₄)' = ${out}`, detail: `NAND inverter converts XOR → XNOR.` }
+    G1: { chip: 'Gate G1 (Input NAND)', expr: `Y₁ = (A · B)' = ${y1}`, detail: `Inputs A=${a}, B=${b} → NAND outputs (${a}·${b})' = ${y1}.` },
+    G2: { chip: 'Gate G2 (Upper Branch)', expr: `Y₂ = (A · Y₁)' = ${y2}`, detail: `Inputs A=${a}, Y₁=${y1} → isolates A·B' minterm.` },
+    G3: { chip: 'Gate G3 (Lower Branch)', expr: `Y₃ = (B · Y₁)' = ${y3}`, detail: `Inputs B=${b}, Y₁=${y1} → isolates A'·B minterm.` },
+    G4: { chip: 'Gate G4 (Output NAND)', expr: `Y₄ = (Y₂ · Y₃)' = ${y4}`, detail: `De Morgan: (${y2}·${y3})' = A·B' + A'·B = A ⊕ B.` },
+    G5: { chip: 'Gate G5 (Inverter)', expr: `Y = (Y₄ · Y₄)' = ${out}`, detail: `NAND inverter converts XOR → XNOR.` }
   }[selectedNand] || {};
 
   const resetGuess = (nextA, nextB, nextGate = gate) => {
@@ -358,8 +339,8 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
       </div>
 
       <div className="acn-lab-grid">
-        {/* Left Instrument Panel: Input Toggles + Flush SVG Circuit */}
-        <div className="acn-lab-surface" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        {/* Left Instrument Panel: Input Toggles + Vertically Centered SVG Circuit */}
+        <div className="acn-lab-surface" style={{ display: 'flex', flexDirection: 'column' }}>
           <div className="acn-input-bar">
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -411,16 +392,16 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
             )}
           </div>
 
-          <div style={{ overflowX: 'auto' }}>
+          <div className="acn-lab-canvas-center">
             {isNandCircuit ? (
               <svg
-                viewBox={gate === 'NAND5_XNOR' ? '0 0 420 164' : '0 0 360 164'}
+                viewBox={gate === 'NAND5_XNOR' ? '0 0 432 172' : '0 0 384 172'}
                 width="100%"
-                style={{ minWidth: '290px', maxWidth: '420px', margin: '6px auto', display: 'block' }}
+                style={{ minWidth: '290px', maxWidth: '440px', margin: '0 auto', display: 'block' }}
               >
                 <defs>
                   <filter id={glowId} x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="2" result="blur" />
+                    <feGaussianBlur stdDeviation="2.2" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
@@ -428,56 +409,61 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
                   </filter>
                 </defs>
 
-                <text x="16" y="42" className="lab-pin-label">A={a}</text>
-                <text x="16" y="130" className="lab-pin-label">B={b}</text>
-
                 {/* Bus lines */}
-                <path d="M 48 38 H 176" fill="none" stroke={wireStroke(a)} strokeWidth="2.5" filter={a ? `url(#${glowId})` : undefined} />
-                <path d="M 48 126 H 176" fill="none" stroke={wireStroke(b)} strokeWidth="2.5" filter={b ? `url(#${glowId})` : undefined} />
-                <path d="M 78 38 V 74 H 96" fill="none" stroke={wireStroke(a)} strokeWidth="2.5" />
-                <path d="M 78 126 V 90 H 96" fill="none" stroke={wireStroke(b)} strokeWidth="2.5" />
-                <circle cx="78" cy="38" r="3" fill={wireStroke(a)} />
-                <circle cx="78" cy="126" r="3" fill={wireStroke(b)} />
+                <path d="M 58 42 H 184" fill="none" stroke={wireStroke(a)} strokeWidth="2.6" filter={a ? `url(#${glowId})` : undefined} />
+                <path d="M 58 130 H 184" fill="none" stroke={wireStroke(b)} strokeWidth="2.6" filter={b ? `url(#${glowId})` : undefined} />
+                <path d="M 86 42 V 78 H 104" fill="none" stroke={wireStroke(a)} strokeWidth="2.6" />
+                <path d="M 86 130 V 94 H 104" fill="none" stroke={wireStroke(b)} strokeWidth="2.6" />
+                <circle cx="86" cy="42" r="3.2" fill={wireStroke(a)} />
+                <circle cx="86" cy="130" r="3.2" fill={wireStroke(b)} />
+
+                {/* Input Terminal Pills (anchored flush onto bus lines) */}
+                <rect x="6" y="29" width="52" height="26" rx="13" fill={a ? 'var(--lab-accent-soft)' : 'var(--lab-surface-2)'} stroke={a ? 'var(--lab-accent)' : 'var(--lab-border)'} strokeWidth="1.4" />
+                <text x="32" y="46" textAnchor="middle" fill="var(--lab-text)" fontSize="11.5" fontWeight="800" fontFamily="ui-monospace, monospace">A = {a}</text>
+
+                <rect x="6" y="117" width="52" height="26" rx="13" fill={b ? 'var(--lab-accent-soft)' : 'var(--lab-surface-2)'} stroke={b ? 'var(--lab-accent)' : 'var(--lab-border)'} strokeWidth="1.4" />
+                <text x="32" y="134" textAnchor="middle" fill="var(--lab-text)" fontSize="11.5" fontWeight="800" fontFamily="ui-monospace, monospace">B = {b}</text>
 
                 {/* G1 output split to G2 & G3 */}
-                <path d="M 140 82 H 158 V 52 H 176" fill="none" stroke={wireStroke(y1)} strokeWidth="2.5" filter={y1 ? `url(#${glowId})` : undefined} />
-                <path d="M 158 82 V 112 H 176" fill="none" stroke={wireStroke(y1)} strokeWidth="2.5" />
-                <circle cx="158" cy="82" r="3" fill={wireStroke(y1)} />
+                <path d="M 148 86 H 166 V 56 H 184" fill="none" stroke={wireStroke(y1)} strokeWidth="2.6" filter={y1 ? `url(#${glowId})` : undefined} />
+                <path d="M 166 86 V 116 H 184" fill="none" stroke={wireStroke(y1)} strokeWidth="2.6" />
+                <circle cx="166" cy="86" r="3.2" fill={wireStroke(y1)} />
 
                 {/* G2 & G3 outputs to G4 */}
-                <path d="M 220 45 H 242 V 74 H 258" fill="none" stroke={wireStroke(y2)} strokeWidth="2.5" filter={y2 ? `url(#${glowId})` : undefined} />
-                <path d="M 220 119 H 242 V 90 H 258" fill="none" stroke={wireStroke(y3)} strokeWidth="2.5" filter={y3 ? `url(#${glowId})` : undefined} />
+                <path d="M 228 49 H 250 V 78 H 266" fill="none" stroke={wireStroke(y2)} strokeWidth="2.6" filter={y2 ? `url(#${glowId})` : undefined} />
+                <path d="M 228 123 H 250 V 94 H 266" fill="none" stroke={wireStroke(y3)} strokeWidth="2.6" filter={y3 ? `url(#${glowId})` : undefined} />
 
                 {/* Final Output Wire */}
                 {gate === 'NAND5_XNOR' ? (
                   <>
-                    <path d="M 302 82 H 322" fill="none" stroke={wireStroke(y4)} strokeWidth="2.5" />
-                    <path d="M 322 82 V 74 H 328 M 322 82 V 90 H 328" fill="none" stroke={wireStroke(y4)} strokeWidth="2.5" />
-                    <path d="M 372 82 H 390" fill="none" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} strokeWidth="2.5" />
+                    <path d="M 310 86 H 330" fill="none" stroke={wireStroke(y4)} strokeWidth="2.6" />
+                    <path d="M 330 86 V 78 H 336 M 330 86 V 94 H 336" fill="none" stroke={wireStroke(y4)} strokeWidth="2.6" />
+                    <path d="M 380 86 H 398" fill="none" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} strokeWidth="2.6" />
                   </>
                 ) : (
-                  <path d="M 302 82 H 326" fill="none" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} strokeWidth="2.5" filter={!quizHidden && out ? `url(#${glowId})` : undefined} />
+                  <path d="M 310 86 H 334" fill="none" stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)} strokeWidth="2.6" filter={!quizHidden && out ? `url(#${glowId})` : undefined} />
                 )}
 
-                <IeeeNandMini x={96} y={82} label="G1" active={y1} selected={selectedNand === 'G1'} onClick={() => setSelectedNand('G1')} />
-                <IeeeNandMini x={176} y={45} label="G2" active={y2} selected={selectedNand === 'G2'} onClick={() => setSelectedNand('G2')} />
-                <IeeeNandMini x={176} y={119} label="G3" active={y3} selected={selectedNand === 'G3'} onClick={() => setSelectedNand('G3')} />
-                <IeeeNandMini x={258} y={82} label="G4" active={y4} selected={selectedNand === 'G4'} onClick={() => setSelectedNand('G4')} />
+                <IeeeNandMini x={104} y={86} label="G1" active={y1} selected={selectedNand === 'G1'} onClick={() => setSelectedNand('G1')} />
+                <IeeeNandMini x={184} y={49} label="G2" active={y2} selected={selectedNand === 'G2'} onClick={() => setSelectedNand('G2')} />
+                <IeeeNandMini x={184} y={123} label="G3" active={y3} selected={selectedNand === 'G3'} onClick={() => setSelectedNand('G3')} />
+                <IeeeNandMini x={266} y={86} label="G4" active={y4} selected={selectedNand === 'G4'} onClick={() => setSelectedNand('G4')} />
                 {gate === 'NAND5_XNOR' && (
-                  <IeeeNandMini x={328} y={82} label="G5" active={out} selected={selectedNand === 'G5'} onClick={() => setSelectedNand('G5')} />
+                  <IeeeNandMini x={336} y={86} label="G5" active={out} selected={selectedNand === 'G5'} onClick={() => setSelectedNand('G5')} />
                 )}
 
                 <circle
-                  cx={gate === 'NAND5_XNOR' ? 398 : 336}
-                  cy="82"
-                  r="10"
+                  cx={gate === 'NAND5_XNOR' ? 409 : 346}
+                  cy="86"
+                  r="11.5"
                   fill={quizHidden ? 'var(--lab-surface-2)' : out ? 'var(--lab-high-soft)' : 'var(--lab-surface-2)'}
                   stroke={quizHidden ? 'var(--lab-warn)' : wireStroke(out)}
-                  strokeWidth="2.2"
+                  strokeWidth="2.4"
                 />
-                <text x={gate === 'NAND5_XNOR' ? 398 : 336} y="86" textAnchor="middle" className="lab-led-val">
+                <text x={gate === 'NAND5_XNOR' ? 409 : 346} y="90" textAnchor="middle" className="lab-led-val">
                   {quizHidden ? '?' : out}
                 </text>
+                <text x={gate === 'NAND5_XNOR' ? 426 : 364} y="90" className="lab-pin-label">Y</text>
               </svg>
             ) : (
               <LogicGateSvg gate={gate} a={a} b={b} y={out} quizHidden={quizHidden} />
@@ -533,19 +519,19 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
                 style={{
                   fontSize: '0.72rem',
                   fontWeight: 700,
-                  padding: '3px 9px',
+                  padding: '3px 10px',
                   borderRadius: '999px',
                   background: 'var(--lab-surface-2)',
                   color: 'var(--lab-muted)'
                 }}
               >
-                {isNandCircuit ? selectedNand : def.category}
+                {isNandCircuit ? nandGateInfo.chip : def.category}
               </span>
               <span
                 style={{
                   fontSize: '0.72rem',
                   fontWeight: 700,
-                  padding: '3px 9px',
+                  padding: '3px 10px',
                   borderRadius: '999px',
                   background: 'var(--lab-surface-2)',
                   color: 'var(--lab-muted)'
@@ -554,7 +540,7 @@ export function LogicGateLab({ spec = {}, rawJson, paperMode = false }) {
                 {def.ic}
               </span>
             </div>
-            <div className="acn-hero-formula">{isNandCircuit ? nandGateInfo.title : def.expr}</div>
+            <div className="acn-hero-formula">{isNandCircuit ? nandGateInfo.expr : def.expr}</div>
             <div style={{ fontSize: '0.82rem', color: 'var(--lab-muted)', lineHeight: 1.45 }}>
               {isNandCircuit ? nandGateInfo.detail : def.desc}
             </div>
