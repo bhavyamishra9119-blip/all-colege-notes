@@ -69,6 +69,8 @@ import { FORMULA_SHEETS_BY_SUBJECT, getSubjectKeyFromFlags } from '../data/formu
 import HandwrittenDiagram from './HandwrittenDiagram';
 import InteractiveTheveninLab from './InteractiveTheveninLab';
 import { InteractiveLabRouter } from './InteractiveLabs';
+import MermaidDiagramBlock from './MermaidDiagramBlock';
+import { compileFlowchartGraphSpec } from '../utils/notesPromptEngine';
 import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
 import katex from 'katex';
 
@@ -3478,16 +3480,26 @@ export default function SensoryLab({
                   {section.title}
                 </h3>
 
-                {/* High-Contrast, High-Legibility Note Content (Digital Light vs Cyber Dark) + Inline Interactive Labs */}
+                {/* High-Contrast, High-Legibility Note Content (Digital Light vs Cyber Dark) + Inline Interactive Labs / Flowcharts */}
                 {(() => {
                   const raw = String(section.content || '');
-                  const labRe = /```interactive_lab\s*\n([\s\S]*?)```/gi;
+                  const labRe = /```(interactive_lab|mermaid|schematic)\s*\n([\s\S]*?)```/gi;
                   const parts = [];
                   let lastIdx = 0;
                   let m;
                   while ((m = labRe.exec(raw)) !== null) {
+                    const lang = m[1].toLowerCase();
+                    const body = m[2].trim();
+                    const compiledFlow = lang === 'schematic' ? compileFlowchartGraphSpec(body) : null;
+                    if (lang === 'schematic' && !compiledFlow) {
+                      continue;
+                    }
                     if (m.index > lastIdx) parts.push({ kind: 'html', text: raw.slice(lastIdx, m.index) });
-                    parts.push({ kind: 'lab', json: m[1].trim() });
+                    if (lang === 'interactive_lab') {
+                      parts.push({ kind: 'lab', json: body });
+                    } else {
+                      parts.push({ kind: 'mermaid', code: compiledFlow || body });
+                    }
                     lastIdx = labRe.lastIndex;
                   }
                   if (lastIdx < raw.length) parts.push({ kind: 'html', text: raw.slice(lastIdx) });
@@ -3508,6 +3520,12 @@ export default function SensoryLab({
                       <InteractiveLabRouter
                         key={`${section.sectionId}-lab-${idx}`}
                         rawJson={p.json}
+                        paperMode={themeMode !== 'cyber'}
+                      />
+                    ) : p.kind === 'mermaid' ? (
+                      <MermaidDiagramBlock
+                        key={`${section.sectionId}-mmd-${idx}`}
+                        code={p.code}
                         paperMode={themeMode !== 'cyber'}
                       />
                     ) : (

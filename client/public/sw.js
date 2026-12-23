@@ -1,9 +1,9 @@
-// Campus Notes - Offline-First PWA Service Worker (v2.2.41)
+// Campus Notes - Offline-First PWA Service Worker (v2.2.42)
 // Keeps app shell, fonts, KaTeX, JS chunks, and B.Tech + BCA subject/unit/lab/revision PDFs available offline.
 
-const APP_CACHE = 'campus-notes-app-v2.2.41';
-const PDF_CACHE = 'campus-notes-pdfs-v2.2.41';
-const RUNTIME_CACHE = 'campus-notes-runtime-v2.2.41';
+const APP_CACHE = 'campus-notes-app-v2.2.42';
+const PDF_CACHE = 'campus-notes-pdfs-v2.2.42';
+const RUNTIME_CACHE = 'campus-notes-runtime-v2.2.42';
 
 const SHELL_ASSETS = [
   '/',

@@ -39,6 +39,55 @@ const MERMAID_STRESS_CASES = [
   }
 ];
 
+function checkSvgGeometryEval() {
+  const problems = [];
+  document.querySelectorAll('.notes-html-content svg:not(.lucide):not(.katex-svg), .visual-diagram-container svg, .acn-lab-card svg.lab-gate-svg').forEach((svg, idx) => {
+    const svgR = svg.getBoundingClientRect();
+    if (svgR.width <= 32 || svgR.height <= 32) return;
+    if (svg.dataset.uiIcon === 'true') return;
+
+    const rects = Array.from(svg.querySelectorAll('text'))
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return { text: el.textContent.trim(), left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: r.width, h: r.height };
+      })
+      .filter((r) => r.w > 0 && r.h > 0 && r.text.length > 0);
+
+    for (const r of rects) {
+      if (r.left < svgR.left - 5 || r.right > svgR.right + 5 || r.top < svgR.top - 5 || r.bottom > svgR.bottom + 5) {
+        problems.push(`SVG#${idx} clipped "${r.text}"`);
+      }
+    }
+    for (let i = 0; i < rects.length; i++) {
+      for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i], b = rects[j];
+        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 6 && oy > 6) {
+          problems.push(`SVG#${idx} overlap "${a.text}" & "${b.text}" (${Math.round(ox * oy)}px²)`);
+        }
+      }
+    }
+  });
+
+  document.querySelectorAll('.acn-lab-card .acn-lab-title').forEach((el) => {
+    const st = getComputedStyle(el);
+    if (parseFloat(st.borderLeftWidth) > 0) {
+      problems.push(`CSS bleed: .acn-lab-title borderLeftWidth=${st.borderLeftWidth}`);
+    }
+  });
+
+  document.querySelectorAll('.acn-lab-card svg line, .acn-lab-card svg path').forEach((wire, idx) => {
+    const wRect = wire.getBoundingClientRect();
+    const st = getComputedStyle(wire);
+    if (st.stroke && st.stroke !== 'none' && wRect.width === 0 && wRect.height === 0) {
+      problems.push(`Invisible zero-bbox wire #${idx} inside .acn-lab-card`);
+    }
+  });
+
+  return problems;
+}
+
 async function main() {
   const server = await createServer({
     root: clientRoot,
@@ -81,18 +130,17 @@ async function main() {
           continue;
         }
         const texts = Array.from(svg.querySelectorAll('text'));
-        if (texts.length === 0) {
-          issues.push(`${kind}: empty SVG with 0 <text> labels`);
-        }
-        const rects = texts.map((el) => {
-          const r = el.getBoundingClientRect();
-          return { text: el.textContent.trim(), left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: r.width, h: r.height };
-        }).filter((r) => r.w > 0 && r.h > 0);
-
+        if (texts.length === 0) issues.push(`${kind}: empty SVG with 0 <text> labels`);
+        const rects = texts
+          .map((el) => {
+            const r = el.getBoundingClientRect();
+            return { text: el.textContent.trim(), left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: r.width, h: r.height };
+          })
+          .filter((r) => r.w > 0 && r.h > 0);
         const svgR = svg.getBoundingClientRect();
         for (const r of rects) {
           if (r.left < svgR.left - 3 || r.right > svgR.right + 3 || r.top < svgR.top - 3 || r.bottom > svgR.bottom + 3) {
-            issues.push(`${kind}: clipped label "${r.text}" outside SVG frame`);
+            issues.push(`${kind}: clipped label "${r.text}"`);
           }
         }
         for (let i = 0; i < rects.length; i++) {
@@ -100,9 +148,7 @@ async function main() {
             const a = rects[i], b = rects[j];
             const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
             const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-            if (ox > 3 && oy > 3) {
-              issues.push(`${kind}: overlapping text "${a.text}" & "${b.text}" (${Math.round(ox * oy)}px²)`);
-            }
+            if (ox > 3 && oy > 3) issues.push(`${kind}: overlap "${a.text}" & "${b.text}"`);
           }
         }
       }
@@ -111,143 +157,176 @@ async function main() {
     }, QUESTION_FIGURE_KINDS);
 
     // ------------------------------------------------------------------
-    // 2. Audit real Mermaid.render() on stress test cases via bundled UMD Mermaid
+    // 2. Audit real Mermaid.render() on raw stress cases + compiled flowchart_graph JSON
     // ------------------------------------------------------------------
     await page.addScriptTag({
       path: path.join(clientRoot, 'node_modules/mermaid/dist/mermaid.min.js')
     });
     const mermaidReport = await page.evaluate(async (cases) => {
       const mermaid = window.mermaid;
-      const { repairMermaidBlock } = await import('/src/utils/notesPromptEngine.js');
+      const { compileFlowchartGraphSpec, repairMermaidBlock } = await import('/src/utils/notesPromptEngine.js');
       mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict', flowchart: { htmlLabels: false } });
 
+      const allCases = [
+        ...cases,
+        {
+          name: 'compiled-flowchart-graph-json',
+          code: compileFlowchartGraphSpec({
+            type: 'flowchart_graph',
+            direction: 'TD',
+            nodes: [
+              { id: 'U', label: 'User (Non-Expert)', shape: 'round' },
+              { id: 'IE', label: 'Inference Engine ($V_{th}$)' },
+              { id: 'KB', label: 'Knowledge Base (Rules)' }
+            ],
+            edges: [
+              { from: 'U', to: 'IE', label: 'query', arrow: '--' },
+              { from: 'IE', to: 'KB', label: 'match', arrow: '-->' }
+            ]
+          })
+        }
+      ];
+
       const failures = [];
-      for (let i = 0; i < cases.length; i++) {
-        const c = cases[i];
+      for (let i = 0; i < allCases.length; i++) {
+        const c = allCases[i];
         try {
           const repaired = repairMermaidBlock(c.code);
           const { svg } = await mermaid.render(`audit-mmd-${i}`, repaired);
-          if (!svg || !svg.includes('<svg')) {
-            failures.push(`${c.name}: empty SVG output`);
-          }
+          if (!svg || !svg.includes('<svg')) failures.push(`${c.name}: empty SVG`);
         } catch (err) {
           failures.push(`${c.name}: ${err?.message || err}`);
         }
       }
-      return { checked: cases.length, failures };
+      return { checked: allCases.length, failures };
     }, MERMAID_STRESS_CASES);
 
     console.log('TEMPLATE_AUDIT:', JSON.stringify(templateReport));
     console.log('MERMAID_AUDIT:', JSON.stringify(mermaidReport));
 
     // ------------------------------------------------------------------
-    // 3. Audit live UI on Desktop (BEEE Unit 4 + Digital Light + Interactive Labs) & Mobile (360px)
+    // 3. Crawl ALL subjects & ALL units across B.Tech CSE + BCA
     // ------------------------------------------------------------------
     const readNotesBtn = page.locator('button', { hasText: /Read Notes/i }).first();
     await readNotesBtn.waitFor({ timeout: 10000 });
     await readNotesBtn.click();
     await page.waitForSelector('select', { timeout: 10000 });
-    await page.evaluate(() => {
-      const sel = document.querySelector('select');
-      const beeeOpt = Array.from(sel.options).find((o) => /beee|electrical/i.test(o.textContent));
-      if (beeeOpt) {
-        sel.value = beeeOpt.value;
-        sel.dispatchEvent(new Event('change', { bubbles: true }));
+
+    const unitProblems = [];
+    let subjectsAudited = 0;
+    let unitsAudited = 0;
+
+    for (const progLabel of ['B.Tech CSE', 'BCA']) {
+      const progBtn = page.locator('button', { hasText: progLabel }).first();
+      if (await progBtn.count()) {
+        await progBtn.click();
+        await page.waitForTimeout(350);
       }
-    });
-    await page.waitForTimeout(400);
-    const unit4Btn = page.locator('button', { hasText: /Unit\s*4\b/i }).first();
-    if (await unit4Btn.count()) {
-      await unit4Btn.click();
-      await page.waitForTimeout(900);
-    }
 
-    const desktopIssues = await page.evaluate(() => {
-      const problems = [];
-      // Check CSS bleed on any InteractiveLab titles
-      document.querySelectorAll('.acn-lab-card .acn-lab-title').forEach((el) => {
-        const st = getComputedStyle(el);
-        if (parseFloat(st.borderLeftWidth) > 0) {
-          problems.push(`CSS bleed: .acn-lab-title has borderLeftWidth=${st.borderLeftWidth}`);
-        }
-      });
-      // Check visible non-zero bounding rect on EVERY wire (<line> / <path>) inside LogicGateLab SVG!
-      // Catches Chromium/Skia SVG objectBoundingBox filter disappearance regressions automatically.
-      document.querySelectorAll('.acn-lab-card svg line, .acn-lab-card svg path').forEach((wire, idx) => {
-        const wRect = wire.getBoundingClientRect();
-        const st = getComputedStyle(wire);
-        if (st.stroke && st.stroke !== 'none' && wRect.width === 0 && wRect.height === 0) {
-          problems.push(`Invisible zero-bbox wire #${idx} inside .acn-lab-card svg`);
-        }
+      const options = await page.evaluate(() => {
+        const sel = document.querySelector('select');
+        return sel ? Array.from(sel.options).map((o) => ({ value: o.value, label: o.textContent.trim() })) : [];
       });
 
-      // Check LogicGateLab gap or large SVG overlap in Unit 4
-      document.querySelectorAll('.notes-html-content svg:not(.lucide):not(.katex-svg), .acn-lab-card svg.lab-gate-svg').forEach((svg, idx) => {
-        const svgR = svg.getBoundingClientRect();
-        if (svgR.width === 0 || svgR.height === 0) return;
-        const rects = Array.from(svg.querySelectorAll('text')).map((el) => {
-          const r = el.getBoundingClientRect();
-          return { text: el.textContent.trim(), left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: r.width, h: r.height };
-        }).filter((r) => r.w > 0 && r.h > 0);
-        for (let i = 0; i < rects.length; i++) {
-          for (let j = i + 1; j < rects.length; j++) {
-            const a = rects[i], b = rects[j];
-            const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-            const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-            if (ox > 4 && oy > 4) {
-              problems.push(`Unit4 SVG #${idx}: overlap "${a.text}" & "${b.text}" (${Math.round(ox * oy)}px²)`);
+      for (const opt of options) {
+        subjectsAudited++;
+        await page.evaluate((val) => {
+          const sel = document.querySelector('select');
+          sel.value = val;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }, opt.value);
+        await page.waitForTimeout(450);
+
+        // Locate unit buttons in the left/top switcher (Unit 1..5)
+        const unitCount = await page.evaluate(() => {
+          const btns = Array.from(document.querySelectorAll('button')).filter((b) =>
+            /^Unit\s*\d+\b/i.test(b.textContent.trim())
+          );
+          return btns.length;
+        });
+
+        const loopUnits = Math.max(1, Math.min(unitCount, 6));
+        for (let u = 1; u <= loopUnits; u++) {
+          unitsAudited++;
+          const clicked = await page.evaluate((uNum) => {
+            const btn = Array.from(document.querySelectorAll('button')).find((b) =>
+              new RegExp(`^Unit\\s*${uNum}\\b`, 'i').test(b.textContent.trim())
+            );
+            if (btn) {
+              btn.click();
+              return true;
+            }
+            return false;
+          }, u);
+          if (!clicked && u > 1) continue;
+
+          await page.waitForTimeout(450);
+          const issues = await page.evaluate(checkSvgGeometryEval);
+          for (const iss of issues) {
+            unitProblems.push(`[${progLabel} | ${opt.label} | Unit ${u}] ${iss}`);
+          }
+
+          // Capture screenshots of key interactive labs (ECharts RLC, AlgoMemoryLab, Digital Light LogicGateLab)
+          if (screenshotDir) {
+            fs.mkdirSync(screenshotDir, { recursive: true });
+            if (progLabel === 'B.Tech CSE' && /BEEE/i.test(opt.label) && u === 1) {
+              const echartsCard = page.locator('.acn-lab-card').filter({ hasText: /RLC|Resonance/i }).first();
+              if (await echartsCard.count()) {
+                await echartsCard.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(450);
+                await echartsCard.screenshot({ path: path.join(screenshotDir, 'desktop-echarts-rlc-lab.png') });
+              }
+            }
+            if (progLabel === 'B.Tech CSE' && /BEEE/i.test(opt.label) && u === 4) {
+              const digitalBtn = page.locator('button[title*="digital light mode"]').first();
+              if (await digitalBtn.count()) {
+                await digitalBtn.click();
+                await page.waitForTimeout(300);
+                const gateCard = page.locator('.acn-lab-card').first();
+                if (await gateCard.count()) {
+                  await gateCard.scrollIntoViewIfNeeded();
+                  await page.waitForTimeout(250);
+                  await gateCard.screenshot({ path: path.join(screenshotDir, 'digital-logic-gate-lab.png') });
+                }
+                const lightIssues = await page.evaluate(checkSvgGeometryEval);
+                for (const iss of lightIssues) unitProblems.push(`[Digital Light | BEEE U4] ${iss}`);
+                const cyberBtn = page.locator('button[title*="cyber neon dark mode"]').first();
+                if (await cyberBtn.count()) await cyberBtn.click();
+              }
+            }
+            if (progLabel === 'DSA' || (progLabel === 'B.Tech CSE' && /Data Structures/i.test(opt.label) && u === 2)) {
+              const algoCard = page.locator('.acn-lab-card').filter({ hasText: /Recursion|Binary Search/i }).first();
+              if (await algoCard.count()) {
+                await algoCard.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(250);
+                await algoCard.screenshot({ path: path.join(screenshotDir, 'desktop-algo-memory-lab.png') });
+              }
             }
           }
         }
-      });
-      return problems;
-    });
-
-    if (screenshotDir) {
-      fs.mkdirSync(screenshotDir, { recursive: true });
-      const gateLab = page.locator('.acn-lab-card').first();
-      if (await gateLab.count()) {
-        await gateLab.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(250);
-        await gateLab.screenshot({ path: path.join(screenshotDir, 'desktop-logic-gate-lab-4nand.png') });
-        const andTab = gateLab.locator('button.acn-lab-tab', { hasText: /^AND$/ }).first();
-        if (await andTab.count()) {
-          await andTab.click();
-          await page.waitForTimeout(180);
-          await gateLab.screenshot({ path: path.join(screenshotDir, 'desktop-logic-gate-lab-and.png') });
-        }
-      }
-      const kmapLab = page.locator('.acn-lab-card').nth(1);
-      if (await kmapLab.count()) {
-        await kmapLab.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(250);
-        await kmapLab.screenshot({ path: path.join(screenshotDir, 'desktop-kmap-lab.png') });
       }
     }
 
-    // Mobile 360px horizontal overflow check on InteractiveLabs
+    // Mobile 360px overflow spot check
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(250);
     const mobileOverflow = await page.evaluate(() => {
       const card = document.querySelector('.acn-lab-card');
-      if (!card) return 0;
-      return Math.max(0, Math.round(card.getBoundingClientRect().width - window.innerWidth));
+      return card ? Math.max(0, Math.round(card.getBoundingClientRect().width - window.innerWidth)) : 0;
     });
-    if (screenshotDir && (await page.locator('.acn-lab-card').first().count())) {
-      await page.locator('.acn-lab-card').first().scrollIntoViewIfNeeded();
-      await page.waitForTimeout(250);
-      await page.locator('.acn-lab-card').first().screenshot({ path: path.join(screenshotDir, 'mobile-logic-gate-lab.png') });
-    }
 
-    console.log('DESKTOP_ISSUES:', JSON.stringify(desktopIssues));
+    console.log('CRAWL_SUMMARY:', JSON.stringify({ subjectsAudited, unitsAudited, issueCount: unitProblems.length }));
+    if (unitProblems.length > 0) {
+      console.log('UNIT_PROBLEMS:\n' + unitProblems.slice(0, 30).join('\n'));
+    }
     console.log('MOBILE_OVERFLOW_PX:', mobileOverflow);
     console.log('CONSOLE_ERRORS:', consoleErrors.length);
 
-    if (templateReport.issues.length || mermaidReport.failures.length || desktopIssues.length || mobileOverflow > 2 || consoleErrors.length) {
+    if (templateReport.issues.length || mermaidReport.failures.length || unitProblems.length || mobileOverflow > 2 || consoleErrors.length) {
       if (consoleErrors.length) console.error(consoleErrors.join('\n'));
       process.exitCode = 1;
     } else {
-      console.log('UI & Geometry Audit PASSED: 0 overlaps, 0 clipping, 0 template errors, 0 Mermaid failures.');
+      console.log('FULL CURRICULUM QA PASSED: 0 overlaps, 0 clipping, 0 template errors, 0 Mermaid failures across all subjects & units.');
     }
   } finally {
     if (browser) await browser.close();

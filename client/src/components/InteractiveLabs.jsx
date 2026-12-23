@@ -661,10 +661,13 @@ export function KMapLab({ spec = {}, rawJson, paperMode = false }) {
   const [mode, setMode] = useState('SOP');
   const [activeGroupIdx, setActiveGroupIdx] = useState(-1);
   const [hoverCell, setHoverCell] = useState(null);
+  const [quizMode, setQuizMode] = useState(false);
+  const [guessCount, setGuessCount] = useState(null);
 
   const rowBits = vars === 4 ? GRAY_4 : GRAY_2;
   const colBits = vars === 2 ? GRAY_2 : GRAY_4;
   const { expr, groups } = useMemo(() => solveMinimalKMap(vars, minterms, mode === 'SOP' ? 1 : 0), [vars, minterms, mode]);
+  const hideLoops = quizMode && guessCount === null;
 
   const presets = [
     { label: 'Wrap Quad (Ex)', vars: 3, minterms: [0, 2, 4, 5, 6] },
@@ -681,12 +684,14 @@ export function KMapLab({ spec = {}, rawJson, paperMode = false }) {
       return next;
     });
     setActiveGroupIdx(-1);
+    setGuessCount(null);
   };
 
   const applyPreset = (p) => {
     setVars(p.vars);
     setMinterms(new Set(p.minterms));
     setActiveGroupIdx(-1);
+    setGuessCount(null);
   };
 
   const highlightedCells = activeGroupIdx >= 0 && groups[activeGroupIdx] ? new Set(groups[activeGroupIdx].cells) : null;
@@ -708,11 +713,22 @@ export function KMapLab({ spec = {}, rawJson, paperMode = false }) {
               onClick={() => {
                 setMode(m);
                 setActiveGroupIdx(-1);
+                setGuessCount(null);
               }}
             >
               {m}
             </button>
           ))}
+          <button
+            type="button"
+            className={`acn-lab-btn ${quizMode ? 'is-active' : ''}`}
+            onClick={() => {
+              setQuizMode((q) => !q);
+              setGuessCount(null);
+            }}
+          >
+            <HelpCircle size={13} /> {quizMode ? 'Quiz Active' : 'Quiz Me'}
+          </button>
         </div>
       }
     >
@@ -743,39 +759,67 @@ export function KMapLab({ spec = {}, rawJson, paperMode = false }) {
       </div>
 
       <div className="acn-lab-surface" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '14px' }}>
-        <div>
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--lab-muted)', textTransform: 'uppercase' }}>
-            Minimal {mode}
-          </span>
-          <div className="acn-hero-formula" style={{ fontSize: '1.35rem', margin: '2px 0 0', color: 'var(--lab-accent)' }}>
-            F = {expr}
+        {hideLoops ? (
+          <div style={{ width: '100%', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--lab-warn)' }}>
+              Quiz: How many minimal {mode} groups simplify this map?
+            </span>
+            <div style={{ display: 'flex', gap: '6px' }}>
+              {[0, 1, 2, 3, 4].map((cnt) => (
+                <button
+                  key={cnt}
+                  type="button"
+                  className="acn-lab-tab"
+                  style={{ padding: '5px 12px' }}
+                  onClick={() => setGuessCount(cnt)}
+                >
+                  {cnt === 4 ? '4+' : cnt}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-          {groups.map((g, idx) => {
-            const active = activeGroupIdx === idx;
-            return (
-              <button
-                key={`${g.term}-${idx}`}
-                type="button"
-                onClick={() => setActiveGroupIdx(active ? -1 : idx)}
-                style={{
-                  padding: '5px 11px',
-                  borderRadius: '999px',
-                  fontSize: '0.76rem',
-                  fontWeight: 800,
-                  fontFamily: 'ui-monospace, monospace',
-                  border: `1.5px solid ${g.color}`,
-                  background: active ? g.color : 'var(--lab-surface-2)',
-                  color: active ? '#09111f' : g.color,
-                  cursor: 'pointer'
-                }}
-              >
-                {g.term} ({g.size})
-              </button>
-            );
-          })}
-        </div>
+        ) : (
+          <>
+            <div>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--lab-muted)', textTransform: 'uppercase' }}>
+                Minimal {mode}
+                {quizMode && guessCount !== null && (
+                  <span style={{ marginLeft: '8px', color: (guessCount === 4 ? groups.length >= 4 : guessCount === groups.length) ? 'var(--lab-high)' : '#ef4444' }}>
+                    {(guessCount === 4 ? groups.length >= 4 : guessCount === groups.length) ? '✓ Correct!' : `✗ Actual: ${groups.length} group(s)`}
+                  </span>
+                )}
+              </span>
+              <div className="acn-hero-formula" style={{ fontSize: '1.35rem', margin: '2px 0 0', color: 'var(--lab-accent)' }}>
+                F = {expr}
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {groups.map((g, idx) => {
+                const active = activeGroupIdx === idx;
+                return (
+                  <button
+                    key={`${g.term}-${idx}`}
+                    type="button"
+                    onClick={() => setActiveGroupIdx(active ? -1 : idx)}
+                    style={{
+                      padding: '5px 11px',
+                      borderRadius: '999px',
+                      fontSize: '0.76rem',
+                      fontWeight: 800,
+                      fontFamily: 'ui-monospace, monospace',
+                      border: `1.5px solid ${g.color}`,
+                      background: active ? g.color : 'var(--lab-surface-2)',
+                      color: active ? '#09111f' : g.color,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {g.term} ({g.size})
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
 
       <div className="acn-lab-surface" style={{ overflowX: 'auto' }}>
@@ -798,12 +842,12 @@ export function KMapLab({ spec = {}, rawJson, paperMode = false }) {
                 {colBits.map((cb) => {
                   const m = parseInt(`${rb}${cb}`, 2);
                   const val = minterms.has(m) ? 1 : 0;
-                  const cellGroups = groups.filter((g) => g.cells.includes(m));
+                  const cellGroups = hideLoops ? [] : groups.filter((g) => g.cells.includes(m));
                   const primaryGroup =
-                    activeGroupIdx >= 0 && groups[activeGroupIdx]?.cells.includes(m)
+                    !hideLoops && activeGroupIdx >= 0 && groups[activeGroupIdx]?.cells.includes(m)
                       ? groups[activeGroupIdx]
                       : cellGroups[0];
-                  const dimmed = highlightedCells && !highlightedCells.has(m);
+                  const dimmed = !hideLoops && highlightedCells && !highlightedCells.has(m);
 
                   return (
                     <button
@@ -983,7 +1027,7 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
             markLine: {
               silent: true,
               symbol: 'none',
-              data: [{ xAxis: Number(metrics.f0.toFixed(1)), lineStyle: { color: highColor, type: 'dashed' }, label: { formatter: `f₀ = ${metrics.f0.toFixed(1)} Hz`, color: highColor } }]
+              data: [{ xAxis: Number(metrics.f0.toFixed(1)), lineStyle: { color: highColor, type: 'dashed' }, label: { position: 'end', distance: 6, formatter: `f₀ = ${metrics.f0.toFixed(1)} Hz`, color: highColor, fontWeight: 700 } }]
             }
           }
         ];
@@ -992,10 +1036,10 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
       chart.setOption({
         backgroundColor: canvasBg,
         tooltip: { trigger: 'axis' },
-        legend: { top: 6, textStyle: { color: textMuted, fontSize: 11 } },
-        grid: { top: 38, right: 20, bottom: 38, left: 46, containLabel: true },
+        legend: { top: 8, right: 16, textStyle: { color: textMuted, fontSize: 11 } },
+        grid: { top: 54, right: 20, bottom: 40, left: 46, containLabel: true },
         xAxis: { type: 'value', name: xName, nameLocation: 'middle', nameGap: 24, nameTextStyle: { color: textMuted }, axisLabel: { color: textMuted }, splitLine: { lineStyle: { color: gridBorder } } },
-        yAxis: { type: 'value', name: yName, nameTextStyle: { color: textMuted }, axisLabel: { color: textMuted }, splitLine: { lineStyle: { color: gridBorder } } },
+        yAxis: { type: 'value', name: yName, nameGap: 14, nameTextStyle: { color: textMuted }, axisLabel: { color: textMuted }, splitLine: { lineStyle: { color: gridBorder } } },
         series
       });
 
@@ -1223,13 +1267,28 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
   const trace = useMemo(() => buildAlgoTrace(preset, spec), [preset, spec]);
   const [stepIdx, setStepIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [quizMode, setQuizMode] = useState(false);
+  const [quizFeedback, setQuizFeedback] = useState('');
 
   const cur = trace.frames[Math.min(stepIdx, trace.frames.length - 1)] || trace.frames[0];
   const activeArr = cur.arr || trace.arr;
+  const nextFrame = stepIdx < trace.frames.length - 1 ? trace.frames[stepIdx + 1] : null;
+  const quizOptions = useMemo(() => {
+    if (!quizMode || !nextFrame) return [];
+    const pool = trace.frames
+      .map((f, idx) => ({ msg: f.msg, isCorrect: idx === stepIdx + 1 }))
+      .filter((item, idx) => idx !== stepIdx);
+    const distractors = pool.filter((item) => !item.isCorrect && item.msg !== nextFrame.msg).slice(0, 2);
+    const merged = [{ msg: nextFrame.msg, isCorrect: true }, ...distractors];
+    // Deterministic rotation by stepIdx so correct option varies position cleanly
+    const shift = stepIdx % merged.length;
+    return [...merged.slice(shift), ...merged.slice(0, shift)];
+  }, [quizMode, nextFrame, trace.frames, stepIdx]);
 
   useEffect(() => {
     setStepIdx(0);
     setPlaying(false);
+    setQuizFeedback('');
   }, [preset]);
 
   useEffect(() => {
@@ -1254,6 +1313,19 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
       icon={Terminal}
       rawJson={rawJson}
       paperMode={paperMode}
+      headerExtra={
+        <button
+          type="button"
+          className={`acn-lab-btn ${quizMode ? 'is-active' : ''}`}
+          onClick={() => {
+            setQuizMode((q) => !q);
+            setPlaying(false);
+            setQuizFeedback('');
+          }}
+        >
+          <HelpCircle size={13} /> {quizMode ? 'Quiz Active' : 'Quiz Me'}
+        </button>
+      }
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '12px' }}>
         <div className="acn-lab-tabs" style={{ marginBottom: 0 }}>
@@ -1423,6 +1495,44 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
       <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '12px', background: 'var(--lab-surface-2)', fontSize: '0.84rem', fontWeight: 600 }}>
         {cur.msg}
       </div>
+
+      {quizMode && nextFrame && (
+        <div style={{ marginTop: '10px', padding: '12px 14px', borderRadius: '12px', background: 'var(--lab-surface)', border: '1px solid var(--lab-border)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--lab-warn)' }}>
+              QUIZ: What happens on the NEXT step?
+            </span>
+            {quizFeedback && (
+              <span style={{ fontSize: '0.76rem', fontWeight: 800, color: quizFeedback.startsWith('✓') ? 'var(--lab-high)' : '#ef4444' }}>
+                {quizFeedback}
+              </span>
+            )}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            {quizOptions.map((opt, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className="acn-lab-tab"
+                style={{ textAlign: 'left', borderRadius: '10px', padding: '8px 12px', lineHeight: 1.35 }}
+                onClick={() => {
+                  if (opt.isCorrect) {
+                    setQuizFeedback('✓ Correct! Advancing...');
+                    setTimeout(() => {
+                      setStepIdx((s) => Math.min(trace.frames.length - 1, s + 1));
+                      setQuizFeedback('');
+                    }, 450);
+                  } else {
+                    setQuizFeedback('✗ Not that transition — inspect the active code line.');
+                  }
+                }}
+              >
+                {opt.msg}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </LabShell>
   );
 }

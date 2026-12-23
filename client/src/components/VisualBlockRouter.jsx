@@ -4,11 +4,12 @@ import { Code2, Copy, Check, Image as ImageIcon, LineChart, Compass, CheckCircle
 import SmartDiagramRenderer, { CircuitSchematicSvg } from './SmartDiagramRenderer';
 import { getApiUrl } from '../utils/cloudSync';
 import { verifyStructuredMathSpec, fmtNum } from '../utils/mathCircuitVerifier';
-import { DOMPURIFY_NOTES_CONFIG } from '../utils/notesPromptEngine';
+import { DOMPURIFY_NOTES_CONFIG, compileFlowchartGraphSpec } from '../utils/notesPromptEngine';
 import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
 import { normalizeDiagramSpecStrings } from '../utils/diagramTextNormalizer';
 import { InteractiveLabRouter } from './InteractiveLabs';
 import InteractiveWidgetFrame from './InteractiveWidgetFrame';
+import MermaidDiagramBlock from './MermaidDiagramBlock';
 
 /**
  * Unified Visual Block Router for Markdown fences:
@@ -143,6 +144,11 @@ function EngineeringChartBlock({ rawJson, paperMode }) {
   const chartRef = useRef(null);
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
+  const compiledFlow = useMemo(() => compileFlowchartGraphSpec(rawJson), [rawJson]);
+  if (compiledFlow) {
+    return <MermaidDiagramBlock code={compiledFlow} paperMode={paperMode} />;
+  }
+
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
   const spec = parsed.spec;
 
@@ -281,6 +287,11 @@ function EngineeringChartBlock({ rawJson, paperMode }) {
 
 function MathVerifyBlock({ rawJson, paperMode }) {
   const [showSource, setShowSource] = useState(false);
+  const compiledFlow = useMemo(() => compileFlowchartGraphSpec(rawJson), [rawJson]);
+  if (compiledFlow) {
+    return <MermaidDiagramBlock code={compiledFlow} paperMode={paperMode} />;
+  }
+
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
   const verified = useMemo(() => (parsed.ok ? verifyStructuredMathSpec(parsed.spec) : null), [parsed]);
 
@@ -360,12 +371,17 @@ function RawStepSvg({ rawSvg }) {
 function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
+  const compiledFlow = useMemo(() => compileFlowchartGraphSpec(rawJson), [rawJson]);
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
   const spec = useMemo(
     () => (parsed.ok && parsed.spec ? normalizeDiagramSpecStrings(parsed.spec) : null),
     [parsed]
   );
   const normalizedJson = useMemo(() => (spec ? JSON.stringify(spec) : rawJson), [spec, rawJson]);
+
+  if (compiledFlow) {
+    return <MermaidDiagramBlock code={compiledFlow} paperMode={paperMode} />;
+  }
 
   if (!parsed.ok || !spec) {
     return (
@@ -600,6 +616,11 @@ function StepDiagramsBlock({ spec, rawJson, paperMode, activeStepIndex = null, o
 function AiIllustrationBlock({ rawJson, paperMode }) {
   const [imgUrl, setImgUrl] = useState(null);
   const [status, setStatus] = useState('loading');
+  const compiledFlow = useMemo(() => compileFlowchartGraphSpec(rawJson), [rawJson]);
+  if (compiledFlow) {
+    return <MermaidDiagramBlock code={compiledFlow} paperMode={paperMode} />;
+  }
+
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
   const spec = parsed.spec;
   const promptText = spec?.prompt || '';
