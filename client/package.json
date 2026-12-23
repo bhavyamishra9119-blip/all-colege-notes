@@ -8,7 +8,7 @@
     "prebuild": "node scripts/generate-search-index.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node scripts/audit-notes.mjs && node scripts/test-math-verifier.mjs && node scripts/check-undef.mjs",
+    "test": "node scripts/audit-notes.mjs && node scripts/test-math-verifier.mjs && node scripts/test-diagram-normalizer.mjs && node scripts/check-undef.mjs",
     "audit:notes": "node scripts/audit-notes.mjs",
     "cap:sync": "vite build && cap sync && node -e \"try{require('fs').unlinkSync('android/app/src/main/assets/public/downloads/campus-notes.apk')}catch{}\"",
     "cap:open:android": "cap open android"

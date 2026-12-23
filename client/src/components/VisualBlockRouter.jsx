@@ -1,8 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { Code2, Copy, Check, Image as ImageIcon, LineChart, Compass, CheckCircle2, AlertCircle } from 'lucide-react';
 import SmartDiagramRenderer, { CircuitSchematicSvg } from './SmartDiagramRenderer';
 import { getApiUrl } from '../utils/cloudSync';
 import { verifyStructuredMathSpec, fmtNum } from '../utils/mathCircuitVerifier';
+import { DOMPURIFY_NOTES_CONFIG } from '../utils/notesPromptEngine';
+import { fixAllBrokenSvgs } from '../utils/svgCollisionFixer';
+import { normalizeDiagramSpecStrings } from '../utils/diagramTextNormalizer';
 
 /**
  * Unified Visual Block Router for Markdown fences:
@@ -324,11 +328,34 @@ function MathVerifyBlock({ rawJson, paperMode }) {
   );
 }
 
+function RawStepSvg({ rawSvg }) {
+  const wrapRef = useRef(null);
+  const safeSvg = useMemo(
+    () =>
+      DOMPurify.sanitize(String(rawSvg || ''), {
+        ...DOMPURIFY_NOTES_CONFIG,
+        USE_PROFILES: { svg: true, svgFilters: true }
+      }),
+    [rawSvg]
+  );
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(wrapRef.current, { skipDeckCheck: true }));
+    return () => cancelAnimationFrame(rafId);
+  }, [safeSvg]);
+
+  return <div ref={wrapRef} className="visual-diagram-container" dangerouslySetInnerHTML={{ __html: safeSvg }} />;
+}
+
 function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
-  const spec = parsed.spec;
+  const spec = useMemo(
+    () => (parsed.ok && parsed.spec ? normalizeDiagramSpecStrings(parsed.spec) : null),
+    [parsed]
+  );
+  const normalizedJson = useMemo(() => (spec ? JSON.stringify(spec) : rawJson), [spec, rawJson]);
 
   if (!parsed.ok || !spec) {
     return (
@@ -351,7 +378,7 @@ function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStep
   }
 
   if (spec.type !== 'right_triangle') {
-    return <SmartDiagramRenderer rawJson={rawJson} paperMode={paperMode} />;
+    return <SmartDiagramRenderer rawJson={normalizedJson} paperMode={paperMode} />;
   }
 
   const A = { x: 95, y: 230 };
@@ -537,7 +564,7 @@ function StepDiagramsBlock({ spec, rawJson, paperMode, activeStepIndex = null, o
           ) : current.diagram ? (
             <SmartDiagramRenderer rawJson={JSON.stringify(current.diagram)} paperMode={paperMode} />
           ) : current.svg ? (
-            <div className="visual-diagram-container" dangerouslySetInnerHTML={{ __html: current.svg }} />
+            <RawStepSvg rawSvg={current.svg} />
           ) : (
             <div style={{ color: paperMode ? '#334155' : '#cbd5e1', fontSize: '0.88rem', padding: '10px' }}>
               {current.caption || 'No diagram data for this step.'}

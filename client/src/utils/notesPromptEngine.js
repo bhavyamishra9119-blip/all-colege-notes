@@ -15,6 +15,8 @@
  *  10. DOMPURIFY_NOTES_CONFIG     -> Safe DOMPurify config preserving KaTeX + inline SVGs
  */
 
+import { formatForMermaidLabel, replaceLatexSymbols } from './diagramTextNormalizer.js';
+
 // ----------------------------------------------------------------------------
 // 1. UI STYLE CARD PRESETS (Syncs cards <-> sliders <-> advanced controls)
 // ----------------------------------------------------------------------------
@@ -835,24 +837,7 @@ function cleanKaTeXBody(math) {
 }
 
 function formatMermaidMathLabels(str) {
-  const toSubDigits = (s) =>
-    String(s).replace(/[0-9]/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
-
-  return String(str || '')
-    .replace(/\\text\{([^{}]+)\}/g, '$1')
-    .replace(/\\(?:parallel|Vert)/g, '||')
-    .replace(/\\Omega\b/g, 'Ω')
-    .replace(/\\(?:to|rightarrow)/g, '→')
-    .replace(/\\leftrightarrow\b/g, '↔')
-    .replace(/\s\*\s/g, ' × ')
-    // Convert numeric subscripts R_{23} / R_1 -> R₂₃ / R₁
-    .replace(/\b([A-Za-z]+)_\{?(\d+)\}?/g, (_, sym, digits) => `${sym}${toSubDigits(digits)}`)
-    // Convert symbolic LaTeX subscripts I_{SC}, R_{eq}, R_L, V_{th}, I_N -> clean readable Isc, Req, RL, Vth, IN
-    .replace(/\b([A-Za-z])_\{([A-Za-z0-9]+)\}/g, (_, sym, sub) => {
-      const cleanSub = sub.toLowerCase() === 'sc' ? 'sc' : sub.toLowerCase() === 'oc' ? 'oc' : sub;
-      return `${sym}${cleanSub}`;
-    })
-    .replace(/\b([A-Za-z])_([A-Za-z]{1,4})\b/g, (_, sym, sub) => `${sym}${sub}`);
+  return formatForMermaidLabel(str, 9999).replace(/<br\s*\/?>/gi, ' ');
 }
 
 export function repairMermaidBlock(rawCode) {
@@ -862,23 +847,23 @@ export function repairMermaidBlock(rawCode) {
     .replace(/```$/i, '')
     .trim();
 
-  // Strip KaTeX delimiters, HTML tags, entities, and raw LaTeX subscript braces inside diagram text
+  // Strip KaTeX delimiters, HTML styling tags, entities, while preserving <br/> breaks for Mermaid's lineBreakRegex
   code = code.replace(/\$\$([^$]+)\$\$/g, (_, expr) => expr.trim());
-  code = code.replace(/\$([^$\n]+)\$/g, (_, expr) => expr.trim());
+  code = code.replace(/\$(?!\s*\d+(?:[.,]\d+)?(?:\s|$))([^$\n]+)\$/g, (_, expr) => expr.trim());
   code = code.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-  code = code.replace(/<br\s*\/?>/gi, ' ');
+  code = code.replace(/<br\s*\/?>/gi, '@@MERMAID_BR@@');
   code = code.replace(/<\/?(?:b|strong|i|em|code|span|sub|sup)>/gi, '');
   // Preserve text inside pseudo-tags like <Heap Memory>, <Data>, <stdio.h> so strict DOMPurify won't strip the entire node label
   code = code.replace(/<([A-Za-z0-9_.\s\/-]{1,40})>/g, '$1');
-  code = formatMermaidMathLabels(code);
+  code = code.replace(/@@MERMAID_BR@@/g, '<br/>');
 
-  // Quote unquoted flowchart/graph labels containing parentheses, colons, or brackets and prevent empty boxes
+  // Quote, normalize & word-wrap flowchart/graph node & edge labels and prevent empty boxes
   if (/^\s*(flowchart|graph)\b/i.test(code)) {
     code = code
       .split('\n')
       .map((line) => {
         if (
-          /^\s*(flowchart|graph|subgraph|end|style|classDef|class|linkStyle|%%)\b/i.test(
+          /^\s*(flowchart|graph|subgraph|end|style|classDef|class|linkStyle|click|direction|%%)\b/i.test(
             line
           )
         ) {
@@ -888,19 +873,25 @@ export function repairMermaidBlock(rawCode) {
         // Fill accidental empty brackets B[] or B[""] with node ID so empty boxes never render
         let repairedLine = line.replace(/\b([A-Za-z0-9_-]+)\[\s*(?:"\s*"|'\s*')?\s*\]/g, '$1["$1"]');
 
-        // Single-pass quote-aware repair: skip already-quoted "..." segments so `{th}` inside `["V_{th}"]` is untouched
+        // Single-pass repair: normalize quoted labels ("...") AND auto-quote & wrap unquoted brackets/diamonds/edges
         return repairedLine.replace(
-          /"[^"\n]*"|(\b[A-Za-z0-9_-]+)\[(?![\[(/\\"'])([^\[\]\n]+?)\]|(\b[A-Za-z0-9_-]+)\{(?!\{|\\|"|')([^{}\n]+?)\}|\|(?!")([^|\n]*[()[\]{}:][^|\n]*)\|/g,
-          (full, boxId, boxLabel, diaId, diaLabel, edgeLabel) => {
-            if (full.startsWith('"')) return full;
+          /"([^"\n]*)"|(\b[A-Za-z0-9_-]+)\[(?![\[(/\\"'])([^\[\]\n]+?)\]|(\b[A-Za-z0-9_-]+)\{(?!\{|\\|"|')([^{}\n]+?)\}|\|(?!")([^|\n]+?)\|/g,
+          (full, quotedText, boxId, boxLabel, diaId, diaLabel, edgeLabel) => {
+            if (quotedText !== undefined) {
+              const norm = formatForMermaidLabel(quotedText, 28);
+              return `"${norm || quotedText}"`;
+            }
             if (boxId && boxLabel !== undefined) {
-              return `${boxId}["${boxLabel.replace(/"/g, "'").trim()}"]`;
+              const norm = formatForMermaidLabel(boxLabel, 28);
+              return `${boxId}["${norm || boxLabel.replace(/"/g, "'").trim()}"]`;
             }
             if (diaId && diaLabel !== undefined) {
-              return `${diaId}{"${diaLabel.replace(/"/g, "'").trim()}"}`;
+              const norm = formatForMermaidLabel(diaLabel, 26);
+              return `${diaId}{"${norm || diaLabel.replace(/"/g, "'").trim()}"}`;
             }
             if (edgeLabel !== undefined) {
-              return `|"${edgeLabel.replace(/"/g, "'").trim()}"|`;
+              const norm = formatForMermaidLabel(edgeLabel, 22);
+              return `|"${norm || edgeLabel.replace(/"/g, "'").trim()}"|`;
             }
             return full;
           }
@@ -912,9 +903,7 @@ export function repairMermaidBlock(rawCode) {
   // Sanitize Mermaid mindmap blocks: strip flowchart edge lines, clean braces, and quote node labels
   if (/^\s*mindmap\b/i.test(code)) {
     const cleanMindmapLabel = (txt) =>
-      String(txt || '')
-        .replace(/_\{([^}]+)\}/g, '_$1')
-        .replace(/\^\{([^}]+)\}/g, '^$1')
+      formatMermaidMathLabels(String(txt || ''))
         .replace(/[{}]/g, '')
         .replace(/"/g, "'")
         .replace(/`/g, "'")
@@ -953,7 +942,8 @@ export function repairMermaidBlock(rawCode) {
       .join('\n');
   }
 
-  return code;
+  // Fallback for sequenceDiagram / stateDiagram / erDiagram: preserve newlines and quotes
+  return replaceLatexSymbols(code);
 }
 
 function sanitizeInlineSvg(svg) {

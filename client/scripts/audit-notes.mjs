@@ -104,6 +104,33 @@ for (const jsxRel of ['src/components/HandwrittenDiagram.jsx', 'src/components/S
   });
 }
 
+// 3. Static Diagram Hygiene Lint across all Markdown unit files (viewBox, raw HTML sub/sup in <svg>, raw LaTeX in SVG/Mermaid)
+for (const mdFile of walk(contentRoot, '.md')) {
+  const rel = path.relative(clientRoot, mdFile);
+  const raw = fs.readFileSync(mdFile, 'utf8');
+  let svgIdx = 0;
+  for (const m of raw.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)) {
+    svgIdx++;
+    const svg = m[0];
+    if (!/viewBox\s*=/i.test(svg)) {
+      errors.push(`${rel} <svg #${svgIdx}> missing viewBox attribute`);
+    }
+    if (/<(?:sub|sup)\b/i.test(svg)) {
+      errors.push(`${rel} <svg #${svgIdx}> contains raw HTML <sub>/<sup> inside <svg> (use <tspan>)`);
+    }
+    if (/\$(?=[^$\n]*[\\_^={}])[^$\n]+\$/.test(svg)) {
+      errors.push(`${rel} <svg #${svgIdx}> contains unrendered LaTeX $...$ math`);
+    }
+  }
+  let merIdx = 0;
+  for (const m of raw.matchAll(/```mermaid\b[\s\S]*?```/gi)) {
+    merIdx++;
+    if (/\$(?=[^$\n]*[\\_^={}])[^$\n]+\$/.test(m[0])) {
+      errors.push(`${rel} mermaid #${merIdx} contains raw LaTeX $...$ delimiter`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Audit failed with ${errors.length} issue(s) across ${filesChecked} files:`);
   for (const err of errors.slice(0, 30)) console.error(`  - ${err}`);

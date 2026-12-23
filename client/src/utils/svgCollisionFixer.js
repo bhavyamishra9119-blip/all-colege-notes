@@ -1,10 +1,31 @@
+import { upgradeSvgTextNode } from './diagramTextNormalizer';
+
 /**
  * Geometry-aware runtime repair for raw <svg> figures and Markdown tables.
  * Fixes: text intersecting lines/curves, text-on-text overlap, and clipped edges.
  * Call after rendering note HTML: requestAnimationFrame(() => fixAllBrokenSvgs(ref.current));
  */
-export function fixAllBrokenSvgs(containerEl) {
+export function fixAllBrokenSvgs(containerEl, opts = {}) {
   if (!containerEl) return;
+  const { skipDeckCheck = false } = opts;
+
+  if (
+    typeof document !== 'undefined' &&
+    document.fonts?.ready &&
+    document.fonts.status !== 'loaded' &&
+    !containerEl.dataset.fontRetryScheduled
+  ) {
+    containerEl.dataset.fontRetryScheduled = '1';
+    document.fonts.ready
+      .then(() => {
+        if (!containerEl.isConnected) return;
+        containerEl.querySelectorAll('svg[data-svg-fixed="true"]').forEach((s) => {
+          delete s.dataset.svgFixed;
+        });
+        fixAllBrokenSvgs(containerEl, opts);
+      })
+      .catch(() => {});
+  }
 
   // 1. Wrap raw Markdown tables safely if not already wrapped
   containerEl.querySelectorAll('table').forEach((table) => {
@@ -36,7 +57,7 @@ export function fixAllBrokenSvgs(containerEl) {
       isSmallAttrIcon ||
       svg.classList.contains('lucide') ||
       svg.classList.contains('katex-svg') ||
-      svg.closest('.step-diagram-deck') ||
+      (!skipDeckCheck && svg.closest('.step-diagram-deck')) ||
       svg.closest('.ai-diagram-header') ||
       svg.closest('.ai-diagram-actions') ||
       svg.closest('.ai-diagram-modal-bar') ||
@@ -77,6 +98,15 @@ export function fixAllBrokenSvgs(containerEl) {
     const svgCenterX = svgBox.x + svgBox.width / 2;
     const svgCenterY = svgBox.y + svgBox.height / 2;
 
+    // Normalize raw HTML/LaTeX/TeX subscripts & symbols into crisp SVG <tspan> nodes BEFORE measuring BBoxes
+    svg.querySelectorAll('text').forEach((el) => {
+      try {
+        upgradeSvgTextNode(el);
+      } catch {
+        // Ignore malformed text nodes
+      }
+    });
+
     // Collect opaque solid filled panel rects so text halos match local SVG card fills
     const bgRects = Array.from(svg.querySelectorAll('rect'))
       .map((rect) => {
@@ -87,7 +117,7 @@ export function fixAllBrokenSvgs(containerEl) {
           const fillOpacity = parseFloat(style.fillOpacity ?? '1');
           const opacity = parseFloat(style.opacity ?? '1');
           if (!rectBox || !isOpaqueRgbColor(fill) || fillOpacity < 0.85 || opacity < 0.85) return null;
-          return { box: rectBox, fill, area: rectBox.width * rectBox.height };
+          return { el: rect, box: rectBox, fill, area: rectBox.width * rectBox.height };
         } catch {
           return null;
         }
@@ -416,11 +446,13 @@ export function fixAllBrokenSvgs(containerEl) {
       }
     }
 
-    // PASS D: Shrink overly wide labels inside small rects & recompute padded viewBox
+    // PASS D: Symmetrically widen card rects or shrink overly wide labels, then recompute padded viewBox
     try {
-      const boxRects = bgRects.filter(
-        (r) => !(r.box.width > svgBox.width * 0.85 && r.box.height > svgBox.height * 0.85)
+      const fullCanvasRects = bgRects.filter(
+        (r) => r.box.width > svgBox.width * 0.85 && r.box.height > svgBox.height * 0.85
       );
+      const boxRects = bgRects.filter((r) => !fullCanvasRects.includes(r));
+
       textNodes.forEach((textEl) => {
         const tb = getRootRect(textEl);
         if (!tb) return;
@@ -436,15 +468,49 @@ export function fixAllBrokenSvgs(containerEl) {
           )
           .sort((a, b) => a.area - b.area)[0];
         if (!host || host.area > svgBox.width * svgBox.height * 0.65) return;
-        const maxAllowedWidth = host.box.width - 14;
+        const padX = 14;
+        const maxAllowedWidth = host.box.width - padX;
         if (maxAllowedWidth > 20 && tb.width > maxAllowedWidth) {
           const currentFont =
             parseFloat(window.getComputedStyle(textEl).fontSize) ||
             parseFloat(textEl.getAttribute('font-size')) ||
             12;
           const ratio = maxAllowedWidth / tb.width;
-          const newSize = Math.max(8.5, Math.floor(currentFont * ratio * 10) / 10);
-          textEl.setAttribute('font-size', String(newSize));
+
+          let widened = false;
+          // If shrinking below 82% would hurt readability, try widening the enclosing <rect> card safely
+          if (ratio < 0.82 && host.el && !host.el.getAttribute('transform')) {
+            const neededW = Math.ceil(tb.width + padX + 8);
+            const delta = neededW - host.box.width;
+            if (delta > 0 && delta <= host.box.width * 0.75) {
+              const candLeft = host.box.x - delta / 2;
+              const candRight = candLeft + neededW;
+              const collidesSibling = boxRects.some((other) => {
+                if (other === host) return false;
+                const yOverlap =
+                  Math.min(host.box.y + host.box.height, other.box.y + other.box.height) -
+                  Math.max(host.box.y, other.box.y);
+                if (yOverlap <= 4) return false;
+                return candLeft < other.box.x + other.box.width - 6 && candRight > other.box.x + 6;
+              });
+              if (!collidesSibling) {
+                const attrX = parseFloat(host.el.getAttribute('x') || String(host.box.x));
+                const attrW = parseFloat(host.el.getAttribute('width') || String(host.box.width));
+                if (Number.isFinite(attrX) && Number.isFinite(attrW)) {
+                  host.el.setAttribute('x', (attrX - delta / 2).toFixed(1));
+                  host.el.setAttribute('width', (attrW + delta).toFixed(1));
+                  const updatedBox = getRootRect(host.el);
+                  if (updatedBox) host.box = updatedBox;
+                  widened = true;
+                }
+              }
+            }
+          }
+
+          if (!widened) {
+            const newSize = Math.max(8.5, Math.floor(currentFont * ratio * 10) / 10);
+            textEl.setAttribute('font-size', String(newSize));
+          }
         }
         const postTb = getRootRect(textEl);
         if (postTb) {
@@ -468,17 +534,29 @@ export function fixAllBrokenSvgs(containerEl) {
         }
       });
 
+      // Expand viewBox to fit all repaired elements, and resize full-bleed canvas background frames cleanly
+      fullCanvasRects.forEach((r) => r.el?.setAttribute('display', 'none'));
       const finalBox = svg.getBBox();
+      fullCanvasRects.forEach((r) => r.el?.removeAttribute('display'));
+
       const pad = 22;
-      svg.setAttribute(
-        'viewBox',
-        `${Math.floor(finalBox.x - pad)} ${Math.floor(finalBox.y - pad)} ${Math.ceil(
-          finalBox.width + pad * 2
-        )} ${Math.ceil(finalBox.height + pad * 2)}`
-      );
+      const newX = Math.floor(finalBox.x - pad);
+      const newY = Math.floor(finalBox.y - pad);
+      const newW = Math.ceil(finalBox.width + pad * 2);
+      const newH = Math.ceil(finalBox.height + pad * 2);
+      svg.setAttribute('viewBox', `${newX} ${newY} ${newW} ${newH}`);
       svg.setAttribute('width', '100%');
       svg.removeAttribute('height');
       svg.style.overflow = 'visible';
+
+      fullCanvasRects.forEach((r) => {
+        if (r.el && !r.el.getAttribute('transform')) {
+          r.el.setAttribute('x', String(newX));
+          r.el.setAttribute('y', String(newY));
+          r.el.setAttribute('width', String(newW));
+          r.el.setAttribute('height', String(newH));
+        }
+      });
     } catch {
       // Ignore if SVG detached during render
     }
