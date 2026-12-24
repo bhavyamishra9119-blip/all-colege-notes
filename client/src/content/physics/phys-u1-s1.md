@@ -1,3 +1,67 @@
+### Unit I Overview: Wave Optics & Lasers
+
+```mermaid
+flowchart LR
+  U1["Unit I: Wave Optics & Lasers"]
+  T1["1. Interference & Newton Rings"]
+  T2["2. Diffraction of Light"]
+  T3["3. Polarization & Optics"]
+  T4["4. Quantum Laser Physics"]
+
+  U1 --> T1
+  U1 --> T2
+  U1 --> T3
+  U1 --> T4
+
+  S1a["Huygens Wavelet Principle"]
+  S1b["Wavefront vs Amplitude"]
+  S1c["Newton Rings Derivations"]
+  T1 --> S1a
+  T1 --> S1b
+  T1 --> S1c
+
+  S2a["Fresnel vs Fraunhofer"]
+  S2b["Single-Slit Phasor Theory"]
+  S2c["Diffraction Grating"]
+  T2 --> S2a
+  T2 --> S2b
+  T2 --> S2c
+
+  S3a["Brewster & Malus Laws"]
+  S3b["Birefringence & Double Ref"]
+  S3c["Quarter & Half Wave Plates"]
+  T3 --> S3a
+  T3 --> S3b
+  T3 --> S3c
+
+  S4a["Einstein A & B Coeffs"]
+  S4b["Population Inversion"]
+  S4c["4-Level He-Ne & Ruby Laser"]
+  T4 --> S4a
+  T4 --> S4b
+  T4 --> S4c
+
+  style U1 fill:#0f172a,stroke:#475569,color:#f8fafc,stroke-width:2.5px
+  style T1 fill:#1d4ed8,stroke:#60a5fa,color:#ffffff,stroke-width:2px
+  style T2 fill:#047857,stroke:#34d399,color:#ffffff,stroke-width:2px
+  style T3 fill:#7c3aed,stroke:#a78bfa,color:#ffffff,stroke-width:2px
+  style T4 fill:#b45309,stroke:#fbbf24,color:#ffffff,stroke-width:2px
+  style S1a fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S1b fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S1c fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S2a fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S2b fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S2c fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S3a fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S3b fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S3c fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S4a fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+  style S4b fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+  style S4c fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+```
+
+---
+
 ### 1. Huygens' Principle & Superposition of Waves
 
 **Huygens' Principle** forms the physical basis of wave optics:

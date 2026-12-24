@@ -10,10 +10,11 @@ import React, { useEffect, useState } from 'react';
 import { BookOpen, Download, Smartphone, Shield, Zap, Star, CheckCircle, ExternalLink, Info } from 'lucide-react';
 
 /* ─── APK METADATA — UPDATE THIS WHEN YOU RELEASE A NEW APK ─────────────── */
-const APK_FILE  = '/downloads/campus-notes.apk';
-const APK_VERSION = '2.2.43';
+const APK_RELEASE_BASE = 'https://github.com/bhavyamishra9119-blip/all-colege-notes/releases';
+const APK_FILE    = `${APK_RELEASE_BASE}/latest/download/campus-notes.apk`;
+const APK_VERSION = '2.2.44';
 const APK_DATE    = 'December 2026';
-const APK_SIZE    = '~34.4 MB';
+const APK_SIZE    = '~46.4 MB';
 /* ─────────────────────────────────────────────────────────────────────────── */
 
 const FEATURES = [
@@ -39,25 +40,15 @@ export default function DownloadApp() {
   const [liveSizeLabel, setLiveSizeLabel] = useState(APK_SIZE);
 
   useEffect(() => {
-    let active = true;
-    fetch(APK_FILE, { method: 'HEAD' })
-      .then((res) => {
-        if (!active || !res.ok) return;
-        const bytes = Number(res.headers.get('content-length') || 0);
-        if (bytes > 1024 * 1024) {
-          setLiveSizeLabel(`${(bytes / (1024 * 1024)).toFixed(1)} MB`);
-        }
-      })
-      .catch(() => {});
-    return () => { active = false; };
+    setLiveSizeLabel(APK_SIZE);
   }, []);
 
   const handleDownload = () => {
     setDownloading(true);
-    // Trigger the actual file download
     const link = document.createElement('a');
     link.href = APK_FILE;
-    link.download = `campus-notes-v${APK_VERSION}.apk`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -151,9 +142,28 @@ export default function DownloadApp() {
           )}
         </button>
 
+        <div style={{ marginTop: 14 }}>
+          <a
+            href={`${APK_RELEASE_BASE}/latest`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: '0.8rem',
+              fontWeight: 600,
+              color: '#38bdf8',
+              textDecoration: 'none'
+            }}
+          >
+            <ExternalLink size={14} /> Mirror on GitHub Releases (v{APK_VERSION})
+          </a>
+        </div>
+
         {downloaded && (
           <p style={{ marginTop: 12, fontSize: '0.8rem', color: '#34d399' }}>
-            ✅ APK saved to your Downloads folder. Open it to install.
+            ✅ APK download started from GitHub Releases. Open the downloaded file to install.
           </p>
         )}
       </div>

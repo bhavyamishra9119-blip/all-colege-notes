@@ -128,6 +128,40 @@ for (const mdFile of walk(contentRoot, '.md')) {
     if (/\$(?=[^$\n]*[\\_^={}])[^$\n]+\$/.test(m[0])) {
       errors.push(`${rel} mermaid #${merIdx} contains raw LaTeX $...$ delimiter`);
     }
+    const badTwoHyphen = m[0].split('\n').some((ln) => /\s--\s/.test(ln) && !/-->|---/.test(ln));
+    if (badTwoHyphen) {
+      errors.push(`${rel} mermaid #${merIdx} contains illegal two-hyphen edge "--" (use "---" or "-->")`);
+    }
+    if (/\|"[^"\n]*"\|/.test(m[0])) {
+      errors.push(`${rel} mermaid #${merIdx} contains quoted edge label |"..."| (use unquoted |label| to avoid Mermaid STR error)`);
+    }
+    if (/<-->\|/.test(m[0])) {
+      errors.push(`${rel} mermaid #${merIdx} contains <-->|...| (use ---|...| or -->|...|; Mermaid rejects piped labels on <-->)`);
+    }
+  }
+  if (/(?:Ã.|ðŸ|â€|\uFFFD)/.test(raw)) {
+    errors.push(`${rel} contains UTF-8 mojibake characters`);
+  }
+
+  // 4. Permanent Content Integrity Gate (Zero PDF extraction artifacts, zero orphaned captions, unit-top flowcharts)
+  if (/^-\s+\*\*Unit-[IVX]+:\*\*/m.test(raw) || /^Fundamentals of .*UNIT[–-]\d+/m.test(raw)) {
+    errors.push(`${rel} contains stray PDF running header/footer artifact`);
+  }
+  const figCaptions = (raw.match(/🖼️|>\s*(?:\*\*|🖼️\s*\*\*)Figure\s+\d+:/g) || []).length;
+  const realVisuals = (raw.match(/<svg\b|```mermaid|```schematic|```chart|```interactive_lab|<step-diagrams/gi) || []).length;
+  if (figCaptions > realVisuals) {
+    errors.push(`${rel} has ${figCaptions} Figure caption(s) but only ${realVisuals} diagram(s)`);
+  }
+  const tblCaptions = (raw.match(/📊\s*\*\*Table/g) || []).length;
+  const mdTableRows = (raw.match(/^\|.+\|$/gm) || []).length;
+  if (tblCaptions > 0 && mdTableRows === 0) {
+    errors.push(`${rel} has Table caption(s) without any valid Markdown | ... | table`);
+  }
+  if (/u\d+-s1\.md$/i.test(rel)) {
+    const headSlice = raw.slice(0, 8500);
+    if (!/(?:```mermaid|```schematic|<svg\b)/i.test(headSlice)) {
+      errors.push(`${rel} unit opener missing top-of-unit Topic/Subtopic flowchart`);
+    }
   }
 }
 

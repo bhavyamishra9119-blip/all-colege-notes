@@ -1,3 +1,67 @@
+### Unit II Overview: Electrostatics, Magnetostatics & EM Waves
+
+```mermaid
+flowchart LR
+  U2["Unit II: EM Theory & Waves"]
+  T1["1. Static Fields & Potentials"]
+  T2["2. Maxwell's 4 Equations"]
+  T3["3. Free-Space EM Waves"]
+  T4["4. Conductors & Poynting"]
+
+  U2 --> T1
+  U2 --> T2
+  U2 --> T3
+  U2 --> T4
+
+  S1a["Gauss Div & Curl of E"]
+  S1b["Poisson & Laplace Eqns"]
+  S1c["Vector Potential A & Gauge"]
+  T1 --> S1a
+  T1 --> S1b
+  T1 --> S1c
+
+  S2a["Continuity & Ampere Fix"]
+  S2b["Displacement Current Jd"]
+  S2c["4 Differential Equations"]
+  T2 --> S2a
+  T2 --> S2b
+  T2 --> S2c
+
+  S3a["Wave Equation Derivation"]
+  S3b["Speed of Light c"]
+  S3c["Transverse E-B & Impedance"]
+  T3 --> S3a
+  T3 --> S3b
+  T3 --> S3c
+
+  S4a["Attenuation & Skin Depth"]
+  S4b["Poynting Vector S = E x H"]
+  S4c["EM Energy Flow Theorem"]
+  T4 --> S4a
+  T4 --> S4b
+  T4 --> S4c
+
+  style U2 fill:#0f172a,stroke:#475569,color:#f8fafc,stroke-width:2.5px
+  style T1 fill:#1d4ed8,stroke:#60a5fa,color:#ffffff,stroke-width:2px
+  style T2 fill:#047857,stroke:#34d399,color:#ffffff,stroke-width:2px
+  style T3 fill:#7c3aed,stroke:#a78bfa,color:#ffffff,stroke-width:2px
+  style T4 fill:#b45309,stroke:#fbbf24,color:#ffffff,stroke-width:2px
+  style S1a fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S1b fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S1c fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S2a fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S2b fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S2c fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S3a fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S3b fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S3c fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S4a fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+  style S4b fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+  style S4c fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+```
+
+---
+
 ### 1. Electrostatics: Div, Curl & Scalar Potential
 
 - **Gauss's Law (Divergence of $\vec{E}$):** Net outward flux of the electric field vector $\vec{E}$ through any closed Gaussian surface $S$ is proportional to the total enclosed charge $Q_{\text{enc}}$ (where $\nabla$ is the del/nabla differential operator, $\nabla \cdot$ denotes divergence, $\rho$ is the volume charge density, $\varepsilon_0$ is the permittivity of free space, and $d\vec{A}$ is the outward differential area vector):

@@ -1538,6 +1538,691 @@ export function AlgoMemoryLab({ spec = {}, rawJson, paperMode = false }) {
 }
 
 /* ============================================================================
+ * 5. FLIP-FLOP & SEQUENTIAL LOGIC SANDBOX (SR, D, T, JK)
+ * ============================================================================ */
+const FF_DEFS = {
+  SR: {
+    name: 'SR Flip-Flop',
+    ic: 'NAND Latch + CLK',
+    eq: "Q(n+1) = S + R'·Q(n)  (SR = 0)",
+    inputs: ['S', 'R'],
+    next: (s, r, q) => {
+      if (s === 0 && r === 0) return { q, state: 'HOLD (No Change)', invalid: false };
+      if (s === 0 && r === 1) return { q: 0, state: 'RESET (Q ← 0)', invalid: false };
+      if (s === 1 && r === 0) return { q: 1, state: 'SET (Q ← 1)', invalid: false };
+      return { q, state: 'INVALID (Race / Forbidden!)', invalid: true };
+    },
+    rows: [
+      { a: 0, b: 0, res: 'Q(n)', note: 'Hold' },
+      { a: 0, b: 1, res: '0', note: 'Reset' },
+      { a: 1, b: 0, res: '1', note: 'Set' },
+      { a: 1, b: 1, res: '?', note: 'Forbidden' }
+    ]
+  },
+  D: {
+    name: 'D (Data / Delay) Flip-Flop',
+    ic: 'IC 7474',
+    eq: 'Q(n+1) = D',
+    inputs: ['D'],
+    next: (d) => ({ q: d, state: d ? 'STORE 1 (Transparent on CLK ↑)' : 'STORE 0 (Follows D)', invalid: false }),
+    rows: [
+      { a: 0, b: null, res: '0', note: 'Reset' },
+      { a: 1, b: null, res: '1', note: 'Set' }
+    ]
+  },
+  T: {
+    name: 'T (Toggle) Flip-Flop',
+    ic: 'Counter Cell',
+    eq: 'Q(n+1) = T ⊕ Q(n)',
+    inputs: ['T'],
+    next: (t, _b, q) => ({
+      q: t ? (q ? 0 : 1) : q,
+      state: t ? `TOGGLE (${q} → ${q ? 0 : 1})` : 'HOLD (No Change)',
+      invalid: false
+    }),
+    rows: [
+      { a: 0, b: null, res: 'Q(n)', note: 'Hold' },
+      { a: 1, b: null, res: "Q'(n)", note: 'Toggle' }
+    ]
+  },
+  JK: {
+    name: 'JK / Master-Slave Flip-Flop',
+    ic: 'IC 7476',
+    eq: "Q(n+1) = J·Q'(n) + K'·Q(n)",
+    inputs: ['J', 'K'],
+    next: (j, k, q) => {
+      if (j === 0 && k === 0) return { q, state: 'HOLD (No Change)', invalid: false };
+      if (j === 0 && k === 1) return { q: 0, state: 'RESET (Q ← 0)', invalid: false };
+      if (j === 1 && k === 0) return { q: 1, state: 'SET (Q ← 1)', invalid: false };
+      return { q: q ? 0 : 1, state: `TOGGLE (${q} → ${q ? 0 : 1})`, invalid: false };
+    },
+    rows: [
+      { a: 0, b: 0, res: 'Q(n)', note: 'Hold' },
+      { a: 0, b: 1, res: '0', note: 'Reset' },
+      { a: 1, b: 0, res: '1', note: 'Set' },
+      { a: 1, b: 1, res: "Q'(n)", note: 'Toggle (Fixes SR!)' }
+    ]
+  }
+};
+
+export function FlipFlopLab({ spec = {}, rawJson, paperMode = false }) {
+  const WIRE_ON = 'var(--lab-wire-on, #22c55e)';
+  const WIRE_OFF = 'var(--lab-wire-off, #64748b)';
+  const [ffType, setFfType] = useState(FF_DEFS[spec.defaultType] ? spec.defaultType : 'JK');
+  const [in1, setIn1] = useState(1);
+  const [in2, setIn2] = useState(1);
+  const [qNow, setQNow] = useState(0);
+  const [pulseAnim, setPulseAnim] = useState(false);
+  const [quizMode, setQuizMode] = useState(false);
+  const [quizGuess, setQuizGuess] = useState(null);
+
+  const def = FF_DEFS[ffType];
+  const isUnary = def.inputs.length === 1;
+  const preview = def.next(in1, in2, qNow);
+  const qBar = qNow ? 0 : 1;
+
+  const triggerClock = () => {
+    setPulseAnim(true);
+    setTimeout(() => setPulseAnim(false), 320);
+    if (!preview.invalid) {
+      setQNow(preview.q);
+    }
+    setQuizGuess(null);
+  };
+
+  return (
+    <LabShell
+      title={spec.title || 'Interactive Flip-Flop & Clocked Latch Simulator'}
+      subtitle="Set inputs, inspect Q(n), then pulse CLK ↑ to trigger edge-sensitive state transitions."
+      badge={def.ic}
+      icon={Cpu}
+      rawJson={rawJson}
+      paperMode={paperMode}
+      headerExtra={
+        <button
+          type="button"
+          className={`acn-lab-btn ${quizMode ? 'is-active' : ''}`}
+          onClick={() => {
+            setQuizMode((q) => !q);
+            setQuizGuess(null);
+          }}
+        >
+          <HelpCircle size={13} /> Quiz Me
+        </button>
+      }
+    >
+      <div className="acn-lab-tabs">
+        {Object.keys(FF_DEFS).map((k) => (
+          <button
+            key={k}
+            type="button"
+            className={`acn-lab-tab ${ffType === k ? 'is-active' : ''}`}
+            onClick={() => {
+              setFfType(k);
+              setQuizGuess(null);
+            }}
+          >
+            {k} Flip-Flop
+          </button>
+        ))}
+      </div>
+
+      <div className="acn-lab-grid">
+        <div className="acn-lab-surface">
+          <div className="acn-input-bar">
+            <div className="acn-input-group">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--lab-muted)' }}>{def.inputs[0]}</span>
+                <button
+                  type="button"
+                  className={`acn-toggle-circle ${in1 ? 'is-high' : ''}`}
+                  onClick={() => { setIn1((v) => (v ? 0 : 1)); setQuizGuess(null); }}
+                >
+                  {in1}
+                </button>
+              </div>
+              {!isUnary && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--lab-muted)' }}>{def.inputs[1]}</span>
+                  <button
+                    type="button"
+                    className={`acn-toggle-circle ${in2 ? 'is-high' : ''}`}
+                    onClick={() => { setIn2((v) => (v ? 0 : 1)); setQuizGuess(null); }}
+                  >
+                    {in2}
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              className="acn-lab-tab is-active"
+              onClick={triggerClock}
+              style={{ borderRadius: '999px', padding: '8px 14px', fontWeight: 800 }}
+            >
+              ⚡ Pulse CLK ↑
+            </button>
+          </div>
+
+          <svg viewBox="0 0 290 150" className="lab-gate-svg" role="img" aria-label={def.name}>
+            {isUnary ? (
+              <>
+                <text x="36" y="55" textAnchor="end" className="lab-pin-label">{def.inputs[0]}={in1}</text>
+                <line x1="44" y1="50" x2="96" y2="50" stroke={in1 ? WIRE_ON : WIRE_OFF} strokeWidth="3" strokeLinecap="round" />
+              </>
+            ) : (
+              <>
+                <text x="36" y="53" textAnchor="end" className="lab-pin-label">{def.inputs[0]}={in1}</text>
+                <line x1="44" y1="48" x2="96" y2="48" stroke={in1 ? WIRE_ON : WIRE_OFF} strokeWidth="3" strokeLinecap="round" />
+                <text x="36" y="109" textAnchor="end" className="lab-pin-label">{def.inputs[1]}={in2}</text>
+                <line x1="44" y1="104" x2="96" y2="104" stroke={in2 ? WIRE_ON : WIRE_OFF} strokeWidth="3" strokeLinecap="round" />
+              </>
+            )}
+
+            <text x="36" y="81" textAnchor="end" className="lab-pin-label" style={{ fontSize: '11px', fill: 'var(--lab-accent)' }}>CLK</text>
+            <line x1="44" y1="76" x2="96" y2="76" stroke={pulseAnim ? 'var(--lab-accent)' : WIRE_OFF} strokeWidth="2.5" strokeLinecap="round" />
+
+            <rect x="96" y="28" width="98" height="96" rx="10" fill="var(--lab-gate-fill)" stroke="var(--lab-gate-stroke)" strokeWidth="2.6" />
+            <polygon points="96,68 108,76 96,84" fill="none" stroke="var(--lab-accent)" strokeWidth="2" />
+            <text x="148" y="80" textAnchor="middle" className="lab-pin-label" style={{ fontSize: '14px' }}>{ffType} FF</text>
+            <text x="112" y="53" className="lab-led-val">{def.inputs[0]}</text>
+            {!isUnary && <text x="112" y="108" className="lab-led-val">{def.inputs[1]}</text>}
+            <text x="176" y="54" textAnchor="end" className="lab-led-val">Q</text>
+            <text x="176" y="108" textAnchor="end" className="lab-led-val">Q'</text>
+
+            <line x1="194" y1="48" x2="234" y2="48" stroke={qNow ? WIRE_ON : WIRE_OFF} strokeWidth="3" strokeLinecap="round" />
+            <circle cx="246" cy="48" r="11" fill={qNow ? 'var(--lab-high-soft)' : 'var(--lab-surface-2)'} stroke={qNow ? WIRE_ON : WIRE_OFF} strokeWidth="2.5" />
+            <text x="246" y="52.5" textAnchor="middle" className="lab-led-val">{qNow}</text>
+            <text x="266" y="53" className="lab-pin-label">Q</text>
+
+            <line x1="194" y1="104" x2="234" y2="104" stroke={qBar ? WIRE_ON : WIRE_OFF} strokeWidth="3" strokeLinecap="round" />
+            <circle cx="246" cy="104" r="11" fill={qBar ? 'var(--lab-high-soft)' : 'var(--lab-surface-2)'} stroke={qBar ? WIRE_ON : WIRE_OFF} strokeWidth="2.5" />
+            <text x="246" y="108.5" textAnchor="middle" className="lab-led-val">{qBar}</text>
+            <text x="266" y="109" className="lab-pin-label">Q'</text>
+          </svg>
+
+          {quizMode && (
+            <div style={{ marginTop: '8px', padding: '10px 12px', borderRadius: '10px', background: 'var(--lab-surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--lab-warn)' }}>
+                Predict Q(n+1) on CLK ↑ (Q={qNow}):
+              </span>
+              <div style={{ display: 'flex', gap: '6px' }}>
+                {[0, 1, 'Invalid'].map((opt) => {
+                  const expected = preview.invalid ? 'Invalid' : preview.q;
+                  const picked = quizGuess === opt;
+                  const ok = picked && opt === expected;
+                  return (
+                    <button
+                      key={String(opt)}
+                      type="button"
+                      className={`acn-lab-tab ${picked ? 'is-active' : ''}`}
+                      onClick={() => setQuizGuess(opt)}
+                      style={picked ? { borderColor: ok ? 'var(--lab-high)' : '#ef4444', color: ok ? 'var(--lab-high)' : '#ef4444' } : {}}
+                    >
+                      {String(opt)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="acn-lab-surface">
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '6px' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 9px', borderRadius: '999px', background: 'var(--lab-surface-2)', color: 'var(--lab-muted)' }}>
+                Current Q(n) = {qNow}
+              </span>
+              <button
+                type="button"
+                className="acn-lab-btn"
+                onClick={() => setQNow((q) => (q ? 0 : 1))}
+              >
+                Flip Q(n)
+              </button>
+            </div>
+            <div className="acn-hero-formula" style={{ fontSize: '1.2rem' }}>{def.eq}</div>
+            <div style={{ fontSize: '0.84rem', fontWeight: 700, color: preview.invalid ? '#ef4444' : 'var(--lab-high)' }}>
+              Next on CLK ↑: {preview.state}
+            </div>
+          </div>
+
+          <div className="acn-lab-surface">
+            <div style={{ fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--lab-muted)', marginBottom: '10px' }}>
+              CHARACTERISTIC TRUTH TABLE (TAP ROW)
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: isUnary ? '1fr 1fr 1.3fr' : '1fr 1fr 1fr 1.3fr', textAlign: 'center', padding: '0 10px 8px', borderBottom: '1px solid var(--lab-border)', marginBottom: '6px', fontSize: '0.78rem', fontWeight: 700, color: 'var(--lab-muted)' }}>
+              <span>{def.inputs[0]}</span>
+              {!isUnary && <span>{def.inputs[1]}</span>}
+              <span>Q(n+1)</span>
+              <span>Mode</span>
+            </div>
+            {def.rows.map((r, idx) => {
+              const active = r.a === in1 && (isUnary || r.b === in2);
+              return (
+                <div
+                  key={idx}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => { setIn1(r.a); if (!isUnary) setIn2(r.b); setQuizGuess(null); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { setIn1(r.a); if (!isUnary) setIn2(r.b); } }}
+                  className={`acn-tt-row ${active ? 'is-active' : ''}`}
+                  style={{ gridTemplateColumns: isUnary ? '1fr 1fr 1.3fr' : '1fr 1fr 1fr 1.3fr', fontSize: '0.82rem' }}
+                >
+                  <span>{r.a}</span>
+                  {!isUnary && <span>{r.b}</span>}
+                  <span style={{ color: r.res === '?' ? '#ef4444' : 'var(--lab-high)', fontWeight: 700 }}>{r.res}</span>
+                  <span style={{ color: 'var(--lab-muted)', fontFamily: 'inherit', fontSize: '0.78rem' }}>{r.note}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </LabShell>
+  );
+}
+
+/* ============================================================================
+ * 6. AIML SEARCH ALGORITHM STEPPER (BFS, DFS, UCS, A*)
+ * ============================================================================ */
+const AIML_GRAPH = {
+  nodes: {
+    S: { x: 46, y: 105, h: 4 },
+    A: { x: 145, y: 52, h: 3 },
+    B: { x: 145, y: 158, h: 6 },
+    C: { x: 245, y: 42, h: 3 },
+    D: { x: 245, y: 118, h: 1 },
+    G: { x: 336, y: 105, h: 0 }
+  },
+  edges: [
+    ['S', 'A', 1], ['S', 'B', 2], ['A', 'C', 4], ['A', 'D', 2], ['B', 'G', 5], ['C', 'G', 4], ['D', 'G', 2]
+  ]
+};
+
+const AIML_TRACES = {
+  bfs: {
+    label: 'BFS (Queue)',
+    ds: 'FIFO Queue',
+    opt: 'Unweighted shortest hops (Optimal only if all step costs = 1)',
+    frames: [
+      { cur: 'S', visited: ['S'], frontier: ['A', 'B'], msg: 'Start at S. Enqueue neighbors A and B into FIFO Queue.' },
+      { cur: 'A', visited: ['S', 'A'], frontier: ['B', 'C', 'D'], msg: 'Dequeue A (level 1). Enqueue children C and D.' },
+      { cur: 'B', visited: ['S', 'A', 'B'], frontier: ['C', 'D', 'G'], msg: 'Dequeue B (level 1). Enqueue neighbor G.' },
+      { cur: 'G', visited: ['S', 'A', 'B', 'G'], frontier: ['C', 'D'], path: ['S', 'B', 'G'], msg: 'Goal G popped! BFS returns 2-hop path S → B → G (cost 7, non-optimal!).' }
+    ]
+  },
+  dfs: {
+    label: 'DFS (Stack)',
+    ds: 'LIFO Stack',
+    opt: 'Memory O(b·m), NOT optimal — dives deep down first branch',
+    frames: [
+      { cur: 'S', visited: ['S'], frontier: ['A', 'B'], msg: 'Start at S. Push B, then A onto Stack (top = A).' },
+      { cur: 'A', visited: ['S', 'A'], frontier: ['C', 'D', 'B'], msg: 'Pop A. Push D, then C onto Stack (top = C).' },
+      { cur: 'C', visited: ['S', 'A', 'C'], frontier: ['G', 'D', 'B'], msg: 'Pop C. Push G onto Stack (top = G).' },
+      { cur: 'G', visited: ['S', 'A', 'C', 'G'], frontier: ['D', 'B'], path: ['S', 'A', 'C', 'G'], msg: 'Goal G reached! DFS returns deep path S → A → C → G (cost 9).' }
+    ]
+  },
+  ucs: {
+    label: 'UCS (Lowest g)',
+    ds: 'Min-Heap by g(n)',
+    opt: 'Optimal & Complete for non-negative costs, expands blindly in all directions',
+    frames: [
+      { cur: 'S', visited: ['S'], frontier: ['A(1)', 'B(2)'], msg: 'Start at S(g=0). Expand lowest cost next: A(1) before B(2).' },
+      { cur: 'A', visited: ['S', 'A'], frontier: ['B(2)', 'D(3)', 'C(5)'], msg: 'Pop A(1). Add D(g=3) and C(g=5). Lowest is B(2).' },
+      { cur: 'B', visited: ['S', 'A', 'B'], frontier: ['D(3)', 'C(5)', 'G(7)'], msg: 'Pop B(2). G found with g=7, but D(3) is cheaper so keep searching.' },
+      { cur: 'D', visited: ['S', 'A', 'B', 'D'], frontier: ['C(5)', 'G(5)'], msg: 'Pop D(3). Finds cheaper route to G(g=3+2=5)!' },
+      { cur: 'G', visited: ['S', 'A', 'B', 'D', 'G'], frontier: ['C(5)'], path: ['S', 'A', 'D', 'G'], msg: 'Pop G(5)! UCS guarantees optimal cost 5 path S → A → D → G.' }
+    ]
+  },
+  astar: {
+    label: 'A* (f = g + h)',
+    ds: 'Min-Heap by f = g + h',
+    opt: 'Optimal + Minimal Expansions (uses admissible heuristic h to skip B & C!)',
+    frames: [
+      { cur: 'S', visited: ['S'], frontier: ['A(1+3=4)', 'B(2+6=8)'], msg: 'Expand S. Compute f = g + h: A has f=4, B has f=8.' },
+      { cur: 'A', visited: ['S', 'A'], frontier: ['D(3+1=4)', 'B(8)', 'C(5+3=8)'], msg: 'Pop A(f=4). Add D(f=3+1=4) & C(f=5+3=8). B stays pruned!' },
+      { cur: 'D', visited: ['S', 'A', 'D'], frontier: ['G(5+0=5)', 'B(8)', 'C(8)'], msg: 'Pop D(f=4). Generate Goal G with f = 5 + 0 = 5.' },
+      { cur: 'G', visited: ['S', 'A', 'D', 'G'], frontier: ['B(8)', 'C(8)'], path: ['S', 'A', 'D', 'G'], msg: 'Goal G(5) popped! A* found optimal path S → A → D → G expanding only 4 nodes.' }
+    ]
+  }
+};
+
+export function AimlSearchLab({ spec = {}, rawJson, paperMode = false }) {
+  const [algoKey, setAlgoKey] = useState(AIML_TRACES[spec.defaultAlgo] ? spec.defaultAlgo : 'astar');
+  const [stepIdx, setStepIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [quizMode, setQuizMode] = useState(false);
+  const [quizFeedback, setQuizFeedback] = useState('');
+
+  const trace = AIML_TRACES[algoKey];
+  const frame = trace.frames[Math.min(stepIdx, trace.frames.length - 1)];
+  const nextFrame = trace.frames[stepIdx + 1] || null;
+
+  useEffect(() => {
+    setStepIdx(0);
+    setPlaying(false);
+    setQuizFeedback('');
+  }, [algoKey]);
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    if (stepIdx >= trace.frames.length - 1) {
+      setPlaying(false);
+      return undefined;
+    }
+    const id = setTimeout(() => setStepIdx((s) => s + 1), 1200);
+    return () => clearTimeout(id);
+  }, [playing, stepIdx, trace.frames.length]);
+
+  const pathSet = new Set();
+  if (Array.isArray(frame.path)) {
+    for (let i = 0; i < frame.path.length - 1; i++) {
+      pathSet.add(`${frame.path[i]}-${frame.path[i + 1]}`);
+    }
+  }
+
+  return (
+    <LabShell
+      title={spec.title || 'Interactive AI Search Algorithms Explorer (BFS / DFS / UCS / A*)'}
+      subtitle="Step through search expansion order, Frontier contents, and heuristic pruning f(n) = g(n) + h(n)."
+      badge={`Step ${stepIdx + 1} / ${trace.frames.length}`}
+      icon={Activity}
+      rawJson={rawJson}
+      paperMode={paperMode}
+      headerExtra={
+        <button
+          type="button"
+          className={`acn-lab-btn ${quizMode ? 'is-active' : ''}`}
+          onClick={() => { setQuizMode((q) => !q); setQuizFeedback(''); }}
+        >
+          <HelpCircle size={13} /> Quiz Me
+        </button>
+      }
+    >
+      <div className="acn-lab-tabs">
+        {Object.entries(AIML_TRACES).map(([k, v]) => (
+          <button
+            key={k}
+            type="button"
+            className={`acn-lab-tab ${algoKey === k ? 'is-active' : ''}`}
+            onClick={() => setAlgoKey(k)}
+          >
+            {v.label}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap' }}>
+        <button type="button" className="acn-lab-btn" onClick={() => { setPlaying(false); setStepIdx(0); setQuizFeedback(''); }}>
+          <RotateCcw size={13} />
+        </button>
+        <button type="button" className="acn-lab-btn" onClick={() => { setPlaying(false); setStepIdx((s) => Math.max(0, s - 1)); }} disabled={stepIdx === 0}>
+          <SkipBack size={13} />
+        </button>
+        <button type="button" className={`acn-lab-btn ${playing ? 'is-active' : ''}`} onClick={() => setPlaying((p) => !p)}>
+          {playing ? <Pause size={13} /> : <Play size={13} />} {playing ? 'Pause' : 'Auto'}
+        </button>
+        <button type="button" className="acn-lab-btn" onClick={() => { setPlaying(false); setStepIdx((s) => Math.min(trace.frames.length - 1, s + 1)); }} disabled={stepIdx >= trace.frames.length - 1}>
+          <SkipForward size={13} />
+        </button>
+        <span style={{ fontSize: '0.76rem', color: 'var(--lab-muted)', fontWeight: 700, marginLeft: '6px' }}>
+          Structure: {trace.ds}
+        </span>
+      </div>
+
+      <div className="acn-lab-grid">
+        <div className="acn-lab-surface">
+          <svg viewBox="0 0 380 205" className="lab-gate-svg" style={{ maxWidth: '380px' }} role="img" aria-label="AI Search Graph">
+            {AIML_GRAPH.edges.map(([u, v, w]) => {
+              const a = AIML_GRAPH.nodes[u];
+              const b = AIML_GRAPH.nodes[v];
+              const onPath = pathSet.has(`${u}-${v}`);
+              const mx = (a.x + b.x) / 2;
+              const my = (a.y + b.y) / 2 - 6;
+              return (
+                <g key={`${u}-${v}`}>
+                  <line
+                    x1={a.x}
+                    y1={a.y}
+                    x2={b.x}
+                    y2={b.y}
+                    stroke={onPath ? 'var(--lab-high)' : 'var(--lab-wire-off)'}
+                    strokeWidth={onPath ? '3.2' : '2'}
+                  />
+                  <rect x={mx - 8} y={my - 8} width="16" height="14" rx="4" fill="var(--lab-surface)" />
+                  <text x={mx} y={my + 2} textAnchor="middle" style={{ fill: 'var(--lab-muted)', fontSize: '10px', fontWeight: 800 }}>
+                    {w}
+                  </text>
+                </g>
+              );
+            })}
+            {Object.entries(AIML_GRAPH.nodes).map(([id, pos]) => {
+              const isCur = frame.cur === id;
+              const isVisited = frame.visited.includes(id);
+              const isGoal = id === 'G';
+              return (
+                <g key={id}>
+                  <circle
+                    cx={pos.x}
+                    cy={pos.y}
+                    r="17"
+                    fill={isCur ? 'var(--lab-accent-soft)' : isVisited ? 'var(--lab-high-soft)' : 'var(--lab-gate-fill)'}
+                    stroke={isCur ? 'var(--lab-accent)' : isVisited ? 'var(--lab-high)' : isGoal ? '#f59e0b' : 'var(--lab-gate-stroke)'}
+                    strokeWidth={isCur ? '2.8' : '2'}
+                  />
+                  <text x={pos.x} y={pos.y + 4} textAnchor="middle" className="lab-pin-label" style={{ fontSize: '13px' }}>{id}</text>
+                  <text x={pos.x} y={pos.y + 28} textAnchor="middle" style={{ fill: 'var(--lab-muted)', fontSize: '9.5px', fontWeight: 700 }}>
+                    h={pos.h}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div className="acn-lab-surface" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--lab-accent)', marginBottom: '4px' }}>CURRENTLY EXPANDING</div>
+            <div style={{ padding: '7px 11px', borderRadius: '8px', background: 'var(--lab-accent-soft)', color: 'var(--lab-accent)', fontWeight: 800, fontFamily: 'monospace' }}>
+              Node {frame.cur}
+            </div>
+          </div>
+          <div>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--lab-warn)', marginBottom: '4px' }}>FRONTIER ({trace.ds})</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {frame.frontier.map((f, i) => (
+                <span key={i} style={{ padding: '4px 9px', borderRadius: '8px', background: 'var(--lab-surface-2)', fontSize: '0.78rem', fontFamily: 'monospace', fontWeight: 700 }}>
+                  {f}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--lab-high)', marginBottom: '4px' }}>VISITED ORDER</div>
+            <div style={{ fontSize: '0.84rem', fontFamily: 'monospace', fontWeight: 800 }}>
+              {frame.visited.join(' → ')}
+            </div>
+          </div>
+          <div style={{ fontSize: '0.76rem', color: 'var(--lab-muted)', borderTop: '1px solid var(--lab-border)', paddingTop: '8px' }}>
+            {trace.opt}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '12px', background: 'var(--lab-surface-2)', fontSize: '0.84rem', fontWeight: 600 }}>
+        {frame.msg}
+      </div>
+
+      {quizMode && nextFrame && (
+        <div style={{ marginTop: '10px', padding: '10px 14px', borderRadius: '12px', background: 'var(--lab-surface)', border: '1px solid var(--lab-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--lab-warn)' }}>
+            QUIZ: Which node does {trace.label} expand NEXT?
+          </span>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            {['A', 'B', 'C', 'D', 'G'].filter((n) => n !== frame.cur).map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                className="acn-lab-tab"
+                onClick={() => {
+                  if (opt === nextFrame.cur) {
+                    setQuizFeedback('✓ Correct!');
+                    setTimeout(() => { setStepIdx((s) => s + 1); setQuizFeedback(''); }, 400);
+                  } else {
+                    setQuizFeedback(`✗ Try checking ${trace.ds}`);
+                  }
+                }}
+              >
+                {opt}
+              </button>
+            ))}
+            {quizFeedback && <span style={{ fontSize: '0.76rem', fontWeight: 800, color: quizFeedback.startsWith('✓') ? 'var(--lab-high)' : '#ef4444' }}>{quizFeedback}</span>}
+          </div>
+        </div>
+      )}
+    </LabShell>
+  );
+}
+
+/* ============================================================================
+ * 7. CSS BOX MODEL & FLEXBOX INTERACTIVE PLAYGROUND
+ * ============================================================================ */
+export function CssLayoutLab({ spec = {}, rawJson, paperMode = false }) {
+  const [tab, setTab] = useState(spec.defaultMode === 'flexbox' ? 'flexbox' : 'box');
+  const [boxSizing, setBoxSizing] = useState('border-box');
+  const [padding, setPadding] = useState(16);
+  const [border, setBorder] = useState(4);
+  const [margin, setMargin] = useState(14);
+
+  const [flexDir, setFlexDir] = useState('row');
+  const [justify, setJustify] = useState('space-between');
+  const [align, setAlign] = useState('center');
+
+  const contentW = 140;
+  const totalW = boxSizing === 'border-box' ? contentW + margin * 2 : contentW + (padding + border + margin) * 2;
+  const renderedBoxW = boxSizing === 'border-box' ? contentW : contentW + (padding + border) * 2;
+
+  return (
+    <LabShell
+      title={spec.title || 'Interactive CSS Box Model & Flexbox Sandbox'}
+      subtitle="Adjust spacing or Flexbox alignment rules to inspect real-time layout geometry."
+      badge={tab === 'box' ? boxSizing : `${flexDir} • ${justify}`}
+      icon={Grid}
+      rawJson={rawJson}
+      paperMode={paperMode}
+    >
+      <div className="acn-lab-tabs">
+        <button type="button" className={`acn-lab-tab ${tab === 'box' ? 'is-active' : ''}`} onClick={() => setTab('box')}>
+          CSS Box Model
+        </button>
+        <button type="button" className={`acn-lab-tab ${tab === 'flexbox' ? 'is-active' : ''}`} onClick={() => setTab('flexbox')}>
+          Flexbox Layout
+        </button>
+      </div>
+
+      {tab === 'box' ? (
+        <div className="acn-lab-grid">
+          <div className="acn-lab-surface" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              {['border-box', 'content-box'].map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`acn-lab-tab ${boxSizing === mode ? 'is-active' : ''}`}
+                  onClick={() => setBoxSizing(mode)}
+                >
+                  box-sizing: {mode}
+                </button>
+              ))}
+            </div>
+            <label style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+              Padding: {padding}px
+              <input type="range" min={4} max={28} value={padding} onChange={(e) => setPadding(Number(e.target.value))} style={{ width: '100%' }} />
+            </label>
+            <label style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+              Border: {border}px
+              <input type="range" min={1} max={12} value={border} onChange={(e) => setBorder(Number(e.target.value))} style={{ width: '100%' }} />
+            </label>
+            <label style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+              Margin: {margin}px
+              <input type="range" min={4} max={24} value={margin} onChange={(e) => setMargin(Number(e.target.value))} style={{ width: '100%' }} />
+            </label>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--lab-high)' }}>
+              CSS width = {contentW}px → Box width: {renderedBoxW}px (+ {margin * 2}px margin = {totalW}px total)
+            </div>
+          </div>
+
+          <div className="acn-lab-surface" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px' }}>
+            <div style={{ padding: `${margin}px`, border: '1.5px dashed #f59e0b', borderRadius: '10px', background: 'rgba(245,158,11,0.08)' }}>
+              <div style={{ border: `${border}px solid var(--lab-accent)`, padding: `${padding}px`, borderRadius: '8px', background: 'var(--lab-accent-soft)' }}>
+                <div style={{ width: '110px', padding: '10px', textAlign: 'center', borderRadius: '6px', background: 'var(--lab-high-soft)', border: '1.5px solid var(--lab-high)', fontSize: '0.78rem', fontWeight: 800 }}>
+                  Content ({boxSizing === 'border-box' ? `${contentW - (padding + border) * 2}px inner` : `${contentW}px`})
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="acn-lab-grid">
+          <div className="acn-lab-surface" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--lab-muted)' }}>flex-direction</div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {['row', 'column'].map((v) => (
+                <button key={v} type="button" className={`acn-lab-tab ${flexDir === v ? 'is-active' : ''}`} onClick={() => setFlexDir(v)}>{v}</button>
+              ))}
+            </div>
+            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--lab-muted)' }}>justify-content</div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {['flex-start', 'center', 'space-between', 'space-around'].map((v) => (
+                <button key={v} type="button" className={`acn-lab-tab ${justify === v ? 'is-active' : ''}`} onClick={() => setJustify(v)}>{v}</button>
+              ))}
+            </div>
+            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--lab-muted)' }}>align-items</div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {['stretch', 'center', 'flex-end'].map((v) => (
+                <button key={v} type="button" className={`acn-lab-tab ${align === v ? 'is-active' : ''}`} onClick={() => setAlign(v)}>{v}</button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className="acn-lab-surface"
+            style={{
+              minHeight: '190px',
+              display: 'flex',
+              flexDirection: flexDir,
+              justifyContent: justify,
+              alignItems: align,
+              gap: '8px'
+            }}
+          >
+            {[1, 2, 3].map((n) => (
+              <div
+                key={n}
+                style={{
+                  padding: n === 2 ? '14px 18px' : '10px 16px',
+                  borderRadius: '10px',
+                  background: 'var(--lab-accent-soft)',
+                  border: '1.5px solid var(--lab-accent)',
+                  fontWeight: 800,
+                  fontSize: '0.84rem',
+                  textAlign: 'center'
+                }}
+              >
+                Item {n}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </LabShell>
+  );
+}
+
+/* ============================================================================
  * UNIFIED LAB ROUTER
  * ============================================================================ */
 export function InteractiveLabRouter({ rawJson, spec: directSpec = null, paperMode = false }) {
@@ -1564,7 +2249,10 @@ export function InteractiveLabRouter({ rawJson, spec: directSpec = null, paperMo
     kmap: 'kmap_lab',
     logic_gate: 'logic_gate_lab',
     echarts_param: 'echarts_slider_lab',
-    algo_trace: 'algo_memory_lab'
+    algo_trace: 'algo_memory_lab',
+    flip_flop: 'flip_flop_lab',
+    aiml_search: 'aiml_search_lab',
+    css_layout: 'css_layout_lab'
   };
   const kind = aliasMap[rawKind] || rawKind;
 
@@ -1579,6 +2267,15 @@ export function InteractiveLabRouter({ rawJson, spec: directSpec = null, paperMo
   }
   if (kind === 'algo_memory_lab') {
     return <AlgoMemoryLab spec={spec} rawJson={rawJson} paperMode={paperMode} />;
+  }
+  if (kind === 'flip_flop_lab') {
+    return <FlipFlopLab spec={spec} rawJson={rawJson} paperMode={paperMode} />;
+  }
+  if (kind === 'aiml_search_lab') {
+    return <AimlSearchLab spec={spec} rawJson={rawJson} paperMode={paperMode} />;
+  }
+  if (kind === 'css_layout_lab') {
+    return <CssLayoutLab spec={spec} rawJson={rawJson} paperMode={paperMode} />;
   }
   if (kind === 'thevenin_lab') {
     return <InteractiveTheveninLab themeMode={paperMode ? 'clean' : 'cyber'} />;

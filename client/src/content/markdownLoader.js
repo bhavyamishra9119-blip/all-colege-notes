@@ -13,8 +13,8 @@ const mdMemoryCache = Object.create(null);
 
 export async function preloadSubjectMarkdown(subjectSlug) {
   if (!lazyMdLoaders || !subjectSlug) return {};
-  const prefix = `./${subjectSlug}/`;
-  const matchingKeys = Object.keys(lazyMdLoaders).filter((k) => k.startsWith(prefix));
+  const prefix = `./${subjectSlug}/`.toLowerCase();
+  const matchingKeys = Object.keys(lazyMdLoaders).filter((k) => k.toLowerCase().startsWith(prefix));
   const out = {};
 
   await Promise.all(
@@ -23,7 +23,9 @@ export async function preloadSubjectMarkdown(subjectSlug) {
         const mod = await lazyMdLoaders[relKey]();
         mdMemoryCache[relKey] = typeof mod === 'string' ? mod : (mod?.default || '');
       }
-      const sectionId = relKey.slice(prefix.length).replace(/\.md$/, '');
+      const lowerKey = relKey.toLowerCase();
+      mdMemoryCache[lowerKey] = mdMemoryCache[relKey];
+      const sectionId = relKey.slice(prefix.length).replace(/\.md$/i, '');
       out[sectionId] = mdMemoryCache[relKey];
     })
   );
@@ -35,6 +37,10 @@ export function getSectionMarkdown(subjectSlug, sectionId) {
   const relKey = `./${subjectSlug}/${sectionId}.md`;
   if (mdMemoryCache[relKey] !== undefined) {
     return mdMemoryCache[relKey];
+  }
+  const lowerKey = relKey.toLowerCase();
+  if (mdMemoryCache[lowerKey] !== undefined) {
+    return mdMemoryCache[lowerKey];
   }
   if (typeof globalThis.__READ_MD_SYNC__ === 'function') {
     return globalThis.__READ_MD_SYNC__(subjectSlug, sectionId);

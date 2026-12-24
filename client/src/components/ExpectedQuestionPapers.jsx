@@ -49,6 +49,7 @@ import { expectedQuestionPapers } from '../data/questionPapersData';
 import { logUserActivity } from '../utils/activityTracker';
 import { MathText, MathFormula } from '../utils/mathRenderer';
 import { triggerUniversalPrint } from '../utils/printHelper';
+import { findElementByTopicAttr, scrollAndHighlightElement } from '../utils/scrollHighlight';
 
 // =========================================================================
 // EXAMINATION BLUEPRINT CONFIGURATION (SESSIONAL-I, SESSIONAL-II, END-SEM)
@@ -425,6 +426,7 @@ export function SolutionCardViewer({
 
   return (
     <div
+      data-paper-question={questionText || ''}
       style={{
         background: 'rgba(15, 23, 42, 0.55)',
         border: '1px solid rgba(255, 255, 255, 0.09)',
@@ -594,20 +596,39 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
   });
 
   // Auto-select paper matching initialSubject if provided from Notes Reader
+  const handledPaperStampRef = useRef(null);
+
   useEffect(() => {
     if (initialSubject) {
-      const targetCode = (initialSubject.code || '').toLowerCase().trim();
+      const targetCode = (initialSubject.code || '').toLowerCase().replace(/[^a-z0-9]/g, '').trim();
       const targetName = (initialSubject.name || '').toLowerCase().trim();
-      const matched = expectedQuestionPapers.find(p => 
-        (targetCode && p.code.toLowerCase().includes(targetCode)) ||
-        (targetName && p.subject.toLowerCase().includes(targetName)) ||
-        (initialSubject.id && p.id === initialSubject.id)
-      );
+      const matched = expectedQuestionPapers.find(p => {
+        const pCode = (p.code || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        return (
+          (targetCode && pCode && (pCode.includes(targetCode) || targetCode.includes(pCode))) ||
+          (targetName && p.subject.toLowerCase().includes(targetName)) ||
+          (initialSubject.id && p.id === initialSubject.id)
+        );
+      });
       if (matched) {
         setActivePaper(getExamPaperForType(matched, selectedExamType));
       }
     }
   }, [initialSubject, selectedExamType]);
+
+  useEffect(() => {
+    if (!activePaper || !initialSubject?.targetTopic) return;
+    const matchEl = findElementByTopicAttr(document, 'data-paper-question', initialSubject.targetTopic);
+    if (matchEl) {
+      handledPaperStampRef.current = initialSubject.searchStamp || initialSubject.targetTopic;
+      return scrollAndHighlightElement(matchEl, { block: 'center', delayMs: 260 });
+    }
+    const stamp = initialSubject.searchStamp || initialSubject.targetTopic;
+    if (handledPaperStampRef.current !== stamp && selectedExamType !== 'end-sem') {
+      handledPaperStampRef.current = stamp;
+      setSelectedExamType('end-sem');
+    }
+  }, [activePaper, initialSubject?.targetTopic, initialSubject?.searchStamp, selectedExamType]);
 
   // Live Exam Simulation Timer State
   const activeExamConfig = EXAM_TYPES[selectedExamType] || EXAM_TYPES['sessional-1'];

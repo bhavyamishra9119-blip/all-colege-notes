@@ -43,6 +43,7 @@ import { downloadPdf } from '../utils/pdfDownloadHelper';
 import { logUserActivity } from '../utils/activityTracker';
 import { MathFormula, MathText } from '../utils/mathRenderer';
 import { triggerUniversalPrint } from '../utils/printHelper';
+import { findElementByTopicAttr, scrollAndHighlightElement } from '../utils/scrollHighlight';
 
 /* -------------------------------------------------------------------------
    ACADEMIC YEARS & SEMESTER CONFIGURATION
@@ -90,24 +91,37 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
 
   React.useEffect(() => {
     if (initialSubject) {
-      const codeOrTitle = (initialSubject.code || initialSubject.name || initialSubject.title || '').toLowerCase();
-      const matched = revisionNotes.find(n => 
-        (initialSubject.code && (n.code.toLowerCase().includes(initialSubject.code.toLowerCase()) || initialSubject.code.toLowerCase().includes(n.code.toLowerCase()))) ||
-        (initialSubject.name && (n.subject.toLowerCase().includes(initialSubject.name.toLowerCase()) || initialSubject.name.toLowerCase().includes(n.subject.toLowerCase()))) ||
-        (initialSubject.id && n.id === initialSubject.id)
-      );
+      const cleanSubCode = (initialSubject.code || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const matched = revisionNotes.find(n => {
+        const cleanItemCode = (n.code || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        return (
+          (cleanSubCode && cleanItemCode && (cleanItemCode.includes(cleanSubCode) || cleanSubCode.includes(cleanItemCode))) ||
+          (initialSubject.name && (n.subject.toLowerCase().includes(initialSubject.name.toLowerCase()) || initialSubject.name.toLowerCase().includes(n.subject.toLowerCase()))) ||
+          (initialSubject.id && n.id === initialSubject.id)
+        );
+      });
       if (matched) {
         if (matched.year) setSelectedYear(matched.year);
         if (matched.semester) setSelectedSemester(matched.semester);
         setSelectedRevisionNote(matched);
-        setActiveModalUnit(1);
+        const desiredUnit = Number(initialSubject.targetUnitNum) || 1;
+        const hasUnit = matched.units?.some(u => Number(u.unitNum) === desiredUnit);
+        setActiveModalUnit(hasUnit ? desiredUnit : (matched.units?.[0]?.unitNum || 1));
       }
     }
-  }, [initialSubject]);
+  }, [initialSubject, revisionNotes]);
+
+  useEffect(() => {
+    if (!selectedRevisionNote || !initialSubject?.targetTopic) return;
+    const el = findElementByTopicAttr(document, 'data-revision-topic', initialSubject.targetTopic);
+    if (el) {
+      return scrollAndHighlightElement(el, { block: 'center', delayMs: 260 });
+    }
+  }, [selectedRevisionNote, activeModalUnit, initialSubject?.targetTopic, initialSubject?.searchStamp]);
 
   useEffect(() => {
     setSelectedSemester('All');
-    setSelectedRevisionNote(null);
+    setSelectedRevisionNote(prev => (prev && (prev.program || 'BTECH') !== activeProgram ? null : prev));
   }, [activeProgram]);
 
   // ─── Filter Balanced Exam Revision Notes ─────────────────────────────────
@@ -870,6 +884,7 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
                             {currentUnit.keyTheories && currentUnit.keyTheories.map((theory, tidx) => (
                               <div 
                                 key={`kt_${tidx}`}
+                                data-revision-topic={theory.term || ''}
                                 style={{
                                   padding: '16px',
                                   borderRadius: '10px',
@@ -901,6 +916,7 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
                             {currentUnit.coreConcepts && currentUnit.coreConcepts.map((c, cidx) => (
                               <div 
                                 key={`cc_${cidx}`}
+                                data-revision-topic={typeof c === 'string' ? c : (c.title || '')}
                                 style={{
                                   padding: '16px',
                                   borderRadius: '10px',
@@ -965,6 +981,7 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
                             {currentUnit.derivations.map((d, didx) => (
                               <div 
                                 key={didx}
+                                data-revision-topic={d.title || ''}
                                 style={{
                                   padding: '18px',
                                   borderRadius: '10px',

@@ -1,6 +1,56 @@
+### Unit-3 Topic Overview
+
+```mermaid
+flowchart LR
+  U3["Unit 3: Python Lists, Tuples and Dictionaries"]
+  M1["1. Python Lists: Dynamic Arrays"]
+  M2["2. Tuples and Dictionaries"]
+
+  S1A["Contiguous Pointer Array"]
+  S1B["Geometric Over-Allocation"]
+  S1C["Indexing, Slicing and Time Complexity"]
+  S1D["Shallow Copy vs Deep Copy"]
+
+  S2A["Tuple Immutability and Trailing Comma"]
+  S2B["Packing and Unpacking"]
+  S2C["Dict Hash Table and Unique Keys"]
+  S2D["Safe .get Lookup and Comprehensions"]
+
+  U3 --> M1
+  U3 --> M2
+
+  M1 --> S1A
+  M1 --> S1B
+  M1 --> S1C
+  M1 --> S1D
+
+  M2 --> S2A
+  M2 --> S2B
+  M2 --> S2C
+  M2 --> S2D
+
+  style U3 fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#ffffff
+  style M1 fill:#4338ca,stroke:#818cf8,stroke-width:2px,color:#ffffff
+  style M2 fill:#0f766e,stroke:#2dd4bf,stroke-width:2px,color:#ffffff
+  style S1A fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1B fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1C fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1D fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S2A fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2B fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2C fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2D fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+```
+
+---
+
 ### 1. Internal Implementation of Lists
 
-A Python **List** is implemented in **CPython** (the standard C-based Python implementation) as a **contiguous array of 8-byte pointers** to heap objects. To achieve amortized $O(1)$ appends (where $O(\cdot)$ denotes Big-O asymptotic time complexity and $O(1)$ means constant time independent of list length), Python uses a geometric over-allocation strategy: `allocated_slots = (newsize + (newsize >> 3) + 6) & ~3`, where `newsize` is the requested number of elements, `>> 3` is a bitwise right shift by 3 bits (integer division $\lfloor \text{newsize}/8 \rfloor$), and `& ~3` (bitwise AND with bitwise NOT of `3`) clears the lowest 2 bits to round down to a multiple of `4`.
+- **Contiguous Pointer Array:** In **CPython** (the standard C-based Python implementation), a **List** is stored as a contiguous array of 8-byte pointers referencing objects on the heap.
+- **Geometric Over-Allocation:** To keep appends $O(1)$ amortized (where $O(\cdot)$ denotes Big-O asymptotic time complexity and $O(1)$ is constant time), CPython pre-allocates extra slots using `allocated_slots = (newsize + (newsize >> 3) + 6) & ~3`:
+  - `newsize`: requested number of elements.
+  - `>> 3`: bitwise right shift by 3 bits (integer division $\lfloor \text{newsize}/8 \rfloor$).
+  - `& ~3`: bitwise AND with bitwise NOT of `3`, clearing the lowest 2 bits to round down to a multiple of `4`.
 
 ### 2. List Slicing & Method Complexities
 
@@ -10,7 +60,10 @@ A Python **List** is implemented in **CPython** (the standard C-based Python imp
 | `lst.pop()` | $O(1)$ | Removes and returns last element |
 | `lst.pop(0)` / `insert(0, x)` | $O(n)$ | Linear time in list length $n$ (number of elements); forces $n$ memory pointer shifts |
 | `lst.remove(val)` | $O(n)$ | Linear scan; removes first occurrence or raises `ValueError` |
-| `lst.sort()` | $O(n log n)$ | Linearithmic time (where $log$ is the base-2 logarithm); in-place **Timsort** (hybrid merge + insertion sort) |
+| `lst.sort()` | $O(n \log n)$ | Linearithmic time (where $\log$ is the base-2 logarithm); in-place **Timsort** (hybrid merge + insertion sort) |
+
+- **Shallow Copy (`.copy()` or `[:]`):** Creates a new outer list, but inner nested objects still point to the original heap references.
+- **Deep Copy (`copy.deepcopy()`):** Recursively duplicates all nested objects so mutations never leak between copies.
 
 ```python
 # Shallow Copy vs Deep Copy

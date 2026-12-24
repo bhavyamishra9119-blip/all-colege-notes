@@ -1,8 +1,55 @@
+### Unit-2 Topic Overview
+
+```mermaid
+flowchart LR
+  U2["Unit 2: Decision Making, Branching and Functions"]
+  M1["1. Control Flow and Loop Primitives"]
+  M2["2. Function Architecture and LEGB Scope"]
+
+  S1A["Conditional if-elif-else Branching"]
+  S1B["Truthy and Falsy Evaluation"]
+  S1C["break, continue and pass"]
+  S1D["for-else Search Idiom and range()"]
+
+  S2A["Positional, Keyword and Default Args"]
+  S2B["Mutable Default Trap and None"]
+  S2C["Variable Args: *args and **kwargs"]
+  S2D["LEGB Scope and datetime Formatting"]
+
+  U2 --> M1
+  U2 --> M2
+
+  M1 --> S1A
+  M1 --> S1B
+  M1 --> S1C
+  M1 --> S1D
+
+  M2 --> S2A
+  M2 --> S2B
+  M2 --> S2C
+  M2 --> S2D
+
+  style U2 fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#ffffff
+  style M1 fill:#4338ca,stroke:#818cf8,stroke-width:2px,color:#ffffff
+  style M2 fill:#0f766e,stroke:#2dd4bf,stroke-width:2px,color:#ffffff
+  style S1A fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1B fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1C fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1D fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S2A fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2B fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2C fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2D fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+```
+
+---
+
 ### 1. Conditional Branching & Truth Value Testing
 
-Python evaluates conditional expressions using **truthy** and **falsy** semantics.
+Python selects execution paths using `if` / `elif` (else-if) / `else` blocks and evaluates conditions via **truthy** and **falsy** semantics:
 - **Falsy Constants:** `False`, `None`, `0`, `0.0`, `""` (empty string), `[]` (empty list), `()` (empty tuple), `{}` (empty dict), `set()`.
 - **Truthy Values:** Any non-zero number or non-empty sequence/collection.
+- **Iteration Primitives:** `while` loops repeat while a condition stays truthy; `for` loops iterate over sequences such as `range(start, stop)` (which generates integers from `start` up to `stop - 1`).
 
 ### 2. Comparative Analysis: break vs continue vs pass
 

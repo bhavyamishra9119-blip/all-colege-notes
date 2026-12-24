@@ -68,6 +68,6 @@ const compiledGraph = compileFlowchartGraphSpec({
 assert.match(compiledGraph, /^flowchart TD/m);
 assert.match(compiledGraph, /U\("User \(Non-Expert\)"\)/);
 assert.match(compiledGraph, /IE\["Inference Engine \(Vth\)"\]/);
-assert.match(compiledGraph, /U ---\|"ask query"\| IE/);
+assert.match(compiledGraph, /U ---\|ask query\| IE/);
 
 console.log('Diagram normalizer unit tests passed: all 7 assertion groups verified.');

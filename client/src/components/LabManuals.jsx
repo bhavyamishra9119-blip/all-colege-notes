@@ -37,6 +37,7 @@ import {
 import { initialSubjects, initialLabManuals } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
 import { MathText } from '../utils/mathRenderer';
+import { scrollAndHighlightElement } from '../utils/scrollHighlight';
 
 export default function LabManuals({ currentUser, preselectedSubject, activeProgram = 'BTECH', onChangeProgram }) {
   /* -----------------------------------------------------------------------
@@ -56,6 +57,48 @@ export default function LabManuals({ currentUser, preselectedSubject, activeProg
   const [selectedLab, setSelectedLab] = useState(null);
   const [labActiveTab, setLabActiveTab] = useState('experiments'); // 'experiments' | 'viva' | 'capstone'
   const [selectedExpIndex, setSelectedExpIndex] = useState(0);
+
+  useEffect(() => {
+    if (!preselectedSubject) return;
+    const cleanCode = (preselectedSubject.code || '').toLowerCase().replace(/[^a-z0-9]/g, '').trim();
+    const targetName = (preselectedSubject.name || '').toLowerCase().trim();
+    const findMatch = (list) => list.find((lab) => {
+      const labCode = (lab.code || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      return (
+        (cleanCode && labCode && (labCode.includes(cleanCode) || cleanCode.includes(labCode))) ||
+        (targetName && (lab.subject?.toLowerCase().includes(targetName) || lab.title?.toLowerCase().includes(targetName))) ||
+        (preselectedSubject.id && lab.id === preselectedSubject.id)
+      );
+    });
+    const matched = findMatch(labManuals.filter((l) => (l.program || 'BTECH') === activeProgram)) || findMatch(labManuals);
+    if (!matched) return;
+    setSelectedLab(matched);
+    setLabActiveTab('experiments');
+    const topic = String(preselectedSubject.targetTopic || '').trim();
+    let nextIdx = 0;
+    if (topic && Array.isArray(matched.experiments)) {
+      const expMatch = topic.match(/exp\s*(\d+)/i);
+      if (expMatch) {
+        const byNo = matched.experiments.findIndex((e) => String(e.expNo) === expMatch[1]);
+        if (byNo >= 0) nextIdx = byNo;
+      } else {
+        const cleanTopic = topic.toLowerCase();
+        const byTitle = matched.experiments.findIndex(
+          (e) => e.title?.toLowerCase().includes(cleanTopic) || cleanTopic.includes((e.title || '').toLowerCase())
+        );
+        if (byTitle >= 0) nextIdx = byTitle;
+      }
+    }
+    setSelectedExpIndex(nextIdx);
+  }, [preselectedSubject, labManuals, activeProgram]);
+
+  useEffect(() => {
+    if (!selectedLab || !preselectedSubject?.targetTopic) return;
+    const panel = document.querySelector('[data-lab-exp-panel]');
+    if (panel) {
+      return scrollAndHighlightElement(panel, { block: 'start', delayMs: 240 });
+    }
+  }, [selectedLab?.id, selectedExpIndex, preselectedSubject?.targetTopic, preselectedSubject?.searchStamp]);
   const [vivaSearch, setVivaSearch] = useState('');
   const [copiedCode, setCopiedCode] = useState(false);
   const [expSubView, setExpSubView] = useState('code'); // 'code' | 'algorithm' | 'both'
@@ -676,6 +719,7 @@ export default function LabManuals({ currentUser, preselectedSubject, activeProg
                     return (
                       <div 
                         key={`${selectedLab.id}-${selectedExpIndex}`}
+                        data-lab-exp-panel="true"
                         className="custom-scroll lab-studio-content"
                         style={{
                           flex: '1 1 0%',

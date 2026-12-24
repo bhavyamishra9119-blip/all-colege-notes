@@ -1,204 +1,206 @@
 > 🟢 **EXAM WEIGHTAGE:** 26 - 30 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-- **Two Forms of #include Directive:** 
+#### 1.7 Header Files (`#include`) & Type Promotion
 
-1. **Angle Brackets — #include <filename.h>:** Used for standard system library header files (e.g., <stdio.h>). Instructs the preprocessor to search only the standard compiler include
-directories.
+- **Two Forms of `#include` Directive:**
+  1. **Angle Brackets (`#include <filename.h>`):** Used for standard library headers (e.g., `<stdio.h>`). Searches standard compiler include folders only.
+  2. **Double Quotes (`#include "filename.h"`):** Used for user-created headers (e.g., `"myutils.h"`). Searches the current project folder first, then falls back to system folders.
+- **Why Header Files Are Essential:**
+  - **Type Safety:** Lets the compiler verify function parameter types and return types before linking.
+  - **Modularity & Reuse:** Write declarations once in `.h`, include anywhere.
+  - **Interface Separation:** Keeps `.h` declarations separate from compiled library code linked by the linker.
 
-2. **Double Quotes — #include "filename.h":** Used for user-defined header files (e.g., "myutils.h"). Searches the current project directory first, and falls back to standard system
-directories if not found.
-- **Why Header Files Are Essential:** 
-Enables compile-time verification of function argument types and return types (preventing
-runtime bugs).
-Promotes code modularity and reusability (write declarations once, include anywhere).
-Separates interface (.h declarations) from compiled library implementation (standard C library
-linked by the linker).
-(A) Implicit Type Promotion Hierarchy (Usual Arithmetic Conversion — Lower to Higher)
-char/short int unsigned long float double long double
-Safe Widening Direction (Preserves Value) ──► | ◄── Narrowing (Explicit Cast Required; Risks Truncation)
-(B) Role of Header Files in the C Build Pipeline
-program.c
-stdio.h / math.h
-Preprocessor
-(#include, #define)
-Expanded
-program.i
-Compiler
-& Assembler
-Linker
-→  .exe / out
+```mermaid
+flowchart LR
+    T1["char / short"] --> T2["int"] --> T3["unsigned"] --> T4["long"] --> T5["float"] --> T6["double"] --> T7["long double"]
 
-> 🖼️ **Figure 3: (A) C Implicit Type Promotion hierarchy; (B) How the C Preprocessor expands #include header files**
+    style T1 fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
+    style T2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style T3 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style T4 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style T5 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style T6 fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style T7 fill:#fee2e2,stroke:#dc2626,color:#991b1b
+```
 
-before compilation.
+```mermaid
+flowchart LR
+    Src["program.c"] --> PP["Preprocessor (#include, #define)"]
+    Hdr["stdio.h / math.h"] --> PP
+    PP --> Exp["Expanded program.i"] --> Comp["Compiler & Assembler"] --> Link["Linker -> .exe / a.out"]
 
-> 📊 **Table 8: Standard C Header Files Frequently Tested in University Exams**
+    style Src fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style Hdr fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    style PP fill:#fef3c7,stroke:#d97706,color:#78350f
+    style Exp fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
+    style Comp fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style Link fill:#ffe4e6,stroke:#e11d48,color:#881337
+```
 
-Header File Full Name / Purpose Key Functions / Macros Provided
-<stdio.h> Standard Input / Output printf(), scanf(), getchar(), putchar(),
-puts(), EOF (End Of File constant)
-<math.h> Mathematical Functions sqrt(), pow(), fabs(), ceil(), floor(), sin(),
-cos(), log()
-<stdlib.h> Standard General Utilities abs(), exit(), rand(), srand(), atoi(),
-EXIT_SUCCESS (standard success status macro, 0)
-<ctype.h> Character Testing &
-Conversion
-isalpha(), isdigit(), isspace(), toupper(),
-tolower()
-<string.h> String Handling
-Operations
-strlen(), strcpy(), strcmp(), strcat()
-- **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
+**Table 8: Standard C Header Files Frequently Tested in University Exams**
 
-Header File Full Name / Purpose Key Functions / Macros Provided
-<limits.h> Integer Data Type Limits INT_MAX, INT_MIN (minimum `int`), CHAR_BIT (bits per `char`), UINT_MAX (max `unsigned int`),
-SHRT_MAX (max `short`)
-<float.h> Floating-Point Type Limits FLT_MAX, FLT_MIN (max/min `float`), DBL_MAX (max `double`), FLT_DIG (decimal digits of `float` precision)
-<stdbool.h> Boolean Type Support
-(C99+)
-bool, true (1), false (0)
-
-### 2. Decision Control Structure
-
-- **Definition:** By default, C programs execute sequentially (top to bottom, line by line). Decision
-control structures (also called branching or selection statements) alter the normal sequential
-flow by evaluating a condition and choosing which block of statements to execute.
-- **Truth Evaluation Rule in C:** Any expression evaluating to zero (0) is treated as False; any non-
-zero value (positive or negative, e.g., 1, -5, 3.14) is treated as True.
-
-#### 2.1 Simple if Statement (One-Way Selection)
-
-- **Working Principle:** Evaluates the test condition inside parentheses. If the condition is True (non-
-zero), the statement block executes. If False (0), the block is skipped and control moves directly
-to the statement following the if block.
-- **Syntax:** 
-if (condition) {
-// statements executed ONLY when condition is True
-}
-- **Braces Rule:** Curly braces { } are optional for a single statement, but mandatory for multiple
-statements (compound block). Always using braces prevents logic bugs.
-
-> 📝 **Worked Example (Applying Discount):**
-
-#include <stdio.h>
-int main() {
-float bill = 1500.0f;
-if (bill >= 1000.0f) {
-bill = bill - (bill * 0.10f);  // 10% discount applied
-}
-printf("Final Bill = %.2f\n", bill); // Output: Final Bill = 1350.00
-return 0;
-}
-- **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
-
-2.2 if-else Statement (Two-Way Selection)
-- **Working Principle:** Evaluates the condition. If True, the if block executes and the else block
-is skipped. If False, the if block is skipped and the else block executes. Exactly one of the
-two blocks is guaranteed to run.
-- **Syntax:** 
-if (condition) {
-// True block
-} else {
-// False block
-}
-
-> 📝 **Worked Example (Even or Odd Check):**
-
-#include <stdio.h>
-int main() {
-int n;
-- **printf("Enter an integer:** ");
-scanf("%d", &n);
-if (n % 2 == 0) {
-printf("%d is Even\n", n);
-} else {
-printf("%d is Odd\n", n);
-}
-return 0;
-}
-- **Dry Run:** For input n = 17 → 17 % 2 evaluates to 1 → 1 == 0 is False (0) → executes
-else block → prints 17 is Odd.
-2.3 if-else-if Ladder (Multi-Way Selection)
-- **Working Principle:** Used when a choice must be made among three or more mutually
-exclusive conditions. Conditions are evaluated strictly from top to bottom. As soon as the first
-True condition is found, its associated block executes and the entire remaining ladder is
-skipped. If all conditions fail, the optional trailing else block runs as the default fallback.
-- **Syntax:** 
-if (condition_1) {
-// Block 1
-} else if (condition_2) {
-// Block 2
-} else if (condition_3) {
-// Block 3
-} else {
-// Default block (if all above conditions are False)
-}
-- **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
-
-
-> 📝 **Worked Example (B.Tech Grade Classification):**
-
-#include <stdio.h>
-int main() {
-int marks = 76;
-if (marks >= 90) {
-- **printf("Grade:** A+\n");
-} else if (marks >= 75) {
-- **printf("Grade:** A\n");
-} else if (marks >= 60) {
-- **printf("Grade:** B\n");
-} else if (marks >= 40) {
-- **printf("Grade:** C (Pass)\n");
-} else {
-- **printf("Grade:** F (Fail)\n");
-}
-return 0;
-}
-- **Dry Run:** For marks = 76 → 76 >= 90 is False → checks 76 >= 75 which is True → prints
-- **Grade:** A and immediately skips marks >= 60, marks >= 40, and else.
-(A) Simple if
-Cond?
-True
-if Body
-False
-Next Statement
-(B) if-else
-Cond?
-True
-if Body
-False
-else Body
-Next Statement
-(C) if-else-if Ladder
-Cond 1?
-T
-Block 1
-F
-Cond 2?
-T
-Block 2
-F
-else Block
-Next Statement
-
-> 🖼️ **Figure 4: Standard ANSI (American National Standards Institute) flowcharts comparing (A) Simple if, (B) if-else, and (C) if-else-if ladder** (here `T` = True and `F` = False)
-
-control paths.
-2.4 switch Statement (Multi-Way Constant Dispatch)
-- **Working Principle:** Evaluates a single integer or character control expression once and
-compares its value against a list of compile-time constant case labels. When a match occurs,
-execution jumps directly to that case and runs until a break; statement or the closing brace }
-is reached.
-- **Unit-II:** Core Programming Concepts & Control Structures • Computational & Problem Solving in C
+| Header File | Full Name / Purpose | Key Functions / Macros Provided |
+| :--- | :--- | :--- |
+| **`<stdio.h>`** | Standard Input / Output | `printf()`, `scanf()`, `getchar()`, `putchar()`, `puts()`, `EOF` (End Of File) |
+| **`<math.h>`** | Mathematical Functions | `sqrt()`, `pow()`, `fabs()`, `ceil()`, `floor()`, `sin()`, `cos()`, `log()` |
+| **`<stdlib.h>`** | Standard General Utilities | `abs()`, `exit()`, `rand()`, `srand()`, `atoi()`, `EXIT_SUCCESS` (`0`) |
+| **`<ctype.h>`** | Character Testing & Case | `isalpha()`, `isdigit()`, `isspace()`, `toupper()`, `tolower()` |
+| **`<string.h>`** | String Handling Operations | `strlen()`, `strcpy()`, `strcmp()`, `strcat()` |
+| **`<limits.h>`** | Integer Data Type Limits | `INT_MAX`, `INT_MIN` (min `int`), `CHAR_BIT`, `UINT_MAX`, `SHRT_MAX` |
+| **`<float.h>`** | Floating-Point Type Limits | `FLT_MAX`, `FLT_MIN`, `DBL_MAX` (max `double`), `FLT_DIG` |
+| **`<stdbool.h>`** | Boolean Support (C99+) | `bool`, `true` (`1`), `false` (`0`) |
 
 ---
 
-#### 💻 Working C Code Example: Decision Making: Nested If-Else & Conditional Operator
+### 2. Decision Control Structure
+
+- **Definition:** Normally, C runs statements top to bottom one after another. Decision (branching/selection) statements evaluate a condition to pick which block runs next.
+- **Truth Rule in C:** Zero (`0`) means **False**; any non-zero value (`1`, `-5`, `3.14`) means **True**.
+
+#### 2.1 Simple `if` Statement (One-Way Selection)
+
+- **Working Principle:** Tests the condition inside `()`. If True (non-zero), runs the `if` block; if False (`0`), skips it and moves to the next statement.
+- **Braces Rule:** Braces `{ }` are optional for 1 statement, mandatory for multiple statements—always use braces to prevent logic bugs.
+
+```c
+if (condition) {
+    // statements executed ONLY when condition is True
+}
+```
+
+> 📝 **Worked Example (Applying Discount):**
 
 ```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
+    float bill = 1500.0f;
+    if (bill >= 1000.0f) {
+        bill = bill - (bill * 0.10f);  // 10% discount applied
+    }
+    printf("Final Bill = %.2f\n", bill); // Output: Final Bill = 1350.00
+    return 0;
+}
+```
+
+#### 2.2 `if-else` Statement (Two-Way Selection)
+
+- **Working Principle:** Evaluates the condition: if True, runs the `if` block and skips `else`; if False, skips `if` and runs `else`. Exactly one block always runs.
+
+```c
+if (condition) {
+    // True block
+} else {
+    // False block
+}
+```
+
+> 📝 **Worked Example (Even or Odd Check):**
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+    if (n % 2 == 0) {
+        printf("%d is Even\n", n);
+    } else {
+        printf("%d is Odd\n", n);
+    }
+    return 0;
+}
+```
+
+- **Dry Run:** For `n = 17` $\to$ `17 % 2` is `1` $\to$ `1 == 0` is False (`0`) $\to$ runs `else` $\to$ prints `17 is Odd`.
+
+#### 2.3 `if-else-if` Ladder (Multi-Way Selection)
+
+- **Working Principle:** Chooses among three or more mutually exclusive conditions tested from top to bottom. As soon as the first True condition matches, its block runs and the rest of the ladder is skipped. If none match, the optional final `else` runs.
+
+```c
+if (condition_1) {
+    // Block 1
+} else if (condition_2) {
+    // Block 2
+} else if (condition_3) {
+    // Block 3
+} else {
+    // Default block (if all above conditions are False)
+}
+```
+
+> 📝 **Worked Example (B.Tech Grade Classification):**
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int marks = 76;
+    if (marks >= 90) {
+        printf("Grade: A+\n");
+    } else if (marks >= 75) {
+        printf("Grade: A\n");
+    } else if (marks >= 60) {
+        printf("Grade: B\n");
+    } else if (marks >= 40) {
+        printf("Grade: C (Pass)\n");
+    } else {
+        printf("Grade: F (Fail)\n");
+    }
+    return 0;
+}
+```
+
+- **Dry Run:** For `marks = 76` $\to$ `76 >= 90` is False $\to$ checks `76 >= 75` (True) $\to$ prints `Grade: A` and skips all remaining branches.
+
+```mermaid
+flowchart TD
+    subgraph A["(A) Simple if"]
+        A1{"Cond ?"} -->|True| A2["if Body"] --> A3["Next Stmt"]
+        A1 -->|False| A3
+    end
+
+    subgraph B["(B) if-else"]
+        B1{"Cond ?"} -->|True| B2["if Body"] --> B4["Next Stmt"]
+        B1 -->|False| B3["else Body"] --> B4
+    end
+
+    subgraph C["(C) if-else-if Ladder"]
+        C1{"Cond 1 ?"} -->|True| C2["Block 1"] --> C6["Next Stmt"]
+        C1 -->|False| C3{"Cond 2 ?"}
+        C3 -->|True| C4["Block 2"] --> C6
+        C3 -->|False| C5["else Block"] --> C6
+    end
+
+    style A1 fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style B1 fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style C1 fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style C3 fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style A2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style B2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style C2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style C4 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style B3 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style C5 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style A3 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B4 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C6 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+```
+
+#### 2.4 `switch` Statement (Multi-Way Constant Dispatch)
+
+- **Working Principle:** Evaluates a single integer or character expression once and jumps directly to the matching compile-time constant `case` label, executing until a `break;` or closing `}` is reached.
+
+---
+
+#### 💻 Working C Code Example: Decision Making — Nested `if-else` & Conditional Operator
+
+```c
+#include <stdio.h>
+
+int main(void) {
     int score = 85;
     char grade;
 
@@ -211,8 +213,7 @@ int main() {
     // Ternary operator
     const char *status = (score >= 60) ? "PASS" : "FAIL";
 
-    printf("Score: %d -> Grade: %c | Result: %s
-", score, grade, status);
+    printf("Score: %d -> Grade: %c | Result: %s\n", score, grade, status);
     return 0;
 }
 ```
@@ -222,18 +223,13 @@ int main() {
 Score: 85 -> Grade: B | Result: PASS
 ```
 
-
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
-> 
-- **Else always pairs with the closest unmatched preceding if.**
-- **Ternary operator ?: is the only three-operand operator in C.**
+> - **Dangling-`else` Rule:** An `else` always pairs with the closest unmatched preceding `if`.
+> - **Ternary Operator:** `?:` is the only three-operand operator in C.
 
-> ⚠️ **MISTAKES TO AVOID:**
-> 
-- **Dangling-else ambiguity without braces.**
-- **Writing if (x = 5) instead of if (x == 5).**
-
-
+> âš ï¸ **MISTAKES TO AVOID:**
+> - **Unbraced Nesting:** Omitting `{ }` in nested `if-else` leads to dangling-`else` logic bugs.
+> - **Assignment in Condition:** Writing `if (x = 5)` assigns `5` (always True) instead of checking `if (x == 5)`.
 
 ---
 
@@ -282,9 +278,9 @@ int main(void) {
 <example level="medium" title="Medium: Electricity Bill Slab Calculation Using if-else-if Ladder">
 **Question:**
 Compute the electricity bill for `units = 250` using an `if-else-if` ladder:
-- First 100 units: ₹1.50/unit (Indian Rupees)
+- First 100 units: â‚¹1.50/unit (Indian Rupees)
 - Next 100 units (101–200): ₹2.50/unit
-- Above 200 units: ₹4.00/unit
+- Above 200 units: â‚¹4.00/unit
 
 **Step-by-Step Solution:**
 1. Since `units = 250 > 200`, it enters the `else` branch.

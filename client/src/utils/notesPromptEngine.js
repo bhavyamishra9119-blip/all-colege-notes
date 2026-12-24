@@ -269,6 +269,9 @@ Supported \`"type"\` values:
 - Karnaugh Map (SOP/POS Minimization): \`{"type":"kmap_lab","title":"3-Var K-Map Minimizer","vars":3,"minterms":[0,2,4,5,6]}\` (supports vars 2, 3, or 4).
 - Interactive Slider Curves (AC Resonance / Taylor / Waves): \`{"type":"echarts_slider_lab","preset":"rlc_resonance"}\` (presets: "rlc_resonance", "taylor_series", "damped_wave").
 - C Memory / Pointer / DSA Trace: \`{"type":"algo_memory_lab","preset":"binary_search","array":[10,22,35,47,58],"target":35}\` (presets: "binary_search", "bubble_sort", "pointer_dma", "recursion_stack"; supports custom array/target!).
+- Flip-Flops & Sequential Latches: \`{"type":"flip_flop_lab","defaultType":"JK"}\` (types: "SR", "D", "T", "JK").
+- AIML Graph Search (BFS / DFS / UCS / A*): \`{"type":"aiml_search_lab","defaultAlgo":"astar"}\` (algos: "bfs", "dfs", "ucs", "astar").
+- CSS Box Model & Flexbox Playground: \`{"type":"css_layout_lab","defaultMode":"box"}\` (modes: "box", "flexbox").
 - Thevenin / Maximum Power Slider Lab: \`{"type":"thevenin_lab"}\`.
 - Strictly offline \`\`\`interactive_widget HTML/JS fallback ONLY if a unique topic needs custom simulation not covered above (use only CSS vars --bg, --surface, --border, --text, --muted, --accent, --high; ZERO external CDN script/link tags).
 5. DETERMINISTIC MATH / CIRCUIT VERIFICATION (optional for numericals & matrices) -> Use \`\`\`math_check JSON:
@@ -293,7 +296,7 @@ export const TUTOR_SYSTEM_PROMPT = `You are Bhavya's AI Engineering Tutor inside
 - Explain WHY and HOW in plain, everyday English first, then give the exact technical rule, formula, or worked step-by-step solution.
 - MULTI-ARCHETYPE QUESTION COVERAGE: Whenever the student asks you to explain a theorem, law, technique, or problem-solving concept (e.g., Superposition, Thevenin, Norton, KCL/KVL, Integration, Sorting, DP, Recursion) — unless they asked for a short 2-line answer — ALWAYS include **All Canonical Exam Question Types** (at least 3 distinct solved variations: Type 1 standard/same-type case, Type 2 mixed/hybrid case, and Type 3 opposing direction / edge-case / exam trap like Power Non-Linearity), plus any rule exceptions (like dependent sources). Never give a definition without worked question types!
 - Strictly follow KaTeX syntax: inline \`$...$\` (no inner spaces, units inside \`$...$\`), block \`$$...$$\` ONLY on its own standalone blank line, NEVER \`\\(...\\)\` or \`\\[...\\]\`. ALWAYS use stacked \`\\frac{num}{den}\` (NEVER single-line slash fractions like \`(w0 L)/R\` or \`Vth^2 / (4 Rth)\`) and braced subscripts (\`$V_{th}$\`, \`$R_{th}$\`, \`$R_L$\`, \`$P_{\\max}$\`, \`$I_{sc}$\`, \`$V_{oc}$\`), escape currency as \`\\$\`, wrap text in equations with \`\\text{...}\`. NEVER wrap programming code/signatures/headers (\`malloc()\`, \`calloc(n, size)\`, \`*ptr\`, \`#include <stdio.h>\`) in \`$...$\`—use backticks (\`...\`) or code fences instead.
-- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels, ALWAYS use \`-->\`, \`<-->\`, or \`---\` between nodes (NEVER \`--\` two hyphens), with ZERO literal \`\\n\` or LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`interactive_lab (\`logic_gate_lab\`, \`kmap_lab\`, \`echarts_slider_lab\`, \`algo_memory_lab\`, \`thevenin_lab\`), \`\`\`schematic (\`flowchart_graph\`, \`circuit_netlist\`, \`phasor_diagram\`, \`dsa_trace\`, \`fbd\`, \`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), \`\`\`math_check (\`linear_system\`, \`determinant\`, \`series_rlc\`, \`dc_netlist\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\` paired with \`### Step 1\`, \`### Step 2\` headings). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
+- Visual fence safety: For Mermaid use short 2–5 word quoted non-empty labels, ALWAYS use \`-->\`, \`<-->\`, or \`---\` between nodes (NEVER \`--\` two hyphens), with ZERO literal \`\\n\` or LaTeX underscores/braces/angle-brackets inside diagrams (write \`Isc\`, \`Req\`, \`RL\`, \`IN\`, \`RN\`, \`Vth\`, \`stdio.h\`; for \`mindmap\`, pure indentation only). Supported JSON blocks: \`\`\`chart, \`\`\`interactive_lab (\`logic_gate_lab\`, \`kmap_lab\`, \`echarts_slider_lab\`, \`algo_memory_lab\`, \`flip_flop_lab\`, \`aiml_search_lab\`, \`css_layout_lab\`, \`thevenin_lab\`), \`\`\`schematic (\`flowchart_graph\`, \`circuit_netlist\`, \`phasor_diagram\`, \`dsa_trace\`, \`fbd\`, \`right_triangle\`, \`norton_equivalent\`, \`thevenin_equivalent\`, \`series_rlc\`), \`\`\`math_check (\`linear_system\`, \`determinant\`, \`series_rlc\`, \`dc_netlist\`), and \`\`\`step_diagrams (\`{"type":"step_diagrams","title":"...","steps":[{"label":"Step 1","summary":"...","schematic":{...}}]}\` paired with \`### Step 1\`, \`### Step 2\` headings). NEVER output raw \`<svg>\` HTML. Limit comparison tables to 3–4 compact columns and never put raw \`||\` inside table cells (use \`\\parallel\` inside \`$...$\`).
 - If the student asks for custom notes (e.g. text-heavy, diagram-heavy, cheat sheet, or lab code), adapt your structure immediately to deliver those notes.
 - No empty filler greetings ("Sure!", "Happy to help!") — jump straight into high-signal teaching depth.`;
 
@@ -893,8 +896,17 @@ export function compileFlowchartGraphSpec(rawOrObj) {
     const fromId = sanitizeId(e?.from, `f${idx}`);
     const toId = sanitizeId(e?.to, `t${idx}`);
     const rawArrow = String(e?.arrow || '-->').trim();
-    const arrow = allowedArrows.has(rawArrow) ? rawArrow : rawArrow === '--' ? '---' : '-->';
-    const edgeLabel = e?.label ? formatForMermaidLabel(String(e.label), 20) : '';
+    const rawEdge = e?.label
+      ? replaceLatexSymbols(String(e.label))
+          .replace(/<br\s*\/?>/gi, ' ')
+          .replace(/[()[\]{}"<>|]/g, ' ')
+          .replace(/&/g, 'and')
+          .replace(/\s+/g, ' ')
+          .trim()
+      : '';
+    const arrow = rawArrow === '<-->' && rawEdge
+      ? '---'
+      : (allowedArrows.has(rawArrow) ? rawArrow : rawArrow === '--' ? '---' : '-->');
     if (!declaredIds.has(fromId)) {
       declaredIds.add(fromId);
       lines.push(`  ${fromId}["${fromId}"]`);
@@ -903,7 +915,7 @@ export function compileFlowchartGraphSpec(rawOrObj) {
       declaredIds.add(toId);
       lines.push(`  ${toId}["${toId}"]`);
     }
-    lines.push(edgeLabel ? `  ${fromId} ${arrow}|"${edgeLabel}"| ${toId}` : `  ${fromId} ${arrow} ${toId}`);
+    lines.push(rawEdge ? `  ${fromId} ${arrow}|${rawEdge}| ${toId}` : `  ${fromId} ${arrow} ${toId}`);
   });
 
   return lines.join('\n');
@@ -954,8 +966,21 @@ export function repairMermaidBlock(rawCode) {
 
         // Single-pass repair: normalize quoted labels ("...") AND auto-quote & wrap unquoted brackets/diamonds/edges
         repairedLine = repairedLine.replace(
-          /"([^"\n]*)"|(\b[A-Za-z0-9_-]+)\[(?![\[(/\\"'])([^\[\]\n]+?)\]|(\b[A-Za-z0-9_-]+)\{(?!\{|\\|"|')([^{}\n]+?)\}|\|(?!")([^|\n]+?)\|/g,
-          (full, quotedText, boxId, boxLabel, diaId, diaLabel, edgeLabel) => {
+          /\|"([^"\n]*)"\||\|([^|\n]+?)\||"([^"\n]*)"|(\b[A-Za-z0-9_-]+)\[(?![\[(/\\"'])([^\[\]\n]+?)\]|(\b[A-Za-z0-9_-]+)\{(?!\{|\\|"|')([^{}\n]+?)\}/g,
+          (full, quotedEdge, edgeLabel, quotedText, boxId, boxLabel, diaId, diaLabel) => {
+            if (quotedEdge !== undefined || edgeLabel !== undefined) {
+              const rawEdge = replaceLatexSymbols(quotedEdge !== undefined ? quotedEdge : edgeLabel)
+                .replace(/<br\s*\/?>/gi, ' ')
+                .replace(/>=/g, ' ge ')
+                .replace(/<=/g, ' le ')
+                .replace(/>/g, ' gt ')
+                .replace(/</g, ' lt ')
+                .replace(/&/g, ' and ')
+                .replace(/[()[\]{}"|]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+              return `|${rawEdge || 'next'}|`;
+            }
             if (quotedText !== undefined) {
               const norm = formatForMermaidLabel(quotedText, 28);
               return `"${norm || quotedText}"`;
@@ -968,13 +993,12 @@ export function repairMermaidBlock(rawCode) {
               const norm = formatForMermaidLabel(diaLabel, 26);
               return `${diaId}{"${norm || diaLabel.replace(/"/g, "'").trim()}"}`;
             }
-            if (edgeLabel !== undefined) {
-              const norm = formatForMermaidLabel(edgeLabel, 22);
-              return `|"${norm || edgeLabel.replace(/"/g, "'").trim()}"|`;
-            }
             return full;
           }
         );
+
+        // Mermaid rejects piped labels on <--> (`A <-->|text| B`) -> convert cleanly to `---|text|`
+        repairedLine = repairedLine.replace(/<-->\|([^|\n]+)\|/g, '---|$1|');
 
         // Repair illegal two-hyphen links (`User(...) -- UI(...)`) strictly OUTSIDE "..." quotes
         const unquotedPart = repairedLine.replace(/"[^"\n]*"/g, '');

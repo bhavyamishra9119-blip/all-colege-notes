@@ -1,63 +1,38 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-- **Advantages vs. Limitations:** Easy visual communication and logic verification for small-to-
-medium problems, but tedious to draw and difficult to modify for large, complex software systems.
-(A) Standard ANSI Flowchart Symbols
-Start / Stop Terminal (Oval): Entry & exit point
-Read / Print I/O (Parallelogram): Input / Output
-x = a + b Process (Rectangle): Computation
-- **Cond? Decision (Diamond):** Branching
-- **Flowline (Arrow):** Direction of flow
-- **A Connector (Circle):** Joins segments
-- **(B) Worked Flowchart:** Sum of 1 to N
-Start
-Read N
-sum = 0; i = 1;
-i <= N?
-Yes
-sum += i; i = i + 1;
-No
-Print sum
-Stop
+#### 1.5 Flowcharts: Symbols, Worked Example & Trade-offs
 
-
+- **Advantages vs. Limitations:** Flowcharts make small-to-medium logic easy to read and verify visually, but become tedious to draw and edit for large software systems.
 
 <div class="visual-enrichment-card">
-  <div class="visual-card-header">📊 STANDARD ISO FLOWCHART SYMBOLS & GEOMETRIC MEANING</div>
+  <div class="visual-card-header">📊 STANDARD ISO FLOWCHART SYMBOLS &amp; GEOMETRIC MEANING</div>
   <div class="visual-diagram-container">
     <svg width="100%" height="220" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
-      <!-- Symbol 1: Terminal (Oval) -->
       <g transform="translate(30, 25)">
         <rect x="0" y="0" width="120" height="50" rx="25" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
         <text x="60" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">START / STOP</text>
         <text x="60" y="40" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Oval (Terminal)</text>
       </g>
-      <!-- Symbol 2: Input / Output (Parallelogram) -->
       <g transform="translate(180, 25)">
         <polygon points="15,0 135,0 120,50 0,50" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
         <text x="68" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">INPUT / OUTPUT</text>
         <text x="68" y="40" font-family="Inter, sans-serif" font-size="9" fill="#78350f" text-anchor="middle">Read A / Print B</text>
       </g>
-      <!-- Symbol 3: Process (Rectangle) -->
       <g transform="translate(340, 25)">
         <rect x="0" y="0" width="125" height="50" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
         <text x="62" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">PROCESS / CALC</text>
         <text x="62" y="40" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">sum = a + b</text>
       </g>
-      <!-- Symbol 4: Decision (Diamond) -->
       <g transform="translate(495, 15)">
         <polygon points="65,0 130,35 65,70 0,35" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
         <text x="65" y="34" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">DECISION</text>
         <text x="65" y="48" font-family="Inter, sans-serif" font-size="9" fill="#991b1b" text-anchor="middle">is a &gt; b ?</text>
       </g>
-      <!-- Symbol 5: Connector (Circle) -->
       <g transform="translate(655, 25)">
         <circle cx="35" cy="25" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
         <text x="35" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#6b21a8" text-anchor="middle">A</text>
         <text x="35" y="62" font-family="Inter, sans-serif" font-size="9" fill="#6b21a8" text-anchor="middle">Connector</text>
       </g>
-
-      <!-- Bottom Guidance Box -->
       <rect x="30" y="105" width="700" height="95" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="50" y="130" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Stepwise Refinement &amp; Flowchart Standards (ISO 5807):</text>
       <text x="60" y="150" font-family="Inter, sans-serif" font-size="10.5" fill="#334155">• Flow Direction: Top-to-bottom and left-to-right; intersecting flow lines should be avoided.</text>
@@ -67,154 +42,157 @@ Stop
   </div>
 </div>
 
+**Worked Flowchart — Sum of First $N$ Natural Numbers ($1 + 2 + \dots + N$):**
 
-sum of the first N natural numbers.
+```mermaid
+flowchart TD
+    S(["Start"])
+    In[/"Read N"/]
+    Init["sum = 0, i = 1"]
+    Cond{"i <= N ?"}
+    Body["sum = sum + i, i = i + 1"]
+    Out[/"Print sum"/]
+    End(["Stop"])
+
+    S --> In
+    In --> Init
+    Init --> Cond
+    Cond -->|Yes| Body
+    Body --> Cond
+    Cond -->|No| Out
+    Out --> End
+
+    style S fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style End fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style In fill:#fef3c7,stroke:#d97706,color:#78350f
+    style Out fill:#fef3c7,stroke:#d97706,color:#78350f
+    style Init fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style Body fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style Cond fill:#fee2e2,stroke:#dc2626,color:#991b1b
+```
 
 #### 1.6 Writing Pseudocode
 
-- **Definition:** Pseudocode ("false code") is an informal, structured English notation that mimics the
-control structures of high-level programming languages (IF, ELSE, WHILE, FOR) without
-enforcing strict compiler syntax like semicolons or data-type declarations.
-Standard Pseudocode Writing Conventions:
+- **Definition:** Pseudocode ("false code") is a structured plain-English notation that mimics programming control structures (`IF`, `ELSE`, `WHILE`, `FOR`) without strict compiler punctuation like semicolons or type declarations.
+- **Standard Pseudocode Writing Conventions:**
+  1. **Uppercase Keywords:** Write control words in UPPERCASE (`BEGIN`, `END`, `READ`, `PRINT`, `IF ... THEN ... ELSE ... ENDIF`, `WHILE ... ENDWHILE`).
+  2. **Clean Indentation:** Put one statement per line and indent blocks inside `IF` or loops.
+  3. **Algorithmic Focus:** Focus on logic rather than C-specific syntax (omit `#include`, `%d`, or `;`).
 
-1. **Write control keywords in UPPERCASE** (BEGIN, END, READ, PRINT, IF ... THEN ... ELSE ... ENDIF, WHILE ... ENDWHILE).
+> 📝 **Worked Example: Pseudocode for Checking Whether a Number Is Prime** (where `sqrt(N)` is the square root of $N$, and `MOD` is the integer division remainder)
 
-2. **Write one statement per line** and use consistent indentation to visually show nested blocks.
-
-3. **Focus on algorithmic intent** rather than language-specific syntax (no #include, %d, or ;).
-
-
-> 📝 **Worked Example: Pseudocode for Checking Whether a Number Is Prime** (here `sqrt(N)` is the square root of $N$, and `MOD` gives the remainder after integer division)
-
-- **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
-
+```text
 BEGIN
-READ N
-IF N <= 1 THEN
-PRINT "Not Prime"
-ELSE
-SET isPrime = TRUE
-FOR i = 2 TO sqrt(N) DO
-IF (N MOD i) == 0 THEN
-SET isPrime = FALSE
-BREAK
-ENDIF
-ENDFOR
-IF isPrime == TRUE THEN PRINT "Prime"
-ELSE PRINT "Not Prime"
-ENDIF
-ENDIF
+    READ N
+    IF N <= 1 THEN
+        PRINT "Not Prime"
+    ELSE
+        SET isPrime = TRUE
+        FOR i = 2 TO sqrt(N) DO
+            IF (N MOD i) == 0 THEN
+                SET isPrime = FALSE
+                BREAK
+            ENDIF
+        ENDFOR
+        IF isPrime == TRUE THEN
+            PRINT "Prime"
+        ELSE
+            PRINT "Not Prime"
+        ENDIF
+    ENDIF
 END
+```
 
-> 📊 **Table 3: Comparison Matrix — Algorithm vs. Flowchart vs. Pseudocode**
+**Table 3: Comparison Matrix — Algorithm vs. Flowchart vs. Pseudocode**
 
-Feature Algorithm Flowchart Pseudocode
-Representation Numbered plain-English
-steps
-Standardized geometric
-shapes & arrows
-Structured code-like English
-statements
-Ease of
-Modification
-Moderate Difficult (requires redrawing
-boxes)
-Very easy (quick text editing)
-Visual Clarity Low for nested
-loops/branches
-Highest for visualizing control
-flow
-High via indentation and
-block keywords
-Translation to C
-Code
-Requires structural
-mapping
-Direct mapping of
-diamonds/loops
-Fastest (nearly 1-to-1 with C
-code)
+| Feature | Algorithm | Flowchart | Pseudocode |
+| :--- | :--- | :--- | :--- |
+| **Representation** | Numbered plain-English steps | Standardized geometric shapes & arrows | Structured code-like English statements |
+| **Ease of Modification** | Moderate | Difficult (requires redrawing boxes) | Very easy (quick text editing) |
+| **Visual Clarity** | Low for nested loops/branches | Highest for visualizing control flow | High via indentation and block keywords |
+| **Translation to C Code** | Requires structural mapping | Direct mapping of diamonds/loops | Fastest (nearly 1-to-1 with C code) |
 
 #### 1.7 Basics of Programming Logic
 
-Structured Program Theorem (Böhm–Jacopini Principle): Any computable algorithm—no
-matter how large or complex—can be constructed using combinations of just three fundamental
-- **programming logic structures:** 
-
-- **1. Sequence Logic:** Statements execute strictly one after another in top-to-bottom order without
-
-skipping or repeating (e.g., read input → compute formula → display result).
-
-2. **Selection (Decision / Branching) Logic:** Evaluates a Boolean condition to choose between alternative execution paths (e.g., if, if-else, switch).
-
-3. **Iteration (Repetition / Looping) Logic:** Repeats a sequence of statements until a termination condition becomes False (e.g., for, while, do-while).
-- **Key Logic Building Blocks:** Every algorithmic problem relies on core state variables such as
-Counters (count = count + 1), Accumulators (sum = sum + x), Flags (found = 0 or 1),
-and Sentinel Values (a special marker like -1 signaling end of input).
-- **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
-
+- **Structured Program Theorem (Böhm–Jacopini Principle):** Any solvable algorithm—no matter how large—can be built using just three basic control structures:
+  1. **Sequence Logic:** Steps run strictly one after another from top to bottom without skipping or repeating (e.g., read input $\to$ calculate $\to$ print).
+  2. **Selection (Decision / Branching) Logic:** Evaluates a condition to choose between alternative paths (e.g., `if`, `if-else`, `switch`).
+  3. **Iteration (Repetition / Looping) Logic:** Repeats a block of statements while a condition stays True (e.g., `for`, `while`, `do-while`).
+- **Core Logic Variables:** Most algorithms track state using **Counters** (`count = count + 1`), **Accumulators** (`sum = sum + x`), **Flags** (`found = 0` or `1`), and **Sentinel Values** (a special stop marker like `-1`).
 
 #### 1.8 Stepwise Refinement
 
-- **Definition:** Stepwise refinement (introduced by Niklaus Wirth) is a top-down problem-solving
-strategy in which a complex problem is initially written as a small set of high-level abstract tasks,
-and each task is repeatedly broken down (refined) into smaller, more concrete sub-steps until
-every step can be directly translated into a C statement.
-- **Key Benefits:** Reduces cognitive overload, isolates defects to specific sub-modules, encourages
-modular functions, and makes large programs easier to verify.
+- **Definition:** Stepwise refinement (introduced by Niklaus Wirth) is a top-down strategy where you start with a high-level goal and repeatedly break each task into smaller, concrete sub-steps until every step maps directly to C code.
+- **Key Benefits:** Cuts mental overload, isolates bugs to small sub-tasks, encourages modular functions, and simplifies verification.
 
 > 📝 **Worked Example — Stepwise Refinement for Computing Class Average Marks:**
+> - **Level 0 (Goal):** Compute and print the average marks of $N$ students.
+> - **Level 1 (Major Phases):** (1) Initialize totals $\to$ (2) Input all $N$ marks and accumulate `sum` $\to$ (3) Compute average and display result.
+> - **Level 2 (Concrete Refinement):**
+>   1. **Refine (1):** Read `N`; set `sum = 0`; set `i = 1`.
+>   2. **Refine (2):** While `i <= N`, read `m`, add `sum = sum + m`, increment `i = i + 1`.
+>   3. **Refine (3):** If `N > 0`, compute `avg = (float)sum / N` (explicitly casting `sum` to `float` decimal to avoid integer truncation) and print `avg`; else print `"Invalid N"`.
 
-- **Level 0 (Goal):** Compute and print the average marks of N students.
-- **Level 1 (Major Phases):** (1) Initialize totals → (2) Input all N marks and accumulate sum → (3)
-Compute average and display result.
-- **Level 2 (Concrete Refinement):** 
-- **Refine (1):** Read N; set sum = 0; set i = 1.
-- **Refine (2):** While i <= N, read mark, add sum = sum + mark, increment i = i + 1.
-- **Refine (3):** If N > 0, compute `avg` (average) = `(float)sum / N` (explicitly type-casting `sum` to a floating-point `float` decimal) and print `avg`; else print
-"Invalid N".
-(A) Top-Down Stepwise Refinement (Class Average)
-- **L0:** Compute Class Average
-- **L1:** Initialize L1: Sum Marks L1: Output Avg
-Read N
-sum = 0
-i = 1
-while i<=N:
-Read m (each student's mark)
-sum+=m; i++
-if N > 0:
-avg = sum/N
-Print avg
-(B) Three Structured Logic Constructs
-Step 1
-Step 2
-Step 3
+```mermaid
+flowchart TD
+    L0["Level 0: Compute Class Average"]
+    L1A["L1: Initialize"]
+    L1B["L1: Sum Marks"]
+    L1C["L1: Output Avg"]
 
-1. **Sequence**
+    L2A["Read N, sum = 0, i = 1"]
+    L2B["While i <= N: read m, sum += m, i++"]
+    L2C["If N > 0: avg = sum / N, Print avg"]
 
-C? (Condition check)
-T (True) F (False)
+    L0 --> L1A
+    L0 --> L1B
+    L0 --> L1C
 
-2. **Selection**
+    L1A --> L2A
+    L1B --> L2B
+    L1C --> L2C
 
-C?
-Body
+    style L0 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style L1A fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style L1B fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style L1C fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style L2A fill:#fef3c7,stroke:#d97706,color:#78350f
+    style L2B fill:#fef3c7,stroke:#d97706,color:#78350f
+    style L2C fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
-3. **Iteration**
+```mermaid
+flowchart LR
+    subgraph Seq["1. Sequence"]
+        S1["Step 1"] --> S2["Step 2"] --> S3["Step 3"]
+    end
 
+    subgraph Sel["2. Selection"]
+        C1{"Cond ?"} -->|True| B1["Then Body"]
+        C1 -->|False| B2["Else Body"]
+    end
 
-> 🖼️ **Figure 3: (A) Stepwise refinement decomposing a problem from abstract Goal (L0) to executable steps (L2); (B)**
+    subgraph Iter["3. Iteration"]
+        C2{"Cond ?"} -->|True| LB["Loop Body"]
+        LB --> C2
+        C2 -->|False| EX["Exit Loop"]
+    end
 
-The three universal structured logic constructs.
+    style S1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style S2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style S3 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C1 fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style B1 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style B2 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style C2 fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style LB fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style EX fill:#f3e8ff,stroke:#9333ea,color:#581c87
+```
 
 #### 1.9 Debugging and Testing Strategies
 
-- **Testing vs. Debugging:** 
-- **Testing:** The process of executing a program with carefully chosen inputs to verify
-correctness and reveal the presence of defects (bugs).
-- **Debugging:** The systematic process of locating, diagnosing, and fixing the root cause of a
-bug once testing exposes a failure.
-- **Unit-I:** Programming Fundamentals & Problem Solving • Computational & Problem Solving in C
+- **Testing:** Running a program with carefully chosen inputs to check correctness and uncover bugs (defects).
+- **Debugging:** The systematic process of finding, diagnosing, and fixing the root cause of a bug once testing reveals a failure.
 
 ---
 
@@ -223,7 +201,7 @@ bug once testing exposes a failure.
 ```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int n1 = 45, n2 = 82, n3 = 63;
     int largest;
 
@@ -235,10 +213,8 @@ int main() {
         largest = n3;
     }
 
-    printf("Numbers: %d, %d, %d
-", n1, n2, n3);
-    printf("The largest number is: %d
-", largest);
+    printf("Numbers: %d, %d, %d\n", n1, n2, n3);
+    printf("The largest number is: %d\n", largest);
     return 0;
 }
 ```
@@ -249,20 +225,15 @@ Numbers: 45, 82, 63
 The largest number is: 82
 ```
 
-**Walkthrough & Execution Notes:**
-Demonstrates two-level relational evaluation and compound logical AND (&&) gating.
+- **Walkthrough & Execution Notes:** Uses two-level relational comparisons combined with compound logical AND (`&&`) conditions.
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
-> 
-- **Every flowchart must have exactly ONE Start terminal and at least ONE Stop/End terminal.**
-- **Decision diamonds have exactly 1 incoming flow line and at least 2 outgoing branch lines.**
+> - **Terminal Rule:** Every flowchart needs exactly ONE Start oval and at least ONE Stop oval.
+> - **Diamond Rule:** Decision diamonds always have 1 incoming arrow and 2 or 3 labeled outgoing branches.
 
-> ⚠️ **MISTAKES TO AVOID:**
-> 
-- **Omitting arrowheads on connecting lines.**
-- **Confusing assignment (=) with equality comparison (==) in condition checks.**
-
-
+> âš ï¸ **MISTAKES TO AVOID:**
+> - **Missing Arrowheads:** Unmarked lines without directional arrowheads cause exam mark deductions.
+> - **Assignment vs. Equality:** Never confuse `=` (assignment) with `==` (comparison) inside `if` conditions.
 
 ---
 
@@ -305,8 +276,8 @@ Convert the standard prime-checking pseudocode (looping from `2` to $\sqrt{N}$) 
 
 **Step-by-Step Solution:**
 1. If $N \le 1$, it is not prime.
-2. Use a flag `isPrime = 1`. Loop `i` from `2` while `i * i <= N`.
-3. If `N % i == 0`, set `isPrime = 0` and `break`.
+2. Loop `i` from `2` while `i * i <= N`.
+3. If `N % i == 0`, return `0` (not prime).
 4. For `29`: $\sqrt{29} \approx 5.38$; none of `2, 3, 4, 5` divide `29`, so `29` is Prime.
 5. For `35`: `35 % 5 == 0`, so `35` is Not Prime.
 

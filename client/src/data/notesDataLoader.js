@@ -35,7 +35,7 @@ const SUBJECT_REGISTRY = {
   },
   'sub-webtech': {
     canonicalId: 'sub-webtech',
-    slug: 'webtech',
+    slug: 'webTech',
     aliases: ['sub-webtech', 'sub-web', 'bcse-012'],
     detailsKey: 'webTechSubjectDetails',
     unitsKey: 'webTechUnitsData',

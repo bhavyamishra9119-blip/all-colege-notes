@@ -1,253 +1,154 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-<div class="visual-enrichment-card">
-  <div class="visual-card-header">🗺️ UNIT-IV STUDY FLOWCHART: ADVANCED DATA HANDLING &amp; DYNAMIC MEMORY MANAGEMENT</div>
-  <div class="visual-diagram-container">
-    <svg width="100%" viewBox="0 0 840 405" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <marker id="flow-arrow-c-u4-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
-        </marker>
-      </defs>
-      <rect x="4" y="4" width="832" height="397" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+## Unit-IV: Advanced Data Handling & Dynamic Memory Management
 
-      <!-- Root Node -->
-      <rect x="150" y="18" width="540" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-      <text x="420" y="43" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">UNIT-IV: Advanced Data Handling &amp; Dynamic Memory Management</text>
+```mermaid
+flowchart TD
+    Root["UNIT-IV: Pointers, Structures, Files & Dynamic Memory"]
 
-      <!-- Root to 4 Columns -->
-      <path d="M 420 58 L 420 74 L 118.5 74 L 118.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <path d="M 420 74 L 319.5 74 L 319.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <path d="M 420 74 L 520.5 74 L 520.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <path d="M 420 74 L 721.5 74 L 721.5 88" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
+    M1["1. Pointers in C"]
+    M2["2. Structures & Unions"]
+    M3["3. File Handling"]
+    M4["4. Dynamic Memory Allocation"]
 
-      <!-- Column 1: Pointers -->
-      <rect x="26" y="92" width="185" height="34" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-      <text x="118.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Pointers</text>
+    S1A["1.1 Basics, & and * Operators, Scaling"]
+    S1B["1.2 8 Pointer Types & Matrix"]
+    S1C["1.3 Arrays, Ptr-to-Arr vs Arr-of-Ptr"]
+    S1D["1.4 Functions Returning Pointers"]
 
-      <line x1="118.5" y1="126" x2="118.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="26" y="146" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="118.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Basics &amp; Arithmetic</text>
-      <text x="118.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">&amp; Address, * Deref, Scaling</text>
+    S2A["2.1 Struct Blueprint & Padding"]
+    S2B["2.2 Struct vs Union Memory"]
+    S2C["2.3 Dot vs Arrow & Nesting"]
+    S2D["2.4 Array of Structs & Functions"]
 
-      <line x1="118.5" y1="190" x2="118.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="26" y="210" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="118.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">8 Pointer Types</text>
-      <text x="118.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Null, Void, Wild, Dangling</text>
+    S3A["3.1 Streams & FILE Pointer"]
+    S3B["3.2 Text vs Binary Files"]
+    S3C["3.3 Modes: r, w, a, r+, w+, a+"]
+    S3D["3.4 fopen, fprintf, fscanf, fclose"]
 
-      <line x1="118.5" y1="254" x2="118.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="26" y="274" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="118.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Arrays &amp; Pointers</text>
-      <text x="118.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Ptr-to-Arr vs Arr-of-Ptr</text>
+    S4A["4.1 Static Stack vs Heap DMA"]
+    S4B["4.2 malloc and calloc"]
+    S4C["4.3 Safe realloc Resizing"]
+    S4D["4.4 free and Leak Prevention"]
 
-      <line x1="118.5" y1="318" x2="118.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="26" y="338" width="185" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="118.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Func Returning Ptr</text>
-      <text x="118.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Safe Heap/Static Returns</text>
+    Root --> M1
+    Root --> M2
+    Root --> M3
+    Root --> M4
 
-      <!-- Progression: Col 1 -> Col 2 -->
-      <path d="M 211 360 L 219 360 L 219 109 L 224 109" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#flow-arrow-c-u4-s1)"/>
+    M1 --> S1A
+    S1A --> S1B
+    S1B --> S1C
+    S1C --> S1D
 
-      <!-- Column 2: Structures -->
-      <rect x="227" y="92" width="185" height="34" rx="7" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
-      <text x="319.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">2. Structures</text>
+    M2 --> S2A
+    S2A --> S2B
+    S2B --> S2C
+    S2C --> S2D
 
-      <line x1="319.5" y1="126" x2="319.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="227" y="146" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="319.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Struct &amp; Members</text>
-      <text x="319.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">struct Tag, . &amp; -&gt; Access</text>
+    M3 --> S3A
+    S3A --> S3B
+    S3B --> S3C
+    S3C --> S3D
 
-      <line x1="319.5" y1="190" x2="319.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="227" y="210" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="319.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Struct vs Union</text>
-      <text x="319.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Separate vs Shared RAM</text>
+    M4 --> S4A
+    S4A --> S4B
+    S4B --> S4C
+    S4C --> S4D
 
-      <line x1="319.5" y1="254" x2="319.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="227" y="274" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="319.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Nested &amp; Array</text>
-      <text x="319.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Array of Structs &amp; Nesting</text>
+    style Root fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style M1 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style M2 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style M3 fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style M4 fill:#f3e8ff,stroke:#9333ea,color:#581c87
 
-      <line x1="319.5" y1="318" x2="319.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="227" y="338" width="185" height="44" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="319.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">Functions &amp; Pointers</text>
-      <text x="319.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Pass by Value vs Address</text>
+    style S1A fill:#ecfdf5,stroke:#22c55e,color:#14532d
+    style S1B fill:#ecfdf5,stroke:#22c55e,color:#14532d
+    style S1C fill:#ecfdf5,stroke:#22c55e,color:#14532d
+    style S1D fill:#ecfdf5,stroke:#22c55e,color:#14532d
 
-      <!-- Progression: Col 2 -> Col 3 -->
-      <path d="M 412 360 L 420 360 L 420 109 L 425 109" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#flow-arrow-c-u4-s1)"/>
+    style S2A fill:#fffbeb,stroke:#f59e0b,color:#78350f
+    style S2B fill:#fffbeb,stroke:#f59e0b,color:#78350f
+    style S2C fill:#fffbeb,stroke:#f59e0b,color:#78350f
+    style S2D fill:#fffbeb,stroke:#f59e0b,color:#78350f
 
-      <!-- Column 3: File Handling -->
-      <rect x="428" y="92" width="185" height="34" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-      <text x="520.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">3. File Handling</text>
+    style S3A fill:#fff7ed,stroke:#f97316,color:#7c2d12
+    style S3B fill:#fff7ed,stroke:#f97316,color:#7c2d12
+    style S3C fill:#fff7ed,stroke:#f97316,color:#7c2d12
+    style S3D fill:#fff7ed,stroke:#f97316,color:#7c2d12
 
-      <line x1="520.5" y1="126" x2="520.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="428" y="146" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="520.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Streams &amp; FILE *</text>
-      <text x="520.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">stdin, stdout, File Pointer</text>
+    style S4A fill:#faf5ff,stroke:#a855f7,color:#581c87
+    style S4B fill:#faf5ff,stroke:#a855f7,color:#581c87
+    style S4C fill:#faf5ff,stroke:#a855f7,color:#581c87
+    style S4D fill:#faf5ff,stroke:#a855f7,color:#581c87
+```
 
-      <line x1="520.5" y1="190" x2="520.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="428" y="210" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="520.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Text vs Binary Files</text>
-      <text x="520.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">ASCII vs Raw Byte Storage</text>
-
-      <line x1="520.5" y1="254" x2="520.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="428" y="274" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="520.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">fopen() &amp; Modes</text>
-      <text x="520.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">r, w, a, r+, rb, wb Modes</text>
-
-      <line x1="520.5" y1="318" x2="520.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="428" y="338" width="185" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="520.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">File I/O &amp; fclose()</text>
-      <text x="520.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">fprintf, fscanf &amp; Cleanup</text>
-
-      <!-- Progression: Col 3 -> Col 4 -->
-      <path d="M 613 360 L 621 360 L 621 109 L 626 109" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#flow-arrow-c-u4-s1)"/>
-
-      <!-- Column 4: Dynamic Memory -->
-      <rect x="629" y="92" width="185" height="34" rx="7" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
-      <text x="721.5" y="113" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">4. Dynamic Memory</text>
-
-      <line x1="721.5" y1="126" x2="721.5" y2="142" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="629" y="146" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
-      <text x="721.5" y="165" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">Static vs Heap DMA</text>
-      <text x="721.5" y="181" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Runtime Heap Allocation</text>
-
-      <line x1="721.5" y1="190" x2="721.5" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="629" y="210" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
-      <text x="721.5" y="229" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">malloc() Allocation</text>
-      <text x="721.5" y="245" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Uninit. Single Byte Block</text>
-
-      <line x1="721.5" y1="254" x2="721.5" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="629" y="274" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
-      <text x="721.5" y="293" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">calloc() Zero-Init</text>
-      <text x="721.5" y="309" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Zeroed Element Array</text>
-
-      <line x1="721.5" y1="318" x2="721.5" y2="334" stroke="#475569" stroke-width="1.8" marker-end="url(#flow-arrow-c-u4-s1)"/>
-      <rect x="629" y="338" width="185" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
-      <text x="721.5" y="357" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">realloc() &amp; free()</text>
-      <text x="721.5" y="373" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a" text-anchor="middle">Resize Block, Prevent Leaks</text>
-    </svg>
-  </div>
-</div>
+---
 
 ### 1. Pointers in C
 
-
 #### 1.1 Basics of Pointers & Memory Addressing
 
-- **RAM Byte-Addressable Model:** Main memory (RAM — Random Access Memory) is a linear sequence of bytes, each with a
-unique hexadecimal memory address. Declaring int x = 25; reserves sizeof(int)
-contiguous bytes and binds x to its base address.
-- **Definition of a Pointer:** A pointer is a derived variable storing the memory address of another
-variable (or function) rather than an ordinary data value.
-- **Declaration Syntax:** data_type *pointer_name; — the base data_type tells the compiler how
-many bytes to read/write during dereferencing and pointer arithmetic.
-- **Core Pointer Operators:** Address-of (&) returns a variable's base address (p = &x;);
-Dereference (*) accesses/modifies the value at that address (*p = 50;).
-Computational & Problem Solving in C • Unit-IV Study Notes
+- **RAM Byte-Addressable Model:** Main memory (**RAM** — Random Access Memory) is a linear sequence of bytes, each with a unique hexadecimal address. Declaring `int x = 25;` reserves `sizeof(int)` contiguous bytes and binds `x` to its base address.
+- **Definition of a Pointer:** Think of a pointer like a house address written on a sticky note—instead of storing the actual value (`25`), it stores the memory address where another variable (or function) lives.
+- **Declaration Syntax:** `data_type *pointer_name;` — the base `data_type` tells the compiler how many bytes to read or write during dereferencing and pointer arithmetic.
+- **Core Pointer Operators:**
+  - **Address-of (`&`):** Returns a variable's starting memory address (e.g., `p = &x;`).
+  - **Dereference / Indirection (`*`):** Accesses or modifies the value stored at that address (e.g., `*p = 50;` changes `x` to `50`).
+- **Pointer Size & Arithmetic Rules:** Every standard pointer occupies $2\text{ B}$ (16-bit), $4\text{ B}$ (32-bit), or $8\text{ B}$ (64-bit) regardless of base type.
+  - **Valid Operations** (for pointer `ptr`, integer offset `n`, and two pointers `ptr1`, `ptr2` in the same array): `ptr ± n`, `ptr++` / `ptr--`, and `ptr2 - ptr1`.
+  - **Illegal Operations:** Adding, multiplying, or dividing two pointers (`ptr1 + ptr2`, `ptr1 * ptr2`) is invalid in C.
+- **Pointer Arithmetic Scaling Equations (Exam-Critical):**
+  1. **Address Increment / Decrement:**
+     $$\text{New Address}(ptr \pm n) = \text{Base Address} \pm \left(n \times \text{sizeof}(\text{base\_type})\right)$$
+  2. **Pointer Difference (same array):**
+     $$ptr_2 - ptr_1 = \frac{\text{Address}(ptr_2) - \text{Address}(ptr_1)}{\text{sizeof}(\text{base\_type})}$$
 
-- **Pointer Size & Arithmetic Rules:** Every standard pointer occupies 2 B (bytes, 16-bit), 4 B (32-bit), or 8
-B (64-bit) regardless of base type. Valid operations (for pointer `ptr`, integer offset `n`, and two pointers `ptr1, ptr2` in the same array): `ptr ± n`, `ptr++/ptr--`, and `ptr2 - ptr1` Adding/multiplying/dividing pointers is illegal.
-Pointer Arithmetic Scaling Equations (Exam-Critical):
+```mermaid
+flowchart LR
+    P["Pointer Variable: int *p = &x | Stored Value: 0x1004 | Own Address: 0x2000"]
+    X["Normal Variable: int x | Value: 25 | Address: 0x1004 to 0x1007 (4 Bytes)"]
+    N["Next Slot: p + 1 | Address: 0x1008 (+4 Bytes)"]
 
-1. **Address Increment/Decrement:** New Address (ptr ± n) = Base Address ± ( n × sizeof(base_type) )
+    P -->|Dereference *p reads 25| X
+    X ---|Scaling + sizeof int| N
 
-2. **Pointer Difference (same array):** (ptr2 − ptr1) = ( Address(ptr2) − Address(ptr1) ) ÷ sizeof(base_type)
-Normal Variable (int x)
-25
-- **Address (&x):** 0x1004
-Occupies 4 bytes (0x1004–1007)
-Pointer Variable (int *p = &x)
-0x1004
-- **Address (&p):** 0x2000
-*p fetches 25 | p+1 = 0x1008
-points to (*p == 25)
-p == &x == 0x1004 | *p == x == 25 | *(&x) == 25
-- **Figure 1.2:** Memory Cell Model of a C Pointer Variable, Indirection (*p), and Address Scaling.
-- **WORKED EXAMPLE 1.1 (NUMERICAL):** POINTER ARITHMETIC TRACE
-- **Given:** On a 32-bit system (sizeof(int)=4, sizeof(double)=8, sizeof(char)=1), pointers
-int *pi, double *pd, and char *pc all hold base address 1000. Compute pi + 3, pd + 2,
-and pc - 4.
-- **1. pi + 3:** 1000 + (3 × 4) = 1000 + 12 = 1012.
-- **2. pd + 2:** 1000 + (2 × 8) = 1000 + 16 = 1016.
-- **3. pc - 4:** 1000 − (4 × 1) = 1000 − 4 = 996.
+    style P fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    style X fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style N fill:#ecfdf5,stroke:#16a34a,color:#14532d
+```
+
+> 🖼️ **Figure 1.2:** Memory Cell Model of a C Pointer Variable (`p == &x == 0x1004`), Indirection (`*p == x == 25`), and Address Scaling (`p + 1 == 0x1008`).
+
+- **Worked Example 1.1 (Numerical) — Pointer Arithmetic Trace:**
+  - **Given:** On a 32-bit system ($\text{sizeof}(\text{int}) = 4$, $\text{sizeof}(\text{double}) = 8$, $\text{sizeof}(\text{char}) = 1$), pointers `int *pi`, `double *pd`, and `char *pc` all hold base address `1000`. Compute `pi + 3`, `pd + 2`, and `pc - 4`.
+  1. **`pi + 3`:** $1000 + (3 \times 4) = 1000 + 12 = 1012$.
+  2. **`pd + 2`:** $1000 + (2 \times 8) = 1000 + 16 = 1016$.
+  3. **`pc - 4`:** $1000 - (4 \times 1) = 1000 - 4 = 996$.
 
 #### 1.2 Types of Pointers in C (All 8 Syllabus Categories)
 
-
-- **1. Null Pointer:** Explicitly assigned NULL ((void *)0 in <stdio.h>/<stddef.h>), signifying it points
-
-to no valid memory address. Used for safe initialization and error checking. Dereferencing triggers
-a Segmentation Fault.
-
-- **2. Void (Generic) Pointer:** Declared as void *ptr;. Holds the address of any data type (int,
-
-- **float, struct). Rule:** Cannot be dereferenced directly—must be typecast first (e.g., *(int
-*)ptr). Returned by malloc() and calloc().
-
-- **3. Wild Pointer:** An uninitialized local pointer (e.g., int *p;) holding a random garbage address.
-
-Writing via *p corrupts memory. Fix: initialize to NULL or a valid address immediately.
-
-- **4. Dangling Pointer:** Points to memory that has already been freed (free()) or whose local stack
-
-- **variable went out of scope. Fix:** set ptr = NULL; immediately after free(ptr).
-Computational & Problem Solving in C • Unit-IV Study Notes
-
-
-- **5. Function Pointer:** Stores the starting address of a function's executable code: int (*fp)(int,
-
-int) = &add;; invoked via (*fp)(10, 20) or fp(10, 20). Used for callbacks and jump tables.
-
-#### 1.2 Types of Pointers in C (Continued: Legacy 16-bit Segmented Pointers)
-
-
-6. **Near Pointer (16-bit 8086 DOS [Disk Operating System] Model):** A 2-byte (16-bit) pointer storing only an offset address within the active 64 KB (Kilobytes) segment (in `0x` hexadecimal notation: `0x0000` to `0xFFFF`). Fast execution, but cannot access memory
-beyond 64 KB.
-
-7. **Far Pointer (16-bit 8086 DOS Model):** A 4-byte (32-bit) pointer storing both a 16-bit Segment and 16-bit Offset (Segment:Offset), accessing the entire 1 MB (Megabytes, $2^{20}$ bytes) RAM. Limitation: Not normalized—two different Segment:Offset pairs can point to the same physical byte, making
-comparisons unreliable, and offset arithmetic wraps around at 64 KB.
-
-8. **Huge Pointer (16-bit 8086 DOS Model):** Also a 4-byte (32-bit) Segment:Offset pointer covering 1 MB RAM, but automatically normalized after every arithmetic step so offset always stays in
-0x0000–0x000F. Guarantees a unique address per physical byte, safe comparisons (==, <), and
-arrays larger than 64 KB.
+1. **Null Pointer:** Explicitly assigned `NULL` (`(void *)0` in `<stdio.h>` / `<stddef.h>`), meaning it points to no valid memory address. Used for safe initialization and error checks; dereferencing `NULL` triggers a Segmentation Fault.
+2. **Void (Generic) Pointer:** Declared as `void *ptr;`, it can hold the address of any data type (`int`, `float`, `struct`). **Rule:** It cannot be dereferenced directly—always typecast first (e.g., `*(int *)ptr`). Returned by `malloc()` and `calloc()`.
+3. **Wild Pointer:** An uninitialized local pointer (e.g., `int *p;`) holding a random garbage address. Writing via `*p` corrupts memory; fix by initializing to `NULL` or a valid address immediately.
+4. **Dangling Pointer:** Points to memory that has already been freed (`free()`) or whose local stack variable went out of scope. **Fix:** Set `ptr = NULL;` immediately after `free(ptr)`.
+5. **Function Pointer:** Stores the starting address of a function's executable code: `int (*fp)(int, int) = &add;`, invoked via `(*fp)(10, 20)` or `fp(10, 20)`. Used for callbacks and jump tables.
+6. **Near Pointer (16-bit 8086 DOS [Disk Operating System] Model):** A 2-byte (16-bit) pointer storing only an offset within the active $64\text{ KB}$ segment (`0x0000` to `0xFFFF`). Fast execution, but cannot access memory beyond $64\text{ KB}$.
+7. **Far Pointer (16-bit 8086 DOS Model):** A 4-byte (32-bit) pointer storing both a 16-bit Segment and 16-bit Offset (`Segment:Offset`), accessing the entire $1\text{ MB}$ ($2^{20}$ bytes) RAM. **Limitation:** Not normalized—two different `Segment:Offset` pairs can refer to the same physical byte, making comparisons unreliable, and offset math wraps around at $64\text{ KB}$.
+8. **Huge Pointer (16-bit 8086 DOS Model):** Also a 4-byte `Segment:Offset` pointer covering $1\text{ MB}$ RAM, but automatically normalized after every arithmetic step so the offset always stays in `0x0000–0x000F`. Guarantees a unique address per physical byte, safe comparisons (`==`, `<`), and arrays larger than $64\text{ KB}$.
 
 > 📊 **Table 1.1: Master Classification Matrix of All Eight Pointer Types in C**
 
-Pointer Type Declaration Example Memory Size /
-Range Key Characteristic / Rule
-Null Pointer int *p = NULL; Arch-dependent
-(4/8 B)
-Points to address 0; safe sentinel; never
-dereference
-Void Pointer void *vp = &x; Arch-dependent
-(4/8 B)
-Generic address holder; requires typecast *
-(int*)vp
-Wild Pointer int *p; (uninit) Arch-dependent Holds garbage address; causes undefined
-behavior/crash
-Dangling
-Pointer
-free(p); (old addr) Arch-dependent Points to freed/out-of-scope RAM; fix via p =
-NULL;
-Function
-Pointer
-int (*fp)(int,
-int);
-Code pointer size Stores function entry address; enables
-dynamic calls
-Near Pointer int near *p; 2 Bytes (64 KB
-max)
-16-bit offset only inside current data segment
-(16-bit DOS)
-Far Pointer int far *p; 4 Bytes (1 MB
-max)
-- **Segment:** Offset; NOT normalized; wraps at 64
-KB offset
-Huge Pointer int huge *p; 4 Bytes (1 MB
-max)
-- **Segment:** Offset; normalized (offset 0–15);
-crosses 64 KB
-Computational & Problem Solving in C • Unit-IV Study Notes
+| Pointer Type | Declaration Example | Memory Size / Range | Key Characteristic & Rule |
+| :--- | :--- | :--- | :--- |
+| **Null Pointer** | `int *p = NULL;` | Arch-dependent (4 / 8 B) | Points to address `0`; safe sentinel; never dereference |
+| **Void Pointer** | `void *vp = &x;` | Arch-dependent (4 / 8 B) | Generic address holder; requires cast `*(int *)vp` |
+| **Wild Pointer** | `int *p;` (uninitialized) | Arch-dependent (4 / 8 B) | Holds garbage address; causes undefined behavior/crash |
+| **Dangling Pointer** | `free(p);` (old addr) | Arch-dependent (4 / 8 B) | Points to freed/out-of-scope RAM; fix via `p = NULL;` |
+| **Function Pointer** | `int (*fp)(int, int);` | Code pointer size | Stores function entry address; enables dynamic calls |
+| **Near Pointer** | `int near *p;` | 2 Bytes ($64\text{ KB}$ max) | 16-bit offset only inside current data segment (16-bit DOS) |
+| **Far Pointer** | `int far *p;` | 4 Bytes ($1\text{ MB}$ max) | `Segment:Offset`; not normalized; wraps at $64\text{ KB}$ offset |
+| **Huge Pointer** | `int huge *p;` | 4 Bytes ($1\text{ MB}$ max) | `Segment:Offset`; normalized (offset `0–15`); crosses $64\text{ KB}$ |
 
 ---
 
@@ -286,7 +187,7 @@ After *ptr = 99 -> num = 99
 - **Pointer size is platform-dependent: 4 bytes (32-bit), 8 bytes (64-bit).**
 - **NULL pointer points to memory address 0 (safe sentinel value).**
 
-> ⚠️ **MISTAKES TO AVOID:**
+> âš ï¸ **MISTAKES TO AVOID:**
 > 
 - **Dereferencing uninitialized wild pointers (causes segmentation fault).**
 - **Confusing pointer declaration (int *p) with dereferencing (*p = 10).**
@@ -398,7 +299,7 @@ Write a C program with `int arr[] = {10, 20, 30, 40, 50};`, `int *p1 = &arr[1];`
       <polygon points="490,118 486,125 494,125" fill="#9333ea"/>
     </svg>
   </step>
-  <step label="p2 - p1" summary="int* subtraction divides byte offset by sizeof(int): (0x1010 − 0x1004) / 4 = 12 / 4 = 3 elements">
+  <step label="p2 - p1" summary="int* subtraction divides byte offset by sizeof(int): (0x1010 âˆ’ 0x1004) / 4 = 12 / 4 = 3 elements">
     <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
       <rect width="580" height="200" rx="10" fill="#f8fafc"/>
       <text x="290" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#15803d">3. Typed Pointer Difference: p2 - p1 = 3 Elements</text>
@@ -415,14 +316,14 @@ Write a C program with `int arr[] = {10, 20, 30, 40, 50};`, `int *p1 = &arr[1];`
       <path d="M 290 44 Q 340 28 390 44" fill="none" stroke="#16a34a" stroke-width="2"/>
       <path d="M 390 44 Q 440 28 490 44" fill="none" stroke="#16a34a" stroke-width="2"/>
       <rect x="85" y="114" width="410" height="68" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-      <text x="290" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#14532d">p2 − p1 = (Address(p2) − Address(p1)) / sizeof(int)</text>
-      <text x="290" y="160" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#15803d">= (0x1010 − 0x1004) / 4 = 12 / 4 = 3 elements</text>
+      <text x="290" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#14532d">p2 âˆ’ p1 = (Address(p2) âˆ’ Address(p1)) / sizeof(int)</text>
+      <text x="290" y="160" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#15803d">= (0x1010 âˆ’ 0x1004) / 4 = 12 / 4 = 3 elements</text>
     </svg>
   </step>
-  <step label="(char*) Byte Diff" summary="Casting to char* sets divisor sizeof(char) = 1 → (char*)p2 − (char*)p1 = 12 raw bytes">
+  <step label="(char*) Byte Diff" summary="Casting to char* sets divisor sizeof(char) = 1 â†’ (char*)p2 âˆ’ (char*)p1 = 12 raw bytes">
     <svg viewBox="0 0 580 200" width="100%" xmlns="http://www.w3.org/2000/svg">
       <rect width="580" height="200" rx="10" fill="#f8fafc"/>
-      <text x="290" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#581c87">4. Byte-Level Cast: (char *)p2 − (char *)p1 = 12 Bytes</text>
+      <text x="290" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#581c87">4. Byte-Level Cast: (char *)p2 âˆ’ (char *)p1 = 12 Bytes</text>
       <rect x="65" y="54" width="450" height="44" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.8"/>
       <line x1="102" y1="54" x2="102" y2="98" stroke="#c084fc" stroke-width="1.2"/>
       <line x1="140" y1="54" x2="140" y2="98" stroke="#c084fc" stroke-width="1.2"/>
@@ -441,7 +342,7 @@ Write a C program with `int arr[] = {10, 20, 30, 40, 50};`, `int *p1 = &arr[1];`
       <text x="65" y="114" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#6b21a8">0x1004</text>
       <text x="515" y="114" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#6b21a8">0x1010</text>
       <rect x="85" y="128" width="410" height="56" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
-      <text x="290" y="150" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#581c87">(char *)p2 − (char *)p1 = 12 / sizeof(char)</text>
+      <text x="290" y="150" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#581c87">(char *)p2 âˆ’ (char *)p1 = 12 / sizeof(char)</text>
       <text x="290" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#6b21a8">= 12 / 1 = 12 bytes exact distance</text>
     </svg>
   </step>

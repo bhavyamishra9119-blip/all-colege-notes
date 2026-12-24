@@ -122,8 +122,8 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
-    apkVersion: '2.2.43',
-    apkDownloadUrl: 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk',
+    apkVersion: '2.2.44',
+    apkDownloadUrl: 'https://github.com/bhavyamishra9119-blip/all-colege-notes/releases/latest/download/campus-notes.apk',
     storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
     adminAuthConfigured: isAdminConfigured(),
     security: {

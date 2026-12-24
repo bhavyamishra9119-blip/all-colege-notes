@@ -1,161 +1,145 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-- **WORKED EXAMPLE 1.2 (NUMERICAL):** 8086 FAR VS. HUGE POINTER PHYSICAL ADDRESS
-NORMALIZATION
-
-> 💡 **Formula: 20-bit Physical Address = (Segment × $16_{\text{dec}}$ [decimal 16]) + Offset = (Segment × 0x10 [hex 16]) +**
-
-Offset
-
-1. **Far Pointer A = 0x1234:0x0025:** Physical Address = 0x12340 + 0x0025 = 0x12365.
-
-2. **Far Pointer B = 0x1236:0x0005:** Physical Address = 0x12360 + 0x0005 = 0x12365. (Same byte in RAM, yet Far comparison A == B evaluates to False because raw 32-bit pairs differ!)
-
-3. **Normalized Huge Form of 0x12365:** Top 4 hex digits = Segment (0x1236), last hex digit = Offset (0x0005) ⇒  Both normalize uniquely to 0x1236:0x0005, so Huge comparison A == B
-evaluates to True.
+- **Worked Example 1.2 (Numerical) — 8086 Far vs. Huge Pointer Physical Address Normalization:**
+  > 💡 **Formula:** $\text{20-bit Physical Address} = (\text{Segment} \times 16_{\text{dec}}) + \text{Offset} = (\text{Segment} \times \text{0x10}) + \text{Offset}$
+  1. **Far Pointer A (`0x1234:0x0025`):** $\text{Physical Address} = \text{0x12340} + \text{0x0025} = \text{0x12365}$.
+  2. **Far Pointer B (`0x1236:0x0005`):** $\text{Physical Address} = \text{0x12360} + \text{0x0005} = \text{0x12365}$. (Same byte in RAM, yet Far comparison `A == B` evaluates to `False` because raw 32-bit pairs differ!)
+  3. **Normalized Huge Form of `0x12365`:** Top 4 hex digits = Segment (`0x1236`), last hex digit = Offset (`0x0005`) $\Rightarrow$ Both normalize uniquely to `0x1236:0x0005`, so Huge comparison `A == B` evaluates to `True`.
 
 #### 1.3 Pointer and Array Relationship
 
-- **Array Decay Principle:** In C expressions, an array name automatically decays to a constant
-pointer pointing to its first element (`arr ≡ &arr[0]`, where `≡` means "is equivalent to").
-- **Equivalent Indexing Identities:** Given int a[5] and int *p = a;, element i can be accessed
-- **identically via:** a[i] ≡ *(a + i) ≡ *(p + i) ≡ p[i] ≡ i[a].
-- **Key Differences:** An array name is a non-modifiable constant (a++ is a compile error), whereas
-a pointer variable is modifiable (p++ is valid). Also, sizeof(a) returns total array bytes (e.g., 20
-B), while sizeof(p) returns pointer size (4/8 B).
+- **Array Decay Principle:** In C expressions, an array name automatically decays to a constant pointer pointing to its first element (`arr ≡ &arr[0]`, where `≡` means "is equivalent to").
+- **Equivalent Indexing Identities:** Given `int a[5];` and `int *p = a;`, element `i` can be accessed identically via:
+  - `a[i] ≡ *(a + i) ≡ *(p + i) ≡ p[i] ≡ i[a]`
+- **Key Differences:**
+  - An array name is a non-modifiable constant (`a++` is a compile error), whereas a pointer variable is modifiable (`p++` is valid).
+  - `sizeof(a)` returns total array bytes (e.g., $20\text{ B}$), whereas `sizeof(p)` returns only the pointer size ($4$ or $8\text{ B}$).
 
 #### 1.4 Pointer to Array vs. Array of Pointers (High-Frequency Exam Topic)
 
-- **Operator Precedence Rule:** Subscript [] has higher precedence than dereference *;
-parentheses decide the declaration's meaning.
-- **Pointer to an Array — int (*p)[3];:** p is a single pointer pointing to an entire 1D (one-dimensional) array of 3
-integers. p + 1 jumps by the entire array size (3 × 4 = 12 bytes). Ideal for 2D (two-dimensional) matrix traversal
-via *(*(p + i) + j).
-- **Array of Pointers — int *p[3];:** p is an array holding 3 independent integer pointers (p[0],
-p[1], p[2]). Ideal for storing variable-length strings (char *names[3] = {"CSE", "ECE",
-"AI"};, e.g., Computer Science & Engineering, Electronics & Communication Engineering, Artificial Intelligence).
+- **Operator Precedence Rule:** Subscript `[]` has higher precedence than dereference `*`; parentheses decide the declaration's meaning.
+- **Pointer to an Array (`int (*p)[3];`):** `p` is a single pointer pointing to an entire 1D array of 3 integers. `p + 1` jumps by the entire array size ($3 \times 4 = 12\text{ bytes}$). Ideal for 2D matrix traversal via `*(*(p + i) + j)`.
+- **Array of Pointers (`int *p[3];`):** `p` is an array holding 3 independent integer pointers (`p[0]`, `p[1]`, `p[2]`). Ideal for storing variable-length strings (e.g., `char *names[3] = {"CSE", "ECE", "AI"};`).
 
-- **1. Pointer to Array:** int (*p)[3]
+```mermaid
+flowchart LR
+    subgraph PTA["1. Pointer to Array: int (*p)[3]"]
+        P1["p (1 ptr, 4/8 B) | p+1 jumps +12 B"] --> BLK["12-Byte Contiguous Block: 10 | 20 | 30"]
+    end
 
-p (1 ptr) 10 20 30
-Single 12-byte Array Block
-p + 1 jumps by 12 bytes (3 × 4)
-sizeof(p) = 4/8 bytes (1 pointer)
+    subgraph AOP["2. Array of Pointers: int *p[3]"]
+        A0["p[0]"] --> V0["a = 10 at 0x100"]
+        A1["p[1]"] --> V1["b = 20 at 0x408"]
+        A2["p[2]"] --> V2["c = 30 at 0x920"]
+    end
 
-- **2. Array of Pointers:** int *p[3]
+    style PTA fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style AOP fill:#ecfdf5,stroke:#16a34a,color:#14532d
+    style P1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style BLK fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
+    style A0 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style A1 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style A2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
-p[0]
-p[1]
-p[2]
-a = 10 (0x100)
-b = 20 (0x408)
-c = 30 (0x920)
-sizeof(p) = 3 × sizeof(int*) (3 pointers)
-- **Figure 1.3:** Structural Memory Contrast Between a Pointer to an Array and an Array of Pointers.
-Computational & Problem Solving in C • Unit-IV Study Notes
-
+> 🖼️ **Figure 1.3:** Structural Memory Contrast Between a Pointer to an Array (`int (*p)[3]`) and an Array of Pointers (`int *p[3]`).
 
 > 📊 **Table 1.2: Exam Comparison — Pointer to Array vs. Array of Pointers**
 
-Feature Pointer to Array (int (*p)[N], for array size N) Array of Pointers (int *p[N])
-Core Entity A single pointer pointing to an entire array of N
-elements
-An array containing N separate pointer
-elements
-Parentheses Mandatory around *p to override [] precedence Not required ([] binds tighter than *)
-sizeof(p) Size of 1 pointer (4 B on 32-bit, 8 B on 64-bit) N × sizeof(int *)
-p + 1
-Jump
-Skips N × sizeof(int) bytes (entire row) Skips sizeof(int *) bytes (next
-pointer slot)
-Typical Use 2D matrix row traversal Array of strings / jagged arrays
+| Feature | Pointer to Array (`int (*p)[N]`) | Array of Pointers (`int *p[N]`) |
+| :--- | :--- | :--- |
+| **Core Entity** | A single pointer pointing to an entire array of $N$ elements | An array containing $N$ separate pointer elements |
+| **Parentheses** | Mandatory around `*p` to override `[]` precedence | Not required (`[]` binds tighter than `*`) |
+| **`sizeof(p)`** | Size of 1 pointer ($4\text{ B}$ on 32-bit, $8\text{ B}$ on 64-bit) | $N \times \text{sizeof}(\text{int *})$ |
+| **`p + 1` Jump** | Skips $N \times \text{sizeof}(\text{int})$ bytes (entire row) | Skips $\text{sizeof}(\text{int *})$ bytes (next pointer slot) |
+| **Typical Use** | 2D matrix row traversal | Array of strings / jagged arrays |
 
 #### 1.5 Functions Returning a Pointer
 
-- **Definition & Syntax:** A C function can return a memory address using data_type
-*function_name(parameter_list) { ... return ptr; }.
-Critical Safety Warning (Stack Frame Rule): NEVER return the address of a local non-static
-variable (int x = 10; return &x;). When the function exits, its stack frame is destroyed,
-producing a Dangling Pointer.
-Three Safe Patterns for Returning a Pointer:
+- **Definition & Syntax:** A C function can return a memory address using `data_type *function_name(parameter_list) { ... return ptr; }`.
+- **Critical Safety Warning (Stack Frame Rule):** NEVER return the address of a local non-static variable (`int x = 10; return &x;`). When the function exits, its stack frame is destroyed, producing a **Dangling Pointer**.
+- **Three Safe Patterns for Returning a Pointer:**
+  1. Return a pointer to a `static` local variable (persists in Data Segment for program lifetime).
+  2. Return a pointer to dynamically allocated Heap memory (via `malloc` / `calloc`).
+  3. Return a pointer derived from an array or pointer passed as an argument by the caller.
 
-1. Return a pointer to a static local variable (persists in Data Segment for program lifetime).
+- **Worked Example 1.3 — Safe Function Returning a Pointer to Maximum Array Element:**
 
-2. Return a pointer to dynamically allocated Heap memory (via malloc / calloc).
-
-3. Return a pointer derived from an array/pointer passed as an argument by the caller.
-
-- **WORKED EXAMPLE 1.3:** SAFE FUNCTION RETURNING A POINTER TO MAXIMUM ARRAY
-ELEMENT
+```c
 #include <stdio.h>
-int *findMax(int *arr, int n) {          /* Returns int pointer safely
-(caller's array) */
-int *maxPtr = &arr[0];
-for (int i = 1; i < n; i++) {
-if (arr[i] > *maxPtr) maxPtr = &arr[i];
-}
-return maxPtr;
-}
-int main() {
-int a[4] = {12, 45, 9, 31};
-int *p = findMax(a, 4);
-printf("Max Value = %d at Address = %p\n", *p, (void *)p); /* Output: 45
-*/
-return 0;
-}
-Computational & Problem Solving in C • Unit-IV Study Notes
 
+int *findMax(int *arr, int n) {          /* Returns int pointer safely (caller's array) */
+    int *maxPtr = &arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > *maxPtr) maxPtr = &arr[i];
+    }
+    return maxPtr;
+}
+
+int main() {
+    int a[4] = {12, 45, 9, 31};
+    int *p = findMax(a, 4);
+    printf("Max Value = %d at Address = %p\n", *p, (void *)p); /* Output: 45 */
+    return 0;
+}
+```
 
 ### 2. Structures in C
 
-
 #### 2.1 Basics of Structure & Structure Members
 
-- **Definition:** A structure (struct) is a user-defined heterogeneous composite data type that
-groups logically related variables of different data types (called members or fields) under one
-name (unlike homogeneous arrays).
-- **Memory Allocation Rule:** Defining a struct template creates a blueprint and allocates zero
-bytes. Memory is reserved only when a structure variable is declared.
-- **Syntax & Structure Padding:** Each member receives a distinct slot in declaration order;
-compilers may insert unused padding bytes for CPU (Central Processing Unit) word alignment, so $\text{sizeof}(\text{struct}) \ge \sum \text{sizeof}(\text{members})$ (where $\sum$ denotes summation over all members).
-struct Student {              /* Blueprint (tag = Student); trailing semicolon
-mandatory! */
-int roll;                 /* Structure member 1 (4 bytes) */
-char grade;               /* Structure member 2 (1 byte)  */
-float cgpa;               /* Structure member 3 (4 bytes, Cumulative Grade Point Average) */
+- **Definition:** A structure (`struct`) is a user-defined heterogeneous composite data type that groups logically related variables of different data types (called members or fields) under one name (unlike homogeneous arrays).
+- **Memory Allocation Rule:** Defining a `struct` template creates a blueprint and allocates zero bytes. Memory is reserved only when a structure variable is declared.
+- **Syntax & Structure Padding:** Each member receives a distinct slot in declaration order; compilers may insert unused padding bytes for CPU (Central Processing Unit) word alignment, so $\text{sizeof}(\text{struct}) \ge \sum \text{sizeof}(\text{members})$.
+
+```c
+struct Student {              /* Blueprint (tag = Student); trailing semicolon mandatory! */
+    int roll;                 /* Structure member 1 (4 bytes) */
+    char grade;               /* Structure member 2 (1 byte)  */
+    float cgpa;               /* Structure member 3 (4 bytes, Cumulative Grade Point Average) */
 };
-struct Student s1 = {101, 'A', 8.95};   /* Variable declaration + initialization
-*/
+struct Student s1 = {101, 'A', 8.95};   /* Variable declaration + initialization */
+```
 
 #### 2.2 Structure vs. Union
 
-- **Core Architectural Difference:** In a struct, every member receives its own separate memory
-block so all members store values simultaneously. In a union, all members share the exact same
-starting memory address—the compiler allocates only enough space for the largest single
-member, so only one member is valid at any instant.
-- **Overwriting Behavior:** Assigning a value to a second union member overwrites the bit pattern of
-the previous member. Ideal for memory-constrained embedded systems or variant records.
-struct Record (Separate Memory Blocks)
-int id
-4 Bytes
-ch pad 3B double sal
-8 Bytes
-0x100 0x104 0x108 0x110
-Total Size = 16 Bytes (with alignment)
-All 3 members active simultaneously
-union Record (Shared Overlapping Block)
-- **double sal (Bytes 0–7:** 8 Bytes)
-int id (Bytes 0–3)
-ch (Byte 0 only)
-All start at 0x100!
-Total Size = max(4, 1, 8) = 8 Bytes
-Only 1 member valid at a time
-- **Figure 2.1:** Memory Allocation Geometry of struct Record (Sum + Padding) vs. union Record
-(Shared Largest Member).
+- **Core Architectural Difference:** In a `struct`, every member receives its own separate memory block so all members store values simultaneously. In a `union`, all members share the exact same starting memory address—the compiler allocates only enough space for the largest single member, so only one member is valid at any instant.
+- **Overwriting Behavior:** Assigning a value to a second `union` member overwrites the bit pattern of the previous member. Ideal for memory-constrained embedded systems or variant records.
+
+```mermaid
+flowchart LR
+    subgraph ST["struct Record: 16 Bytes Total (Separate Slots, All Active)"]
+        S1["int id (4B) at 0x100"] --- S2["char ch (1B) + 3B Pad at 0x104"] --- S3["double sal (8B) at 0x108"]
+    end
+
+    subgraph UN["union Record: 8 Bytes Total (Shared Base 0x100, 1 Active)"]
+        U1["double sal: Bytes 0-7 (8B)"]
+        U2["int id: Bytes 0-3 (4B)"]
+        U3["char ch: Byte 0 (1B)"]
+    end
+
+    style ST fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style UN fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    style S1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style S2 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style S3 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style U1 fill:#faf5ff,stroke:#9333ea,color:#581c87
+    style U2 fill:#faf5ff,stroke:#9333ea,color:#581c87
+    style U3 fill:#faf5ff,stroke:#9333ea,color:#581c87
+```
+
+> 🖼️ **Figure 2.1:** Memory Allocation Geometry of `struct Record` (Sum + Padding) vs. `union Record` (Shared Largest Member).
 
 > 📊 **Table 2.1: Comprehensive Comparison Matrix — Structure vs. Union**
 
-Computational & Problem Solving in C • Unit-IV Study Notes
+| Parameter | Structure (`struct`) | Union (`union`) |
+| :--- | :--- | :--- |
+| **Keyword** | `struct` | `union` |
+| **Memory Size** | Sum of all members' sizes (+ alignment padding) | Size of the largest single member only |
+| **Storage Model** | Every member occupies a unique memory location | All members share the same base memory address |
+| **Member Access** | All members can hold values and be read simultaneously | Only the most recently assigned member is valid |
+| **Initialization** | Multiple members can be initialized in `{ ... }` | Only the first member can be initialized directly |
+| **Side Effect** | Modifying one member never affects other members | Modifying one member overwrites all other members |
 
 ---
 

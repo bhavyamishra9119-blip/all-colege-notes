@@ -1,3 +1,67 @@
+### Unit III Overview: Wave Nature of Particles & Schrödinger Equation
+
+```mermaid
+flowchart LR
+  U3["Unit III: Quantum Mechanics"]
+  T1["1. Matter Waves & Uncertainty"]
+  T2["2. Wave Function & Operators"]
+  T3["3. Schrodinger Equations"]
+  T4["4. Quantum Systems & Wells"]
+
+  U3 --> T1
+  U3 --> T2
+  U3 --> T3
+  U3 --> T4
+
+  S1a["de Broglie Wavelength"]
+  S1b["Phase vs Group Velocity"]
+  S1c["Heisenberg Uncertainty"]
+  T1 --> S1a
+  T1 --> S1b
+  T1 --> S1c
+
+  S2a["Born Probability Density"]
+  S2b["Well-Behaved Conditions"]
+  S2c["Operators & Expectation"]
+  T2 --> S2a
+  T2 --> S2b
+  T2 --> S2c
+
+  S3a["Time-Dependent TDSE"]
+  S3b["Separation of Variables"]
+  S3c["Time-Independent TISE"]
+  T3 --> S3a
+  T3 --> S3b
+  T3 --> S3c
+
+  S4a["1D Infinite Box Energies"]
+  S4b["Quantum Barrier Tunneling"]
+  S4c["1D Harmonic Oscillator"]
+  T4 --> S4a
+  T4 --> S4b
+  T4 --> S4c
+
+  style U3 fill:#0f172a,stroke:#475569,color:#f8fafc,stroke-width:2.5px
+  style T1 fill:#1d4ed8,stroke:#60a5fa,color:#ffffff,stroke-width:2px
+  style T2 fill:#047857,stroke:#34d399,color:#ffffff,stroke-width:2px
+  style T3 fill:#7c3aed,stroke:#a78bfa,color:#ffffff,stroke-width:2px
+  style T4 fill:#b45309,stroke:#fbbf24,color:#ffffff,stroke-width:2px
+  style S1a fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S1b fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S1c fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px
+  style S2a fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S2b fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S2c fill:#d1fae5,stroke:#059669,color:#0f172a,stroke-width:1.5px
+  style S3a fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S3b fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S3c fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px
+  style S4a fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+  style S4b fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+  style S4c fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px
+```
+
+---
+
 ### 1. de Broglie Hypothesis & Matter Waves
 
 Louis de Broglie postulated that moving matter possesses an associated dual wave character with de Broglie wavelength $\lambda$:

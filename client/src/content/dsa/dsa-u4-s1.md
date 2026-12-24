@@ -1,12 +1,71 @@
+### Unit-4 Topic Overview
+
+```mermaid
+flowchart LR
+  U4["Unit 4: Trees, Binary Search Trees and Graphs"]
+  M1["1. Binary Tree Properties and Theorems"]
+  M2["2. Binary Search Tree Operations and Traversals"]
+  M3["3. Graph Representations and Traversals"]
+
+  S1A["Max Nodes at Level i and Height h"]
+  S1B["Minimum Height Formula"]
+  S1C["Strictly Binary Relation L = I + 1"]
+  S1D["Full, Complete and Perfect Trees"]
+
+  S2A["BST Ordering Invariant"]
+  S2B["Inorder, Preorder, Postorder"]
+  S2C["BST Deletion: 0, 1, 2 Children"]
+
+  S3A["Adjacency Matrix vs Adjacency List"]
+  S3B["Breadth-First Search BFS Queue"]
+  S3C["Depth-First Search DFS Stack"]
+
+  U4 --> M1
+  U4 --> M2
+  U4 --> M3
+
+  M1 --> S1A
+  M1 --> S1B
+  M1 --> S1C
+  M1 --> S1D
+
+  M2 --> S2A
+  M2 --> S2B
+  M2 --> S2C
+
+  M3 --> S3A
+  M3 --> S3B
+  M3 --> S3C
+
+  style U4 fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#ffffff
+  style M1 fill:#4338ca,stroke:#818cf8,stroke-width:2px,color:#ffffff
+  style M2 fill:#0f766e,stroke:#2dd4bf,stroke-width:2px,color:#ffffff
+  style M3 fill:#7e22ce,stroke:#c084fc,stroke-width:2px,color:#ffffff
+  style S1A fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1B fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1C fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1D fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S2A fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2B fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2C fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S3A fill:#faf5ff,stroke:#a855f7,stroke-width:1.5px,color:#3b0764
+  style S3B fill:#faf5ff,stroke:#a855f7,stroke-width:1.5px,color:#3b0764
+  style S3C fill:#faf5ff,stroke:#a855f7,stroke-width:1.5px,color:#3b0764
+```
+
+---
+
 ### 1. Core Mathematical Theorems on Binary Trees
-1. **Maximum nodes at level i** (root at level 0):
-   N_max(i) (maximum nodes at level i) = 2ⁱ
-2. **Maximum nodes in a binary tree of height h** (where h is the longest root-to-leaf path in edges, and Σ denotes summation):
-   N_max = Σ_{i=0}^h 2ⁱ = 2^(h+1) - 1
-3. **Minimum height of a binary tree with n nodes** (where ⌈x⌉ is the ceiling function rounding up to the nearest integer):
-   h_min = ⌈log₂(n + 1)⌉ - 1
-4. **Strictly Binary Tree Relation:** In any non-empty strictly binary tree, the number of leaf nodes L is always one more than the number of internal nodes with two children I:
-   L = I + 1
+A **Binary Tree** is a hierarchical tree structure in which every node has at most two children (**left** and **right**), starting from a top **root** node; nodes with zero children are **leaf nodes**, and nodes with at least one child are **internal nodes**.
+
+1. **Maximum nodes at level $i$** (root at level $0$):
+   $$N_{\max}(i) = 2^i$$
+2. **Maximum nodes in a binary tree of height $h$** (where $h$ is the longest root-to-leaf path in edges):
+   $$N_{\max} = \sum_{i=0}^{h} 2^i = 2^{h+1} - 1$$
+3. **Minimum height of a binary tree with $n$ nodes** (where $\lceil x \rceil$ is the ceiling function rounding up to the nearest integer):
+   $$h_{\min} = \lceil \log_2(n + 1) \rceil - 1$$
+4. **Strictly Binary Tree Relation:** In any non-empty strictly binary tree, the number of leaf nodes $L$ is always one more than the number of internal nodes with two children $I$:
+   $$L = I + 1$$
 
 ### 2. Binary Tree Taxonomy
 - **Full (Proper) Binary Tree:** Every node has either 0 or 2 children.

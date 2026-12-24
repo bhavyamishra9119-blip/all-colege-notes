@@ -1,3 +1,49 @@
+### Unit-1 Topic Overview
+
+```mermaid
+flowchart LR
+  U1["Unit 1: Introduction to Programming and Python"]
+  M1["1. Language Hierarchy and CPython Architecture"]
+  M2["2. Variable References, Tokens and Operators"]
+
+  S1A["Programs and Algorithms"]
+  S1B["Language Generations 1GL to 4GL"]
+  S1C["CPython Compiler, AST and Bytecode"]
+  S1D["Python Virtual Machine Execution"]
+
+  S2A["Symbolic References vs C Boxes"]
+  S2B["Integer Interning and Heap Aliasing"]
+  S2C["9-Tier Operator Precedence Matrix"]
+  S2D["No Increment/Decrement Operators"]
+
+  U1 --> M1
+  U1 --> M2
+
+  M1 --> S1A
+  M1 --> S1B
+  M1 --> S1C
+  M1 --> S1D
+
+  M2 --> S2A
+  M2 --> S2B
+  M2 --> S2C
+  M2 --> S2D
+
+  style U1 fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#ffffff
+  style M1 fill:#4338ca,stroke:#818cf8,stroke-width:2px,color:#ffffff
+  style M2 fill:#0f766e,stroke:#2dd4bf,stroke-width:2px,color:#ffffff
+  style S1A fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1B fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1C fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1D fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S2A fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2B fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2C fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2D fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+```
+
+---
+
 ### 1. Program, Algorithm & Language Classification
 
 A **program** is a sequence of deterministic instructions executed by a computer to solve a problem. An **algorithm** is the logical foundation of a program: a finite, unambiguous, step-by-step procedure accepting specified inputs and yielding a well-defined output in finite time.

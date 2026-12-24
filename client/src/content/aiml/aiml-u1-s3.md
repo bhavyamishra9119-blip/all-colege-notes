@@ -1,252 +1,127 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-
 ### 6. AI Applications Across Industries
-
 
 #### 6.1 AI in Healthcare
 
-Medical Imaging & Early Diagnostics: Computer Vision (CNNs) analyzes X-rays, CT (Computed Tomography) scans,
-MRIs, and retinal scans to detect tumors, fractures, tuberculosis, and diabetic retinopathy earlier
-and with greater consistency.
-- **Drug Discovery & Genomics:** Deep Learning models (such as protein-folding predictors) screen
-millions of molecular compounds in weeks instead of years, slashing R&D (Research and Development) costs.
-Predictive Analytics & Patient Monitoring: ML models analyze Electronic Health Records
-(EHR) and ICU (Intensive Care Unit) vitals to predict sepsis, cardiac arrest, or hospital readmission hours in advance.
-Robotic-Assisted Surgery & Virtual Triage: Precision surgical assistants stabilize micro-
-incisions, while NLP symptom-checkers route patients to appropriate specialists 24×7.
+- **Medical Imaging & Early Diagnostics:** Computer Vision (CV) models such as Convolutional Neural Networks (CNNs) scan X-rays, Computed Tomography (CT) scans, Magnetic Resonance Imaging (MRI), and retinal images to spot tumors, fractures, and diabetic retinopathy early and consistently.
+- **Drug Discovery & Genomics:** Deep Learning (DL) models (including protein-folding predictors) screen millions of molecular compounds in weeks instead of years, slashing Research and Development (R&D) costs.
+- **Predictive Analytics & Patient Monitoring:** Machine Learning (ML) models analyze Electronic Health Records (EHR) and Intensive Care Unit (ICU) vitals to warn doctors hours before sepsis, cardiac arrest, or readmission.
+- **Robotic-Assisted Surgery & Virtual Triage:** Robotic assistants stabilize delicate micro-incisions, while Natural Language Processing (NLP) symptom checkers route patients to the right specialist 24/7.
 
 #### 6.2 AI in Agriculture (Smart / Precision Farming)
 
-- **Crop Disease & Pest Detection:** Drones and smartphone cameras running Computer Vision
-inspect leaf imagery to identify blights, fungal infections, and locust infestations early, enabling
-targeted treatment.
-Precision Irrigation & Soil Health Monitoring: IoT (Internet of Things) moisture/NPK (Nitrogen, Phosphorus, Potassium) sensors paired with ML predict
-exact crop water and fertilizer needs—reducing water waste by up to 30–40%.
-Automated Weeding & Autonomous Tractors: Vision-guided sprayers apply herbicide strictly
-on weeds rather than healthy crops, cutting chemical runoff and labor shortages.
-- **Yield Forecasting & Price Advisory:** Satellite imagery and weather-based ML models forecast
-harvest volume and advise farmers on optimal sowing dates and market pricing.
+- **Crop Disease & Pest Detection:** Drones and smartphone cameras running CV inspect leaf photos to catch blights, fungal infections, and pest outbreaks early for targeted treatment.
+- **Precision Irrigation & Soil Monitoring:** Internet of Things (IoT) moisture and NPK (Nitrogen, Phosphorus, Potassium) soil sensors combined with ML predict exact water and fertilizer needs—cutting water waste by 30–40%.
+- **Automated Weeding & Smart Tractors:** Vision-guided sprayers apply herbicide strictly onto weeds instead of healthy crops, reducing chemical runoff and labor shortages.
+- **Yield Forecasting & Price Advisory:** Satellite imagery and weather-based ML models forecast harvest volume and advise farmers on optimal sowing windows and market pricing.
 
 #### 6.3 AI in Finance & Banking
 
-- **Real-Time Fraud Detection:** Anomaly-detection ML models evaluate every credit card or UPI (Unified Payments Interface)
-transaction in milliseconds (checking location, amount, merchant pattern) to block fraudulent
-charges instantly.
-- **Algorithmic & Quantitative Trading:** Automated trading engines analyze historical price time-
-series and live financial news sentiment (NLP) to execute trades at microsecond latency.
-- **Credit Scoring & Loan Underwriting:** Evaluates borrower repayment probability using multi-
-dimensional financial signals, making loan approvals faster and more accurate.
-Regulatory Compliance (RegTech — Regulatory Technology) & Robo-Advisors: Monitors Anti-Money Laundering (AML)
-patterns automatically and offers personalized low-cost investment portfolio management.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
-
+- **Real-Time Fraud Detection:** Anomaly-detection ML evaluates every credit card or Unified Payments Interface (UPI) transaction in milliseconds (checking location, amount, and merchant pattern) to block fraud instantly.
+- **Algorithmic & Quantitative Trading:** Trading engines combine historical price series and live financial news sentiment (NLP) to execute orders in microseconds.
+- **Credit Scoring & Loan Underwriting:** Assesses borrower repayment probability using multi-dimensional financial signals, making loan approvals faster and more accurate.
+- **Regulatory Compliance (RegTech) & Robo-Advisors:** RegTech (Regulatory Technology) models flag Anti-Money Laundering (AML) patterns automatically, while robo-advisors build personalized low-cost investment portfolios.
 
 #### 6.4 AI in Smart Cities
 
-- **Intelligent Traffic Management:** Computer Vision traffic cameras count real-time vehicle density
-at intersections and dynamically optimize signal timings, reducing congestion and emergency-
-vehicle delays.
-Smart Energy Grids & Street Lighting: Predictive ML balances renewable solar/wind supply
-against city electricity demand and dims/brightens LED streetlights automatically based on
-pedestrian movement.
-- **Public Safety & Disaster Response:** Automated anomaly detection alerts emergency
-responders to road accidents, fires, or crowd surges, while forecasting urban floods and Air Quality Index
-(AQI) spikes.
-- **Smart Waste & Water Management:** Fill-level sensors inside municipal bins optimize garbage-
-truck collection routes; acoustic/pressure AI detects underground municipal pipe leaks rapidly.
+- **Intelligent Traffic Management:** CV traffic cameras count live vehicle density at intersections and adapt green-light timings dynamically, reducing congestion and emergency delays.
+- **Smart Energy Grids & Street Lighting:** Predictive ML balances solar/wind power supply against city demand and dims or brightens LED (Light-Emitting Diode) streetlights based on pedestrian movement.
+- **Public Safety & Disaster Response:** Automated anomaly detection alerts responders to road crashes, fires, or crowd surges while forecasting urban floods and Air Quality Index (AQI) spikes.
+- **Smart Waste & Water Management:** Bin fill-level sensors optimize garbage-truck routes, and acoustic/pressure AI quickly pinpoints underground water pipe leaks.
 
-> 📊 **Table 6: Cross-Industry AI Applications Summary Matrix**
+**Table 6: Cross-Industry AI Applications Summary Matrix**
 
-Industry Signature AI Applications
-Primary AI Domains
-Used Key Measurable Benefit
-Healthcare Radiology diagnosis, drug
-discovery, ICU risk alerts
-Computer Vision, Deep
-Learning, NLP
-Earlier disease detection, lower
-mortality
-Agriculture Leaf disease detection, smart
-irrigation, yield prediction
-Computer Vision, ML, IoT
-Sensors
-Higher crop yield, reduced
-water/pesticide waste
-Finance Fraud blocking, credit scoring,
-algorithmic trading
-Machine Learning, NLP
-(Sentiment)
-Millisecond fraud prevention,
-lower default risk
-Smart
-Cities
-Adaptive traffic lights, smart grids,
-waste routing
-Computer Vision, ML,
-Optimization
-Lower commute times, energy
-& carbon savings
+| Industry | Signature AI Applications | Primary AI Domains Used | Key Measurable Benefit |
+| :--- | :--- | :--- | :--- |
+| **Healthcare** | Radiology diagnosis, drug discovery, ICU risk alerts | Computer Vision, Deep Learning, NLP | Earlier disease detection, lower mortality |
+| **Agriculture** | Leaf disease detection, smart irrigation, yield prediction | Computer Vision, ML, IoT Sensors | Higher crop yield, less water/pesticide waste |
+| **Finance** | Fraud blocking, credit scoring, algorithmic trading | Machine Learning, NLP (Sentiment) | Millisecond fraud prevention, lower default risk |
+| **Smart Cities** | Adaptive traffic lights, smart grids, waste routing | Computer Vision, ML, Optimization | Lower commute times, energy and carbon savings |
 
-- **7. Key AI Use Cases:** Virtual Assistants, Autonomous Systems &
-
-Chatbots
+### 7. Key AI Use Cases: Virtual Assistants, Autonomous Systems & Chatbots
 
 #### 7.1 Virtual Assistants
 
-- **Definition:** A Virtual Assistant (e.g., Apple Siri, Amazon Alexa, Google Assistant) is an AI-
-powered, voice- and text-enabled personal software agent capable of understanding natural
-commands, accessing device/cloud APIs, and executing multi-domain everyday tasks (setting
-alarms, controlling smart lights, sending messages, playing music, fetching weather).
-Six-Stage End-to-End Voice Working Pipeline:
+- **Definition:** A Virtual Assistant (e.g., Apple Siri, Amazon Alexa, Google Assistant) is a voice- and text-enabled personal AI agent that understands natural commands, calls device or cloud Application Programming Interfaces (APIs), and executes everyday tasks (alarms, smart lights, messages, weather).
 
-- **1. Wake-Word Detection:** Lightweight on-device neural network listens locally for trigger phrase
+**Six-Stage End-to-End Voice Working Pipeline:**
 
-("Hey Siri", "Alexa").
-
-2. **ASR (Automatic Speech Recognition):** Converts acoustic sound waves into raw text transcripts.
-
-3. **NLU (Intent & Entity Extraction):** Identifies what the user wants (Intent) and specific parameters (Entities).
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
-
-
-- **4. Dialog & Skill Execution:** Calls the relevant backend service/API (Calendar, Smart Home IoT,
-
-Weather API).
-
-- **5. NLG (Response Formulation):** Composes a concise natural-language confirmation sentence.
-
-
-6. **TTS (Text-to-Speech Synthesis):** Converts the text reply into human-like spoken audio.
-
+1. **Wake-Word Detection:** A lightweight on-device neural network listens locally for a trigger phrase (*"Hey Siri"*, *"Alexa"*).
+2. **ASR (Automatic Speech Recognition):** Converts spoken audio waves into raw text transcripts.
+3. **NLU (Natural Language Understanding):** Extracts what the user wants (**Intent**) and specific parameters (**Entities**).
+4. **Dialog & Skill Execution:** Calls the matching backend service or API (Calendar, Smart Home IoT, Weather API).
+5. **NLG (Natural Language Generation):** Composes a clear, natural-language confirmation sentence.
+6. **TTS (Text-to-Speech Synthesis):** Converts the text reply back into human-like spoken audio.
 
 #### 7.2 Autonomous Systems
 
-- **Definition:** An Autonomous System (e.g., Self-Driving Cars like Waymo/Tesla Autopilot,
-Autonomous Delivery Drones, Amazon Warehouse Kiva Robots, Mars Rovers) is an
-embodied cyber-physical AI system capable of perceiving complex real-world environments,
-making real-time safety-critical decisions, and executing physical motion without continuous
-human intervention.
-Four-Stage Autonomous Control Loop (Sense → Perceive → Plan → Act):
+- **Definition:** An Autonomous System (e.g., Waymo/Tesla self-driving cars, autonomous delivery drones, warehouse robots, Mars rovers) is an embodied cyber-physical AI that perceives complex environments, makes safety-critical decisions in real time, and executes physical motion without continuous human control.
 
-- **1. Sense (Sensor Fusion):** Combines complementary sensors—Cameras (colors/signs), LiDAR
+**Four-Stage Autonomous Control Loop (Sense $\rightarrow$ Perceive $\rightarrow$ Plan $\rightarrow$ Act):**
 
-(precise 3D laser depth map), Radar (speed in fog/rain), and GPS/IMU (localization).
+1. **Sense (Sensor Fusion):** Combines Cameras (colors and signs), LiDAR (Light Detection and Ranging — 3D laser depth maps), Radar (speed in fog/rain), and GPS/IMU (Global Positioning System / Inertial Measurement Unit).
+2. **Perceive (World Modeling):** Deep Learning CV detects lanes, traffic signals, and pedestrians while predicting nearby vehicle trajectories.
+3. **Plan (Decision & Path Planning):** Computes a collision-free, traffic-law-compliant path and speed profile in real time.
+4. **Act (Control Execution):** Sends smooth control signals to physical actuators (steering motor, throttle, hydraulic brakes).
 
-- **2. Perceive (World Modeling):** Deep Learning CV detects lanes, traffic lights, pedestrians, and
-
-predicts other vehicles' trajectories.
-
-3. **Plan (Decision & Path Planning):** Computes a collision-free, traffic-law-compliant trajectory and velocity profile in real time.
-
-- **4. Act (Control Execution):** Sends smooth continuous electrical signals to physical actuators
-
-(steering motor, throttle, hydraulic brakes).
-SAE (Society of Automotive Engineers) Six Levels of Driving Autonomy (Exam Bonus Fact): Level 0 (No Automation) → Level 1
-- **(Driver Assistance:** Cruise Control) → Level 2 (Partial: Steering + Acceleration, human monitors)
-- **→ Level 3 (Conditional:** car drives in defined zones, human takes over on alert) → Level 4 (High:
-full self-driving inside geofenced areas) → Level 5 (Full Autonomy: everywhere, no steering wheel
-required).
+- **SAE (Society of Automotive Engineers) Six Levels of Driving Autonomy:**
+  - **Level 0 (No Automation):** Human handles all steering, braking, and monitoring.
+  - **Level 1 (Driver Assistance):** Single automated aid like adaptive cruise control.
+  - **Level 2 (Partial Automation):** Car controls steering and acceleration, but human monitors constantly.
+  - **Level 3 (Conditional Automation):** Car drives in defined zones; human takes over when alerted.
+  - **Level 4 (High Automation):** Full self-driving inside approved geofenced areas.
+  - **Level 5 (Full Automation):** Drives anywhere in all conditions; no steering wheel needed.
 
 #### 7.3 Chatbots
 
-- **Definition:** A Chatbot is a conversational AI software program designed to simulate human-like
-text or voice dialogues with users over messaging apps, websites, or customer-support portals
-(e.g., banking support bots, e-commerce order trackers, ChatGPT).
-Three Generations / Types of Chatbots:
+- **Definition:** A Chatbot is conversational AI software that simulates human-like text or voice dialogue over websites, messaging apps, or support portals (e.g., bank help bots, order trackers, ChatGPT).
 
-1. **Rule-Based (Menu / Decision-Tree) Chatbots:** Rely on fixed keyword matching and predefined button flows. Fast and predictable for FAQs (Frequently Asked Questions), but break immediately if the user phrases a question unexpectedly.
+**Three Generations / Types of Chatbots:**
 
-2. **AI / NLP-Powered (Retrieval & Intent) Chatbots:** Use Machine Learning and NLP to classify user Intents and extract Entities, handling typos, synonyms, and multi-turn conversation context.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
+1. **Rule-Based (Menu / Decision-Tree) Chatbots:** Rely on fixed keyword matching and predefined button menus; fast for Frequently Asked Questions (FAQs) but break on unexpected phrasing.
+2. **AI / NLP-Powered (Retrieval & Intent) Chatbots:** Use ML and NLP to classify Intents and extract Entities, handling typos, synonyms, and multi-turn conversation state.
+3. **Generative AI (LLM-Powered) Chatbots:** Built on large Transformer models capable of open-ended reasoning, coding, summarization, and fluent dialogue across any topic.
 
+- **Worked Chatbot NLU Parsing Example:**
+  - **User Message:** *"Book a train ticket from Delhi to Jaipur tomorrow morning."*
+  - **Detected Intent:** `BOOK_TRAIN_TICKET`
+  - **Extracted Entities:** `{ origin: "Delhi", destination: "Jaipur", date: "Tomorrow", slot: "Morning" }`
+  - **Action Triggered:** Query Railway API $\rightarrow$ Return available trains to user.
 
-3. **Generative AI (LLM-Powered) Chatbots:** Built on large Transformer models capable of open- ended reasoning, code generation, summarization, and dynamic human-like dialogue across virtually any topic.
-- **Worked Chatbot NLU Parsing Example:** 
-- **User Message:** "Book a train ticket from Delhi to Jaipur tomorrow morning."
--> Detected Intent:   BOOK_TRAIN_TICKET
--> Extracted Entities: { origin: "Delhi", destination: "Jaipur", date:
-- **"Tomorrow", slot:** "Morning" }
--> Action Triggered:  Query Railway API -> Return available trains to user.
-(A) Virtual Assistant & AI Chatbot Pipeline (Voice Adds ASR + TTS; Text Chatbots Start at NLU):
+```mermaid
+flowchart LR
+    subgraph VA["A. Virtual Assistant & AI Chatbot Pipeline"]
+        V1["1. Wake / ASR (Speech to Text)"] --> V2["2. NLU (Intent & Entities)"] --> V3["3. Dialog & APIs (Context / DB)"] --> V4["4. NLG Reply"] --> V5["5. TTS / Chat UI"]
+    end
+    subgraph AS["B. Autonomous System Closed-Loop"]
+        A1["1. Sensor Fusion (LiDAR, Radar, Cam)"] --> A2["2. Perception (CV Objects & Lanes)"] --> A3["3. Path Planning (Safe Trajectory)"] --> A4["4. Control & Act (Steer, Brake)"]
+        A4 -->|Real-Time Environment Feedback| A1
+    end
 
-1. **Wake/ASR:** Speech → Text
+    style V1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style V5 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style A1 fill:#ecfdf5,stroke:#16a34a,color:#14532d
+    style A4 fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
-2. **NLU Engine:** Intent + Entities
+**Table 7: Comparison Matrix — Virtual Assistants vs. Chatbots vs. Autonomous Systems**
 
-3. **Dialog & APIs:** Context / Action / DB
-
-4. **NLG Reply:** Text Response
-
-5. **TTS / UI**
-
-Voice or Chat Out
-(B) Autonomous System Closed-Loop Architecture (Self-Driving Vehicle / Drone / Robot):
-
-1. **Sensor Fusion:** LiDAR, Radar, Cam
-
-2. **Perception (CV):** Objects, Lanes, Map
-
-3. **Path Planning:** Safe Trajectory / Rules
-
-4. **Control & Act**
-
-Steer, Brake, Throttle
-Continuous Real-Time Environmental Feedback Loop
-
-> 🖼️ **Figure 7: Working pipelines for (A) Voice Virtual Assistants & Chatbots and (B) Closed-Loop Autonomous**
-
-Systems.
-
-> 📊 **Table 7: Comparison Matrix — Virtual Assistants vs. Chatbots vs. Autonomous Systems**
-
-Feature Virtual Assistants Chatbots Autonomous Systems
-Primary
-Interface
-Voice-first (plus
-screen/IoT integration)
-Text-first inside websites /
-messaging apps
-Physical world via sensors &
-mechanical actuators
-Task Scope Broad personal & smart-
-device tasks
-Focused conversational Q&A
-/ customer support
-Real-time physical navigation &
-control
-Core AI
-Domains
-ASR, NLP/NLU, TTS,
-API orchestration
-NLP (Intent/Entity), Dialog
-Mgmt, LLMs
-Computer Vision, Sensor Fusion,
-RL (Reinforcement Learning), Planning
-Safety
-Criticality
-Low (convenience /
-productivity)
-Low-to-Moderate (accuracy /
-privacy)
-Extremely High (human life &
-physical safety)
-Examples Siri, Amazon Alexa,
-Google Assistant
-Bank support bots, IRCTC (Indian Railway Catering and Tourism Corporation)
-AskDISHA, ChatGPT
-Waymo Robo-taxi, Autonomous
-Drones, Warehouse Robots
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML
-
+| Feature | Virtual Assistants | Chatbots | Autonomous Systems |
+| :--- | :--- | :--- | :--- |
+| **Primary Interface** | Voice-first (plus screen/IoT control) | Text-first in websites or messaging apps | Physical world via sensors and mechanical actuators |
+| **Task Scope** | Broad personal and smart-device tasks | Focused conversational Q&A and support | Real-time physical navigation and motion control |
+| **Core AI Domains** | ASR, NLP/NLU, TTS, API orchestration | NLP (Intent/Entity), Dialog Mgmt, LLMs | CV, Sensor Fusion, RL (Reinforcement Learning), Planning |
+| **Safety Criticality** | Low (convenience and productivity) | Low-to-Moderate (accuracy and privacy) | Extremely High (human life and physical safety) |
+| **Examples** | Siri, Amazon Alexa, Google Assistant | Bank support bots, IRCTC (Indian Railway Catering and Tourism Corporation) AskDISHA, ChatGPT | Waymo Robo-taxi, Autonomous Drones, Warehouse Robots |
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
-> 
+>
 > - **Modern AI defines intelligence primarily as Acting Rationally (maximizing expected utility), rather than acting humanly.**
 > - **PEAS stands for Performance measure, Environment, Actuators, and Sensors.**
 
-> ⚠️ **MISTAKES TO AVOID:**
-> 
+> âš ï¸ **MISTAKES TO AVOID:**
+>
 > - **Believing that the Turing Test requires physical embodiment (it is strictly text-terminal based to prevent visual bias).**
 > - **Confusing Artificial General Intelligence (AGI) with Narrow/Weak AI.**
 
@@ -259,7 +134,7 @@ Drones, Warehouse Robots
 Match each real-world system to its primary **AI Domain(s)** and, where applicable, its **SAE Driving Autonomy Level (0–5)**:
 1. A smartphone voice assistant that sets an alarm when you say *"Hey Siri, set an alarm for 6 AM."*
 2. A highway car feature that controls steering and acceleration simultaneously, but requires the driver to keep hands ready and monitor the road at all times.
-3. A bank system that blocks a suspicious ₹85,000 card swipe in 12 milliseconds.
+3. A bank system that blocks a suspicious â‚¹85,000 card swipe in 12 milliseconds.
 
 **Step-by-Step Solution:**
 1. **Smartphone Voice Assistant:** Uses **Wake-Word Detection**, **ASR (Automatic Speech Recognition)**, **NLU (Intent/Entity Extraction)**, **NLG**, and **TTS** (all within **NLP & Speech AI**).
@@ -315,4 +190,3 @@ Identify the **Chatbot Generation** required if the user also says *"Make it 9 P
 🎯 **Verified Result:** (a) $16{,}800\text{ m}^3$ water saved over 4 months; (b) $7\text{ vehicle-hours}$ saved per peak hour.
 </div>
 </example>
-

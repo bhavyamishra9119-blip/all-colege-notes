@@ -1,463 +1,164 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-<div class="visual-enrichment-card">
-  <div class="visual-card-header">🗺️ INTELLIGENT AGENT ARCHITECTURE &amp; PEAS FEEDBACK FLOWCHART</div>
-  <div class="visual-diagram-container">
-    <svg width="100%" viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <marker id="flow-arrow-aiml-u1-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-        </marker>
-        <marker id="flow-arrow-aiml-u1-s2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-        </marker>
-        <marker id="flow-arrow-aiml-u1-s2-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
-        </marker>
-      </defs>
-      <rect x="0" y="0" width="760" height="286" rx="8" fill="#f8fafc"/>
+#### 3.2 Computer Vision (Continued): Final Stage & Core Tasks
 
-      <!-- Agent Core Dashed Boundary -->
-      <rect x="218" y="16" width="522" height="148" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <text x="479" y="34" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">AGENT CORE (SENSE → THINK → ACT)</text>
+5. **Decision / Action:** Triggers a real-world response based on visual understanding (e.g., unlocking a phone via Face ID or braking for a pedestrian).
 
-      <!-- Environment -->
-      <rect x="20" y="52" width="144" height="88" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-      <text x="92" y="75" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle">ENVIRONMENT</text>
-      <text x="92" y="94" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">External World State</text>
-      <text x="92" y="110" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">Tasks &amp; Constraints</text>
-      <text x="92" y="125" font-family="Inter, sans-serif" font-size="9" fill="#7c2d12" text-anchor="middle">Observable Signals</text>
-
-      <!-- Percept Arrow -->
-      <line x1="164" y1="96" x2="224" y2="96" stroke="#2563eb" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2)"/>
-      <text x="193" y="86" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Percept</text>
-
-      <!-- Sensors -->
-      <rect x="230" y="52" width="134" height="88" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-      <text x="297" y="75" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">SENSORS</text>
-      <text x="297" y="94" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Cameras &amp; Mics</text>
-      <text x="297" y="110" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Network &amp; Inputs</text>
-      <text x="297" y="125" font-family="Inter, sans-serif" font-size="9" fill="#1e3a8a" text-anchor="middle">Measure State</text>
-
-      <line x1="364" y1="96" x2="395" y2="96" stroke="#2563eb" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2)"/>
-
-      <!-- Agent Function -->
-      <rect x="401" y="46" width="166" height="100" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
-      <text x="484" y="68" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#581c87" text-anchor="middle">AGENT FUNCTION</text>
-      <text x="484" y="88" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">f(P*) : P* → A</text>
-      <text x="484" y="106" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">Maps Percept Sequence</text>
-      <text x="484" y="121" font-family="Inter, sans-serif" font-size="9" fill="#581c87" text-anchor="middle">to Optimal Action</text>
-
-      <line x1="567" y1="96" x2="598" y2="96" stroke="#2563eb" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2)"/>
-
-      <!-- Actuators -->
-      <rect x="604" y="52" width="124" height="88" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
-      <text x="666" y="75" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#14532d" text-anchor="middle">ACTUATORS</text>
-      <text x="666" y="94" font-family="Inter, sans-serif" font-size="9.5" fill="#0f172a" text-anchor="middle">Motors &amp; Arms</text>
-      <text x="666" y="110" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Screens &amp; APIs</text>
-      <text x="666" y="125" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">Exert Control</text>
-
-      <!-- Action Feedback Loop back to Environment -->
-      <path d="M 666 140 L 666 186 L 92 186 L 92 145" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#flow-arrow-aiml-u1-s2-green)"/>
-      <rect x="275" y="175" width="210" height="20" rx="4" fill="#ecfdf5" stroke="#16a34a" stroke-width="1"/>
-      <text x="380" y="189" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#14532d" text-anchor="middle">Action (Updates Environment)</text>
-
-      <!-- PEAS Feedback Arrow from Environment/Action Loop -->
-      <path d="M 484 214 L 484 151" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#flow-arrow-aiml-u1-s2-orange)"/>
-      <text x="546" y="207" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#7c2d12" text-anchor="middle">PEAS Utility Feedback</text>
-
-      <!-- PEAS Row -->
-      <rect x="20" y="216" width="170" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="105" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">P: Performance</text>
-      <text x="105" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Objective Utility Metric</text>
-
-      <rect x="203" y="216" width="170" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="288" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">E: Environment</text>
-      <text x="288" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Physical or Digital Space</text>
-
-      <rect x="386" y="216" width="170" height="54" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="471" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">A: Actuators</text>
-      <text x="471" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Output Control Devices</text>
-
-      <rect x="569" y="216" width="171" height="54" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
-      <text x="654.5" y="236" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#581c87" text-anchor="middle">S: Sensors</text>
-      <text x="654.5" y="254" font-family="Inter, sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">Input State Instruments</text>
-    </svg>
-  </div>
-</div>
-
-
-5. **Decision / Action:** Triggering downstream action (e.g., unlocking a smartphone via Face ID or braking for a pedestrian).
-- **Four Core Computer Vision Tasks:** 
-- **Image Classification:** Assigns a single label to an entire image (e.g., "Tumor Detected" vs.
-"Normal").
-- **Object Detection:** Locates multiple objects with rectangular bounding boxes and class labels
-(e.g., detecting cars, cyclists, and traffic lights simultaneously).
-- **Semantic Segmentation:** Classifies every individual pixel in the image to trace exact object
-boundaries.
-OCR (Optical Character Recognition): Extracts editable text from scanned documents or
-vehicle license plates.
+- **Four Core Computer Vision Tasks:**
+  - **Image Classification:** Assigns one label to an entire image (e.g., `"Tumor Detected"` vs. `"Normal"`).
+  - **Object Detection:** Finds multiple objects with rectangular bounding boxes and class labels (e.g., cars, cyclists, and traffic lights in one frame).
+  - **Semantic Segmentation:** Classifies every individual pixel to trace exact object outlines.
+  - **OCR (Optical Character Recognition):** Extracts editable text from scanned documents or vehicle license plates.
 
 #### 3.3 Expert Systems
 
-- **Definition:** An Expert System is a knowledge-based AI software program designed to emulate
-the decision-making ability of a specialized human domain expert (such as a doctor, geologist, or
-engineer) by reasoning over an explicit database of facts and IF–THEN production rules.
-Six Core Architectural Components of an Expert System:
+- **Definition:** An Expert System (ES) is knowledge-based software that mimics the decision-making of a human specialist (such as a doctor, geologist, or engineer) by reasoning over explicit facts and `IF–THEN` rules.
 
-- **1. Knowledge Base (KB):** The "brain" storing domain-specific facts and heuristic rules written in
+**Six Core Architectural Components:**
 
-IF <condition> THEN <action/conclusion> format.
+1. **Knowledge Base (KB):** The long-term memory storing domain facts and heuristic `IF <condition> THEN <action>` rules.
+2. **Inference Engine (IE):** The reasoning processor that matches user inputs against KB rules using logical chaining.
+3. **Working Memory (Fact Base):** Temporary session memory holding facts supplied during the current consultation.
+4. **User Interface (UI):** Accepts plain-language queries or symptoms and displays final recommendations.
+5. **Explanation Facility:** Answers *"Why did you ask this?"* and *"How did you reach this conclusion?"* by tracing fired rules—vital for medical and legal trust.
+6. **Knowledge Acquisition Module:** Software tool used by Knowledge Engineers to extract rules from human experts and update the KB.
 
-- **2. Inference Engine (IE):** The reasoning processor that matches user inputs against Knowledge
+- **Worked Medical Rule-Based Trace:**
+  - **Rule R1:** `IF (fever == HIGH) AND (cough == YES) THEN (suspect = RESPIRATORY_INFECTION)`
+  - **Rule R2:** `IF (suspect == RESPIRATORY_INFECTION) AND (chest_xray == FLUID) THEN (diagnosis = PNEUMONIA)`
+  - **Input Facts:** `fever = HIGH`, `cough = YES`, `chest_xray = FLUID`
+  - **Step 1:** Match inputs against R1 $\rightarrow$ R1 fires $\rightarrow$ adds `suspect = RESPIRATORY_INFECTION`.
+  - **Step 2:** Match updated facts against R2 $\rightarrow$ R2 fires $\rightarrow$ concludes `diagnosis = PNEUMONIA`.
+- **Classic Historical Examples:** **MYCIN** (bacterial blood infection diagnosis), **DENDRAL** (chemical molecular identification), and **PROSPECTOR** (mineral ore exploration).
 
-Base rules to derive new conclusions using logical chaining.
+**Table 3: Inference Mechanisms — Forward Chaining vs. Backward Chaining**
 
-- **3. Working Memory (Fact Base):** Temporary workspace holding facts supplied by the user
+| Parameter | Forward Chaining (Data-Driven) | Backward Chaining (Goal-Driven) |
+| :--- | :--- | :--- |
+| **Direction of Reasoning** | **Bottom-Up:** Known facts $\rightarrow$ fire rules $\rightarrow$ reach conclusions | **Top-Down:** Hypothesis/goal $\rightarrow$ work backward to verify facts |
+| **Trigger Question** | *"Given these facts, what can we conclude?"* | *"Is hypothesis X true? Which facts prove X?"* |
+| **Best Suited For** | Monitoring, planning, sensor alerts, scheduling | Medical diagnosis (MYCIN), troubleshooting, theorem proving |
 
-during the current consultation session.
+**Core Domain Pipelines Comparison (NLP, Computer Vision & Expert Systems):**
 
-- **4. User Interface (UI):** Accepts user queries/symptoms in plain language and displays final
+```mermaid
+flowchart LR
+    subgraph NLP["A. NLP Pipeline"]
+        N1["Raw Text"] --> N2["Lexical & Syntax"] --> N3["Semantic & Discourse"] --> N4["Intent / NLG"]
+    end
+    subgraph CV["B. Computer Vision Pipeline"]
+        C1["Camera / Image"] --> C2["Pre-Processing"] --> C3["Feature Extraction"] --> C4["Detect & Act"]
+    end
+    subgraph ES["C. Expert System Architecture"]
+        E1["User Query"] <--> E2["UI + Explanation"] <--> E3["Inference Engine"] <--> E4["Knowledge Base"]
+    end
 
-diagnoses or recommendations.
-
-- **5. Explanation Facility:** Justifies "Why did you ask this?" and "How did you reach this
-
-conclusion?" by tracing the exact rules fired (vital for medical/legal trust).
-
-6. **Knowledge Acquisition Module:** Tool used by Knowledge Engineers to extract expertise from human specialists and update the Knowledge Base.
-Worked Inference Example (Medical Rule-Based Trace):
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
-
-- **Rule R1:** IF (fever == HIGH) AND (cough == YES) THEN (suspect =
-RESPIRATORY_INFECTION)
-- **Rule R2:** IF (suspect == RESPIRATORY_INFECTION) AND (chest_xray == FLUID) THEN
-(diagnosis = PNEUMONIA)
-- **Input Facts:** fever = HIGH, cough = YES, chest_xray = FLUID
-- **Forward Chaining Trace:** 
-- **Step 1:** Match Input Facts against R1 -> Fires R1 -> Adds fact: suspect =
-RESPIRATORY_INFECTION
-- **Step 2:** Match updated facts against R2 -> Fires R2 -> Conclusion: diagnosis =
-PNEUMONIA
-- **Classic Historical Examples:** MYCIN (diagnosed bacterial blood infections and recommended
-antibiotics), DENDRAL (identified chemical molecular structures from mass spectrometry), and
-PROSPECTOR (mineral exploration).
-
-> 📊 **Table 3: Inference Mechanisms in Expert Systems — Forward Chaining vs. Backward Chaining**
-
-Parameter Forward Chaining (Data-Driven) Backward Chaining (Goal-Driven)
-Direction of
-Reasoning
-- **Bottom-Up:** Starts from known facts →
-fires matching rules → reaches
-conclusions.
-- **Top-Down:** Starts from a hypothesis/goal →
-works backward to verify required facts.
-Trigger
-Question
-"Given these current facts, what can we
-conclude?"
-"Is hypothesis X true? Which conditions prove
-X?"
-Best Suited For Monitoring, planning, sensor alerts,
-scheduling
-Medical diagnosis (MYCIN), troubleshooting,
-theorem proving
-(A) Natural Language Processing (NLP) Pipeline:
-Raw Text/Speech 1. Lexical 2. Syntactic 3. Semantic 4–5. Discourse Intent / NLG
-(B) Computer Vision (CV) Processing Pipeline:
-Camera / Image Pre-Processing Feature Extraction Detect / Classify Visual Action
-(C) Expert System Block Architecture:
-Non-Expert
-User Query
-User Interface
-+ Explanation
-Inference Engine
-Forward / Backward
-Knowledge Base
-IF–THEN Rules
-Human Expert
-& Knowledge Eng.
-
-
-
-<div class="visual-enrichment-card">
-  <div class="visual-card-header">📊 INTELLIGENT AGENT ARCHITECTURE & THE PEAS FRAMEWORK</div>
-  <div class="visual-diagram-container">
-    <svg width="100%" height="220" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <marker id="agentArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-        </marker>
-      </defs>
-      <!-- Agent Box -->
-      <rect x="220" y="30" width="320" height="110" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-      <text x="380" y="55" font-family="Inter, sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">INTELLIGENT AGENT</text>
-      <!-- Sensors & Actuators inside agent -->
-      <rect x="240" y="70" width="120" height="45" rx="4" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-      <text x="300" y="90" font-family="Inter, sans-serif" font-size="10.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Sensors</text>
-      <text x="300" y="104" font-family="Inter, sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">(Cameras, LiDAR, GPS)</text>
-
-      <rect x="400" y="70" width="120" height="45" rx="4" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-      <text x="460" y="90" font-family="Inter, sans-serif" font-size="10.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Actuators</text>
-      <text x="460" y="104" font-family="Inter, sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">(Steering, Motors, Screen)</text>
-
-      <!-- Environment Box -->
-      <rect x="120" y="170" width="520" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-      <text x="380" y="195" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">ENVIRONMENT (Physical World, Roads, Web, Users)</text>
-
-      <!-- Sensor arrow from Env to Sensors -->
-      <path d="M 180 170 L 180 92 L 235 92" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#agentArrow)"/>
-      <text x="170" y="130" font-family="Inter, sans-serif" font-size="10" font-weight="bold" fill="#2563eb" text-anchor="middle">Percepts</text>
-
-      <!-- Actuator arrow from Actuators to Env -->
-      <path d="M 525 92 L 580 92 L 580 170" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#agentArrow)"/>
-      <text x="590" y="130" font-family="Inter, sans-serif" font-size="10" font-weight="bold" fill="#166534" text-anchor="middle">Actions</text>
-    </svg>
-  </div>
-</div>
-
-| PEAS Element | Autonomous Self-Driving Taxi | Automated Medical Diagnosis System | E-Commerce Recommendation Bot |
-| :--- | :--- | :--- | :--- |
-| **P – Performance Measure** | Safety, passenger arrival speed, legal compliance, comfort | Correct diagnosis, minimal false negatives, patient recovery | Click-through rate, sales revenue, user retention |
-| **E – Environment** | City roadways, pedestrians, weather, traffic lights | Patient history, symptoms, lab tests, medical staff | Website browsing history, user cart, item catalog |
-| **A – Actuators** | Steering wheel, accelerator, brakes, headlights, turn signals | Screen display, prescription generation, test referral | Personalized carousel, email notifications, discounts |
-| **S – Sensors** | Cameras, Sonar, LiDAR, Radar, GPS (Global Positioning System), speedometer | Keyboard keyboard input, digital pathology images, vitals | User click stream, search query logs, purchase history |
-
-
-and (C) Expert Systems.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
-
+    style N1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style N4 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C1 fill:#faf5ff,stroke:#9333ea,color:#581c87
+    style C4 fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    style E1 fill:#ecfdf5,stroke:#16a34a,color:#14532d
+    style E4 fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
 ### 4. Difference Between AI, Machine Learning, and Deep Learning
 
-Nested Subset Relationship (Must-Know Rule): Deep Learning (DL) ⊂  Machine Learning
-(ML) ⊂  Artificial Intelligence (AI). Every Deep Learning model is a Machine Learning model, and
-every Machine Learning model is Artificial Intelligence—but NOT all AI uses Machine Learning
-(e.g., rule-based Expert Systems are AI without ML).
+- **Nested Subset Relationship:** Deep Learning (DL) $\subset$ Machine Learning (ML) $\subset$ Artificial Intelligence (AI), where $\subset$ means *"is a subset of."* Every DL model is ML, and every ML model is AI—but not all AI uses ML (for example, rule-based Expert Systems are AI without ML).
+- **1. Artificial Intelligence (Broadest Umbrella):** Any technique letting computers mimic intelligent behavior—spanning static `IF–THEN` rules, search algorithms, ML, and DL.
+- **2. Machine Learning (Subset of AI):** Algorithms that learn statistical patterns from historical data without hand-coded rules, typically requiring human **Manual Feature Engineering** (picking key attributes like petal length or word count).
+  - **Supervised Learning:** Learns from labeled data (e.g., Spam vs. Not Spam).
+  - **Unsupervised Learning:** Finds patterns in unlabeled data (e.g., Customer Clustering).
+  - **Reinforcement Learning (RL):** Learns via trial-and-error rewards (e.g., Game Playing, Robotics).
+- **3. Deep Learning (Specialized Subset of ML):** Uses multi-layered Artificial Neural Networks (ANNs) to perform **Automatic Feature Extraction** directly from raw unstructured data (images, audio, text), thriving on massive datasets and Graphics Processing Units (GPUs) / Tensor Processing Units (TPUs).
 
-1. **Artificial Intelligence (Broadest Umbrella):** Any technique enabling computers to mimic intelligent behavior—spanning static IF–THEN expert rules, classical search algorithms, Machine Learning, and Deep Learning.
+- **Worked Analogy — Recognizing a Cat in an Image:**
+  1. **Rule-Based AI:** Human writes rigid rules (`IF pointy_ears AND whiskers AND tail THEN cat`), which fail easily under odd angles or lighting.
+  2. **Traditional ML:** Human manually extracts numeric edge/shape/color features, then trains a classifier like a Decision Tree or Support Vector Machine (SVM) on thousands of labeled photos.
+  3. **Deep Learning:** Feeds raw pixels straight into a Deep CNN; early layers detect edges, middle layers detect ears/eyes, and deep layers recognize `"Cat"` with $>98\%$ accuracy.
 
-2. **Machine Learning (Subset of AI):** Algorithms that automatically learn statistical patterns from historical data to improve performance without being explicitly programmed with hard- coded rules. Requires human experts to perform Manual Feature Engineering (choosing which attributes matter—e.g., petal length, email word count).
-- **Three Learning Modes:** Supervised Learning (labeled data: Spam vs. Not Spam),
-Unsupervised Learning (unlabeled data: Customer Clustering), and Reinforcement Learning
-- **(trial-and-error rewards:** Game Playing/Robotics).
+```mermaid
+flowchart TD
+    AI["Artificial Intelligence (AI): Rules, Logic, Search, Expert Systems"] --> ML["Machine Learning (ML): Learns from Data (Manual Features)"]
+    ML --> DL["Deep Learning (DL): Multi-Layer Neural Nets (Auto Features)"]
 
-3. **Deep Learning (Specialized Subset of ML):** Uses multi-layered Artificial Neural Networks (ANNs) (many hidden layers → "deep") inspired by the human cortex. Performs Automatic End- to-End Feature Extraction directly from raw unstructured data (images, audio, text), thriving on massive datasets and high-compute GPUs/TPUs.
-Worked Analogy (Recognizing a Cat in an Image):
+    style AI fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style ML fill:#fef3c7,stroke:#d97706,color:#92400e
+    style DL fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
-- **1. Rule-Based AI:** Human manually codes rigid rules (IF pointy_ears AND whiskers AND
+```chart
+{
+  "title": "Performance vs. Training Data Volume (AI vs. ML vs. DL)",
+  "xLabel": "Training Data Volume (Relative Scale)",
+  "yLabel": "Accuracy / Performance (%)",
+  "series": [
+    { "name": "Rule-Based AI", "points": [[1, 55], [2, 58], [4, 60], [6, 61], [8, 61], [10, 61]] },
+    { "name": "Traditional ML", "points": [[1, 50], [2, 68], [4, 78], [6, 82], [8, 83], [10, 84]] },
+    { "name": "Deep Learning", "points": [[1, 35], [2, 55], [4, 76], [6, 88], [8, 95], [10, 98]] }
+  ],
+  "footer": "Traditional ML leads on small data; Deep Learning scales best on massive datasets."
+}
+```
 
-tail THEN cat) — fails easily on unusual angles or lighting.
+**Table 4: Comparison Matrix — AI vs. Machine Learning vs. Deep Learning**
 
-- **2. Traditional ML:** Human extracts numeric edge/shape/color features manually, then feeds them
-
-to a classifier (e.g., Decision Tree or SVM — Support Vector Machine) trained on thousands of labeled photos.
-
-- **3. Deep Learning:** Feed raw pixels directly into a Deep CNN (Convolutional Neural Network); early layers automatically discover
-
-edges, middle layers discover ears/eyes, and deep layers recognize "Cat" with >98% accuracy.
-(A) Nested Subset Hierarchy (AI ⊃  ML ⊃  DL, where ⊃ means "is a superset of")
-Artificial Intelligence (AI)
-Rules, Logic, Search, Expert Systems
-Machine Learning (ML)
-Learns from Data (Manual Features)
-Deep Learning
-Deep Neural Nets
-(B) Performance vs. Training Data Volume
-Amount of Training Data →
-Accuracy / Perf. →
-Deep Learning
-Traditional ML
-Rule-Based AI
-
-> 🖼️ **Figure 5: (A) Nested relationship between AI, Machine Learning, and Deep Learning; (B) Classic scaling curve**
-
-showing why Deep Learning outperforms Traditional ML on large datasets.
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
-
-
-> 📊 **Table 4: Comprehensive Exam Comparison Matrix — AI vs. Machine Learning vs. Deep Learning**
-
-Comparison
-Parameter
-Artificial Intelligence
-(AI) Machine Learning (ML) Deep Learning (DL)
-Core Goal Simulate human
-intelligence & decision-
-making
-Learn predictive patterns
-from structured data
-Learn complex representations
-via deep neural nets
-Feature
-Extraction
-Hand-crafted rules & logic Manual (engineered by
-human experts)
-Automatic (learned end-to-
-end by hidden layers)
-Data
-Requirement
-Works even with small
-rules/facts
-Performs well on small-to-
-medium datasets
-Requires massive
-labeled/unlabeled datasets
-Hardware
-Dependency
-Standard CPU (Central Processing Unit) sufficient Standard CPU usually sufficient
-High-performance GPUs /
-TPUs required
-Training Time Minimal (coding rules
-takes time)
-Short (seconds to minutes) Long (hours to weeks on
-clusters)
-Interpretability High (transparent logic
-rules)
-Moderate to High (e.g.,
-Decision Trees)
-Low (often acts as a "Black
-Box")
-Best Data Type Symbolic facts, logical
-rules
-Tabular / structured
-spreadsheets
-Unstructured data (Images,
-Audio, Video, Text)
-Typical
-Algorithms
-A* (A-star) Search, Minimax,
-Expert Rules
-Linear Regression, SVM,
-Random Forest, K-Means
-CNN, RNN/LSTM (Recurrent Neural Network / Long Short-Term Memory),
-Transformers (GPT — Generative Pre-trained Transformer)
+| Comparison Parameter | Artificial Intelligence (AI) | Machine Learning (ML) | Deep Learning (DL) |
+| :--- | :--- | :--- | :--- |
+| **Core Goal** | Simulate human intelligence and decision-making | Learn predictive patterns from structured data | Learn hierarchical representations via deep neural nets |
+| **Feature Extraction** | Hand-crafted rules and logic | Manual (engineered by human experts) | Automatic (learned end-to-end by hidden layers) |
+| **Data Requirement** | Works even with small rule/fact sets | Performs well on small-to-medium datasets | Requires massive labeled/unlabeled datasets |
+| **Hardware Needed** | Standard CPU (Central Processing Unit) | Standard CPU usually sufficient | High-performance GPUs / TPUs required |
+| **Training Time** | Minimal (rule writing takes time) | Short (seconds to minutes) | Long (hours to weeks on clusters) |
+| **Interpretability** | High (transparent logic rules) | Moderate to High (e.g., Decision Trees) | Low (often acts as a "Black Box") |
+| **Best Data Type** | Symbolic facts and logical rules | Tabular / structured spreadsheets | Unstructured data (Images, Audio, Video, Text) |
+| **Typical Algorithms** | A* (A-star) Search, Minimax, Expert Rules | Linear Regression, SVM, Random Forest, K-Means | CNN, RNN/LSTM (Recurrent Neural Net / Long Short-Term Memory), Transformers (GPT — Generative Pre-trained Transformer) |
 
 ### 5. Characteristics of Intelligent Systems
 
-- **Definition:** An Intelligent System (formalized in AI as a Rational Intelligent Agent) is a
-hardware or software entity that perceives its surrounding environment via sensors, processes
-information internally to make rational decisions, and acts back upon the environment via
-actuators to achieve defined goals.
-Eight Essential Characteristics of an Intelligent System (Full-Marks Exam List):
+- **Definition:** An Intelligent System (formalized as a **Rational Intelligent Agent**) is a hardware or software entity that senses its environment, processes percepts to choose rational actions, and acts back on the environment to reach its goals.
 
-- **1. Perception:** Ability to gather raw data from the physical or digital world through sensors
+**Eight Essential Characteristics of an Intelligent System:**
 
-(cameras, microphones, GPS, APIs — Application Programming Interfaces, text inputs) and interpret it meaningfully.
+1. **Perception:** Gathers raw data from the physical or digital world via sensors (cameras, microphones, Global Positioning System — GPS, Application Programming Interfaces — APIs) and interprets it meaningfully.
+2. **Learning & Adaptation:** Improves accuracy and behavior over time from new data, feedback, and past mistakes without manual reprogramming.
+3. **Reasoning & Inference:** Applies deductive, inductive, or probabilistic logic to draw new conclusions from incomplete facts.
+4. **Problem Solving & Planning:** Evaluates candidate paths and builds a multi-step action plan from the current state to a goal state.
+5. **Autonomy:** Operates independently with minimal human supervision, adapting dynamically to unexpected changes.
+6. **Goal-Directed Rationality:** Consistently chooses actions that maximize an explicit Performance Measure (e.g., shortest travel time, highest diagnostic accuracy).
+7. **Knowledge Representation:** Stores facts, rules, and relationships in structured internal formats (graphs, rules, neural weights) for quick retrieval.
+8. **Handling Uncertainty & Natural Interaction:** Makes sensible probabilistic decisions despite noisy or missing sensor inputs and communicates smoothly via speech, text, or dashboards.
 
-- **2. Learning & Adaptation:** Improves accuracy and behavior automatically over time from new
+- **The PEAS Framework:** Before building any intelligent agent, engineers specify its task environment using four pillars: **P**erformance Measure, **E**nvironment, **A**ctuators, and **S**ensors.
 
-data, feedback, or past mistakes without manual reprogramming.
+```mermaid
+flowchart LR
+    ENV["Environment: Roads, Users, Markets, Hospital Data"] -->|Percepts Raw Inputs| SEN["1. Sensors: Cameras, Mic, GPS, APIs"]
+    SEN --> THK["2. Cognitive Core: KR, Reasoning, Learning, Goal Utility"]
+    THK -->|Best Action| ACT["3. Actuators: Motors, Display, Brakes, API Calls"]
+    ACT -->|Actions Output Effects| ENV
 
-- **3. Reasoning & Inference:** Applies deductive, inductive, or probabilistic logic to draw new
+    style ENV fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+    style SEN fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style THK fill:#faf5ff,stroke:#9333ea,color:#581c87
+    style ACT fill:#ecfdf5,stroke:#16a34a,color:#14532d
+```
 
-conclusions from incomplete or implicit facts.
+**Table 5: Worked PEAS Specifications for Classic Intelligent Systems**
 
-- **4. Problem Solving & Planning:** Evaluates multiple candidate paths and constructs a multi-step
-
-action plan to move from a current state to a desired goal state.
-
-- **5. Autonomy:** Operates independently with minimal or zero continuous human supervision,
-
-adjusting dynamically to unexpected environmental changes.
-
-- **6. Goal-Directed Rationality:** Consistently selects actions that maximize an explicit Performance
-
-Measure (e.g., minimum travel time, maximum diagnostic accuracy).
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
-
-
-- **7. Knowledge Representation:** Organizes facts, rules, and relationships in structured internal
-
-formats (knowledge graphs, rules, neural weights) for rapid retrieval.
-
-8. **Handling Uncertainty & Natural Interaction:** Makes sensible probabilistic decisions despite noisy or missing sensor data, and communicates seamlessly via human-friendly interfaces (speech, text, visual dashboards).
-
-The PEAS Framework (Specifying Any Intelligent System): Before engineering an intelligent system, AI designers define its task environment using four pillars: Performance Measure, Environment, Actuators, and Sensors.
-INTELLIGENT SYSTEM (RATIONAL AGENT)
-
-1. **SENSORS → 2. THINK (Cognitive Core)**
-
-• Knowledge Representation
-• Reasoning & Inference
-• Learning & Adaptation
-• Goal Planning & Utility
-- **Decision:** Choose Best Action 3. ACTUATORS
-ENVIRONMENT
-(Physical Roads,
-Users, Markets,
-Hospital Data)
-Percepts
-(Raw Inputs)
-Actions
-(Output Effects)
-
-> 🖼️ **Figure 6: Closed-loop Sense–Think–Act architecture showing how an Intelligent System perceives, reasons,**
-
-learns, and acts on its environment.
-
-> 📊 **Table 5: Worked PEAS Specifications for Classic Intelligent Systems**
-
-Intelligent
-System
-P — Performance
-Measure E — Environment A — Actuators S — Sensors
-Medical
-Diagnosis
-System
-Accurate diagnosis,
-low cost, minimal
-false negatives
-Patient, hospital
-records, lab test
-staff
-Screen display of
-diagnosis, test/drug
-recommendations
-Keyboard entry of
-symptoms, lab
-reports, MRI scans
-Autonomous
-Self-Driving
-Car
-Safety, legal
-compliance, fast &
-smooth trip
-Roads, traffic
-signals,
-pedestrians,
-weather
-Steering, accelerator,
-brakes, turn signals,
-horn
-Cameras, LiDAR,
-Radar, GPS,
-speedometer, sonar
-Customer
-Support
-Chatbot
-Query resolution
-rate, fast response,
-user satisfaction
-Website/app chat
-interface, customer
-database
-Text/voice replies, ticket
-creation, API triggers
-User text input,
-button clicks,
-account history
-- **Unit-I:** Foundations of Artificial Intelligence • Fundamentals of AIML (Artificial Intelligence and Machine Learning)
-
+| PEAS Element | Autonomous Self-Driving Car | Medical Diagnosis System | Customer Support Chatbot |
+| :--- | :--- | :--- | :--- |
+| **P – Performance Measure** | Safety, legal compliance, fast and smooth trip | Accurate diagnosis, low cost, minimal false negatives | Query resolution rate, fast reply, user satisfaction |
+| **E – Environment** | Roads, traffic signals, pedestrians, weather | Patient records, symptoms, lab tests, medical staff | Website/app chat interface, customer database |
+| **A – Actuators** | Steering, accelerator, brakes, turn signals, horn | Screen display of diagnosis, test/drug suggestions | Text/voice replies, ticket creation, API triggers |
+| **S – Sensors** | Cameras, LiDAR, Radar, GPS, speedometer, sonar | Keyboard symptom entry, lab reports, MRI scans | User text input, button clicks, account history |
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
-> 
+>
 > - **Modern AI defines intelligence primarily as Acting Rationally (maximizing expected utility), rather than acting humanly.**
 > - **PEAS stands for Performance measure, Environment, Actuators, and Sensors.**
 
-> ⚠️ **MISTAKES TO AVOID:**
-> 
+> âš ï¸ **MISTAKES TO AVOID:**
+>
 > - **Believing that the Turing Test requires physical embodiment (it is strictly text-terminal based to prevent visual bias).**
 > - **Confusing Artificial General Intelligence (AGI) with Narrow/Weak AI.**
 
@@ -528,4 +229,3 @@ Recommend the optimal paradigm (**Rule-Based AI**, **Traditional ML**, or **Deep
 🎯 **Verified Result:** Module A = Rule-Based Expert System; Module B = Traditional ML; Module C = Deep Learning (CNN).
 </div>
 </example>
-

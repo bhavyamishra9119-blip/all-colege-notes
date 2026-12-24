@@ -1,156 +1,105 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-Parameter Structure (struct) Union (union)
-Keyword struct union
-Memory Size Sum of all members' sizes (+ alignment
-padding)
-Size of the largest single member only
-Storage Model Every member occupies a unique memory
-location
-All members share the same base memory
-address
-Member
-Access
-All members can hold values and be read
-simultaneously
-Only the most recently assigned member is
-valid
-Initialization Multiple members can be initialized in { ...
-}
-Only the first member can be initialized
-directly
-Side Effect Modifying one member never affects other
-members
-Modifying one member overwrites all other
-members
-
 #### 2.3 Accessing Structure Members & Nested Structures
 
-Dot (.) vs. Arrow (->): Use . with normal structure variables (s1.roll); use -> with structure
-pointers (ptr->roll, shorthand for (*ptr).roll).
-- **Nested Structures:** Defining one structure inside another (either separately as `struct Date doj;` [date of joining] or embedded inline). Access nested fields by chaining dots outermost-to-innermost:
-`emp.doj.y = 2026;` (where `y` is year) or `empPtr->doj.y = 2026;`.
+- **Dot (`.`) vs. Arrow (`->`):** Use `.` with normal structure variables (`s1.roll`); use `->` with structure pointers (`ptr->roll`, shorthand for `(*ptr).roll`).
+- **Nested Structures:** Defining one structure inside another (either separately as `struct Date doj;` [date of joining] or embedded inline). Access nested fields by chaining dots outermost-to-innermost: `emp.doj.y = 2026;` (where `y` is year) or `empPtr->doj.y = 2026;`.
 
 #### 2.4 Array of Structures
 
-- **Concept:** Stores N homogeneous records of a structure type contiguously: struct Student
-cls[60];.
-- **Memory Footprint & Access:** Occupies N × sizeof(struct Student) bytes; access elements
-inside loops via cls[i].roll and cls[i].cgpa.
+- **Concept:** Stores $N$ homogeneous records of a structure type contiguously: `struct Student cls[60];`.
+- **Memory Footprint & Access:** Occupies $N \times \text{sizeof}(\text{struct Student})$ bytes; access elements inside loops via `cls[i].roll` and `cls[i].cgpa`.
 
 #### 2.5 Structure and Functions, and Structures and Pointers
 
-Passing Structures to Functions (3 Methods):
+- **Passing Structures to Functions (3 Methods):**
+  1. **Individual Members:** `printRoll(s1.roll);` — behaves like passing standard primitive arguments.
+  2. **Whole Structure by Value:** `void display(struct Student s);` — copies all bytes onto the stack; protects original data but adds memory/CPU overhead for large structs.
+  3. **Structure by Address / Pointer (Recommended):** `void addBonus(struct Student *p);` — passes only $4$ or $8$ bytes (fast) and allows in-place edits via `p->cgpa`.
+- **Returning a Structure:** Functions can return complete structures by value (e.g., `struct Complex add(struct Complex a, struct Complex b)`).
+- **Pointer Precedence Trap:** Dot (`.`) binds tighter than dereference (`*`). Writing `*p.roll` parses as `*(p.roll)` (compile error!). Always write `(*p).roll` or `p->roll`.
 
-- **1. Individual Members:** printRoll(s1.roll); — behaves like passing standard primitive
+- **Worked Example 2.1 — Nested Structure, Array of Structures & Pointer-to-Structure Function:**
 
-arguments.
-
-- **2. Whole Structure by Value:** void display(struct Student s); — copies all bytes onto the
-
-stack; protects original data but adds memory/CPU overhead for large structs.
-
-- **3. Structure by Address / Pointer (Recommended):** void addBonus(struct Student *p); — passes only 4/8 bytes (fast) and allows in-place edits via p->cgpa.
-- **Returning a Structure:** Functions can return complete structures by value (e.g., struct Complex
-add(struct Complex a, struct Complex b)).
-- **Pointer Precedence Trap:** Dot (.) binds tighter than dereference (*). Writing *p.roll parses as
-*(p.roll) (compile error!). Always write (*p).roll or p->roll.
-Computational & Problem Solving in C • Unit-IV Study Notes
-
-- **WORKED EXAMPLE 2.1:** NESTED STRUCTURE, ARRAY OF STRUCTURES & POINTER-TO-
-STRUCTURE FUNCTION
+```c
 #include <stdio.h>
+
 struct Date { int d, m, y; };
+
 struct Student {
-int roll;
-float marks;
-struct Date dob;                     /* Nested structure member (Date of Birth) */
+    int roll;
+    float marks;
+    struct Date dob;                     /* Nested structure member (Date of Birth) */
 };
+
 void graceMarks(struct Student *p, float bonus) {
-p->marks += bonus;                   /* Arrow operator modifies caller's
-record */
+    p->marks += bonus;                   /* Arrow operator modifies caller's record */
 }
+
 int main() {
-struct Student s[2] = { {101, 78.5, {12, 5, 2006}}, {102, 84.0, {20, 8,
-2005}} };
-graceMarks(&s[0], 5.0);              /* Pass address of s[0] */
-for (int i = 0; i < 2; i++)
-- **printf("Roll:** %d Marks:%.1f DOB:%d/%d/%d\n",
-s[i].roll, s[i].marks, s[i].dob.d, s[i].dob.m, s[i].dob.y);
-return 0;
+    struct Student s[2] = { {101, 78.5, {12, 5, 2006}}, {102, 84.0, {20, 8, 2005}} };
+    graceMarks(&s[0], 5.0);              /* Pass address of s[0] */
+    for (int i = 0; i < 2; i++) {
+        printf("Roll: %d Marks: %.1f DOB: %d/%d/%d\n",
+               s[i].roll, s[i].marks, s[i].dob.d, s[i].dob.m, s[i].dob.y);
+    }
+    return 0;
 }
+```
 
 ### 3. File Handling in C
 
+#### 3.1 Introduction to Files & The `FILE` Pointer
 
-#### 3.1 Introduction to Files & The FILE Pointer
-
-- **Need for Persistent Storage:** Variables and arrays reside in volatile RAM and vanish when
-execution ends. A file is a named sequence of bytes stored permanently on secondary storage
-(HDD [Hard Disk Drive] / SSD [Solid-State Drive]).
-Streams & `FILE *fp` (`<stdio.h>`, where `fp` is a file stream pointer): C treats every file as a byte stream (alongside `stdin`,
-`stdout`, `stderr`). The `FILE` structure holds the OS (Operating System) descriptor, RAM buffer address, current
-cursor position, and EOF (End Of File) / error flags.
-Computational & Problem Solving in C • Unit-IV Study Notes
-
+- **Need for Persistent Storage:** Variables and arrays reside in volatile RAM and vanish when execution ends. A file is a named sequence of bytes stored permanently on secondary storage (**HDD** [Hard Disk Drive] / **SSD** [Solid-State Drive]).
+- **Streams & `FILE *fp` (`<stdio.h>`):** C treats every file as a byte stream (alongside `stdin`, `stdout`, `stderr`). The `FILE` structure holds the **OS** (Operating System) descriptor, RAM buffer address, current cursor position, and **EOF** (End Of File) / error flags.
 
 #### 3.2 Types of Files in C (Text vs. Binary)
 
-- **Text Files (.txt, .c, .csv):** Store human-readable ASCII (American Standard Code for Information Interchange) characters separated by `\n`. Easy to
-edit, but numeric values require ASCII ↔ binary conversion (slower I/O [Input/Output], more bytes for large
-integers).
-- **Binary Files (.bin, .dat, .exe):** Store raw machine bit patterns identical to RAM layout.
-Faster, compact (e.g., 1234567 uses 4 bytes in binary vs. 7 bytes as ASCII text), and unreadable
-in plain text editors.
+- **Text Files (`.txt`, `.c`, `.csv`):** Store human-readable **ASCII** (American Standard Code for Information Interchange) characters separated by `\n`. Easy to edit, but numeric values require ASCII $\leftrightarrow$ binary conversion (slower **I/O** [Input/Output], more bytes for large integers).
+- **Binary Files (`.bin`, `.dat`, `.exe`):** Store raw machine bit patterns identical to RAM layout. Faster, compact (e.g., `1234567` uses $4\text{ bytes}$ in binary vs. $7\text{ bytes}$ as ASCII text), and unreadable in plain text editors.
 
 > 📊 **Table 3.1: Comparison Matrix — Text Files vs. Binary Files**
 
-Criterion Text File Binary File
-Data
-Representation
-Sequence of ASCII/Unicode characters Raw sequence of binary bits (0s and 1s)
-Human Readability Easily readable in any plain text editor Not human-readable (displays gibberish)
-Storage Efficiency Larger for numeric datasets (1 byte per
-digit)
-Compact (exact sizeof bytes in RAM)
-Speed &
-Conversion
-Slower (ASCII ↔ binary & \n translation) Faster (direct block copy; zero translation)
-Opening Modes "r", "w", "a", "r+", "w+", "a+" "rb", "wb", "ab", "rb+", "wb+",
-"ab+"
+| Criterion | Text File | Binary File |
+| :--- | :--- | :--- |
+| **Data Representation** | Sequence of ASCII/Unicode characters | Raw sequence of binary bits (`0`s and `1`s) |
+| **Human Readability** | Easily readable in any plain text editor | Not human-readable (displays gibberish) |
+| **Storage Efficiency** | Larger for numeric datasets (1 byte per digit) | Compact (exact `sizeof` bytes in RAM) |
+| **Speed & Conversion** | Slower (ASCII $\leftrightarrow$ binary & `\n` translation) | Faster (direct block copy; zero translation) |
+| **Opening Modes** | `"r"`, `"w"`, `"a"`, `"r+"`, `"w+"`, `"a+"` | `"rb"`, `"wb"`, `"ab"`, `"rb+"`, `"wb+"`, `"ab+"` |
 
-1. **Declare**
+```mermaid
+flowchart TD
+    S1["1. Declare: FILE *fp"]
+    S2["2. Open File: fp = fopen(...)"]
+    C1{"fp == NULL?"}
+    ERR["Print Error & Exit"]
+    S3["3. Read / Write: fprintf or fscanf until EOF (-1)"]
+    S4["4. Close: fclose(fp) Flushes RAM Buffer"]
 
-FILE *fp;
+    S1 --> S2
+    S2 --> C1
+    C1 -->|YES| ERR
+    C1 -->|NO| S3
+    S3 --> S4
 
-2. **Open File**
+    style S1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style S2 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style C1 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style ERR fill:#fef2f2,stroke:#dc2626,color:#991b1b
+    style S3 fill:#ecfdf5,stroke:#16a34a,color:#14532d
+    style S4 fill:#f3e8ff,stroke:#9333ea,color:#581c87
+```
 
-fp = fopen(...) fp == NULL?
-YES
-Print Error & Exit
-NO 3. Read/Write
-fprintf / fscanf
+> 🖼️ **Figure 3.1:** Step-by-Step C File Operations Lifecycle and `NULL`-Check Safety Flowchart.
 
-4. **Close**
+#### 3.3 Core File Operations (`fopen`, `fscanf`, `fprintf`, `fclose`)
 
-fclose(fp)
-Loop until EOF (-1)
-Flushes
-RAM Buffer
-- **Figure 3.1:** Step-by-Step C File Operations Lifecycle and NULL-Check Safety Flowchart.
-
-#### 3.3 Core File Operations (fopen, fscanf, fprintf, fclose)
-
-
-1. FILE *fopen(const char *filename, const char *mode); — Opens/creates the file in the requested mode. Returns a valid FILE * on success or NULL on failure; always verify if (fp ==
-NULL).
-2. int fprintf(FILE *fp, const char *format, ...); — Writes formatted text to stream fp
-(identical to printf but file-directed); returns characters written or negative on error.
-3. int fscanf(FILE *fp, const char *format, &var1, ...); — Reads formatted input from fp
-into variable addresses; returns matched item count, or EOF (-1) at end of file.
-4. int fclose(FILE *fp); — Flushes buffered RAM data to disk and releases the OS handle;
-returns 0 on success or EOF on error. Omitting it risks data truncation.
-Computational & Problem Solving in C • Unit-IV Study Notes
+1. **`FILE *fopen(const char *filename, const char *mode);`:** Opens or creates the file in the requested mode. Returns a valid `FILE *` on success or `NULL` on failure; always verify `if (fp == NULL)`.
+2. **`int fprintf(FILE *fp, const char *format, ...);`:** Writes formatted text to stream `fp` (identical to `printf` but file-directed); returns characters written or a negative value on error.
+3. **`int fscanf(FILE *fp, const char *format, &var1, ...);`:** Reads formatted input from `fp` into variable addresses; returns matched item count, or `EOF` (`-1`) at end of file.
+4. **`int fclose(FILE *fp);`:** Flushes buffered RAM data to disk and releases the OS handle; returns `0` on success or `EOF` on error. Omitting it risks data truncation.
 
 ---
 
@@ -194,7 +143,7 @@ Resized 5 Elements: 10 20 30 40 50
 - **malloc leaves memory uninitialized; calloc zeroes out all allocated bytes.**
 - **Always verify if pointer is NULL after allocation before using it.**
 
-> ⚠️ **MISTAKES TO AVOID:**
+> âš ï¸ **MISTAKES TO AVOID:**
 > 
 - **Memory leaks caused by forgetting to call free().**
 - **Double-freeing memory causing heap corruption.**

@@ -1,0 +1,4 @@
+# Keep APK binary out of Vercel static deploys so transfer stays well under 10 GB Hobby quota.
+# Android APK downloads are served from GitHub Releases.
+client/public/downloads/*.apk
+*.apk

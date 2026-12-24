@@ -221,7 +221,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.43';
+    const CURRENT_APK_VERSION = '2.2.44';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -237,7 +237,7 @@ export default function App() {
         if (data?.apkVersion && isNewer(data.apkVersion, CURRENT_APK_VERSION)) {
           setApkUpdateInfo({
             version: data.apkVersion,
-            url: data.apkDownloadUrl || 'https://all-colege-notes.vercel.app/downloads/campus-notes.apk'
+            url: data.apkDownloadUrl || 'https://github.com/bhavyamishra9119-blip/all-colege-notes/releases/latest/download/campus-notes.apk'
           });
         }
       })
@@ -464,14 +464,32 @@ export default function App() {
     setActiveTab('notes-reader');
   };
 
-  const handleSelectSearchResult = ({ subjectId, unitNum, topicTitle }) => {
+  const handleSelectSearchResult = ({ subjectId, unitNum, sectionId, topicTitle, targetTab, query }) => {
     const matched = initialSubjects.find(s => s.id === subjectId || s.code?.toLowerCase() === subjectId?.toLowerCase()) || initialSubjects[0];
     if (matched?.program) {
       const next = matched.program === 'BCA' ? 'BCA' : 'BTECH';
       setActiveProgram(next);
       try { localStorage.setItem('acn_active_program', next); } catch {}
     }
-    setSelectedSubject({ ...matched, targetUnitNum: unitNum, targetTopic: topicTitle });
+    const stamp = Date.now();
+    if (targetTab === 'assignments') {
+      setSelectedSubject(matched);
+      setAssignmentTarget({ subject: matched, unitNum: unitNum || 1, sectionId: sectionId || '', topicTitle, searchStamp: stamp });
+      setActiveTab('assignments');
+      return;
+    }
+    if (targetTab === 'short-notes' || targetTab === 'question-papers' || targetTab === 'downloads-lab') {
+      setSelectedSubject({ ...matched, targetUnitNum: unitNum, targetTopic: topicTitle, searchStamp: stamp });
+      setActiveTab(targetTab);
+      return;
+    }
+    setSelectedSubject({
+      ...matched,
+      targetUnitNum: unitNum || 1,
+      targetSectionId: sectionId || '',
+      targetTopic: topicTitle || query || '',
+      searchStamp: stamp
+    });
     setActiveTab('notes-reader');
   };
 
@@ -806,7 +824,7 @@ export default function App() {
             onSelectResult={handleSelectSearchResult}
             onOpenAiStudio={openAiStudio}
             activeProgram={activeProgram}
-            subjects={initialSubjects.filter((s) => (s.program || 'BTECH') === activeProgram)}
+            subjects={initialSubjects.filter((s) => s.id !== 'sub-dsa' && s.code !== 'CS301')}
           />
         )}
       </React.Suspense>

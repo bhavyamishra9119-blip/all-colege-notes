@@ -115,11 +115,47 @@ async function getMermaid(paperMode = false) {
   return mermaid;
 }
 
-function fitMermaidSvgBounds(containerEl) {
+function parseRgbColor(cssColor) {
+  const m = String(cssColor || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+  if (!m) return null;
+  const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+  return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a };
+}
+
+function enforceMermaidNodeContrast(svg, paperMode) {
+  const bgLum = paperMode ? 0.98 : 0.06;
+  svg.querySelectorAll('g.node').forEach((node) => {
+    const shape = node.querySelector('rect, polygon, circle, ellipse, path');
+    if (!shape) return;
+    const fillRgb = parseRgbColor(getComputedStyle(shape).fill);
+    let lum = bgLum;
+    if (fillRgb && fillRgb.a >= 0.25) {
+      lum = (0.299 * fillRgb.r + 0.587 * fillRgb.g + 0.114 * fillRgb.b) / 255;
+    }
+    const ink = lum > 0.54 ? '#0f172a' : '#f8fafc';
+    node.querySelectorAll('text, tspan, foreignObject, div, p, span').forEach((el) => {
+      el.style.setProperty('color', ink, 'important');
+      el.style.setProperty('fill', ink, 'important');
+    });
+  });
+
+  const edgeInk = paperMode ? '#0f172a' : '#f8fafc';
+  const edgeBg = paperMode ? '#ffffff' : '#0f172a';
+  svg.querySelectorAll('.edgeLabel rect, .edgeLabel polygon').forEach((el) => {
+    el.style.setProperty('fill', edgeBg, 'important');
+  });
+  svg.querySelectorAll('.edgeLabel text, .edgeLabel tspan, .edgeLabel div, .edgeLabel p, .edgeLabel span').forEach((el) => {
+    el.style.setProperty('color', edgeInk, 'important');
+    el.style.setProperty('fill', edgeInk, 'important');
+  });
+}
+
+function fitMermaidSvgBounds(containerEl, paperMode = false) {
   if (!containerEl) return;
   const svg = containerEl.querySelector('svg');
   if (!svg) return;
   try {
+    enforceMermaidNodeContrast(svg, paperMode);
     const box = svg.getBBox();
     if (!box || box.width <= 0 || box.height <= 0) return;
     const pad = 24;
@@ -180,15 +216,15 @@ const MermaidDiagramBlock = React.memo(function MermaidDiagramBlock({ code, pape
 
   useEffect(() => {
     if (!svgHtml || showSource || errorMsg) return undefined;
-    const rafId = requestAnimationFrame(() => fitMermaidSvgBounds(canvasRef.current));
+    const rafId = requestAnimationFrame(() => fitMermaidSvgBounds(canvasRef.current, paperMode));
     return () => cancelAnimationFrame(rafId);
-  }, [svgHtml, showSource, errorMsg]);
+  }, [svgHtml, showSource, errorMsg, paperMode]);
 
   useEffect(() => {
     if (!zoomOpen || !svgHtml) return undefined;
-    const rafId = requestAnimationFrame(() => fitMermaidSvgBounds(modalBodyRef.current));
+    const rafId = requestAnimationFrame(() => fitMermaidSvgBounds(modalBodyRef.current, paperMode));
     return () => cancelAnimationFrame(rafId);
-  }, [zoomOpen, svgHtml]);
+  }, [zoomOpen, svgHtml, paperMode]);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(code);

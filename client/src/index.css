@@ -1322,8 +1322,8 @@ button,
 
 .study-deck-grid {
   display: grid;
-  grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+  gap: 10px;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -3006,9 +3006,9 @@ button,
 .theme-paper .handwritten-list-item {
   display: flex !important;
   align-items: flex-start !important;
-  gap: 11px !important;
-  margin: 7px 0 !important;
-  line-height: 1.72 !important;
+  gap: 9px !important;
+  margin: 5px 0 !important;
+  line-height: 1.62 !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
@@ -3016,8 +3016,8 @@ button,
 }
 
 .handwritten-list-item.sub-list-item {
-  padding-left: 24px !important;
-  margin: 4px 0 !important;
+  padding-left: 20px !important;
+  margin: 3px 0 !important;
 }
 
 .handwritten-list-item > span:last-child,
@@ -5153,4 +5153,18 @@ button:not(:disabled):not(.no-glow):hover {
   font-size: 12px;
   font-weight: 800;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@keyframes acnSearchPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+  25%, 75% {
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.55), 0 0 22px rgba(56, 189, 248, 0.25);
+  }
+}
+
+.acn-search-jump-highlight {
+  border-radius: 12px;
+  animation: acnSearchPulse 2.2s ease;
 }

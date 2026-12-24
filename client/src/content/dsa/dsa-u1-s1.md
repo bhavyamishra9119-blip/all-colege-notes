@@ -1,3 +1,57 @@
+### Unit-1 Topic Overview
+
+```mermaid
+flowchart LR
+  U1["Unit 1: Foundations, Arrays, Searching and Sorting"]
+  M1["1. Asymptotic Complexity and Master Theorem"]
+  M2["2. Array Addressing and Sparse Matrices"]
+  M3["3. Searching and Sorting Suite"]
+
+  S1A["Big-O, Big-Omega, Big-Theta"]
+  S1B["Growth Rate Hierarchy"]
+  S1C["Master Theorem Cases 1 to 3"]
+
+  S2A["1D and 2D Row/Column Major"]
+  S2B["3D Row-Major Mapping"]
+  S2C["Sparse Matrix Triplet COO"]
+
+  S3A["Linear Search vs Binary Search"]
+  S3B["Elementary Sorts: Bubble, Selection, Insertion"]
+  S3C["Fast Sorts: Merge, Quick, Heap, Radix"]
+
+  U1 --> M1
+  U1 --> M2
+  U1 --> M3
+
+  M1 --> S1A
+  M1 --> S1B
+  M1 --> S1C
+
+  M2 --> S2A
+  M2 --> S2B
+  M2 --> S2C
+
+  M3 --> S3A
+  M3 --> S3B
+  M3 --> S3C
+
+  style U1 fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#ffffff
+  style M1 fill:#4338ca,stroke:#818cf8,stroke-width:2px,color:#ffffff
+  style M2 fill:#0f766e,stroke:#2dd4bf,stroke-width:2px,color:#ffffff
+  style M3 fill:#7e22ce,stroke:#c084fc,stroke-width:2px,color:#ffffff
+  style S1A fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1B fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1C fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S2A fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2B fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2C fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S3A fill:#faf5ff,stroke:#a855f7,stroke-width:1.5px,color:#3b0764
+  style S3B fill:#faf5ff,stroke:#a855f7,stroke-width:1.5px,color:#3b0764
+  style S3C fill:#faf5ff,stroke:#a855f7,stroke-width:1.5px,color:#3b0764
+```
+
+---
+
 ### 1. Mathematical Notation & Asymptotic Bounds
 
 In algorithmic analysis, **asymptotic notation** describes the limiting behavior of an algorithm's execution time or memory footprint as input size n approaches infinity:

@@ -1,4 +1,49 @@
+### Unit-4 Topic Overview
+
+```mermaid
+flowchart LR
+  U4["Unit 4: File Handling and Object-Oriented Programming"]
+  M1["1. File Handling Streams and Context Managers"]
+  M2["2. OOP, Dunder Methods and Inheritance"]
+
+  S1A["Text and Binary File Access Modes"]
+  S1B["with open Context Manager Protocol"]
+  S1C["Cursor Navigation: tell() and seek()"]
+
+  S2A["Classes, Objects, self and Attributes"]
+  S2B["Dunder Methods and Operator Overloading"]
+  S2C["Multiple Inheritance and C3 MRO"]
+  S2D["Polymorphism and Composition"]
+
+  U4 --> M1
+  U4 --> M2
+
+  M1 --> S1A
+  M1 --> S1B
+  M1 --> S1C
+
+  M2 --> S2A
+  M2 --> S2B
+  M2 --> S2C
+  M2 --> S2D
+
+  style U4 fill:#1e3a8a,stroke:#60a5fa,stroke-width:2.5px,color:#ffffff
+  style M1 fill:#4338ca,stroke:#818cf8,stroke-width:2px,color:#ffffff
+  style M2 fill:#0f766e,stroke:#2dd4bf,stroke-width:2px,color:#ffffff
+  style S1A fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1B fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S1C fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,color:#1e1b4b
+  style S2A fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2B fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2C fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+  style S2D fill:#f0fdfa,stroke:#14b8a6,stroke-width:1.5px,color:#134e4a
+```
+
+---
+
 ### 1. Complete 9-Tier File Access Modes Matrix
+
+A **file stream** connects a Python program to a disk file via a sequential read/write **cursor** (byte offset); **EOF** stands for **End of File**. Append `'b'` (binary raw bytes, e.g., `'rb'`, `'wb'`, `'ab'`) or `'t'` (default text mode), or use `'x'` (exclusive creation; fails with `FileExistsError` if the file already exists).
 
 | Mode | Initial Cursor Position | File Existence Requirement | Truncation Behavior |
 | :---: | :--- | :--- | :--- |
@@ -11,7 +56,8 @@
 
 ### 2. The Context Manager Protocol (`with` Statement)
 
-Always open files using `with open(...) as f:`. It implements the context management protocol (`__enter__` and `__exit__`), guaranteeing deterministic file handle cleanup and operating system (OS) descriptor release even if unhandled runtime exceptions occur!
+- **Deterministic Cleanup:** Always open files with `with open(...) as f:`, which uses `__enter__()` and `__exit__()` to release the Operating System (OS) file descriptor even if a runtime exception occurs.
+- **Cursor Navigation:** `f.tell()` returns the current cursor byte offset, while `f.seek(offset, whence=0)` moves the cursor to a target position (`0` = start, `1` = current, `2` = EOF).
 
 ```python
 # File Pointer Manipulation with seek() and tell()

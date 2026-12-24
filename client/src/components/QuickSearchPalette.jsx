@@ -81,9 +81,8 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
       }
     });
 
-    // 1.5 Auto-Indexed Markdown Sections & Headings (All 14 Subjects)
+    // 1.5 Auto-Indexed Markdown Sections, Examples, Assignments, Revision, PYQs & Labs (All 14 Subjects across B.Tech + BCA)
     SECTION_SEARCH_INDEX.forEach((sec) => {
-      if ((sec.program || 'BTECH') !== activeProgram) return;
       items.push(sec);
     });
 
@@ -172,19 +171,92 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
     return items;
   }, [subjects, activeProgram]);
 
-  // Filtered results
+  // Filtered & ranked multi-token + typo-tolerant results
   const filteredResults = useMemo(() => {
+    const matchesCategory = (item) => {
+      if (filterCategory === 'all') return true;
+      if (filterCategory === 'concepts') return item.type === 'theorems' || item.type === 'formulas';
+      if (filterCategory === 'practice') return item.type === 'assignments' || item.type === 'papers';
+      if (filterCategory === 'labs_rev') return item.type === 'labs' || item.type === 'revision';
+      return item.type === filterCategory;
+    };
+
     const q = query.trim().toLowerCase();
-    return indexedItems.filter(item => {
-      if (filterCategory !== 'all' && item.type !== filterCategory) return false;
-      if (!q) return true;
-      return (
-        item.title.toLowerCase().includes(q) ||
-        item.subtitle.toLowerCase().includes(q) ||
-        item.keywords.toLowerCase().includes(q)
-      );
-    }).slice(0, 14); // Top 14 results for instant responsiveness
-  }, [indexedItems, query, filterCategory]);
+    if (!q) {
+      return indexedItems.filter(matchesCategory).slice(0, 18);
+    }
+
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const hasEditDist1 = (token, word) => {
+      if (token.length < 4 || Math.abs(token.length - word.length) > 1) return false;
+      let diffs = 0;
+      let i = 0;
+      let j = 0;
+      while (i < token.length && j < word.length) {
+        if (token[i] === word[j]) {
+          i++;
+          j++;
+        } else {
+          diffs++;
+          if (diffs > 1) return false;
+          if (token.length > word.length) i++;
+          else if (word.length > token.length) j++;
+          else {
+            i++;
+            j++;
+          }
+        }
+      }
+      if (i < token.length || j < word.length) diffs++;
+      return diffs <= 1;
+    };
+
+    const scored = [];
+    for (const item of indexedItems) {
+      if (!matchesCategory(item)) continue;
+      const tLow = (item.title || '').toLowerCase();
+      const sLow = (item.subtitle || '').toLowerCase();
+      const kLow = (item.keywords || '').toLowerCase();
+      const combined = `${tLow} ${sLow} ${kLow}`;
+      let words = null;
+
+      let matchedCount = 0;
+      let score = 0;
+      for (const tok of tokens) {
+        if (tLow.includes(tok)) {
+          matchedCount++;
+          score += tLow.startsWith(tok) ? 45 : 30;
+        } else if (sLow.includes(tok)) {
+          matchedCount++;
+          score += 18;
+        } else if (kLow.includes(tok)) {
+          matchedCount++;
+          score += 10;
+        } else if (tok.length >= 4) {
+          if (!words) words = combined.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+          if (words.some((w) => w.startsWith(tok) || hasEditDist1(tok, w))) {
+            matchedCount++;
+            score += 7;
+          }
+        }
+      }
+
+      if (matchedCount < tokens.length) continue;
+
+      if (tLow === q) score += 140;
+      else if (tLow.startsWith(q)) score += 90;
+      else if (tLow.includes(q)) score += 55;
+      if (item.type === 'theorems' || item.type === 'formulas') score += 16;
+      if (item.type === 'sections' && item.badge && !item.badge.includes('PYQ')) score += 8;
+      if (item.badge === 'EXAMPLE' || item.badge === 'DERIVATION') score += 12;
+      if (!item.program || item.program === activeProgram) score += 22;
+
+      scored.push({ item, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 22).map((s) => s.item);
+  }, [indexedItems, query, filterCategory, activeProgram]);
 
   // Keyboard navigation
   const handleKeyDown = (e) => {
@@ -206,7 +278,10 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
     onSelectResult?.({
       subjectId: item.subjectId,
       unitNum: item.unitNum,
-      topicTitle: item.title
+      sectionId: item.sectionId,
+      topicTitle: item.title,
+      targetTab: item.targetTab || 'notes-reader',
+      query
     });
     onClose();
   };
@@ -250,10 +325,11 @@ export default function QuickSearchPalette({ isOpen, onClose, onSelectResult, on
         <div className="quick-search-categories">
           {[
             { id: 'all', label: 'All Results', count: indexedItems.length },
-            { id: 'sections', label: 'Topics & Sections', icon: FileText },
-            { id: 'theorems', label: 'Theorems & Concepts', icon: BookOpen },
-            { id: 'formulas', label: 'Formulas & Laws', icon: Zap },
-            { id: 'units', label: 'Units & Syllabus', icon: Compass }
+            { id: 'sections', label: 'Notes & Topics', icon: FileText },
+            { id: 'concepts', label: 'Theorems & Formulas', icon: Zap },
+            { id: 'practice', label: 'Assignments & PYQs', icon: Hash },
+            { id: 'labs_rev', label: 'Labs & Revision', icon: BookOpen },
+            { id: 'units', label: 'Units', icon: Compass }
           ].map(cat => (
             <button
               key={cat.id}

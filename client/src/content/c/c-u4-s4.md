@@ -1,98 +1,106 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
+> 📊 **Table 3.2: Standard File Opening Modes in `fopen()`**
 
-> 📊 **Table 3.2: Standard File Opening Modes in fopen()**
+| Mode | Permitted Operation | If File Already Exists | If File Does NOT Exist |
+| :--- | :--- | :--- | :--- |
+| **`"r"`** | Read only | Opens at start; preserves content | Returns `NULL` (does not create) |
+| **`"w"`** | Write only | Erases (truncates) content to 0 bytes | Creates a new empty file |
+| **`"a"`** | Append (write at end) | Preserves content; writes at EOF | Creates a new empty file |
+| **`"r+"`** | Read & Write (update) | Opens at start; preserves content | Returns `NULL` |
+| **`"w+"`** | Read & Write | Erases existing content to 0 bytes | Creates a new empty file |
+| **`"a+"`** | Read & Append | Reads from start; appends at EOF | Creates a new empty file |
 
-Mode Permitted Operation If File Already Exists If File Does NOT Exist
-"r" Read only Opens at start; preserves content Returns NULL (does not create)
-"w" Write only Erases (truncates) content to 0 bytes Creates a new empty file
-"a" Append (write at end) Preserves content; writes at EOF Creates a new empty file
-"r+" Read & Write (update) Opens at start; preserves content Returns NULL
-"w+" Read & Write Erases existing content to 0 bytes Creates a new empty file
-"a+" Read & Append Reads from start; appends at EOF Creates a new empty file
-- **WORKED EXAMPLE 3.1:** COMPLETE C PROGRAM USING FOPEN, FPRINTF, FSCANF, AND
-FCLOSE
+- **Worked Example 3.1 — Complete C Program Using `fopen`, `fprintf`, `fscanf`, and `fclose`:**
+
+```c
 #include <stdio.h>
+
 int main() {
-FILE *fp;
-int roll; float marks;
-/* Phase 1: Write formatted student records to disk */
-fp = fopen("marks.txt", "w");
-if (fp == NULL) { printf("Error opening file!\n"); return 1; }
-fprintf(fp, "%d %.2f\n", 101, 88.50);
-fprintf(fp, "%d %.2f\n", 102, 92.00);
-fclose(fp);                              /* Flush buffer & close write
-stream */
-/* Phase 2: Re-open and read back until EOF */
-fp = fopen("marks.txt", "r");
-if (fp == NULL) { printf("File not found!\n"); return 1; }
-while (fscanf(fp, "%d %f", &roll, &marks) == 2) {   /* Checks 2 items
-matched */
-printf("Roll = %d, Marks = %.2f\n", roll, marks);
+    FILE *fp;
+    int roll;
+    float marks;
+
+    /* Phase 1: Write formatted student records to disk */
+    fp = fopen("marks.txt", "w");
+    if (fp == NULL) { printf("Error opening file!\n"); return 1; }
+    fprintf(fp, "%d %.2f\n", 101, 88.50);
+    fprintf(fp, "%d %.2f\n", 102, 92.00);
+    fclose(fp);                              /* Flush buffer & close write stream */
+
+    /* Phase 2: Re-open and read back until EOF */
+    fp = fopen("marks.txt", "r");
+    if (fp == NULL) { printf("File not found!\n"); return 1; }
+    while (fscanf(fp, "%d %f", &roll, &marks) == 2) {   /* Checks 2 items matched */
+        printf("Roll = %d, Marks = %.2f\n", roll, marks);
+    }
+    fclose(fp);
+    return 0;
 }
-fclose(fp);
-return 0;
-}
+```
 
 ### 4. Dynamic Memory Allocation (DMA)
 
-
 #### 4.1 Introduction: Static vs. Dynamic Memory Allocation
 
-- **Limitation of Static Allocation:** Standard arrays (int a[100];) fix size at compile time on the
-Stack—wasting memory if underused or overflowing if exceeded.
-- **Definition & Header:** DMA allocates, resizes, and releases exact memory blocks from the Heap
-at run time using library functions declared in <stdlib.h> (malloc, calloc, realloc, free).
+- **Limitation of Static Allocation:** Standard arrays (e.g., `int a[100];`) fix their size at compile time on the Stack—wasting memory if underused or overflowing if exceeded.
+- **Definition & Header:** **DMA** (Dynamic Memory Allocation) allocates, resizes, and releases exact memory blocks from the Heap at run time using library functions declared in `<stdlib.h>` (`malloc`, `calloc`, `realloc`, `free`).
 
 > 📊 **Table 4.1: Comparison Matrix — Static vs. Dynamic Memory Allocation**
 
-Computational & Problem Solving in C • Unit-IV Study Notes
+| Feature | Static Memory Allocation | Dynamic Memory Allocation (DMA) |
+| :--- | :--- | :--- |
+| **Allocation Time** | Compile time (fixed before execution) | Run time (decided during execution) |
+| **Memory Segment** | Stack (local) or Data Segment (global/static) | Heap memory segment |
+| **Resizability** | Impossible to grow or shrink | Can grow or shrink anytime via `realloc()` |
+| **Lifetime & Cleanup** | Automatically freed when scope exits | Persists until `free()` (else Memory Leak) |
 
-Feature Static Memory Allocation Dynamic Memory Allocation (DMA)
-Allocation Time Compile time (fixed before execution) Run time (decided during execution)
-Memory Segment Stack (local) or Data Segment
-(global/static)
-Heap memory segment
-Resizability Impossible to grow or shrink Can grow or shrink anytime via
-realloc()
-Lifetime &
-Cleanup
-Automatically freed when scope exits Persists until free() (else Memory Leak)
-C Process RAM Segments
-High
-Low
-STACK (Local vars, Static) ↓
-Free Growth Space
-HEAP (malloc/calloc/realloc) ↑
-DATA / BSS (Block Started by Symbol — uninitialized global & static)
-TEXT / CODE (Instructions)
-Heap Block States by DMA Function
-- **malloc(12):** Single 12B Block (Garbage Values)
-- **calloc(3, 4):** 0 0 0
-3 Blocks × 4B = 12B (All Zero-Initialized)
-- **realloc(p,20):** Old 12B Preserved +8B (Garbage)
-- **Figure 4.1:** C Process Memory Architecture (Left) and Heap Block Mechanics for malloc, calloc, and
-realloc (Right).
+```interactive_lab
+{"type":"algo_memory_lab","preset":"pointer_dma","title":"Interactive C Stack vs Heap Memory & malloc()/free() Trace"}
+```
 
-#### 4.2 Detailed Study of malloc(), calloc(), and realloc()
+```mermaid
+flowchart LR
+    subgraph MEM["C Process RAM Segments (High to Low)"]
+        M1["STACK: Local vars, Static frames (grows down)"]
+        M2["Free Growth Space"]
+        M3["HEAP: malloc, calloc, realloc (grows up)"]
+        M4["DATA / BSS: Global & Static vars"]
+        M5["TEXT / CODE: Compiled Instructions"]
+        M1 --- M2 --- M3 --- M4 --- M5
+    end
 
-- **1. malloc() — Memory Allocation:** 
-- **Syntax:** ptr = (cast_type *) malloc(size_in_bytes); (e.g., (int *) malloc(n *
-sizeof(int))).
-- **Working:** Allocates one single contiguous block of size_in_bytes bytes from the Heap;
-returns void * or NULL on failure. Leaves bytes uninitialized (garbage); faster than
-calloc().
-2. calloc() — Contiguous Allocation:
-- **Syntax:** ptr = (cast_type *) calloc(num_elements, size_of_each_element);
-- **Working:** Takes two arguments and reserves num_elements × size_of_each_element
-contiguous bytes, automatically zero-initializing every bit to 0. Slightly slower due to zero-fill
-step.
-3. realloc() — Re-Allocation (Resizing Heap Blocks):
-- **Syntax:** new_ptr = (cast_type *) realloc(old_ptr, new_total_size_in_bytes);
-- **Working:** Expands/shrinks in-place if adjacent heap RAM is free; otherwise allocates a new
-block, copies existing data (`min(old, new)`, the smaller of old and new byte sizes), frees the old block, and returns the new base
-address. Extra expanded bytes hold garbage.
-Computational & Problem Solving in C • Unit-IV Study Notes
+    subgraph DMA["Heap Block States by DMA Function"]
+        D1["malloc(12): Single 12B Block (Garbage Values)"]
+        D2["calloc(3, 4): 3 Blocks x 4B = 12B (All Zero-Initialized)"]
+        D3["realloc(p, 20): Old 12B Preserved + 8B (Garbage)"]
+    end
+
+    style MEM fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style DMA fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    style M1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style M2 fill:#f8fafc,stroke:#94a3b8,color:#334155
+    style M3 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style M4 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style M5 fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style D1 fill:#fef3c7,stroke:#d97706,color:#78350f
+    style D2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style D3 fill:#faf5ff,stroke:#9333ea,color:#581c87
+```
+
+> 🖼️ **Figure 4.1:** C Process Memory Architecture (Left) and Heap Block Mechanics for `malloc`, `calloc`, and `realloc` (Right).
+
+#### 4.2 Detailed Study of `malloc()`, `calloc()`, and `realloc()`
+
+1. **`malloc()` — Memory Allocation:**
+   - **Syntax:** `ptr = (cast_type *) malloc(size_in_bytes);` (e.g., `(int *) malloc(n * sizeof(int))`).
+   - **Working:** Allocates one single contiguous block of `size_in_bytes` bytes from the Heap; returns `void *` on success or `NULL` on failure. Leaves bytes uninitialized (garbage), making it faster than `calloc()`.
+2. **`calloc()` — Contiguous Allocation:**
+   - **Syntax:** `ptr = (cast_type *) calloc(num_elements, size_of_each_element);`
+   - **Working:** Takes two arguments and reserves `num_elements * size_of_each_element` contiguous bytes, automatically zero-initializing every bit to `0`. Slightly slower due to the zero-fill step.
+3. **`realloc()` — Re-Allocation (Resizing Heap Blocks):**
+   - **Syntax:** `new_ptr = (cast_type *) realloc(old_ptr, new_total_size_in_bytes);`
+   - **Working:** Expands or shrinks the block in-place if adjacent heap RAM is free; otherwise allocates a new block, copies existing data ($\min(\text{old}, \text{new})$ bytes), frees the old block, and returns the new base address. Extra expanded bytes hold garbage.
 
 ---
 

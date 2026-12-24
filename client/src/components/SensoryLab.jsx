@@ -1636,17 +1636,34 @@ export default function SensoryLab({
         });
       }
 
-      // Auto-scroll to matched heading when jumped from Ctrl+K Section Search
+      // Auto-scroll & pulse-highlight matched heading, example, or derivation when jumped from Ctrl+K Search
       if (subjectContext?.targetTopic && rootEl) {
-        const needle = String(subjectContext.targetTopic).toLowerCase().trim();
+        const needle = String(subjectContext.targetTopic).toLowerCase().replace(/[…]/g, '').trim();
+        const tokens = needle.split(/\s+/).filter((t) => t.length >= 3);
         if (needle) {
-          const headings = rootEl.querySelectorAll('h1, h2, h3, h4, h5, h6');
-          for (const h of headings) {
-            const txt = (h.textContent || '').toLowerCase();
+          const candidates = rootEl.querySelectorAll('h1, h2, h3, h4, h5, h6, .example-header-title, .derivation-title, .worked-example-box, .handwritten-list-item');
+          let bestEl = null;
+          let bestScore = 0;
+          for (const el of candidates) {
+            const txt = (el.textContent || '').toLowerCase();
             if (txt.includes(needle)) {
-              h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              bestEl = el;
+              bestScore = 999;
               break;
             }
+            if (tokens.length > 0) {
+              const hits = tokens.filter((t) => txt.includes(t)).length;
+              if (hits === tokens.length && hits > bestScore) {
+                bestEl = el;
+                bestScore = hits;
+              }
+            }
+          }
+          if (bestEl) {
+            const target = bestEl.closest('.worked-example-box') || bestEl;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.classList.add('acn-search-jump-highlight');
+            setTimeout(() => target.classList.remove('acn-search-jump-highlight'), 2400);
           }
         }
       }
@@ -1722,7 +1739,7 @@ export default function SensoryLab({
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
       window.removeEventListener('scroll', onWindowScroll);
     };
-  }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic]);
+  }, [currentSubjectId, selectedUnitNum, themeMode, loadedNotes.loading, loadedNotes.canonicalId, subjectContext?.targetTopic, subjectContext?.searchStamp]);
 
   const handleSetThemeMode = (mode) => {
     const safeMode = mode === 'clean' ? 'clean' : 'cyber';
@@ -2608,12 +2625,12 @@ export default function SensoryLab({
   //          Download Unit PDF, and All 4 Units PDF
   // ══════════════════════════════════════════════════════════════════
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
       {/* -------------------------------------------------------------------
          PART A: READER HEADER & ADVANCED CONTROLS
          Theme Mode Selector, Bookmark, Print
          ------------------------------------------------------------------- */}
-      <div className="glass-panel" style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
+      <div className="glass-panel" style={{ padding: '10px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
         <div style={{ flex: '1 1 320px', minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
             <span className="badge-neon font-display">
@@ -3045,7 +3062,7 @@ export default function SensoryLab({
           style={{ 
             display: 'flex', 
             flexDirection: 'column', 
-            gap: '16px',
+            gap: '10px',
             position: 'relative',
             borderRadius: '16px',
             width: '100%',
@@ -3149,7 +3166,7 @@ export default function SensoryLab({
           {/* Top Unit Banner */}
           <div style={{ 
             borderBottom: themeMode === 'clean' ? '2px solid #e2e8f0' : '2px solid rgba(255, 255, 255, 0.12)', 
-            paddingBottom: '18px' 
+            paddingBottom: '12px' 
           }}>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap' }}>
               <span className="badge-crimson">UNIT {selectedUnitNum}</span>

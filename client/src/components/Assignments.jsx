@@ -3,6 +3,7 @@ import katex from 'katex';
 import { Eye, EyeOff, CheckCircle2, Circle, Layers, ArrowLeft, Sparkles, Timer, Play, RotateCcw, Award, AlertTriangle } from 'lucide-react';
 import QuestionFigure from './QuestionFigure';
 import ProgramSwitcher from './ProgramSwitcher';
+import { findElementByTopicAttr, scrollAndHighlightElement } from '../utils/scrollHighlight';
 import {
   ASSIGNMENT_SUBJECTS,
   loadSubjectAssignments,
@@ -191,8 +192,9 @@ export default function Assignments({
     if (targetSubKey) setSubjectKey(targetSubKey);
     if (targetUnit) setUnitNum(targetUnit);
     if (targetSec) setSectionId(targetSec);
+    if (initialTarget?.searchStamp) setDifficultyFilter('all');
     setRevealedMap({});
-  }, [targetSubKey, targetUnit, targetSec]);
+  }, [targetSubKey, targetUnit, targetSec, initialTarget?.searchStamp]);
 
   useEffect(() => {
     if (!programSubjects.some((s) => s.key === subjectKey) && programSubjects[0]) {
@@ -251,6 +253,14 @@ export default function Assignments({
     if (difficultyFilter === 'all') return allQuestions;
     return allQuestions.filter((q) => (q.level || 'easy').toLowerCase() === difficultyFilter);
   }, [allQuestions, difficultyFilter]);
+
+  useEffect(() => {
+    if (loading || !initialTarget?.topicTitle || !filteredQuestions.length) return;
+    const targetEl = findElementByTopicAttr(document, 'data-asg-question', initialTarget.topicTitle);
+    if (targetEl) {
+      return scrollAndHighlightElement(targetEl, { block: 'center', delayMs: 220 });
+    }
+  }, [loading, initialTarget?.topicTitle, initialTarget?.searchStamp, filteredQuestions]);
 
   const solvedCount = allQuestions.filter((q) => completedMap[q.id]).length;
   const allRevealed = filteredQuestions.length > 0 && filteredQuestions.every((q) => revealedMap[q.id]);
@@ -836,6 +846,7 @@ export default function Assignments({
             return (
               <div
                 key={item.id}
+                data-asg-question={item.q || ''}
                 className={`worked-example-box ${levelClass}`}
                 style={{ margin: 0 }}
               >

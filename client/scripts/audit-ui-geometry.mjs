@@ -85,6 +85,38 @@ function checkSvgGeometryEval() {
     }
   });
 
+  document.querySelectorAll('.ai-diagram-fallback, .mermaid-error-box').forEach((el, idx) => {
+    problems.push(`Rendered Mermaid syntax fallback #${idx}: ${el.textContent.trim().slice(0, 90)}`);
+  });
+
+  // Check Mermaid node text contrast (catches white-on-pastel or black-on-dark node regressions)
+  const parseRgb = (c) => {
+    const m = String(c || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] !== undefined ? parseFloat(m[4]) : 1 };
+  };
+  document.querySelectorAll('.is-mermaid svg g.node').forEach((node, idx) => {
+    const shape = node.querySelector('rect, polygon, circle, ellipse, path');
+    const lbl = node.querySelector('foreignObject span, foreignObject div, text');
+    if (!shape || !lbl) return;
+    const bg = parseRgb(getComputedStyle(shape).fill);
+    if (!bg || bg.a < 0.25) return;
+    const st = getComputedStyle(lbl);
+    const fg = parseRgb(lbl.tagName.toLowerCase() === 'text' ? st.fill : st.color);
+    if (!fg) return;
+    const bgLum = (0.299 * bg.r + 0.587 * bg.g + 0.114 * bg.b) / 255;
+    const fgLum = (0.299 * fg.r + 0.587 * fg.g + 0.114 * fg.b) / 255;
+    if (Math.abs(bgLum - fgLum) < 0.28) {
+      problems.push(`Low-contrast Mermaid node #${idx} "${lbl.textContent.trim().slice(0, 30)}" (bgLum=${bgLum.toFixed(2)}, fgLum=${fgLum.toFixed(2)})`);
+    }
+  });
+
+  const renderedChars = Array.from(document.querySelectorAll('.notes-html-content'))
+    .reduce((sum, el) => sum + (el.textContent || '').trim().length, 0);
+  if (renderedChars < 150) {
+    problems.push(`Blank or unloaded unit notes detected (renderedChars=${renderedChars})`);
+  }
+
   return problems;
 }
 
@@ -235,7 +267,8 @@ async function main() {
           sel.value = val;
           sel.dispatchEvent(new Event('change', { bubbles: true }));
         }, opt.value);
-        await page.waitForTimeout(450);
+        await page.waitForFunction(() => !/Loading .* notes/i.test(document.body.innerText), { timeout: 10000 }).catch(() => {});
+        await page.waitForTimeout(350);
 
         // Locate unit buttons in the left/top switcher (Unit 1..5)
         const unitCount = await page.evaluate(() => {
@@ -260,16 +293,23 @@ async function main() {
           }, u);
           if (!clicked && u > 1) continue;
 
-          await page.waitForTimeout(450);
+          await page.waitForFunction(() => !/Loading .* notes/i.test(document.body.innerText), { timeout: 10000 }).catch(() => {});
+          await page.waitForTimeout(550);
           const issues = await page.evaluate(checkSvgGeometryEval);
           for (const iss of issues) {
             unitProblems.push(`[${progLabel} | ${opt.label} | Unit ${u}] ${iss}`);
           }
 
-          // Capture screenshots of key interactive labs (ECharts RLC, AlgoMemoryLab, Digital Light LogicGateLab)
+          // Capture screenshots of key interactive labs & newly rewritten subjects
           if (screenshotDir) {
             fs.mkdirSync(screenshotDir, { recursive: true });
             if (progLabel === 'B.Tech CSE' && /BEEE/i.test(opt.label) && u === 1) {
+              const supStep = page.locator('.step-diagram-deck').filter({ hasText: /Superposition|Opposing/i }).first();
+              if (await supStep.count()) {
+                await supStep.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(250);
+                await supStep.screenshot({ path: path.join(screenshotDir, 'beee-u1-superposition.png') });
+              }
               const echartsCard = page.locator('.acn-lab-card').filter({ hasText: /RLC|Resonance/i }).first();
               if (await echartsCard.count()) {
                 await echartsCard.scrollIntoViewIfNeeded();
@@ -294,6 +334,42 @@ async function main() {
                 if (await cyberBtn.count()) await cyberBtn.click();
               }
             }
+            if (progLabel === 'B.Tech CSE' && /AI\s*&\s*ML/i.test(opt.label) && u === 1) {
+              const turing = page.locator('.notes-html-content').locator('text=First Artificial Neuron Model').first();
+              if (await turing.count()) await turing.scrollIntoViewIfNeeded();
+              await page.waitForTimeout(350);
+              await page.screenshot({ path: path.join(screenshotDir, 'aiml-u1-clean.png') });
+            }
+            if (progLabel === 'B.Tech CSE' && /AI\s*&\s*ML/i.test(opt.label) && u === 2) {
+              const searchCard = page.locator('.acn-lab-card').filter({ hasText: /Search Algorithms/i }).first();
+              if (await searchCard.count()) {
+                await searchCard.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(250);
+                await searchCard.screenshot({ path: path.join(screenshotDir, 'aiml-search-lab.png') });
+              }
+            }
+            if (progLabel === 'B.Tech CSE' && /Problem Solving using C/i.test(opt.label) && u === 1) {
+              const firstSvg = page.locator('.mermaid-diagram-wrap, .notes-html-content h4').first();
+              if (await firstSvg.count()) await firstSvg.scrollIntoViewIfNeeded();
+              await page.waitForTimeout(300);
+              await page.screenshot({ path: path.join(screenshotDir, 'c-u1-clean.png') });
+            }
+            if (progLabel === 'B.Tech CSE' && /Web Tech/i.test(opt.label) && u === 2) {
+              const cssCard = page.locator('.acn-lab-card').filter({ hasText: /Box Model/i }).first();
+              if (await cssCard.count()) {
+                await cssCard.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(250);
+                await cssCard.screenshot({ path: path.join(screenshotDir, 'webtech-css-lab.png') });
+              }
+            }
+            if (progLabel === 'BCA' && /Digital Electronics/i.test(opt.label) && u === 3) {
+              const ffCard = page.locator('.acn-lab-card').filter({ hasText: /Flip-Flop/i }).first();
+              if (await ffCard.count()) {
+                await ffCard.scrollIntoViewIfNeeded();
+                await page.waitForTimeout(250);
+                await ffCard.screenshot({ path: path.join(screenshotDir, 'bca-flipflop-lab.png') });
+              }
+            }
             if (progLabel === 'DSA' || (progLabel === 'B.Tech CSE' && /Data Structures/i.test(opt.label) && u === 2)) {
               const algoCard = page.locator('.acn-lab-card').filter({ hasText: /Recursion|Binary Search/i }).first();
               if (await algoCard.count()) {
@@ -304,6 +380,26 @@ async function main() {
             }
           }
         }
+      }
+    }
+
+    // Functional check & screenshot of Search Everything (Ctrl+K)
+    const searchBtn = page.locator('.nav-search-trigger').first();
+    if (await searchBtn.count()) {
+      await searchBtn.click();
+      await page.waitForTimeout(300);
+      const searchInput = page.locator('.quick-search-input').first();
+      if (await searchInput.count()) {
+        await searchInput.fill('superposition voltage');
+        await page.waitForTimeout(250);
+        const resultCount = await page.locator('.quick-search-item').count();
+        console.log('SEARCH_CHECK:', JSON.stringify({ query: 'superposition voltage', results: resultCount }));
+        if (resultCount < 2) unitProblems.push(`[Search Everything] expected >=2 results for "superposition voltage", got ${resultCount}`);
+        if (screenshotDir) {
+          await page.locator('.quick-search-palette-modal').first().screenshot({ path: path.join(screenshotDir, 'search-palette-test.png') });
+        }
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(150);
       }
     }
 

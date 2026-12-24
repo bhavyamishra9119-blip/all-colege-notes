@@ -315,3 +315,7 @@ A level-triggered JK Flip-Flop has propagation delay $t_p = 10\text{ ns}$ and re
    - While `CLK = 1`: **Master** reacts to $J, K$, while **Slave** gets inverted $\overline{CLK} = 0$ and stays locked.
    - At falling edge (`CLK: 1 → 0`): **Master** locks immediately ($\text{CLK}=0$), while **Slave** opens ($\overline{CLK}=1$) and copies Master's state to $Q$ **only once**, eliminating feedback racing completely.
 </example>
+
+```interactive_lab
+{"type":"flip_flop_lab","title":"Interactive Flip-Flop Sandbox (SR, D, T, JK)","defaultType":"JK"}
+```

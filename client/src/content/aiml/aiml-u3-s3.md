@@ -1,295 +1,174 @@
 > 🟢 **EXAM WEIGHTAGE:** 24 - 28 Marks | Strictly Aligned with Official 2026–27 Curriculum
 
-TYPES OF EXPERT SYSTEMS
-Symbolic / Logic-Based
-• Rule-Based (IF–THEN)
-• Frame-Based (Objects)
-• Model-Based (Causal)
-Uncertain & Case-Driven
-• Fuzzy ES (0.0 to 1.0)
-• Case-Based (CBR 4-R)
-Data-Driven & Hybrid
-• Neural ES (ANN Weights)
-• Hybrid (Neuro-Fuzzy)
+```mermaid
+flowchart TD
+    ROOT["Types of Expert Systems"] --> SYM["Symbolic & Logic-Based"]
+    ROOT --> UNC["Uncertain & Case-Driven"]
+    ROOT --> DAT["Data-Driven & Hybrid"]
 
-> 🖼️ **Figure 9: Classification Tree of Major Types of Expert Systems**
+    SYM --> S1["Rule-Based (IF-THEN)"]
+    SYM --> S2["Frame-Based (Objects)"]
+    SYM --> S3["Model-Based (Causal)"]
 
-ES Type Knowledge
-Representation
-Key Advantage Typical Application
-Rule-Based IF–THEN production rules Clear logic & strong
-explanations
-Medical diagnosis (MYCIN),
-tax rules
-Frame-Based Frames, slots & inheritance
-trees
-Clean object hierarchy &
-defaults
-Equipment configuration,
-catalogs
-Fuzzy ES Fuzzy sets & membership
-curves
-Handles linguistic
-vagueness well
-AC/HVAC control, auto-
-transmission
-Neural ES Trained neural network
-weights
-Learns directly from noisy
-data
-Credit fraud detection, vision
-Case-Based
-(CBR)
-Library of past problem
-cases
-No explicit rule writing
-needed
-IT support helpdesk, legal
-advice
-Model-Based Deep physical/causal
-equations
-Solves novel, unseen
-failures
-Spacecraft & electronic circuit
-faults
-Hybrid ES Combined (e.g., Rules +
-ANN)
-Balances learning +
-explainability
-Financial trading, smart
-robotics
+    UNC --> U1["Fuzzy ES (0.0 to 1.0)"]
+    UNC --> U2["Case-Based (CBR 4-R)"]
+
+    DAT --> D1["Neural ES (ANN Weights)"]
+    DAT --> D2["Hybrid (Neuro-Fuzzy)"]
+
+    style ROOT fill:#1e3a8a,stroke:#60a5fa,color:#ffffff
+    style SYM fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style UNC fill:#faf5ff,stroke:#9333ea,color:#581c87
+    style DAT fill:#ecfdf5,stroke:#16a34a,color:#14532d
+```
+
+**Comparison Matrix: Major Types of Expert Systems**
+
+| ES Type | Knowledge Representation | Key Advantage | Typical Application |
+| :--- | :--- | :--- | :--- |
+| **Rule-Based** | `IF–THEN` production rules | Clear logic and strong explanations | Medical diagnosis (MYCIN), tax rules |
+| **Frame-Based** | Frames, slots, and inheritance trees | Clean object hierarchy and defaults | Equipment configuration, catalogs |
+| **Fuzzy ES** | Fuzzy sets and membership curves | Handles linguistic vagueness well | AC/HVAC control, auto-transmission |
+| **Neural ES** | Trained Artificial Neural Network (ANN) weights | Learns directly from noisy data | Credit fraud detection, computer vision |
+| **Case-Based (CBR)** | Library of past problem cases | No explicit rule writing required | IT support helpdesk, legal advice |
+| **Model-Based** | Deep physical/causal equations | Solves novel, unseen hardware faults | Spacecraft and circuit fault diagnosis |
+| **Hybrid ES** | Combined paradigms (e.g., Rules + ANN) | Balances learning and explainability | Financial trading, smart robotics |
 
 ## PART III: KNOWLEDGE ENGINEERING & KNOWLEDGE ACQUISITION
 
-
-
-- **8. Knowledge Engineering:** Scope of Knowledge
-
+### 8. Knowledge Engineering: Scope of Knowledge
 
 #### 8.1 What Is Knowledge Engineering (KE)?
 
-- **Definition:** The engineering discipline dedicated to integrating human expertise into computer
-systems — encompassing the systematic acquisition, validation, representation, inferencing,
-and maintenance of domain knowledge.
-The 5 Core Stages of the Knowledge Engineering Process:
-- **1. 1. Knowledge Acquisition:** Collecting raw expertise from human experts, textbooks, manuals,
-and databases.
-- **2. 2. Knowledge Validation:** Verifying that acquired rules are consistent, complete, accurate, and
-free from contradictions using test cases.
-- **3. 3. Knowledge Representation:** Encoding validated knowledge into computer-readable forms
-(IF–THEN rules, frames, semantic networks, or predicate logic).
-- **4. 4. Inferencing:** Designing or configuring the Inference Engine to derive conclusions efficiently
-from the encoded knowledge.
-- **5. 5. Explanation & Justification:** Building transparent trace mechanisms so the ES explains its
-reasoning clearly to end users.
+- **Definition:** Knowledge Engineering (KE) is the engineering discipline of building human expertise into computer systems—covering acquisition, validation, representation, inferencing, and maintenance of domain knowledge.
+
+**The 5 Core Stages of the Knowledge Engineering Process:**
+
+1. **Knowledge Acquisition (KA):** Gathering raw expertise from human specialists, manuals, textbooks, and databases.
+2. **Knowledge Validation:** Checking acquired rules against test cases to remove contradictions, gaps, and errors.
+3. **Knowledge Representation:** Encoding validated knowledge into structured computer forms (`IF–THEN` rules, frames, semantic networks, or predicate logic).
+4. **Inferencing:** Configuring the Inference Engine (IE) to derive fast, accurate conclusions from encoded knowledge.
+5. **Explanation & Justification:** Adding transparent rule-trace logs so the ES explains `HOW` and `WHY` clearly to end users.
 
 #### 8.2 The DIKW (Data–Information–Knowledge–Wisdom) Hierarchy & Scope of Knowledge
 
-Understanding the DIKW Progression (From Raw Symbols to Wisdom):
-- **Data:** Raw, unorganized symbols or measurements with no context (e.g., 103.4).
-- **Information:** Processed, contextualized data answering who, what, where, when (e.g.,
-"Patient’s body temperature is 103.4°F").
-- **Knowledge:** Actionable rules, patterns, and relationships answering how (e.g., "Temperature >
-102°F with chills indicates acute infection requiring blood culture").
-- **Wisdom:** Deep ethical judgment and strategic foresight answering why and weighing long-term
-consequences.
-Five Major Types Defining the Scope of Knowledge in KE:
-1. 1. Declarative Knowledge ("Know-What"): Descriptive facts, concepts, objects, and textbook
-statements (e.g., "Copper conducts electricity"; "Fever is a symptom").
-2. 2. Procedural Knowledge ("Know-How"): Step-by-step instructions, operational sequences,
-and decision rules explaining how to accomplish a task (e.g., how to troubleshoot a dead
-router).
-3. 3. Heuristic Knowledge ("Rules of Thumb"): Unwritten intuition, shortcuts, and educated
-guesses accumulated by veterans over decades of practice.
-4. 4. Meta-Knowledge ("Knowledge About Knowledge"): High-level control knowledge that
-tells the Inference Engine which rule set is most reliable, fastest, or most relevant to try first.
-- **5. 5. Structural Knowledge:** Relationships linking concepts together — such as is-a
-(classification), part-of (composition), and causes (causal links).
+- **Understanding the DIKW Progression:**
+  - **Data:** Raw, unorganized symbols or numbers with zero context (e.g., `103.4`).
+  - **Information:** Contextualized data answering *who, what, where, when* (e.g., *"Patient body temperature is 103.4°F"*).
+  - **Knowledge:** Actionable rules and patterns answering *how* (e.g., *"Temperature > 102°F with chills suggests acute infection requiring blood culture"*).
+  - **Wisdom:** Strategic judgment and ethics answering *why* and weighing long-term impact.
 
-Two Additional Knowledge Dimensions Every Student Must Know:
-- **Explicit vs. Tacit Knowledge:** Explicit knowledge is written down in books/manuals (easy to
-capture); Tacit knowledge lives subconsciously inside an expert’s mind (hardest to extract!).
-Shallow (Surface) vs. Deep Knowledge: Shallow knowledge links inputs directly to outputs
-via shortcuts (IF warning_light THEN check_oil); Deep knowledge captures underlying
-scientific/causal principles (thermodynamics, anatomy).
-A. The 5-Stage Knowledge Engineering Process
+**Five Major Types Defining the Scope of Knowledge in KE:**
 
-1. **Acquire:** Elicit Facts
+1. **Declarative Knowledge ("Know-What"):** Descriptive facts, definitions, and concepts (e.g., *"Copper conducts electricity"*).
+2. **Procedural Knowledge ("Know-How"):** Step-by-step instructions and decision rules explaining how to perform a task (e.g., how to reset and debug a router).
+3. **Heuristic Knowledge ("Rules of Thumb"):** Intuition, shortcuts, and educated guesses gained by veterans over decades of practice.
+4. **Meta-Knowledge ("Knowledge About Knowledge"):** High-level control knowledge telling the Inference Engine which rule set is fastest, safest, or most reliable to try first.
+5. **Structural Knowledge:** Relationships linking concepts together—such as `is-a` (classification), `part-of` (composition), and `causes` (causal links).
 
-2. **Validate:** Verify Rules
+- **Two Additional Knowledge Dimensions:**
+  - **Explicit vs. Tacit Knowledge:** **Explicit** knowledge is written in books/manuals (easy to capture); **Tacit** knowledge lives subconsciously inside an expert's head (hardest to extract).
+  - **Shallow (Surface) vs. Deep Knowledge:** **Shallow** knowledge maps symptoms directly to fixes (`IF warning_light THEN check_oil`); **Deep** knowledge captures underlying physics, chemistry, or anatomy.
 
-3. **Represent:** Code KB
+```mermaid
+flowchart LR
+    subgraph KE["A. 5-Stage KE Process"]
+        K1["1. Acquire"] --> K2["2. Validate"] --> K3["3. Represent"] --> K4["4. Infer"] --> K5["5. Explain"]
+    end
+    subgraph DIKW["B. DIKW Hierarchy"]
+        D1["Raw Data"] --> D2["Information"] --> D3["Knowledge (ES Focus)"] --> D4["Wisdom"]
+    end
 
-4. **Infer:** Run Engine
+    style K1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style K5 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style D1 fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    style D3 fill:#fef3c7,stroke:#d97706,color:#92400e
+    style D4 fill:#faf5ff,stroke:#9333ea,color:#581c87
+```
 
-5. **Explain**
+**Scope of Domain Knowledge Types**
 
-HOW / WHY
-B. DIKW Knowledge Hierarchy
-Wisdom
-Knowledge (ES Focus)
-Information (Context)
-Raw Data (Numbers / Symbols)
-C. Scope of Domain Knowledge
-• Declarative (Facts) vs. Procedural (Steps)
-• Heuristic (Shortcuts) & Structural (Links)
-• Meta-Knowledge (Rules about Rules)
-• Explicit vs. Tacit | Shallow vs. Deep
-
-> 🖼️ **Figure 10: Knowledge Engineering Lifecycle, DIKW Hierarchy, and Scope of Domain Knowledge**
-
-Knowledge
-Type
-Core Meaning Concrete Example
-Declarative Know-what (static facts & concepts) "Normal human body temperature is 98.6°F."
-Procedural Know-how (action steps & rules) "To reset server: stop service → clear cache →
-restart."
-Heuristic Experience-based rules of thumb "If engine clicks rapidly on startup, check battery
-first."
-Meta-
-Knowledge
-Knowledge about selecting/using
-knowledge
-"Check high-probability common faults before
-rare ones."
-Structural Relationships linking concepts together "Piston is part-of Engine; Diesel is a-kind-of
-Fuel."
+| Knowledge Type | Core Meaning | Concrete Example |
+| :--- | :--- | :--- |
+| **Declarative** | Know-what (static facts and concepts) | *"Normal human body temperature is 98.6°F."* |
+| **Procedural** | Know-how (action steps and rules) | *"To reset server: stop service $\rightarrow$ clear cache $\rightarrow$ restart."* |
+| **Heuristic** | Experience-based rules of thumb | *"If engine clicks rapidly on startup, check battery first."* |
+| **Meta-Knowledge** | Knowledge about selecting/using knowledge | *"Check high-probability common faults before rare ones."* |
+| **Structural** | Relationships linking concepts together | *"Piston is part-of Engine; Diesel is a-kind-of Fuel."* |
 
 ### 9. Difficulties in Knowledge Acquisition (The KA Bottleneck)
 
+#### 9.1 Why Knowledge Acquisition Is the Hardest Stage
 
-#### 9.1 Why Knowledge Acquisition Is the Hardest Stage in Building an ES
-
-The Knowledge Acquisition Bottleneck: Coined by Edward Feigenbaum, this refers to the well-
-known fact that extracting, structuring, and verifying knowledge from human experts is the
-slowest, most expensive, and most error-prone stage of creating an Expert System.
-
+- **The Knowledge Acquisition Bottleneck (Edward Feigenbaum):** Extracting, structuring, and verifying expertise from human specialists is consistently the slowest, costliest, and most error-prone phase of building an Expert System.
 
 #### 9.2 Categorized Breakdown of Major KA Difficulties
 
-Group A — Expert-Related Difficulties:
+- **Group A — Expert-Related Difficulties:**
+  1. **Tacit / Subconscious Expertise (Polanyi's Paradox):** Seasoned experts *"know more than they can tell"* and struggle to turn intuitive judgment into rigid `IF–THEN` rules.
+  2. **Scarcity & Limited Availability:** Top experts are busy with critical real-world work and rarely have spare hours for long interviews.
+  3. **Reluctance & Job-Security Fear:** Some experts hold back trade secrets out of fear that the ES might replace them.
+  4. **Cognitive Biases & Inconsistency:** Humans can give slightly different answers on different days, miss rare edge cases, or overestimate familiar rules.
+- **Group B — Knowledge Engineer-Related Difficulties:**
+  5. **Vocabulary & Communication Gap:** The Knowledge Engineer (KE) initially lacks domain jargon, risking misunderstood terms or oversimplified rules.
+  6. **Interviewing & Modeling Errors:** Asking leading questions or picking the wrong representation format distorts the expert's true logic.
+  7. **Cognitive Overload:** Merging hours of transcripts, diagrams, and exceptions without creating rule contradictions is mentally exhausting.
+- **Group C — Domain & Knowledge-Related Difficulties:**
+  8. **Multi-Expert Conflicts:** Different specialists often disagree on best practices, priorities, or diagnostic thresholds.
+  9. **Uncertainty & Incomplete Knowledge:** Real-world domains involve noisy sensors, exceptions, and probabilities instead of neat binary truths.
+  10. **Dynamic / Evolving Knowledge:** Medical guidelines, tax laws, and software stacks change constantly, making static rule bases stale unless regularly updated.
 
-1. **Tacit / Subconscious Expertise (Polanyi’s Paradox):** Seasoned experts solve problems almost instinctively — they "know much more than they can tell" and struggle to translate intuitive judgment into explicit IF–THEN rules.
+```mermaid
+flowchart TD
+    EF["Expert Factors: Tacit Skill, Scarcity, Fear, Bias"] --> BOT["The KA Bottleneck"]
+    ED["Engineer & Domain: Jargon Gap, Multi-Expert Conflict, Dynamic Rules"] --> BOT
+    BOT --> IMP1["High Cost & Project Delays"]
+    BOT --> IMP2["Incomplete or Contradictory KB"]
 
-2. **Scarcity & Limited Availability:** The best experts are busy doing critical real-world work and rarely have spare hours for lengthy interviews.
+    style EF fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style ED fill:#faf5ff,stroke:#9333ea,color:#581c87
+    style BOT fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style IMP1 fill:#fef3c7,stroke:#d97706,color:#92400e
+    style IMP2 fill:#fef3c7,stroke:#d97706,color:#92400e
+```
 
-3. **Reluctance & Job-Security Fear:** Some experts hesitate to share trade secrets out of fear that the finished Expert System might replace them or diminish their value.
+**KA Difficulties and Effective Mitigation Strategies**
 
-4. **Cognitive Biases & Inconsistency:** Humans occasionally give inconsistent answers across different days, overlook edge cases, or overstate confidence in familiar solutions.
-Group B — Knowledge Engineer-Related Difficulties:
-
-5. **Vocabulary & Communication Gap:** The Knowledge Engineer often lacks deep domain jargon initially, leading to misunderstood terms or oversimplified rules.
-
-6. **Interviewing & Modeling Errors:** Asking leading questions or choosing the wrong representation format distorts the expert’s true reasoning process.
-
-- **7. Cognitive Overload:** Sifting through hours of transcripts, diagrams, and exceptions without
-
-introducing contradictions is mentally exhausting.
-Group C — Domain & Knowledge-Related Difficulties:
-
-- **8. Multi-Expert Conflicts:** When two or more experts are consulted, they frequently disagree
-
-on best practices, priorities, or diagnostic thresholds.
-
-9. **Uncertainty & Incomplete Knowledge:** Real-world domains contain noisy data, exceptions to every rule, and probabilistic judgments rather than neat binary truths.
-
-10. **Dynamic / Evolving Knowledge:** Medical guidelines, tax laws, and software systems change continuously — making captured knowledge stale unless continuously updated.
-
-1. **Expert Factors**
-
-• Tacit / intuitive skill
-• Busy / scarce time
-• Fear of job loss
-• Cognitive biases
-• Hard to verbalize
-
-2. **Engineer & Domain**
-
-• Jargon / vocab gap
-• Multi-expert conflict
-• Noisy / uncertain data
-• Fast-changing rules
-• Modeling distortion
-THE KA
-BOTTLENECK
-High Cost & Delays
-Incomplete / Flawed KB
-
-> 🖼️ **Figure 11: Root Causes and Impact of the Knowledge Acquisition Bottleneck**
-
-
-KA Difficulty Practical Impact on ES Effective Mitigation Strategy
-Tacit / Unconscious Skill Missing key heuristic rules in KB Use Protocol Analysis (think-aloud) & live
-observation
-Jargon / Vocabulary Gap Misinterpreted conditions & faulty
-logic
-KE studies manuals first & builds a shared
-glossary
-Multi-Expert
-Disagreement
-Contradictory rules firing at once Use Delphi Method or designate one Lead
-Authority
-Expert Fear of
-Replacement
-Withholding critical shortcuts Position ES as an assistant that handles
-boring cases
-Dynamic Changing
-Rules
-Outdated, unsafe
-recommendations
-Modular KB design + scheduled periodic
-audits
+| KA Difficulty | Practical Impact on ES | Effective Mitigation Strategy |
+| :--- | :--- | :--- |
+| **Tacit / Unconscious Skill** | Missing key heuristic rules in KB | Use **Protocol Analysis** (think-aloud) and live observation |
+| **Jargon / Vocabulary Gap** | Misinterpreted conditions and faulty logic | KE studies manuals first and builds a shared glossary |
+| **Multi-Expert Disagreement** | Contradictory rules firing at once | Use **Delphi Method** or assign one Lead Authority |
+| **Expert Fear of Replacement** | Experts withhold critical shortcuts | Position ES as an assistant handling routine cases |
+| **Dynamic Changing Rules** | Outdated, unsafe recommendations | Modular KB design + scheduled periodic audits |
 
 ### 10. Methods of Knowledge Acquisition
 
-
 #### 10.1 Three Major Categories of Knowledge Acquisition Methods
 
-Knowledge Acquisition methods fall cleanly into three generations ranging from purely human-
-- **led to fully machine-automated:** 
+1. **Category A — Manual Methods:** Human Knowledge Engineer directly elicits knowledge from experts or documents.
+2. **Category B — Semi-Automated Methods:** Interactive software tools guide the Expert or KE during rule authoring.
+3. **Category C — Automated Methods:** Machine Learning algorithms automatically extract rules from historical datasets.
 
-1. Category A — Manual Methods (Human Knowledge Engineer directly elicits knowledge).
+#### 10.2 Manual Methods (Most Widely Used in Traditional ES)
 
-
-2. Category B — Semi-Automated Methods (Interactive software tools assist the Expert or KE).
-
-
-3. Category C — Automated Methods (Machine Learning algorithms extract rules directly from data).
-
-#### 10.2 Detailed Point-Wise Breakdown of Every Method
-
-A. Manual Methods (Most Widely Used in Traditional ES)
-
-##### 1. Interviews (Primary Elicitation Tool)
-
-- **Unstructured Interview:** Open-ended informal conversation with no rigid script; best during
-the very first meetings to map broad domain boundaries and build rapport.
-- **Structured Interview:** Planned, goal-focused questionnaire targeting specific concepts, rule
-conditions, and edge cases; yields systematic, verifiable knowledge.
-- **Semi-Structured Interview:** Hybrid combining a prepared topic checklist with flexible follow-up
-probing.
-
-##### 2. Protocol Analysis (Think-Aloud Method)
-
-The expert solves a realistic problem while speaking every thought aloud; the session is
-audio/video recorded and transcribed.
-The Knowledge Engineer extracts hidden step-by-step heuristics directly from the verbal trace
-— highly effective for uncovering tacit knowledge!
-
-##### 3. Direct Observation & Case Tracking
-
-The KE silently observes the expert handling real cases on the job (e.g., shadowing a
-technician on a factory floor) without interrupting workflow, recording tools checked and
-decisions made.
-
+- **1. Interviews (Primary Elicitation Tool):**
+  - **Unstructured Interview:** Open-ended informal talk with no rigid script; best in early meetings to map broad domain scope and build rapport.
+  - **Structured Interview:** Planned, goal-focused questionnaire targeting exact rule conditions and edge cases for systematic verification.
+  - **Semi-Structured Interview:** Hybrid combining a prepared topic checklist with flexible follow-up probing.
+- **2. Protocol Analysis (Think-Aloud Method):**
+  - The expert solves a realistic case while speaking every thought aloud; the session is recorded and transcribed.
+  - The KE extracts hidden step-by-step heuristics directly from the verbal trace—highly effective for uncovering tacit knowledge.
+- **3. Direct Observation & Case Tracking:**
+  - The KE silently watches the expert handle real cases on the job (e.g., shadowing a factory technician) without interrupting, recording tools checked and choices made.
 
 > 📌 **IMPORTANT NOTES & EXAM HIGHLIGHTS:**
-> 
+>
 > - **An Expert System strictly separates domain knowledge (Knowledge Base) from the general problem-solving logic (Inference Engine).**
 > - **Forward Chaining is data-driven (starts from known facts to derive conclusions); Backward Chaining is goal-driven.**
 
 > ⚠️ **MISTAKES TO AVOID:**
-> 
+>
 > - **Hardcoding domain rules directly into procedural algorithms instead of the declarative knowledge base.**
 > - **Confusing procedural knowledge (step-by-step how-to) with declarative knowledge (what-is facts).**
 
@@ -358,4 +237,3 @@ You are the Lead Knowledge Engineer building an **Automated Cloud Server Recover
 🎯 **Verified Result:** 5-stage KE plan integrates Protocol Analysis, historical-log validation, Frame+Rule KB, Forward Chaining with Meta-Knowledge, and quarterly KB audits.
 </div>
 </example>
-
