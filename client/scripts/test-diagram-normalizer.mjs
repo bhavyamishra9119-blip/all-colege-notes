@@ -5,7 +5,12 @@ import {
   normalizeRawMathToHtmlTags,
   replaceLatexSymbols
 } from '../src/utils/diagramTextNormalizer.js';
-import { compileFlowchartGraphSpec, repairMermaidBlock } from '../src/utils/notesPromptEngine.js';
+import {
+  compileFlowchartGraphSpec,
+  postProcessGeneratedNote,
+  repairMermaidBlock,
+  sanitizeStreamingNote
+} from '../src/utils/notesPromptEngine.js';
 
 // 1. Preserve snake_case code identifiers while normalizing true math variables
 assert.equal(normalizeRawMathToHtmlTags('binary_search(arr, x_0)'), 'binary_search(arr, x<sub>0</sub>)');
@@ -70,4 +75,11 @@ assert.match(compiledGraph, /U\("User \(Non-Expert\)"\)/);
 assert.match(compiledGraph, /IE\["Inference Engine \(Vth\)"\]/);
 assert.match(compiledGraph, /U ---\|ask query\| IE/);
 
-console.log('Diagram normalizer unit tests passed: all 7 assertion groups verified.');
+// 8. Streaming-safe fence preservation for interactive_lab/step_diagrams & trailing comma cleanup
+const streamingLab = sanitizeStreamingNote('# Topic\n\n```interactive_lab\n{"type":"kmap_lab",', { visualPercent: 60 });
+assert.ok(streamingLab.endsWith('```interactive_lab\n{"type":"kmap_lab",'), 'Streaming interactive_lab must stay unclosed so live pending card renders');
+const processedLab = postProcessGeneratedNote('Figure 2: [missing]\n```interactive_lab\n{"type":"kmap_lab","vars":3,}\n```', { visualPercent: 60 });
+assert.ok(!/Figure 2:\s*\[missing\]/i.test(processedLab));
+assert.ok(processedLab.includes('{"type":"kmap_lab","vars":3}'));
+
+console.log('Diagram normalizer unit tests passed: all 8 assertion groups verified.');

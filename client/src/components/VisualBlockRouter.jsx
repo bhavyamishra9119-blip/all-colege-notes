@@ -144,6 +144,8 @@ function EngineeringChartBlock({ rawJson, paperMode }) {
   const chartRef = useRef(null);
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [chartError, setChartError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const compiledFlow = useMemo(() => compileFlowchartGraphSpec(rawJson), [rawJson]);
   if (compiledFlow) {
     return <MermaidDiagramBlock code={compiledFlow} paperMode={paperMode} />;
@@ -151,17 +153,23 @@ function EngineeringChartBlock({ rawJson, paperMode }) {
 
   const parsed = useMemo(() => safeParseJsonSpec(rawJson), [rawJson]);
   const spec = parsed.spec;
+  const hasChartData = Boolean(
+    spec && (spec.preset || spec.wave || (Array.isArray(spec.series) && spec.series.length > 0))
+  );
 
   useEffect(() => {
-    if (!parsed.ok || !spec || showSource || !chartRef.current) return undefined;
+    if (!parsed.ok || !spec || !hasChartData || showSource || !chartRef.current) return undefined;
 
     let cancelled = false;
     let chart = null;
     let observer = null;
+    setChartError(false);
 
-    import('echarts').then((echarts) => {
-      if (cancelled || !chartRef.current) return;
-      chart = echarts.init(chartRef.current);
+    import('echarts')
+      .then((echarts) => {
+        if (cancelled || !chartRef.current) return;
+        try {
+          chart = echarts.init(chartRef.current);
       const seriesData = buildChartSeries(spec, paperMode);
       const bgColor = paperMode ? '#ffffff' : '#0b1220';
       const titleColor = paperMode ? '#0f172a' : '#f8fafc';
@@ -222,16 +230,22 @@ function EngineeringChartBlock({ rawJson, paperMode }) {
         series: seriesData
       });
 
-      observer = new ResizeObserver(() => chart?.resize());
-      observer.observe(chartRef.current);
-    });
+          observer = new ResizeObserver(() => chart?.resize());
+          observer.observe(chartRef.current);
+        } catch {
+          if (!cancelled) setChartError(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setChartError(true);
+      });
 
     return () => {
       cancelled = true;
       observer?.disconnect();
       chart?.dispose();
     };
-  }, [parsed.ok, spec, showSource, paperMode]);
+  }, [parsed.ok, spec, hasChartData, showSource, paperMode, retryCount]);
 
   if (!parsed.ok || !spec) {
     return (
@@ -265,6 +279,44 @@ function EngineeringChartBlock({ rawJson, paperMode }) {
 
       {showSource ? (
         <pre className="ai-diagram-source"><code>{rawJson}</code></pre>
+      ) : chartError || !hasChartData ? (
+        <div style={{ padding: '14px 16px', fontSize: '0.85rem', color: paperMode ? '#334155' : '#cbd5e1', lineHeight: 1.55 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
+            <strong style={{ color: paperMode ? '#0f172a' : '#f8fafc' }}>
+              {spec.title || 'Plot Summary'}
+            </strong>
+            <button
+              type="button"
+              onClick={() => {
+                setChartError(false);
+                setRetryCount((c) => c + 1);
+              }}
+              style={{
+                padding: '4px 10px',
+                borderRadius: '6px',
+                border: '1px solid rgba(56, 189, 248, 0.45)',
+                background: 'rgba(56, 189, 248, 0.14)',
+                color: paperMode ? '#0369a1' : '#38bdf8',
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              Retry Chart
+            </button>
+          </div>
+          {(spec.xLabel || spec.yLabel) && (
+            <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>
+              Axes: {spec.xLabel || 'x'} vs {spec.yLabel || 'y'}
+            </div>
+          )}
+          {Array.isArray(spec.markLines) && spec.markLines.length > 0 && (
+            <div style={{ fontSize: '0.8rem', marginTop: '4px' }}>
+              Key Levels: {spec.markLines.map((m) => m.label || m.value).join(' | ')}
+            </div>
+          )}
+          {spec.footer && <div style={{ fontSize: '0.8rem', marginTop: '4px', fontWeight: 600 }}>{spec.footer}</div>}
+        </div>
       ) : (
         <div style={{ padding: '8px 10px' }}>
           <div ref={chartRef} style={{ width: '100%', height: '310px', borderRadius: '8px', overflow: 'hidden' }} />

@@ -437,9 +437,9 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
   const segments = useMemo(() => splitRichSegments(content, isStreaming), [content, isStreaming]);
 
   useEffect(() => {
-    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(rootRef.current));
+    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(rootRef.current, { forceRefix: true }));
     return () => cancelAnimationFrame(rafId);
-  }, [segments]);
+  }, [segments, paperMode]);
 
   const firstStepIdx = useMemo(() => segments.findIndex((s) => isStepDiagramsSegment(s)), [segments]);
   const hasProseForSplit = useMemo(

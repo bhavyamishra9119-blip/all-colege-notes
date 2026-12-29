@@ -218,6 +218,7 @@ TEACHING STYLE:
 - Feynman First: Introduce complex ideas in 1–2 plain-English sentences/analogies before textbook definitions.
 - Human Teacher Clarity: Explain WHY and HOW in short, natural sentences—never use stiff jargon just to sound smart (e.g., Bad: "Encapsulation facilitates data abstraction via access restriction." -> Better: "Encapsulation keeps data and its functions inside one class and controls who can access them.").
 - Formula Breakdown: Immediately under major equations, list symbol meanings and 1 real-life takeaway sentence.
+- Define First Once: Whenever introducing a new technical term, acronym, or variable symbol for the first time in the note, define it briefly in plain English before reusing it later.
 - Zero Fluff: Start directly with \`# <Note Title>\`. Zero conversational intros or closings.
 
 KATEX SPECIFICATION:
@@ -505,6 +506,9 @@ export function postProcessGeneratedNote(rawText, { visualPercent = 50 } = {}) {
     ''
   );
 
+  // Strip accidental orphaned figure/diagram placeholders emitted by fallback models
+  text = text.replace(/^\s*(?:\*\*?)?(?:Figure|Diagram|Image)\s*\d*\s*[:\-–]\s*\[(?:omitted|missing|placeholder)[^\]]*\]\s*(?:\*\*?)?\s*$/gim, '');
+
   // Auto-close truncated fenced code block if model hit max_tokens
   const fenceMatches = text.match(/^```/gm);
   if (fenceMatches && fenceMatches.length % 2 !== 0) {
@@ -528,9 +532,22 @@ export function postProcessGeneratedNote(rawText, { visualPercent = 50 } = {}) {
       if (visualPercent <= 15) return '';
       return stash(`\`\`\`mermaid\n${repairMermaidBlock(code)}\n\`\`\``);
     }
-    if (cleanLang === 'diagram' || cleanLang === 'chart' || cleanLang === 'schematic' || cleanLang === 'illustration') {
+    if (
+      cleanLang === 'diagram' ||
+      cleanLang === 'chart' ||
+      cleanLang === 'schematic' ||
+      cleanLang === 'illustration' ||
+      cleanLang === 'step_diagrams' ||
+      cleanLang === 'interactive_lab' ||
+      cleanLang === 'math_check'
+    ) {
       if (visualPercent <= 15) return '';
-      return stash(`\`\`\`${cleanLang}\n${code.trim()}\n\`\`\``);
+      const cleanedJson = code.replace(/,\s*([}\]])/g, '$1').trim();
+      return stash(`\`\`\`${cleanLang}\n${cleanedJson}\n\`\`\``);
+    }
+    if (cleanLang === 'interactive_widget') {
+      if (visualPercent <= 15) return '';
+      return stash(`\`\`\`interactive_widget\n${code.trim()}\n\`\`\``);
     }
     if (cleanLang === 'svg') {
       if (visualPercent <= 15) return '';
@@ -580,7 +597,7 @@ export function sanitizeStreamingNote(partialText, { visualPercent = 50 } = {}) 
   if (fenceMatches && fenceMatches.length % 2 !== 0) {
     const lastFenceIdx = text.lastIndexOf('```');
     const trailing = text.slice(lastFenceIdx);
-    if (/^```(?:mermaid|diagram|chart|schematic|illustration|svg)\b/i.test(trailing)) {
+    if (/^```(?:mermaid|diagram|chart|schematic|step_diagrams|interactive_lab|interactive_widget|math_check|illustration|svg)\b/i.test(trailing)) {
       // Leave partial mermaid fence intact so RichNotesRenderer displays its live 'diagram-pending' card,
       // or strip only incomplete non-mermaid $$ blocks below.
       return postProcessGeneratedNote(text.slice(0, lastFenceIdx), { visualPercent }) + '\n\n' + trailing;
