@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Copy, Check, Download, Maximize2, X, Code2, AlertTriangle, GitBranch } from 'lucide-react';
 import { repairMermaidBlock, safeRenderMermaid } from '../utils/notesPromptEngine';
+import { upgradeMermaidLeafTspans } from '../utils/diagramTextNormalizer';
 
 let mermaidLoaderPromise = null;
 let mermaidThemeInitialized = null;
@@ -155,6 +156,7 @@ function fitMermaidSvgBounds(containerEl, paperMode = false) {
   const svg = containerEl.querySelector('svg');
   if (!svg) return;
   try {
+    upgradeMermaidLeafTspans(svg);
     enforceMermaidNodeContrast(svg, paperMode);
     const box = svg.getBBox();
     if (!box || box.width <= 0 || box.height <= 0) return;

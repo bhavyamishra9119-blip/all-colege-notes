@@ -243,6 +243,73 @@ export function upgradeSvgTextNode(textEl) {
 }
 
 /**
+ * Mermaid 12 (htmlLabels: false) wraps each line of text inside <tspan x="0" dy="1em">.
+ * This safely upgrades leaf <tspan> / <text> elements with math subscripts/superscripts
+ * (e.g. V_th, R_L, P_{max}, x^2) into nested 0.72em <tspan> nodes WITHOUT breaking
+ * Mermaid's row-level x/dy line-break positioning.
+ */
+export function upgradeMermaidLeafTspans(svgEl) {
+  if (!svgEl || typeof svgEl.querySelectorAll !== 'function') return;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const doc = svgEl.ownerDocument || document;
+
+  const candidates = [];
+  svgEl.querySelectorAll('text').forEach((textEl) => {
+    const tspans = Array.from(textEl.querySelectorAll('tspan'));
+    if (tspans.length === 0) {
+      candidates.push(textEl);
+    } else {
+      tspans.forEach((ts) => {
+        if (ts.children.length === 0) candidates.push(ts);
+      });
+    }
+  });
+
+  candidates.forEach((el) => {
+    if (el.dataset?.mermaidSubUpgraded === '1') return;
+    const raw = el.textContent ?? '';
+    if (!raw || !MATH_TOKEN_DETECT_RE.test(raw)) return;
+
+    const normalized = normalizeRawMathToHtmlTags(raw);
+    if (!/<(?:sub|sup)>/i.test(normalized)) {
+      if (normalized !== raw) el.textContent = normalized;
+      if (el.dataset) el.dataset.mermaidSubUpgraded = '1';
+      return;
+    }
+
+    const parts = normalized.split(/(<(?:sub|sup)>.*?<\/(?:sub|sup)>)/gi).filter(Boolean);
+    el.textContent = '';
+
+    let pendingResetDy = 0;
+    for (const part of parts) {
+      const subMatch = part.match(/^<sub>(.*?)<\/sub>$/i);
+      const supMatch = part.match(/^<sup>(.*?)<\/sup>$/i);
+      const child = doc.createElementNS(SVG_NS, 'tspan');
+
+      if (subMatch) {
+        child.textContent = subMatch[1];
+        child.setAttribute('font-size', '0.72em');
+        child.setAttribute('dy', String(3 + pendingResetDy));
+        pendingResetDy = -3;
+      } else if (supMatch) {
+        child.textContent = supMatch[1];
+        child.setAttribute('font-size', '0.72em');
+        child.setAttribute('dy', String(-4 + pendingResetDy));
+        pendingResetDy = 4;
+      } else {
+        child.textContent = part;
+        if (pendingResetDy !== 0) {
+          child.setAttribute('dy', String(pendingResetDy));
+          pendingResetDy = 0;
+        }
+      }
+      el.appendChild(child);
+    }
+    if (el.dataset) el.dataset.mermaidSubUpgraded = '1';
+  });
+}
+
+/**
  * Recursively strips raw LaTeX/HTML clutter inside schematic/diagram JSON specs
  * so SmartDiagramRenderer labels stay crisp and uniform.
  */

@@ -233,7 +233,7 @@ KATEX SPECIFICATION:
 
 5. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
 NEVER write raw \`<svg>\` HTML code—LLMs cannot calculate pixel overlaps accurately. Choose the exact visual engine that fits the concept:
-1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> STRONGLY PREFER typed JSON \`\`\`schematic \`{"type":"flowchart_graph","direction":"TD","nodes":[{"id":"U","label":"User"}],"edges":[{"from":"U","to":"IE","label":"Query","arrow":"-->"}]}\` (arrow options: \`"-->"\`, \`"---"\`, \`"-.->"\`, \`"<-->"\`) which compiles deterministically to 100% crash-proof flowcharts! If using raw \`\`\`mermaid directly, ONLY use \`-->\`, \`<-->\`, or \`---\` (never \`--\`), short quoted non-empty labels, ZERO literal \`\\n\` or LaTeX \`$\`/\`_\`/\`{}\`. For \`mindmap\`, depth <= 3 with pure indentation ONLY.
+1. FLOWS, ARCHITECTURES, TREES, SEQUENCES, ERDs -> NEVER write raw \`\`\`mermaid for flowcharts, block diagrams, or architectures—ALWAYS use typed JSON \`\`\`schematic \`{"type":"flowchart_graph","direction":"TD","nodes":[{"id":"U","label":"User"}],"edges":[{"from":"U","to":"IE","label":"Query","arrow":"-->"}]}\` (arrow options: \`"-->"\`, \`"---"\`, \`"-.->"\`, \`"<-->"\`) which compiles deterministically to 100% crash-proof flowcharts! Only use raw \`\`\`mermaid for \`sequenceDiagram\`, \`stateDiagram-v2\`, \`erDiagram\`, or \`mindmap\` (depth <= 3, pure indentation ONLY), with short quoted non-empty labels, ZERO HTML tags (\`<sub>\`, \`<sup>\`), ZERO literal \`\\n\`, and plain \`V_th\`, \`R_L\`, \`x^2\` notation.
 2. WAVEFORMS, MATH PLOTS, FUNCTION GRAPHS, BAR/LINE DATA -> Use \`\`\`chart JSON:
 \`\`\`chart
 {
@@ -677,21 +677,60 @@ export async function safeRenderMermaid(mermaidInstance, elementId, rawCode) {
 // ----------------------------------------------------------------------------
 // 8. OUTPUT VALIDATOR (Useful for Auto-Retry in Smart Router)
 // ----------------------------------------------------------------------------
+const JSON_FENCE_TYPES = new Set([
+  'schematic',
+  'chart',
+  'step_diagrams',
+  'interactive_lab',
+  'math_check'
+]);
+
+export function safeParseFenceJson(raw) {
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/^\uFEFF/, '')
+    .replace(/,\s*([}\]])/g, '$1');
+  return JSON.parse(cleaned);
+}
+
 export function validateNoteOutput(markdown) {
   const issues = [];
-  if (!markdown || markdown.trim().length < 80) {
+  const src = String(markdown || '');
+  if (!src || src.trim().length < 80) {
     issues.push('Output is empty or unusually short.');
   }
 
-  const stripped = String(markdown || '').replace(/```[\s\S]*?```/g, '');
+  const stripped = src.replace(/```[\s\S]*?```/g, '');
   const blockMathCount = (stripped.match(/\$\$/g) || []).length;
   if (blockMathCount % 2 !== 0) {
     issues.push('Unbalanced $$ display math delimiter detected.');
   }
 
-  const fenceCount = (String(markdown || '').match(/^```/gm) || []).length;
+  const fenceCount = (src.match(/^```/gm) || []).length;
   if (fenceCount % 2 !== 0) {
     issues.push('Unclosed code fence detected (likely hit max_tokens).');
+  }
+
+  if (/<svg[\s>]/i.test(stripped)) {
+    issues.push('Raw inline <svg> emitted by AI (must use schematic/chart/mermaid fence).');
+  }
+
+  const fenceRe = /```(\w+)\s*\n([\s\S]*?)```/g;
+  let match;
+  while ((match = fenceRe.exec(src)) !== null) {
+    const [, lang, body] = match;
+    if (!JSON_FENCE_TYPES.has(lang)) continue;
+    try {
+      const parsed = safeParseFenceJson(body);
+      if (lang === 'schematic' && !parsed?.type) {
+        issues.push('schematic block missing required "type" field.');
+      }
+      if (lang === 'step_diagrams' && !Array.isArray(parsed?.steps)) {
+        issues.push('step_diagrams block missing "steps" array.');
+      }
+    } catch (err) {
+      issues.push(`Invalid JSON in \`\`\`${lang} block: ${err.message}`);
+    }
   }
 
   return {
