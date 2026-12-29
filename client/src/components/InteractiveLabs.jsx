@@ -910,6 +910,9 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
   const [taylorFn, setTaylorFn] = useState(spec.fn || 'sin');
   const [degree, setDegree] = useState(Number(spec.degree) || 3);
   const [zeta, setZeta] = useState(Number(spec.zeta) || 0.35);
+  const [slitWidthUm, setSlitWidthUm] = useState(Number(spec.a) || 8);
+  const [wavelengthNm, setWavelengthNm] = useState(Number(spec.lambda) || 550);
+  const [quantumN, setQuantumN] = useState(Number(spec.n) || 2);
 
   const metrics = useMemo(() => {
     if (preset === 'taylor_series') {
@@ -937,6 +940,22 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
         secondaryLabel: `Envelope y_env(t) = ±e^(-${zeta.toFixed(2)}·t)`
       };
     }
+    if (preset === 'single_slit_diffraction') {
+      const aM = Math.max(slitWidthUm, 0.5) * 1e-6;
+      const lamM = Math.max(wavelengthNm, 100) * 1e-9;
+      const firstMinRad = Math.asin(Math.min(1, lamM / aM));
+      const firstMinDeg = (firstMinRad * 180) / Math.PI;
+      return {
+        primaryLabel: `1st Min: ±${firstMinDeg.toFixed(2)}°`,
+        secondaryLabel: `Central Max Width = 2θ₁ = ${(firstMinDeg * 2).toFixed(2)}° · I(θ) = I₀(sin β / β)²`
+      };
+    }
+    if (preset === 'particle_in_box') {
+      return {
+        primaryLabel: `n = ${quantumN} · Nodes = ${Math.max(0, quantumN - 1)}`,
+        secondaryLabel: `E_${quantumN} = ${quantumN * quantumN}·E₁ · ψ_${quantumN}(x) = √(2/L) sin(${quantumN}πx/L)`
+      };
+    }
     const L = lMh * 1e-3;
     const C = cUf * 1e-6;
     const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
@@ -949,7 +968,7 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
       primaryLabel: `f₀ = ${f0.toFixed(1)} Hz · Q = ${qFactor.toFixed(2)}`,
       secondaryLabel: `Bandwidth BW = ${bw.toFixed(1)} Hz · Peak I = ${(100 / rOhm).toFixed(2)} A`
     };
-  }, [preset, rOhm, lMh, cUf, taylorFn, degree, zeta]);
+  }, [preset, rOhm, lMh, cUf, taylorFn, degree, zeta, slitWidthUm, wavelengthNm, quantumN]);
 
   useEffect(() => {
     if (!chartRef.current) return undefined;
@@ -1000,6 +1019,50 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
         series = [
           { name: 'y(t)', type: 'line', showSymbol: false, data: wavePts, lineStyle: { width: 2.5, color: accentColor } },
           { name: 'Envelope e^(-ζt)', type: 'line', showSymbol: false, data: envPts, lineStyle: { width: 1.8, type: 'dashed', color: '#f59e0b' } }
+        ];
+      } else if (preset === 'single_slit_diffraction') {
+        const aM = Math.max(slitWidthUm, 0.5) * 1e-6;
+        const lamM = Math.max(wavelengthNm, 100) * 1e-9;
+        const pts = [];
+        for (let deg = -15; deg <= 15; deg += 0.15) {
+          const theta = (deg * Math.PI) / 180;
+          const beta = (Math.PI * aM * Math.sin(theta)) / lamM;
+          const intensity = Math.abs(beta) < 1e-6 ? 1 : Math.pow(Math.sin(beta) / beta, 2);
+          pts.push([Number(deg.toFixed(2)), Number(intensity.toFixed(4))]);
+        }
+        xName = 'Diffraction Angle θ (deg)';
+        yName = 'I(θ) / I₀';
+        series = [
+          {
+            name: `I/I₀ (a=${slitWidthUm}µm, λ=${wavelengthNm}nm)`,
+            type: 'line',
+            showSymbol: false,
+            data: pts,
+            lineStyle: { width: 2.6, color: accentColor },
+            areaStyle: { color: paperMode ? 'rgba(37, 99, 235, 0.14)' : 'rgba(56, 189, 248, 0.18)' }
+          }
+        ];
+      } else if (preset === 'particle_in_box') {
+        const psiPts = [];
+        const probPts = [];
+        for (let i = 0; i <= 120; i++) {
+          const xNorm = i / 120;
+          const psi = Math.SQRT2 * Math.sin(quantumN * Math.PI * xNorm);
+          psiPts.push([Number(xNorm.toFixed(3)), Number(psi.toFixed(4))]);
+          probPts.push([Number(xNorm.toFixed(3)), Number((psi * psi).toFixed(4))]);
+        }
+        xName = 'Normalized Position x / L';
+        yName = 'Amplitude / Prob.';
+        series = [
+          { name: `ψ_${quantumN}(x)`, type: 'line', showSymbol: false, data: psiPts, lineStyle: { width: 2.5, color: accentColor } },
+          {
+            name: `|ψ_${quantumN}(x)|²`,
+            type: 'line',
+            showSymbol: false,
+            data: probPts,
+            lineStyle: { width: 2.2, type: 'dashed', color: highColor },
+            areaStyle: { color: paperMode ? 'rgba(22, 163, 74, 0.12)' : 'rgba(34, 197, 94, 0.14)' }
+          }
         ];
       } else {
         const L = lMh * 1e-3;
@@ -1052,7 +1115,7 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
       observer?.disconnect();
       chart?.dispose();
     };
-  }, [preset, rOhm, lMh, cUf, taylorFn, degree, zeta, metrics, paperMode]);
+  }, [preset, rOhm, lMh, cUf, taylorFn, degree, zeta, slitWidthUm, wavelengthNm, quantumN, metrics, paperMode]);
 
   return (
     <LabShell
@@ -1062,9 +1125,13 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
           ? 'Taylor Polynomial Convergence Explorer'
           : preset === 'damped_wave'
             ? 'Damped Oscillation & Decay Envelope Lab'
-            : 'Series RLC AC Resonance & Q-Factor Lab')
+            : preset === 'single_slit_diffraction'
+              ? 'Single-Slit Fraunhofer Diffraction Lab'
+              : preset === 'particle_in_box'
+                ? '1D Quantum Particle in a Box Lab'
+                : 'Series RLC AC Resonance & Q-Factor Lab')
       }
-      subtitle="Drag the sliders to inspect real-time resonance shift, damping, or series error."
+      subtitle="Drag the sliders to inspect real-time parameter shifts, fringes, or wavefunctions."
       badge={metrics.primaryLabel}
       icon={Activity}
       rawJson={rawJson}
@@ -1094,6 +1161,22 @@ export function EChartsParamLab({ spec = {}, rawJson, paperMode = false }) {
           <label style={{ flex: 1, minWidth: '190px', fontSize: '0.8rem', fontWeight: 700 }}>
             Damping Factor ζ = {zeta.toFixed(2)}
             <input type="range" min="0.05" max="1.2" step="0.05" value={zeta} onChange={(e) => setZeta(Number(e.target.value))} style={{ width: '100%' }} />
+          </label>
+        ) : preset === 'single_slit_diffraction' ? (
+          <>
+            <label style={{ flex: 1, minWidth: '150px', fontSize: '0.78rem', fontWeight: 700 }}>
+              Slit Width a = {slitWidthUm} µm
+              <input type="range" min="2" max="20" step="1" value={slitWidthUm} onChange={(e) => setSlitWidthUm(Number(e.target.value))} style={{ width: '100%' }} />
+            </label>
+            <label style={{ flex: 1, minWidth: '150px', fontSize: '0.78rem', fontWeight: 700 }}>
+              Wavelength λ = {wavelengthNm} nm
+              <input type="range" min="400" max="700" step="10" value={wavelengthNm} onChange={(e) => setWavelengthNm(Number(e.target.value))} style={{ width: '100%' }} />
+            </label>
+          </>
+        ) : preset === 'particle_in_box' ? (
+          <label style={{ flex: 1, minWidth: '190px', fontSize: '0.8rem', fontWeight: 700 }}>
+            Quantum Number n = {quantumN} (Energy E = {quantumN * quantumN}·E₁)
+            <input type="range" min="1" max="5" step="1" value={quantumN} onChange={(e) => setQuantumN(Number(e.target.value))} style={{ width: '100%' }} />
           </label>
         ) : (
           <>

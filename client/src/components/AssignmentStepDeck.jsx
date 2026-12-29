@@ -159,27 +159,174 @@ function buildSourceTransformSlides(q = '', ans = '') {
   ];
 }
 
+function renderTheoremCircuitSvg({
+  shortV1 = false,
+  openI1 = false,
+  loadMode = 'load', // 'load' | 'open' | 'short'
+  highlight = '',    // 'load' | 'v1' | 'i1' | 'ab'
+  probeBadge = '',
+  footer = '',
+  eqMode = null      // null | 'thevenin' | 'norton'
+} = {}) {
+  const resZigV = (x, y, color = '#f59e0b') =>
+    `<path d="M ${x} ${y} L ${x - 6} ${y + 6} L ${x + 6} ${y + 14} L ${x - 6} ${y + 22} L ${x + 6} ${y + 30} L ${x} ${y + 36}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const resZigH = (x, y, color = '#f59e0b') =>
+    `<path d="M ${x} ${y} L ${x + 6} ${y - 6} L ${x + 14} ${y + 6} L ${x + 22} ${y - 6} L ${x + 30} ${y + 6} L ${x + 36} ${y}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/>`;
+
+  if (eqMode === 'thevenin') {
+    return svgWrap(`
+      <line x1="85" y1="44" x2="178" y2="44" stroke="#94a3b8" stroke-width="2.2"/>
+      ${resZigH(178, 44, '#f59e0b')}
+      <text x="196" y="26" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">R<tspan dy="2" font-size="8">th</tspan></text>
+      <line x1="214" y1="44" x2="335" y2="44" stroke="#34d399" stroke-width="2.2"/>
+      <polygon points="274,39 284,44 274,49" fill="#fb7185"/>
+      <text x="279" y="28" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="700">I<tspan dy="2" font-size="7.5">L</tspan></text>
+      <line x1="85" y1="44" x2="85" y2="82" stroke="#94a3b8" stroke-width="2.2"/>
+      <circle cx="85" cy="102" r="20" fill="#1e293b" stroke="#60a5fa" stroke-width="2.4"/>
+      <text x="85" y="98" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">+</text>
+      <text x="85" y="112" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">−</text>
+      <text x="58" y="106" text-anchor="end" fill="#93c5fd" font-size="10.5" font-weight="700">V<tspan dy="2" font-size="8">th</tspan></text>
+      <line x1="85" y1="122" x2="85" y2="160" stroke="#94a3b8" stroke-width="2.2"/>
+      <line x1="335" y1="44" x2="335" y2="84" stroke="#34d399" stroke-width="2.2"/>
+      ${resZigV(335, 84, '#34d399')}
+      <line x1="335" y1="120" x2="335" y2="160" stroke="#34d399" stroke-width="2.2"/>
+      <text x="350" y="105" fill="#6ee7b7" font-size="10.5" font-weight="700">R<tspan dy="2" font-size="8">L</tspan></text>
+      <line x1="85" y1="160" x2="335" y2="160" stroke="#94a3b8" stroke-width="2.2"/>
+      <text x="210" y="189" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">${footer || 'Thevenin Equivalent: Iₗ = Vₜₕ / (Rₜₕ + Rₗ)'}</text>
+    `);
+  }
+
+  if (eqMode === 'norton') {
+    return svgWrap(`
+      <line x1="95" y1="40" x2="335" y2="40" stroke="#94a3b8" stroke-width="2.2"/>
+      <line x1="95" y1="160" x2="335" y2="160" stroke="#94a3b8" stroke-width="2.2"/>
+      <line x1="95" y1="40" x2="95" y2="82" stroke="#38bdf8" stroke-width="2.2"/>
+      <circle cx="95" cy="100" r="19" fill="#1e293b" stroke="#38bdf8" stroke-width="2.4"/>
+      <path d="M95 111 L95 89 M88 96 L95 89 L102 96" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="68" y="104" text-anchor="end" fill="#7dd3fc" font-size="10.5" font-weight="700">I<tspan dy="2" font-size="8">N</tspan></text>
+      <line x1="95" y1="119" x2="95" y2="160" stroke="#38bdf8" stroke-width="2.2"/>
+      <line x1="215" y1="40" x2="215" y2="82" stroke="#f59e0b" stroke-width="2.2"/>
+      ${resZigV(215, 82, '#f59e0b')}
+      <text x="230" y="103" fill="#fcd34d" font-size="10.5" font-weight="700">R<tspan dy="2" font-size="8">N</tspan></text>
+      <line x1="215" y1="118" x2="215" y2="160" stroke="#f59e0b" stroke-width="2.2"/>
+      <line x1="335" y1="40" x2="335" y2="82" stroke="#34d399" stroke-width="2.2"/>
+      ${resZigV(335, 82, '#34d399')}
+      <line x1="335" y1="118" x2="335" y2="160" stroke="#34d399" stroke-width="2.2"/>
+      <text x="350" y="103" fill="#6ee7b7" font-size="10.5" font-weight="700">R<tspan dy="2" font-size="8">L</tspan></text>
+      <text x="210" y="189" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">${footer || 'Norton Equivalent: Iₗ = Iₙ · Rₙ / (Rₙ + Rₗ)'}</text>
+    `);
+  }
+
+  // Shared parametric topology (identical coordinates across EVERY step so students see what changed)
+  const v1Stroke = highlight === 'v1' ? '#38bdf8' : '#60a5fa';
+  const i1Stroke = highlight === 'i1' ? '#38bdf8' : '#38bdf8';
+  const abColor = highlight === 'ab' || highlight === 'load' ? '#34d399' : '#94a3b8';
+
+  const v1Branch = shortV1
+    ? `
+      <line x1="70" y1="40" x2="70" y2="160" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <rect x="14" y="88" width="48" height="24" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+      <text x="38" y="99" text-anchor="middle" fill="#fcd34d" font-size="8.2" font-weight="700">Shorted</text>
+      <text x="38" y="108" text-anchor="middle" fill="#fde68a" font-size="7.8">(0 V)</text>
+    `
+    : `
+      <line x1="70" y1="40" x2="70" y2="58" stroke="#94a3b8" stroke-width="2"/>
+      ${resZigV(70, 58, '#f59e0b')}
+      <text x="84" y="79" fill="#fcd34d" font-size="9.5" font-weight="700">R<tspan dy="2" font-size="7">1</tspan></text>
+      <line x1="70" y1="94" x2="70" y2="106" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="70" cy="124" r="18" fill="#1e293b" stroke="${v1Stroke}" stroke-width="2.3"/>
+      <text x="70" y="120" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">+</text>
+      <text x="70" y="133" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">−</text>
+      <text x="44" y="128" text-anchor="end" fill="#93c5fd" font-size="10" font-weight="700">V<tspan dy="2" font-size="7.5">1</tspan></text>
+      <line x1="70" y1="142" x2="70" y2="160" stroke="#94a3b8" stroke-width="2"/>
+    `;
+
+  const i1Branch = openI1
+    ? `
+      <line x1="205" y1="40" x2="205" y2="80" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="205" y1="120" x2="205" y2="160" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="205" cy="80" r="3.5" fill="#0b1220" stroke="#fb7185" stroke-width="1.8"/>
+      <circle cx="205" cy="120" r="3.5" fill="#0b1220" stroke="#fb7185" stroke-width="1.8"/>
+      <rect x="215" y="88" width="52" height="24" rx="5" fill="#1e293b" stroke="#fb7185" stroke-width="1"/>
+      <text x="241" y="99" text-anchor="middle" fill="#fda4af" font-size="8.2" font-weight="700">Opened</text>
+      <text x="241" y="108" text-anchor="middle" fill="#fecdd3" font-size="7.8">(0 A)</text>
+    `
+    : `
+      <line x1="205" y1="40" x2="205" y2="82" stroke="${i1Stroke}" stroke-width="2"/>
+      <circle cx="205" cy="100" r="18" fill="#1e293b" stroke="${i1Stroke}" stroke-width="2.3"/>
+      <path d="M205 110 L205 90 M199 96 L205 90 L211 96" fill="none" stroke="${i1Stroke}" stroke-width="2"/>
+      <text x="180" y="104" text-anchor="end" fill="#7dd3fc" font-size="10" font-weight="700">I<tspan dy="2" font-size="7.5">1</tspan></text>
+      <line x1="205" y1="118" x2="205" y2="160" stroke="${i1Stroke}" stroke-width="2"/>
+    `;
+
+  const loadBranch = loadMode === 'open'
+    ? `
+      <circle cx="340" cy="40" r="4" fill="#0b1220" stroke="${abColor}" stroke-width="2"/>
+      <circle cx="340" cy="160" r="4" fill="#0b1220" stroke="${abColor}" stroke-width="2"/>
+      <text x="352" y="44" fill="#6ee7b7" font-size="10.5" font-weight="700">A</text>
+      <text x="352" y="164" fill="#6ee7b7" font-size="10.5" font-weight="700">B</text>
+      <text x="340" y="104" text-anchor="middle" fill="#fcd34d" font-size="9.2" font-weight="700">Open (R<tspan dy="2" font-size="7">L</tspan><tspan dy="-2"> removed)</tspan></text>
+    `
+    : loadMode === 'short'
+      ? `
+        <line x1="340" y1="40" x2="340" y2="160" stroke="#fb7185" stroke-width="2.5"/>
+        <polygon points="335,104 340,114 345,104" fill="#fb7185"/>
+        <circle cx="340" cy="40" r="4" fill="#0b1220" stroke="#fb7185" stroke-width="2"/>
+        <circle cx="340" cy="160" r="4" fill="#0b1220" stroke="#fb7185" stroke-width="2"/>
+        <text x="352" y="44" fill="#fda4af" font-size="10.5" font-weight="700">A</text>
+        <text x="352" y="164" fill="#fda4af" font-size="10.5" font-weight="700">B</text>
+        <text x="354" y="103" fill="#fda4af" font-size="10" font-weight="700">I<tspan dy="2" font-size="7.5">sc</tspan><tspan dy="-2"> = I</tspan><tspan dy="2" font-size="7.5">N</tspan></text>
+      `
+      : `
+        <line x1="340" y1="40" x2="340" y2="82" stroke="${abColor}" stroke-width="2"/>
+        ${resZigV(340, 82, '#34d399')}
+        <line x1="340" y1="118" x2="340" y2="160" stroke="${abColor}" stroke-width="2"/>
+        <circle cx="340" cy="40" r="3.5" fill="#0b1220" stroke="#34d399" stroke-width="1.8"/>
+        <circle cx="340" cy="160" r="3.5" fill="#0b1220" stroke="#34d399" stroke-width="1.8"/>
+        <text x="352" y="44" fill="#6ee7b7" font-size="10" font-weight="700">A</text>
+        <text x="352" y="164" fill="#6ee7b7" font-size="10" font-weight="700">B</text>
+        <text x="355" y="103" fill="#6ee7b7" font-size="10" font-weight="700">R<tspan dy="2" font-size="7.5">L</tspan></text>
+      `;
+
+  const badge = probeBadge
+    ? `<rect x="220" y="10" width="128" height="20" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.1"/><text x="284" y="23.5" text-anchor="middle" fill="#7dd3fc" font-size="8.6" font-weight="700">${probeBadge}</text>`
+    : '';
+
+  return svgWrap(`
+    ${badge}
+    <line x1="70" y1="40" x2="340" y2="40" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="70" y1="160" x2="340" y2="160" stroke="#94a3b8" stroke-width="2"/>
+    ${v1Branch}
+    ${i1Branch}
+    ${loadBranch}
+    <text x="210" y="189" text-anchor="middle" fill="#94a3b8" font-size="9.6" font-weight="700">${footer}</text>
+  `);
+}
+
 function buildGenericTheoremSlides(q = '', subjectId = '', explicitFigure = null) {
   const s = String(q).toLowerCase();
   if (/thevenin/i.test(s)) {
     return [
-      { label: 'Step 1', summary: 'Remove load Rₗ and find open-circuit voltage Vₜₕ', svg: getQuestionFigureHtml(q, subjectId, 'beee_thevenin') },
-      { label: 'Step 2', summary: 'Kill independent sources to compute Rₜₕ', svg: getQuestionFigureHtml(q, subjectId, 'beee_series_parallel') },
-      { label: 'Step 3', summary: 'Reconnect load Rₗ across (Vₜₕ, Rₜₕ) → Iₗ = Vₜₕ / (Rₜₕ + Rₗ)', svg: getQuestionFigureHtml(q, subjectId, 'beee_thevenin') }
+      { label: 'Circuit', summary: 'Identify load Rₗ across terminals A–B', svg: renderTheoremCircuitSvg({ highlight: 'load', footer: 'Original Network with Load Rₗ' }) },
+      { label: 'Step 1 (Rₜₕ)', summary: 'Remove Rₗ, short V₁ (0 V), open I₁ (0 A) → look into A–B', svg: renderTheoremCircuitSvg({ shortV1: true, openI1: true, loadMode: 'open', highlight: 'ab', probeBadge: 'Find Rₜₕ looking into A–B', footer: 'Deactivated Sources → Equivalent Rₜₕ' }) },
+      { label: 'Step 2 (Vₜₕ)', summary: 'Restore sources with Rₗ removed → find open-circuit V_AB', svg: renderTheoremCircuitSvg({ loadMode: 'open', highlight: 'ab', probeBadge: 'Vₜₕ = V_AB (open)', footer: 'Open-Circuit Voltage Across A–B' }) },
+      { label: 'Step 3', summary: 'Replace network with Vₜₕ in series with Rₜₕ + reconnect Rₗ', svg: renderTheoremCircuitSvg({ eqMode: 'thevenin', footer: 'Final Equivalent: Iₗ = Vₜₕ / (Rₜₕ + Rₗ)' }) }
     ];
   }
   if (/norton/i.test(s)) {
     return [
-      { label: 'Step 1', summary: 'Short terminals A–B to find short-circuit current Iₙ', svg: getQuestionFigureHtml(q, subjectId, 'beee_norton') },
-      { label: 'Step 2', summary: 'Kill independent sources to compute Rₙ', svg: getQuestionFigureHtml(q, subjectId, 'beee_series_parallel') },
-      { label: 'Step 3', summary: 'Reconnect load Rₗ in parallel with (Iₙ, Rₙ)', svg: getQuestionFigureHtml(q, subjectId, 'beee_norton') }
+      { label: 'Circuit', summary: 'Identify load Rₗ across terminals A–B', svg: renderTheoremCircuitSvg({ highlight: 'load', footer: 'Original Network with Load Rₗ' }) },
+      { label: 'Step 1 (Iₙ)', summary: 'Short terminals A–B and solve short-circuit current Iₛc = Iₙ', svg: renderTheoremCircuitSvg({ loadMode: 'short', probeBadge: 'Short A–B → Find Iₙ', footer: 'Short-Circuit Current Through A–B' }) },
+      { label: 'Step 2 (Rₙ)', summary: 'Short V₁ (0 V), open I₁ (0 A) → compute Rₙ looking into A–B', svg: renderTheoremCircuitSvg({ shortV1: true, openI1: true, loadMode: 'open', highlight: 'ab', probeBadge: 'Find Rₙ = Rₜₕ', footer: 'Deactivated Sources → Equivalent Rₙ' }) },
+      { label: 'Step 3', summary: 'Reconnect load Rₗ in parallel with (Iₙ, Rₙ)', svg: renderTheoremCircuitSvg({ eqMode: 'norton', footer: 'Final Equivalent: Iₗ = Iₙ · Rₙ / (Rₙ + Rₗ)' }) }
     ];
   }
   if (/superposition/i.test(s)) {
     return [
-      { label: 'Step 1', summary: 'Keep Source 1 active; deactivate other sources', svg: getQuestionFigureHtml(q, subjectId, 'beee_two_mesh') },
-      { label: 'Step 2', summary: 'Keep Source 2 active; deactivate Source 1', svg: getQuestionFigureHtml(q, subjectId, 'beee_kcl') },
-      { label: 'Step 3', summary: 'Algebraically sum individual branch currents/voltages', svg: getQuestionFigureHtml(q, subjectId, 'beee_series_parallel') }
+      { label: 'Circuit', summary: 'Both independent sources V₁ & I₁ active together', svg: renderTheoremCircuitSvg({ footer: 'Original Multi-Source Network' }) },
+      { label: 'Case 1', summary: 'Keep V₁ active only → Open current source I₁ (0 A)', svg: renderTheoremCircuitSvg({ openI1: true, highlight: 'v1', probeBadge: 'Only V₁ Active', footer: 'Partial Response Iₗ′ due to V₁' }) },
+      { label: 'Case 2', summary: 'Keep I₁ active only → Short voltage source V₁ (0 V)', svg: renderTheoremCircuitSvg({ shortV1: true, highlight: 'i1', probeBadge: 'Only I₁ Active', footer: 'Partial Response Iₗ″ due to I₁' }) },
+      { label: 'Total', summary: 'Algebraically sum responses: Iₗ = Iₗ′ + Iₗ″', svg: renderTheoremCircuitSvg({ highlight: 'load', probeBadge: 'Iₗ = Iₗ′ + Iₗ″', footer: 'Superposition Sum (linear only — not Power!)' }) }
     ];
   }
   const single = getQuestionFigureHtml(q, subjectId, explicitFigure);

@@ -268,7 +268,7 @@ Supported \`"type"\` values:
 4. INTERACTIVE SIMULATORS (STRONGLY PREFERRED over raw HTML for interactive topics) -> Use \`\`\`interactive_lab JSON:
 - Logic Gates & Universal NAND Realizations: \`{"type":"logic_gate_lab","title":"Logic Gate Sandbox","defaultGate":"NAND4_XOR"}\` (gates: "NOT", "AND", "OR", "NAND", "NOR", "XOR", "XNOR", "NAND4_XOR", "NAND5_XNOR").
 - Karnaugh Map (SOP/POS Minimization): \`{"type":"kmap_lab","title":"3-Var K-Map Minimizer","vars":3,"minterms":[0,2,4,5,6]}\` (supports vars 2, 3, or 4).
-- Interactive Slider Curves (AC Resonance / Taylor / Waves): \`{"type":"echarts_slider_lab","preset":"rlc_resonance"}\` (presets: "rlc_resonance", "taylor_series", "damped_wave").
+- Interactive Slider Curves (AC Resonance / Taylor / Waves / Optics / Quantum): \`{"type":"echarts_slider_lab","preset":"rlc_resonance"}\` (presets: "rlc_resonance", "taylor_series", "damped_wave", "single_slit_diffraction", "particle_in_box").
 - C Memory / Pointer / DSA Trace: \`{"type":"algo_memory_lab","preset":"binary_search","array":[10,22,35,47,58],"target":35}\` (presets: "binary_search", "bubble_sort", "pointer_dma", "recursion_stack"; supports custom array/target!).
 - Flip-Flops & Sequential Latches: \`{"type":"flip_flop_lab","defaultType":"JK"}\` (types: "SR", "D", "T", "JK").
 - AIML Graph Search (BFS / DFS / UCS / A*): \`{"type":"aiml_search_lab","defaultAlgo":"astar"}\` (algos: "bfs", "dfs", "ucs", "astar").
