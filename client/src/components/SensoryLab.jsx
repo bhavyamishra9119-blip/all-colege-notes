@@ -1577,7 +1577,7 @@ export default function SensoryLab({
     if (loadedNotes.loading) return undefined;
     const rootEl = unitNotesRef.current;
     const rafId = requestAnimationFrame(() => {
-      fixAllBrokenSvgs(rootEl);
+      fixAllBrokenSvgs(rootEl, { forceRefix: true });
 
       // Tighten padded SVG viewBoxes inside step-diagram decks so circuits & text appear larger
       if (rootEl) {

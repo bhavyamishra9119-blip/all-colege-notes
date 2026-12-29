@@ -183,6 +183,13 @@ async function main() {
             if (ox > 3 && oy > 3) issues.push(`${kind}: overlap "${a.text}" & "${b.text}"`);
           }
         }
+        const displacedCircleOrHalo = texts.filter((t) => {
+          if (t.style.stroke && t.style.stroke !== 'none') return true;
+          return (kind === 'dsa_tree' || kind === 'ai_nn' || kind === 'phys_fiber') && (t.dataset.nudgeX || t.dataset.nudgeY);
+        });
+        if (displacedCircleOrHalo.length) {
+          issues.push(`${kind}: unexpected text halo or displaced label (${displacedCircleOrHalo.map((t) => t.textContent).join(', ')})`);
+        }
       }
       host.remove();
       return { checked: kinds.length, issues };

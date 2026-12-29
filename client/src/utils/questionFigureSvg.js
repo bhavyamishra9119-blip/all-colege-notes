@@ -93,12 +93,12 @@ export function detectFigureKind(q = '', subjectId = '') {
 }
 
 function wrapCard(title, badge, svgInner) {
-  return `<div style="margin:12px 0 8px;border-radius:10px;border:1px solid rgba(56,189,248,0.28);background:rgba(15,23,42,0.72);overflow:hidden;">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:rgba(30,41,59,0.9);border-bottom:1px solid rgba(56,189,248,0.2);font-size:0.72rem;font-weight:700;color:#7dd3fc;letter-spacing:0.03em;">
+  return `<div class="circuit-diagram-card qfig-card" style="padding:0 !important;margin:12px 0 10px !important;overflow:hidden !important;display:block !important;">
+  <div class="qfig-header">
     <span>📐 ${title}</span>
-    ${badge ? `<span style="padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.3);color:#38bdf8;font-size:0.68rem;">${badge}</span>` : ''}
+    ${badge ? `<span class="qfig-badge">${badge}</span>` : ''}
   </div>
-  <div style="padding:10px 12px;">${svgInner}</div>
+  <div class="qfig-body">${svgInner}</div>
 </div>`;
 }
 
@@ -362,8 +362,8 @@ export function getQuestionFigureHtml(question = '', subjectId = '', explicitFig
         <rect x="160" y="58" width="410" height="48" fill="rgba(34,197,94,0.14)" stroke="#22c55e" stroke-width="1.5"/>
         <polyline points="85,105 160,82 270,58 380,106 490,58 565,82" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
         <text x="112" y="122" fill="#fcd34d" font-size="11" font-weight="700">θ<tspan dy="2" font-size="8">a</tspan></text>
-        <text x="365" y="86" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">Core (n₁ &gt; n₂)</text>
-        <text x="365" y="53" text-anchor="middle" fill="#7dd3fc" font-size="10">Cladding (n₂)</text>
+        <text x="365" y="34" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">Cladding (n₂)</text>
+        <text x="365" y="142" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">Core (n₁ &gt; n₂)</text>
       </svg>`);
 
     case 'phys_interference':

@@ -7,7 +7,13 @@ import { upgradeSvgTextNode } from './diagramTextNormalizer';
  */
 export function fixAllBrokenSvgs(containerEl, opts = {}) {
   if (!containerEl) return;
-  const { skipDeckCheck = false } = opts;
+  const { skipDeckCheck = false, forceRefix = false } = opts;
+
+  if (forceRefix) {
+    containerEl.querySelectorAll('svg[data-svg-fixed="true"]').forEach((s) => {
+      delete s.dataset.svgFixed;
+    });
+  }
 
   if (
     typeof document !== 'undefined' &&
@@ -100,6 +106,18 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
 
     // Normalize raw HTML/LaTeX/TeX subscripts & symbols into crisp SVG <tspan> nodes BEFORE measuring BBoxes
     svg.querySelectorAll('text').forEach((el) => {
+      if (el.dataset.fixerColorApplied === '1') {
+        el.style.fill = el.dataset.origInlineFill || '';
+        delete el.dataset.fixerColorApplied;
+      }
+      if (el.dataset.fixerHaloApplied === '1' || el.style.paintOrder) {
+        el.style.paintOrder = '';
+        el.style.stroke = '';
+        el.style.strokeWidth = '';
+        el.style.strokeLinejoin = '';
+        el.style.strokeLinecap = '';
+        delete el.dataset.fixerHaloApplied;
+      }
       try {
         upgradeSvgTextNode(el);
       } catch {
@@ -107,7 +125,7 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
       }
     });
 
-    // Collect opaque solid filled panel rects so text halos match local SVG card fills
+    // Collect opaque solid/translucent filled panel rects so card enclosures & contrast match local SVG fills
     const bgRects = Array.from(svg.querySelectorAll('rect'))
       .map((rect) => {
         try {
@@ -116,13 +134,39 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
           const fill = style.fill;
           const fillOpacity = parseFloat(style.fillOpacity ?? '1');
           const opacity = parseFloat(style.opacity ?? '1');
-          if (!rectBox || !isOpaqueRgbColor(fill) || fillOpacity < 0.85 || opacity < 0.85) return null;
-          return { el: rect, box: rectBox, fill, area: rectBox.width * rectBox.height };
+          if (!rectBox || !isOpaqueRgbColor(fill, 0.55) || fillOpacity < 0.55 || opacity < 0.55) return null;
+          return { el: rect, box: rectBox, fill, fillOpacity, area: rectBox.width * rectBox.height };
         } catch {
           return null;
         }
       })
-      .filter((item) => item && item.box.width > 40 && item.box.height > 24);
+      .filter((item) => item && item.box.width > 28 && item.box.height > 16);
+
+    // Collect filled node circles (e.g. tree nodes, perceptron, voltage/current sources)
+    const filledCircles = Array.from(svg.querySelectorAll('circle'))
+      .map((circ) => {
+        try {
+          const r = parseFloat(circ.getAttribute('r') || '0');
+          if (r < 8) return null;
+          const style = window.getComputedStyle(circ);
+          const fill = style.fill;
+          const fillOpacity = parseFloat(style.fillOpacity ?? '1');
+          const opacity = parseFloat(style.opacity ?? '1');
+          if (!isOpaqueRgbColor(fill, 0.55) || fillOpacity < 0.55 || opacity < 0.55) return null;
+          const cx = parseFloat(circ.getAttribute('cx') || '0');
+          const cy = parseFloat(circ.getAttribute('cy') || '0');
+          const geomCTM = circ.getScreenCTM();
+          if (!geomCTM) return null;
+          const toRoot = invRootCTM.multiply(geomCTM);
+          const rc = new DOMPoint(cx, cy).matrixTransform(toRoot);
+          const rxPoint = new DOMPoint(cx + r, cy).matrixTransform(toRoot);
+          const rootR = Math.hypot(rxPoint.x - rc.x, rxPoint.y - rc.y);
+          return { el: circ, cx: rc.x, cy: rc.y, r: rootR, fill };
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
 
     // Helper: convert DOM screen rect -> root SVG user coordinates
     const getRootRect = (el) => getElementRootRect(el, invRootCTM);
@@ -252,7 +296,8 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
           x: rp.x,
           y: rp.y,
           nx: -ty / tLen,
-          ny: tx / tLen
+          ny: tx / tLen,
+          geomEl: geom
         });
       }
     });
@@ -311,13 +356,18 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
       });
     });
 
-    // PASS B: Apply readability halo + nudge labels off intersecting strokes (clamped strictly inside host box)
+    // PASS B: Dynamic theme contrast + nudge labels off intersecting strokes (never kicking circle labels out or into adjacent boxes)
     textNodes.forEach((textEl) => {
       const tb = getRootRect(textEl);
       if (!tb) return;
 
       const cx = tb.x + tb.width / 2;
       const cy = tb.y + tb.height / 2;
+      const fullCanvasSet = new Set(
+        bgRects
+          .filter((r) => r.box.width > svgBox.width * 0.82 && r.box.height > svgBox.height * 0.82)
+          .map((r) => r.el)
+      );
       const enclosingRect = bgRects
         .filter(
           (r) =>
@@ -327,29 +377,77 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
             cy <= r.box.y + r.box.height
         )
         .sort((a, b) => a.area - b.area)[0];
+      const enclosingCircle = filledCircles
+        .filter((c) => Math.hypot(cx - c.cx, cy - c.cy) <= c.r * 0.92)
+        .sort((a, b) => a.r - b.r)[0];
       const hostCard = findHostRect(tb);
 
-      const localHalo = enclosingRect ? enclosingRect.fill : containerBg;
-      // Lift low-contrast dark ink fills automatically whenever sitting on a dark canvas
-      if (isColorDark(localHalo)) {
-        const textFill = window.getComputedStyle(textEl).fill;
-        if (isColorDark(textFill, 0.42)) {
+      const localBg = enclosingCircle
+        ? enclosingCircle.fill
+        : enclosingRect
+          ? enclosingRect.fill
+          : containerBg;
+      const bgLum = getColorLuminance(localBg);
+      const textFill = window.getComputedStyle(textEl).fill;
+      const textLum = getColorLuminance(textFill);
+      if (bgLum !== null && textLum !== null) {
+        if (bgLum < 0.35 && textLum < 0.42) {
+          if (textEl.dataset.fixerColorApplied !== '1') {
+            textEl.dataset.origInlineFill = textEl.style.fill || '';
+          }
+          textEl.dataset.fixerColorApplied = '1';
           textEl.style.fill = '#e2e8f0';
+        } else if (bgLum > 0.65 && textLum > 0.62) {
+          if (textEl.dataset.fixerColorApplied !== '1') {
+            textEl.dataset.origInlineFill = textEl.style.fill || '';
+          }
+          textEl.dataset.fixerColorApplied = '1';
+          textEl.style.fill = '#0f172a';
         }
       }
+
+      // Labels centered inside a filled node circle belong inside it; shrink font slightly if wide rather than pushing outside
+      if (enclosingCircle) {
+        const maxCircW = enclosingCircle.r * 1.72;
+        if (maxCircW > 14 && tb.width > maxCircW) {
+          const curFont =
+            parseFloat(window.getComputedStyle(textEl).fontSize) ||
+            parseFloat(textEl.getAttribute('font-size')) ||
+            11;
+          const nextFont = Math.max(8, Math.floor(curFont * (maxCircW / tb.width) * 10) / 10);
+          textEl.setAttribute('font-size', String(nextFont));
+        }
+        return;
+      }
+
+      // Labels centered inside a compact pill/card painted over wires cover those wires intentionally
+      const insideSmallCard =
+        enclosingRect &&
+        !fullCanvasSet.has(enclosingRect.el) &&
+        enclosingRect.box.width < 220 &&
+        enclosingRect.box.height < 44;
+      if (insideSmallCard) return;
+
       // Skip top title and bottom footer caption from stroke-nudging
       const relY = (cy - svgBox.y) / svgBox.height;
       if (relY < 0.12 || relY > 0.88) return;
 
       const pad = 2.5;
       const hits = strokeSamples.filter((pt) => {
+        if (
+          pt.geomEl &&
+          enclosingRect &&
+          !fullCanvasSet.has(enclosingRect.el) &&
+          enclosingRect.fillOpacity >= 0.8 &&
+          (pt.geomEl.compareDocumentPosition(enclosingRect.el) & Node.DOCUMENT_POSITION_FOLLOWING)
+        ) {
+          return false; // Opaque card paints cleanly on top of this background wire
+        }
         if (pt.circleCenter) {
-          // Ignore interior polarity marks (+ / -) centered well inside a source circle
           const distFromCirc = Math.hypot(cx - pt.circleCenter.x, cy - pt.circleCenter.y);
           if (distFromCirc < pt.circleCenter.r * 0.55) return false;
         }
         if (pt.rectBox) {
-          // Ignore text centered cleanly inside its own resistor/component box
           if (
             cx >= pt.rectBox.x + 3 &&
             cx <= pt.rectBox.x + pt.rectBox.width - 3 &&
@@ -369,13 +467,6 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
 
       if (hits.length === 0) return;
 
-      // Apply readability halo only when text actually intersects a stroke
-      textEl.style.paintOrder = 'stroke fill';
-      textEl.style.stroke = localHalo;
-      textEl.style.strokeWidth = '3px';
-      textEl.style.strokeLinejoin = 'round';
-      textEl.style.strokeLinecap = 'round';
-
       const avg = hits.reduce(
         (acc, p) => ({
           x: acc.x + p.x / hits.length,
@@ -390,7 +481,6 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
       let nx;
       let ny;
       if (avg.circ) {
-        // Push radially away from the colliding circle center
         const rx = cx - avg.circ.x;
         const ry = cy - avg.circ.y;
         const rLen = Math.hypot(rx, ry) || 1;
@@ -414,7 +504,37 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
         Math.abs(nx) * (tb.width * 0.45) + Math.abs(ny) * (tb.height * 0.75) + 7;
       const clampedShift = Math.min(34, Math.max(10, clearance));
 
-      nudgeText(textEl, nx * clampedShift, ny * clampedShift, hostCard ? hostCard.box : null);
+      // Verify shift doesn't push text inside a sibling cardRect it wasn't originally inside
+      const hitsExternalCard = (dx, dy) => {
+        const nxBox = { x: tb.x + dx, y: tb.y + dy, width: tb.width, height: tb.height };
+        return cardRects.some((cr) => {
+          if (hostCard && cr.el === hostCard.el) return false;
+          const ox = Math.min(nxBox.x + nxBox.width, cr.box.x + cr.box.width) - Math.max(nxBox.x, cr.box.x);
+          const oy = Math.min(nxBox.y + nxBox.height, cr.box.y + cr.box.height) - Math.max(nxBox.y, cr.box.y);
+          return ox > 2 && oy > 2;
+        });
+      };
+
+      const dirs = [
+        [nx, ny],
+        [-nx, -ny],
+        [0, -1],
+        [-1, 0],
+        [1, 0],
+        [0, 1]
+      ];
+      let chosen = [nx * clampedShift, ny * clampedShift];
+      for (const [ux, uy] of dirs) {
+        const dx = ux * clampedShift;
+        const dy = uy * clampedShift;
+        if (!hitsExternalCard(dx, dy)) {
+          chosen = [dx, dy];
+          break;
+        }
+      }
+      if (!hitsExternalCard(chosen[0], chosen[1])) {
+        nudgeText(textEl, chosen[0], chosen[1], hostCard ? hostCard.box : null);
+      }
     });
 
     // PASS C: Resolve Text-vs-Text overlaps (2 iterations, strictly contained within host card boxes)
@@ -534,16 +654,27 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
         }
       });
 
-      // Expand viewBox to fit all repaired elements, and resize full-bleed canvas background frames cleanly
+      // Expand viewBox only if elements extend beyond the original canvas frame; preserve fullCanvasRect framing
       fullCanvasRects.forEach((r) => r.el?.setAttribute('display', 'none'));
-      const finalBox = svg.getBBox();
+      const contentBox = svg.getBBox();
       fullCanvasRects.forEach((r) => r.el?.removeAttribute('display'));
 
-      const pad = 22;
-      const newX = Math.floor(finalBox.x - pad);
-      const newY = Math.floor(finalBox.y - pad);
-      const newW = Math.ceil(finalBox.width + pad * 2);
-      const newH = Math.ceil(finalBox.height + pad * 2);
+      let uMinX = contentBox.x;
+      let uMinY = contentBox.y;
+      let uMaxX = contentBox.x + contentBox.width;
+      let uMaxY = contentBox.y + contentBox.height;
+      fullCanvasRects.forEach((r) => {
+        uMinX = Math.min(uMinX, r.box.x);
+        uMinY = Math.min(uMinY, r.box.y);
+        uMaxX = Math.max(uMaxX, r.box.x + r.box.width);
+        uMaxY = Math.max(uMaxY, r.box.y + r.box.height);
+      });
+
+      const pad = fullCanvasRects.length > 0 ? 8 : 20;
+      const newX = Math.floor(uMinX - pad);
+      const newY = Math.floor(uMinY - pad);
+      const newW = Math.ceil(uMaxX - uMinX + pad * 2);
+      const newH = Math.ceil(uMaxY - uMinY + pad * 2);
       svg.setAttribute('viewBox', `${newX} ${newY} ${newW} ${newH}`);
       svg.setAttribute('width', '100%');
       svg.removeAttribute('height');
@@ -551,10 +682,10 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
 
       fullCanvasRects.forEach((r) => {
         if (r.el && !r.el.getAttribute('transform')) {
-          r.el.setAttribute('x', String(newX));
-          r.el.setAttribute('y', String(newY));
-          r.el.setAttribute('width', String(newW));
-          r.el.setAttribute('height', String(newH));
+          r.el.setAttribute('x', String(newX + 4));
+          r.el.setAttribute('y', String(newY + 4));
+          r.el.setAttribute('width', String(Math.max(40, newW - 8)));
+          r.el.setAttribute('height', String(Math.max(40, newH - 8)));
         }
       });
     } catch {
@@ -604,19 +735,18 @@ function getEffectiveBackground(el) {
   return '#0f172a';
 }
 
-function isOpaqueRgbColor(colorStr) {
+function isOpaqueRgbColor(colorStr, minAlpha = 0.55) {
   if (!colorStr || !/^rgba?\(/i.test(colorStr)) return false;
   const nums = colorStr.match(/[\d.]+/g);
   if (!nums || nums.length < 3) return false;
-  if (nums.length >= 4 && parseFloat(nums[3]) < 0.85) return false;
+  if (nums.length >= 4 && parseFloat(nums[3]) < minAlpha) return false;
   return true;
 }
 
-function isColorDark(colorStr, threshold = 0.35) {
-  if (!colorStr) return false;
+function getColorLuminance(colorStr) {
+  if (!colorStr) return null;
   const nums = colorStr.match(/[\d.]+/g);
-  if (!nums || nums.length < 3) return false;
+  if (!nums || nums.length < 3) return null;
   const [r, g, b] = nums.slice(0, 3).map((v) => Number(v) / 255);
-  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return lum < threshold;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }

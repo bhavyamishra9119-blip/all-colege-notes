@@ -30,15 +30,15 @@ const SvgDiagramBlock = React.memo(function SvgDiagramBlock({ rawSvg, paperMode 
   const safeSvg = useMemo(() => sanitizeSvgHtml(rawSvg), [rawSvg]);
 
   useEffect(() => {
-    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(canvasRef.current));
+    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(canvasRef.current, { forceRefix: true }));
     return () => cancelAnimationFrame(rafId);
-  }, [safeSvg]);
+  }, [safeSvg, paperMode]);
 
   useEffect(() => {
     if (!zoomOpen) return undefined;
-    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(modalBodyRef.current));
+    const rafId = requestAnimationFrame(() => fixAllBrokenSvgs(modalBodyRef.current, { forceRefix: true }));
     return () => cancelAnimationFrame(rafId);
-  }, [zoomOpen, safeSvg]);
+  }, [zoomOpen, safeSvg, paperMode]);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(safeSvg);

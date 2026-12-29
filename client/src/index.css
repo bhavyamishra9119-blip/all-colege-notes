@@ -2126,36 +2126,56 @@ button,
   fill: #0f172a !important;
 }
 
-.theme-clean .circuit-diagram-card rect[fill*="rgba(15,23,42"],
+.theme-clean .circuit-diagram-card rect[fill="#0b1220"],
+.theme-clean .circuit-diagram-card rect[fill="#09111f"],
+.theme-clean .circuit-diagram-card rect[fill*="rgba(15,23,42"] {
+  fill: #f8fafc !important;
+  stroke: #cbd5e1 !important;
+}
+
+.theme-clean .circuit-diagram-card rect[fill="#0f172a"],
+.theme-clean .circuit-diagram-card rect[fill="#111a2e"],
+.theme-clean .circuit-diagram-card rect[fill="#1e293b"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(14,23,42"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(10,15,29"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(10, 15, 29"],
 .theme-clean .circuit-diagram-card rect[fill="#334155"] {
-  fill: #f8fafc !important;
-  stroke: #64748b !important;
+  fill: #f1f5f9 !important;
 }
 
+.theme-clean .circuit-diagram-card circle[fill="#0f172a"],
+.theme-clean .circuit-diagram-card circle[fill="#0b1220"],
+.theme-clean .circuit-diagram-card circle[fill="#1e293b"] {
+  fill: #ffffff !important;
+}
+
+.theme-clean .circuit-diagram-card rect[fill*="rgba(30,58,138"],
+.theme-clean .circuit-diagram-card rect[fill*="rgba(30, 58, 138"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(56,189,248"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(56, 189, 248"] {
   fill: #eff6ff !important;
-  stroke: #3b82f6 !important;
+  stroke: #2563eb !important;
 }
 
+.theme-clean .circuit-diagram-card rect[fill*="rgba(136,19,55"],
+.theme-clean .circuit-diagram-card rect[fill*="rgba(136, 19, 55"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(236,72,153"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(236, 72, 153"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(244,63,94"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(244, 63, 94"],
 .theme-clean .circuit-diagram-card .schematic-pink-box {
-  fill: #fdf2f8 !important;
-  stroke: #db2777 !important;
+  fill: #fff1f2 !important;
+  stroke: #e11d48 !important;
 }
 
+.theme-clean .circuit-diagram-card rect[fill*="rgba(6,78,59"],
+.theme-clean .circuit-diagram-card rect[fill*="rgba(6, 78, 59"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(16,185,129"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(16, 185, 129"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(34,197,94"],
 .theme-clean .circuit-diagram-card rect[fill*="rgba(34, 197, 94"] {
-  fill: #f0fdf4 !important;
-  stroke: #16a34a !important;
+  fill: #ecfdf5 !important;
+  stroke: #059669 !important;
 }
 
 .theme-clean .circuit-diagram-card rect[fill*="rgba(245,158,11"],
@@ -2182,6 +2202,8 @@ button,
 .theme-clean .circuit-diagram-card text[fill="#fbcfe8"],
 .theme-clean .circuit-diagram-card text[fill="#f472b6"],
 .theme-clean .circuit-diagram-card text[fill="#fda4af"],
+.theme-clean .circuit-diagram-card text[fill="#fecdd3"],
+.theme-clean .circuit-diagram-card text[fill="#fca5a5"],
 .theme-clean .circuit-diagram-card text[fill="#ec4899"],
 .theme-clean .circuit-diagram-card .schematic-pink-text {
   fill: #9d174d !important; /* Deep bold berry crimson */
@@ -2189,13 +2211,18 @@ button,
 
 .theme-clean .circuit-diagram-card text[fill="#86efac"],
 .theme-clean .circuit-diagram-card text[fill="#a7f3d0"],
+.theme-clean .circuit-diagram-card text[fill="#6ee7b7"],
+.theme-clean .circuit-diagram-card text[fill="#5eead4"],
 .theme-clean .circuit-diagram-card text[fill="#34d399"],
 .theme-clean .circuit-diagram-card text[fill="#10b981"] {
-  fill: #166534 !important; /* Deep forest emerald */
+  fill: #065f46 !important; /* Deep forest emerald */
 }
 
 .theme-clean .circuit-diagram-card text[fill="#00f0ff"],
 .theme-clean .circuit-diagram-card text[fill="#67e8f9"],
+.theme-clean .circuit-diagram-card text[fill="#7dd3fc"],
+.theme-clean .circuit-diagram-card text[fill="#bae6fd"],
+.theme-clean .circuit-diagram-card text[fill="#93c5fd"],
 .theme-clean .circuit-diagram-card text[fill="#a5f3fc"] {
   fill: #0369a1 !important;
 }
@@ -2207,13 +2234,62 @@ button,
 .theme-clean .circuit-diagram-card text[fill="#fbbf24"],
 .theme-clean .circuit-diagram-card text[fill="#fef08a"],
 .theme-clean .circuit-diagram-card text[fill="#fde047"],
+.theme-clean .circuit-diagram-card text[fill="#fdba74"],
 .theme-clean .circuit-diagram-card text[fill="#eab308"],
 .theme-clean .circuit-diagram-card text[fill="#f59e0b"] {
-  fill: #78350f !important; /* Deep amber brown */
+  fill: #92400e !important; /* Deep amber brown */
 }
 
 .theme-clean .circuit-diagram-card text[fill="#c084fc"],
 .theme-clean .circuit-diagram-card text[fill="#a855f7"],
+.theme-clean .circuit-diagram-card text[fill="#e9d5ff"],
+.theme-clean .circuit-diagram-card text[fill="#d8b4fe"] {
+  fill: #6b21a8 !important; /* Deep royal violet */
+}
+
+/* Question Figure Card Header & Body (matches Digital and Cyber) */
+.qfig-card {
+  border-radius: 10px !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+}
+.qfig-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: rgba(30, 41, 59, 0.9);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  letter-spacing: 0.03em;
+}
+.qfig-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+  font-size: 0.68rem;
+}
+.qfig-body {
+  padding: 10px 12px;
+}
+.theme-clean .qfig-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.theme-clean .qfig-header {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e40af;
+}
+.theme-clean .qfig-badge {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
 .theme-clean .circuit-diagram-card text[fill="#e9d5ff"],
 .theme-clean .circuit-diagram-card text[fill="#d8b4fe"] {
   fill: #6b21a8 !important; /* Deep royal violet */
