@@ -130,32 +130,40 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
   if (!rawPaper) return null;
   const config = EXAM_TYPES[examType] || EXAM_TYPES['sessional-1'];
 
+  const allUnits = rawPaper.sectionB?.units || [];
+  const getUnitNumeric = (u, idx) => {
+    if (Number.isFinite(Number(u?.unitNum))) return Number(u.unitNum);
+    const label = String(u?.unitNumber || u?.unitTitle || '').toUpperCase();
+    if (/UNIT\s*IV\b|UNIT\s*4\b/.test(label)) return 4;
+    if (/UNIT\s*III\b|UNIT\s*3\b/.test(label)) return 3;
+    if (/UNIT\s*II\b|UNIT\s*2\b/.test(label)) return 2;
+    if (/UNIT\s*I\b|UNIT\s*1\b/.test(label)) return 1;
+    return idx + 1;
+  };
+
   if (examType === 'end-sem') {
-    // Official MMDU End-Semester Pattern (Screenshots 2311, 2314, 2316, 2318):
-    // - Section A: 12 questions x 1 Mark each = 12 Marks (3 from each unit, Compulsory, no one-word/MCQ answers)
-    // - Section B: 4 questions x 2 Marks each = 8 Marks (1 from each unit, Compulsory)
-    // - Section C: 4 questions x 4 Marks each = 16 Marks (1 from each unit, internal choice: attempt 4 out of 8)
-    // - Section D: 4 questions x 6 Marks each = 24 Marks (1 from each unit, internal choice: attempt 4 out of 8)
-    // Total Marks: 12 + 8 + 16 + 24 = 60 Marks (Time: 3 Hours, Passing: 24 Marks)
-    const allUnits = rawPaper.sectionB?.units || [];
+    // Official MMDU End-Semester Pattern:
+    // - Section A: 12 questions x 1 Mark each = 12 Marks
+    // - Section B: 4 questions x 2 Marks each = 8 Marks
+    // - Section C: 4 questions x 4 Marks each (internal choice out of 8) = 16 Marks
+    // - Section D: 4 questions x 6 Marks each (internal choice out of 8) = 24 Marks
     const fourMarkQs = [];
     const sixMarkQs = [];
+    const fiveMarkQs = [];
     const synthesizedShortByUnit = { 1: [], 2: [], 3: [], 4: [] };
 
     allUnits.forEach((u, uIdx) => {
-      const unitNum = uIdx + 1;
+      const unitNum = getUnitNumeric(u, uIdx);
       const unitLabel = `Unit ${unitNum}`;
       (u.questions || []).forEach(q => {
         (q.subParts || []).forEach(sp => {
-          if (sp.marks === 4) {
-            fourMarkQs.push({ ...sp, unitTitle: u.syllabusTopic || u.unitTitle, unitNumber: u.unitNumber, unit: unitLabel });
-          }
-          if (sp.marks === 6) {
-            sixMarkQs.push({ ...sp, unitTitle: u.syllabusTopic || u.unitTitle, unitNumber: u.unitNumber, unit: unitLabel });
-          }
-          // Create concise conceptual short questions from unit subtopics to ensure >=4 short questions per unit
+          const item = { ...sp, unitTitle: u.syllabusTopic || u.unitTitle, unitNumber: u.unitNumber || `UNIT ${unitNum}`, unit: unitLabel };
+          if (sp.marks === 4) fourMarkQs.push(item);
+          else if (sp.marks === 6) sixMarkQs.push(item);
+          else if (sp.marks === 5 || sp.marks >= 3) fiveMarkQs.push(item);
           const firstSentence = (sp.question || '').split(/\.\s+|\?\s+/)[0] + '.';
           const shortSolution = (sp.solution || '').split('\\n\\n').slice(0, 2).join('\\n\\n');
+          if (!synthesizedShortByUnit[unitNum]) synthesizedShortByUnit[unitNum] = [];
           synthesizedShortByUnit[unitNum].push({
             unit: unitLabel,
             question: `Briefly explain the core principle/formula required for: ${firstSentence}`,
@@ -166,6 +174,9 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
         });
       });
     });
+
+    const secCSource = [...fourMarkQs, ...fiveMarkQs];
+    const secDSource = [...sixMarkQs, ...fiveMarkQs.filter((q) => !secCSource.slice(0, 8).includes(q)), ...fiveMarkQs];
 
     const secAQuestions = [];
     const secBQuestions = [];
@@ -203,7 +214,7 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
       }
     }
 
-    const secCQuestions = fourMarkQs.slice(0, 8).map((q, idx) => ({
+    const secCQuestions = secCSource.slice(0, 8).map((q, idx) => ({
       ...q,
       qNum: `Q${idx + 6}`, // Q6 to Q13
       marks: 4,
@@ -211,7 +222,7 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
       modelAnswer: q.solution
     }));
 
-    const secDQuestions = sixMarkQs.slice(0, 8).map((q, idx) => ({
+    const secDQuestions = secDSource.slice(0, 8).map((q, idx) => ({
       ...q,
       qNum: `Q${idx + 14}`, // Q14 to Q21
       marks: 6,
@@ -280,7 +291,7 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
   // Total Attempt Marks: 6 + 4 + 8 + 12 = 30 Marks (Passing: 12 Marks, 40%, Time: 1 Hour 30 Minutes)
   const isSessional1 = examType === 'sessional-1';
   const targetUnits = isSessional1 ? ['unit 1', 'unit 2'] : ['unit 3', 'unit 4'];
-  const targetBUnits = isSessional1 ? ['UNIT I', 'UNIT II'] : ['UNIT III', 'UNIT IV'];
+  const targetUnitNums = isSessional1 ? [1, 2] : [3, 4];
 
   // All Section A questions matching target units
   const secAFiltered = (rawPaper.sectionA?.questions || []).filter(q => {
@@ -288,26 +299,43 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
     return targetUnits.some(tu => u.includes(tu));
   });
 
-  // Extract 4M (Section C) and 6M (Section D) questions from target Section B units
-  const secBUnitsFiltered = (rawPaper.sectionB?.units || []).filter(u => {
-    const un = (u.unitNumber || '').toUpperCase();
-    return targetBUnits.some(tu => un.includes(tu));
-  });
+  // Match Section B units across BOTH B.Tech (unitNumber: 'UNIT I') and BCA (unitNum: 1) schemas
+  const secBUnitsFiltered = allUnits.filter((u, idx) => targetUnitNums.includes(getUnitNumeric(u, idx)));
+  const activeBUnits = secBUnitsFiltered.length > 0 ? secBUnitsFiltered : allUnits;
 
   const fourMarkQs = [];
   const sixMarkQs = [];
+  const otherSubParts = [];
+  const fallbackShortQs = [];
 
-  secBUnitsFiltered.forEach(u => {
+  activeBUnits.forEach((u, idx) => {
+    const uNum = getUnitNumeric(u, idx);
+    const uLabel = u.unitNumber || `UNIT ${uNum}`;
     (u.questions || []).forEach(q => {
       (q.subParts || []).forEach(sp => {
-        if (sp.marks === 4) fourMarkQs.push({ ...sp, unitTitle: u.syllabusTopic || u.unitTitle, unitNumber: u.unitNumber });
-        if (sp.marks === 6) sixMarkQs.push({ ...sp, unitTitle: u.syllabusTopic || u.unitTitle, unitNumber: u.unitNumber });
+        const entry = { ...sp, unitTitle: u.syllabusTopic || u.unitTitle, unitNumber: uLabel };
+        if (sp.marks === 4) fourMarkQs.push(entry);
+        else if (sp.marks === 6) sixMarkQs.push(entry);
+        else otherSubParts.push(entry);
+        if (sp.question) {
+          const firstSentence = String(sp.question).split(/\.\s+|\?\s+/)[0] + '.';
+          fallbackShortQs.push({
+            unit: `Unit ${uNum}`,
+            question: `Briefly explain the core principle/formula required for: ${firstSentence}`,
+            expectedFrequency: 'Core Syllabus Concept',
+            modelAnswer: (sp.solution || '').split('\\n\\n').slice(0, 2).join('\\n\\n') || sp.solution,
+            keyMarkingPoints: ['1 Mark for exact definition / principle', '1 Mark for governing formula or syntax']
+          });
+        }
       });
     });
   });
 
+  const secCSource = [...fourMarkQs, ...otherSubParts];
+  const secDSource = [...sixMarkQs, ...otherSubParts.filter((q) => !secCSource.slice(0, 4).includes(q)), ...otherSubParts];
+
   // Section C: 4 questions of 4 marks each, attempt any 2 (2 x 4 = 8 Marks)
-  const secCQuestions = fourMarkQs.slice(0, 4).map((q, idx) => ({
+  const secCQuestions = secCSource.slice(0, 4).map((q, idx) => ({
     ...q,
     qNum: `Q${idx + 4}`,
     marks: 4,
@@ -316,7 +344,7 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
   }));
 
   // Section D: 4 questions of 6 marks each, attempt any 2 (2 x 6 = 12 Marks)
-  const secDQuestions = sixMarkQs.slice(0, 4).map((q, idx) => ({
+  const secDQuestions = secDSource.slice(0, 4).map((q, idx) => ({
     ...q,
     qNum: `Q${idx + 8}`,
     marks: 6,
@@ -329,6 +357,9 @@ export function getExamPaperForType(rawPaper, examType = 'sessional-1') {
   if (pool.length < 8) {
     const remaining = (rawPaper.sectionA?.questions || []).filter(q => !pool.includes(q));
     pool.push(...remaining);
+  }
+  if (pool.length < 8) {
+    pool.push(...fallbackShortQs);
   }
 
   const letters = ['a', 'b', 'c', 'd', 'e', 'f'];
