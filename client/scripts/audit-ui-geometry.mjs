@@ -93,6 +93,13 @@ function checkSvgGeometryEval() {
     problems.push(`Rendered Mermaid syntax fallback #${idx}: ${el.textContent.trim().slice(0, 90)}`);
   });
 
+  // Catch any inline code badge swallowed by unescaped HTML tags (e.g. `<!DOCTYPE html>`, `<body>`)
+  document.querySelectorAll('.notes-html-content .inline-code-badge').forEach((el, idx) => {
+    if (!el.textContent || !el.textContent.trim()) {
+      problems.push(`Empty .inline-code-badge #${idx} (likely unescaped HTML tag inside backticks)`);
+    }
+  });
+
   // Check Mermaid node text contrast (catches white-on-pastel or black-on-dark node regressions)
   const parseRgb = (c) => {
     const m = String(c || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);

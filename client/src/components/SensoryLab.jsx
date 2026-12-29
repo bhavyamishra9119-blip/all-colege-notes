@@ -1299,8 +1299,14 @@ function formatNoteContent(content, activeRecallMode = false, sectionId = 'sec')
   // Step 6.5: Markdown Italics
   html = html.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
 
-  // Step 7: Inline Monospace Code Badges (e.g. `break`, `for`, `int x`)
-  html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code-badge">$1</code>');
+  // Step 7: Inline Monospace Code Badges (e.g. `break`, `<!DOCTYPE html>`, `#include <stdio.h>`)
+  html = html.replace(/`([^`\n]+)`/g, (_, code) => {
+    const safeCode = code
+      .replace(/&(?!amp;|lt;|gt;|quot;|#x?[0-9a-f]+;)/gi, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return `<code class="inline-code-badge">${safeCode}</code>`;
+  });
 
   // Step 7.2: Keep Step/Problem/Question lines as distinct blocks & preserve paragraph breaks
   html = html.replace(
