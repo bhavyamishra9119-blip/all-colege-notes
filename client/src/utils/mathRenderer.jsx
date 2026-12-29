@@ -479,6 +479,12 @@ export function formatMathText(text) {
   // Clean up any stray thin spaces \, outside of math
   html = html.replace(/\\,/g, ' ');
 
+  // 16b. Escape raw HTML/XML tags in plain prose (outside fenced code, inline code, and math blocks)
+  // Prevents <input>, <select>, <form>, <fieldset>, <header>, <nav>, <table>, <script> from rendering as live DOM elements!
+  html = html.replace(/<\/?[a-zA-Z!][^<>]*>?/g, (tag) =>
+    tag.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  );
+
   // 17. Format Markdown Bold **bold** and Italics *italic*
   html = html.replace(/\*\*([^*]+)\*\*/g, '<strong style="color: #67e8f9; font-weight: 700;">$1</strong>');
   html = html.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
