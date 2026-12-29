@@ -4823,8 +4823,86 @@ button:not(:disabled):not(.no-glow):hover {
 .theme-cyber .step-slides-stage svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
 .rich-notes-renderer.dark-mode .step-slides-stage svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
 .ai-diagram-card:not(.paper) .step-slides-stage svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]) {
-  filter: invert(0.93) hue-rotate(180deg) saturate(1.18) brightness(1.03);
+  filter: none;
   border-radius: 8px;
+}
+
+/* =========================================================================
+   UNIFIED CYBER (DARK) SVG TOKEN MAPPING (Replaces lossy filter: invert())
+   Eliminates muddy brown fills, sunken black inner boxes, neon glare,
+   and double-inverted invisible labels across all light-mode note SVGs.
+   ========================================================================= */
+.theme-cyber {
+  --svg-canvas: #0f172a;
+  --svg-card: #1e293b;
+  --svg-card-inner: #273449;
+  --svg-border: #475569;
+  --svg-text: #f8fafc;
+  --svg-text-secondary: #cbd5e1;
+  --svg-text-muted: #94a3b8;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) rect:is([fill="#f8fafc"], [fill="#f1f5f9"], [fill="#e2e8f0"]) {
+  fill: var(--svg-canvas) !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) rect[fill="#ffffff"] {
+  fill: var(--svg-card-inner) !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) :is(ellipse, circle):is([fill="#f8fafc"], [fill="#f1f5f9"], [fill="#ffffff"]) {
+  fill: var(--svg-card) !important;
+}
+
+/* Unified slate surfaces for legacy pastel cards (zero muddy browns or neon blocks) */
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) :is(rect, ellipse, circle, polygon):is([fill="#eff6ff"], [fill="#dbeafe"], [fill="#bfdbfe"], [fill="#fef3c7"], [fill="#fef08a"], [fill="#fefce8"], [fill="#fffbeb"], [fill="#fed7aa"], [fill="#ffedd5"], [fill="#fff7ed"], [fill="#dcfce7"], [fill="#ecfdf5"], [fill="#f0fdf4"], [fill="#bbf7d0"], [fill="#ccfbf1"], [fill="#fee2e2"], [fill="#fef2f2"], [fill="#fce7f3"], [fill="#fdf2f8"], [fill="#f3e8ff"], [fill="#faf5ff"]) {
+  fill: var(--svg-card) !important;
+}
+
+/* Muted, balanced semantic strokes (no harsh neon spikes) */
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) :is(path, line, polyline, rect, circle, ellipse):is([stroke="#0f172a"], [stroke="#1e293b"], [stroke="#334155"]) {
+  stroke: #cbd5e1 !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) :is(rect, ellipse, circle, polygon, path, line):is([stroke="#1e40af"], [stroke="#1d4ed8"], [stroke="#2563eb"]) {
+  stroke: #60a5fa !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) :is(rect, ellipse, circle, polygon, path, line):is([stroke="#b45309"], [stroke="#d97706"], [stroke="#ea580c"]) {
+  stroke: #fbbf24 !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) :is(rect, ellipse, circle, polygon, path, line):is([stroke="#166534"], [stroke="#16a34a"], [stroke="#059669"]) {
+  stroke: #34d399 !important;
+}
+
+/* Crisp accessible text hierarchy for Cyber mode */
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) text:is([fill="#0f172a"], [fill="#1e293b"], [fill="#334155"], [fill="#475569"]) {
+  fill: var(--svg-text) !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) text[fill="#64748b"] {
+  fill: var(--svg-text-muted) !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) text:is([fill="#1e3a8a"], [fill="#1e40af"], [fill="#1d4ed8"], [fill="#2563eb"], [fill="#0284c7"], [fill="#0369a1"], [fill="#3b82f6"]) {
+  fill: #93c5fd !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) text:is([fill="#14532d"], [fill="#166534"], [fill="#15803d"], [fill="#16a34a"], [fill="#047857"], [fill="#065f46"], [fill="#059669"], [fill="#0f766e"], [fill="#0d9488"]) {
+  fill: #6ee7b7 !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) text:is([fill="#713f12"], [fill="#78350f"], [fill="#7c2d12"], [fill="#854d0e"], [fill="#92400e"], [fill="#9a3412"], [fill="#b45309"], [fill="#c2410c"], [fill="#d97706"], [fill="#ea580c"]) {
+  fill: #fcd34d !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) text:is([fill="#7f1d1d"], [fill="#991b1b"], [fill="#b91c1c"], [fill="#dc2626"], [fill="#831843"], [fill="#9d174d"], [fill="#be185d"], [fill="#db2777"]) {
+  fill: #fda4af !important;
+}
+
+:is(.theme-cyber .visual-diagram-container, .theme-cyber .pdf-svg-card, .theme-cyber .flowchart-card, .theme-cyber .step-slides-stage, .rich-notes-renderer.dark-mode .visual-diagram-container, .rich-notes-renderer.dark-mode .pdf-svg-card, .rich-notes-renderer.dark-mode .step-slides-stage, .ai-diagram-card:not(.paper) .visual-diagram-container) svg:not([data-smart-diagram="true"]) text:is([fill="#581c87"], [fill="#6b21a8"], [fill="#6d28d9"], [fill="#7e22ce"], [fill="#7c3aed"], [fill="#9333ea"]) {
+  fill: #d8b4fe !important;
 }
 
 .ai-diagram-card:not(.paper) .is-inline-svg svg,

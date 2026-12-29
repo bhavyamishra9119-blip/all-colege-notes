@@ -54,44 +54,46 @@ flowchart TD
       </defs>
 
       <!-- Client Side -->
-      <rect x="30" y="45" width="160" height="130" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-      <text x="110" y="75" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">WEB CLIENT</text>
-      <text x="110" y="95" font-family="Inter, sans-serif" font-size="10" fill="#3b82f6" text-anchor="middle">(Web Browser)</text>
-      <rect x="45" y="110" width="130" height="45" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
-      <text x="110" y="128" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b" text-anchor="middle">Chrome, Safari, Edge</text>
-      <text x="110" y="142" font-family="Inter, sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">Renders HTML, CSS, JS</text>
+      <rect x="20" y="45" width="160" height="130" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="100" y="74" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">WEB CLIENT</text>
+      <text x="100" y="93" font-family="Inter, sans-serif" font-size="10" fill="#3b82f6" text-anchor="middle">(Web Browser)</text>
+      <rect x="34" y="109" width="132" height="46" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+      <text x="100" y="128" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b" text-anchor="middle">Chrome, Safari, Edge</text>
+      <text x="100" y="143" font-family="Inter, sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">Renders HTML, CSS, JS</text>
 
-      <!-- Cloud / Internet Network -->
-      <g transform="translate(260, 45)">
-        <ellipse cx="70" cy="65" rx="60" ry="40" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
-        <text x="70" y="60" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">INTERNET</text>
-        <text x="70" y="78" font-family="Inter, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">DNS + TCP/IP</text>
+      <!-- Cloud / Internet Network (centered cleanly between Request & Response arrows) -->
+      <g transform="translate(262, 82)">
+        <ellipse cx="63" cy="28" rx="62" ry="27" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="63" y="25" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">INTERNET</text>
+        <text x="63" y="40" font-family="Inter, sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">DNS + TCP/IP</text>
       </g>
 
       <!-- Server Side -->
-      <rect x="440" y="45" width="150" height="130" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-      <text x="515" y="75" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">WEB SERVER</text>
-      <text x="515" y="95" font-family="Inter, sans-serif" font-size="10" fill="#d97706" text-anchor="middle">(Apache / Nginx)</text>
-      <rect x="455" y="110" width="120" height="45" rx="4" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
-      <text x="515" y="128" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b" text-anchor="middle">Node.js, Python, Java</text>
-      <text x="515" y="142" font-family="Inter, sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">Business Logic Routing</text>
+      <rect x="470" y="45" width="150" height="130" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <text x="545" y="74" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">WEB SERVER</text>
+      <text x="545" y="93" font-family="Inter, sans-serif" font-size="10" fill="#d97706" text-anchor="middle">(Apache / Nginx)</text>
+      <rect x="484" y="109" width="122" height="46" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+      <text x="545" y="128" font-family="Inter, sans-serif" font-size="9.5" fill="#1e293b" text-anchor="middle">Node.js, Python, Java</text>
+      <text x="545" y="143" font-family="Inter, sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">Business Logic Routing</text>
 
       <!-- Database -->
-      <g transform="translate(640, 55)">
-        <rect x="0" y="10" width="90" height="80" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-        <text x="45" y="45" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">DATABASE</text>
-        <text x="45" y="65" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">MySQL / PG</text>
+      <g transform="translate(652, 70)">
+        <rect x="0" y="0" width="90" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+        <text x="45" y="36" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">DATABASE</text>
+        <text x="45" y="54" font-family="Inter, sans-serif" font-size="9" fill="#14532d" text-anchor="middle">MySQL / PG</text>
       </g>
-      <line x1="590" y1="105" x2="635" y2="105" stroke="#16a34a" stroke-width="1.5"/>
+      <line x1="620" y1="110" x2="652" y2="110" stroke="#16a34a" stroke-width="1.8"/>
 
-      <!-- Arrows -->
+      <!-- Arrows (cleanly above & below INTERNET oval, zero overlaps) -->
       <!-- Request: Client -> Server -->
-      <path d="M 190 85 L 260 85 L 340 85 L 435 85" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#webArrow)"/>
-      <text x="315" y="75" font-family="Inter, sans-serif" font-size="10" font-weight="bold" fill="#2563eb" text-anchor="middle">1. HTTP GET / POST Request &#8594;</text>
+      <path d="M 180 60 L 463 60" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#webArrow)"/>
+      <rect x="229" y="34" width="192" height="20" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1"/>
+      <text x="325" y="47" font-family="Inter, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af" text-anchor="middle">1. HTTP GET / POST Request &#8594;</text>
 
       <!-- Response: Server -> Client -->
-      <path d="M 440 135 L 340 135 L 260 135 L 195 135" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#webArrowGreen)"/>
-      <text x="315" y="152" font-family="Inter, sans-serif" font-size="10" font-weight="bold" fill="#166534" text-anchor="middle">&#8592; 2. HTTP 200 OK Response (HTML/JSON)</text>
+      <path d="M 470 160 L 187 160" fill="none" stroke="#16a34a" stroke-width="1.9" marker-end="url(#webArrowGreen)"/>
+      <rect x="210" y="167" width="230" height="20" rx="10" fill="#f8fafc" stroke="#86efac" stroke-width="1"/>
+      <text x="325" y="180" font-family="Inter, sans-serif" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle">&#8592; 2. HTTP 200 OK Response (HTML/JSON)</text>
     </svg>
   </div>
 </div>

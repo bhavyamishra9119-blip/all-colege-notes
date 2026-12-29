@@ -2963,7 +2963,7 @@ body.theme-light .nav-item.active {
 .rich-notes-renderer.dark-mode .visual-diagram-container svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
 .rich-notes-renderer.dark-mode .pdf-svg-card svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]),
 .ai-diagram-card:not(.paper) .visual-diagram-container svg:not([data-dark-svg="true"]):not([data-smart-diagram="true"]) {
-  filter: invert(0.93) hue-rotate(180deg) saturate(1.18) brightness(1.03);
+  filter: none;
   border-radius: 8px;
 }
 

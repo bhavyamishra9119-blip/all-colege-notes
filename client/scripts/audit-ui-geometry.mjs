@@ -45,6 +45,10 @@ function checkSvgGeometryEval() {
     const svgR = svg.getBoundingClientRect();
     if (svgR.width <= 32 || svgR.height <= 32) return;
     if (svg.dataset.uiIcon === 'true') return;
+    const svgFilter = getComputedStyle(svg).filter || '';
+    if (/invert\(/i.test(svgFilter)) {
+      problems.push(`SVG#${idx} uses forbidden CSS filter invert(): ${svgFilter}`);
+    }
 
     const rects = Array.from(svg.querySelectorAll('text'))
       .map((el) => {
