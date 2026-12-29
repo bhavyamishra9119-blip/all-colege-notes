@@ -5350,3 +5350,43 @@ button:not(:disabled):not(.no-glow):hover {
   border-radius: 12px;
   animation: acnSearchPulse 2.2s ease;
 }
+
+/* Digital Mode (theme-clean) polish for Exam Revision & Expected Question Papers */
+.theme-clean .revision-page-title,
+.theme-clean .papers-page-title {
+  color: #0f172a !important;
+}
+
+.theme-clean .revision-semester-box,
+.theme-clean .papers-hero-panel {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+}
+
+.theme-clean .papers-hero-panel p {
+  color: #475569 !important;
+}
+
+.theme-clean .exam-type-pill-card {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.theme-clean .exam-type-pill-card.is-active {
+  background: #eff6ff !important;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14) !important;
+}
+
+.theme-clean .exam-type-pill-card > div:nth-child(2) {
+  color: #0f172a !important;
+}
+
+.paper-question-figure svg {
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

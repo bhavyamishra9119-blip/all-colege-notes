@@ -12,7 +12,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import ProgramSwitcher from './ProgramSwitcher';
 import { 
   Download, 
   Search, 
@@ -55,7 +54,7 @@ const YEAR_CONFIG = {
     label: '1st Year Foundation',
     semesters: [
       { id: 'Semester 1', num: 1, title: 'Semester 1', subtitle: 'Calculus, BEEE, C Programming, Web Tech & AI' },
-      { id: 'Semester 2', num: 2, title: 'Semester 2', subtitle: 'Applied Physics, Python & Data Structures' }
+      { id: 'Semester 2', num: 2, title: 'Semester 2', subtitle: 'Physics, Python, DSA, Math II, EVS & BME' }
     ]
   }
 };
@@ -183,12 +182,9 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <h1 style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.85rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
+            <h1 className="revision-page-title" style={{ fontSize: 'clamp(1.25rem, 2.3vw, 1.65rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
               ⚡ Exam Revision &amp; Short Notes
             </h1>
-            {onChangeProgram && (
-              <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
-            )}
           </div>
           <p className="desktop-meta-line" style={{ color: 'var(--text-muted)', fontSize: '0.86rem', margin: 0, lineHeight: '1.4' }}>
             Complete Units 1–4 cram guides, formulas, derivations &amp; model answers.
@@ -266,9 +262,14 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
               {YEAR_CONFIG['1st Year'].semesters.map(sem => {
                 const isSelected = selectedSemester === sem.id;
-                const relevantCount = revisionNotes.filter(
+                const semNotes = revisionNotes.filter(
                   n => (n.program || 'BTECH') === activeProgram && n.semester === sem.id
-                ).length;
+                );
+                const relevantCount = semNotes.length;
+                const dynamicSubtitle = semNotes
+                  .map(n => n.subject.replace(/\s*\([^)]*\)/g, '').trim())
+                  .slice(0, 6)
+                  .join(' • ') || sem.subtitle;
                 if (activeProgram === 'BCA' && relevantCount === 0) return null;
 
                 return (
@@ -307,7 +308,7 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
                     </div>
 
                     <p style={{ margin: 0, fontSize: '0.82rem', color: isSelected ? '#cbd5e1' : 'var(--text-muted)', lineHeight: 1.4 }}>
-                      {sem.subtitle}
+                      {dynamicSubtitle}
                     </p>
 
                     <div style={{ 
@@ -597,8 +598,8 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
                       targetUrl = '/BCSE008_Computational_and_Problem_Solving_using_C_notes.pdf';
                       targetName = 'BCSE008_C_Programming_All_Units_Notes.pdf';
                     } else if (selectedRevisionNote?.code === 'BCSE-011') {
-                      targetUrl = '/AIML_notes_handwritten.pdf';
-                      targetName = 'BCSE011_AIML_All_Units_Notes.pdf';
+                      targetUrl = '/AIML_Short_Notes_Exam_Ready.pdf';
+                      targetName = 'BCSE011_AIML_Exam_Revision_Notes.pdf';
                     } else if (selectedRevisionNote?.code === 'BCSE-012') {
                       targetUrl = '/BCSE012_Fundamental_of_Web_Technologies_Long_Notes.pdf';
                       targetName = 'BCSE012_Web_Technologies_All_Units_Notes.pdf';

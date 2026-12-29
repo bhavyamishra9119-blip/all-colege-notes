@@ -50,6 +50,8 @@ import { logUserActivity } from '../utils/activityTracker';
 import { MathText, MathFormula } from '../utils/mathRenderer';
 import { triggerUniversalPrint } from '../utils/printHelper';
 import { findElementByTopicAttr, scrollAndHighlightElement } from '../utils/scrollHighlight';
+import { getQuestionFigureHtml } from '../utils/questionFigureSvg';
+import AssignmentStepDeck from './AssignmentStepDeck';
 
 // =========================================================================
 // EXAMINATION BLUEPRINT CONFIGURATION (SESSIONAL-I, SESSIONAL-II, END-SEM)
@@ -408,10 +410,20 @@ export function SolutionCardViewer({
   frequency,
   viewMode,
   isRevealed,
-  onToggle
+  onToggle,
+  subjectId = '',
+  figure = null
 }) {
   const [copied, setCopied] = useState(false);
+  const proseRef = useRef(null);
   const showSolution = viewMode === 'solutions' || isRevealed;
+  const questionFigureHtml = getQuestionFigureHtml(questionText, subjectId, figure);
+  const deckItem = {
+    id: questionKey,
+    q: questionText,
+    ans: solution,
+    figure
+  };
 
   const handleCopy = () => {
     if (!solution) return;
@@ -453,6 +465,13 @@ export function SolutionCardViewer({
             <div style={{ fontSize: '0.94rem', color: '#f1f5f9', fontWeight: 600, lineHeight: 1.55 }}>
               <MathText text={questionText} as="span" />
             </div>
+            {!showSolution && questionFigureHtml && (
+              <div
+                className="paper-question-figure"
+                style={{ marginTop: '10px', maxWidth: '460px' }}
+                dangerouslySetInnerHTML={{ __html: questionFigureHtml }}
+              />
+            )}
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px', flexWrap: 'wrap' }}>
               {unit && (
                 <span style={{ fontSize: '0.72rem', background: 'rgba(255, 255, 255, 0.06)', padding: '2px 8px', borderRadius: '4px', color: '#94a3b8' }}>
@@ -555,9 +574,18 @@ export function SolutionCardViewer({
             </button>
           </div>
 
-          <div style={{ fontSize: '0.88rem', color: '#e2e8f0', lineHeight: 1.65 }}>
-            <MathText text={solution} />
-          </div>
+          {questionFigureHtml ? (
+            <div className="step-sync-split" style={{ alignItems: 'flex-start' }}>
+              <div ref={proseRef} className="step-sync-prose-col asg-step-card" style={{ fontSize: '0.88rem', color: '#e2e8f0', lineHeight: 1.65 }}>
+                <MathText text={solution} />
+              </div>
+              <AssignmentStepDeck item={deckItem} subjectId={subjectId} proseRef={proseRef} />
+            </div>
+          ) : (
+            <div style={{ fontSize: '0.88rem', color: '#e2e8f0', lineHeight: 1.65 }}>
+              <MathText text={solution} />
+            </div>
+          )}
 
           {/* Marking Scheme Points */}
           {markingScheme && (
@@ -576,8 +604,6 @@ export function SolutionCardViewer({
     </div>
   );
 }
-
-import ProgramSwitcher from './ProgramSwitcher';
 
 export default function ExpectedQuestionPapers({ currentUser, initialSubject, activeProgram = 'BTECH', onChangeProgram }) {
   const [selectedSemester, setSelectedSemester] = useState('All');
@@ -745,18 +771,18 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
       <div 
         className="glass-panel papers-hero-panel" 
         style={{ 
-          padding: '18px 22px', 
-          marginBottom: '16px',
+          padding: '14px 18px', 
+          marginBottom: '12px',
           background: 'linear-gradient(135deg, rgba(7, 15, 30, 0.95) 0%, rgba(13, 27, 62, 0.85) 100%)',
           border: `1.5px solid ${activeExamConfig.border}`,
-          boxShadow: `0 8px 28px ${activeExamConfig.bg}`
+          boxShadow: `0 6px 22px ${activeExamConfig.bg}`
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
               <span style={{ 
-                fontSize: '0.74rem', 
+                fontSize: '0.72rem', 
                 background: activeExamConfig.bg, 
                 color: activeExamConfig.color, 
                 border: `1px solid ${activeExamConfig.border}`, 
@@ -766,11 +792,8 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
               }}>
                 {activeExamConfig.dateBadge}
               </span>
-              {onChangeProgram && (
-                <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
-              )}
               <span style={{ 
-                fontSize: '0.74rem', 
+                fontSize: '0.72rem', 
                 background: 'rgba(16, 185, 129, 0.15)', 
                 color: '#10b981', 
                 border: '1px solid #10b981', 
@@ -782,78 +805,43 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
               </span>
             </div>
 
-            <h1 style={{ fontSize: 'clamp(1.25rem, 2.5vw, 1.7rem)', fontWeight: 900, color: '#fff', margin: 0, letterSpacing: '-0.02em' }}>
+            <h1 className="papers-page-title" style={{ fontSize: 'clamp(1.2rem, 2.2vw, 1.5rem)', fontWeight: 900, color: '#fff', margin: 0, letterSpacing: '-0.02em' }}>
               Expected Question Papers
             </h1>
-            <p className="desktop-meta-line" style={{ color: '#cbd5e1', fontSize: '0.86rem', maxWidth: '760px', lineHeight: 1.5, margin: '6px 0 0' }}>
-              Active pattern: <strong style={{ color: activeExamConfig.color }}>{activeExamConfig.name}</strong> — Section A ({activeExamConfig.secAMarks}M) &amp; Section B ({activeExamConfig.secBMarks}M) with model answers.
+            <p className="desktop-meta-line" style={{ color: '#cbd5e1', fontSize: '0.82rem', maxWidth: '760px', lineHeight: 1.4, margin: '4px 0 0' }}>
+              <strong style={{ color: activeExamConfig.color }}>{activeExamConfig.name}</strong> — Dual Mode (Hall Exam vs Answer Key), {activeExamConfig.timeAllowed} timer, step-by-step diagrams &amp; marking rubrics.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{
               background: 'rgba(0, 240, 255, 0.08)',
               border: '1px solid rgba(0, 240, 255, 0.25)',
-              padding: '10px 16px',
-              borderRadius: '12px',
+              padding: '7px 14px',
+              borderRadius: '10px',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--neon-cyan)' }}>
+              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--neon-cyan)' }}>
                 {filteredPapers.length}
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                Papers Ready
+              <div style={{ fontSize: '0.68rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Papers
               </div>
             </div>
             <div style={{
               background: activeExamConfig.bg,
               border: `1px solid ${activeExamConfig.border}`,
-              padding: '10px 16px',
-              borderRadius: '12px',
+              padding: '7px 14px',
+              borderRadius: '10px',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: activeExamConfig.color }}>
+              <div style={{ fontSize: '1.15rem', fontWeight: 900, color: activeExamConfig.color }}>
                 {activeExamConfig.maxMarks} M
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                Total Marks
+              <div style={{ fontSize: '0.68rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Marks
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Feature Highlights Banner */}
-        <div style={{ 
-          marginTop: '18px', 
-          paddingTop: '16px', 
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)', 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', 
-          gap: '14px' 
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', color: '#cbd5e1' }}>
-            <div style={{ width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(0, 240, 255, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--neon-cyan)' }}>
-              📝
-            </div>
-            <span><strong>Dual Mode:</strong> Hall Exam vs Answer Key</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', color: '#cbd5e1' }}>
-            <div style={{ width: '28px', height: '28px', borderRadius: '6px', background: activeExamConfig.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', color: activeExamConfig.color }}>
-              ⏱️
-            </div>
-            <span><strong>{activeExamConfig.timeAllowed} Timer:</strong> Realistic countdown clock</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', color: '#cbd5e1' }}>
-            <div style={{ width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(245, 158, 11, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#f59e0b' }}>
-              🎯
-            </div>
-            <span><strong>Marking Rubrics:</strong> Step-by-step score scheme</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', color: '#cbd5e1' }}>
-            <div style={{ width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(192, 132, 252, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c084fc' }}>
-              🖨️
-            </div>
-            <span><strong>Print &amp; PDF:</strong> Clean print-formatted papers</span>
           </div>
         </div>
       </div>
@@ -861,44 +849,36 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
       {/* -------------------------------------------------------------------
          STEP 1: EXAMINATION BLUEPRINT SELECTOR (PROMINENT 3-CARD CHOOSER)
          ------------------------------------------------------------------- */}
-      <div style={{ marginBottom: '24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
-          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-            Step 1: Select Examination to Practice
-          </span>
-          <span style={{ fontSize: '0.78rem', color: activeExamConfig.color, fontWeight: 700 }}>
-            Currently Showing: {activeExamConfig.name} ({activeExamConfig.syllabusTag})
-          </span>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '14px' }}>
+      <div style={{ marginBottom: '12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
           {Object.values(EXAM_TYPES).map(et => {
             const isSelected = selectedExamType === et.id;
             return (
               <button
                 key={et.id}
                 type="button"
+                className={`exam-type-pill-card ${isSelected ? 'is-active' : ''}`}
                 onClick={() => handleSelectExamType(et.id)}
                 style={{
                   background: isSelected ? 'rgba(15, 23, 42, 0.95)' : 'rgba(8, 12, 22, 0.7)',
                   border: isSelected ? `2px solid ${et.color}` : '1px solid rgba(255, 255, 255, 0.1)',
-                  boxShadow: isSelected ? `0 0 24px ${et.border}` : 'none',
-                  borderRadius: '12px',
-                  padding: '16px 18px',
+                  boxShadow: isSelected ? `0 0 18px ${et.border}` : 'none',
+                  borderRadius: '10px',
+                  padding: '10px 14px',
                   textAlign: 'left',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '8px'
+                  gap: '4px'
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{
-                    fontSize: '0.72rem',
+                    fontSize: '0.68rem',
                     fontWeight: 800,
-                    padding: '3px 8px',
-                    borderRadius: '6px',
+                    padding: '2px 7px',
+                    borderRadius: '5px',
                     background: et.bg,
                     color: et.color,
                     border: `1px solid ${et.border}`
@@ -906,21 +886,18 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
                     {et.dateBadge}
                   </span>
                   {isSelected && (
-                    <span style={{ fontSize: '0.74rem', color: et.color, fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <CheckCircle2 size={14} /> Active
+                    <span style={{ fontSize: '0.72rem', color: et.color, fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <CheckCircle2 size={13} /> Active
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>
+                <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#fff' }}>
                   {et.name}
                 </div>
-                <div style={{ fontSize: '0.82rem', color: et.color, fontWeight: 700 }}>
-                  📌 Syllabus: {et.syllabusTag}
-                </div>
-                <div style={{ fontSize: '0.78rem', color: '#94a3b8', display: 'flex', gap: '12px' }}>
-                  <span>⏱️ {et.timeAllowed}</span>
-                  <span>📊 {et.maxMarks} Marks</span>
-                  <span>🎯 Pass: {et.passingMarks} M</span>
+                <div style={{ fontSize: '0.74rem', color: '#94a3b8', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  <span style={{ color: et.color, fontWeight: 700 }}>{et.syllabusTag}</span>
+                  <span>• {et.maxMarks}M</span>
+                  <span>• {et.timeAllowed}</span>
                 </div>
               </button>
             );
@@ -931,7 +908,7 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
       {/* -------------------------------------------------------------------
          FILTERS & SEARCH BAR (Clean active semester pills, no dead filters)
          ------------------------------------------------------------------- */}
-      <div className="glass-panel" style={{ padding: '18px 22px', marginBottom: '24px' }}>
+      <div className="glass-panel" style={{ padding: '12px 16px', marginBottom: '16px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center', justifyContent: 'space-between' }}>
           {/* Active Semester Filter Pills */}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -1561,6 +1538,8 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
                             viewMode={viewMode}
                             isRevealed={!!revealedAnswers[qKey]}
                             onToggle={() => toggleSingleAnswer(qKey)}
+                            subjectId={activePaper.code || activePaper.subject}
+                            figure={q.figure}
                           />
                         );
                       })}
@@ -1612,6 +1591,8 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
                             viewMode={viewMode}
                             isRevealed={!!revealedAnswers[qKey]}
                             onToggle={() => toggleSingleAnswer(qKey)}
+                            subjectId={activePaper.code || activePaper.subject}
+                            figure={q.figure}
                           />
                         );
                       })}
@@ -1662,6 +1643,8 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
                             viewMode={viewMode}
                             isRevealed={!!revealedAnswers[qKey]}
                             onToggle={() => toggleSingleAnswer(qKey)}
+                            subjectId={activePaper.code || activePaper.subject}
+                            figure={q.figure}
                           />
                         );
                       })}
@@ -1712,6 +1695,8 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
                             viewMode={viewMode}
                             isRevealed={!!revealedAnswers[qKey]}
                             onToggle={() => toggleSingleAnswer(qKey)}
+                            subjectId={activePaper.code || activePaper.subject}
+                            figure={q.figure}
                           />
                         );
                       })}
@@ -1763,6 +1748,8 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
                             viewMode={viewMode}
                             isRevealed={!!revealedAnswers[qKey]}
                             onToggle={() => toggleSingleAnswer(qKey)}
+                            subjectId={activePaper.code || activePaper.subject}
+                            figure={q.figure}
                           />
                         );
                       })}
@@ -1893,6 +1880,8 @@ export default function ExpectedQuestionPapers({ currentUser, initialSubject, ac
                                             viewMode={viewMode}
                                             isRevealed={!!revealedAnswers[subKey]}
                                             onToggle={() => toggleSingleAnswer(subKey)}
+                                            subjectId={activePaper.code || activePaper.subject}
+                                            figure={sub.figure}
                                           />
                                         );
                                       })}
