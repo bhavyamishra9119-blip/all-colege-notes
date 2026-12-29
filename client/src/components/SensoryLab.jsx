@@ -1535,7 +1535,9 @@ export default function SensoryLab({
   isUnitsCollapsed: controlledIsUnitsCollapsed, 
   setIsUnitsCollapsed: controlledSetIsUnitsCollapsed,
   onNavigateTab,
-  onOpenAiStudio
+  onOpenAiStudio,
+  uiTheme,
+  onChangeUiTheme
 }) {
   // Verified active curriculum subjects filtered strictly by degree program (metadata only — notes load lazily)
   const allSubjects = initialSubjects.filter(
@@ -1552,6 +1554,7 @@ export default function SensoryLab({
   const unitNotesRef = useRef(null);
   const [selectedUnitNum, setSelectedUnitNum] = useState(() => subjectContext?.targetUnitNum || 1);
   const [themeMode, setThemeMode] = useState(() => {
+    if (uiTheme === 'clean' || uiTheme === 'cyber') return uiTheme;
     try {
       const saved = localStorage.getItem('college_notes_theme_mode');
       return saved === 'clean' ? 'clean' : 'cyber';
@@ -1559,6 +1562,12 @@ export default function SensoryLab({
       return 'cyber';
     }
   });
+
+  useEffect(() => {
+    if ((uiTheme === 'clean' || uiTheme === 'cyber') && uiTheme !== themeMode) {
+      setThemeMode(uiTheme);
+    }
+  }, [uiTheme]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1750,6 +1759,7 @@ export default function SensoryLab({
   const handleSetThemeMode = (mode) => {
     const safeMode = mode === 'clean' ? 'clean' : 'cyber';
     setThemeMode(safeMode);
+    if (onChangeUiTheme) onChangeUiTheme(safeMode);
     try {
       localStorage.setItem('college_notes_theme_mode', safeMode);
     } catch (e) {}

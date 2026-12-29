@@ -142,7 +142,7 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
       })
       .filter((item) => item && item.box.width > 28 && item.box.height > 16);
 
-    // Collect filled node circles (e.g. tree nodes, perceptron, voltage/current sources)
+    // Collect filled node circles & ellipses (e.g. tree nodes, perceptron, voltage/current sources, INTERNET oval)
     const filledCircles = Array.from(svg.querySelectorAll('circle'))
       .map((circ) => {
         try {
@@ -162,6 +162,39 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
           const rxPoint = new DOMPoint(cx + r, cy).matrixTransform(toRoot);
           const rootR = Math.hypot(rxPoint.x - rc.x, rxPoint.y - rc.y);
           return { el: circ, cx: rc.x, cy: rc.y, r: rootR, fill };
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+
+    const filledEllipses = Array.from(svg.querySelectorAll('ellipse'))
+      .map((ell) => {
+        try {
+          const rx = parseFloat(ell.getAttribute('rx') || '0');
+          const ry = parseFloat(ell.getAttribute('ry') || '0');
+          if (rx < 12 || ry < 10) return null;
+          const style = window.getComputedStyle(ell);
+          const fill = style.fill;
+          const fillOpacity = parseFloat(style.fillOpacity ?? '1');
+          const opacity = parseFloat(style.opacity ?? '1');
+          if (!isOpaqueRgbColor(fill, 0.55) || fillOpacity < 0.55 || opacity < 0.55) return null;
+          const cx = parseFloat(ell.getAttribute('cx') || '0');
+          const cy = parseFloat(ell.getAttribute('cy') || '0');
+          const geomCTM = ell.getScreenCTM();
+          if (!geomCTM) return null;
+          const toRoot = invRootCTM.multiply(geomCTM);
+          const rc = new DOMPoint(cx, cy).matrixTransform(toRoot);
+          const rxPt = new DOMPoint(cx + rx, cy).matrixTransform(toRoot);
+          const ryPt = new DOMPoint(cx, cy + ry).matrixTransform(toRoot);
+          return {
+            el: ell,
+            cx: rc.x,
+            cy: rc.y,
+            rx: Math.hypot(rxPt.x - rc.x, rxPt.y - rc.y),
+            ry: Math.hypot(ryPt.x - rc.x, ryPt.y - rc.y),
+            fill
+          };
         } catch {
           return null;
         }
@@ -380,13 +413,23 @@ export function fixAllBrokenSvgs(containerEl, opts = {}) {
       const enclosingCircle = filledCircles
         .filter((c) => Math.hypot(cx - c.cx, cy - c.cy) <= c.r * 0.92)
         .sort((a, b) => a.r - b.r)[0];
+      const enclosingEllipse = filledEllipses
+        .filter((e) => {
+          if (e.rx <= 0 || e.ry <= 0) return false;
+          const nx = (cx - e.cx) / e.rx;
+          const ny = (cy - e.cy) / e.ry;
+          return nx * nx + ny * ny <= 0.92;
+        })
+        .sort((a, b) => a.rx * a.ry - b.rx * b.ry)[0];
       const hostCard = findHostRect(tb);
 
       const localBg = enclosingCircle
         ? enclosingCircle.fill
-        : enclosingRect
-          ? enclosingRect.fill
-          : containerBg;
+        : enclosingEllipse
+          ? enclosingEllipse.fill
+          : enclosingRect
+            ? enclosingRect.fill
+            : containerBg;
       const bgLum = getColorLuminance(localBg);
       const textFill = window.getComputedStyle(textEl).fill;
       const textLum = getColorLuminance(textFill);

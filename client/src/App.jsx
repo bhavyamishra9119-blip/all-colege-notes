@@ -150,16 +150,31 @@ export default function App() {
   }, []);
 
   /* -----------------------------------------------------------------------
-     THEME: PERMANENT DARK MODE ALWAYS
+     GLOBAL THEME: DIGITAL (clean/paper) <-> CYBER (dark obsidian)
+     Synced across documentElement, body, SensoryLab, AI Studio, Revision & Papers.
      ----------------------------------------------------------------------- */
+  const [uiTheme, setUiTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('college_notes_theme_mode');
+      return saved === 'clean' ? 'clean' : 'cyber';
+    } catch (e) {
+      return 'cyber';
+    }
+  });
+
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    document.body.classList.add('theme-dark');
+    const isDigital = uiTheme === 'clean';
+    document.documentElement.setAttribute('data-theme', isDigital ? 'digital' : 'cyber');
+    document.body.classList.toggle('theme-clean', isDigital);
+    document.body.classList.toggle('theme-paper', isDigital);
+    document.body.classList.toggle('theme-cyber', !isDigital);
+    document.body.classList.toggle('theme-dark', !isDigital);
     document.body.classList.remove('theme-light');
     try {
-      localStorage.setItem('college_notes_theme', 'dark');
+      localStorage.setItem('college_notes_theme_mode', uiTheme);
+      localStorage.setItem('college_notes_theme', isDigital ? 'light' : 'dark');
     } catch (e) {}
-  }, []);
+  }, [uiTheme]);
 
   // Record real-time visitor visit on launch
   useEffect(() => {
@@ -221,7 +236,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.51';
+    const CURRENT_APK_VERSION = '2.2.52';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);
@@ -535,6 +550,8 @@ export default function App() {
             subjectContext={selectedSubject} 
             isUnitsCollapsed={isUnitsCollapsed}
             setIsUnitsCollapsed={setIsUnitsCollapsed}
+            uiTheme={uiTheme}
+            onChangeUiTheme={setUiTheme}
             onOpenAiStudio={openAiStudio}
             onNavigateTab={(tab, payload) => {
               if (tab === 'assignments' && payload && payload.sectionId) {
