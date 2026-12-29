@@ -563,6 +563,78 @@ export const examRevisionNotes = [
           }
         ],
         examinerTips: "In code writing questions, always include null check `if (ptr == NULL)` after malloc/calloc and call `free(ptr); ptr = NULL;` at the end."
+      },
+      {
+        unitNum: 3,
+        title: 'Arrays, Strings & Functions',
+        weightage: '25 Marks',
+        summary: '1D/2D arrays, row-major address formula, null-terminated strings, string.h functions, call by value vs reference, and recursion.',
+        keyTheories: [
+          {
+            term: "2D Array Row-Major Addressing",
+            definition: "C stores 2D arrays contiguously row by row in memory.",
+            bulletPoints: [
+              "Address Formula: $\\text{Addr}(A[i][j]) = B + (i \\times C + j) \\times w$ where $B$ is base address, $C$ is columns, $w$ is element size in bytes.",
+              "Null Terminator: Every C string ends with `'\\0'`; `char s[] = \"Hi\"` takes 3 bytes."
+            ]
+          },
+          {
+            term: "Call by Value vs Call by Reference",
+            definition: "Controls whether a function modifies the caller's original variable.",
+            bulletPoints: [
+              "Call by Value: Copies the value; original variable stays unchanged.",
+              "Call by Reference: Passes address using pointers (`&x`, `*p`); changes persist outside the function."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: "Row-Major 2D Address", formula: "\\text{Addr}(A[i][j]) = B + (i \\times N + j) \\times w", whereUsed: "2D array memory questions" }
+        ],
+        solvedQuestions: [
+          {
+            question: "Write a recursive C function to compute factorial of n and state its base and recursive cases.",
+            marks: "6 Marks",
+            solution: "Base case: if (n <= 1) return 1; Recursive case: return n * fact(n - 1); Each call pushes a frame onto the Call Stack until n reaches 1.",
+            keyPoints: ["Show base condition to stop infinite recursion", "Mention stack frame unwinding"]
+          }
+        ],
+        examinerTips: "Always mention the base condition in recursion answers—without it, recursion causes Stack Overflow."
+      },
+      {
+        unitNum: 4,
+        title: 'Pointers, Structures & File Handling',
+        weightage: '25 Marks',
+        summary: 'Pointer arithmetic, double pointers, struct vs union memory layout, enum/typedef, and fopen/fprintf/fscanf/fclose file streams.',
+        keyTheories: [
+          {
+            term: "Structure vs Union",
+            definition: "User-defined composite types for grouping heterogeneous data.",
+            bulletPoints: [
+              "struct: Each member gets separate memory; total size ≥ sum of member sizes (plus padding).",
+              "union: All members share the SAME memory location; total size = size of the largest member."
+            ]
+          },
+          {
+            term: "File Handling Modes in C",
+            definition: "Standard `FILE *fp = fopen(name, mode)` operations.",
+            bulletPoints: [
+              "`r` (read existing), `w` (create/truncate), `a` (append at end), `r+`/`w+`/`a+` (read + write).",
+              "Always check `if (fp == NULL)` and call `fclose(fp)` to flush buffers."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: "Differentiate between structure and union in C with memory size examples.",
+            marks: "8 Marks",
+            solution: "For `{ int a; float b; char c; }`: struct reserves 4+4+1(+3 padding) = 12 bytes (all members usable together). union reserves max(4,4,1) = 4 bytes (only one member holds a valid value at a time).",
+            keyPoints: ["Give memory layout comparison", "Mention padding alignment"]
+          }
+        ],
+        examinerTips: "When comparing struct and union, draw side-by-side memory blocks—it earns instant full marks."
       }
     ]
   },
@@ -953,6 +1025,114 @@ export const examRevisionNotes = [
           }
         ],
         examinerTips: "In HTML table questions, always remember: `rowspan` merges rows VERTICALLY downward, while `colspan` merges columns HORIZONTALLY rightward."
+      },
+      {
+        unitNum: 2,
+        title: 'HTML5 Semantic Markup, Tables & Forms',
+        weightage: '25 Marks',
+        summary: 'Semantic layout tags, lists, hyperlinks, images, complex tables with rowspan/colspan, HTML5 form controls, and native validation attributes.',
+        keyTheories: [
+          {
+            term: "HTML5 Semantic Elements",
+            definition: "Meaningful structural tags that replace generic `<div>` soup for SEO and accessibility.",
+            bulletPoints: [
+              "`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`.",
+              "Improves screen-reader navigation, search-engine indexing, and code readability."
+            ]
+          },
+          {
+            term: "HTML Forms & Input Validation",
+            definition: "Collects user input via `<form action=\"...\" method=\"GET|POST\">`.",
+            bulletPoints: [
+              "GET appends data in URL query string (bookmarkable, small/non-sensitive); POST sends data in HTTP body (secure for passwords/files).",
+              "Native HTML5 attributes: `required`, `type=\"email\"`, `min`/`max`, `pattern`, `placeholder`."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: "Compare GET and POST methods in HTML forms. When should POST be preferred?",
+            marks: "6 Marks",
+            solution: "GET exposes parameters in the URL, has length limits, and is used for searches/filters. POST sends data in the request body, supports large/binary uploads, and must be used for login passwords, payments, and database mutations.",
+            keyPoints: ["Security & visibility difference", "Idempotency & caching"]
+          }
+        ],
+        examinerTips: "Always link `<label for=\"id\">` to `<input id=\"id\">` in form code answers."
+      },
+      {
+        unitNum: 3,
+        title: 'CSS3 Styling, Box Model & Responsive Layout',
+        weightage: '25 Marks',
+        summary: 'CSS specificity rules, Box Model, box-sizing, display modes, Flexbox, CSS Grid, and media queries for mobile-first design.',
+        keyTheories: [
+          {
+            term: "CSS Specificity Hierarchy",
+            definition: "Determines which rule wins when multiple selectors target the same element.",
+            bulletPoints: [
+              "Inline style (`1000`) > ID (`0100`) > Class/Pseudo-class/Attribute (`0010`) > Element/Pseudo-element (`0001`).",
+              "`!important` overrides normal cascade—use sparingly."
+            ]
+          },
+          {
+            term: "Flexbox vs CSS Grid",
+            definition: "Modern layout modules replacing float/table hacks.",
+            bulletPoints: [
+              "Flexbox (`display: flex`): 1D layout along a single row or column (`justify-content`, `align-items`).",
+              "CSS Grid (`display: grid`): 2D layout controlling rows AND columns simultaneously (`grid-template-columns`)."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: "Content-Box Total Width", formula: "\\text{Total} = w + 2p + 2b", whereUsed: "CSS Box Model calculations" }
+        ],
+        solvedQuestions: [
+          {
+            question: "Explain CSS media queries with a mobile-first responsive breakpoint example.",
+            marks: "6 Marks",
+            solution: "Base CSS targets phones first. Add `@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }` for tablets and `min-width: 1024px` for desktops.",
+            keyPoints: ["Include viewport meta tag", "Show min-width breakpoint syntax"]
+          }
+        ],
+        examinerTips: "Mention `box-sizing: border-box;` on `*`—examiners love seeing practical modern CSS."
+      },
+      {
+        unitNum: 4,
+        title: 'JavaScript Fundamentals, DOM & Events',
+        weightage: '25 Marks',
+        summary: 'Variables (var/let/const), data types, functions, DOM selection/manipulation, event listeners, event bubbling, and client-side form validation.',
+        keyTheories: [
+          {
+            term: "var vs let vs const",
+            definition: "JavaScript variable declaration keywords with different scope and reassignment rules.",
+            bulletPoints: [
+              "`var`: Function-scoped, hoisted with `undefined`, allows redeclaration (avoid in modern JS).",
+              "`let`: Block-scoped, Temporal Dead Zone (TDZ), reassignable.",
+              "`const`: Block-scoped, cannot be reassigned (object properties remain mutable)."
+            ]
+          },
+          {
+            term: "DOM Manipulation & Event Handling",
+            definition: "The Document Object Model represents HTML as a live tree editable via JavaScript.",
+            bulletPoints: [
+              "Selectors: `getElementById()`, `querySelector()`, `querySelectorAll()`.",
+              "Events: `el.addEventListener('click', (e) => { ... })`; use `e.preventDefault()` on forms and `e.stopPropagation()` to stop bubbling."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: "What is event bubbling vs event capturing in JavaScript DOM?",
+            marks: "6 Marks",
+            solution: "Capturing travels top-down from `window -> document -> parent -> target`. Bubbling (default) travels bottom-up from `target -> parent -> document -> window`. Passing `{ capture: true }` to `addEventListener` listens during capture.",
+            keyPoints: ["Direction of propagation", "Role of `e.stopPropagation()`"]
+          }
+        ],
+        examinerTips: "Write `===` (strict equality) instead of `==` in all JavaScript exam answers."
       }
     ]
   },
@@ -1059,6 +1239,82 @@ export const examRevisionNotes = [
           }
         ],
         examinerTips: "In Maxwell's equations question, write both the mathematical equation and its plain-English physical interpretation to guarantee full 10/10 marks."
+      },
+      {
+        unitNum: 3,
+        title: 'Wave Optics, Lasers & Optical Fibers',
+        weightage: '25 Marks',
+        summary: 'Interference (Newton rings), Fraunhofer single-slit diffraction, laser properties (stimulated emission, population inversion), and optical fiber numerical aperture.',
+        keyTheories: [
+          {
+            term: "Single-Slit Fraunhofer Diffraction",
+            definition: "Bending of light through a narrow slit of width $a$ producing a bright central maximum and decaying side lobes.",
+            bulletPoints: [
+              "Intensity: $I(\\theta) = I_0 \\left(\\dfrac{\\sin \\beta}{\\beta}\\right)^2$, where $\\beta = \\dfrac{\\pi a \\sin\\theta}{\\lambda}$.",
+              "Minima condition: $a \\sin\\theta = n\\lambda$ ($n = \\pm 1, \\pm 2, \\dots$)."
+            ]
+          },
+          {
+            term: "Laser & Optical Fiber Essentials",
+            definition: "Coherent light generation and guided total internal reflection (TIR).",
+            bulletPoints: [
+              "Laser needs: Population inversion, active medium, optical pumping, and resonant cavity (mirrors).",
+              "Optical fiber Numerical Aperture: $NA = \\sin\\theta_a = \\sqrt{n_1^2 - n_2^2}$ where $n_1 > n_2$."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: "Fraunhofer Diffraction Intensity", formula: "I(\\theta) = I_0 \\left(\\frac{\\sin\\beta}{\\beta}\\right)^2,\\; \\beta = \\frac{\\pi a \\sin\\theta}{\\lambda}", whereUsed: "Single-slit diffraction" },
+          { name: "Numerical Aperture", formula: "NA = \\sqrt{n_1^2 - n_2^2}", whereUsed: "Optical fiber acceptance angle" }
+        ],
+        solvedQuestions: [
+          {
+            question: "State the conditions for Total Internal Reflection (TIR) in an optical fiber and derive Numerical Aperture.",
+            marks: "8 Marks",
+            solution: "TIR requires: (1) core index $n_1 >$ cladding index $n_2$, (2) angle of incidence $i >$ critical angle $\\theta_c = \\sin^{-1}(n_2/n_1)$. Applying Snell's law at air-core entrance yields $NA = \\sin\\theta_a = \\sqrt{n_1^2 - n_2^2}$.",
+            keyPoints: ["Draw core-cladding ray diagram", "Write both TIR conditions clearly"]
+          }
+        ],
+        examinerTips: "Remember: in Newton's Rings, the central spot is DARK in reflected light due to the extra $\\pi$ phase shift at the denser glass plate."
+      },
+      {
+        unitNum: 4,
+        title: 'Quantum Mechanics & Solid State Basics',
+        weightage: '25 Marks',
+        summary: 'de Broglie matter waves, Heisenberg uncertainty principle, Schrodinger wave equation, 1D infinite potential well (particle in a box), and semiconductors.',
+        keyTheories: [
+          {
+            term: "de Broglie Wavelength & Uncertainty Principle",
+            definition: "Wave-particle duality and fundamental measurement limits of quantum systems.",
+            bulletPoints: [
+              "de Broglie wavelength: $\\lambda = \\dfrac{h}{p} = \\dfrac{h}{mv} = \\dfrac{h}{\\sqrt{2mE}}$.",
+              "Heisenberg Uncertainty: $\\Delta x \\cdot \\Delta p \\ge \\dfrac{\\hbar}{2}$ (position and momentum cannot both be exact simultaneously)."
+            ]
+          },
+          {
+            term: "Particle in a 1D Infinite Potential Well",
+            definition: "Quantum particle trapped between rigid walls at $x = 0$ and $x = L$.",
+            bulletPoints: [
+              "Normalized wavefunction: $\\psi_n(x) = \\sqrt{\\dfrac{2}{L}} \\sin\\left(\\dfrac{n\\pi x}{L}\\right)$.",
+              "Quantized energy levels: $E_n = \\dfrac{n^2 h^2}{8 m L^2} = n^2 E_1$ ($n = 1, 2, 3, \\dots$)."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: "1D Box Energy Eigenvalues", formula: "E_n = \\frac{n^2 h^2}{8 m L^2}", whereUsed: "Quantum confinement numericals" },
+          { name: "Time-Independent Schrodinger Eq.", formula: "\\frac{d^2\\psi}{dx^2} + \\frac{2m}{\\hbar^2}(E - V)\\psi = 0", whereUsed: "Potential well derivation" }
+        ],
+        solvedQuestions: [
+          {
+            question: "Derive the energy eigenvalues and normalized wavefunction for a particle in a 1D box of width L.",
+            marks: "10 Marks",
+            solution: "Inside well ($V=0$): $\\psi'' + k^2\\psi = 0 \\implies \\psi(x) = A\\sin(kx) + B\\cos(kx)$. Boundary $\\psi(0)=0 \\implies B=0$. Boundary $\\psi(L)=0 \\implies k = n\\pi/L$. Thus $E_n = \\frac{n^2 h^2}{8mL^2}$. Normalization $\\int_0^L |\\psi|^2 dx = 1 \\implies A = \\sqrt{2/L}$.",
+            keyPoints: ["Show both boundary conditions", "Normalize to get sqrt(2/L)"]
+          }
+        ],
+        examinerTips: "Always state that $n = 0$ is NOT allowed because $\\psi(x) = 0$ everywhere (no particle inside the box)."
       }
     ]
   },
@@ -1124,6 +1380,112 @@ export const examRevisionNotes = [
           }
         ],
         examinerTips: "When writing Python code in exams, indent by 4 spaces clearly. Python has no curly braces, so examiners grade syntax based on visual indentation!"
+      },
+      {
+        unitNum: 2,
+        title: 'Data Structures & Functions',
+        weightage: '25 Marks',
+        summary: 'Lists, tuples, sets, dictionaries (hash tables), comprehensions, *args/**kwargs, lambda/map/filter, and decorators.',
+        keyTheories: [
+          {
+            term: "List vs Tuple vs Set vs Dict",
+            definition: "Four core built-in Python collections with distinct time/mutability trade-offs.",
+            bulletPoints: [
+              "`list` `[ ]`: Ordered, mutable, allows duplicates (dynamic array).",
+              "`tuple` `( )`: Ordered, immutable, hashable (usable as dict keys).",
+              "`set` `{ }`: Unordered, unique elements, $O(1)$ average membership test.",
+              "`dict` `{k: v}`: Key-value mapping via hash table, $O(1)$ average lookup."
+            ]
+          },
+          {
+            term: "Lambda, Map, Filter & Comprehensions",
+            definition: "Concise functional patterns for transforming sequences.",
+            bulletPoints: [
+              "List comprehension: `[x*x for x in range(10) if x % 2 == 0]`.",
+              "`lambda x: x + 1` defines an anonymous single-expression function."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: "Explain `*args` and `**kwargs` in Python with a short example.",
+            marks: "6 Marks",
+            solution: "`*args` collects extra positional arguments into a tuple. `**kwargs` collects extra keyword arguments into a dictionary. They allow functions to accept variable numbers of inputs cleanly.",
+            keyPoints: ["args = tuple", "kwargs = dict"]
+          }
+        ],
+        examinerTips: "Never use a mutable list as a default function argument (`def f(a=[])`); default to `None` instead."
+      },
+      {
+        unitNum: 3,
+        title: 'File Handling & Exception Handling',
+        weightage: '25 Marks',
+        summary: 'Context managers (`with open`), text/CSV/JSON files, seek/tell pointers, try/except/else/finally blocks, and custom exceptions.',
+        keyTheories: [
+          {
+            term: "Context Manager (`with open`)",
+            definition: "Safely opens a file and guarantees automatic closing even when an exception occurs.",
+            bulletPoints: [
+              "`with open('data.txt', 'r') as f:` closes `f` immediately upon exiting the indented block.",
+              "`f.seek(offset)` moves the file pointer; `f.tell()` returns current byte position."
+            ]
+          },
+          {
+            term: "try / except / else / finally",
+            definition: "Structured error handling without crashing the program.",
+            bulletPoints: [
+              "`except SpecificError:` catches targeted errors (avoid bare `except:`).",
+              "`else:` runs ONLY if no exception occurred; `finally:` ALWAYS runs for cleanup."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: "Write a Python script to count words in a text file safely using exception handling.",
+            marks: "8 Marks",
+            solution: "Use `try: with open(path, 'r') as f: count = len(f.read().split()) except FileNotFoundError: print('Missing file')`.",
+            keyPoints: ["Use `with` context manager", "Handle `FileNotFoundError` explicitly"]
+          }
+        ],
+        examinerTips: "Highlight the difference between `else` (only on success) and `finally` (always runs) in exception-handling answers."
+      },
+      {
+        unitNum: 4,
+        title: 'Object-Oriented Programming & Modules',
+        weightage: '25 Marks',
+        summary: 'Classes, `__init__`, encapsulation, inheritance, polymorphism, C3 MRO, dunder methods, and NumPy/Pandas overview.',
+        keyTheories: [
+          {
+            term: "C3 Linearization (MRO)",
+            definition: "Method Resolution Order determines which parent method runs in multiple/diamond inheritance.",
+            bulletPoints: [
+              "Inspect via `ClassName.mro()` or `ClassName.__mro__`.",
+              "Preserves left-to-right declaration order while ensuring every subclass precedes its parents."
+            ]
+          },
+          {
+            term: "Dunder (Magic) Methods",
+            definition: "Special double-underscore methods enabling operator overloading and Python protocols.",
+            bulletPoints: [
+              "`__init__` (constructor), `__str__` (human-readable print), `__repr__` (debug representation), `__add__` (`+` operator), `__len__` (`len()`)."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [],
+        solvedQuestions: [
+          {
+            question: "Explain the diamond problem in Python multiple inheritance and how MRO solves it.",
+            marks: "8 Marks",
+            solution: "When `D(B, C)` inherits from `B(A)` and `C(A)`, calling `super()` follows Python's C3 linearized MRO `[D, B, C, A, object]`, ensuring `A`'s method runs exactly once in deterministic order.",
+            keyPoints: ["Draw D -> B, C -> A diamond", "Mention `super()` and `ClassName.mro()`"]
+          }
+        ],
+        examinerTips: "Always include `self` as the first parameter of instance methods in Python class diagrams and code."
       }
     ]
   },
@@ -1210,6 +1572,84 @@ export const examRevisionNotes = [
           }
         ],
         examinerTips: "Remember that Inorder Traversal of ANY valid Binary Search Tree ALWAYS produces a strictly sorted ascending sequence!"
+      },
+      {
+        unitNum: 3,
+        title: 'AVL Trees, Heaps & Hashing',
+        weightage: '25 Marks',
+        summary: 'AVL balance factors and LL/RR/LR/RL rotations, binary min/max heapify, priority queues, hash functions, and collision resolution.',
+        keyTheories: [
+          {
+            term: "AVL Tree Balance Factor & Rotations",
+            definition: "Self-balancing BST keeping height $O(\\log n)$ by enforcing $BF = h_L - h_R \\in \\{-1, 0, +1\\}$.",
+            bulletPoints: [
+              "LL imbalance: Single Right Rotation.",
+              "RR imbalance: Single Left Rotation.",
+              "LR imbalance: Left Rotation on left child, then Right Rotation on root.",
+              "RL imbalance: Right Rotation on right child, then Left Rotation on root."
+            ]
+          },
+          {
+            term: "Hash Collision Resolution",
+            definition: "Techniques when two keys map to the same bucket index $h(k) = k \\bmod m$.",
+            bulletPoints: [
+              "Separate Chaining: Linked list per bucket.",
+              "Open Addressing: Linear Probing, Quadratic Probing, and Double Hashing."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: "AVL Balance Factor", formula: "BF(u) = h(\\text{left}) - h(\\text{right})", whereUsed: "Rotation triggers" },
+          { name: "Load Factor", formula: "\\alpha = \\frac{n}{m}", whereUsed: "Hash table performance" }
+        ],
+        solvedQuestions: [
+          {
+            question: "Compare Linear Probing, Quadratic Probing, and Separate Chaining for hash collisions.",
+            marks: "8 Marks",
+            solution: "Linear probing suffers from primary clustering ($h(k)+i$). Quadratic probing reduces primary clustering ($h(k)+i^2$) but has secondary clustering. Separate chaining allows load factor $\\alpha > 1$ at the cost of extra pointer memory.",
+            keyPoints: ["Give probe formulas", "State clustering drawback"]
+          }
+        ],
+        examinerTips: "Always draw BOTH the unbalanced tree (showing BF = ±2) and the rotated balanced tree in AVL questions."
+      },
+      {
+        unitNum: 4,
+        title: 'Graphs & Sorting Algorithms',
+        weightage: '25 Marks',
+        summary: 'Adjacency matrix vs list, BFS/DFS traversals, Dijkstra/Prim/Kruskal MST, and Quick/Merge/Heap/Insertion sort complexities.',
+        keyTheories: [
+          {
+            term: "BFS vs DFS Traversal",
+            definition: "Two fundamental graph traversals taking $O(V + E)$ with an adjacency list.",
+            bulletPoints: [
+              "BFS (Queue): Level-by-level; finds shortest path in unweighted graphs.",
+              "DFS (Stack / Recursion): Depth-first; used for cycle detection, topological sort, and SCCs."
+            ]
+          },
+          {
+            term: "Sorting Time Complexity Comparison",
+            definition: "Always memorize best, average, worst time and auxiliary space.",
+            bulletPoints: [
+              "Merge Sort: $O(n \\log n)$ always, stable, $O(n)$ extra space.",
+              "Quick Sort: $O(n \\log n)$ avg / $O(n^2)$ worst, in-place, unstable.",
+              "Heap Sort: $O(n \\log n)$ always, in-place ($O(1)$ space), unstable."
+            ]
+          }
+        ],
+        derivations: [],
+        formulas: [
+          { name: "Graph Traversal Complexity", formula: "T = O(V + E)", whereUsed: "BFS & DFS with adjacency list" }
+        ],
+        solvedQuestions: [
+          {
+            question: "Trace Merge Sort vs Quick Sort and explain why Merge Sort is preferred for Linked Lists.",
+            marks: "8 Marks",
+            solution: "Merge Sort guarantees $O(n \\log n)$ worst-case and merges sorted halves by relinking pointers in $O(1)$ extra space on linked lists—unlike Quick Sort, which relies on random access and degrades to $O(n^2)$ on bad pivots.",
+            keyPoints: ["Worst-case guarantee", "Pointer relinking without random access"]
+          }
+        ],
+        examinerTips: "Include a compact complexity table (Best / Avg / Worst / Space / Stable) in every sorting theory answer."
       }
     ]
   },
