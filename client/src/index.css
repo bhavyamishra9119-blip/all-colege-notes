@@ -3315,6 +3315,8 @@ button,
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
   padding: 8px 14px !important;
   background: #161b22 !important;
   border-bottom: 1px solid #21262d !important;
@@ -3367,7 +3369,8 @@ button,
 .code-editor-header-right {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  flex-shrink: 0 !important;
+  gap: 8px !important;
 }
 
 .code-editor-lang-badge {
@@ -3388,6 +3391,8 @@ button,
   align-items: center !important;
   gap: 5px !important;
   padding: 4px 10px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   font-size: 0.75rem !important;
   font-weight: 600 !important;
@@ -3414,6 +3419,8 @@ button,
   align-items: center !important;
   gap: 5px !important;
   padding: 4px 10px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   font-size: 0.75rem !important;
   font-weight: 700 !important;
@@ -3429,6 +3436,15 @@ button,
   border-color: #22c55e !important;
   color: #4ade80 !important;
   box-shadow: 0 0 10px rgba(34, 197, 94, 0.3) !important;
+}
+
+.code-live-preview-frame {
+  width: 100% !important;
+  height: 220px !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  display: block !important;
 }
 
 .code-console-drawer {

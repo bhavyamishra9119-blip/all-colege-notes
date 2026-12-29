@@ -12,7 +12,7 @@ import { BookOpen, Download, Smartphone, Shield, Zap, Star, CheckCircle, Externa
 /* ─── APK METADATA — UPDATE THIS WHEN YOU RELEASE A NEW APK ─────────────── */
 const APK_RELEASE_BASE = 'https://github.com/bhavyamishra9119-blip/all-colege-notes/releases';
 const APK_FILE    = `${APK_RELEASE_BASE}/latest/download/campus-notes.apk`;
-const APK_VERSION = '2.2.48';
+const APK_VERSION = '2.2.49';
 const APK_DATE    = 'December 2026';
 const APK_SIZE    = '~46.9 MB';
 /* ─────────────────────────────────────────────────────────────────────────── */

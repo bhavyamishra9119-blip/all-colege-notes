@@ -1846,23 +1846,66 @@ export default function SensoryLab({
       const closeBtn = e.target.closest('.console-close-btn');
       if (closeBtn) {
         const drawer = closeBtn.closest('.code-console-drawer');
-        if (drawer) drawer.style.display = 'none';
+        if (drawer) {
+          drawer.style.display = 'none';
+          const prevFrame = drawer.querySelector('.code-live-preview-frame');
+          if (prevFrame) prevFrame.srcdoc = '';
+        }
         return;
       }
 
-      // 2. Run Code Button
+      // 2. Run Code Button (real sandboxed browser preview for HTML/CSS/SVG, simulated runtime otherwise)
       const runBtn = e.target.closest('.code-run-btn');
       if (runBtn) {
         const box = runBtn.closest('.code-editor-box');
         if (!box) return;
         const rawCode = decodeURIComponent(box.getAttribute('data-code') || '');
-        const badge = decodeURIComponent(box.getAttribute('data-badge') || '');
+        const badge = decodeURIComponent(box.getAttribute('data-badge') || '').trim();
         const drawer = box.querySelector('.code-console-drawer');
+        const consoleBody = box.querySelector('.code-console-body');
         const outputPre = box.querySelector('.code-console-pre');
+        const titleEl = box.querySelector('.console-title');
         const statusPill = box.querySelector('.console-status-pill');
 
-        if (drawer && outputPre) {
+        const isWebDoc = /^(html5?|htm|svg)$/i.test(badge) || /<!doctype\s+html|<html\b|<body\b/i.test(rawCode);
+        const isCssOnly = /^css$/i.test(badge) && !/<[a-z][\s\S]*>/i.test(rawCode);
+
+        if (drawer && consoleBody && outputPre) {
           drawer.style.display = 'block';
+          let previewFrame = consoleBody.querySelector('.code-live-preview-frame');
+
+          if (isWebDoc || isCssOnly) {
+            if (titleEl) titleEl.textContent = '🌐 Live Website Preview';
+            if (statusPill) {
+              statusPill.textContent = 'Rendered';
+              statusPill.style.color = '#10b981';
+            }
+            outputPre.style.display = 'none';
+            if (!previewFrame) {
+              previewFrame = document.createElement('iframe');
+              previewFrame.className = 'code-live-preview-frame';
+              previewFrame.setAttribute('sandbox', 'allow-scripts');
+              previewFrame.setAttribute('title', 'Live Website Preview');
+              consoleBody.appendChild(previewFrame);
+            }
+            previewFrame.style.display = 'block';
+
+            let previewDoc = rawCode;
+            if (isCssOnly) {
+              previewDoc = `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui,-apple-system,sans-serif;padding:18px;margin:0;background:#fff;color:#0f172a;line-height:1.5;}${rawCode}</style></head><body><div class="container box card"><header><h1>Heading Preview</h1></header><main><p>Live CSS styling applied to sample content.</p><button class="btn" type="button">Sample Button</button></main></div></body></html>`;
+            } else if (!/<!doctype\s+html|<html\b/i.test(rawCode)) {
+              previewDoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>body{font-family:system-ui,-apple-system,sans-serif;padding:16px;margin:0;background:#fff;color:#0f172a;line-height:1.55;}</style></head><body>${rawCode}</body></html>`;
+            }
+            previewFrame.srcdoc = previewDoc;
+            return;
+          }
+
+          if (previewFrame) {
+            previewFrame.style.display = 'none';
+            previewFrame.srcdoc = '';
+          }
+          if (titleEl) titleEl.textContent = '🖥️ Virtual Sandbox Terminal';
+          outputPre.style.display = 'block';
           if (statusPill) {
             statusPill.textContent = 'Running...';
             statusPill.style.color = '#f59e0b';
