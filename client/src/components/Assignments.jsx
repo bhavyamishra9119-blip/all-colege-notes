@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import { Eye, EyeOff, CheckCircle2, Circle, Layers, ArrowLeft, Sparkles, Timer, Play, RotateCcw, Award, AlertTriangle } from 'lucide-react';
 import QuestionFigure from './QuestionFigure';
 import ProgramSwitcher from './ProgramSwitcher';
+import AssignmentStepDeck from './AssignmentStepDeck';
 import { findElementByTopicAttr, scrollAndHighlightElement } from '../utils/scrollHighlight';
 import {
   ASSIGNMENT_SUBJECTS,
@@ -73,56 +74,66 @@ function renderRichMathText(raw, isAnswer = false) {
   // 5. Bold **...**
   text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 
-  // 6. In answers, ALWAYS format into clean vertical numbered steps (handles \n, Step N —, 1. 2. 3., ;, and sentences)
+  // 6. In answers, group sub-bullets & display equations cleanly under each logical Step (no double "Step 1 1." numbering)
   if (isAnswer) {
-    let steps = [];
-    const lines = text.split(/\r?\n+/).map((l) => l.trim()).filter(Boolean);
-    if (lines.length >= 2) {
-      steps = lines;
-    } else if (/(?:^|\.\s+)\d+\.\s+/.test(text)) {
-      steps = text
-        .split(/(?:^|\.\s+)\d+\.\s+/)
-        .map((s) => s.trim().replace(/^\.+/, '').trim())
-        .filter(Boolean);
-    } else if (/<strong>Step\s+\d+/i.test(text) || /\bStep\s+\d+\s*[—:\-]/i.test(text)) {
-      steps = text
-        .split(/(?=(?:<strong>)?Step\s+\d+\s*[—:\-])/i)
-        .map((s) => s.trim())
-        .filter(Boolean);
-    } else {
-      steps = text
-        .split(/(?<!\be\.g|\bi\.e|\bvs|\betc|\bfig|\beq|\bno|\.\.)\.(?!\d|\.)\s+(?=[A-Z\x00])/g)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .map((s) => (s.endsWith('.') || s.endsWith(':') || s.endsWith('?') || s.endsWith('!') ? s : `${s}.`));
+    const rawLines = text.split(/\r?\n+/).map((l) => l.trim()).filter(Boolean);
+    const hasNumberedTop = rawLines.some((l) => /^(?:<strong>)?\d+\.\s+/.test(l) || /^(?:<strong>)?Step\s+\d+\s*[—:\-–]/i.test(l));
+    let groups = [];
+
+    if (hasNumberedTop) {
+      let current = null;
+      for (const ln of rawLines) {
+        const isFinalLine = /^(?:<strong>)?Final Answer\s*:/i.test(ln);
+        const isNewStep = /^(?:<strong>)?\d+\.\s+/.test(ln) || /^(?:<strong>)?Step\s+\d+\s*[—:\-–]/i.test(ln);
+        if (isFinalLine) {
+          groups.push({ type: 'final', head: ln, body: [] });
+          current = null;
+        } else if (isNewStep) {
+          current = { type: 'step', head: ln, body: [] };
+          groups.push(current);
+        } else if (current) {
+          current.body.push(ln);
+        } else {
+          current = { type: 'step', head: ln, body: [] };
+          groups.push(current);
+        }
+      }
+    } else if (rawLines.length >= 2) {
+      groups = rawLines.map((ln) =>
+        /^(?:<strong>)?Final Answer\s*:/i.test(ln)
+          ? { type: 'final', head: ln, body: [] }
+          : { type: 'step', head: ln, body: [] }
+      );
     }
 
-    if (steps.length >= 2) {
+    if (groups.length >= 2) {
       let stepCounter = 0;
-      text = steps
-        .map((rawStep, i) => {
-          const isFinal = /^(?:<strong>)?Final Answer\s*:/i.test(rawStep);
-          const cleaned = rawStep
+      text = groups
+        .map((grp, i) => {
+          if (grp.type === 'final') {
+            return (
+              `<div style="margin-top:10px;padding:9px 12px;border-radius:8px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.4);line-height:1.7;">` +
+              `${grp.head}` +
+              `</div>`
+            );
+          }
+          stepCounter++;
+          const cleanedHead = grp.head
+            .replace(/^(?:<strong>)?\d+\.\s+(?:<strong>)?/i, (m) => (m.endsWith('<strong>') ? '<strong>' : ''))
             .replace(/^(?:<strong>)?Step\s+\d+\s*(?:[—:\-–]+\s*[^<:]*:\s*|<\/strong>\s*[—:\-–]*\s*|[—:\-–]+\s*)/i, (m) => {
-              // Preserve descriptive step title like "Client Initiation:" if present
               const titleMatch = m.match(/Step\s+\d+\s*[—:\-–]+\s*([^<:]+):/i);
               return titleMatch ? `<strong>${titleMatch[1].trim()}:</strong> ` : '';
             })
             .replace(/^[-•]\s+/, '')
             .trim();
+          const bodyHtml = grp.body
+            .map((b) => `<div style="margin-top:6px;padding-left:2px;color:#e2e8f0;">${b.replace(/^[-•]\s+/, '• ')}</div>`)
+            .join('');
 
-          if (isFinal) {
-            return (
-              `<div style="margin-top:10px;padding:9px 12px;border-radius:8px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.4);line-height:1.7;">` +
-              `${cleaned}` +
-              `</div>`
-            );
-          }
-          stepCounter++;
           return (
-            `<div style="display:flex;align-items:flex-start;gap:10px;margin-top:${i === 0 ? '2px' : '9px'};padding:8px 10px;border-radius:8px;background:rgba(15,23,42,0.52);border-left:3px solid #22d3ee;line-height:1.75;">` +
-            `<span style="flex-shrink:0;font-size:0.72rem;font-weight:800;color:#67e8f9;background:rgba(6,182,212,0.18);border:1px solid rgba(34,211,238,0.38);padding:2px 8px;border-radius:6px;margin-top:2px;">Step ${stepCounter}</span>` +
-            `<span style="flex:1;min-width:0;">${cleaned}</span>` +
+            `<div class="asg-step-card" style="display:flex;align-items:flex-start;gap:10px;margin-top:${i === 0 ? '2px' : '10px'};padding:9px 12px;border-radius:8px;background:rgba(15,23,42,0.52);border-left:3px solid #22d3ee;line-height:1.7;">` +
+            `<span style="flex-shrink:0;font-size:0.72rem;font-weight:800;color:#67e8f9;background:rgba(6,182,212,0.18);border:1px solid rgba(34,211,238,0.38);padding:2px 8px;border-radius:6px;margin-top:2px;white-space:nowrap;">Step ${stepCounter}</span>` +
+            `<div style="flex:1;min-width:0;">${cleanedHead}${bodyHtml}</div>` +
             `</div>`
           );
         })
@@ -138,6 +149,34 @@ function renderRichMathText(raw, isAnswer = false) {
   codeBlocks.forEach((html, i) => { text = text.replace(`\x00CODE_${i}\x00`, html); });
 
   return text;
+}
+
+function AssignmentSolutionWithDeck({ item, subjectId }) {
+  const proseRef = useRef(null);
+  const deckEl = <AssignmentStepDeck item={item} subjectId={subjectId} proseRef={proseRef} />;
+  const showSplit = /source transform|thevenin|norton|superposition|kcl|kvl|mesh|rlc|transformer|rectifier|transistor|bjt|k-map|karnaugh|logic gate|linked list|stack|queue|bst|tree|graph|optical fiber|potential well|compton|diffraction|interference|rolle|curvature|taylor|fourier|box model|flexbox|dom|http|pointer|recursion/i.test(
+    `${item?.q || ''} ${item?.ans || ''}`
+  );
+
+  if (!showSplit) {
+    return (
+      <div
+        ref={proseRef}
+        dangerouslySetInnerHTML={{ __html: renderRichMathText(item?.ans, true) }}
+      />
+    );
+  }
+
+  return (
+    <div className="step-sync-split" style={{ alignItems: 'start', gap: '16px' }}>
+      <div
+        ref={proseRef}
+        className="step-sync-prose"
+        dangerouslySetInnerHTML={{ __html: renderRichMathText(item?.ans, true) }}
+      />
+      {deckEl}
+    </div>
+  );
 }
 
 export default function Assignments({
@@ -929,8 +968,10 @@ export default function Assignments({
                         fontWeight: 500,
                         lineHeight: 1.7
                       }}
-                      dangerouslySetInnerHTML={{ __html: `<strong style="color:#6ee7b7;display:block;margin-bottom:6px;">✅ Solution:</strong>${renderRichMathText(item.ans, true)}` }}
-                    />
+                    >
+                      <strong style={{ color: '#6ee7b7', display: 'block', marginBottom: '8px' }}>✅ Solution:</strong>
+                      <AssignmentSolutionWithDeck item={item} subjectId={activeSubjectMeta.id} />
+                    </div>
                   )}
                 </div>
               </div>
