@@ -514,6 +514,18 @@ function renderCodeEditor(rawCode, rawLang) {
   const lines = code.split('\n');
   const gutterHtml = lines.map((_, i) => `<div class="code-line-num">${i + 1}</div>`).join('');
   const contentHtml = lines.map(line => `<div class="code-line">${highlightCodeLine(line, lang || badge)}</div>`).join('');
+  const isWebRunnable =
+    /^(html5?|htm|svg)$/i.test(badge) ||
+    /<!doctype\s+html|<html\b|<body\b/i.test(code) ||
+    (/^css$/i.test(badge) && !/<[a-z][\s\S]*>/i.test(code));
+  const runLiveBtnHtml = isWebRunnable
+    ? `<button class="code-run-btn" type="button" title="Render live preview in sandboxed iframe">
+          <svg class="run-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span class="run-text">Run Live</span>
+        </button>`
+    : '';
 
   return `<div class="code-editor-box" data-code="${encodeURIComponent(code)}" data-badge="${encodeURIComponent(badge)}">
     <div class="code-editor-header">
@@ -530,12 +542,7 @@ function renderCodeEditor(rawCode, rawLang) {
       </div>
       <div class="code-editor-header-right">
         <span class="code-editor-lang-badge">${badge}</span>
-        <button class="code-run-btn" type="button" title="Execute algorithm in sandboxed virtual lab runner">
-          <svg class="run-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-          </svg>
-          <span class="run-text">Run Live</span>
-        </button>
+        ${runLiveBtnHtml}
         <button class="code-copy-btn" type="button" title="Copy code to clipboard">
           <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
