@@ -1,35 +1,127 @@
+import { Preferences } from '@capacitor/preferences';
+
 const STORAGE_KEY = 'acn_flashcard_progress_v1';
+const UPDATED_AT_KEY = 'acn_flashcard_progress_updated_v1';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MIN_MS = 60 * 1000;
 
+let hydrationDone = false;
+let hydrationPromise = null;
+
+function parseStoredPayload(raw, fallbackUpdatedAt = 0) {
+  if (!raw) return { updatedAt: 0, cards: {} };
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return { updatedAt: 0, cards: {} };
+    if (parsed.cards && typeof parsed.cards === 'object' && typeof parsed.updatedAt === 'number') {
+      return { updatedAt: parsed.updatedAt, cards: parsed.cards };
+    }
+    return { updatedAt: fallbackUpdatedAt, cards: parsed };
+  } catch {
+    return { updatedAt: 0, cards: {} };
+  }
+}
+
+function readLocalTimestamp() {
+  try {
+    const raw = localStorage.getItem(UPDATED_AT_KEY);
+    const n = raw ? Number(raw) : 0;
+    return Number.isFinite(n) ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
 /**
  * Pure-JS offline spaced-repetition scheduler (SM-2 / FSRS-lite).
- * Stores per-card state in localStorage so students can drill offline on Android/PWA.
+ * Stores per-card state in localStorage for instant sync reads and mirrors to
+ * native Android SharedPreferences (@capacitor/preferences) after read-before-write hydration.
  */
 export function loadFlashcardProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    return parseStoredPayload(raw, readLocalTimestamp()).cards;
   } catch {
     return {};
   }
 }
 
+/**
+ * Read-before-write hydration gate:
+ * Prevents an evicted/empty localStorage on Android cold start from overwriting
+ * persisted SharedPreferences backup. Returns restored cards if localStorage was updated.
+ */
+export async function hydrateFlashcardProgress() {
+  if (hydrationPromise) return hydrationPromise;
+  hydrationPromise = (async () => {
+    try {
+      const localRaw = localStorage.getItem(STORAGE_KEY);
+      const localUpdatedAt = readLocalTimestamp();
+      const localPayload = parseStoredPayload(localRaw, localUpdatedAt);
+      const localCount = Object.keys(localPayload.cards).length;
+
+      const { value: prefRaw } = await Preferences.get({ key: STORAGE_KEY });
+      const prefPayload = parseStoredPayload(prefRaw, 0);
+      const prefCount = Object.keys(prefPayload.cards).length;
+
+      hydrationDone = true;
+
+      if (prefCount > 0 && (localCount === 0 || prefPayload.updatedAt > localPayload.updatedAt)) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(prefPayload.cards));
+          localStorage.setItem(UPDATED_AT_KEY, String(prefPayload.updatedAt || Date.now()));
+        } catch {
+          // Ignore storage quota errors
+        }
+        return prefPayload.cards;
+      }
+
+      if (localCount > 0 && localPayload.updatedAt > prefPayload.updatedAt) {
+        await Preferences.set({
+          key: STORAGE_KEY,
+          value: JSON.stringify({ updatedAt: localPayload.updatedAt || Date.now(), cards: localPayload.cards }),
+        });
+      }
+
+      return null;
+    } catch {
+      hydrationDone = true;
+      return null;
+    }
+  })();
+  return hydrationPromise;
+}
+
 export function saveFlashcardProgress(progress) {
+  const safeProgress = progress || {};
+  const now = Date.now();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress || {}));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(safeProgress));
+    localStorage.setItem(UPDATED_AT_KEY, String(now));
   } catch {
     // Ignore storage quota errors in private mode
+  }
+  if (hydrationDone) {
+    Preferences.set({
+      key: STORAGE_KEY,
+      value: JSON.stringify({ updatedAt: now, cards: safeProgress }),
+    }).catch(() => {});
   }
 }
 
 export function clearFlashcardProgress() {
+  const now = Date.now();
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(UPDATED_AT_KEY, String(now));
   } catch {
     // Ignore
+  }
+  if (hydrationDone) {
+    Preferences.set({
+      key: STORAGE_KEY,
+      value: JSON.stringify({ updatedAt: now, cards: {} }),
+    }).catch(() => {});
   }
 }
 

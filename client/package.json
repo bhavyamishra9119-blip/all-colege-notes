@@ -11,7 +11,8 @@
     "test": "node scripts/audit-notes.mjs && node scripts/test-math-verifier.mjs && node scripts/test-diagram-normalizer.mjs && node scripts/check-undef.mjs",
     "audit:notes": "node scripts/audit-notes.mjs",
     "test:ui": "node scripts/audit-ui-geometry.mjs",
-    "cap:sync": "vite build && cap sync && node -e \"try{require('fs').unlinkSync('android/app/src/main/assets/public/downloads/campus-notes.apk')}catch{}\"",
+    "postinstall": "node scripts/patch-capacitor-proguard.mjs",
+    "cap:sync": "node scripts/patch-capacitor-proguard.mjs && vite build && cap sync && node -e \"try{require('fs').unlinkSync('android/app/src/main/assets/public/downloads/campus-notes.apk')}catch{}\"",
     "cap:open:android": "cap open android"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "@capacitor/app": "^8.1.1",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
+    "@capacitor/preferences": "^8.0.0",
     "@fontsource/caveat": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/kalam": "^5.3.1",

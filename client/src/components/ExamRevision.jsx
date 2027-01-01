@@ -45,7 +45,7 @@ import { triggerUniversalPrint } from '../utils/printHelper';
 import { findElementByTopicAttr, scrollAndHighlightElement } from '../utils/scrollHighlight';
 import flashcardsIndex from '../data/flashcardsIndex.json';
 import FlashcardsDeck from './FlashcardsDeck';
-import { loadFlashcardProgress, getMasteryStats } from '../utils/flashcardScheduler';
+import { loadFlashcardProgress, hydrateFlashcardProgress, getMasteryStats } from '../utils/flashcardScheduler';
 
 /* -------------------------------------------------------------------------
    ACADEMIC YEARS & SEMESTER CONFIGURATION
@@ -81,6 +81,18 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
   const [copiedFormula, setCopiedFormula] = useState(null);
   const [flashcardsOpen, setFlashcardsOpen] = useState(false);
   const [flashcardProgress, setFlashcardProgress] = useState(() => loadFlashcardProgress());
+
+  useEffect(() => {
+    let active = true;
+    hydrateFlashcardProgress().then((restored) => {
+      if (active && restored) {
+        setFlashcardProgress(restored);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const flashcardStats = React.useMemo(
     () =>
       getMasteryStats(
