@@ -4600,6 +4600,8 @@ button:not(:disabled):not(.no-glow):hover {
 }
 
 .ai-diagram-canvas.is-compact-in-deck svg {
+  min-width: 0 !important;
+  max-width: 100% !important;
   max-height: 230px;
   width: 100%;
   height: auto;

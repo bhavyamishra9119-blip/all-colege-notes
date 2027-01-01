@@ -441,66 +441,78 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
     return () => cancelAnimationFrame(rafId);
   }, [segments, paperMode]);
 
+  const refinedSegments = useMemo(() => {
+    const out = [];
+    const splitBoundaryRe = /\n(?=(?:---\s*\n)?(?:#{1,2}\s+|###\s+Type\s+\d))/g;
+    for (const seg of segments) {
+      if (seg.type !== 'markdown') {
+        out.push(seg);
+        continue;
+      }
+      const parts = String(seg.content || '').split(splitBoundaryRe);
+      for (const part of parts) {
+        if (part.trim().length > 0) {
+          out.push({ type: 'markdown', content: part });
+        }
+      }
+    }
+    return out;
+  }, [segments]);
+
   const layoutBlocks = useMemo(() => {
     const stepIndices = [];
-    segments.forEach((s, i) => {
+    refinedSegments.forEach((s, i) => {
       if (isStepDiagramsSegment(s)) stepIndices.push(i);
     });
     if (stepIndices.length === 0) {
-      return segments.map((seg, idx) => ({ kind: 'single', seg, idx }));
+      return refinedSegments.map((seg, idx) => ({ kind: 'single', seg, idx }));
     }
 
     const claimed = new Set();
-    const groups = new Map(); // stepIdx -> { introIdx, proseIndices }
+    const groups = new Map();
 
     for (let k = 0; k < stepIndices.length; k++) {
       const sIdx = stepIndices[k];
-      const nextStepIdx = k + 1 < stepIndices.length ? stepIndices[k + 1] : segments.length;
       const proseIndices = [];
 
-      // Claim immediately preceding markdown segment if unclaimed & prose-only
-      if (sIdx - 1 >= 0 && !claimed.has(sIdx - 1) && segments[sIdx - 1].type === 'markdown') {
-        const prevTxt = segments[sIdx - 1].content.trim();
-        if (prevTxt.length > 0) {
-          claimed.add(sIdx - 1);
-          proseIndices.push(sIdx - 1);
-        }
+      // Claim immediately preceding markdown segment if unclaimed
+      if (sIdx - 1 >= 0 && !claimed.has(sIdx - 1) && refinedSegments[sIdx - 1].type === 'markdown') {
+        claimed.add(sIdx - 1);
+        proseIndices.push(sIdx - 1);
       }
 
-      // Claim following markdown segments up to next visual block or next step deck's intro
-      const stopBefore = nextStepIdx < segments.length && segments[nextStepIdx - 1]?.type === 'markdown'
-        ? nextStepIdx - 1
-        : nextStepIdx;
-      for (let j = sIdx + 1; j < stopBefore; j++) {
-        if (segments[j].type !== 'markdown') break;
-        if (segments[j].content.trim().length > 0) {
-          claimed.add(j);
-          proseIndices.push(j);
+      // Claim only the single immediately following markdown segment belonging to this example
+      if (sIdx + 1 < refinedSegments.length && refinedSegments[sIdx + 1].type === 'markdown' && !claimed.has(sIdx + 1)) {
+        const nextMd = refinedSegments[sIdx + 1].content.trim();
+        // Only claim if it isn't itself starting a brand-new ## section or Type N archetype
+        if (!/^(?:#{1,2}\s+|###\s+Type\s+\d)/i.test(nextMd)) {
+          claimed.add(sIdx + 1);
+          proseIndices.push(sIdx + 1);
         }
       }
 
       if (proseIndices.length > 0) {
         claimed.add(sIdx);
-        groups.set(sIdx, { stepSeg: segments[sIdx], proseIndices });
+        groups.set(sIdx, { stepSeg: refinedSegments[sIdx], proseIndices });
       }
     }
 
     const blocks = [];
-    for (let i = 0; i < segments.length; i++) {
+    for (let i = 0; i < refinedSegments.length; i++) {
       if (groups.has(i)) {
         const g = groups.get(i);
         blocks.push({
           kind: 'split',
           key: `split-${i}`,
           stepSeg: g.stepSeg,
-          proseSegments: g.proseIndices.map((idx) => ({ seg: segments[idx], idx })),
+          proseSegments: g.proseIndices.map((idx) => ({ seg: refinedSegments[idx], idx })),
         });
       } else if (!claimed.has(i)) {
-        blocks.push({ kind: 'single', seg: segments[i], idx: i });
+        blocks.push({ kind: 'single', seg: refinedSegments[i], idx: i });
       }
     }
     return blocks;
-  }, [segments]);
+  }, [refinedSegments]);
 
   return (
     <div ref={rootRef} className={`rich-notes-renderer note-content ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
