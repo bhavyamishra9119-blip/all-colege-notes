@@ -43,6 +43,9 @@ import { logUserActivity } from '../utils/activityTracker';
 import { MathFormula, MathText } from '../utils/mathRenderer';
 import { triggerUniversalPrint } from '../utils/printHelper';
 import { findElementByTopicAttr, scrollAndHighlightElement } from '../utils/scrollHighlight';
+import flashcardsIndex from '../data/flashcardsIndex.json';
+import FlashcardsDeck from './FlashcardsDeck';
+import { loadFlashcardProgress, getMasteryStats } from '../utils/flashcardScheduler';
 
 /* -------------------------------------------------------------------------
    ACADEMIC YEARS & SEMESTER CONFIGURATION
@@ -76,6 +79,16 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
   const [selectedRevisionNote, setSelectedRevisionNote] = useState(null);
   const [activeModalUnit, setActiveModalUnit] = useState(1);
   const [copiedFormula, setCopiedFormula] = useState(null);
+  const [flashcardsOpen, setFlashcardsOpen] = useState(false);
+  const [flashcardProgress, setFlashcardProgress] = useState(() => loadFlashcardProgress());
+  const flashcardStats = React.useMemo(
+    () =>
+      getMasteryStats(
+        flashcardsIndex.filter((c) => !activeProgram || c.program === activeProgram),
+        flashcardProgress
+      ),
+    [activeProgram, flashcardProgress]
+  );
 
   React.useEffect(() => {
     if (selectedRevisionNote) {
@@ -191,27 +204,52 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
           </p>
         </div>
 
-        {/* Search by Subject, Course Code or Topic */}
-        <div style={{ minWidth: '240px', flex: '1 1 260px', maxWidth: '380px' }}>
-          <div style={{ position: 'relative' }}>
-            <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
-            <input
-              type="text"
-              placeholder="Search subjects, codes, or topics..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '10px 14px 10px 38px',
-                borderRadius: '10px',
-                background: 'rgba(14, 18, 29, 0.9)',
-                border: '1px solid var(--border-dim)',
-                color: '#fff',
-                fontSize: '0.86rem',
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
-            />
+        {/* Flashcards & Search Toolbar */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', flex: '1 1 320px', justifyContent: 'flex-end' }}>
+          <button
+            type="button"
+            onClick={() => setFlashcardsOpen(true)}
+            className="flashcards-launch-btn"
+            style={{
+              padding: '9px 14px',
+              borderRadius: '10px',
+              background: 'linear-gradient(135deg, #0284c7, #2563eb)',
+              border: '1px solid rgba(56,189,248,0.5)',
+              color: '#ffffff',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <Layers size={15} />
+            Flashcards &amp; Mastery ({flashcardStats.due} due · {flashcardStats.masteryPct}%)
+          </button>
+
+          <div style={{ minWidth: '210px', flex: '1 1 220px', maxWidth: '340px' }}>
+            <div style={{ position: 'relative' }}>
+              <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
+              <input
+                type="text"
+                placeholder="Search subjects, codes, or topics..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '10px 14px 10px 38px',
+                  borderRadius: '10px',
+                  background: 'rgba(14, 18, 29, 0.9)',
+                  border: '1px solid var(--border-dim)',
+                  color: '#fff',
+                  fontSize: '0.86rem',
+                  outline: 'none',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -1336,6 +1374,14 @@ export default function ExamRevision({ currentUser, initialSubject, activeProgra
         </div>,
         document.body
       )}
+      <FlashcardsDeck
+        isOpen={flashcardsOpen}
+        onClose={() => setFlashcardsOpen(false)}
+        cards={flashcardsIndex}
+        activeProgram={activeProgram}
+        progress={flashcardProgress}
+        onProgressChange={setFlashcardProgress}
+      />
     </div>
   );
 }

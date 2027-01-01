@@ -6437,7 +6437,7 @@
     "subtitle": "BMAT-001 • Unit 1 — Comprehensive Theory: System of Linear Equations AX = B",
     "badge": "BMAT-001 U1",
     "weightage": "Topic",
-    "keywords": "Mathematics I BMAT-001 unit 1 Comprehensive Theory: System of Linear Equations AX = B Complete Classification of Solution Regimes 2. Complete Classification of Solution Regimes LINEAR SYSTEM: A·X = B (m × n) ρ(A) ≠ ρ([A B]) <text x=\"490\" y="
+    "keywords": "Mathematics I BMAT-001 unit 1 Comprehensive Theory: System of Linear Equations AX = B Complete Classification of Solution Regimes 2. Complete Classification of Solution Regimes LINEAR SYSTEM: A·X = B (m × n) <rect x=\"92\" y=\"77\" width=\"146\" height=\"22\" rx=\"11\" fil"
   },
   {
     "id": "hd-m1-u1-s3-3",
@@ -20982,8 +20982,8 @@
     "title": "Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms)",
     "subtitle": "BCA-C103 • Digital Electronics (Unit 3)",
     "badge": "BCA-C103 U3",
-    "weightage": "6 Subtopics",
-    "keywords": "Digital Electronics BCA-C103 unit 3 Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) Combinational vs. Sequential Circuits & Clock Waveforms RS Latch vs. Clocked RS, D, T, JK & JK Master–Slave Flip-Flops Truth Summary Table (JK Flip-Flop & Derived D / T) Race-Around Condition & How JK Master–Slave Eliminates It 🎓 Graded Worked Examples (Unit III — Section 2) Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) 🔵 BCA UNIT–III • SECTION 2 Syllabus: RS Latch, RS Flip Flop, D Flip Flop, T Flip Flop, JK Flip Flop, JK Master Slave Flip Flop, Clock wave forms and its characteristics. --- 1. Combinational vs. Sequential Circuits & Clock Waveforms - Sequential Circuits: Outputs depend on BOTH present inputs AND past stored states (Feedback Memory) , unlike Combinational circuits ( Present Inputs Only ). - Clock Signal ( CLK ): Periodic rectangula"
+    "weightage": "7 Subtopics",
+    "keywords": "Digital Electronics BCA-C103 unit 3 Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) Combinational vs. Sequential Circuits & Clock Waveforms RS Latch vs. Clocked RS, D, T, JK & JK Master–Slave Flip-Flops Individual Flip-Flop Truth Tables (SR, D & T) Truth Summary Table (JK Flip-Flop & Derived D / T) Race-Around Condition & How JK Master–Slave Eliminates It 🎓 Graded Worked Examples (Unit III — Section 2) Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) 🔵 BCA UNIT–III • SECTION 2 Syllabus: RS Latch, RS Flip Flop, D Flip Flop, T Flip Flop, JK Flip Flop, JK Master Slave Flip Flop, Clock wave forms and its characteristics. --- 1. Combinational vs. Sequential Circuits & Clock Waveforms - Sequential Circuits: Outputs depend on BOTH present inputs AND past stored states (Feedback Memory) , unlike Combinational circuits ( Present Inputs Only ). - Clock Signal ( CLK ): Periodic rectangula"
   },
   {
     "id": "hd-bca-de-u3-s2-1",
@@ -21021,6 +21021,20 @@
     "subjectId": "sub-bca-de",
     "unitNum": 3,
     "sectionId": "bca-de-u3-s2",
+    "title": "Individual Flip-Flop Truth Tables (SR, D & T)",
+    "subtitle": "BCA-C103 • Unit 3 — Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms)",
+    "badge": "BCA-C103 U3",
+    "weightage": "Topic",
+    "keywords": "Digital Electronics BCA-C103 unit 3 Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) Individual Flip-Flop Truth Tables (SR, D & T) Individual Flip-Flop Truth Tables (SR, D & T) S R Q {n+1} (SR FF) :---: :---: :--- 0 0 Q n (Hold) 0 1 0 (Reset) 1 0 1 (Set) 1 1 Invalid D Q {n+1} (D FF) T Q {n+1} (T FF) :---: :--- :---: :--- 0 0 (Reset) 0 Q n (Hold) 1 1 (Set) 1 {Q n} (Toggle)"
+  },
+  {
+    "id": "hd-bca-de-u3-s2-4",
+    "type": "sections",
+    "targetTab": "notes-reader",
+    "program": "BCA",
+    "subjectId": "sub-bca-de",
+    "unitNum": 3,
+    "sectionId": "bca-de-u3-s2",
     "title": "Truth Summary Table (JK Flip-Flop & Derived D / T)",
     "subtitle": "BCA-C103 • Unit 3 — Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms)",
     "badge": "BCA-C103 U3",
@@ -21028,7 +21042,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 3 Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) Truth Summary Table (JK Flip-Flop & Derived D / T) Truth Summary Table (JK Flip-Flop & Derived D / T) J K Q {n+1} Mode Name Equivalent D / T Input :---: :---: :---: :--- :--- 0 0 Q n No Change (Hold) T = 0 ( Q n ) 0 1 0 Reset D = 0 1 0 1 Set D = 1 1 1 {Q n} Toggle (Inverts state!) T = 1 ( {Q n} ) ---"
   },
   {
-    "id": "hd-bca-de-u3-s2-4",
+    "id": "hd-bca-de-u3-s2-5",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21042,7 +21056,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 3 Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) Race-Around Condition & How JK Master–Slave Eliminates It 3. Race-Around Condition & How JK Master–Slave Eliminates It - The Problem (Level-Triggered JK Flip-Flop): When J = 1, K = 1 during a long HIGH clock pulse ( t { {HIGH}} t p( {FF}) , where t { {HIGH}} = clock HIGH duration and t p( {FF}) = flip-flop propagatio"
   },
   {
-    "id": "hd-bca-de-u3-s2-5",
+    "id": "hd-bca-de-u3-s2-6",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21056,7 +21070,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 3 Sequential Circuits (RS Latch, RS/D/T/JK/Master-Slave Flip-Flops & Clock Waveforms) 🎓 Graded Worked Examples (Unit III — Section 2) 🎓 Graded Worked Examples (Unit III — Section 2) Question: A clock waveform stays HIGH for T { {on}} = 15 { ns} and LOW for T { {off}} = 35 { ns} . Find its Period ( T ) , Frequency ( f ) in MHz, and Duty Cycle (%) . Step-by-Step Solution: 1. Total Period ( T "
   },
   {
-    "id": "example-bca-de-u3-s2-1504",
+    "id": "example-bca-de-u3-s2-1505",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21070,7 +21084,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 3 Easy: Calculating Clock Frequency & Duty Cycle Question: A clock waveform stays HIGH for T { {on}} = 15 { ns} and LOW for T { {off}} = 35 { ns} . Find its Period ( T ) , Frequency ( f ) in MHz, and Duty Cycle (%) . Step-by-Step Solution: 1. Total Period ( T ): T = T { {on}} + T { {off}}"
   },
   {
-    "id": "example-bca-de-u3-s2-1505",
+    "id": "example-bca-de-u3-s2-1506",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21084,7 +21098,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 3 Medium: Excitation Table & Converting JK Flip-Flop into D and T Flip-Flops Question: Write the JK Excitation Table ( Q n Q {n+1} transitions) and show the exact wiring to convert a JK Flip-Flop into (a) D Flip-Flop and (b) T Flip-Flop . Step-by-Step Solution: 1. JK Excitation Rules (where X = Don't Care, meaning 0"
   },
   {
-    "id": "example-bca-de-u3-s2-1506",
+    "id": "example-bca-de-u3-s2-1507",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21168,7 +21182,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 4 Shift Registers (SISO, SIPO, PISO & PIPO) 🎓 Graded Worked Examples (Unit IV — Section 1) 🎓 Graded Worked Examples (Unit IV — Section 1) Question: How many clock pulses are needed to completely load AND retrieve an 8-bit byte ( n = 8 ) in: (a) SISO , (b) SIPO , (c) PISO , and (d) PIPO ? Step-by-Step Solution: 1. SISO ( n load + (n-1) shift out): 8"
   },
   {
-    "id": "example-bca-de-u4-s1-1512",
+    "id": "example-bca-de-u4-s1-1513",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21182,7 +21196,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 4 Easy: Clock Cycles Required for 8-Bit SISO, SIPO, PISO & PIPO Question: How many clock pulses are needed to completely load AND retrieve an 8-bit byte ( n = 8 ) in: (a) SISO , (b) SIPO , (c) PISO , and (d) PIPO ? Step-by-Step Solution: 1. SISO ( n load + (n-1) shift out): 8 + 7 = {15 { clock pulses}} "
   },
   {
-    "id": "example-bca-de-u4-s1-1513",
+    "id": "example-bca-de-u4-s1-1514",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21196,7 +21210,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 4 Medium: Tracing a 4-Bit SIPO Shift Register Loading 1011 Question: A 4-bit SIPO Shift Register ( Q A Q B Q C Q D , initially cleared 0000 ) receives serial input 1011 LSB (Least Significant Bit)-first ( 1 , then 1 , then 0 , then 1 ) into D A . Trace Q A Q B Q C Q D after each of the 4 clock puls"
   },
   {
-    "id": "example-bca-de-u4-s1-1514",
+    "id": "example-bca-de-u4-s1-1515",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21280,7 +21294,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 4 Counters (Asynchronous/Ripple, Synchronous, MOD-N, Ring, Johnson & Up/Down) 🎓 Graded Worked Examples (Unit IV — Section 2) 🎓 Graded Worked Examples (Unit IV — Section 2) Question: Find the minimum number of flip-flops required for (a) MOD-12 Counter , (b) 4-FF Ring Counter , and (c) 4-FF Johnson Counter , plus the final output frequency if a 120 { kHz} (kilohertz, 10^3 { Hz} ) cl"
   },
   {
-    "id": "example-bca-de-u4-s2-1520",
+    "id": "example-bca-de-u4-s2-1521",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21294,7 +21308,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 4 Easy: Flip-Flop Count & Output Frequency of Cascaded MOD Counters Question: Find the minimum number of flip-flops required for (a) MOD-12 Counter , (b) 4-FF Ring Counter , and (c) 4-FF Johnson Counter , plus the final output frequency if a 120 { kHz} (kilohertz, 10^3 { Hz} ) clock drives a MOD-12 counter."
   },
   {
-    "id": "example-bca-de-u4-s2-1521",
+    "id": "example-bca-de-u4-s2-1522",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21308,7 +21322,7 @@
     "keywords": "Digital Electronics BCA-C103 unit 4 Medium: Designing a MOD-10 (Decade / BCD) Asynchronous Counter Question: Design the reset feedback logic for a MOD-10 (Decade / BCD) Ripple Counter ( 0000 through 1001 ) using 4 JK Flip-Flops with Active-Low CLR' inputs. Step-by-Step Solution: 1. Flip-Flop Count: 2^4 = 16 10 use 4 negative-edge JK Flip"
   },
   {
-    "id": "example-bca-de-u4-s2-1522",
+    "id": "example-bca-de-u4-s2-1523",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21406,7 +21420,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 1 Introduction to Information Technology (Definition, Characteristics, Components & Role) 🎓 Graded Worked Examples (Unit I — Section 1) 🎓 Graded Worked Examples (Unit I — Section 1) Question: Map a railway ticket booking portal ( IRCTC — Indian Railway Catering and Tourism Corporation) onto the 5 Core Components of Information Technology . Step-by-Step Solution: 1. Hardware: Passenger's smart"
   },
   {
-    "id": "example-bca-it-u1-s1-1529",
+    "id": "example-bca-it-u1-s1-1530",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21420,7 +21434,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 1 Easy: Mapping an Online Ticket Booking System to the 5 IT Components Question: Map a railway ticket booking portal ( IRCTC — Indian Railway Catering and Tourism Corporation) onto the 5 Core Components of Information Technology . Step-by-Step Solution: 1. Hardware: Passenger's smartphone/PC (Personal Computer"
   },
   {
-    "id": "example-bca-it-u1-s1-1530",
+    "id": "example-bca-it-u1-s1-1531",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21434,7 +21448,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 1 Medium: Evaluating Advantages vs. Disadvantages of Paperless Banking Question: A bank migrates from paper passbooks to 24/7 Mobile Banking & UPI . Identify 3 Advantages and 3 Risks/Disadvantages along with safeguards. Step-by-Step Solution: 1. Advantages: (i) Instant 24/7 transfers without waiting in bank qu"
   },
   {
-    "id": "example-bca-it-u1-s1-1531",
+    "id": "example-bca-it-u1-s1-1532",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21518,7 +21532,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 1 The Internet, Intranet/Extranet, ISPs, Computer Networks & Topologies 🎓 Graded Worked Examples (Unit I — Section 2) 🎓 Graded Worked Examples (Unit I — Section 2) Question: Classify each network by size ( PAN, LAN, MAN, WAN ) and recommend the ideal topology for a 30-PC college computer lab : (a) Wireless earbuds paired to a laptop, (b) University campus across 5 city block"
   },
   {
-    "id": "example-bca-it-u1-s2-1537",
+    "id": "example-bca-it-u1-s2-1538",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21532,7 +21546,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 1 Easy: Classifying Networks (PAN, LAN, MAN, WAN) & Topologies Question: Classify each network by size ( PAN, LAN, MAN, WAN ) and recommend the ideal topology for a 30-PC college computer lab : (a) Wireless earbuds paired to a laptop, (b) University campus across 5 city blocks connected by municipal fi"
   },
   {
-    "id": "example-bca-it-u1-s2-1538",
+    "id": "example-bca-it-u1-s2-1539",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21546,7 +21560,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 1 Medium: Calculating Mesh Topology Cable Count & Comparing Internet/Intranet/Extranet Question: (a) How many dedicated bidirectional links are needed to wire 8 Core Routers in a Full Mesh Topology ? (b) Contrast how an airline uses an Internet , Intranet , and Extranet . Step-by-Step Solution: 1. Full Mesh Cable Formula (whe"
   },
   {
-    "id": "example-bca-it-u1-s2-1539",
+    "id": "example-bca-it-u1-s2-1540",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21630,7 +21644,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 2 Web Browsers, Search Engines, Meta Search Engines & Search Strategies 🎓 Graded Worked Examples (Unit II — Section 1) 🎓 Graded Worked Examples (Unit II — Section 1) Question: Classify Google , Dogpile , and Curlie (DMOZ) into Search Engine, Meta Search Engine, or Web Directory, and state how each compiles results. Step-by-Step Solution: 1. Google Search Engine: Dispatches au"
   },
   {
-    "id": "example-bca-it-u2-s1-1545",
+    "id": "example-bca-it-u2-s1-1546",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21644,7 +21658,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 2 Easy: Distinguishing Search Engine vs. Meta Search Engine vs. Web Directory Question: Classify Google , Dogpile , and Curlie (DMOZ) into Search Engine, Meta Search Engine, or Web Directory, and state how each compiles results. Step-by-Step Solution: 1. Google Search Engine: Dispatches automated crawlers across link"
   },
   {
-    "id": "example-bca-it-u2-s1-1546",
+    "id": "example-bca-it-u2-s1-1547",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21658,7 +21672,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 2 Medium: Crafting Advanced Precision Queries (Search Strategies) Question: A BCA student wants direct downloadable .pdf question papers specifically from university websites ending in .ac.in for \"digital electronics\" while excluding paid subscription sites ( chegg ). Write the exact single search query s"
   },
   {
-    "id": "example-bca-it-u2-s1-1547",
+    "id": "example-bca-it-u2-s1-1548",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21742,7 +21756,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 2 URLs, Domain Names, DNS, IP Addresses, Modems & Internet Protocols (Telnet, FTP, HTTP, TCP/IP) 🎓 Graded Worked Examples (Unit II — Section 2) 🎓 Graded Worked Examples (Unit II — Section 2) Question: Parse every segment of http://campus.edu.in:8080/bca/notes.html?sem=1 unit2 , and write default ports for HTTP , FTP , and Telnet . Step-by-Step Solution: 1. URL Breakdown: - Scheme/Protocol: http Host/"
   },
   {
-    "id": "example-bca-it-u2-s2-1553",
+    "id": "example-bca-it-u2-s2-1554",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21756,7 +21770,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 2 Easy: Breaking Down a Full URL & Matching Protocol Ports Question: Parse every segment of http://campus.edu.in:8080/bca/notes.html?sem=1 unit2 , and write default ports for HTTP , FTP , and Telnet . Step-by-Step Solution: 1. URL Breakdown: - Scheme/Protocol: http Host/Domain: campus.edu.in Port: "
   },
   {
-    "id": "example-bca-it-u2-s2-1554",
+    "id": "example-bca-it-u2-s2-1555",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21770,7 +21784,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 2 Medium: How DNS Resolution & a Modem Work Together Question: Explain step-by-step what happens when you type wikipedia.org in Chrome: how DNS resolves the address and what role your home Modem plays. Step-by-Step Solution: 1. DNS Lookup (Name IP): Browser checks local cache; if missing, que"
   },
   {
-    "id": "example-bca-it-u2-s2-1555",
+    "id": "example-bca-it-u2-s2-1556",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21868,7 +21882,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 3 Electronic Mail Architecture, Components, Management & Mailer Features 🎓 Graded Worked Examples (Unit III — Section 1) 🎓 Graded Worked Examples (Unit III — Section 1) Question: A placement coordinator wants to send an interview invite to the HOD (Head of Department, main action), keep the Dean visibly informed, and copy 120 eligible students without exposing each student's pe"
   },
   {
-    "id": "example-bca-it-u3-s1-1562",
+    "id": "example-bca-it-u3-s1-1563",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21882,7 +21896,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 3 Easy: Proper Use of To, Cc, and Bcc in Bulk College Notices Question: A placement coordinator wants to send an interview invite to the HOD (Head of Department, main action), keep the Dean visibly informed, and copy 120 eligible students without exposing each student's personal email to the other 119"
   },
   {
-    "id": "example-bca-it-u3-s1-1563",
+    "id": "example-bca-it-u3-s1-1564",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21896,7 +21910,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 3 Medium: Tracing Mail Delivery When Receiver's Laptop Is Turned Off Question: An employee sends an email at 11:00 PM while the recipient's laptop is completely powered off. Does the email fail, or how do MUA, MTA, and MDA ensure delivery at 9:00 AM next morning? Step-by-Step Solution: 1. Store-and-Forward A"
   },
   {
-    "id": "example-bca-it-u3-s1-1564",
+    "id": "example-bca-it-u3-s1-1565",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -21994,7 +22008,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 3 MIME Types, Online Communities (Newsgroups, Mailing Lists, Chat Rooms), Secure Mail & SMTP 🎓 Graded Worked Examples (Unit III — Section 2) 🎓 Graded Worked Examples (Unit III — Section 2) Question: Identify which protocol ( SMTP , POP3 , IMAP , or MIME ) handles each task: (a) pushing outgoing email from Outlook to mail server, (b) keeping Read/Unread emails synced across laptop AND phone, and (c"
   },
   {
-    "id": "example-bca-it-u3-s2-1571",
+    "id": "example-bca-it-u3-s2-1572",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22008,7 +22022,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 3 Easy: Matching Ports & Roles for SMTP, POP3, IMAP & MIME Question: Identify which protocol ( SMTP , POP3 , IMAP , or MIME ) handles each task: (a) pushing outgoing email from Outlook to mail server, (b) keeping Read/Unread emails synced across laptop AND phone, and (c) encoding a .pdf attachment "
   },
   {
-    "id": "example-bca-it-u3-s2-1572",
+    "id": "example-bca-it-u3-s2-1573",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22022,7 +22036,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 3 Medium: Contrasting Newsgroups, Mailing Lists & Chat Rooms Question: A technical community wants to choose between a Newsgroup , a Mailing List , and a Chat Room for: (i) live 1-hour exam Q&A session, (ii) urgent announcements pushed into students' inboxes, and (iii) public searchable C programming"
   },
   {
-    "id": "example-bca-it-u3-s2-1573",
+    "id": "example-bca-it-u3-s2-1574",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22106,7 +22120,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 4 Privacy, Principles of Security, Threats & Computer Attacks 🎓 Graded Worked Examples (Unit IV — Section 1) 🎓 Graded Worked Examples (Unit IV — Section 1) Question: State which CIA Triad principle ( Confidentiality , Integrity , or Availability ) is violated in each incident: (a) Hackers flood a college result website with 5 million bot requests crashing it on exam"
   },
   {
-    "id": "example-bca-it-u4-s1-1579",
+    "id": "example-bca-it-u4-s1-1580",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22120,7 +22134,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 4 Easy: Mapping Scenarios to Confidentiality, Integrity, and Availability Question: State which CIA Triad principle ( Confidentiality , Integrity , or Availability ) is violated in each incident: (a) Hackers flood a college result website with 5 million bot requests crashing it on exam result day. (b) A student's"
   },
   {
-    "id": "example-bca-it-u4-s1-1580",
+    "id": "example-bca-it-u4-s1-1581",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22134,7 +22148,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 4 Medium: Differentiating Virus vs. Worm vs. Trojan Horse Question: Compare Computer Virus , Worm , and Trojan Horse on self-replication, host-file dependency, and user trigger requirement. Step-by-Step Solution: 1. Virus: Needs a host file ( .exe / .docm ) and human action (opening the infected f"
   },
   {
-    "id": "example-bca-it-u4-s1-1581",
+    "id": "example-bca-it-u4-s1-1582",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22232,7 +22246,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 4 Encryption (Private vs. Public Key), HTTPS, Digital Signatures, Firewalls & IDS 🎓 Graded Worked Examples (Unit IV — Section 2) 🎓 Graded Worked Examples (Unit IV — Section 2) Question: In Public Key Cryptography ( Alice → Bob ), which exact key ( Bob's Public , Bob's Private , Alice's Public , or Alice's Private ) is used for each step: (a) Alice encrypts a confidential message so ONL"
   },
   {
-    "id": "example-bca-it-u4-s2-1588",
+    "id": "example-bca-it-u4-s2-1589",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22246,7 +22260,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 4 Easy: Contrasting Encryption vs. Digital Signature Key Ownership Question: In Public Key Cryptography ( Alice → Bob ), which exact key ( Bob's Public , Bob's Private , Alice's Public , or Alice's Private ) is used for each step: (a) Alice encrypts a confidential message so ONLY Bob can read it, and (b) A"
   },
   {
-    "id": "example-bca-it-u4-s2-1589",
+    "id": "example-bca-it-u4-s2-1590",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22260,7 +22274,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 unit 4 Medium: How HTTPS Combines Asymmetric + Symmetric Encryption Question: Why does HTTPS NOT encrypt an entire 500 MB (Megabytes) movie download directly using slow RSA Public Key math, and how do TLS Certificates + AES solve it together? Step-by-Step Solution: 1. TLS Handshake (Asymmetric Step): Browse"
   },
   {
-    "id": "example-bca-it-u4-s2-1590",
+    "id": "example-bca-it-u4-s2-1591",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22442,7 +22456,7 @@
     "keywords": "English BCA-C105 unit 1 Basics of Grammar: The 8 Parts of Speech 🎓 Graded Worked Examples (Unit 1 — Section 1) 🎓 Graded Worked Examples (Unit 1 — Section 1) Question: Identify the exact part of speech of every word in the sentence: The diligent student quickly wrote an accurate answer on paper. Step-by-Step Solution: 1. The — Definite Article (functions as a determine"
   },
   {
-    "id": "example-bca-eng-u1-s1-1603",
+    "id": "example-bca-eng-u1-s1-1604",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22456,7 +22470,7 @@
     "keywords": "English BCA-C105 unit 1 Easy: Identifying Parts of Speech in a Simple Sentence Question: Identify the exact part of speech of every word in the sentence: The diligent student quickly wrote an accurate answer on paper. Step-by-Step Solution: 1. The — Definite Article (functions as a determiner / Adjective modifying stu"
   },
   {
-    "id": "example-bca-eng-u1-s1-1604",
+    "id": "example-bca-eng-u1-s1-1605",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22470,7 +22484,7 @@
     "keywords": "English BCA-C105 unit 1 Medium: Context Determines Part of Speech (Word Function Shifting) Question: Identify the part of speech of the word fast in each of the following four sentences and explain why: (a) He kept a fast during the festival. (b) The fast train reached Delhi in four hours. (c) Do not drive too fast on wet roads. "
   },
   {
-    "id": "example-bca-eng-u1-s1-1605",
+    "id": "example-bca-eng-u1-s1-1606",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22624,7 +22638,7 @@
     "keywords": "English BCA-C105 unit 1 Advanced Grammar: Syntax & Common Editing Errors 🎓 Graded Worked Examples (Unit 1 — Section 2) 🎓 Graded Worked Examples (Unit 1 — Section 2) Question: Correct the error in each sentence and name the grammatical rule violated: 1. Each of the five applicants have submitted their form. 2. She is more smarter than her colleague. 3. Let's discuss about the "
   },
   {
-    "id": "example-bca-eng-u1-s2-1616",
+    "id": "example-bca-eng-u1-s2-1617",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22638,7 +22652,7 @@
     "keywords": "English BCA-C105 unit 1 Easy: Spotting and Correcting Single-Sentence Grammatical Errors Question: Correct the error in each sentence and name the grammatical rule violated: 1. Each of the five applicants have submitted their form. 2. She is more smarter than her colleague. 3. Let's discuss about the new syllabus today. Step-by"
   },
   {
-    "id": "example-bca-eng-u1-s2-1617",
+    "id": "example-bca-eng-u1-s2-1618",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22652,7 +22666,7 @@
     "keywords": "English BCA-C105 unit 1 Medium: Line-by-Line Paragraph Editing Activity (BCA Exam Pattern) Question: The following passage has 5 errors (one per line). Identify each Incorrect word and supply the Correction : Step-by-Step Solution: Line Incorrect Word Correction Grammatical Explanation :--- :--- :--- :--- (a) their one's Pronoun "
   },
   {
-    "id": "example-bca-eng-u1-s2-1618",
+    "id": "example-bca-eng-u1-s2-1619",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22778,7 +22792,7 @@
     "keywords": "English BCA-C105 unit 2 Common Vocabulary: Legal Idioms, Phrases & One-Word Substitution 🎓 Graded Worked Examples (Unit 2 — Section 1) 🎓 Graded Worked Examples (Unit 2 — Section 1) Question: Provide one exact legal term or phrase matching each definition: 1. A work done by an advocate free of charge for public welfare. 2. Giving a false statement knowingly after taking an oath in court. 3. H"
   },
   {
-    "id": "example-bca-eng-u2-s1-1627",
+    "id": "example-bca-eng-u2-s1-1628",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22792,7 +22806,7 @@
     "keywords": "English BCA-C105 unit 2 Easy: Matching Legal Phrases and One-Word Substitutes Question: Provide one exact legal term or phrase matching each definition: 1. A work done by an advocate free of charge for public welfare. 2. Giving a false statement knowingly after taking an oath in court. 3. Having no legal force or val"
   },
   {
-    "id": "example-bca-eng-u2-s1-1628",
+    "id": "example-bca-eng-u2-s1-1629",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22806,7 +22820,7 @@
     "keywords": "English BCA-C105 unit 2 Medium: Applying Legal Idioms Accurately in Formal Sentences Question: Replace the italicized plain phrases with exact legal idioms/Latin maxims from your syllabus: 1. A contract formed through coercion is invalid from the very beginning . 2. The court stepped in on its own initiative after reading n"
   },
   {
-    "id": "example-bca-eng-u2-s1-1629",
+    "id": "example-bca-eng-u2-s1-1630",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22904,7 +22918,7 @@
     "keywords": "English BCA-C105 unit 2 Common Vocabulary: Words Often Confused, Homophones & Homonyms 🎓 Graded Worked Examples (Unit 2 — Section 2) 🎓 Graded Worked Examples (Unit 2 — Section 2) Question: Fill in each blank with the correct word from the bracket: 1. New cybersecurity laws will all startups. ( affect / effect ) 2. Our college approved the cultural budget. ( Principal / Principle ) 3. You s"
   },
   {
-    "id": "example-bca-eng-u2-s2-1636",
+    "id": "example-bca-eng-u2-s2-1637",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22918,7 +22932,7 @@
     "keywords": "English BCA-C105 unit 2 Easy: Selecting the Right Word Between Confused Pairs Question: Fill in each blank with the correct word from the bracket: 1. New cybersecurity laws will all startups. ( affect / effect ) 2. Our college approved the cultural budget. ( Principal / Principle ) 3. You should the advocate's sound "
   },
   {
-    "id": "example-bca-eng-u2-s2-1637",
+    "id": "example-bca-eng-u2-s2-1638",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -22932,7 +22946,7 @@
     "keywords": "English BCA-C105 unit 2 Medium: Differentiating Legal Homophones in Single Sentences Question: Construct one single grammatical sentence for each triple/pair using every word accurately: 1. Cite / Site / Sight 2. Council / Counsel 3. Waive / Wave Step-by-Step Solution: 1. Cite / Site / Sight : The inspector visited the cons"
   },
   {
-    "id": "example-bca-eng-u2-s2-1638",
+    "id": "example-bca-eng-u2-s2-1639",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23030,7 +23044,7 @@
     "keywords": "English BCA-C105 unit 3 Composition Skills: Paragraph Writing 🎓 Graded Worked Examples (Unit 3 — Section 1) 🎓 Graded Worked Examples (Unit 3 — Section 1) Question: Write a well-structured Expository Paragraph (approx. 100 words) on Importance of Time Management for College Students . Step-by-Step Solution: 1. Topic Sentence: State the controlling claim ( Time manag"
   },
   {
-    "id": "example-bca-eng-u3-s1-1645",
+    "id": "example-bca-eng-u3-s1-1646",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23044,7 +23058,7 @@
     "keywords": "English BCA-C105 unit 3 Easy: Expository Paragraph on 'Importance of Time Management for Students' Question: Write a well-structured Expository Paragraph (approx. 100 words) on Importance of Time Management for College Students . Step-by-Step Solution: 1. Topic Sentence: State the controlling claim ( Time management is the key to balanci"
   },
   {
-    "id": "example-bca-eng-u3-s1-1646",
+    "id": "example-bca-eng-u3-s1-1647",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23058,7 +23072,7 @@
     "keywords": "English BCA-C105 unit 3 Medium: Argumentative Paragraph on 'Artificial Intelligence: Assistant or Threat?' Question: Draft a coherent Argumentative Paragraph (approx. 120 words) taking a balanced stand on Artificial Intelligence: Assistant or Threat to Entry-Level Jobs? Step-by-Step Solution: 1. Stance: AI is a transformative productivity assist"
   },
   {
-    "id": "example-bca-eng-u3-s1-1647",
+    "id": "example-bca-eng-u3-s1-1648",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23156,7 +23170,7 @@
     "keywords": "English BCA-C105 unit 3 Composition Skills: Official Letter, Application & E-Mail Writing 🎓 Graded Worked Examples (Unit 3 — Section 2) 🎓 Graded Worked Examples (Unit 3 — Section 2) Question: Write a formal Application to the Head of Department (BCA) requesting 3 days' medical leave and permission to submit lab records late. Step-by-Step Solution: text Hostel Block B, Room 214 Sunrise Institu"
   },
   {
-    "id": "example-bca-eng-u3-s2-1654",
+    "id": "example-bca-eng-u3-s2-1655",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23170,7 +23184,7 @@
     "keywords": "English BCA-C105 unit 3 Easy: Formal College Application for Medical Leave / Attendance Adjustment Question: Write a formal Application to the Head of Department (BCA) requesting 3 days' medical leave and permission to submit lab records late. Step-by-Step Solution:"
   },
   {
-    "id": "example-bca-eng-u3-s2-1655",
+    "id": "example-bca-eng-u3-s2-1656",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23184,7 +23198,7 @@
     "keywords": "English BCA-C105 unit 3 Medium: Official Letter to Municipal Authority / Campus Admin Reporting Civic Issue Question: Write an Official Complaint Letter to the Estate Officer of your university highlighting frequent hostel Wi-Fi (Wireless Fidelity, wireless local networking) outages and poor corridor lighting before semester exams. Step-by-Step S"
   },
   {
-    "id": "example-bca-eng-u3-s2-1656",
+    "id": "example-bca-eng-u3-s2-1657",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23268,7 +23282,7 @@
     "keywords": "English BCA-C105 unit 4 Reading Skills: Reading Comprehension 🎓 Graded Worked Examples (Unit 4 — Section 1) 🎓 Graded Worked Examples (Unit 4 — Section 1) Passage: Digital literacy goes far beyond merely owning a smartphone or watching online videos. In rural classrooms, low-cost tablets loaded with offline bilingual modules help first-generation learners grasp math"
   },
   {
-    "id": "example-bca-eng-u4-s1-1662",
+    "id": "example-bca-eng-u4-s1-1663",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23282,7 +23296,7 @@
     "keywords": "English BCA-C105 unit 4 Easy: Short Factual Passage — Digital Literacy in Rural Classrooms Passage: Digital literacy goes far beyond merely owning a smartphone or watching online videos. In rural classrooms, low-cost tablets loaded with offline bilingual modules help first-generation learners grasp mathematics and English at thei"
   },
   {
-    "id": "example-bca-eng-u4-s1-1663",
+    "id": "example-bca-eng-u4-s1-1664",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23296,7 +23310,7 @@
     "keywords": "English BCA-C105 unit 4 Medium: Inference & Title Selection — Legal Awareness for Citizens Passage: Ignorance of the law excuses no one, yet statutory prose often reads like an impenetrable maze to ordinary citizens. When rental agreements, privacy terms, or consumer warranties hide behind dense jargon, people surrender fundament"
   },
   {
-    "id": "example-bca-eng-u4-s1-1664",
+    "id": "example-bca-eng-u4-s1-1665",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23380,7 +23394,7 @@
     "keywords": "English BCA-C105 unit 4 Reading Skills: Précis Writing 🎓 Graded Worked Examples (Unit 4 — Section 2) 🎓 Graded Worked Examples (Unit 4 — Section 2) Original Passage (96 words): Reading good books is one of the finest habits a young student can build. Today, endless notifications on social media steal our focus and train our minds to crave ten-second clips. In"
   },
   {
-    "id": "example-bca-eng-u4-s2-1670",
+    "id": "example-bca-eng-u4-s2-1671",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23394,7 +23408,7 @@
     "keywords": "English BCA-C105 unit 4 Easy: 96-Word Passage Compressed to a 32-Word Précis Original Passage (96 words): Reading good books is one of the finest habits a young student can build. Today, endless notifications on social media steal our focus and train our minds to crave ten-second clips. In contrast, reading a comple"
   },
   {
-    "id": "example-bca-eng-u4-s2-1671",
+    "id": "example-bca-eng-u4-s2-1672",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23408,7 +23422,7 @@
     "keywords": "English BCA-C105 unit 4 Medium: Eliminating Examples & Indirect Speech Conversion (120 Words → 40 Words) Original Passage (120 words): Clean drinking water is a basic human necessity, yet rapid urbanization and industrial waste are polluting rivers faster than nature can recover. In many growing towns, untreated factory dyes, plastic bags, and"
   },
   {
-    "id": "example-bca-eng-u4-s2-1672",
+    "id": "example-bca-eng-u4-s2-1673",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23506,7 +23520,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 1 Value Education & Self-Exploration (Natural Acceptance & Experiential Validation) 🎓 Graded Worked Examples (Unit 1 — Section 1) 🎓 Graded Worked Examples (Unit 1 — Section 1) Question: A student argues, \"I am doing BCA only to learn C, Python, and Web Development; why should I study Universal Human Values?\" Answer step-by-step using the Value vs. Skill framework. Step-by-Step Solution:"
   },
   {
-    "id": "example-bca-uhv-u1-s1-1679",
+    "id": "example-bca-uhv-u1-s1-1680",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23520,7 +23534,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 1 Easy: Why Both Values and Technical Skills Are Needed Together Question: A student argues, \"I am doing BCA only to learn C, Python, and Web Development; why should I study Universal Human Values?\" Answer step-by-step using the Value vs. Skill framework. Step-by-Step Solution: 1. Define Skill ( How to d"
   },
   {
-    "id": "example-bca-uhv-u1-s1-1680",
+    "id": "example-bca-uhv-u1-s1-1681",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23534,7 +23548,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 1 Medium: Verifying a Proposal Through Natural Acceptance & Experiential Validation Question: Apply the 2-step Self-Exploration Process to test the proposal: \"I always want to live in a relationship of trust rather than suspicion with my hostel roommates.\" Step-by-Step Solution: 1. Treat as a Proposal (Not Dogma): Pause wi"
   },
   {
-    "id": "example-bca-uhv-u1-s1-1681",
+    "id": "example-bca-uhv-u1-s1-1682",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23646,7 +23660,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 1 Basic Human Aspirations, Priority Triad & 4-Level Harmony 🎓 Graded Worked Examples (Unit 1 — Section 2) 🎓 Graded Worked Examples (Unit 1 — Section 2) Question: Define Continuous Happiness and Prosperity , and explain with one everyday example why temporary sensory excitement is not continuous happiness. Step-by-Step Solution: 1. Continuous Happiness: A sustaine"
   },
   {
-    "id": "example-bca-uhv-u1-s2-1689",
+    "id": "example-bca-uhv-u1-s2-1690",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23660,7 +23674,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 1 Easy: Distinguishing 'Happiness vs. Excitement' and 'Prosperity vs. Wealth' Question: Define Continuous Happiness and Prosperity , and explain with one everyday example why temporary sensory excitement is not continuous happiness. Step-by-Step Solution: 1. Continuous Happiness: A sustained inner state of harmony an"
   },
   {
-    "id": "example-bca-uhv-u1-s2-1690",
+    "id": "example-bca-uhv-u1-s2-1691",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23674,7 +23688,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 1 Medium: Evaluating Why 'Right Understanding → Relationship → Physical Facility' Order Matters Question: Suppose two siblings fight bitterly in court over ancestral property ( physical facility ) despite both owning comfortable homes. Diagnose this failure using the Priority Triad ( 1 → 2 → 3 ) . Step-by-Step Solution: 1. Root Failur"
   },
   {
-    "id": "example-bca-uhv-u1-s2-1691",
+    "id": "example-bca-uhv-u1-s2-1692",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23786,7 +23800,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 2 Human Being as Co-Existence of Self ('I') and Body 🎓 Graded Worked Examples (Unit 2 — Section 1) 🎓 Graded Worked Examples (Unit 2 — Section 1) Question: Prove in 4 concise points why the needs of Self ( I ) cannot be fulfilled by Physical Facilities meant for the Body . Step-by-Step Solution: 1. Nature Difference: Body needs material things (food, cotton"
   },
   {
-    "id": "example-bca-uhv-u2-s1-1699",
+    "id": "example-bca-uhv-u2-s1-1700",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23800,7 +23814,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 2 Easy: Proving Self ('I') and Body Have Different Needs Question: Prove in 4 concise points why the needs of Self ( I ) cannot be fulfilled by Physical Facilities meant for the Body . Step-by-Step Solution: 1. Nature Difference: Body needs material things (food, cotton clothes); Self needs quali"
   },
   {
-    "id": "example-bca-uhv-u2-s1-1700",
+    "id": "example-bca-uhv-u2-s1-1701",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23814,7 +23828,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 2 Medium: Analyzing 'Body as Instrument' and 'Seer, Doer, Enjoyer' Roles of 'I' Question: During a 3-hour coding exam, identify specifically which actions belong to I (as Seer, Doer, Enjoyer) and which belong to the Body (as Instrument). Step-by-Step Solution: 1. I as Seer ( Drishta ): Reads the question paper through "
   },
   {
-    "id": "example-bca-uhv-u2-s1-1701",
+    "id": "example-bca-uhv-u2-s1-1702",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23926,7 +23940,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 2 Harmony of 'I' with Body: Sanyam, Health & Prosperity 🎓 Graded Worked Examples (Unit 2 — Section 2) 🎓 Graded Worked Examples (Unit 2 — Section 2) Question: Define Sanyam and Swasthya , and list the 3 programs for maintaining bodily harmony. Step-by-Step Solution: 1. Sanyam (Self-Regulation): Responsibility felt in the Self ( I ) to nurture, protect, and rig"
   },
   {
-    "id": "example-bca-uhv-u2-s2-1709",
+    "id": "example-bca-uhv-u2-s2-1710",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23940,7 +23954,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 2 Easy: Defining Sanyam, Swasthya, and the Three Health Programs Question: Define Sanyam and Swasthya , and list the 3 programs for maintaining bodily harmony. Step-by-Step Solution: 1. Sanyam (Self-Regulation): Responsibility felt in the Self ( I ) to nurture, protect, and rightly use the Body. 2. Swast"
   },
   {
-    "id": "example-bca-uhv-u2-s2-1710",
+    "id": "example-bca-uhv-u2-s2-1711",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -23954,7 +23968,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 2 Medium: Differentiating Prosperity from Accumulation Using Monthly Scenarios Question: Compare Person A (earns ₹45,000/month, consciously budgets ₹28,000 for family health/education, feels abundant and helps neighbors) vs. Person B (earns ₹3,00,000/month, chases luxury EMIs (Equated Monthly Installments) of ₹3,20,00"
   },
   {
-    "id": "example-bca-uhv-u2-s2-1711",
+    "id": "example-bca-uhv-u2-s2-1712",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24038,7 +24052,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 3 Harmony in Family: Justice, 9 Values, Trust & Respect 🎓 Graded Worked Examples (Unit 3 — Section 1) 🎓 Graded Worked Examples (Unit 3 — Section 1) Question: Define Justice ( Nyaya ) in UHV (Universal Human Values), name the two Foundational Values , and identify the Complete Value among the 9 universal relationship values. Step-by-Step Solution: 1. Justice ("
   },
   {
-    "id": "example-bca-uhv-u3-s1-1717",
+    "id": "example-bca-uhv-u3-s1-1718",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24052,7 +24066,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 3 Easy: Defining Justice and Listing Foundational vs. Complete Relationship Values Question: Define Justice ( Nyaya ) in UHV (Universal Human Values), name the two Foundational Values , and identify the Complete Value among the 9 universal relationship values. Step-by-Step Solution: 1. Justice ( Nyaya ): Recognizing human"
   },
   {
-    "id": "example-bca-uhv-u3-s1-1718",
+    "id": "example-bca-uhv-u3-s1-1719",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24066,7 +24080,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 3 Medium: Applying 'Intention vs. Competence' to Resolve a Hostel Conflict Question: Your hostel roommate forgets to wake you up for an 8:00 AM C-programming practical exam after promising the night before, causing you to arrive 10 minutes late. Apply Trust ( Intention vs. Competence ) to compare an angry reaction"
   },
   {
-    "id": "example-bca-uhv-u3-s1-1719",
+    "id": "example-bca-uhv-u3-s1-1720",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24164,7 +24178,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 3 Harmony in Society: Comprehensive Human Goals & World Order 🎓 Graded Worked Examples (Unit 3 — Section 2) 🎓 Graded Worked Examples (Unit 3 — Section 2) Question: Name the 4 Comprehensive Human Goals ( Samagra Manav Lakshya ) and state which social unit achieves each. Step-by-Step Solution: 1. Resolution ( Samadhan ): Achieved in every individual through Right Und"
   },
   {
-    "id": "example-bca-uhv-u3-s2-1726",
+    "id": "example-bca-uhv-u3-s2-1727",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24178,7 +24192,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 3 Easy: Listing the 4 Comprehensive Human Goals in Exact Sequence Question: Name the 4 Comprehensive Human Goals ( Samagra Manav Lakshya ) and state which social unit achieves each. Step-by-Step Solution: 1. Resolution ( Samadhan ): Achieved in every individual through Right Understanding. 2. Prosperity ("
   },
   {
-    "id": "example-bca-uhv-u3-s2-1727",
+    "id": "example-bca-uhv-u3-s2-1728",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24192,7 +24206,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 3 Medium: Contrast Between 'Mutual Fulfilment Exchange' vs. 'Current Market Exploitation' Question: Compare Dimension 5 ( Exchange – Storage ) in a harmonious society with today's hoarding/speculative market, and identify which human goals suffer when profit replaces service. Step-by-Step Solution: 1. UHV Exchange ( Vinimay ): S"
   },
   {
-    "id": "example-bca-uhv-u3-s2-1728",
+    "id": "example-bca-uhv-u3-s2-1729",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24290,7 +24304,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 4 Harmony in Nature (4 Orders) & Existence as Co-Existence 🎓 Graded Worked Examples (Unit 4 — Section 1) 🎓 Graded Worked Examples (Unit 4 — Section 1) Question: List the 4 Orders of Nature along with their method of Conformation ( Anushangita — how traits pass forward) . Step-by-Step Solution: 1. Material Order ( Padartha ): Constitution-based (iron acts like ir"
   },
   {
-    "id": "example-bca-uhv-u4-s1-1735",
+    "id": "example-bca-uhv-u4-s1-1736",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24304,7 +24318,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 4 Easy: Comparing the 4 Orders of Nature by Conformation & Innateness Question: List the 4 Orders of Nature along with their method of Conformation ( Anushangita — how traits pass forward) . Step-by-Step Solution: 1. Material Order ( Padartha ): Constitution-based (iron acts like iron wherever formed by atomi"
   },
   {
-    "id": "example-bca-uhv-u4-s1-1736",
+    "id": "example-bca-uhv-u4-s1-1737",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24318,7 +24332,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 4 Medium: Explaining Recyclability and Self-Regulation Using the Forest Ecosystem Question: Using a natural forest , demonstrate both Recyclability and Self-Regulation , and explain why human urban waste breaks this natural harmony. Step-by-Step Solution: 1. Recyclability in Forest: Dead leaves fall → microbes decompose "
   },
   {
-    "id": "example-bca-uhv-u4-s1-1737",
+    "id": "example-bca-uhv-u4-s1-1738",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24430,7 +24444,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 4 Professional Ethics, Holistic Tech & Ecological Responsibility 🎓 Graded Worked Examples (Unit 4 — Section 2) 🎓 Graded Worked Examples (Unit 4 — Section 2) Question: State the three specific abilities ( a, b, c ) defined in Unit-4 for Competence in Professional Ethics . Step-by-Step Solution: 1. (a) Ability to utilize professional skill and competence to augment Univ"
   },
   {
-    "id": "example-bca-uhv-u4-s2-1745",
+    "id": "example-bca-uhv-u4-s2-1746",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24444,7 +24458,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 4 Easy: Listing the 3 Abilities Constituting Competence in Professional Ethics Question: State the three specific abilities ( a, b, c ) defined in Unit-4 for Competence in Professional Ethics . Step-by-Step Solution: 1. (a) Ability to utilize professional skill and competence to augment Universal Human Order . 2. (b) "
   },
   {
-    "id": "example-bca-uhv-u4-s2-1746",
+    "id": "example-bca-uhv-u4-s2-1747",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -24458,7 +24472,7 @@
     "keywords": "Universal Human Values BCA-C106 unit 4 Medium: Auditing a Smartphone Design Using 'People-Friendly & Eco-Friendly' Criteria Question: Compare Design X ( glued non-removable battery, proprietary screws, yearly OS (Operating System) slowdown forcing replacement ) with Design Y ( modular replaceable battery, standard screws, 6-year OS security updates ) using Unit-"
   },
   {
-    "id": "example-bca-uhv-u4-s2-1747",
+    "id": "example-bca-uhv-u4-s2-1748",
     "type": "sections",
     "targetTab": "notes-reader",
     "program": "BCA",
@@ -50232,7 +50246,7 @@
     "keywords": "Universal Human Values BCA-C106 assignment unit 4 Practice Conduct Dilemma: Your IT firm asks you to falsify software security test logs so a banking app launches before festival season. Outline your step-by-step UHV ethical resolution . 1. Natural Acceptance Check: Endangering citizens' savings contradicts Trust , Justice , and human safety. 2. 4-Level Impact: Harms Self ( guilt/disharmony ), Users/Society ( finan"
   },
   {
-    "id": "rev-rev-beee-u1-3588",
+    "id": "rev-rev-beee-u1-3589",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50245,7 +50259,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision Kirchhoff's Current Law (KCL) The algebraic sum of currents entering any electrical node is zero ( I { {entering}} = I { {leaving}} ). Grounded in the Conservation of Electric Charge."
   },
   {
-    "id": "rev-rev-beee-u1-3589",
+    "id": "rev-rev-beee-u1-3590",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50258,7 +50272,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision Kirchhoff's Voltage Law (KVL) The algebraic sum of voltages in any closed loop is zero ( V { {drops}} = V { {rises}} ). Grounded in the Conservation of Energy."
   },
   {
-    "id": "rev-rev-beee-u1-3590",
+    "id": "rev-rev-beee-u1-3591",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50271,7 +50285,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision Thevenin's Theorem Any linear two-terminal active bilateral resistive network can be replaced by an equivalent circuit consisting of a single voltage source V {th} in series with a resistance R {th} ."
   },
   {
-    "id": "rev-rev-beee-u1-3591",
+    "id": "rev-rev-beee-u1-3592",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50284,7 +50298,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision Maximum Power Transfer Theorem A resistive load connected to a DC network receives maximum power when load resistance R L equals Thevenin internal resistance R {th} ( R L = R {th} ). Maximum efficiency is exactly 50\\% ."
   },
   {
-    "id": "rev-rev-beee-u1-3592",
+    "id": "rev-rev-beee-u1-3593",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50297,7 +50311,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision AC R-L-C Series Resonance Occurs when inductive reactance equals capacitive reactance ( X L = X C ), making total impedance purely resistive ( Z = R ) and at its minimum, causing current to reach maximum amplitude."
   },
   {
-    "id": "rev-rev-beee-u2-3593",
+    "id": "rev-rev-beee-u2-3594",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50310,7 +50324,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision Transformer Working Principle A static electrical machine that transfers electrical energy between two or more circuits through electromagnetic induction (Faraday's Law) without changing frequency."
   },
   {
-    "id": "rev-rev-beee-u2-3594",
+    "id": "rev-rev-beee-u2-3595",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50323,7 +50337,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision Transformer Losses Divided into Core Losses (constant at all loads) and Copper Losses (proportional to load current squared)."
   },
   {
-    "id": "rev-rev-beee-u3-3595",
+    "id": "rev-rev-beee-u3-3596",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50336,7 +50350,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision P-N Junction Barrier Potential Formed when p-type and n-type semiconductors meet. Diffusion of electrons and holes creates an uncompensated immobile ion space-charge region (depletion layer) that opposes further carrier diffusion."
   },
   {
-    "id": "rev-rev-beee-u3-3596",
+    "id": "rev-rev-beee-u3-3597",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50349,7 +50363,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision BJT Configurations & Current Gain Transistor has three regions: Emitter (heavily doped), Base (thin, lightly doped), and Collector (moderately doped, largest area)."
   },
   {
-    "id": "rev-rev-beee-u4-3597",
+    "id": "rev-rev-beee-u4-3598",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50362,7 +50376,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 revision De Morgan's Theorems First Law: The complement of a product is equal to the sum of complements ( (A · B)' = A' + B' ). Second Law: The complement of a sum is equal to the product of complements ( (A + B)' = A' · B' )."
   },
   {
-    "id": "rev-rev-m1-u1-3598",
+    "id": "rev-rev-m1-u1-3599",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50375,7 +50389,7 @@
     "keywords": "Mathematics I BMAT-001 revision Rank of Matrix & Consistency of AX = B The rank (A) is the number of non-zero rows in its row echelon form. For a linear system with augmented matrix [A B] :"
   },
   {
-    "id": "rev-rev-m1-u1-3599",
+    "id": "rev-rev-m1-u1-3600",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50388,7 +50402,7 @@
     "keywords": "Mathematics I BMAT-001 revision Cayley-Hamilton Theorem Every square matrix satisfies its own characteristic equation: if A - I = (-1)^n ( ^n + c {n-1} ^{n-1} + + c 0) = 0 , then A^n + c {n-1}A^{n-1} + + c 0 I = 0 ."
   },
   {
-    "id": "rev-rev-m1-u2-3600",
+    "id": "rev-rev-m1-u2-3601",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50401,7 +50415,7 @@
     "keywords": "Mathematics I BMAT-001 revision Lagrange's Mean Value Theorem (LMVT) If f(x) is continuous in [a, b] and differentiable in (a, b) , there exists at least one point c (a, b) such that f'(c) = {f(b) - f(a)}{b - a}"
   },
   {
-    "id": "rev-rev-m1-u3-3601",
+    "id": "rev-rev-m1-u3-3602",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50414,7 +50428,7 @@
     "keywords": "Mathematics I BMAT-001 revision Euler's Theorem for Homogeneous Functions If u = f(x, y) is a homogeneous function of degree n , then x { u}{ x} + y { u}{ y} = n u"
   },
   {
-    "id": "rev-rev-m1-u3-3602",
+    "id": "rev-rev-m1-u3-3603",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50427,7 +50441,7 @@
     "keywords": "Mathematics I BMAT-001 revision Conditions for Extrema of f(x, y) Stationary points: { f}{ x} = 0 and { f}{ y} = 0 . Let r = { ^2 f}{ x^2} , s = { ^2 f}{ x y} , t = { ^2 f}{ y^2} at stationary point:"
   },
   {
-    "id": "rev-rev-m1-u4-3603",
+    "id": "rev-rev-m1-u4-3604",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50440,7 +50454,7 @@
     "keywords": "Mathematics I BMAT-001 revision Beta and Gamma Functions Gamma integral: (n) = 0^ e^{-t} t^{n-1} \\, dt ( n 0 ). Beta integral: B(m, n) = 0^1 x^{m-1}(1 - x)^{n-1} \\, dx ( m, n 0 )."
   },
   {
-    "id": "rev-rev-m1-u4-3604",
+    "id": "rev-rev-m1-u4-3605",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50453,7 +50467,7 @@
     "keywords": "Mathematics I BMAT-001 revision Fourier Series on [-π, π] f(x) = {a 0}{2} + {n=1}^{ } [a n (nx) + b n (nx) ] where a 0 = {1}{ } {- }^{ } f(x)\\,dx , a n = {1}{ } {- }^{ } f(x) (nx)\\,dx , b n = {1}{ } {- }^{ } f(x) (nx)\\,dx ."
   },
   {
-    "id": "rev-rev-c1-u1-3605",
+    "id": "rev-rev-c1-u1-3606",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50466,7 +50480,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 revision 4-Stage Compilation Pipeline The process of converting source code (.c) into executable machine code (.exe/.out):"
   },
   {
-    "id": "rev-rev-c1-u1-3606",
+    "id": "rev-rev-c1-u1-3607",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50479,7 +50493,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 revision C Process Memory Segmentation Operating system divides RAM allocated to a C program into 5 distinct segments:"
   },
   {
-    "id": "rev-rev-c1-u2-3607",
+    "id": "rev-rev-c1-u2-3608",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50492,7 +50506,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 revision Storage Classes in C Defines the scope (visibility), lifetime (longevity), storage location, and default initial value of variables."
   },
   {
-    "id": "rev-rev-c1-u2-3608",
+    "id": "rev-rev-c1-u2-3609",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50505,7 +50519,59 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 revision Dynamic Memory: malloc() vs calloc() Allocates blocks of memory from the Heap segment at runtime."
   },
   {
-    "id": "rev-rev-aiml-u1-3609",
+    "id": "rev-rev-c1-u3-3610",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-c1",
+    "unitNum": 3,
+    "title": "2D Array Row-Major Addressing",
+    "subtitle": "BCSE-008 Exam Revision • Unit 3: Arrays, Strings & Functions",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Computational & Problem Solving in C BCSE-008 revision 2D Array Row-Major Addressing C stores 2D arrays contiguously row by row in memory."
+  },
+  {
+    "id": "rev-rev-c1-u3-3611",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-c1",
+    "unitNum": 3,
+    "title": "Call by Value vs Call by Reference",
+    "subtitle": "BCSE-008 Exam Revision • Unit 3: Arrays, Strings & Functions",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Computational & Problem Solving in C BCSE-008 revision Call by Value vs Call by Reference Controls whether a function modifies the caller's original variable."
+  },
+  {
+    "id": "rev-rev-c1-u4-3612",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-c1",
+    "unitNum": 4,
+    "title": "Structure vs Union",
+    "subtitle": "BCSE-008 Exam Revision • Unit 4: Pointers, Structures & File Handling",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Computational & Problem Solving in C BCSE-008 revision Structure vs Union User-defined composite types for grouping heterogeneous data."
+  },
+  {
+    "id": "rev-rev-c1-u4-3613",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-c1",
+    "unitNum": 4,
+    "title": "File Handling Modes in C",
+    "subtitle": "BCSE-008 Exam Revision • Unit 4: Pointers, Structures & File Handling",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Computational & Problem Solving in C BCSE-008 revision File Handling Modes in C Standard FILE fp = fopen(name, mode) operations."
+  },
+  {
+    "id": "rev-rev-aiml-u1-3614",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50518,7 +50584,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Evolution & Definition of AI Artificial Intelligence is the branch of computer science dedicated to creating computational systems capable of performing cognitive tasks typically requiring human intelligence—including learning, r"
   },
   {
-    "id": "rev-rev-aiml-u1-3610",
+    "id": "rev-rev-aiml-u1-3615",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50531,7 +50597,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Classification & Types of Artificial Intelligence AI systems are categorized along two primary dimensions: by capability/scope and by functional mechanisms."
   },
   {
-    "id": "rev-rev-aiml-u1-3611",
+    "id": "rev-rev-aiml-u1-3616",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50544,7 +50610,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Difference Between AI, Machine Learning, and Deep Learning A hierarchical, concentric relationship where AI is the overarching discipline, ML is its statistical subset, and DL is specialized deep neural representation learning."
   },
   {
-    "id": "rev-rev-aiml-u1-3612",
+    "id": "rev-rev-aiml-u1-3617",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50557,7 +50623,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Key Domains & Industry Applications Core foundational domains of AI and their high-impact real-world deployment across global sectors."
   },
   {
-    "id": "rev-rev-aiml-u2-3613",
+    "id": "rev-rev-aiml-u2-3618",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50570,7 +50636,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Searching for Solutions & Uninformed Search (BFS vs DFS) State space search formalizes a problem as: Initial State, Actions/Operators, Transition Model, Goal State Test, and Path Cost. Uninformed (blind) search explores without domain heuristic guidance."
   },
   {
-    "id": "rev-rev-aiml-u2-3614",
+    "id": "rev-rev-aiml-u2-3619",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50583,7 +50649,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Heuristic Search & The A Algorithm Informed search uses heuristic evaluation function h(n) estimating the cost from current state n to the goal state."
   },
   {
-    "id": "rev-rev-aiml-u2-3615",
+    "id": "rev-rev-aiml-u2-3620",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50596,7 +50662,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Knowledge Representation: Four Core Schemes Formal mechanisms to store and reason over knowledge in symbolic AI:"
   },
   {
-    "id": "rev-rev-aiml-u3-3616",
+    "id": "rev-rev-aiml-u3-3621",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50609,7 +50675,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Introduction & Architecture of Expert Systems An Expert System (ES) is an interactive, domain-specific AI program that emulates the decision-making and problem-solving capability of a human domain expert using heuristic knowledge and formal infer"
   },
   {
-    "id": "rev-rev-aiml-u3-3617",
+    "id": "rev-rev-aiml-u3-3622",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50622,7 +50688,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision The Human Element in Expert Systems The four key human stakeholders involved in the conception, development, and operational lifecycle of an expert system:"
   },
   {
-    "id": "rev-rev-aiml-u3-3618",
+    "id": "rev-rev-aiml-u3-3623",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50635,7 +50701,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Problem Areas Addressed & Types of Expert Systems Major application categories and structural paradigms of expert systems:"
   },
   {
-    "id": "rev-rev-aiml-u3-3619",
+    "id": "rev-rev-aiml-u3-3624",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50648,7 +50714,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Knowledge Engineering & Knowledge Acquisition The process of extracting, structuring, and formalizing knowledge from human experts and empirical sources into a machine-executable knowledge base."
   },
   {
-    "id": "rev-rev-aiml-u4-3620",
+    "id": "rev-rev-aiml-u4-3625",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50661,7 +50727,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Overview & Three Paradigms of Machine Learning Machine Learning (Arthur Samuel, 1959) is the field of study that gives computers the ability to learn without being explicitly programmed, optimizing a performance metric P using experience E over ta"
   },
   {
-    "id": "rev-rev-aiml-u4-3621",
+    "id": "rev-rev-aiml-u4-3626",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50674,7 +50740,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Machine Learning Workflow & Model Development Lifecycle The standardized 7-stage engineering pipeline for developing and deploying production ML systems:"
   },
   {
-    "id": "rev-rev-aiml-u4-3622",
+    "id": "rev-rev-aiml-u4-3627",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50687,7 +50753,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Supervised Learning: Classification vs Regression The two foundational branches of supervised machine learning:"
   },
   {
-    "id": "rev-rev-aiml-u4-3623",
+    "id": "rev-rev-aiml-u4-3628",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50700,7 +50766,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 revision Unsupervised Learning: Clustering & Association Mining Key algorithms for discovering structure in unlabeled data:"
   },
   {
-    "id": "rev-rev-webtech-u1-3624",
+    "id": "rev-rev-webtech-u1-3629",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50713,7 +50779,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 revision DNS Resolution Lifecycle The mechanism that translates human-readable domain names (e.g. mmumullana.org) into machine-routable IP addresses (e.g. 104.21.56.89)."
   },
   {
-    "id": "rev-rev-webtech-u1-3625",
+    "id": "rev-rev-webtech-u1-3630",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50726,7 +50792,85 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 revision HTTP Status Code Families 3-digit integer responses returned by web servers indicating transaction outcomes:"
   },
   {
-    "id": "rev-rev-physics-u1-3626",
+    "id": "rev-rev-webtech-u2-3631",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-webtech",
+    "unitNum": 2,
+    "title": "HTML5 Semantic Elements",
+    "subtitle": "BCSE-012 Exam Revision • Unit 2: HTML5 Semantic Markup, Tables & Forms",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 revision HTML5 Semantic Elements Meaningful structural tags that replace generic soup for SEO and accessibility."
+  },
+  {
+    "id": "rev-rev-webtech-u2-3632",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-webtech",
+    "unitNum": 2,
+    "title": "HTML Forms & Input Validation",
+    "subtitle": "BCSE-012 Exam Revision • Unit 2: HTML5 Semantic Markup, Tables & Forms",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 revision HTML Forms & Input Validation Collects user input via ."
+  },
+  {
+    "id": "rev-rev-webtech-u3-3633",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-webtech",
+    "unitNum": 3,
+    "title": "CSS Specificity Hierarchy",
+    "subtitle": "BCSE-012 Exam Revision • Unit 3: CSS3 Styling, Box Model & Responsive Layout",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 revision CSS Specificity Hierarchy Determines which rule wins when multiple selectors target the same element."
+  },
+  {
+    "id": "rev-rev-webtech-u3-3634",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-webtech",
+    "unitNum": 3,
+    "title": "Flexbox vs CSS Grid",
+    "subtitle": "BCSE-012 Exam Revision • Unit 3: CSS3 Styling, Box Model & Responsive Layout",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 revision Flexbox vs CSS Grid Modern layout modules replacing float/table hacks."
+  },
+  {
+    "id": "rev-rev-webtech-u4-3635",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-webtech",
+    "unitNum": 4,
+    "title": "var vs let vs const",
+    "subtitle": "BCSE-012 Exam Revision • Unit 4: JavaScript Fundamentals, DOM & Events",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 revision var vs let vs const JavaScript variable declaration keywords with different scope and reassignment rules."
+  },
+  {
+    "id": "rev-rev-webtech-u4-3636",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-webtech",
+    "unitNum": 4,
+    "title": "DOM Manipulation & Event Handling",
+    "subtitle": "BCSE-012 Exam Revision • Unit 4: JavaScript Fundamentals, DOM & Events",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Fundamentals of Web Technologies BCSE-012 revision DOM Manipulation & Event Handling The Document Object Model represents HTML as a live tree editable via JavaScript."
+  },
+  {
+    "id": "rev-rev-physics-u1-3637",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50739,7 +50883,7 @@
     "keywords": "Applied Physics PHYS102 revision Newton's Rings by Reflected Light Circular interference fringes formed when a plano-convex lens of large radius of curvature R rests on a flat glass plate, enclosing a wedge-shaped air film of thickness t ."
   },
   {
-    "id": "rev-rev-physics-u2-3627",
+    "id": "rev-rev-physics-u2-3638",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50752,7 +50896,59 @@
     "keywords": "Applied Physics PHYS102 revision Displacement Current (Maxwell's Contribution) Maxwell modified Ampere's Circuital Law by introducing displacement current density J d = { D}{ t} = 0 { E}{ t} to satisfy the equation of continuity in time-varying fields."
   },
   {
-    "id": "rev-rev-python-u1-3628",
+    "id": "rev-rev-physics-u3-3639",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-p1",
+    "unitNum": 3,
+    "title": "Single-Slit Fraunhofer Diffraction",
+    "subtitle": "PHYS102 Exam Revision • Unit 3: Wave Optics, Lasers & Optical Fibers",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Applied Physics PHYS102 revision Single-Slit Fraunhofer Diffraction Bending of light through a narrow slit of width a producing a bright central maximum and decaying side lobes."
+  },
+  {
+    "id": "rev-rev-physics-u3-3640",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-p1",
+    "unitNum": 3,
+    "title": "Laser & Optical Fiber Essentials",
+    "subtitle": "PHYS102 Exam Revision • Unit 3: Wave Optics, Lasers & Optical Fibers",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Applied Physics PHYS102 revision Laser & Optical Fiber Essentials Coherent light generation and guided total internal reflection (TIR)."
+  },
+  {
+    "id": "rev-rev-physics-u4-3641",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-p1",
+    "unitNum": 4,
+    "title": "de Broglie Wavelength & Uncertainty Principle",
+    "subtitle": "PHYS102 Exam Revision • Unit 4: Quantum Mechanics & Solid State Basics",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Applied Physics PHYS102 revision de Broglie Wavelength & Uncertainty Principle Wave-particle duality and fundamental measurement limits of quantum systems."
+  },
+  {
+    "id": "rev-rev-physics-u4-3642",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-p1",
+    "unitNum": 4,
+    "title": "Particle in a 1D Infinite Potential Well",
+    "subtitle": "PHYS102 Exam Revision • Unit 4: Quantum Mechanics & Solid State Basics",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Applied Physics PHYS102 revision Particle in a 1D Infinite Potential Well Quantum particle trapped between rigid walls at x = 0 and x = L ."
+  },
+  {
+    "id": "rev-rev-python-u1-3643",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50765,7 +50961,7 @@
     "keywords": "Python Programming BCSE-004 revision Mutable vs Immutable Objects in Python Everything in Python is an object stored in the heap with a reference in the variable name table."
   },
   {
-    "id": "rev-rev-python-u1-3629",
+    "id": "rev-rev-python-u1-3644",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50778,7 +50974,85 @@
     "keywords": "Python Programming BCSE-004 revision LEGB Scope Resolution Rule When a variable is referenced, Python searches namespaces in exact hierarchical order: Local - Enclosing - Global - Built-in."
   },
   {
-    "id": "rev-rev-dsa-u1-3630",
+    "id": "rev-rev-python-u2-3645",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-py",
+    "unitNum": 2,
+    "title": "List vs Tuple vs Set vs Dict",
+    "subtitle": "BCSE-004 Exam Revision • Unit 2: Data Structures & Functions",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Python Programming BCSE-004 revision List vs Tuple vs Set vs Dict Four core built-in Python collections with distinct time/mutability trade-offs."
+  },
+  {
+    "id": "rev-rev-python-u2-3646",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-py",
+    "unitNum": 2,
+    "title": "Lambda, Map, Filter & Comprehensions",
+    "subtitle": "BCSE-004 Exam Revision • Unit 2: Data Structures & Functions",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Python Programming BCSE-004 revision Lambda, Map, Filter & Comprehensions Concise functional patterns for transforming sequences."
+  },
+  {
+    "id": "rev-rev-python-u3-3647",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-py",
+    "unitNum": 3,
+    "title": "Context Manager ( with open )",
+    "subtitle": "BCSE-004 Exam Revision • Unit 3: File Handling & Exception Handling",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Python Programming BCSE-004 revision Context Manager ( with open ) Safely opens a file and guarantees automatic closing even when an exception occurs."
+  },
+  {
+    "id": "rev-rev-python-u3-3648",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-py",
+    "unitNum": 3,
+    "title": "try / except / else / finally",
+    "subtitle": "BCSE-004 Exam Revision • Unit 3: File Handling & Exception Handling",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Python Programming BCSE-004 revision try / except / else / finally Structured error handling without crashing the program."
+  },
+  {
+    "id": "rev-rev-python-u4-3649",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-py",
+    "unitNum": 4,
+    "title": "C3 Linearization (MRO)",
+    "subtitle": "BCSE-004 Exam Revision • Unit 4: Object-Oriented Programming & Modules",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Python Programming BCSE-004 revision C3 Linearization (MRO) Method Resolution Order determines which parent method runs in multiple/diamond inheritance."
+  },
+  {
+    "id": "rev-rev-python-u4-3650",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-py",
+    "unitNum": 4,
+    "title": "Dunder (Magic) Methods",
+    "subtitle": "BCSE-004 Exam Revision • Unit 4: Object-Oriented Programming & Modules",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Python Programming BCSE-004 revision Dunder (Magic) Methods Special double-underscore methods enabling operator overloading and Python protocols."
+  },
+  {
+    "id": "rev-rev-dsa-u1-3651",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50791,7 +51065,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 revision Asymptotic Notation Definitions Mathematical frameworks to describe algorithm growth rates as input size n - ∞."
   },
   {
-    "id": "rev-rev-dsa-u2-3631",
+    "id": "rev-rev-dsa-u2-3652",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50804,7 +51078,59 @@
     "keywords": "Data Structures & Algorithms BCSE-007 revision BST 3-Case Deletion Algorithm When deleting node z with key k from a Binary Search Tree:"
   },
   {
-    "id": "rev-rev-m2-u1-3632",
+    "id": "rev-rev-dsa-u3-3653",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-dsa-bcse007",
+    "unitNum": 3,
+    "title": "AVL Tree Balance Factor & Rotations",
+    "subtitle": "BCSE-007 Exam Revision • Unit 3: AVL Trees, Heaps & Hashing",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Data Structures & Algorithms BCSE-007 revision AVL Tree Balance Factor & Rotations Self-balancing BST keeping height O( n) by enforcing BF = h L - h R \\{-1, 0, +1\\} ."
+  },
+  {
+    "id": "rev-rev-dsa-u3-3654",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-dsa-bcse007",
+    "unitNum": 3,
+    "title": "Hash Collision Resolution",
+    "subtitle": "BCSE-007 Exam Revision • Unit 3: AVL Trees, Heaps & Hashing",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Data Structures & Algorithms BCSE-007 revision Hash Collision Resolution Techniques when two keys map to the same bucket index h(k) = k m ."
+  },
+  {
+    "id": "rev-rev-dsa-u4-3655",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-dsa-bcse007",
+    "unitNum": 4,
+    "title": "BFS vs DFS Traversal",
+    "subtitle": "BCSE-007 Exam Revision • Unit 4: Graphs & Sorting Algorithms",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Data Structures & Algorithms BCSE-007 revision BFS vs DFS Traversal Two fundamental graph traversals taking O(V + E) with an adjacency list."
+  },
+  {
+    "id": "rev-rev-dsa-u4-3656",
+    "type": "revision",
+    "targetTab": "short-notes",
+    "program": "BTECH",
+    "subjectId": "sub-dsa-bcse007",
+    "unitNum": 4,
+    "title": "Sorting Time Complexity Comparison",
+    "subtitle": "BCSE-007 Exam Revision • Unit 4: Graphs & Sorting Algorithms",
+    "badge": "REVISION",
+    "weightage": "25 Marks",
+    "keywords": "Data Structures & Algorithms BCSE-007 revision Sorting Time Complexity Comparison Always memorize best, average, worst time and auxiliary space."
+  },
+  {
+    "id": "rev-rev-m2-u1-3657",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BTECH",
@@ -50817,7 +51143,7 @@
     "keywords": "Mathematics I BMAT-001 revision Cauchy-Euler Differential Equation Equations of the form a 0 x^n {d^n y}{dx^n} + a 1 x^{n-1} {d^{n-1} y}{dx^{n-1}} + + a n y = X . Solved by substituting x = e^z ( z = x ) and x {d}{dx} = D , x^2 {d^2}{dx^2} = D(D-1) ."
   },
   {
-    "id": "rev-rev-bca-c-u1-3633",
+    "id": "rev-rev-bca-c-u1-3658",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50830,7 +51156,7 @@
     "keywords": "Problem Solving using C BCA-C101 revision 5-Segment C Memory Layout in RAM Every compiled C process occupies 5 logical memory segments from low to high virtual addresses."
   },
   {
-    "id": "rev-rev-bca-c-u1-3634",
+    "id": "rev-rev-bca-c-u1-3659",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50843,7 +51169,7 @@
     "keywords": "Problem Solving using C BCA-C101 revision Four Storage Classes in C Determine scope (visibility), lifetime, storage location, and default value of identifiers."
   },
   {
-    "id": "rev-rev-bca-c-u2-3635",
+    "id": "rev-rev-bca-c-u2-3660",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50856,7 +51182,7 @@
     "keywords": "Problem Solving using C BCA-C101 revision Entry vs Exit-Controlled Loops Condition evaluation timing determines minimum execution count."
   },
   {
-    "id": "rev-rev-bca-c-u2-3636",
+    "id": "rev-rev-bca-c-u2-3661",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50869,7 +51195,7 @@
     "keywords": "Problem Solving using C BCA-C101 revision Call by Value vs Call by Reference Controls whether a callee can mutate the caller variables."
   },
   {
-    "id": "rev-rev-bca-c-u3-3637",
+    "id": "rev-rev-bca-c-u3-3662",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50882,7 +51208,7 @@
     "keywords": "Problem Solving using C BCA-C101 revision 1D/2D Array Addressing & Strings Contiguous homogeneous memory layout and null-terminated char arrays."
   },
   {
-    "id": "rev-rev-bca-c-u4-3638",
+    "id": "rev-rev-bca-c-u4-3663",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50895,7 +51221,7 @@
     "keywords": "Problem Solving using C BCA-C101 revision 8 Essential Pointer Types & DMA Functions Classification of pointer safety states and runtime Heap allocators in ."
   },
   {
-    "id": "rev-rev-bca-cf-u1-3639",
+    "id": "rev-rev-bca-cf-u1-3664",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50908,7 +51234,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 revision Computer Generations & Emerging Architectures Hardware evolution from Vacuum Tubes to Microprocessors, AI NPUs, Qubits & Spiking Neurons."
   },
   {
-    "id": "rev-rev-bca-cf-u2-3640",
+    "id": "rev-rev-bca-cf-u2-3665",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50921,7 +51247,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 revision OCR vs OMR vs MICR vs Barcode Automated optical & magnetic capture technologies across retail, banking & exams."
   },
   {
-    "id": "rev-rev-bca-cf-u3-3641",
+    "id": "rev-rev-bca-cf-u3-3666",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50934,7 +51260,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 revision MS Word Automation & Windows Storage Protection Recycle Bin recovery semantics and Mail Merge + Macro workflows."
   },
   {
-    "id": "rev-rev-bca-cf-u4-3642",
+    "id": "rev-rev-bca-cf-u4-3667",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50947,7 +51273,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 revision Excel Referencing & PowerPoint Master Hierarchy Core spreadsheet formula locking, data validation, and slide master templating."
   },
   {
-    "id": "rev-rev-bca-de-u1-3643",
+    "id": "rev-rev-bca-de-u1-3668",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50960,7 +51286,7 @@
     "keywords": "Digital Electronics BCA-C103 revision Codes & Complement Subtraction Summary Unit-distance Gray codes, self-complementing Excess-3, and complement adder-subtractor arithmetic."
   },
   {
-    "id": "rev-rev-bca-de-u2-3644",
+    "id": "rev-rev-bca-de-u2-3669",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50973,7 +51299,7 @@
     "keywords": "Digital Electronics BCA-C103 revision Adders/Subtractors & K-Map Grouping Rules Combinational arithmetic blocks and Gray-ordered Karnaugh reduction."
   },
   {
-    "id": "rev-rev-bca-de-u3-3645",
+    "id": "rev-rev-bca-de-u3-3670",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50986,7 +51312,7 @@
     "keywords": "Digital Electronics BCA-C103 revision Combinational Routers & Sequential Flip-Flops Data selectors, code converters, digital IC limits, and synchronous memory elements."
   },
   {
-    "id": "rev-rev-bca-de-u4-3646",
+    "id": "rev-rev-bca-de-u4-3671",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -50999,7 +51325,7 @@
     "keywords": "Digital Electronics BCA-C103 revision Registers & Counters Key Facts Multi-bit D-FF shift storage and sequential MOD-N state machines."
   },
   {
-    "id": "rev-rev-bca-it-u1-3647",
+    "id": "rev-rev-bca-it-u1-3672",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -51012,7 +51338,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 revision IT System Pillars & Network Topologies Hardware, Software, Data, Networks, People/Procedures plus Bus/Star/Ring/Mesh/Tree/Hybrid layouts."
   },
   {
-    "id": "rev-rev-bca-it-u2-3648",
+    "id": "rev-rev-bca-it-u2-3673",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -51025,7 +51351,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 revision Search Engine Pipeline & DNS Resolution Offline Crawling + Inverted Indexing and Hierarchical Root - TLD - Authoritative IP lookup."
   },
   {
-    "id": "rev-rev-bca-it-u3-3649",
+    "id": "rev-rev-bca-it-u3-3674",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -51038,7 +51364,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 revision E-Mail Protocols & MIME Encoding SMTP Push, IMAP/POP3 Pull, and MIME Base64 attachment transport."
   },
   {
-    "id": "rev-rev-bca-it-u4-3650",
+    "id": "rev-rev-bca-it-u4-3675",
     "type": "revision",
     "targetTab": "short-notes",
     "program": "BCA",
@@ -51051,7 +51377,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 revision Cryptography & Defense-in-Depth Combining Symmetric speed (AES), Asymmetric key exchange/signatures (RSA), Firewalls, and IDS/IPS."
   },
   {
-    "id": "pyq-qp-beee-001-3651",
+    "id": "pyq-qp-beee-001-3676",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51064,7 +51390,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper State Kirchhoff's Current Law (KCL) and Kirchhoff's Voltage Law (KVL). Name the fundamental physical conservation law each is based on. 1. Kirchhoff's Current Law (KCL): algebraic sum of currents entering any electrical node is zero ( I {in} = I {out} ). It is based on the Law of Conservation of"
   },
   {
-    "id": "pyq-qp-beee-001-3652",
+    "id": "pyq-qp-beee-001-3677",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51077,7 +51403,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper Define the terms: (i) Form Factor, and (ii) Peak Factor for a sinusoidal alternating quantity. State their numerical values. 1. Form Factor ( K f ): {Form Factor } (K f) = {V {rms}}{V {avg}} = {V m / {2}}{2V m / } = { }{2 {2}} 1.11 2. Peak (Crest) Factor ( K p ): {Peak Factor } (K p) "
   },
   {
-    "id": "pyq-qp-beee-001-3653",
+    "id": "pyq-qp-beee-001-3678",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51090,7 +51416,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper State the condition for Maximum Power Transfer to a load in a DC network. What is the electrical efficiency at this condition? • Condition: Maximum power is transferred from a DC source network to a variable load resistor R L when R L = R {th} (load resistance equals Thevenin equivalent"
   },
   {
-    "id": "pyq-qp-beee-001-3654",
+    "id": "pyq-qp-beee-001-3679",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51103,7 +51429,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper Why is the core of a power transformer laminated rather than solid? Which specific loss is reduced? The core is laminated using thin sheets of silicon steel insulated by varnish to minimize Eddy Current Losses ( P e t^2 , where t is lamination thickness). brea"
   },
   {
-    "id": "pyq-qp-beee-001-3655",
+    "id": "pyq-qp-beee-001-3680",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51116,7 +51442,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper Define the term \"All-Day Efficiency\" of a distribution transformer and explain why it differs from commercial power efficiency. All-Day Efficiency is the ratio of total energy output in kilowatt-hours (kWh) over 24 hours to total energy input in kWh over the same 24-hour period: { {all-d"
   },
   {
-    "id": "pyq-qp-beee-001-3656",
+    "id": "pyq-qp-beee-001-3681",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51129,7 +51455,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper Why does a DC series motor never be started under \"No-Load\" condition? In a DC series motor, flux is proportional to armature current I a ( I a ). no-load, I a is extremely small, making 0 . Since speed N {E b}{ } , the speed reach"
   },
   {
-    "id": "pyq-qp-beee-001-3657",
+    "id": "pyq-qp-beee-001-3682",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51142,7 +51468,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper What is a Zener Diode? Explain its primary application in electronics circuits with a basic connection rule. A Zener diode is a heavily doped P-N junction diode designed to operate safely in the reverse breakdown region without damage. • Primary Application: Voltage Re"
   },
   {
-    "id": "pyq-qp-beee-001-3658",
+    "id": "pyq-qp-beee-001-3683",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51155,7 +51481,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper Write the relationship between transistor common-base current gain ( ) and common-emitter current gain ( ). If = 0.98, calculate . • Relationship: = { }{1 - } {or} = { }{1 + } • Calculation (for = 0.98 ): = {0.98}{1 - 0.98} = {0.98}{0.02} = 49"
   },
   {
-    "id": "pyq-qp-beee-001-3659",
+    "id": "pyq-qp-beee-001-3684",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51168,7 +51494,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper State De Morgan's First and Second Laws in Boolean Algebra. 1. First Law (NOR Gate Duality): (A + B)' = A' B' (The complement of a sum equals the product of the complements) 2. Second Law (NAND Gate Duality): (A B)' = A'"
   },
   {
-    "id": "pyq-qp-beee-001-3660",
+    "id": "pyq-qp-beee-001-3685",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51181,7 +51507,7 @@
     "keywords": "Basic Electrical & Electronics Engineering BELE-001 pyq question paper Convert the decimal number (75.625) {10} into its equivalent binary number. • Integer Part ( 75 {10} ): 75 2 = 37 { R }1 ; 37 2 = 18 { R }1 ; 18 2 = 9 { R }0 ; 9 2 = 4 { R }1 ; 4 2 = 2 { R }0 ; 2 2 = 1 { R }0 ; 1 2 = 0 { R }1 (1001011) "
   },
   {
-    "id": "pyq-qp-math1-001-3661",
+    "id": "pyq-qp-math1-001-3686",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51194,7 +51520,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Define the Rank of a Matrix. What is the rank of a non-zero row echelon matrix? The Rank of a matrix A , denoted by (A) , is the maximum number of linearly independent row (or column) vectors, or equivalently, the maximum order of a non-zer"
   },
   {
-    "id": "pyq-qp-math1-001-3662",
+    "id": "pyq-qp-math1-001-3687",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51207,7 +51533,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper What is the Normal (Canonical) Form of a matrix A of order m n and rank r ? By applying a sequence of elementary row and column transformations, any matrix A of rank r can be reduced to the Normal (Canonical) Form: N = {bmatrix} I r & 0"
   },
   {
-    "id": "pyq-qp-math1-001-3663",
+    "id": "pyq-qp-math1-001-3688",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51220,7 +51546,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State the condition for consistency of a non-homogeneous system of linear equations AX = B (Rouché–Capelli Theorem). A non-homogeneous linear system AX = B in n unknowns is consistent if and only if the rank of the coefficient matrix equals the rank of the augmented matrix: (A"
   },
   {
-    "id": "pyq-qp-math1-001-3664",
+    "id": "pyq-qp-math1-001-3689",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51233,7 +51559,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Cayley-Hamilton Theorem. If A is a 2 2 matrix such that A^2 - 4A + 3I = 0 , find A^{-1} . • Statement: Every square matrix satisfies its own characteristic equation: A - I = 0 p(A) = 0 • Inverse Calculation: A^2 - 4A + 3I = 0 . Pre-multiplying both s"
   },
   {
-    "id": "pyq-qp-math1-001-3665",
+    "id": "pyq-qp-math1-001-3690",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51246,7 +51572,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State the hypotheses and conclusion of Rolle's Theorem for a real function f(x) . • Hypotheses: 1. f(x) is continuous on the closed interval [a, b] 2. f(x) is differentiable on the open interval (a, b) 3. f(a) = f(b) • Conclusion: exists at l"
   },
   {
-    "id": "pyq-qp-math1-001-3666",
+    "id": "pyq-qp-math1-001-3691",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51259,7 +51585,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Define the Radius of Curvature ( ) and write its formula for a Cartesian curve y = f(x) and a Polar curve r = f( ) . • Definition: The Radius of Curvature = {1}{ } = {ds}{d } is the reciprocal of curvature. • Cartesian Formula: = {(1 + y 1^2)^{3/2}}{ y 2 } • Polar Formula: = {"
   },
   {
-    "id": "pyq-qp-math1-001-3667",
+    "id": "pyq-qp-math1-001-3692",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51272,7 +51598,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper List the seven standard indeterminate forms and state when L'Hospital's Rule is directly applicable. • Seven Indeterminate Forms: {0}{0}, { }{ }, 0 , - , 0^0, 1^ , ^0 • Direct Applicability: L'Hospital's Rule {x a} {f(x)}{g(x)} = {x a} {f'(x)}{g'(x)} applies di"
   },
   {
-    "id": "pyq-qp-math1-001-3668",
+    "id": "pyq-qp-math1-001-3693",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51285,7 +51611,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State the relation between Beta and Gamma functions: B(m, n) = { (m) (n)}{ (m+n)} . Calculate the value of (1/2) and (7/2) . • Relation: B(m, n) = { (m) (n)}{ (m+n)} (m 0, \\; n 0) • Evaluation of (1/2) and (7/2) : ( {1}{2} ) = { } ( {7}{2} ) = {5}{2} {3}{2} {1}{2} ( {1}{2} ) = {15 { }"
   },
   {
-    "id": "pyq-qp-math1-001-3669",
+    "id": "pyq-qp-math1-001-3694",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51298,7 +51624,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Euler's Theorem on Homogeneous Functions for two variables x and y (both first and second order). If u = f(x, y) is a homogeneous function of degree n in x and y (i.e. f(tx, ty) = t^n f(x, y) ), then: 1. First Order: x { u}{ x} + y { u}{ y} = n u 2. Second O"
   },
   {
-    "id": "pyq-qp-math1-001-3670",
+    "id": "pyq-qp-math1-001-3695",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51311,7 +51637,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Write the formula for the Total Derivative {du}{dt} if u = f(x, y) where x = (t) and y = (t) . By the multivariable chain rule, the Total Derivative of u = f(x, y) with respect to parameter t is: {du}{dt} = { u}{ x} {dx}{dt} + { u}{ y} {dy}{dt}"
   },
   {
-    "id": "pyq-qp-math1-001-3671",
+    "id": "pyq-qp-math1-001-3696",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51324,7 +51650,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Define Solenoidal and Irrotational vector fields in terms of the vector differential operator . 1. Solenoidal Vector Field: A vector field {F} is solenoidal if its divergence is identically zero: {F} = 0 2. Irrotational (Conservative) Vector Field: A vecto"
   },
   {
-    "id": "pyq-qp-math1-001-3672",
+    "id": "pyq-qp-math1-001-3697",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51337,7 +51663,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State the sufficient conditions ( rt - s^2 Hessian test) for a function f(x, y) to have a local maximum, local minimum, or saddle point at a stationary point (a, b) . Let f x(a, b) = 0 and f y(a, b) = 0 . Define r = f {xx}(a, b) , s = f {xy}(a, b) , t = f {yy}(a, b) , and discriminant = rt - s^2 : 1. Local Maximum: = rt - s^2"
   },
   {
-    "id": "pyq-qp-math1-001-3673",
+    "id": "pyq-qp-math1-001-3698",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51350,7 +51676,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State D'Alembert's Ratio Test and Raabe's Test for testing the convergence of a positive-term series u n . 1. Ratio Test: Let L = {n } {u n}{u {n+1}} . Series converges if L 1 , diverges if L 1 and diverges if R < 1 ."
   },
   {
-    "id": "pyq-qp-math1-001-3674",
+    "id": "pyq-qp-math1-001-3699",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51363,7 +51689,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Leibnitz's Rule for the convergence of an alternating series {n=1}^ (-1)^{n-1} u n ( u n 0 ). An alternating series u 1 - u 2 + u 3 - u 4 + ( u n 0 ) converges if both conditions hold: 1. Monotonic Decrease: u {n+1} u n for all n . 2. Vanishing Limit: {n"
   },
   {
-    "id": "pyq-qp-math1-001-3675",
+    "id": "pyq-qp-math1-001-3700",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51376,7 +51702,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Dirichlet's Conditions for the Fourier expansion of a periodic function f(x) of period 2 . A function f(x) defined in (- , ) can be expanded in a convergent Fourier series if: 1. f(x) is single-valued, bounded, and periodic with period 2 . 2. f(x) is "
   },
   {
-    "id": "pyq-qp-math1-001-3676",
+    "id": "pyq-qp-math1-001-3701",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51389,7 +51715,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper If f(x) is an odd function in the symmetric interval (-l, l) , what are the values of Fourier coefficients a 0 , a n , and b n ? For an odd function f(-x) = -f(x) in (-l, l) : 1. a 0 coefficient: a 0 = {1}{l} {-l}^l f(x) \\, dx = 0 2. a n cosine coefficient: a n = {1}{l} {-l}^l f(x) ( {n x"
   },
   {
-    "id": "pyq-qp-c-008-3677",
+    "id": "pyq-qp-c-008-3702",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51402,7 +51728,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper List the four stages of the C compilation pipeline in chronological order with their input and output files. 1. Preprocessing: main.c main.i (Header expansion, macro substitution, comments stripped). 2. Compilation: main.i main.s (Syntactic validation, parses into asse"
   },
   {
-    "id": "pyq-qp-c-008-3678",
+    "id": "pyq-qp-c-008-3703",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51415,7 +51741,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Differentiate between Inductive Reasoning and Deductive Reasoning in computational problem solving. 1. Deductive Logic (Top-Down): Starts with established general axioms or formal theorems and derives specific guaranteed conclusions (e.g. mathematical proofs, "
   },
   {
-    "id": "pyq-qp-c-008-3679",
+    "id": "pyq-qp-c-008-3704",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51428,7 +51754,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper What is the output of the following C code snippet? Explain the operator precedence: a = 5, b = 2; c = a++ ++b + a / b; Step 1: Prefix ++b increments b from 2 to 3. Evaluates as 3. 2: Postfix a++ uses current value 5 in multiplication, then increments a to 6. 3: Multiplication: 5"
   },
   {
-    "id": "pyq-qp-c-008-3680",
+    "id": "pyq-qp-c-008-3705",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51441,7 +51767,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Why is the \"break\" statement essential inside each case of a switch-case construct? What happens if it is omitted? The \"break\" statement causes control to immediately exit the switch block once a matching case executes. If break is omitted, \"Fall-Through\" occurs: execution c"
   },
   {
-    "id": "pyq-qp-c-008-3681",
+    "id": "pyq-qp-c-008-3706",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51454,7 +51780,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Explain the 12-point storage classes matrix in C: compare \"auto\" vs \"static\" in terms of storage location, default initial value, scope, and lifetime. Attribute auto static Storage Stack Segment Data/BSS Segment Default Value Garbage Value Zero (0) Scope Local to block Local to block/file Lifetime Till block t"
   },
   {
-    "id": "pyq-qp-c-008-3682",
+    "id": "pyq-qp-c-008-3707",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51467,7 +51793,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Write a recursive C function to compute the Factorial of a non-negative integer n with proper base case condition. unsigned long long factorial(int n) { if (n <= 1) return 1; // Base case return (unsigned long long)n factorial(n - 1); // Recursive step }"
   },
   {
-    "id": "pyq-qp-c-008-3683",
+    "id": "pyq-qp-c-008-3708",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51480,7 +51806,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Differentiate between a NULL pointer, a Void pointer, and a Dangling pointer in C. 1. NULL Pointer: Points to memory address 0 ((void )0), indicating it does not point to any valid data. 2. Void Pointer (void ): Generic untyped pointer that ca"
   },
   {
-    "id": "pyq-qp-c-008-3684",
+    "id": "pyq-qp-c-008-3709",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51493,7 +51819,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Distinguish between malloc() and calloc() dynamic memory allocation library functions. 1. malloc(size t size): Takes 1 parameter (total bytes), allocates a single contiguous uninitialized block from heap containing random garbage values. 2. calloc"
   },
   {
-    "id": "pyq-qp-c-008-3685",
+    "id": "pyq-qp-c-008-3710",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51506,7 +51832,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Differentiate between a Structure and a Union in C with respect to memory allocation. 1. Structure (struct): Each member receives its own dedicated memory offset. Total size = sum of sizes of all members (plus padding for struct alignment). 2. Un"
   },
   {
-    "id": "pyq-qp-c-008-3686",
+    "id": "pyq-qp-c-008-3711",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51519,7 +51845,7 @@
     "keywords": "Computational & Problem Solving in C BCSE-008 pyq question paper Name four file opening modes in C and state what happens if the file does not exist for mode \"w\" vs mode \"r\". Modes: \"r\" (read), \"w\" (write), \"a\" (append), \"r+\" (read/update). : If file does not exist: - Mode \"r\": fopen() fails and returns NULL. - Mode \"w\": A brand new "
   },
   {
-    "id": "pyq-qp-aiml-011-3687",
+    "id": "pyq-qp-aiml-011-3712",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51532,7 +51858,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper Define Artificial Intelligence. What is the Turing Test and what was Alan Turing's criterion for a machine to pass it? Artificial Intelligence is the branch of computer science dedicated to building machines capable of performing cognitive tasks that typically require human inte"
   },
   {
-    "id": "pyq-qp-aiml-011-3688",
+    "id": "pyq-qp-aiml-011-3713",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51545,7 +51871,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper Differentiate between Artificial Narrow Intelligence (ANI) and Artificial General Intelligence (AGI) with examples. 1. Artificial Narrow Intelligence (ANI / Weak AI): AI designed and trained for one specific bounded task (e.g. Apple Siri, AlphaGo, Tesla Autopilot, facial reco"
   },
   {
-    "id": "pyq-qp-aiml-011-3689",
+    "id": "pyq-qp-aiml-011-3714",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51558,7 +51884,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper What is the fundamental difference between Machine Learning (ML) and Deep Learning (DL) with respect to feature extraction? In classical Machine Learning (e.g. SVM, Decision Trees), features must be manually extracted and engineered by human domain experts from raw data before classi"
   },
   {
-    "id": "pyq-qp-aiml-011-3690",
+    "id": "pyq-qp-aiml-011-3715",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51571,7 +51897,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper Compare Breadth-First Search (BFS) and Depth-First Search (DFS) in terms of Time Complexity, Space Complexity, and Completeness. 1. BFS: Uses FIFO queue. Time Complexity = O(b^d), Space Complexity = O(b^d) (exponential memory bottleneck), Completeness = Yes (if branching factor b is finit"
   },
   {
-    "id": "pyq-qp-aiml-011-3691",
+    "id": "pyq-qp-aiml-011-3716",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51584,7 +51910,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper Differentiate between Data-Driven Search (Forward Chaining) and Goal-Driven Search (Backward Chaining). 1. Data-Driven Search (Forward Chaining): Begins with available initial facts/data and applies inference rules forward to deduce new facts until the goal is pro"
   },
   {
-    "id": "pyq-qp-aiml-011-3692",
+    "id": "pyq-qp-aiml-011-3717",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51597,7 +51923,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper State the evaluation function f(n) = g(n) + h(n) in A search algorithm. What condition makes heuristic h(n) \"admissible\"? In A search: f(n) = g(n) + h(n), where g(n) is the exact cost from initial state to node n, and h(n) is the estimated heuristic cost from n to the goal state. C"
   },
   {
-    "id": "pyq-qp-aiml-011-3693",
+    "id": "pyq-qp-aiml-011-3718",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51610,7 +51936,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper What are the two primary questions answered by the Explanation Facility of an Expert System (\"WHY\" and \"HOW\")? 1. \"WHY\" Question: Explains why the expert system requires a specific input from the user (the system reveals the current active production rule it is trying to"
   },
   {
-    "id": "pyq-qp-aiml-011-3694",
+    "id": "pyq-qp-aiml-011-3719",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51623,7 +51949,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper What is the \"Knowledge Acquisition Bottleneck\" identified by Edward Feigenbaum in expert system development? The Knowledge Acquisition Bottleneck refers to the most difficult, time-consuming phase of creating expert systems, where extracting tacit, intuitive heuristics"
   },
   {
-    "id": "pyq-qp-aiml-011-3695",
+    "id": "pyq-qp-aiml-011-3720",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51636,7 +51962,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper Explain the difference between Supervised Learning and Unsupervised Learning with one real-world application of each. 1. Supervised Learning: Model is trained on labeled data pairs (input X, target Y) to learn a predictive mapping function f: X - Y (e.g. Email Spam Detection us"
   },
   {
-    "id": "pyq-qp-aiml-011-3696",
+    "id": "pyq-qp-aiml-011-3721",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51649,7 +51975,7 @@
     "keywords": "Fundamentals of AI & ML BCSE-011 pyq question paper In the ID3 Decision Tree algorithm, state the mathematical formula for Shannon Entropy H(S) and explain what H(S) = 0 indicates. Formula: H(S) = - {i=1}^c p i 2(p i), where p i is the proportion of samples belonging to class i. (S) = 0 indicates absolute purity (zero disorder / zero impur"
   },
   {
-    "id": "pyq-qp-physics-102-3697",
+    "id": "pyq-qp-physics-102-3722",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51662,7 +51988,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper Why does the central spot appear dark in Newton's rings observed by reflected light? At the exact point of contact between the plano-convex lens and glass plate, the air film thickness is t = 0 . However, the ray reflected from the denser lower "
   },
   {
-    "id": "pyq-qp-physics-102-3698",
+    "id": "pyq-qp-physics-102-3723",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51675,7 +52001,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper State Einstein's relations for spontaneous emission, stimulated emission, and stimulated absorption coefficients. Einstein's relations connect coefficients A {21} (spontaneous emission), B {21} (stimulated emission), and B {12} (stimulated absorption): 1. Equality of Transi"
   },
   {
-    "id": "pyq-qp-physics-102-3699",
+    "id": "pyq-qp-physics-102-3724",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51688,7 +52014,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper Write Maxwell's four equations in differential form for free space ( = 0, \\; {J} = 0 ). 1. Gauss's Law for Electrostatics: {E} = 0 2. Gauss's Law for Magnetism: {B} = 0 3. Faraday's Law of Electromagnetic Induction: {E} = - { {B}}{ t} 4. Ampere-Max"
   },
   {
-    "id": "pyq-qp-physics-102-3700",
+    "id": "pyq-qp-physics-102-3725",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51701,7 +52027,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper Define the term \"Skin Depth\" ( ) for an electromagnetic wave entering a conducting medium. Skin Depth (penetration depth) is the depth into a conductor at which the amplitude of an electromagnetic wave dampens to 1/e (approximately 36.8\\% ) of its sur"
   },
   {
-    "id": "pyq-qp-physics-102-3701",
+    "id": "pyq-qp-physics-102-3726",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51714,7 +52040,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper State the conditions for constructive and destructive interference of light in a thin film of thickness t and refractive index \\ . Thin Film Interference Conditions (for reflected rays, one phase reversal):\\ \\ Constructive Interference (Bright Fringe): \\ 2\\ t \\ r = (2n-1)\\ {\\ }{2}, \\ n = 1,"
   },
   {
-    "id": "pyq-qp-physics-102-3702",
+    "id": "pyq-qp-physics-102-3727",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51727,7 +52053,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper List any four characteristic properties of LASER light that distinguish it from ordinary light. Four Characteristic Properties of LASER Light: \\ \\ 1. Monochromaticity: LASER light has a single, well-defined wavelength (very narrow spectral width), unlike o"
   },
   {
-    "id": "pyq-qp-physics-102-3703",
+    "id": "pyq-qp-physics-102-3728",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51740,7 +52066,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper What is displacement current? Why did Maxwell introduce it to modify Ampere's Circuital Law? Displacement Current: \\ introduced the concept of displacement current I D defined as:\\ I D = \\ 0 \\ {d\\ E}{dt} \\ \\ E = \\ \\ {E} \\ d\\ {A} is the electric flux thr"
   },
   {
-    "id": "pyq-qp-physics-102-3704",
+    "id": "pyq-qp-physics-102-3729",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51753,7 +52079,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper Define the Poynting vector. What is its physical significance in the context of electromagnetic waves? Poynting Vector ( \\ {S} ): \\ Poynting vector is defined as:\\ \\ {S} = \\ {1}{\\ 0}(\\ {E} \\ \\ {B}) \\ \\ {(in free space)} \\ SI unit is \\ {W/m}^2 (watts per square me"
   },
   {
-    "id": "pyq-qp-physics-102-3705",
+    "id": "pyq-qp-physics-102-3730",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51766,7 +52092,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper State De Broglie's hypothesis. Calculate the de Broglie wavelength of an electron accelerated through a potential of 100 { Volts} . 1. De Broglie Hypothesis: moving material particle of momentum p exhibits wave properties with de Broglie wavelength: = {h}{p} = {h}{m v} 2. Electron Wavelength"
   },
   {
-    "id": "pyq-qp-physics-102-3706",
+    "id": "pyq-qp-physics-102-3731",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51779,7 +52105,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper State Heisenberg's Uncertainty Principle for position and momentum. Why can an electron not reside inside an atomic nucleus? 1. Heisenberg's Uncertainty Principle: x p x { }{2} = {h}{4 } 2. Non-existence of Electron inside Nucleus: radius 10^{-14} { m} x 10^{-14} { m} . p {6.626 10^{-"
   },
   {
-    "id": "pyq-qp-physics-102-3707",
+    "id": "pyq-qp-physics-102-3732",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51792,7 +52118,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper What is the physical significance of the wave function and the probability density ^2 in quantum mechanics? 1. Wave Function ( ): The wave function (x, t) has no direct physical reality and can be complex-valued. 2. Probability Density ( ^2 - Max Born Interpretation):"
   },
   {
-    "id": "pyq-qp-physics-102-3708",
+    "id": "pyq-qp-physics-102-3733",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51805,7 +52131,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper Define Atomic Packing Factor (APF). What is the APF for Face-Centered Cubic (FCC) and Body-Centered Cubic (BCC) crystals? Atomic Packing Factor (APF) is the ratio of volume occupied by atoms in a unit cell to total unit cell volume: {APF} = {N { {eff}} {4}{3} r^3}{a^3} • Body-Cente"
   },
   {
-    "id": "pyq-qp-physics-102-3709",
+    "id": "pyq-qp-physics-102-3734",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51818,7 +52144,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper Define Miller Indices of a crystal plane. What are the Miller indices of a plane with intercepts 2a, \\; 3b, { and } on the crystallographic axes? Miller Indices (h\\, k\\, l) are the smallest integers whose ratios equal the reciprocals of the fractional intercepts made by a crystal plane on the axes. Step-b"
   },
   {
-    "id": "pyq-qp-physics-102-3710",
+    "id": "pyq-qp-physics-102-3735",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51831,7 +52157,7 @@
     "keywords": "Applied Physics PHYS102 pyq question paper State the difference between Intrinsic and Extrinsic semiconductors based on Fermi energy level position at T = 0 { K} . 1. Intrinsic Semiconductor: crystal with no dopants. At T = 0 { K} , the Fermi level E F lies exactly midway in the forbidden energy bandgap: E F = {E c + E v}{"
   },
   {
-    "id": "pyq-qp-python-004-3711",
+    "id": "pyq-qp-python-004-3736",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51844,7 +52170,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Explain the CPython compilation and execution pipeline: bytecode (.pyc) and Python Virtual Machine (PVM). Python source code (.py) is first compiled by CPython into platform-independent intermediate Bytecode (.pyc cached in pycache ). The Python Virtual Machine (PVM"
   },
   {
-    "id": "pyq-qp-python-004-3712",
+    "id": "pyq-qp-python-004-3737",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51857,7 +52183,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Differentiate between Mutable and Immutable objects in Python. Give two examples of each. 1. Immutable: Object state/value cannot be modified in-place after creation in RAM. Any modification creates a new object with a new id(). Examples: int, float,"
   },
   {
-    "id": "pyq-qp-python-004-3713",
+    "id": "pyq-qp-python-004-3738",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51870,7 +52196,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper What is the \"for-else\" construct in Python? When does the \"else\" block execute? In Python, a for loop can have an optional else clause. The else block executes if and only if the loop terminates normally after iterating through all items. I"
   },
   {
-    "id": "pyq-qp-python-004-3714",
+    "id": "pyq-qp-python-004-3739",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51883,7 +52209,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Explain the LEGB scope resolution rule for variable lookup in Python. When a variable name is referenced, Python searches four concentric scope namespaces in the strict order: 1. L (Local): Inside the current function body. 2. E ("
   },
   {
-    "id": "pyq-qp-python-004-3715",
+    "id": "pyq-qp-python-004-3740",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51896,7 +52222,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper What is PEP 8? List any four PEP 8 coding conventions followed in Python. PEP 8 (Python Enhancement Proposal 8) is the official style guide for Python code , promoting readability and consistency across Python projects.\\ \\ Four PEP 8 "
   },
   {
-    "id": "pyq-qp-python-004-3716",
+    "id": "pyq-qp-python-004-3741",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51909,7 +52235,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Differentiate between a compiled language and an interpreted language. Why is Python considered an interpreted language? Compiled Language: Source code is translated entirely into machine code by a compiler before execution. The resulting binary runs directly on hardware without r"
   },
   {
-    "id": "pyq-qp-python-004-3717",
+    "id": "pyq-qp-python-004-3742",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51922,7 +52248,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper What is a closure in Python? Write a small example to demonstrate it. Closure: A closure is an inner function that remembers the variables from its enclosing (outer) function's scope even after the outer function has returned. It "
   },
   {
-    "id": "pyq-qp-python-004-3718",
+    "id": "pyq-qp-python-004-3743",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51935,7 +52261,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Differentiate between recursion and iteration with a suitable example for each. Recursion: A function calls itself to break a problem into smaller sub-problems until a base case is reached.\\ \\ \\ Iteration: A loop repeatedly executes a block"
   },
   {
-    "id": "pyq-qp-python-004-3719",
+    "id": "pyq-qp-python-004-3744",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51948,7 +52274,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Differentiate between Shallow Copy (copy.copy) and Deep Copy (copy.deepcopy) for nested compound objects in Python. 1. Shallow Copy: Creates a new compound object, but populates it with references to the child objects contained in the original. Changes to nested mutable eleme"
   },
   {
-    "id": "pyq-qp-python-004-3720",
+    "id": "pyq-qp-python-004-3745",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51961,7 +52287,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper What is a List Comprehension? Write a one-line list comprehension to filter all even squares from 1 to 20. A list comprehension provides a concise, readable syntactic construct to generate a new list by applying an expression to iterable elements satisfying an option"
   },
   {
-    "id": "pyq-qp-python-004-3721",
+    "id": "pyq-qp-python-004-3746",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51974,7 +52300,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Why is the \"with open(...) as f:\" statement preferred over traditional f = open(...) and f.close()? The \"with\" statement utilizes Python's Context Manager protocol ( enter and exit magic methods). It guarantees that file descriptors and system resources are sa"
   },
   {
-    "id": "pyq-qp-python-004-3722",
+    "id": "pyq-qp-python-004-3747",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -51987,7 +52313,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper What is the role of the init method in a Python class? Is it a true constructor? The init method is an initializer, not a pure memory constructor. When an object is instantiated, Python first invokes new to allocate physical memory and retur"
   },
   {
-    "id": "pyq-qp-python-004-3723",
+    "id": "pyq-qp-python-004-3748",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52000,7 +52326,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper What is Method Resolution Order (MRO) in multiple inheritance? How can you inspect the MRO of a class? MRO is the deterministic chronological order in which base classes are searched when resolving a method or attribute in multiple inheritance hierarchies, comput"
   },
   {
-    "id": "pyq-qp-python-004-3724",
+    "id": "pyq-qp-python-004-3749",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52013,7 +52339,7 @@
     "keywords": "Python Programming BCSE-004 pyq question paper Explain Operator Overloading in Python with an example of the dunder method used to overload the addition operator (+). Operator Overloading allows standard built-in operators (+, -, , ==) to exhibit user-defined behavior when applied to custom class instances by defining corresp"
   },
   {
-    "id": "pyq-qp-dsa-007-3725",
+    "id": "pyq-qp-dsa-007-3750",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52026,7 +52352,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Define the three asymptotic notations: Big-O (O), Big-Omega ( ), and Big-Theta ( ). 1. Big-O (O): Asymptotic upper bound (f(n) c g(n) \\; n n 0). Represents worst-case running time. 2. Big-Omega ( ): Asymptotic lower bound (f(n) c g(n) \\; n n 0)"
   },
   {
-    "id": "pyq-qp-dsa-007-3726",
+    "id": "pyq-qp-dsa-007-3751",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52039,7 +52365,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Write the address calculation formula for element A[i][j] in a 2D array stored in Row-Major Order (RMO). Formula: Loc(A[i][j]) = Base + [(i - LB r) N + (j - LB c)] c, Base is initial memory address, LB r and LB c are lower bounds of rows and columns, N is the total"
   },
   {
-    "id": "pyq-qp-dsa-007-3727",
+    "id": "pyq-qp-dsa-007-3752",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52052,7 +52378,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper What is a Stack Underflow and Stack Overflow condition? State the conditions using \"top\" and \"MAX\". 1. Stack Overflow: Occurs when an attempt is made to push an element into a completely full stack: Condition: top = MAX - 1. 2. Stack Underflow: Occurs when an "
   },
   {
-    "id": "pyq-qp-dsa-007-3728",
+    "id": "pyq-qp-dsa-007-3753",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52065,7 +52391,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Evaluate the postfix expression using a stack: 6 5 2 3 + 8 + 3 + . Scan from left to right: 6, 5, 2, 3 +: pop 3, 2 2+3=5, push 5 [Stack: 6, 5, 5] 8 [Stack: 6, 5, 5, 8] : pop 8, 5 5 8=40, push 40 [Stack: 6, 5, 40] +: pop 40, 5 5"
   },
   {
-    "id": "pyq-qp-dsa-007-3729",
+    "id": "pyq-qp-dsa-007-3754",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52078,7 +52404,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper What is the Divide and Conquer paradigm? Name two well-known algorithms that use this strategy. Divide and Conquer is an algorithm design paradigm that solves a problem by recursively applying three steps:\\ \\ 1. Divide: Break the original problem into two "
   },
   {
-    "id": "pyq-qp-dsa-007-3730",
+    "id": "pyq-qp-dsa-007-3755",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52091,7 +52417,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper State the best-case, worst-case, and average-case time complexities of Bubble Sort. When does the best case occur? Bubble Sort Time Complexities: \\ \\ Case Time Complexity Condition \\ --- --- --- \\ Best Case O(n) Array is already sorted (with early exit flag) \\ Average Case O"
   },
   {
-    "id": "pyq-qp-dsa-007-3731",
+    "id": "pyq-qp-dsa-007-3756",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52104,7 +52430,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Differentiate between tail recursion and head recursion. Which one is preferred from a memory optimization perspective and why? Head Recursion: The recursive call is made before any processing in the function body. The result of the current call depends on the result returned by the recu"
   },
   {
-    "id": "pyq-qp-dsa-007-3732",
+    "id": "pyq-qp-dsa-007-3757",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52117,7 +52443,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper What is the balanced parenthesis problem? Explain how a stack is used to solve it. Balanced Parenthesis Problem: Given a string of brackets (e.g., {[()]} or [(]) ), determine whether every opening bracket has a corresponding closing bracket in"
   },
   {
-    "id": "pyq-qp-dsa-007-3733",
+    "id": "pyq-qp-dsa-007-3758",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52130,7 +52456,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Why is a Circular Queue preferred over a Linear Queue? State the Full and Empty conditions for a circular queue. In a linear queue, when elements are dequeued from the front, those memory slots cannot be reused even if empty slots exist, resulting in false overflow. A circ"
   },
   {
-    "id": "pyq-qp-dsa-007-3734",
+    "id": "pyq-qp-dsa-007-3759",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52143,7 +52469,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Differentiate between a Singly Linked List and a Doubly Linked List in terms of memory overhead and traversal capability. 1. Singly Linked List: Each node contains data and 1 pointer (next). Traversal is strictly unidirectional (forward only). Lower memory overhead (1 pointer per n"
   },
   {
-    "id": "pyq-qp-dsa-007-3735",
+    "id": "pyq-qp-dsa-007-3760",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52156,7 +52482,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Define a strictly Binary Tree. If a binary tree has L leaves and I internal nodes, prove that L = I + 1. In any binary tree where every node has either 0 or 2 children (strictly binary tree): total nodes be N = L + I. Total directed edges E = N - 1 = L + I - 1. , e"
   },
   {
-    "id": "pyq-qp-dsa-007-3736",
+    "id": "pyq-qp-dsa-007-3761",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52169,7 +52495,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper What are the three depth-first tree traversal orders: Preorder, Inorder, and Postorder? State their node visit orders. 1. Preorder (NLR): Visit Root Node Traverse Left Subtree Traverse Right Subtree. 2. Inorder (LNR): Traverse Left Subtree Visit Root Node Traverse Right Subtree."
   },
   {
-    "id": "pyq-qp-dsa-007-3737",
+    "id": "pyq-qp-dsa-007-3762",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52182,7 +52508,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper Differentiate between Adjacency Matrix and Adjacency List graph representations in terms of space complexity. 1. Adjacency Matrix: 2D array of size V x V. Space complexity is (V^2), wasteful for sparse graphs (E V^2), but offers O(1) edge existence queries. 2. Adjacency"
   },
   {
-    "id": "pyq-qp-dsa-007-3738",
+    "id": "pyq-qp-dsa-007-3763",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52195,7 +52521,7 @@
     "keywords": "Data Structures & Algorithms BCSE-007 pyq question paper What is the worst-case time complexity of QuickSort? Under what input conditions does it occur? Worst-case time complexity is O(n^2). occurs when the chosen pivot consistently divides the array into extremely unbalanced partitions of size 0 and n - 1. This"
   },
   {
-    "id": "pyq-qp-math2-002-3739",
+    "id": "pyq-qp-math2-002-3764",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52208,7 +52534,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Find the Complementary Function (C.F.) of the differential equation: (D^2 - 4D + 4)y = e^{2x} . • Auxiliary Equation: m^2 - 4m + 4 = 0 (m - 2)^2 = 0 m = 2, \\; 2 ( {real and repeated roots}) • Complementary Function: y {cf} = (C 1 + C 2 x) e^{2x}"
   },
   {
-    "id": "pyq-qp-math2-002-3740",
+    "id": "pyq-qp-math2-002-3765",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52221,7 +52547,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Write the transformation used to convert a Cauchy-Euler homogeneous differential equation into a linear ODE with constant coefficients. • Transformation: Substitute x = e^z or z = x . • Differential Relations (where D = {d}{dz} ): x {dy}{dx} = Dy, x^2 {d^2y}{dx^2} = D(D - 1)y"
   },
   {
-    "id": "pyq-qp-math2-002-3741",
+    "id": "pyq-qp-math2-002-3766",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52234,7 +52560,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Find the Laplace Transform of: f(t) = e^{-3t} (4t) . • Using First Shifting Theorem: {L}\\{e^{at} f(t)\\} = F(s - a) • Calculation: {L}\\{ (4t)\\} = {4}{s^2 + 16} , replace s with s - (-3) = s + 3 : {L}\\{e^{-3t} (4t)\\"
   },
   {
-    "id": "pyq-qp-math2-002-3742",
+    "id": "pyq-qp-math2-002-3767",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52247,7 +52573,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State the Convolution Theorem for Inverse Laplace Transforms. If {L}^{-1}\\{F(s)\\} = f(t) and {L}^{-1}\\{G(s)\\} = g(t) , then: {L}^{-1}\\{F(s) G(s)\\} = f(t) g(t) = 0^t f(u) g(t - u) \\, du"
   },
   {
-    "id": "pyq-qp-math2-002-3743",
+    "id": "pyq-qp-math2-002-3768",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52260,7 +52586,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Define the Wronskian of two functions y 1 and y 2 . What does it indicate about the linear independence of solutions of an ODE? Wronskian of two differentiable functions y 1(x) and y 2(x) is the determinant: W(y 1, y 2) = {vmatrix} y 1 & y 2 \\\\ y 1' & y 2' {vmatrix} = y 1 y 2' - y 2 y 1'"
   },
   {
-    "id": "pyq-qp-math2-002-3744",
+    "id": "pyq-qp-math2-002-3769",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52273,7 +52599,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper What is the Method of Undetermined Coefficients? State the types of right-hand side functions for which it is applicable. Method of Undetermined Coefficients is a technique to find the Particular Integral (P.I.) of a linear ODE with constant coefficients by assuming a trial solutio"
   },
   {
-    "id": "pyq-qp-math2-002-3745",
+    "id": "pyq-qp-math2-002-3770",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52286,7 +52612,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State the Initial Value Theorem (IVT) of the Laplace Transform with its formula. Initial Value Theorem (IVT): \\ f(t) and f'(t) are Laplace transformable and the limit exists, then the value of f(t) as t \\ 0^+ can be found directly from F(s) "
   },
   {
-    "id": "pyq-qp-math2-002-3746",
+    "id": "pyq-qp-math2-002-3771",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52299,7 +52625,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State the Final Value Theorem (FVT) of the Laplace Transform with its formula. State the condition for its validity. Final Value Theorem (FVT): \\ f(t) and f'(t) are Laplace transformable and \\ {t \\ \\ } f(t) exists (i.e., the system is stable — all poles of s \\ F(s) lie in the "
   },
   {
-    "id": "pyq-qp-math2-002-3747",
+    "id": "pyq-qp-math2-002-3772",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52312,7 +52638,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Green's Theorem in a plane relating a line integral around a closed curve C to a double integral over region R . Let C be a positively oriented, piecewise smooth, simple closed curve in a plane bounding a region R . If M(x, y) and N(x, y) have continuous partial derivative"
   },
   {
-    "id": "pyq-qp-math2-002-3748",
+    "id": "pyq-qp-math2-002-3773",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52325,7 +52651,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Gauss's Divergence Theorem relating surface integral to volume integral. The outward flux of a continuously differentiable vector field {F} over a closed surface S bounding a volume V equals the volume integral of the divergence of {"
   },
   {
-    "id": "pyq-qp-math2-002-3749",
+    "id": "pyq-qp-math2-002-3774",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52338,7 +52664,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Stokes' Theorem relating line integral to surface integral of curl. The circulation of a vector field {F} around a closed boundary curve C equals the surface integral of the curl of {F} over any open surface S bounded by C : C {"
   },
   {
-    "id": "pyq-qp-math2-002-3750",
+    "id": "pyq-qp-math2-002-3775",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52351,7 +52677,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Write the Cauchy-Riemann (C-R) Equations in Cartesian coordinates for an analytic function f(z) = u(x, y) + i v(x, y) . For f(z) = u + iv to be analytic at z = x + iy , its partial derivatives must satisfy the Cauchy-Riemann equations: { u}{ x} = { v}{ y} {and} { u}{ y} = - { v}{"
   },
   {
-    "id": "pyq-qp-math2-002-3751",
+    "id": "pyq-qp-math2-002-3776",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52364,7 +52690,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper Define a Harmonic function. If u(x, y) is harmonic, what partial differential equation must it satisfy? A real-valued function (x, y) having continuous second-order partial derivatives is called Harmonic if it satisfies Laplace's Equation in two dimensions: ^2 = {"
   },
   {
-    "id": "pyq-qp-math2-002-3752",
+    "id": "pyq-qp-math2-002-3777",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52377,7 +52703,7 @@
     "keywords": "Mathematics I BMAT-001 pyq question paper State Cauchy's Residue Theorem for a closed contour C enclosing isolated singular points z 1, z 2, , z k . If f(z) is analytic inside and on a simple closed contour C except at a finite number of isolated singularities z 1, z 2, , z k within C , then: C f(z) \\, dz = "
   },
   {
-    "id": "pyq-qp-webtech-012-3753",
+    "id": "pyq-qp-webtech-012-3778",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52390,7 +52716,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper Differentiate between the Internet and the World Wide Web (WWW). 1. Internet: The global physical networking infrastructure connecting millions of computers, routers, and devices via TCP/IP protocols. 2. World Wide Web (WWW):"
   },
   {
-    "id": "pyq-qp-webtech-012-3754",
+    "id": "pyq-qp-webtech-012-3779",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52403,7 +52729,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper Explain the role of DNS (Domain Name System) and state its standard transport port number. DNS serves as the \"phonebook\" of the Internet, translating human-friendly domain names (e.g. www.mmumullana.org) into machine-readable IP addresses (e.g. 104.21"
   },
   {
-    "id": "pyq-qp-webtech-012-3755",
+    "id": "pyq-qp-webtech-012-3780",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52416,7 +52742,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper Differentiate between HTTP GET and POST request methods. 1. GET: Appends form data to URL query string (?key=val), cached by browsers, idempotent, bookmarks enabled, limited payload length (~2048 chars), insecure for "
   },
   {
-    "id": "pyq-qp-webtech-012-3756",
+    "id": "pyq-qp-webtech-012-3781",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52429,7 +52755,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper What are Semantic HTML5 tags? Name four semantic structural elements. Semantic HTML5 tags clearly describe their intended meaning and structure to both the browser and developer, improving accessibility (screen readers) and SEO ra"
   },
   {
-    "id": "pyq-qp-webtech-012-3757",
+    "id": "pyq-qp-webtech-012-3782",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52442,7 +52768,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper What is a Client-Side Image Map? Name the three HTML tags used to create it. A Client-Side Image Map is an interactive image with multiple clickable hyperlinked coordinate hotspot zones. The browser calculates click coordinates directly "
   },
   {
-    "id": "pyq-qp-webtech-012-3758",
+    "id": "pyq-qp-webtech-012-3783",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52455,7 +52781,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper What is a URL (Uniform Resource Locator)? Identify and explain its four main components using the example: https://www.mmumullana.org/admissions?year=2024. URL (Uniform Resource Locator) is a standardized address used to locate a resource on the Internet or a local network.\\ \\ Four Main Components: \\ 1. Scheme (Pro"
   },
   {
-    "id": "pyq-qp-webtech-012-3759",
+    "id": "pyq-qp-webtech-012-3784",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52468,7 +52794,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper Differentiate between block-level elements and inline elements in HTML. Give two examples of each. Block-Level Elements: \\ - Always start on a new line and take up the full width available (stretch from left to right margin).\\ - Create a \"block\" or rectangula"
   },
   {
-    "id": "pyq-qp-webtech-012-3760",
+    "id": "pyq-qp-webtech-012-3785",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52481,7 +52807,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper What are HTML5 data- attributes? Why are they used? Give a code example. HTML5 data- attributes (custom data attributes) allow developers to embed custom, private data directly in HTML elements without using non-standard attributes o"
   },
   {
-    "id": "pyq-qp-webtech-012-3761",
+    "id": "pyq-qp-webtech-012-3786",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52494,7 +52820,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper Differentiate between localStorage and sessionStorage in HTML5 Web Storage API. 1. localStorage: Data persists permanently on client disk across browser restarts and tab closures until explicitly cleared via JavaScript (localStorage.clear()"
   },
   {
-    "id": "pyq-qp-webtech-012-3762",
+    "id": "pyq-qp-webtech-012-3787",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52507,7 +52833,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper Write HTML5 code to embed an MP4 video with controls, autoplay muted, and a fallback message for unsupported browsers. Your browser does not support the HTML5 video tag."
   },
   {
-    "id": "pyq-qp-webtech-012-3763",
+    "id": "pyq-qp-webtech-012-3788",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52520,7 +52846,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper Explain the CSS Box Model components in order from innermost to outermost. From inside to outside: 1. Content: The actual text, image, or media element. 2. Padding: Transparent spacing between content and border. 3. Border: A styled li"
   },
   {
-    "id": "pyq-qp-webtech-012-3764",
+    "id": "pyq-qp-webtech-012-3789",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52533,7 +52859,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper What is the difference between \"display: none\" and \"visibility: hidden\" in CSS? 1. display: none: Completely removes the element from the document layout flow. It takes up ZERO physical space, and neighboring elements collapse to fill the g"
   },
   {
-    "id": "pyq-qp-webtech-012-3765",
+    "id": "pyq-qp-webtech-012-3790",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BTECH",
@@ -52546,7 +52872,7 @@
     "keywords": "Fundamentals of Web Technologies BCSE-012 pyq question paper What is a CSS Media Query? Write a media query that applies styling only on screens narrower than 768px. A CSS Media Query applies custom CSS rules conditionally based on device viewport width, resolution, or orientation, enabling responsive mobile design. : @media"
   },
   {
-    "id": "pyq-qp-bca-c-3766",
+    "id": "pyq-qp-bca-c-3791",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52559,7 +52885,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Differentiate between Algorithm and Pseudocode, and name the flowchart symbol for Decision. 1. Algorithm: Numbered natural-language sequence of unambiguous steps. 2. Pseudocode: Indented code-like structured notation easily convertible to C. 3. Decisio"
   },
   {
-    "id": "pyq-qp-bca-c-3767",
+    "id": "pyq-qp-bca-c-3792",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52572,7 +52898,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Who developed C at Bell Labs, and what are its two predecessor languages? 1. Developed by Dennis Ritchie in 1972 at AT&T Bell Laboratories . 2. Predecessor languages: BCPL (Martin Richards) and B (Ken Thompson)."
   },
   {
-    "id": "pyq-qp-bca-c-3768",
+    "id": "pyq-qp-bca-c-3793",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52585,7 +52911,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Evaluate (float)5 / 2 vs (float)(5 / 2) and name the conversion type. 1. (float)5 / 2 converts 5 explicitly to 5.0f before division 2.5 (Explicit Type Casting + Implicit promotion of 2 ). 2. (float)(5 / 2) performs integer divisio"
   },
   {
-    "id": "pyq-qp-bca-c-3769",
+    "id": "pyq-qp-bca-c-3794",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52598,7 +52924,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Compare while and do-while loops with minimum iteration counts. 1. while (Entry-Controlled): Tests condition before body; executes minimum 0 times . 2. do-while (Exit-Controlled): Runs body first, then tests while(cond); ; e"
   },
   {
-    "id": "pyq-qp-bca-c-3770",
+    "id": "pyq-qp-bca-c-3795",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52611,7 +52937,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper What happens if break; is omitted inside a switch-case block? Execution falls through sequentially into the statements of subsequent case blocks (even if their labels do not match) until a break; or closing } is reached."
   },
   {
-    "id": "pyq-qp-bca-c-3771",
+    "id": "pyq-qp-bca-c-3796",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52624,7 +52950,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Compare sizeof(s) vs strlen(s) for char s[20] = \"BCA\"; . 1. strlen(s) returns 3 (counts characters before \\0 ). 2. sizeof(s) returns 20 (total reserved byte size of array in RAM)."
   },
   {
-    "id": "pyq-qp-bca-c-3772",
+    "id": "pyq-qp-bca-c-3797",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52637,7 +52963,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Distinguish include vs include \"mydefs.h\" . 1. searches standard system compiler header folders first. 2. \"mydefs.h\" searches the current project directory first before falling back to system folders."
   },
   {
-    "id": "pyq-qp-bca-c-3773",
+    "id": "pyq-qp-bca-c-3798",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52650,7 +52976,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Distinguish between a Wild Pointer and a Dangling Pointer . 1. Wild Pointer: An uninitialized pointer holding random garbage ( int p; ). 2. Dangling Pointer: A pointer holding an address whose target RAM has already been"
   },
   {
-    "id": "pyq-qp-bca-c-3774",
+    "id": "pyq-qp-bca-c-3799",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52663,7 +52989,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Find sizeof(struct S) (ignoring padding) vs sizeof(union U) for members { char c; int i; double d; } ( 1B, 4B, 8B ). 1. Struct: Sums member sizes 1 + 4 + 8 = {13} bytes (16 bytes with alignment padding). 2. Union: Equals largest member size (1, 4, 8) = {8} bytes."
   },
   {
-    "id": "pyq-qp-bca-c-3775",
+    "id": "pyq-qp-bca-c-3800",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52676,7 +53002,7 @@
     "keywords": "Problem Solving using C BCA-C101 pyq question paper Name the two major runtime differences between malloc() and calloc() . 1. malloc(bytes) takes 1 argument and leaves RAM uninitialized (garbage) . 2. calloc(n, size) takes 2 arguments and zero-initializes every allocated byte to 0 ."
   },
   {
-    "id": "pyq-qp-bca-cf-3776",
+    "id": "pyq-qp-bca-cf-3801",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52689,7 +53015,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Expand GIGO and name the core switching hardware of the 1st, 2nd, 3rd, and 4th computer generations. 1. GIGO: Garbage In, Garbage Out (wrong inputs yield wrong outputs). 2. Generations: 1st Vacuum Tubes 2nd Transistors 3rd Integrated Circuits (ICs) 4th Micropro"
   },
   {
-    "id": "pyq-qp-bca-cf-3777",
+    "id": "pyq-qp-bca-cf-3802",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52702,7 +53028,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Differentiate SRAM vs DRAM on refresh requirement and typical placement. 1. SRAM: Flip-flop latches needing no periodic refresh , ultra-fast used in CPU Cache . 2. DRAM: Capacitor cells requiring refresh every few milliseconds, high "
   },
   {
-    "id": "pyq-qp-bca-cf-3778",
+    "id": "pyq-qp-bca-cf-3803",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52715,7 +53041,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Compare CD-R vs CD-RW and state the capacity of a single-layer DVD. 1. CD-R: Write Once, Read Many ( WORM ) — cannot be erased. 2. CD-RW: Phase-change disc erasable and rewritable ~1,000 times. 3. Single-Layer DVD Capacity: 4.7 "
   },
   {
-    "id": "pyq-qp-bca-cf-3779",
+    "id": "pyq-qp-bca-cf-3804",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52728,7 +53054,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Compare Resistive vs Capacitive Touch Screens with one real-world use of each. 1. Resistive: Mechanical pressure sheets; works with gloves/stylus (ATMs, kiosks). 2. Capacitive: Electrostatic glass; supports crisp clarity & Multi-Touch gest"
   },
   {
-    "id": "pyq-qp-bca-cf-3780",
+    "id": "pyq-qp-bca-cf-3805",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52741,7 +53067,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Distinguish OCR vs OMR vs MICR in one sentence each. 1. OCR: Converts scanned text images into editable digital text. 2. OMR: Reads darkened pencil/pen bubbles on MCQ exam sheets. 3. MICR: Reads magnetic iron-oxid"
   },
   {
-    "id": "pyq-qp-bca-cf-3781",
+    "id": "pyq-qp-bca-cf-3806",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52754,7 +53080,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Compare pressing Delete vs Shift + Delete on a file stored on Drive C: in Windows. 1. Delete : Moves the file to Recycle Bin so it can be Restored later. 2. Shift + Delete : Bypasses Recycle Bin and deletes the file entry permanently."
   },
   {
-    "id": "pyq-qp-bca-cf-3782",
+    "id": "pyq-qp-bca-cf-3807",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52767,7 +53093,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Write MS Word shortcut keys for: Find & Replace , Spell Check , Thesaurus , and Save As . 1. Find & Replace: Ctrl + H Spell Check: F7 . 2. Thesaurus: Shift + F7 Save As: F12 ."
   },
   {
-    "id": "pyq-qp-bca-cf-3783",
+    "id": "pyq-qp-bca-cf-3808",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52780,7 +53106,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Why does =B2 E 1 work correctly when dragged down via AutoFill whereas =B2 E1 fails? E1 is a Relative Reference that shifts to E2, E3... when dragged downward, whereas E 1 is an Absolute Reference that stays locked onto the fixed GST/Tax rate ce"
   },
   {
-    "id": "pyq-qp-bca-cf-3784",
+    "id": "pyq-qp-bca-cf-3809",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52793,7 +53119,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper Differentiate Slide Transition vs Object Animation in MS PowerPoint. 1. Transition: Visual effect between switching slides (Slide N N+1 ). 2. Animation: Motion effect on individual objects inside one slide (bullets, images, shape"
   },
   {
-    "id": "pyq-qp-bca-cf-3785",
+    "id": "pyq-qp-bca-cf-3810",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52806,7 +53132,7 @@
     "keywords": "Computer Fundamentals & MS Office BCA-C102 pyq question paper State the role of PowerPoint Speaker Coach and Canva Magic Design . 1. Speaker Coach: Evaluates rehearsal audio for WPM speed, filler words ( \"um\" ), and slide reading. 2. Canva Magic Design: AI generates complete styled .pptx -"
   },
   {
-    "id": "pyq-qp-bca-de-3786",
+    "id": "pyq-qp-bca-de-3811",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52819,7 +53145,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Encode decimal 47₁₀ in 8421 BCD and Excess-3 (X-3) code. 1. 8421 BCD: 4 = 0100 , 7 = 0111 0100 0111 . 2. Excess-3 ( +3 to digits): 4+3=7 ( 0111 ), 7+3=10 ( 1010 ) 0111 1010 ."
   },
   {
-    "id": "pyq-qp-bca-de-3787",
+    "id": "pyq-qp-bca-de-3812",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52832,7 +53158,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Convert binary 10110₂ to Gray Code and state why Gray code prevents encoder glitches. 1. Gray Code: G 4=1, G 3=1 0=1, G 2=0 1=1, G 1=1 1=0, G 0=1 0=1 11101 G . 2. Consecutive Gray steps flip only 1 bit (unit-distance), preventing multi-bit transi"
   },
   {
-    "id": "pyq-qp-bca-de-3788",
+    "id": "pyq-qp-bca-de-3813",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52845,7 +53171,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper State De Morgan's Two Theorems and write the Dual of A + AB = A . 1. De Morgan: {A+B} = {A} {B} and {AB} = {A}+ {B} . 2. Dual (swap + ↔ · ): A(A + B) = A ."
   },
   {
-    "id": "pyq-qp-bca-de-3789",
+    "id": "pyq-qp-bca-de-3814",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52858,7 +53184,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Why are NAND and NOR called Universal Gates ? Write gate equations for Half Subtractor . 1. Any basic/derived logic function ( NOT , AND , OR , XOR ) can be implemented solely using NANDs or solely using NORs. 2. Half Subtractor: Difference D = A B "
   },
   {
-    "id": "pyq-qp-bca-de-3790",
+    "id": "pyq-qp-bca-de-3815",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52871,7 +53197,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Write Minterm m 6 and Maxterm M 6 for variables (A, B, C) . 6 = 110₂ : Minterm m 6 ( 1 normal, 0 bar) = AB {C} ; Maxterm M 6 ( 0 normal, 1 bar) = {A} + {B} + C ."
   },
   {
-    "id": "pyq-qp-bca-de-3791",
+    "id": "pyq-qp-bca-de-3816",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52884,7 +53210,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Define Multiplexer vs De-Multiplexer and state pin counts of a BCD-to-Decimal Decoder . 1. MUX ( 2ⁿ:1 ): Selects 1 of 2^n inputs onto 1 output; DEMUX ( 1:2ⁿ ): Distributes 1 input across 2^n outputs. 2. BCD-to-Decimal ( 7442 ): 4 BCD inputs 10 deci"
   },
   {
-    "id": "pyq-qp-bca-de-3792",
+    "id": "pyq-qp-bca-de-3817",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52897,7 +53223,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Define Fan-Out and Speed–Power Product (Figure of Merit) of digital ICs. 1. Fan-Out: Maximum identical gate loads driven cleanly by 1 output ( ~10 TTL, 50+ CMOS). 2. SPP: Propagation delay Power dissipation ( t p P D in pJ — smaller "
   },
   {
-    "id": "pyq-qp-bca-de-3793",
+    "id": "pyq-qp-bca-de-3818",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52910,7 +53236,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Compare a Latch vs a Flip-Flop and write the JK Characteristic Equation . 1. Latch: Level-triggered (tracks inputs whenever Enable=1); Flip-Flop: Edge-triggered (updates strictly on clock ↑ / ↓ edge). 2. JK Eq: Q {n+1} = J {Q n} + {K}"
   },
   {
-    "id": "pyq-qp-bca-de-3794",
+    "id": "pyq-qp-bca-de-3819",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52923,7 +53249,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper How many clock pulses load and retrieve an 8-bit byte in SISO vs PIPO shift registers? 1. SISO: n + (n-1) = 8 + 7 = {15 { clock pulses}} . 2. PIPO: 1 clock pulse (fastest parallel transfer)."
   },
   {
-    "id": "pyq-qp-bca-de-3795",
+    "id": "pyq-qp-bca-de-3820",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52936,7 +53262,7 @@
     "keywords": "Digital Electronics BCA-C103 pyq question paper Compare Ring Counter vs Johnson Counter modulus for 4 Flip-Flops . 1. Ring Counter ( Q { {last}} D 0 ): MOD-4 ( 4 states, seed 1000 ). 2. Johnson Counter ( {Q { {last}}} D 0 ): MOD-8 ( 8 states, self-starts from 0000 )."
   },
   {
-    "id": "pyq-qp-bca-it-3796",
+    "id": "pyq-qp-bca-it-3821",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52949,7 +53275,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper List the 5 Components of Information Technology and distinguish Data vs Information . 1. 5 Components: Hardware, Software, Data, Networks/Telecom, and People & Procedures. 2. Raw unorganized facts are Data ; meaningful processed context is Inform"
   },
   {
-    "id": "pyq-qp-bca-it-3797",
+    "id": "pyq-qp-bca-it-3822",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52962,7 +53288,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper Distinguish Intranet vs Extranet and compute cables for a 5-Node Full Mesh . 1. Intranet: Private internal organizational network; Extranet: Controlled portal shared with external business partners. 2. 5-Node Full Mesh: 5(5-1)/2 = {10 { "
   },
   {
-    "id": "pyq-qp-bca-it-3798",
+    "id": "pyq-qp-bca-it-3823",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52975,7 +53301,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper Compare Search Engine ( Google ) vs Meta Search Engine ( Dogpile ) . 1. Search Engine: Crawls web links and queries its own massive Inverted Index . 2. Meta Search Engine: Maintains no large crawl index; queries multiple search e"
   },
   {
-    "id": "pyq-qp-bca-it-3799",
+    "id": "pyq-qp-bca-it-3824",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -52988,7 +53314,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper State the full form of DNS and compare bit lengths of IPv4 vs IPv6 . 1. DNS: Domain Name System (maps domain names to IPs). 2. IPv4: 32-bit ( 192.168.1.1 ) vs IPv6: 128-bit hexadecimal."
   },
   {
-    "id": "pyq-qp-bca-it-3800",
+    "id": "pyq-qp-bca-it-3825",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -53001,7 +53327,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper Write default port numbers and functions for Telnet , FTP , and HTTP . Telnet ( 23 ): Plaintext remote CLI FTP ( 20/21 ): File transfer HTTP ( 80 ): Web page transfer ( HTTPS 443 )."
   },
   {
-    "id": "pyq-qp-bca-it-3801",
+    "id": "pyq-qp-bca-it-3826",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -53014,7 +53340,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper Contrast Cc: vs Bcc: header fields in e-mail. 1. Cc (Carbon Copy): All recipients can see every To / Cc email address. 2. Bcc (Blind Carbon Copy): Recipients are hidden from each other—protecting privacy in"
   },
   {
-    "id": "pyq-qp-bca-it-3802",
+    "id": "pyq-qp-bca-it-3827",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -53027,7 +53353,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper Expand MIME and contrast POP3 vs IMAP for checking email across phone and laptop. 1. MIME: Multipurpose Internet Mail Extensions (allows PDFs/images/HTML over SMTP). 2. POP3 downloads to 1 PC locally, whereas IMAP keeps inbox & Read status sy"
   },
   {
-    "id": "pyq-qp-bca-it-3803",
+    "id": "pyq-qp-bca-it-3828",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -53040,7 +53366,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper State the 3 CIA Security Principles and match DDoS to the principle it breaks. 1. CIA Triad: Confidentiality, Integrity, Availability . 2. DDoS floods server bandwidth until offline, breaking Availability ."
   },
   {
-    "id": "pyq-qp-bca-it-3804",
+    "id": "pyq-qp-bca-it-3829",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
@@ -53053,7 +53379,7 @@
     "keywords": "Introduction to Information Technology BCA-C104 pyq question paper Distinguish a Computer Virus from a Worm . 1. Virus: Attaches to a host file and requires human execution to spread. 2. Worm: Standalone malware self-replicating automatically over networks with zero use"
   },
   {
-    "id": "pyq-qp-bca-it-3805",
+    "id": "pyq-qp-bca-it-3830",
     "type": "papers",
     "targetTab": "question-papers",
     "program": "BCA",
