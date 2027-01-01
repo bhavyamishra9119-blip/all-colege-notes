@@ -424,10 +424,62 @@ async function main() {
     // Mobile 360px overflow spot check
     await page.setViewportSize({ width: 360, height: 800 });
     await page.waitForTimeout(250);
-    const mobileOverflow = await page.evaluate(() => {
+    let mobileOverflow = await page.evaluate(() => {
       const card = document.querySelector('.acn-lab-card');
       return card ? Math.max(0, Math.round(card.getBoundingClientRect().width - window.innerWidth)) : 0;
     });
+
+    // FlashcardsDeck 360x800 Cyber + Digital check
+    const revBtn = page.locator('button', { hasText: /Exam Revision/i }).first();
+    if (await revBtn.count()) {
+      await revBtn.click();
+      await page.waitForTimeout(350);
+      const launchBtn = page.locator('.flashcards-launch-btn').first();
+      await launchBtn.waitFor({ timeout: 5000 });
+      await launchBtn.click();
+      await page.waitForSelector('[role="dialog"]', { timeout: 5000 });
+      await page.waitForTimeout(200);
+
+      const showAnsBtn = page.locator('[role="dialog"] button', { hasText: /Show Answer/i }).first();
+      if (await showAnsBtn.count()) {
+        await showAnsBtn.click();
+        await page.waitForTimeout(150);
+      }
+
+      for (const mode of ['cyber', 'digital']) {
+        await page.evaluate((m) => {
+          document.body.classList.toggle('theme-clean', m === 'digital');
+          document.body.classList.toggle('theme-cyber', m === 'cyber');
+        }, mode);
+        await page.waitForTimeout(150);
+        const deckIssues = await page.evaluate((m) => {
+          const dlg = document.querySelector('[role="dialog"]');
+          if (!dlg) return [`Flashcards dialog missing in ${m} mode`];
+          const cardBox = dlg.firstElementChild?.getBoundingClientRect();
+          const probs = [];
+          if (cardBox && cardBox.width > window.innerWidth + 1) {
+            probs.push(`Flashcards modal overflow (${Math.round(cardBox.width - window.innerWidth)}px) in ${m} mode`);
+          }
+          const ratingBtns = Array.from(dlg.querySelectorAll('button')).filter((b) =>
+            /^(Again|Hard|Good|Easy)/i.test(b.textContent.trim())
+          );
+          if (ratingBtns.length !== 4) {
+            probs.push(`Expected 4 rating buttons in ${m} mode, found ${ratingBtns.length}`);
+          }
+          for (const rb of ratingBtns) {
+            const r = rb.getBoundingClientRect();
+            if (r.right > window.innerWidth + 1 || r.left < -1) {
+              probs.push(`Rating button "${rb.textContent.trim()}" clipped on 360px in ${m} mode`);
+            }
+          }
+          return probs;
+        }, mode);
+        unitProblems.push(...deckIssues);
+      }
+
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(150);
+    }
 
     console.log('CRAWL_SUMMARY:', JSON.stringify({ subjectsAudited, unitsAudited, issueCount: unitProblems.length }));
     if (unitProblems.length > 0) {

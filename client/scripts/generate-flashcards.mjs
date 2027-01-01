@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -50,11 +51,21 @@ function cleanCell(cell) {
     .trim();
 }
 
+function makeStableCardId(subjectId, unitNum, frontText) {
+  const hash = crypto
+    .createHash('sha1')
+    .update(`${subjectId}|u${unitNum}|${String(frontText || '').toLowerCase()}`)
+    .digest('hex')
+    .slice(0, 10);
+  return `${subjectId}-u${unitNum}-${hash}`;
+}
+
 function extractCardsFromMarkdown(rawMd, meta, unitNum) {
   const clean = stripFencesAndVisuals(rawMd);
   const lines = clean.split(/\r?\n/);
   const cards = [];
   const seenFronts = new Set();
+  const seenIds = new Set();
 
   const pushCard = (kind, front, back) => {
     const f = cleanCell(front);
@@ -64,8 +75,15 @@ function extractCardsFromMarkdown(rawMd, meta, unitNum) {
     const dedup = f.toLowerCase().slice(0, 80);
     if (seenFronts.has(dedup)) return;
     seenFronts.add(dedup);
+    let id = makeStableCardId(meta.id, unitNum, f);
+    if (seenIds.has(id)) {
+      let n = 2;
+      while (seenIds.has(`${id}-${n}`)) n += 1;
+      id = `${id}-${n}`;
+    }
+    seenIds.add(id);
     cards.push({
-      id: `${meta.id}-u${unitNum}-${cards.length + 1}`,
+      id,
       subjectId: meta.id,
       subjectCode: meta.code,
       subjectName: meta.name,
