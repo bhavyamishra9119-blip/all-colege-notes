@@ -21,7 +21,7 @@ import MermaidDiagramBlock from './MermaidDiagramBlock';
  * - ```math_check        -> MathVerifyBlock (deterministic JS solver verification)
  * - ```illustration      -> AiIllustrationBlock (/api/generate-diagram-image + cache)
  */
-export function VisualBlockRouter({ language, code, paperMode = false, activeStepIndex = null, onStepChange = null }) {
+export function VisualBlockRouter({ language, code, paperMode = false, activeStepIndex = null, onStepChange = null, compactInDeck = false }) {
   if (language === 'interactive_lab') {
     return <InteractiveLabRouter rawJson={code} paperMode={paperMode} />;
   }
@@ -39,6 +39,7 @@ export function VisualBlockRouter({ language, code, paperMode = false, activeSte
         paperMode={paperMode}
         activeStepIndex={activeStepIndex}
         onStepChange={onStepChange}
+        compactInDeck={compactInDeck}
       />
     );
   }
@@ -420,7 +421,7 @@ function RawStepSvg({ rawSvg }) {
   return <div ref={wrapRef} className="visual-diagram-container" dangerouslySetInnerHTML={{ __html: safeSvg }} />;
 }
 
-function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStepIndex = null, onStepChange = null }) {
+function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStepIndex = null, onStepChange = null, compactInDeck = false }) {
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const compiledFlow = useMemo(() => compileFlowchartGraphSpec(rawJson), [rawJson]);
@@ -467,7 +468,7 @@ function SchematicBlock({ language = 'schematic', rawJson, paperMode, activeStep
   }
 
   if (spec.type !== 'right_triangle') {
-    return <SmartDiagramRenderer rawJson={normalizedJson} paperMode={paperMode} />;
+    return <SmartDiagramRenderer rawJson={normalizedJson} paperMode={paperMode} compactInDeck={compactInDeck} />;
   }
 
   const A = { x: 95, y: 230 };
@@ -647,11 +648,11 @@ function StepDiagramsBlock({ spec, rawJson, paperMode, activeStepIndex = null, o
             />
           )}
           {current.schematic ? (
-            <VisualBlockRouter language="schematic" code={JSON.stringify(current.schematic)} paperMode={paperMode} />
+            <VisualBlockRouter language="schematic" code={JSON.stringify(current.schematic)} paperMode={paperMode} compactInDeck />
           ) : current.chart ? (
-            <VisualBlockRouter language="chart" code={JSON.stringify(current.chart)} paperMode={paperMode} />
+            <VisualBlockRouter language="chart" code={JSON.stringify(current.chart)} paperMode={paperMode} compactInDeck />
           ) : current.diagram ? (
-            <SmartDiagramRenderer rawJson={JSON.stringify(current.diagram)} paperMode={paperMode} />
+            <SmartDiagramRenderer rawJson={JSON.stringify(current.diagram)} paperMode={paperMode} compactInDeck />
           ) : current.svg ? (
             <RawStepSvg rawSvg={current.svg} />
           ) : (

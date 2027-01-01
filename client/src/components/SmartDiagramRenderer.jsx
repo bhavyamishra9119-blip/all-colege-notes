@@ -544,12 +544,17 @@ export function CircuitNetlistSvg({ spec = {}, paperMode = false }) {
         const kind = String(b.kind || 'wire').toLowerCase();
         const strokeCol = b.highlight ? c.highlight : kind === 'resistor' ? c.resistor : kind === 'vsource' ? c.source : kind === 'isource' ? c.current : kind === 'inductor' ? c.inductor : kind === 'capacitor' ? c.capacitor : kind === 'diode' ? c.diode : c.wire;
 
-        // Place branch label neatly perpendicular to branch direction
+        // Place branch label neatly outside component symbols (clear of r=20 source rims)
         const nx = -dy / len;
         const ny = dx / len;
-        const labelOffset = Math.abs(dy) > Math.abs(dx) ? 30 : -24;
-        const lx = mx + (Math.abs(dy) > Math.abs(dx) ? (mx > nodeMap.width / 2 ? 26 : -26) : nx * labelOffset);
-        const ly = my + (Math.abs(dy) > Math.abs(dx) ? 4 : ny * labelOffset);
+        const isVertical = Math.abs(dy) > Math.abs(dx);
+        const isSource = kind === 'vsource' || kind === 'isource';
+        const vertOffset = isSource ? 38 : 26;
+        const horizOffset = isSource ? -32 : -24;
+        const onRightSide = mx > nodeMap.width / 2;
+        const lx = mx + (isVertical ? (onRightSide ? vertOffset : -vertOffset) : nx * horizOffset);
+        const ly = my + (isVertical ? 4 : ny * horizOffset);
+        const labelAnchor = isVertical ? (onRightSide ? 'start' : 'end') : 'middle';
         const labelText = b.label || (b.value !== undefined ? `${b.value}${kind === 'resistor' ? 'Ω' : kind === 'vsource' ? 'V' : kind === 'isource' ? 'A' : ''}` : '');
 
         return (
@@ -630,7 +635,7 @@ export function CircuitNetlistSvg({ spec = {}, paperMode = false }) {
               <text
                 x={lx}
                 y={ly}
-                textAnchor="middle"
+                textAnchor={labelAnchor}
                 fill={strokeCol}
                 fontSize="12.5"
                 fontWeight="700"
@@ -914,7 +919,7 @@ function FreeBodySvg({ spec = {}, paperMode = false }) {
   );
 }
 
-export default function SmartDiagramRenderer({ rawJson, paperMode = false }) {
+export default function SmartDiagramRenderer({ rawJson, paperMode = false, compactInDeck = false }) {
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
@@ -993,35 +998,60 @@ export default function SmartDiagramRenderer({ rawJson, paperMode = false }) {
 
   return (
     <>
-      <div className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
-        <div className="ai-diagram-header">
-          <span className="ai-diagram-badge">📐 Precision Mathematical Diagram</span>
-          <div className="ai-diagram-actions">
-            <button type="button" onClick={() => setShowSource((s) => !s)}>
-              <Code2 size={13} /> {showSource ? 'Diagram' : 'JSON'}
+      {compactInDeck ? (
+        <div className="ai-diagram-deck-inner">
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px', marginBottom: '4px' }}>
+            <button type="button" className="step-deck-mini-btn" onClick={() => setShowSource((s) => !s)}>
+              <Code2 size={12} /> {showSource ? 'Diagram' : 'JSON'}
             </button>
-            <button type="button" onClick={handleCopy}>
-              {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+            <button type="button" className="step-deck-mini-btn" onClick={handleDownloadSvg}>
+              <Download size={12} /> SVG
             </button>
-            <button type="button" onClick={handleDownloadSvg}>
-              <Download size={13} /> SVG
-            </button>
-            <button type="button" onClick={() => setZoomOpen(true)}>
-              <Maximize2 size={13} />
+            <button type="button" className="step-deck-mini-btn" onClick={() => setZoomOpen(true)} title="Expand diagram">
+              <Maximize2 size={12} />
             </button>
           </div>
+          {showSource ? (
+            <pre className="ai-diagram-source">
+              <code>{rawJson}</code>
+            </pre>
+          ) : (
+            <div ref={svgContainerRef} className="ai-diagram-canvas is-inline-svg is-compact-in-deck">
+              {diagramSvg}
+            </div>
+          )}
         </div>
-
-        {showSource ? (
-          <pre className="ai-diagram-source">
-            <code>{rawJson}</code>
-          </pre>
-        ) : (
-          <div ref={svgContainerRef} className="ai-diagram-canvas is-inline-svg">
-            {diagramSvg}
+      ) : (
+        <div className={`ai-diagram-card ${paperMode ? 'paper' : ''}`}>
+          <div className="ai-diagram-header">
+            <span className="ai-diagram-badge">📐 Precision Mathematical Diagram</span>
+            <div className="ai-diagram-actions">
+              <button type="button" onClick={() => setShowSource((s) => !s)}>
+                <Code2 size={13} /> {showSource ? 'Diagram' : 'JSON'}
+              </button>
+              <button type="button" onClick={handleCopy}>
+                {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+              </button>
+              <button type="button" onClick={handleDownloadSvg}>
+                <Download size={13} /> SVG
+              </button>
+              <button type="button" onClick={() => setZoomOpen(true)}>
+                <Maximize2 size={13} />
+              </button>
+            </div>
           </div>
-        )}
-      </div>
+
+          {showSource ? (
+            <pre className="ai-diagram-source">
+              <code>{rawJson}</code>
+            </pre>
+          ) : (
+            <div ref={svgContainerRef} className="ai-diagram-canvas is-inline-svg">
+              {diagramSvg}
+            </div>
+          )}
+        </div>
+      )}
 
       {zoomOpen && (
         <div className="ai-diagram-modal-backdrop" onClick={() => setZoomOpen(false)}>

@@ -441,24 +441,80 @@ export default function RichNotesRenderer({ content = '', paperMode = false, isS
     return () => cancelAnimationFrame(rafId);
   }, [segments, paperMode]);
 
-  const firstStepIdx = useMemo(() => segments.findIndex((s) => isStepDiagramsSegment(s)), [segments]);
-  const hasProseForSplit = useMemo(
-    () => firstStepIdx !== -1 && segments.some((s, i) => i !== firstStepIdx && s.type === 'markdown' && s.content.trim().length > 40),
-    [segments, firstStepIdx]
-  );
+  const layoutBlocks = useMemo(() => {
+    const stepIndices = [];
+    segments.forEach((s, i) => {
+      if (isStepDiagramsSegment(s)) stepIndices.push(i);
+    });
+    if (stepIndices.length === 0) {
+      return segments.map((seg, idx) => ({ kind: 'single', seg, idx }));
+    }
+
+    const claimed = new Set();
+    const groups = new Map(); // stepIdx -> { introIdx, proseIndices }
+
+    for (let k = 0; k < stepIndices.length; k++) {
+      const sIdx = stepIndices[k];
+      const nextStepIdx = k + 1 < stepIndices.length ? stepIndices[k + 1] : segments.length;
+      const proseIndices = [];
+
+      // Claim immediately preceding markdown segment if unclaimed & prose-only
+      if (sIdx - 1 >= 0 && !claimed.has(sIdx - 1) && segments[sIdx - 1].type === 'markdown') {
+        const prevTxt = segments[sIdx - 1].content.trim();
+        if (prevTxt.length > 0) {
+          claimed.add(sIdx - 1);
+          proseIndices.push(sIdx - 1);
+        }
+      }
+
+      // Claim following markdown segments up to next visual block or next step deck's intro
+      const stopBefore = nextStepIdx < segments.length && segments[nextStepIdx - 1]?.type === 'markdown'
+        ? nextStepIdx - 1
+        : nextStepIdx;
+      for (let j = sIdx + 1; j < stopBefore; j++) {
+        if (segments[j].type !== 'markdown') break;
+        if (segments[j].content.trim().length > 0) {
+          claimed.add(j);
+          proseIndices.push(j);
+        }
+      }
+
+      if (proseIndices.length > 0) {
+        claimed.add(sIdx);
+        groups.set(sIdx, { stepSeg: segments[sIdx], proseIndices });
+      }
+    }
+
+    const blocks = [];
+    for (let i = 0; i < segments.length; i++) {
+      if (groups.has(i)) {
+        const g = groups.get(i);
+        blocks.push({
+          kind: 'split',
+          key: `split-${i}`,
+          stepSeg: g.stepSeg,
+          proseSegments: g.proseIndices.map((idx) => ({ seg: segments[idx], idx })),
+        });
+      } else if (!claimed.has(i)) {
+        blocks.push({ kind: 'single', seg: segments[i], idx: i });
+      }
+    }
+    return blocks;
+  }, [segments]);
 
   return (
     <div ref={rootRef} className={`rich-notes-renderer note-content ${paperMode ? 'paper-mode' : 'dark-mode'}`}>
-      {hasProseForSplit ? (
-        <AiStepSyncSplit
-          stepSeg={segments[firstStepIdx]}
-          proseSegments={segments
-            .map((seg, idx) => ({ seg, idx }))
-            .filter(({ idx }) => idx !== firstStepIdx)}
-          paperMode={paperMode}
-        />
-      ) : (
-        segments.map((seg, idx) => renderStandardSegment(seg, idx, paperMode))
+      {layoutBlocks.map((b) =>
+        b.kind === 'split' ? (
+          <AiStepSyncSplit
+            key={b.key}
+            stepSeg={b.stepSeg}
+            proseSegments={b.proseSegments}
+            paperMode={paperMode}
+          />
+        ) : (
+          renderStandardSegment(b.seg, b.idx, paperMode)
+        )
       )}
     </div>
   );
