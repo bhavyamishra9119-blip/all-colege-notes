@@ -89,6 +89,15 @@ export function replaceLatexSymbols(input = '') {
     });
 
   str = str.replace(/\\text\{([^{}]+)\}/g, '$1');
+  // Precomposed LaTeX diacritics (hat, bar/overline, vec, partial, nabla)
+  str = str
+    .replace(/\\hat\{\s*y\s*\}/g, 'ŷ')
+    .replace(/\\hat\{\s*Y\s*\}/g, 'Ŷ')
+    .replace(/\\hat\{\s*([A-Za-z])\s*\}/g, '$1\u0302')
+    .replace(/\\(?:bar|overline)\{\s*([A-Za-z0-9]+)\s*\}/g, '$1\u0304')
+    .replace(/\\vec\{\s*([A-Za-z0-9]+)\s*\}/g, '$1\u20D7')
+    .replace(/\\partial(?![a-zA-Z])/g, '∂')
+    .replace(/\\nabla(?![a-zA-Z])/g, '∇');
   for (const [tex, sym] of Object.entries(GREEK_AND_SYMBOLS)) {
     str = str.split(tex).join(sym);
   }

@@ -56,6 +56,20 @@
 | **JK Flip-Flop** | $J, K$ | $Q_{n+1} = J\overline{Q_n} + \overline{K}Q_n$ | Fixes RS `1,1` forbidden state ($J$ = Set control, $K$ = Reset control)! **$J=1, K=1 \implies$ Toggle ($\overline{Q_n}$)** |
 | **JK Master–Slave FF** | $J, K$ | $Q_{n+1} = J\overline{Q_n} + \overline{K}Q_n$ | **Two cascaded flip-flops** (Master on `CLK=1`, Slave on `CLK=0` via inverter) — completely **eliminates Race-Around Condition** |
 
+### Individual Flip-Flop Truth Tables (SR, D & T)
+
+| $S$ | $R$ | $Q_{n+1}$ (SR FF) |
+| :---: | :---: | :--- |
+| `0` | `0` | $Q_n$ (Hold) |
+| `0` | `1` | `0` (Reset) |
+| `1` | `0` | `1` (Set) |
+| `1` | `1` | **Invalid** |
+
+| $D$ | $Q_{n+1}$ (D FF) | $T$ | $Q_{n+1}$ (T FF) |
+| :---: | :--- | :---: | :--- |
+| `0` | `0` (Reset) | `0` | $Q_n$ (Hold) |
+| `1` | `1` (Set) | `1` | $\overline{Q_n}$ (Toggle) |
+
 ### Truth Summary Table (JK Flip-Flop & Derived D / T)
 
 | $J$ | $K$ | $Q_{n+1}$ | Mode Name | Equivalent $D$ / $T$ Input |

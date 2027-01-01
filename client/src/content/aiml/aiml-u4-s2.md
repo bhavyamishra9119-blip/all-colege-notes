@@ -237,6 +237,15 @@ tagged as both Action AND Sci-Fi).
 passes a linear weighted sum through the S-shaped Sigmoid Function: P(y = 1) = 1 / (1 + e−(w·x + b)) (where e ≈ 2.718 is Euler's number, w is the weight vector, x is the input vector, and b is the bias), outputting a probability between 0 and 1.
 - **Decision Rule:** If P ≥ 0.5 → Class 1; else → Class 0. Fast, interpretable baseline for binary tasks.
 
+##### 1b. Neural Networks: Forward Pass, Backpropagation & Activations (Exam Essential)
+- **Forward Pass:** Inputs $(x_1, x_2)$ multiply by weights ($w_{11}, w_{12}, w_{21}, w_{22}$) to compute hidden pre-activations $z_j = \sum w_{ij} x_i + b_j$, pass through activation $h_j = \sigma(z_j)$, and produce output prediction $\hat{y}$ and Loss $L(\hat{y}, y)$.
+- **Backpropagation (Chain Rule Gradient Flow):** Propagates loss gradients backward from output to input layers ($\frac{\partial L}{\partial w_{ij}} = \frac{\partial L}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial h_j} \cdot \frac{\partial h_j}{\partial z_j} \cdot x_i$) to update weights via Gradient Descent: $w_{ij} \leftarrow w_{ij} - \eta \frac{\partial L}{\partial w_{ij}}$.
+
+| Activation Function | Formula $f(z)$ | Derivative $f'(z)$ | Key Advantage / Risk |
+| :--- | :--- | :--- | :--- |
+| **Sigmoid ($\sigma$)** | $\frac{1}{1 + e^{-z}}$ | $\sigma(z)(1 - \sigma(z))$ | Smooth $[0,1]$ probability; **Vanishing Gradient** (max $f'=0.25$) |
+| **ReLU** | $\max(0, z)$ | $1$ for $z > 0$; $0$ for $z \le 0$ | Fast deep convergence; **Dying ReLU** when $z \le 0$ |
+
 ##### 2. Decision Tree Classifier (Rule-Splitting Tree)
 
 - **Core Idea:** Recursively splits the dataset at internal nodes using the best feature question

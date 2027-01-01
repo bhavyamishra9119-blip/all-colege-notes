@@ -122,7 +122,7 @@ router.get('/status', (req, res) => {
     status: 'online',
     portal: 'College Notes & Study Hub',
     totalSubjects: subjects.length,
-    apkVersion: '2.2.57',
+    apkVersion: '2.2.58',
     apkDownloadUrl: 'https://github.com/bhavyamishra9119-blip/all-colege-notes/releases/latest/download/campus-notes.apk',
     storage: supabaseStore.isSupabaseConfigured() ? 'supabase-postgresql' : 'memory-fallback',
     adminAuthConfigured: isAdminConfigured(),
@@ -1382,15 +1382,15 @@ function buildNotesBuilderSystemPrompt(opts = {}) {
 - Include formal definitions, axioms/theorems, full step-by-step derivations, intuitive analogies, edge cases, and detailed exam-ready 10-14 mark prose answers.
 - Keep diagrams minimal (at most 1 summary flowchart if essential); prioritize rich, deep written explanation.`,
     'diagram-heavy': `STYLE: DIAGRAM, FLOWCHART & VISUAL-HEAVY NOTES.
-- Visual-first structure! Explain EVERY major concept primarily through \`\`\`mermaid diagrams, \`\`\`chart plots, \`\`\`schematic geometry, or \`\`\`illustration blocks (ZERO raw <svg>).
+- Visual-first structure! Explain EVERY major concept primarily through \`\`\`schematic (\`"type":"flowchart_graph"\`, \`"circuit_netlist"\`, \`"dsa_trace"\`), \`\`\`chart plots, or \`\`\`interactive_lab blocks (ZERO raw <svg> and ZERO \`\`\`illustration).
 - Include at least 3 to 5 distinct visual blocks matching each concept cleanly.
 - Keep prose ultra-concise (short bullet captions under each diagram instead of long paragraphs).`,
     'balanced': `STYLE: BALANCED MASTER NOTES.
-- Combine clear, structured explanations with 2-3 rich \`\`\`mermaid ... \`\`\` flowcharts/architecture diagrams, comparison tables, KaTeX equations, and exam tips.`,
+- Combine clear, structured explanations with 2-3 rich \`\`\`schematic \`{"type":"flowchart_graph",...}\` diagrams, comparison tables, KaTeX equations, and exam tips.`,
     'exam-cram': `STYLE: LAST-NIGHT EXAM CHEAT SHEET.
-- Ultra-dense high-yield revision format: bulleted takeaways, Formula Matrix table, memory mnemonics, common university exam traps, and 1 compact overview \`\`\`mermaid\`\`\` flowchart.`,
+- Ultra-dense high-yield revision format: bulleted takeaways, Formula Matrix table, memory mnemonics, common university exam traps, and 1 compact overview \`\`\`schematic \`{"type":"flowchart_graph",...}\` flowchart.`,
     'code-lab': `STYLE: PRACTICAL CODE & LAB ARCHITECT.
-- Include complete, runnable, well-commented code blocks (\`\`\`c, \`\`\`python, etc.), an algorithm execution \`\`\`mermaid\`\`\` flowchart, dry-run step trace table, time/space complexity, and viva-voce Q&A.`
+- Include complete, runnable, well-commented code blocks (\`\`\`c, \`\`\`python, etc.), an algorithm execution \`\`\`schematic \`{"type":"flowchart_graph",...}\` flowchart, dry-run step trace table, time/space complexity, and viva-voce Q&A.`
   };
 
   const baseRules = `You are "Bhavya's AI Assistant" integrated inside All College Notes (Engineering Academic Portal).
@@ -1405,10 +1405,10 @@ CRITICAL FORMATTING RULES:
    - For \`mindmap\`, use pure indentation ONLY (never \`-->\` arrows or \`{}\` braces inside mindmap nodes).
    - NEVER put HTML tags like <br/> inside mindmap nodes or unquoted labels. Keep node IDs simple alphanumeric (A, B, N1, S1).
 2. VISUAL ENGINE ROUTING (STRICT — ZERO RAW <svg>):
-   - Flows/trees/sequences/ERDs -> \`\`\`mermaid
+   - Flows/architectures/trees -> ALWAYS use typed JSON \`\`\`schematic \`{"type":"flowchart_graph","direction":"TD","nodes":[{"id":"U","label":"User"}],"edges":[{"from":"U","to":"IE","label":"Query","arrow":"-->"}]}\` (NEVER write raw \`\`\`mermaid for flowcharts; only use raw \`\`\`mermaid for \`sequenceDiagram\`, \`stateDiagram-v2\`, \`erDiagram\`, or \`mindmap\`).
    - Waveforms/math plots/bar-line data -> \`\`\`chart JSON (fields: title, xLabel, yLabel, preset ["sine"|"cosine"|"damped_sine"|"exponential_growth"|"exponential_decay"|"step"] or series, amplitude, cycles, markLines, footer)
-   - Triangles & electrical circuits -> \`\`\`schematic JSON using type \`"right_triangle"\`, \`"norton_equivalent"\`, \`"thevenin_equivalent"\`, or \`"series_rlc"\`.
-   - NEVER output raw \`<svg>\` HTML or raw \`\`\`illustration prompt descriptions.
+   - Triangles & electrical circuits -> \`\`\`schematic JSON using type \`"circuit_netlist"\`, \`"right_triangle"\`, \`"norton_equivalent"\`, \`"thevenin_equivalent"\`, or \`"series_rlc"\`.
+   - NEVER output raw \`<svg>\` HTML or \`\`\`illustration blocks.
 3. KATEX MATH & TABLES:
    - ${includeMath ? 'Use $...$ for inline math (including units inside $...$, e.g. $R_{23} = \\frac{24}{7}\\,\\Omega$) and $$...$$ ONLY on its own standalone blank line for display equations. ALWAYS use stacked \\frac{num}{den} (NEVER single-line slash fractions like (w0 L)/R or Vth^2/(4 Rth)) and brace every multi-character subscript ($V_{th}$, $R_{th}$, $R_L$, $P_{\\max}$, $I_{sc}$, $V_{rms}$, $R_{eq}$); NEVER write bare Vth/Rth/RL or unbraced P_max in prose or formulas.' : 'Keep mathematical notation light and intuitive.'}
    - ${includeTables ? 'Inside Markdown tables, limit to 3–4 compact columns and NEVER use raw || inside cells (always write $I_N \\\\parallel R_N$).' : ''}

@@ -30,7 +30,6 @@ import { initialSubjects, academicYears } from '../data/mockData';
 import { downloadPdf } from '../utils/pdfDownloadHelper';
 import { loadSubjectNotes } from '../data/notesDataLoader';
 import HeroWebGLSlides from './HeroWebGLSlides';
-import ProgramSwitcher from './ProgramSwitcher';
 
 /* -------------------------------------------------------------------------
    ACTIVE 5 CORE SUBJECTS (All other subject cards are inactive / dead)
@@ -336,9 +335,6 @@ export default function NowShowing({ activeProgram = 'BTECH', onChangeProgram, o
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: 0 }}>Subject Catalog</h2>
-              {onChangeProgram && (
-                <ProgramSwitcher activeProgram={activeProgram} onChangeProgram={onChangeProgram} compact />
-              )}
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: 0 }}>
               {activeProgram === 'BCA'

@@ -166,7 +166,7 @@ export default function App() {
     const isDigital = uiTheme === 'clean';
     document.documentElement.setAttribute('data-theme', isDigital ? 'digital' : 'cyber');
     document.body.classList.toggle('theme-clean', isDigital);
-    document.body.classList.toggle('theme-paper', isDigital);
+    document.body.classList.remove('theme-paper');
     document.body.classList.toggle('theme-cyber', !isDigital);
     document.body.classList.toggle('theme-dark', !isDigital);
     document.body.classList.remove('theme-light');
@@ -236,7 +236,7 @@ export default function App() {
   // Native Android APK version check (compares bundled version against /api/status)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const CURRENT_APK_VERSION = '2.2.57';
+    const CURRENT_APK_VERSION = '2.2.58';
     const isNewer = (latest, current) => {
       const a = String(latest || '').split('.').map((n) => parseInt(n, 10) || 0);
       const b = String(current || '').split('.').map((n) => parseInt(n, 10) || 0);

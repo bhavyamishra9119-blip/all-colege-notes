@@ -693,6 +693,13 @@ export function safeParseFenceJson(raw) {
   return JSON.parse(cleaned);
 }
 
+const BROKEN_DIAGRAM_LABEL_PATTERNS = [
+  /\\[a-zA-Z]+/,              // Leaked LaTeX command (\hat, \frac, \theta)
+  /[_^]\s+[a-zA-Z0-9]/,       // Mangled brace-stripped subscript/superscript (w_ 11)
+  /<\/?(?:sub|sup)\b/i,       // Raw HTML tags inside strict SVG labels
+  /\$/                        // Unconverted inline math delimiter
+];
+
 export function validateNoteOutput(markdown) {
   const issues = [];
   const src = String(markdown || '');
@@ -715,15 +722,40 @@ export function validateNoteOutput(markdown) {
     issues.push('Raw inline <svg> emitted by AI (must use schematic/chart/mermaid fence).');
   }
 
+  const checkDiagramLabel = (label, ctx) => {
+    const text = String(label || '');
+    for (const pat of BROKEN_DIAGRAM_LABEL_PATTERNS) {
+      if (pat.test(text)) {
+        issues.push(`Broken ${ctx} label "${text.slice(0, 48)}"`);
+        break;
+      }
+    }
+  };
+
   const fenceRe = /```(\w+)\s*\n([\s\S]*?)```/g;
   let match;
   while ((match = fenceRe.exec(src)) !== null) {
     const [, lang, body] = match;
+    if (lang === 'mermaid') {
+      const repaired = repairMermaidBlock(body);
+      for (const m of repaired.matchAll(/"([^"\n]+)"|\|([^|\n]+)\|/g)) {
+        checkDiagramLabel(m[1] ?? m[2], 'mermaid');
+      }
+      continue;
+    }
     if (!JSON_FENCE_TYPES.has(lang)) continue;
     try {
       const parsed = safeParseFenceJson(body);
       if (lang === 'schematic' && !parsed?.type) {
         issues.push('schematic block missing required "type" field.');
+      }
+      if (lang === 'schematic' && parsed?.type === 'flowchart_graph') {
+        const compiled = compileFlowchartGraphSpec(parsed);
+        if (compiled) {
+          for (const m of compiled.matchAll(/"([^"\n]+)"|\|([^|\n]+)\|/g)) {
+            checkDiagramLabel(m[1] ?? m[2], 'flowchart_graph');
+          }
+        }
       }
       if (lang === 'step_diagrams' && !Array.isArray(parsed?.steps)) {
         issues.push('step_diagrams block missing "steps" array.');
@@ -953,8 +985,7 @@ export function compileFlowchartGraphSpec(rawOrObj) {
     const toId = sanitizeId(e?.to, `t${idx}`);
     const rawArrow = String(e?.arrow || '-->').trim();
     const rawEdge = e?.label
-      ? replaceLatexSymbols(String(e.label))
-          .replace(/<br\s*\/?>/gi, ' ')
+      ? formatMermaidMathLabels(String(e.label))
           .replace(/[()[\]{}"<>|]/g, ' ')
           .replace(/&/g, 'and')
           .replace(/\s+/g, ' ')
@@ -1025,8 +1056,8 @@ export function repairMermaidBlock(rawCode) {
           /\|"([^"\n]*)"\||\|([^|\n]+?)\||"([^"\n]*)"|(\b[A-Za-z0-9_-]+)\[(?![\[(/\\"'])([^\[\]\n]+?)\]|(\b[A-Za-z0-9_-]+)\{(?!\{|\\|"|')([^{}\n]+?)\}/g,
           (full, quotedEdge, edgeLabel, quotedText, boxId, boxLabel, diaId, diaLabel) => {
             if (quotedEdge !== undefined || edgeLabel !== undefined) {
-              const rawEdge = replaceLatexSymbols(quotedEdge !== undefined ? quotedEdge : edgeLabel)
-                .replace(/<br\s*\/?>/gi, ' ')
+              const rawEdge = formatMermaidMathLabels(quotedEdge !== undefined ? quotedEdge : edgeLabel)
+                .replace(/>=/g, ' ge ')
                 .replace(/>=/g, ' ge ')
                 .replace(/<=/g, ' le ')
                 .replace(/>/g, ' gt ')
